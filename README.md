@@ -12,6 +12,10 @@ Standalone Lean proofs, one project per problem. Each project has a readable sta
 - **Markov kernels: point tests replace probability measures.** If a relation has countable vertical sections, it is enough to test measurability by choosing one point at each input via a Borel function. The result then holds for every Borel choice of a probability distribution at each input. The proof covers the kernel’s point masses by Borel graphs; the remaining points in each countable section have zero total mass.
 - **Boyce: a shared fixed point in the five-crossing case.** When two continuous maps of the unit interval commute and move five specified landmarks in the prescribed pattern, the exterior sign conditions force the maps to share a fixed point away from the landmarks. The proof supplies the five-crossing result without using the assumed bound on the number of fixed points.
 
+- **Pseudo-arc: no generic planar embedding.** No parametrized planar embedding has an orbit that is comeager in the space of embeddings. Homogeneity would make every point accessible from outside the image, which is impossible.
+- **Boolean algebras: a cardinal-gap classification.** At the specified gap, such an algebra exists exactly when the singular cardinal has uncountable cofinality. At countable cofinality, the cardinality already rules out countable completeness.
+- **Weighted Bernoulli sums: two strict-tail bounds.** When two weights add to the mean, two explicit weight configurations force the probability of strictly exceeding the mean to be at least the Bernoulli bias, in any dimension.
+
 ## Sources and verification
 
 | Project | Scope | Original question / proof | Prior checking evidence |
@@ -21,14 +25,18 @@ Standalone Lean proofs, one project per problem. Each project has a readable sta
 | [Markov-kernel graph tests](markov-countable-sections/) | Equivalence for countable sections; no claim for arbitrary Borel sections. | [MathOverflow 491880](https://mathoverflow.net/questions/491880) · [Left to Solve #256565](https://github.com/lefttosolve2/open-math-agents/pull/256565) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/markov-countable-sections) | Lean 4.35.0-rc2 + independent kernel replay on the prior package |
 | [Gaussian walk](gaussian-walk/) | Full registered 1D bound $O(N^{-1/2})$ for measurable state-dependent volatility in $[1,2]$. | [MathOverflow 476168](https://mathoverflow.net/questions/476168) · [Left to Solve #256469](https://github.com/lefttosolve2/open-math-agents/pull/256469) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/gaussian-walk) | Lean 4.33.1 standalone replay on the prior package |
 
+| [Pseudo-arc: no generic planar embedding](pseudoarc-planar-orbit/) | No comeager orbit of parametrized embeddings; no claim about the hyperspace of images. | [Left to Solve #209487](https://github.com/lefttosolve2/open-math-agents/pull/209487) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/pseudoarc-planar-orbit) | Lean 4.33.1 standalone replay |
+| [Boolean algebras: a cardinal-gap classification](boolean-algebra-cofinality/) | Pointwise classification in the stated cardinal gap, plus the Comfort–Hager fixed-point theorem. | [Left to Solve #256567](https://github.com/lefttosolve2/open-math-agents/pull/256567) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/boolean-algebra-cofinality) | Lean 4.33.1 standalone replay |
+| [Weighted Bernoulli sums: two strict-tail bounds](bernoulli-critical-pair/) | Two exact critical-pair regimes, not the full conjecture. | [Left to Solve #257734](https://github.com/lefttosolve2/open-math-agents/pull/257734) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/bernoulli-critical-pair) | Lean 4.33.1 standalone replay |
+
 **Registry status:** no Palomar preflight result, review, or registration. The Lean badge identifies the build target, not a passing check. The prior-package checks above are not a claim that the consolidated snapshot passed Palomar’s workflow.
 
 ## Reproduce
 
-From a clone of this repository, check out the [pinned source snapshot](https://github.com/shalunov/math/tree/v2026.12.13), select a project, and run:
+From a clone of this repository, check out the [pinned source snapshot](https://github.com/shalunov/math/tree/v2026.12.13.1), select a project, and run:
 
 ```sh
-git checkout v2026.12.13
+git checkout v2026.12.13.1
 cd bing-bledsoe-mauldin  # or any of the other project directories above
 lake exe cache get
 lake build
