@@ -15,4 +15,4 @@ Both claims are uniform in dimension, exclude ties, and are unconditional under 
 
 **Validation:** Standalone Lean 4.33.1 replay passed with only
 `propext`, `Classical.choice`, and `Quot.sound` in each proof's axiom closure.
-For [commit `21bea485`](https://github.com/shalunov/math/commit/21bea4859c9ba3f9261a7208cdf6a43dfcd4f0ea), both the [full preflight](https://github.com/shalunov/math/actions/runs/49124166036) and [Palomar’s mechanical verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49129250761) passed on the pinned Lean 4.35.0-rc2 toolchain.
+The pinned 4.35.0-rc2 Palomar preflight has not yet run.
