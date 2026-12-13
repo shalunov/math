@@ -36,14 +36,9 @@ lake build
 
 The placeholder in a Challenge states the comparison target; it is not part of the Solution proof. For registry verification use the project’s Comparator configuration and [Palomar’s documented preflight](https://submit.palomar-registry.org/llms.txt), not the local build alone.
 
-## Copy a citation
+## Citation
 
-Use these entries to refer to the Lean formalizations. Cite the original paper or question separately when discussing the mathematics.
-
-- “Abstract rectangles and countable generation.” (2026). Lean formalization, `shalunov/math`. [Pinned proof](https://github.com/shalunov/math/tree/v2026.12.13/bing-bledsoe-mauldin) · [Original paper (1974)](https://msp.org/pjm/1974/51-1/pjm-v51-n1-p04-p.pdf#page=3) · [BibTeX](bing-bledsoe-mauldin/CITATION.bib) · [Contributor credits](bing-bledsoe-mauldin/formalization.yaml).
-- “A common fixed point in the five-crossing case.” (2026). Lean formalization, `shalunov/math`. [Pinned proof](https://github.com/shalunov/math/tree/v2026.12.13/boyce-five-crossing) · [Original question](https://mathoverflow.net/questions/200568) · [BibTeX](boyce-five-crossing/CITATION.bib) · [Contributor credits](boyce-five-crossing/formalization.yaml).
-- “Borel graph tests for Markov kernels on countable sections.” (2026). Lean formalization, `shalunov/math`. [Pinned proof](https://github.com/shalunov/math/tree/v2026.12.13/markov-countable-sections) · [Original question](https://mathoverflow.net/questions/491880) · [BibTeX](markov-countable-sections/CITATION.bib) · [Contributor credits](markov-countable-sections/formalization.yaml).
-- “Uniform anticoncentration for a Gaussian walk with state-dependent step sizes.” (2026). Lean formalization, `shalunov/math`. [Pinned proof](https://github.com/shalunov/math/tree/v2026.12.13/gaussian-walk) · [Original question](https://mathoverflow.net/questions/476168) · [BibTeX](gaussian-walk/CITATION.bib) · [Contributor credits](gaussian-walk/formalization.yaml).
+To cite a Lean formalization, use the `CITATION.bib` entry in its project directory. To cite the underlying mathematics, cite the original source separately.
 
 ## Reusing the Lean code
 
