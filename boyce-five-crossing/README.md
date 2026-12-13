@@ -1,9 +1,10 @@
 # A common fixed point in the five-crossing case
 
-**Result.** Two commuting continuous maps of the unit interval with the five-crossing pattern described below must share a fixed point. The prescribed action moves all five landmarks, so the common fixed point occurs elsewhere. The new argument forces it using only the two exterior sign conditions, not the assumed bound on the number of fixed points.
+**Result.** Two commuting continuous maps of the unit interval with the five-crossing pattern described below must share a fixed point. The prescribed action moves all five landmarks, so the common fixed point occurs elsewhere. The proof uses the signs on the two exterior intervals and the two adjoining landmark intervals. It does not use the two middle-gap signs, the finiteness assumption, or the bound of ten fixed points.
 
 Suppose two continuous self-maps of the unit interval commute. Write
-h = f ∘ g = g ∘ f. Suppose h has at most ten fixed points and that
+h = f ∘ g = g ∘ f. Assume that the set of fixed points of h in [0,1]
+is finite and has cardinality at most ten, and that
 five landmarks 0 ≤ a < b < c < d < e ≤ 1 have the following images,
 possibly after exchanging the two maps:
 
@@ -69,9 +70,9 @@ v in g(A) similarly forces a common fixed point at u.
 
 Otherwise e < g(s) < v and u ≤ f(t) < a. On [f(t),a], g goes from v to e,
 so there is a w strictly after f(t) with g(w) = g(s). This gives h(w) = u < w,
-contradicting the left exterior sign. The two cardinality assumptions and
-the two middle-gap signs are not needed by this argument; they are retained
-in the advertised statement to match H2.
+contradicting the left exterior sign. The four signs used are h(t) ≥ t on
+[0,a] and [d,e], and h(t) ≤ t on [a,b] and [e,1]. The Lean statement
+retains all six signs and both cardinality assumptions to match H2.
 
 ## Verification and provenance
 
