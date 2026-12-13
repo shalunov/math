@@ -372,7 +372,7 @@ theorem strict_of_coordinate {m : ℕ} (w : Fin m → ℝ) (i : Fin m) (p : ℝ)
     have lower := E_le (r := P) (fun i => ⟨hp.le,p1⟩) low
     rw [Em,mgf w hp p1] at lower
     have refl : M w p (-t) ≤ M w p t := by
-      apply Finset.prod_le_prod (fun i _ => (fac_pos hp p1 _).le)
+      apply Finset.prod_le_prod₀ (fun i _ => (fac_pos hp p1 _).le)
       intro i _
       rw [neg_mul]; exact reflect hp.le (by linarith) (mul_nonneg ht (hw i).le)
     have mm : 0 ≤ M w p t := Finset.prod_nonneg fun i _ => (fac_pos hp p1 _).le
@@ -1429,7 +1429,7 @@ theorem near_one_third {m : ℕ} (w : Fin m → ℝ) {p : ℝ} (hp : 0 < p)
     have eq : (∑ i, w i * (if y i then 1 else 0)) = load w y := by simp [load, mul_ite]
     rw [eq]
     apply mul_le_mul_of_nonneg_right _ (show 0 ≤ G y by dsimp [G]; split <;> norm_num)
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i _
       split <;> linarith
     · intro i _

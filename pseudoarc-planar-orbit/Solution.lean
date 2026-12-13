@@ -1395,8 +1395,9 @@ theorem eventually_outside_projection {X : Type} [TopologicalSpace X] (p : ℕ �
     apply eq_empty_iff_forall_notMem.mpr
     intro y hy
     exact hx ((hsep y x (mem_iInter.mp hy.2)) ▸ hy.1)
-  obtain ⟨n,hn⟩ := hK.elim_directed_family_closed fiber hclosed hdis
+  obtain ⟨n,hn⟩ := hK.elim_directed_family_closed fiber hclosed (by first | exact hdis | exact Set.disjoint_iff_inter_eq_empty.mpr hdis)
     (fun i j => ⟨max i j,hanti (le_max_left i j),hanti (le_max_right i j)⟩)
+  try rw [Set.disjoint_iff_inter_eq_empty] at hn
   refine ⟨n,fun m hnm hmx => ?_⟩
   obtain ⟨y,hy,hyx⟩ := hmx
   have : y ∈ K ∩ fiber n := ⟨hy,hdesc n m hnm y x hyx⟩
@@ -1510,7 +1511,8 @@ theorem inverseLimit_connected (f : ℕ → C(Interval,Interval))
     have he : z.1 = z.2 := Subtype.ext (funext (mem_iInter.mp hz.2))
     exact hdis ⟨z.2,he ▸ hz.1.1,hz.1.2⟩
   obtain ⟨n,hn⟩ := (hA.isCompact.prod hB.isCompact).elim_directed_family_closed F
-    hclosed hempty (fun i j => ⟨max i j,hanti (le_max_left i j),hanti (le_max_right i j)⟩)
+    hclosed (by first | exact hempty | exact Set.disjoint_iff_inter_eq_empty.mpr hempty) (fun i j => ⟨max i j,hanti (le_max_left i j),hanti (le_max_right i j)⟩)
+  try rw [Set.disjoint_iff_inter_eq_empty] at hn
   have hcov : (univ : Set Interval) ⊆ (p n '' A) ∪ (p n '' B) := by
     intro t _
     obtain ⟨x,rfl⟩ := coordinate_surjective f hs n t
@@ -4943,7 +4945,8 @@ theorem boundary_bumping {P : Type*} [TopologicalSpace P] [CompactSpace P] [T2Sp
     exact ⟨y, hy.2, rfl⟩
   rw [connectedComponent_eq_iInter_isClopen] at avoid
   obtain ⟨I, hI⟩ := hBc.elim_finite_subfamily_closed
-    (fun A : {A : Set F // IsClopen A ∧ xF ∈ A} => A.val) (fun A => A.2.1.1) avoid
+    (fun A : {A : Set F // IsClopen A ∧ xF ∈ A} => A.val) (fun A => A.2.1.1) (by first | exact avoid | exact Set.disjoint_iff_inter_eq_empty.mpr avoid)
+  try rw [Set.disjoint_iff_inter_eq_empty] at hI
   let V : Set F := ⋂ A ∈ I, A.val
   have hxV : xF ∈ V := mem_iInter₂.mpr fun A _ => A.2.2
   have hcV : IsClopen V := isClopen_biInter_finset fun A _ => A.2.1
@@ -5415,7 +5418,8 @@ theorem localize_marked_cut {X : Type*} [TopologicalSpace X] [T2Space X] [Compac
     exact hz.1 (hLO (hCL ⟨z,hz.2,rfl⟩))
   rw [connectedComponent_eq_iInter_isClopen] at hdis
   obtain ⟨s,hs⟩ := hB.elim_finite_subfamily_closed
-    (fun A : {A : Set F // IsClopen A ∧ x ∈ A} => A.val) (fun A => A.2.1.1) hdis
+    (fun A : {A : Set F // IsClopen A ∧ x ∈ A} => A.val) (fun A => A.2.1.1) (by first | exact hdis | exact Set.disjoint_iff_inter_eq_empty.mpr hdis)
+  try rw [Set.disjoint_iff_inter_eq_empty] at hs
   let V : Set F := ⋂ A ∈ s, A.val
   have hV : IsClopen V := isClopen_biInter_finset fun A _ => A.2.1
   refine ⟨Subtype.val '' V, Subtype.val '' Vᶜ, hV.1.isCompact.image continuous_subtype_val,
@@ -5473,7 +5477,8 @@ private theorem some_stage_in_open {X ι : Type*} [TopologicalSpace X] [CompactS
     (F : ι → Set X) (hF : ∀ i, IsClosed (F i)) (hd : Directed (· ⊇ ·) F)
     {U : Set X} (ho : IsOpen U) (hin : (⋂ i, F i) ⊆ U) : ∃ i, F i ⊆ U := by
   have he : Uᶜ ∩ (⋂ i, F i) = ∅ := eq_empty_iff_forall_notMem.mpr (fun _ hx => hx.1 (hin hx.2))
-  obtain ⟨i,hi⟩ := ho.isClosed_compl.isCompact.elim_directed_family_closed F hF he hd
+  obtain ⟨i,hi⟩ := ho.isClosed_compl.isCompact.elim_directed_family_closed F hF (by first | exact he | exact Set.disjoint_iff_inter_eq_empty.mpr he) hd
+  try rw [Set.disjoint_iff_inter_eq_empty] at hi
   refine ⟨i,fun x hx => ?_⟩
   by_contra hn
   exact notMem_empty x (hi ▸ (show x ∈ Uᶜ ∩ F i from ⟨hn,hx⟩))
@@ -7758,8 +7763,9 @@ theorem exists_projection_mesh {X : Type} [MetricSpace X] [CompactSpace X]
     rintro ⟨x,y⟩ ⟨hfar,hmatch⟩
     obtain rfl := hsep x y (mem_iInter.mp hmatch)
     exact hε.not_ge (by simpa [K] using hfar)
-  obtain ⟨n,hn⟩ := hK.elim_directed_family_closed F hc hempty
+  obtain ⟨n,hn⟩ := hK.elim_directed_family_closed F hc (by first | exact hempty | exact Set.disjoint_iff_inter_eq_empty.mpr hempty)
     (fun i j => ⟨max i j,hanti (le_max_left i j),hanti (le_max_right i j)⟩)
+  try rw [Set.disjoint_iff_inter_eq_empty] at hn
   let d (z : X × X) := dist (p n z.1) (p n z.2)
   have hd : Continuous d := ((p n).continuous.comp continuous_fst).dist ((p n).continuous.comp continuous_snd)
   have hzero : (0 : ℝ) ∉ d '' K := by

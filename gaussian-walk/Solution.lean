@@ -563,6 +563,19 @@ theorem X_indep_next {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} (σ : �
   change IndepFun (fun ω : Ω => X σ U n (fun i : S => Y i ω)) (Y (n+1)) μ at hh
   simpa only [hx] using hh
 
+/-- A Gaussian pushforward cannot be Mathlib's fallback Dirac mass. -/
+private theorem aemeasurable_of_gaussian_map {Ω : Type} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {f : Ω → ℝ}
+    (h : μ.map f = gaussianReal 0 1) : AEMeasurable f μ := by
+  by_contra hf
+  have hdirac := Measure.map_of_not_aemeasurable_of_ne_zero hf (NeZero.ne μ)
+  let a : ℝ := Classical.ofNonempty
+  have heq : gaussianReal 0 1 = Measure.dirac a := h.symm.trans hdirac
+  have hz : gaussianReal 0 1 {a} = 0 :=
+    gaussianReal_absolutelyContinuous 0 (by norm_num) (measure_singleton a)
+  rw [heq, Measure.dirac_apply_of_mem (Set.mem_singleton a)] at hz
+  exact one_ne_zero hz
+
 private theorem law_iterate {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] (σ : ℝ → ℝ) (hσ : Measurable σ)
     (Y : ℕ → Ω → ℝ) (hind : iIndepFun Y μ) (hlaw : ∀ j, μ.map (Y j) = gaussianReal 0 1)
@@ -570,9 +583,7 @@ private theorem law_iterate {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω)
       (fun ν : Measure ℝ => (ν.prod (gaussianReal 0 1)).map
         (fun p : ℝ × ℝ => p.1 + σ p.1 * p.2))^[n] (Measure.dirac 0) := by
   have hY (j : ℕ) : AEMeasurable (Y j) μ := by
-    apply AEMeasurable.of_map_ne_zero
-    rw [hlaw]
-    exact NeZero.ne _
+    exact aemeasurable_of_gaussian_map (hlaw j)
   induction n with
   | zero => simp [X, Measure.map_const]
   | succ n ih =>
@@ -615,9 +626,7 @@ theorem target_of_seeded_bound
   rw [Function.iterate_succ_apply, advance_dirac hσ 0, step] at law
   rw [← law] at H
   have hAe (j : ℕ) : AEMeasurable (Y j) volume := by
-    apply AEMeasurable.of_map_ne_zero
-    rw [hY]
-    exact NeZero.ne _
+    exact aemeasurable_of_gaussian_map (hY j)
   rw [Measure.map_apply_of_aemeasurable (X_aemeas σ hσ Y hAe (k+1)) measurableSet_Icc] at H
   exact H
 
@@ -714,7 +723,10 @@ theorem measurable_circleRep (L : ℝ) [Fact (0 < L)] : Measurable (circleRep L)
 
 instance (L : ℝ) [Fact (0 < L)] (a : AddCircle L → ℝ≥0) (ha : Measurable a) :
     IsMarkovKernel (wrappedTransition L a ha) where
-  isProbabilityMeasure _x := Measure.isProbabilityMeasure_map AddCircle.measurable_mk'.aemeasurable
+  isProbabilityMeasure x := by
+    change IsProbabilityMeasure ((gaussianReal (circleRep L x) (a x)).map
+      ((↑) : ℝ → AddCircle L))
+    infer_instance
 
 def minorizingConstant (L : ℝ) : ℝ := (Real.sqrt (8 * Real.pi))⁻¹ * Real.exp (-L^2)
 
@@ -771,7 +783,7 @@ theorem wrapped_stationary (L : ℝ) [hL : Fact (0 < L)]
       (AddCircle.measurable_mk' (a := L))
     have hp := (AddCircle.measurePreserving_mk L 0).map_eq
     simp only [zero_add] at hp
-    rw [Measure.map_smul, hp] at h
+    rw [Measure.map_smul _ AddCircle.measurable_mk'.aemeasurable, hp] at h
     exact h
 
 end GaussianPass
@@ -1093,17 +1105,17 @@ theorem wrapped_invariant_bounds {G : Type*} [AddMonoid G]
   have hone := Measure.map_mono (mixDensity_le ν _ _ 2
     (fun x y ↦ variance_one_dominated x y (v x) (h₁ x) (h₄ x))) hq
   rw [mixDensity_gaussian ν 1 one_ne_zero, Measure.map_conv_addMonoidHom q hq,
-    Measure.map_smul, hstat] at hone
+    Measure.map_smul _ hq.aemeasurable, hstat] at hone
   have hfive := wrapped_gaussian_five_step q hq (ν.map q) (by simpa using hone)
   have hlow := Measure.map_mono (mixDensity_le ν _ _ 3 (fun x y ↦
       show gaussianPDFReal x (v x) y ≤ (3 : ℝ≥0) * occupation x (v x) y by
         have h := (occupation_bounds x y (v x) (h₁ x) (h₄ x)).1
         norm_num
         linarith)) hq
-  rw [hstat, Measure.map_smul, hocc, smul_smul] at hlow
+  rw [hstat, Measure.map_smul _ hq.aemeasurable, hocc, smul_smul] at hlow
   have hupp := Measure.map_mono (mixDensity_le ν _ _ 12 (fun x y ↦
        (occupation_bounds x y (v x) (h₁ x) (h₄ x)).2)) hq
-  rw [hocc, Measure.map_smul, mixDensity_gaussian ν 5 (by norm_num),
+  rw [hocc, Measure.map_smul _ hq.aemeasurable, mixDensity_gaussian ν 5 (by norm_num),
     Measure.map_conv_addMonoidHom q hq] at hupp
   constructor
   · calc
@@ -1413,7 +1425,10 @@ noncomputable def wrappedHeat {L : ℝ} (lift : AddCircle L → ℝ) (hl : Measu
 
 instance {L : ℝ} (lift : AddCircle L → ℝ) (hl : Measurable lift) :
     IsMarkovKernel (wrappedHeat lift hl) where
-  isProbabilityMeasure _ := Measure.isProbabilityMeasure_map AddCircle.measurable_mk'.aemeasurable
+  isProbabilityMeasure p := by
+    change IsProbabilityMeasure ((gaussianReal (lift p.1) (1 + p.2.toNNReal)).map
+      ((↑) : ℝ → AddCircle L))
+    infer_instance
 
 /-- The circle-valued Gaussian occupation measure with variance starting at one. -/
 noncomputable def wrappedOccupation {L : ℝ} (μ : Measure (AddCircle L))
@@ -1478,7 +1493,7 @@ theorem stationary_wrappedOccupation_eq {L : ℝ} [hL : Fact (0 < L)]
     have hunit (m : ℝ) (v : ℝ≥0) :
         ((gaussianReal m v).map ((↑) : ℝ → AddCircle L)).real univ = 1 := by
       let : IsProbabilityMeasure ((gaussianReal m v).map ((↑) : ℝ → AddCircle L)) :=
-        Measure.isProbabilityMeasure_map AddCircle.measurable_mk'.aemeasurable
+        by infer_instance
       exact probReal_univ
     simpa [ν, intervalIntegral.integral_const, hunit] using hmass
   have hmeasure : ν univ = ENNReal.ofReal (∫ x, (a x : ℝ) ∂μ) := by
@@ -1701,8 +1716,11 @@ namespace GaussianPass
 
 theorem repeatMeasure_smul (L : ℝ) (c : ℝ≥0∞) (μ : Measure ℝ) :
     repeatMeasure L (c • μ) = c • repeatMeasure L μ := by
+  have hmap (i : ℤ) : (c • μ).map (fun x : ℝ => x + i • L) =
+      c • μ.map (fun x : ℝ => x + i • L) :=
+    Measure.map_smul c (measurable_id.add_const (i • L)).aemeasurable
   ext s hs
-  simp only [repeatMeasure, Measure.sum_apply _ hs, Measure.smul_apply, Measure.map_smul,
+  simp only [repeatMeasure, Measure.sum_apply _ hs, hmap, Measure.smul_apply,
     smul_eq_mul, ENNReal.tsum_mul_left]
 
 theorem repeatMeasure_mono (L : ℝ) {μ ν : Measure ℝ} (h : μ ≤ ν) :
@@ -1754,7 +1772,8 @@ theorem repeatMeasure_bounds (L : ℝ) [Fact (0 < L)] (μ : Measure (AddCircle L
       repeatMeasure L (μ.map (circleRep L)) ≤ B • volume := by
   have hlo := repeatMeasure_mono L (Measure.map_mono hl (measurable_circleRep L))
   have hup := repeatMeasure_mono L (Measure.map_mono hu (measurable_circleRep L))
-  rw [Measure.map_smul, repeatMeasure_smul, repeatMeasure_circle_volume] at hlo hup
+  rw [Measure.map_smul _ (measurable_circleRep L).aemeasurable, repeatMeasure_smul,
+    repeatMeasure_circle_volume] at hlo hup
   exact ⟨hlo,hup⟩
 
 end GaussianPass
@@ -1855,7 +1874,7 @@ theorem subseq_integral_mul {w : ℕ → ℝ → ℝ} {B : ℝ}
   have hnorm (n : ℕ) : ‖(v n).toLp (w n)‖ ≤ B := by
     rw [Lp.norm_toLp, eLpNorm_exponent_top]
     have H := eLpNormEssSup_le_of_ae_bound (μ := volume) (ae_of_all _ (hb n))
-    exact (ENNReal.toReal_le_toReal ((v n).2.ne) ENNReal.ofReal_ne_top).mpr H |>.trans_eq
+    exact (ENNReal.toReal_le_toReal ((v n).ne) ENNReal.ofReal_ne_top).mpr H |>.trans_eq
       (ENNReal.toReal_ofReal hB)
   have ball (n : ℕ) : u n ∈ WeakDual.toStrongDual ⁻¹' Metric.closedBall (0 : StrongDual ℝ E) (‖T‖ * B) := by
     change dist (T ((v n).toLp (w n))) 0 ≤ ‖T‖ * B

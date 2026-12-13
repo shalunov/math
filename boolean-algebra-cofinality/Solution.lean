@@ -156,7 +156,7 @@ theorem blockSigma (ι : Type u) (X : ι → Type u) (bound : Cardinal.{u})
     ((add_le_add hwc hpc).trans (add_eq_self hω).le)
   have hup : #(Subtype (MeasurableSet : Set (Σ i, X i) → Prop)) ≤ bound :=
     (MeasurableSpace.cardinal_measurableSet_le S).trans
-      ((power_le_power_right <| max_le hgen ((nat_lt_aleph0 2).le.trans hω)).trans hfix.le)
+      ((power_le_power_right <| max_le hgen ((Cardinal.natCast_lt_aleph0 (n := 2)).le.trans hω)).trans hfix.le)
   have hlow : bound ≤ #(Subtype (MeasurableSet : Set (Σ i, X i) → Prop)) := by
     apply hcof
     intro i
