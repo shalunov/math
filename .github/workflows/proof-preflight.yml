@@ -37,83 +37,55 @@ on:
         description: Run preflight for bernoulli-critical-pair
         type: boolean
         default: false
+      carving_width:
+        description: Run preflight for carving-width
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
-  bing-bledsoe-mauldin:
-    if: ${{ inputs.bbm }}
+  select:
+    runs-on: ubuntu-24.04
+    permissions: {}
+    outputs:
+      projects: ${{ steps.select.outputs.projects }}
+    steps:
+      - id: select
+        env:
+          SELECTION: ${{ toJSON(inputs) }}
+        run: |
+          projects=$(jq -c '
+            . as $selected | [
+              ["bbm",             "bing-bledsoe-mauldin",       "bbmcheck0001"],
+              ["boyce",           "boyce-five-crossing",        "boycecheck01"],
+              ["markov",          "markov-countable-sections",  "mkernelcheck"],
+              ["gaussian",        "gaussian-walk",              "gausscheck01"],
+              ["pseudoarc",       "pseudoarc-planar-orbit",     "pseudoarc001"],
+              ["boolean_algebra", "boolean-algebra-cofinality", "cardinal0001"],
+              ["bernoulli",       "bernoulli-critical-pair",    "bernoulli001"],
+              ["carving_width",   "carving-width",              "carvewidth01"]
+            ] | map(select($selected[.[0]] == true) | {project: .[1], request_id: .[2]})
+          ' <<< "$SELECTION")
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
+
+  preflight:
+    needs: select
+    if: needs.select.outputs.projects != '[]'
+    name: ${{ matrix.project }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.projects) }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: bbmcheck0001
+      request_id: ${{ matrix.request_id }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"bing-bledsoe-mauldin","comparator_config_path":"bing-bledsoe-mauldin/comparator.json","formalization_metadata_path":"bing-bledsoe-mauldin/formalization.yaml","authorization_relationship":"${{ inputs.relationship }}"}'
-  boyce-five-crossing:
-    if: ${{ inputs.boyce }}
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-    with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: boycecheck01
-      mode: full
-      execution_profile: palomar-standard-v1
-      options: '{"project_path":"boyce-five-crossing","comparator_config_path":"boyce-five-crossing/comparator.json","formalization_metadata_path":"boyce-five-crossing/formalization.yaml","authorization_relationship":"${{ inputs.relationship }}"}'
-  markov-countable-sections:
-    if: ${{ inputs.markov }}
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-    with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: mkernelcheck
-      mode: full
-      execution_profile: palomar-standard-v1
-      options: '{"project_path":"markov-countable-sections","comparator_config_path":"markov-countable-sections/comparator.json","formalization_metadata_path":"markov-countable-sections/formalization.yaml","authorization_relationship":"${{ inputs.relationship }}"}'
-  gaussian-walk:
-    if: ${{ inputs.gaussian }}
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-    with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: gausscheck01
-      mode: full
-      execution_profile: palomar-standard-v1
-      options: '{"project_path":"gaussian-walk","comparator_config_path":"gaussian-walk/comparator.json","formalization_metadata_path":"gaussian-walk/formalization.yaml","authorization_relationship":"${{ inputs.relationship }}"}'
-  pseudoarc-planar-orbit:
-    if: ${{ inputs.pseudoarc }}
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-    with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: pseudoarc001
-      mode: full
-      execution_profile: palomar-standard-v1
-      options: '{"project_path":"pseudoarc-planar-orbit","comparator_config_path":"pseudoarc-planar-orbit/comparator.json","formalization_metadata_path":"pseudoarc-planar-orbit/formalization.yaml","authorization_relationship":"${{ inputs.relationship }}"}'
-  boolean-algebra-cofinality:
-    if: ${{ inputs.boolean_algebra }}
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-    with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: cardinal0001
-      mode: full
-      execution_profile: palomar-standard-v1
-      options: '{"project_path":"boolean-algebra-cofinality","comparator_config_path":"boolean-algebra-cofinality/comparator.json","formalization_metadata_path":"boolean-algebra-cofinality/formalization.yaml","authorization_relationship":"${{ inputs.relationship }}"}'
-  bernoulli-critical-pair:
-    if: ${{ inputs.bernoulli }}
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-    with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: bernoulli001
-      mode: full
-      execution_profile: palomar-standard-v1
-      options: '{"project_path":"bernoulli-critical-pair","comparator_config_path":"bernoulli-critical-pair/comparator.json","formalization_metadata_path":"bernoulli-critical-pair/formalization.yaml","authorization_relationship":"${{ inputs.relationship }}"}'
+      options: >-
+        {"project_path":"${{ matrix.project }}",
+         "comparator_config_path":"${{ matrix.project }}/comparator.json",
+         "formalization_metadata_path":"${{ matrix.project }}/formalization.yaml",
+         "authorization_relationship":${{ toJSON(inputs.relationship) }}}

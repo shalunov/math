@@ -15,6 +15,7 @@ Standalone Lean proofs, one project per problem. Each project has a readable sta
 - **Pseudo-arc: no generic planar embedding.** No parametrized planar embedding has an orbit that is comeager in the space of embeddings. Homogeneity would make every point accessible from outside the image, which is impossible.
 - **Boolean algebras: a cardinal-gap classification.** At the specified gap, such an algebra exists exactly when the singular cardinal has uncountable cofinality. At countable cofinality, the cardinality already rules out countable completeness.
 - **Weighted Bernoulli sums: two strict-tail bounds.** When two weights add to the mean, two explicit weight configurations force the probability of strictly exceeding the mean to be at least the Bernoulli bias, in any dimension.
+- **Graph contractions: a gap in arithmetic complexity.** Over every field, a finite loopless graph has carving-width at most three exactly when its arithmetic circuit exponent is at most $25/8$. The diamond graph attains that bound. Any graph above this width requires exponent at least $27/8$, even for circuits that need not follow a contraction tree.
 
 ## Sources and verification
 
@@ -24,25 +25,24 @@ Standalone Lean proofs, one project per problem. Each project has a readable sta
 | [Boyce five crossings](boyce-five-crossing/) | Specified five-crossing fixed-point subcase, not the full problem. | [MathOverflow 200568](https://mathoverflow.net/questions/200568) · [Left to Solve #269154](https://github.com/lefttosolve2/open-math-agents/pull/269154) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/boyce-five-crossing) | Lean 4.35.0-rc2 + independent kernel replay on the prior package |
 | [Markov-kernel graph tests](markov-countable-sections/) | Equivalence for countable sections; no claim for arbitrary Borel sections. | [MathOverflow 491880](https://mathoverflow.net/questions/491880) · [Left to Solve #256565](https://github.com/lefttosolve2/open-math-agents/pull/256565) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/markov-countable-sections) | Lean 4.35.0-rc2 + independent kernel replay on the prior package |
 | [Gaussian walk](gaussian-walk/) | Full registered 1D bound $O(N^{-1/2})$ for measurable state-dependent volatility in $[1,2]$. | [MathOverflow 476168](https://mathoverflow.net/questions/476168) · [Left to Solve #256469](https://github.com/lefttosolve2/open-math-agents/pull/256469) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/gaussian-walk) | Lean 4.33.1 standalone replay on the prior package |
-
 | [Pseudo-arc: no generic planar embedding](pseudoarc-planar-orbit/) | No comeager orbit of parametrized embeddings; no claim about the hyperspace of images. | [Left to Solve #209487](https://github.com/lefttosolve2/open-math-agents/pull/209487) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/pseudoarc-planar-orbit) | Lean 4.33.1 standalone replay |
 | [Boolean algebras: a cardinal-gap classification](boolean-algebra-cofinality/) | Pointwise classification in the stated cardinal gap, plus the Comfort–Hager fixed-point theorem. | [Left to Solve #256567](https://github.com/lefttosolve2/open-math-agents/pull/256567) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/boolean-algebra-cofinality) | Lean 4.33.1 standalone replay |
 | [Weighted Bernoulli sums: two strict-tail bounds](bernoulli-critical-pair/) | Two exact critical-pair regimes, not the full conjecture. | [Left to Solve #257734](https://github.com/lefttosolve2/open-math-agents/pull/257734) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/bernoulli-critical-pair) | Lean 4.33.1 standalone replay |
+| [Arithmetic circuits at carving-width three](carving-width/) | Exact width threshold and simple-graph equality characterization for unit edges. | [Graph proof](carving-width/README.md) · [OpenAI matrix formula, result 107](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/107.md) | Direct Lean 4.35.0-rc2 checks, including the matrix formula |
 
-**Registry status:** no Palomar preflight result, review, or registration. The Lean badge identifies the build target, not a passing check. The prior-package checks above are not a claim that the consolidated snapshot passed Palomar’s workflow.
+**Registry status:** The badge gives the Lean version, not a verification result. Local checks, [registry preflight runs](https://github.com/shalunov/math/actions/workflows/proof-preflight.yml), and Palomar registration are distinct.
 
 ## Reproduce
 
-From a clone of this repository, check out the [pinned source snapshot](https://github.com/shalunov/math/tree/v2026.12.13.1), select a project, and run:
+Check out the commit you want to verify and run these commands from the repository root. The older tagged snapshots linked above predate the carving-width project.
 
 ```sh
-git checkout v2026.12.13.1
-cd bing-bledsoe-mauldin  # or any of the other project directories above
+cd carving-width  # or another project directory from the table
 lake exe cache get
 lake build
 ```
 
-The placeholder in a Challenge states the comparison target; it is not part of the Solution proof. For registry verification use the project’s Comparator configuration and [Palomar’s documented preflight](https://submit.palomar-registry.org/llms.txt), not the local build alone.
+Placeholders in Challenge files state the comparison targets; they are not part of the Solution proofs. For registry verification use the project’s Comparator configuration and [Palomar’s documented preflight](https://submit.palomar-registry.org/llms.txt), not the local build alone.
 
 ## Citation
 
