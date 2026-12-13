@@ -53,7 +53,7 @@ lemma far_standard (ha : ZMat A) (hc : ZVec (c - Half n)) : Far A c := by
   intro x hx
   have he : (1:ℝ)/2^n = ∏ _ : Fin n, (1:ℝ)/2 := by simp
   rw [he]
-  apply Finset.prod_le_prod (fun i _ => by norm_num)
+  apply Finset.prod_le_prod₀ (fun i _ => by norm_num)
   intro i _
   obtain ⟨a,ha'⟩ := hc i
   obtain ⟨b,hb⟩ := ha.act hx i

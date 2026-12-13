@@ -87,7 +87,7 @@ lemma diagonal_hit (d c : Vec n) (hd : ∀ i, d i ≠ 0) :
   refine ⟨fun i => round (c i / d i), ?_⟩
   have h2 : (2:ℝ)^n = (∏ _ : Fin n, (2:ℝ)) := by simp
   rw [Matrix.det_diagonal, Finset.abs_prod, h2, ← prod_div_distrib]
-  apply prod_le_prod (fun i _ => abs_nonneg _)
+  apply prod_le_prod₀ (fun i _ => abs_nonneg _)
   intro i _
   simp only [Matrix.diagonal_apply, ite_mul, zero_mul, sum_ite_eq, mem_univ, if_true]
   rw [show d i * ↑(round (c i / d i)) - c i =

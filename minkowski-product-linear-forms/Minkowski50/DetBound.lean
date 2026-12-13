@@ -41,7 +41,7 @@ lemma det_term_big (H : Mat n) (hz : ∀ i, H i i = 0)
   have hprod : |∏ i ∈ σ.support, H (σ i) i| ≤ t^3 := by
     rw [abs_prod]
     calc
-      _ ≤ ∏ _ ∈ σ.support, t := prod_le_prod (fun _ _ => abs_nonneg _) (fun i _ => hbound _ _)
+      _ ≤ ∏ _ ∈ σ.support, t := prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun i _ => hbound _ _)
       _ ≤ t^3 := by rw [prod_const]; exact pow_le_pow_of_le_one ht ht1 hσ
   rw [det_term_eq H hz]
   rcases Int.units_eq_one_or σ.sign with hh|hh
