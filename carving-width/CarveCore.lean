@@ -374,6 +374,11 @@ variable (X : G.Inputs n → R)
 def raw (s : Finset V) (q : E → Fin n) : R :=
   ∏ v ∈ s, X ⟨v, read (G.rim {v}) q⟩
 
+-- Keep the universe order R, F of the independently compiled Challenge.
+variable (F : Type*) [Field F] in
+def start (n : ℕ) : Set (MvPolynomial (G.Inputs n) F) :=
+  Set.range (algebraMap F _) ∪ Set.range MvPolynomial.X
+
 def table (s : Finset V) := addOver (G.inner s) (G.raw X s)
 
 lemma raw_on (s : Finset V) : On (G.hit s) (G.raw X s) := by
@@ -479,10 +484,6 @@ theorem merge_cost (X : G.Inputs n → R) (x : E → Fin n) {s t : Finset V}
   have huq := hu (read _ q) (read _ q)
   simp only [left, eq, G.block_read X s t x q] at huq
   exact huq
-
-variable (F) in
-def start (n : ℕ) : Set (MvPolynomial (G.Inputs n) F) :=
-  Set.range (algebraMap F _) ∪ Set.range MvPolynomial.X
 
 variable (F) in
 def Fast (s : Finset V) (r : ℝ) : Prop :=
@@ -1155,6 +1156,11 @@ noncomputable section
 namespace Carve
 open Finset MvPolynomial AD
 
+-- Define the public witness before Theta.wires so its Fin 4 numerals use the
+-- same generated NeZero certificate as the independently compiled Challenge.
+def Diamond.graph : Graph (Fin 4) (Fin 5) :=
+  ⟨![0,0,1,0,1], ![1,2,2,3,3], by decide⟩
+
 namespace Theta
 
 def graph : Graph (Fin 3) (Fin 4) :=
@@ -1220,9 +1226,6 @@ theorem thetaTest : graph.ThetaTest F := by
 end Theta
 
 namespace Diamond
-
-def graph : Graph (Fin 4) (Fin 5) :=
-  ⟨![0,0,1,0,1], ![1,2,2,3,3], by decide⟩
 
 theorem simple : graph.Simple := by unfold Graph.Simple; decide
 
