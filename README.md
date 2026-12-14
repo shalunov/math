@@ -88,7 +88,7 @@ See each note for its verification status and related work.
 
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
 
-[Binary determinants and positive discrepancy](binary-determinants-and-positive-discrepancy/): an exact criterion for when a family of equal-sized sets can defeat every red–blue split, resolving Cherkashin and Petrov’s conjecture with the sharp leading constant and answering two questions from 1987. The same construction realizes every integer determinant in an interval that reaches the Hadamard bound on a logarithmic scale.
+[Binary determinants and positive discrepancy](binary-determinants-and-positive-discrepancy/): an exact criterion at every set size for when equal-sized sets can defeat every simultaneous red–blue split. It resolves Cherkashin and Petrov’s conjecture, gives the sharp leading constant, and answers the 1987 growth, sum, and least-nondivisor questions. The same construction realizes every integer determinant in an interval that reaches the Hadamard bound on a logarithmic scale.
 
 [The inradius of the cut polytope](cut-polytope-inradius/): two conjectures from 1992 answered. Triangle inequalities are exactly the nearest facets, and a cubic-time arithmetic algorithm finds a cut meeting the sharp bound for signed weights.
 
