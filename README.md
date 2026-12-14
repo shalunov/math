@@ -100,7 +100,7 @@ Placeholders in Challenge files state the comparison targets; they are not part 
 
 ## Citation
 
-To cite a Lean formalization, use the `CITATION.bib` entry in its project directory. To cite the underlying mathematics, cite the original source separately.
+Use the `CITATION.bib` entry in the result’s directory. To cite the underlying mathematics of a formalization, cite its original source separately.
 
 ## Reusing the Lean code
 

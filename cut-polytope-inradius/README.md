@@ -41,3 +41,15 @@ split, not necessarily an optimal one.
 
 **Status.** This is a mathematical proof, not a Lean formalization. An
 OpenAI language model developed the proof and drafted the note.
+
+## Rebuild the PDF
+
+The LaTeX source includes the references. With TeX Live and `latexmk` installed, run from this directory:
+
+```sh
+latexmk -pdf -halt-on-error -interaction=nonstopmode The-inradius-of-the-cut-polytope.tex
+```
+
+## Citation
+
+Use [`CITATION.bib`](CITATION.bib) to cite this version of the preprint.
