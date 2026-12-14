@@ -80,7 +80,7 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 ## Research notes
 
-Ordered by the significance of the mathematical result; see each note for its verification status and independent overlap.
+See each note for its verification status and related work.
 
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
 
