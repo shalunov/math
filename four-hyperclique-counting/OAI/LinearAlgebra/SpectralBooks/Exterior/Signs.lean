@@ -4,6 +4,7 @@ module
 
 public import Mathlib.Algebra.Ring.Basic
 public import Mathlib.Order.Fin.Basic
+public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic.Ring
 

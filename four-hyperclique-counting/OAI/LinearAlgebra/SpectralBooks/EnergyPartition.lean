@@ -4,6 +4,7 @@ module
 
 public import OAI.LinearAlgebra.SpectralBooks.EnergyStates
 public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 @[expose] public section
 set_option autoImplicit false

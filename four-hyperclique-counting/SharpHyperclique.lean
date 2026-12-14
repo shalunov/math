@@ -1627,6 +1627,7 @@ lemma cast_nat_pos {s : ℕ} (h : 0 < s) :
   rw [he] at ht
   exact one_ne_zero (le_antisymm ht (zero_le_tensor _))
 
+set_option maxRecDepth 6500 in
 lemma spectral_gap (X : Raw.{0} Sites K) (q : ℕ) (hq : 1 < q)
     (hprice : rawLogPrice φ 1 X ≤ 3.7305 * Real.logb 2 q) :
     φ.val (ofRaw X ^ 10000) < φ.val ((q : TensorClass.{0} Sites K)^37306) := by
