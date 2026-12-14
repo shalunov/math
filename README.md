@@ -78,6 +78,10 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 **Registry status:** The badge gives the Lean version, not a verification result. Local checks, [registry preflight runs](https://github.com/shalunov/math/actions/workflows/proof-preflight.yml), and Palomar registration are distinct.
 
+## Research notes
+
+[Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): an independent written proof, its development timeline, and a comparison with Cao, Qi and Wang’s parallel work. This is not a standalone Lean package.
+
 ## Reproduce
 
 Check out the commit you want to verify and run these commands from the repository root. The older tagged snapshots linked above predate the carving-width and Minkowski projects.
