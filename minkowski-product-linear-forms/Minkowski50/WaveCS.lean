@@ -11,10 +11,10 @@ public import Mathlib.MeasureTheory.Integral.Prod
 open MeasureTheory Real Metric Filter Topology Finset Matrix
 open scoped RealInnerProductSpace ENNReal
 noncomputable section
-local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
+local instance m50WaveCSMeasure : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+local instance m50WaveCSHaar : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (Measure.IsAddHaarMeasure AddCircle.haarAddCircle)
-local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+local instance m50WaveCSProb : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 
 open UnitAddTorus

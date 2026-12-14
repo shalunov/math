@@ -11,10 +11,10 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 open MeasureTheory Finset Matrix Set Filter Topology
 open scoped ENNReal
 noncomputable section
-local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
-local instance : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
+local instance m50TorusMeasure : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+local instance m50TorusHaar : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (Measure.IsAddHaarMeasure AddCircle.haarAddCircle)
-local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+local instance m50TorusProb : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 
 namespace Inhomogeneous
