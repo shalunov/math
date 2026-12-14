@@ -8,11 +8,20 @@ Can every tetrahedron contain three mutually tangent balls, each touching three 
 
 At each vertex place a test ball touching the three incident faces and the insphere. Let $h$ be the number of touching pairs among the four test balls, not counting overlaps. Only $h=0,1,2$ occur. There are **$4-2h$** solutions when each ball must touch exactly three faces, and **$4-h$** when a fourth face contact is allowed. These counts treat triples as unordered, allow two balls to use the same corner, and distinguish placements related by a symmetry.
 
-If two test balls touch or overlap, one solution can be constructed with square roots. When all are disjoint, even rational tetrahedra can have four solutions and none expressible by radicals.
+If two test balls touch or overlap, one solution can be constructed with arithmetic and square roots. For a sharp contrast, take the four points $(4,3,1)$, $(4,-3,-1)$, $(-4,3,-1)$ and $(-4,-3,1)$. They give four solutions, but **not one can be constructed by radicals**. In every solution, a radius leads to an irreducible degree-eight polynomial with Galois group $S_8$. Rational examples with no solution by radicals occur arbitrarily close to every tetrahedron with four pairwise disjoint test balls.
 
-This AI-developed preprint contains results beyond the counting theorem that have not yet been checked in Lean. The result is about three balls; it makes no claim of historical priority.
+## What Lean proves
+
+[Challenge.lean](Challenge.lean) states the results directly in Euclidean coordinates, using the convex hull of the four input vertices and its closed triangular faces. [Solution.lean](Solution.lean) proves them from the [supporting modules](Steiner). The ten targets cover both theorems in the corrected preprint:
+
+- **Counting.** The four test balls exist uniquely. Pairs that touch or overlap cannot share a vertex. A prescribed triple of distinct corners works exactly when its three test balls are disjoint, and then gives a unique solution. An overlapping pair gives two strict solutions, one for each choice of repeated corner. A touching pair gives one solution containing the insphere. All three values of $h$ occur.
+- **Construction.** The square-root result gives finite expressions for the centers and radii, not a computer program. The obstruction allows arbitrary complex intermediate radicals. Density is proved in the original vertex coordinates, without having to change scale or orientation.
+
+The preprint and Lean proof were developed with AI. The formalization concerns the two theorems, not every intermediate formula in the text. No historical priority is claimed.
 
 ## Reproduce
+
+For the Lean package, see the [repository build instructions](../README.md#reproduce). The [target list](comparator.json) and [formalization metadata](formalization.yaml) connect the Lean statements to the paper.
 
 With TeX Live and `latexmk` installed, rebuild the PDF and check the arithmetic certificate from this directory:
 

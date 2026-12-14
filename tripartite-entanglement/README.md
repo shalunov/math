@@ -18,7 +18,7 @@ The key inequality transfers a two-party marginal test through a channel with pr
 
 [Acín, Vidal and Cirac](https://arxiv.org/abs/quant-ph/0202056) ruled out the particular list consisting of GHZ and the three pairwise Bell resources. [Brandão](https://fernandobrandao.org/mregs-cambridge.pdf#page=49) considered restricted and conditional obstructions. The result here excludes every finite list under general two-way LOCC. The note credits the earlier work on antisymmetric states, data hiding and partial-transpose majorants.
 
-This is an AI-developed research note. Lean verification is underway; the theorem is not yet Lean-verified.
+The proof and its [Lean formalization](FORMALIZATION.md) were developed with AI. The formalization verifies the theorem and strengthens the bound on assistance.
 
 ## Reproduce
 
