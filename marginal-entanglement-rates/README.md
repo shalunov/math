@@ -6,4 +6,4 @@ No. For any mixed starting state and any multipartite pure target, the optimal r
 
 [PDF](marginal-repair.pdf) · [TeX source](marginal-repair.tex) · [BibTeX](CITATION.bib)
 
-This is a written proof; Lean verification is in progress.
+**Lean 4.35.0 verified the equality between marginal and whole-output rates**, including average errors and every sufficiently large input length. The formal proof constructs a finite protocol of local operations and classical communication with no outside entanglement. It does not formalize the separate catalytic corollary. See the [formal proof and replay instructions](FORMALIZATION.md) and [axiom audit](verification/axioms.txt). No hosted Palomar check has run.

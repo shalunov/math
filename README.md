@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Pinned Lean: 4.35.0-rc2](https://img.shields.io/badge/Lean-4.35.0--rc2-555.svg)](lean-toolchain)
 
-Standalone Lean proofs, one project per problem. Each formalized project has a readable statement (`Challenge.lean`), an independent proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
+Standalone Lean proofs, one project per problem. Projects packaged for Palomar have a statement (`Challenge.lean`), a proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
 
 ## What these proofs add
 
@@ -46,6 +46,10 @@ Given $n$ vertices and a list of allowed triples, count the groups of four verti
 A countable group acts by Borel transformations on a standard Borel space. Two points lie in the same orbit if some group element carries one to the other. Can we repeatedly merge finite clusters so that two points eventually share a cluster exactly when they lie in the same orbit? Every stage must be Borel, all clusters must stay finite, and no exceptional points may be discarded.
 
 [The answer is yes](borel-hyperfiniteness/) if the group has a nilpotent normal subgroup and a finitely generated nilpotent quotient. The normal subgroup can have infinite rank, and different transformations can take a point to the same place. This case of Weiss’s 1984 question includes two integer Heisenberg groups combined by a restricted wreath product, beyond both metabelian groups and groups of finite Hirsch length.
+
+### Correlated outputs cannot improve pure entanglement production
+
+Several laboratories share copies of an arbitrary mixed quantum state. They want to produce as many copies as possible of a pure entangled target using local operations and classical messages. Could they increase the yield by making each output look right on its own while allowing correlations between outputs? [No](marginal-entanglement-rates/): at the same asymptotic rate, they can make the entire output close to a product of independent target copies. The [Lean proof](marginal-entanglement-rates/lean/TreeStockProof.lean) builds that protocol without supplied entanglement; the paper’s separate catalytic corollary is not formalized here.
 
 ### Abstract rectangles: a 1974 question answered
 
@@ -93,6 +97,7 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 | Project | Original question / proof | Prior checking evidence |
 | --- | --- | --- |
 | [Signed tripartite entanglement](signed-tripartite-entanglement/) | [Bennett et al. (1999), signed exchange](https://arxiv.org/pdf/quant-ph/9908073v1#page=11) · [Acín, Vidal and Cirac](https://arxiv.org/abs/quant-ph/0202056) | [Passed full Palomar preflight](https://github.com/shalunov/math/actions/runs/49328439570); all-block-length obstruction |
+| [Marginal entanglement rates](marginal-entanglement-rates/) | [Ganardi, Kondra and Streltsov](https://arxiv.org/pdf/2305.03488v1#page=9) | [Local Lean replay and axiom audit](marginal-entanglement-rates/FORMALIZATION.md); main rate theorem, not the catalytic corollary |
 | [Tripartite entanglement](tripartite-entanglement/) | [Bennett et al. (1999)](https://arxiv.org/pdf/quant-ph/9908073v1#page=9) | Lean 4.35.0 and independent kernel replay; includes mixed assistance |
 | [Minkowski’s product conjecture](minkowski-product-linear-forms/) | [Remak (1923)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0017/LOG_0006.pdf) · [Ordentlich–Weiss–Klartag (2026)](https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/Minkowski_42_revised_0.pdf) | Lean 4.33.1 kernel replay of the three results before the module port |
 | [Steiner’s three spheres](steiner-three-spheres/) | [Research note and historical source](steiner-three-spheres/) | Lean 4.35.0; geometric classification and nonconstructibility |
@@ -112,8 +117,6 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 ## Research notes
 
 See each note for its verification status and related work.
-
-[Correlations and catalysts do not raise the yield of multipartite pure entanglement](marginal-entanglement-rates/): laboratories can produce just as many independent copies of a pure entangled state as they can produce individually accurate but correlated copies. The rates agree for any mixed starting state, and exactly returned catalysts do not improve either rate.
 
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
 
