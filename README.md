@@ -109,6 +109,8 @@ See each note for its verification status and related work.
 
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
 
+[Cube-root approximation and learning of monotone submodular functions](submodular-cube-root/): from random examples alone, an efficient learner predicts the values of most sets within a factor proportional to the cube root of the number of items. A lower bound shows that the exponent cannot improve, up to logarithms. This closes the polynomial-exponent gap in a question of Balcan and Harvey about learning functions with diminishing returns.
+
 [Broadcast rate approaching two, with unbounded linear cost over every field](index-coding-near-two/): a common broadcast can deliver one message to each receiver with a cost arbitrarily close to two message lengths, while any linear code can require arbitrarily many, regardless of its field or block size. At a cost of exactly two, linear codes always suffice.
 
 [Binary determinant intervals](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf): the same construction realizes every integer determinant in a range that approaches the Hadamard bound on a logarithmic scale. This part of the note is not included in the Lean verification.

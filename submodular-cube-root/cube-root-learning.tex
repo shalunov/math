@@ -1,0 +1,413 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in,headheight=14pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{RGB}{23,49,77}
+\definecolor{teal}{RGB}{0,100,105}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Cube-root approximation and learning of submodular functions},pdfauthor={},pdfsubject={Coverage and learning of submodular functions}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{navy}Coverage and learning of submodular functions}
+\rhead{\small\color{navy}Cube-root bounds}
+\lfoot{\small\color{navy}14 December 2026}
+\rfoot{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\sect}[2]{\par\vspace{3pt}\noindent{\Large\bfseries\color{navy}#1\quad #2}\par\vspace{3pt}}
+\newcommand{\topic}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\fontsize{22}{25}\selectfont\bfseries\color{navy}
+Cube-root approximation and learning\\
+of monotone submodular functions\par}
+\vspace{6pt}
+{\color{teal}\hrule height .85pt}
+\vspace{7pt}
+
+Let $V$ have $n\ge1$ elements. A weighted coverage function is
+$h(A)=\sum_{E\subseteq V}w_E\one_{\{A\cap E\ne\varnothing\}}$ with $w_E\ge0$.
+Assume that $f:2^V\to\R$ is monotone, $f(\varnothing)=0$, and
+$f(A)+f(B)\ge f(A\cup B)+f(A\cap B)$.
+
+\topic{Theorem 1}There exists one weighted coverage function $h$ satisfying
+\[
+          f(A)\le h(A)\le 9n^{1/3}f(A) \qquad (A\subseteq V).
+\]
+\topic{Theorem 2}Given exact values of $f$ on any finite sample of sets, one can compute in polynomial time a coverage function satisfying those inequalities on the sample with factor $81\lceil n^{1/3}\rceil$ instead. Consequently there is a polynomial-time PMAC learner under arbitrary distributions with approximation $121\lceil n^{1/3}\rceil$. The sample count is $O((n\log^2(2/\varepsilon)+\log(1/\eta))/\varepsilon)$ at error $\varepsilon$ and failure probability $\eta$. Run time is polynomial in $n$ and sample bit length for rational labels, and in $n$ and sample count for exact real arithmetic with comparisons.
+
+\topic{Theorem 3}Both exponents are optimal up to a logarithmic factor. Even for matroid ranks a factor $\Omega((n/\log n)^{1/3})$ is necessary for coverage, for any polynomial-bit pointwise sketch, and for learning from polynomially many examples. Constants for the last two statements may depend on the polynomial. All logarithms are natural.
+
+\topic{Context}Balcan and Harvey \cite[Thms.~8, 10 and \S8]{bh} asked for the PMAC factor between their $\widetilde\Omega(n^{1/3})$ and $O(\sqrt n)$ bounds and suggested the lower bound might grow as $\widetilde\Omega(\sqrt n)$. Theorem 2 rules out that possibility. For coverage, Devanur et al.\ \cite[Thm.~F.1]{ddsss} record $O(\sqrt n\log n)$ and $\Omega(n^{1/3}/\log^2 n)$. An $O(\sqrt n)$ upper bound also follows from \cite{ghim}: the square root of a nonnegative modular function is coverage, by integrating $1-e^{-t\sum_{i\in A} a_i}$ against a constant times $t^{-3/2}\,dt$ and sampling $i$ independently with probability $1-e^{-ta_i}$.
+
+\topic{Idea}If $p$ and $q$ are distributions on sets and $q$ is at least as likely to meet every test set, we must control how much larger the expected value under $p$ can be. Let sets from $q$ arrive over time. The loss of remaining value measures how much they overlap. Two uses of test-set domination, once on this loss and once on costly sets, give the cube-root bound. A small linear program recovers the quantities needed by the proof without access to the unknown function outside the sample.
+
+\topic{Unnormalized functions}For nonnegative monotone submodular $f$ with possibly positive $f(\varnothing)$, append a dummy element to every example. On sets $S$ not containing it define the target as $f(S)-f(\varnothing)$; upon adjoining it add back $f(\varnothing)$. This normalized extension is submodular, and its sampled labels need no adjustment. Use $n+1$ throughout and always include the dummy in predictions. The resulting hypothesis is coverage plus a nonnegative constant.
+
+\newpage
+\sect{1}{Hitting-set duality}
+
+By the finite-dimensional Farkas lemma it suffices to prove the following inequality for any two families of nonnegative real weights $(p_A)$ and $(q_B)$:
+\begin{align}
+\sum_{A:A\cap E\ne\varnothing}p_A
+ &\le\sum_{B:B\cap E\ne\varnothing}q_B\qquad \text{for every }E\subseteq V
+ \label{dom}\\
+ &\Longrightarrow\qquad
+ \sum_A p_A f(A)\le9 n^{1/3}\sum_B q_B f(B).
+ \label{dual}
+\end{align}
+Indeed, give the constraints $h(A)\ge f(A)$ multipliers $p_A$ and the constraints $h(B)\le9 n^{1/3} f(B)$ multipliers $q_B$. A certificate of infeasibility would satisfy \eqref{dom} and violate \eqref{dual}.
+
+If the right-hand cost is zero, singleton tests and subadditivity give zero on the left. Otherwise rescale both families so $\sum_B q_B f(B)=1$. They need not be probability distributions. Terms on zero-value sets may be ignored in costs, but we retain their weights in \eqref{dom}.
+\sect{2}{Residual gains and their dissipation}
+
+Start with $T_0=\varnothing$. For each $C\subseteq V$ run an independent Poisson clock of rate $q_C$, adjoining $C$ to $T$ whenever its clock rings. Subadditivity and the cost normalization give $\E f(T_t)\le t$. For a state $T$ write
+\[
+ f_T(B)=f(T\cup B)-f(T),\qquad \delta_i=f_T(\{i\}).
+\]
+Define the potential and its rate of decrease by
+\[
+ \Phi(T)=\sum_B q_B f_T(B),\qquad
+ D(T)=\sum_C q_C\big(\Phi(T)-\Phi(T\cup C)\big).
+\]
+Both are nonnegative by monotonicity and submodularity. The finite-state evolution gives $-\frac{d}{dt}\E\Phi(T_t)=\E D(T_t)$: over time $dt$ the probability of a single ring from clock $C$ is $q_C\,dt+O(dt^2)$ and the probability of multiple rings is $O(dt^2)$. Hence
+\begin{equation}
+          \int_0^\infty \E D(T_t)\,dt\le\Phi(\varnothing)=1.\label{dint}
+\end{equation}
+
+
+\topic{Why use time}If $A$ is expensive, it retains much of its value after a long run: $\E f_{T_t}(A)\ge f(A)-t$. On the other hand, a rate at which two incoming sets use the same elements measures the dissipation of $\Phi$. We will charge one part of the retained values to this dissipation and the rest to sets expensive on their current time scale.
+\newpage
+\sect{3}{Two uses of hitting-set domination}
+
+\topic{Time-dependent witness}For $t>0$ and fixed $T$, insert the members of each $A$ in a fixed order and take their successive gains for $f_T$, setting gains outside $A$ to zero. Multiply these gains by $t/f(A)$ when $f(A)\ge t$, and by zero otherwise. Denote the resulting numbers by $y_i^A$ and put $x_i=\sum_A p_A y_i^A$. Then
+\[
+0\le y_i^A\le\delta_i,\qquad
+\sum_{i\in B}y_i^A\le f_T(B)\le f(B),\qquad
+\sum_i y_i^A\le t .
+\]
+The middle estimate follows by omitting earlier elements outside $B$ and using diminishing returns.
+
+From now on quantities depending on $t,T$ in integrals are evaluated at $T=T_t$. For $0<t\le f(A)$, we have $\E f_{T_t}(A)\ge f(A)-t$. Integrating the witness gives
+\begin{equation}
+ \int_0^\infty \E\sum_i x_i\,\frac{dt}{t}
+ \ge \sum_{A:f(A)>0}p_A\int_0^{f(A)}\frac{f(A)-t}{f(A)}\,dt
+ =\frac12\sum_A p_A f(A).\label{mass}
+\end{equation}
+All sums and integrals involving these weights are nonnegative, so changes of order are valid.
+
+
+\topic{First use: dissipation}For fixed $B,C$ we have
+\[
+ f_T(B)-f_{T\cup C}(B)\ge f_T(B\cap C)\ge\max_{i\in B\cap C}\delta_i,
+\]
+by submodularity and monotonicity, with an empty maximum equal to zero. Apply \eqref{dom} to $E=\{i\in B:\delta_i>u\}$ and integrate over $u\ge0$. If $f(B)>0$, then
+\begin{align*}
+ \sum_C q_C\big(f_T(B)-f_{T\cup C}(B)\big)
+ &\ge \sum_A p_A \max_{i\in B\cap A}\delta_i\\
+ &\ge \frac1{f(B)}\sum_{i\in B}x_i\delta_i .
+\end{align*}
+Indeed the maximum times $f(B)$ dominates $\sum_{i\in B}y_i^A\delta_i$ since $y_i^A$ vanishes off $A$ and $\sum_{i\in B}y_i^A\le f(B)$. Multiply by $q_B$ and sum. We obtain
+\begin{equation}
+ D(T)\ge\sum_i x_i\delta_i L_i,\qquad
+      L_i=\sum_{B\ni i:\,f(B)>0}\frac{q_B}{f(B)} . \label{drift}
+\end{equation}
+The important point is that $L_i$ does not depend on state or time.
+
+
+\newpage
+\sect{4}{Summing across scales without a logarithm}
+
+\topic{Second use: expensive sets}Fix $\sigma>0$. Write
+\[
+ q_i(t)=\sum_{B\ni i:\,0<f(B)\le\sigma t}q_B,\quad
+ Q(t)=\sum_{B:f(B)>\sigma t}q_B,\quad
+ J=\{i:x_i>4\delta_i q_i(t)\}.
+\]
+Independently include each $i\in J$ in a random test $E$ with probability $\min(1,\delta_i/t)$ and include no other elements. For each $A$,
+\[
+ \Pr[A\cap E\ne\varnothing]\ge 1-\exp\Big(-\frac1t\sum_{i\in J}y_i^A\Big)
+   \ge\frac{1-e^{-1}}{t}\sum_{i\in J}y_i^A.
+\]
+Average \eqref{dom} over this test. Zero-value sets contain no element of $J$. A union bound for the cheap sets and the trivial estimate for the rest give
+\[
+ \frac{1-e^{-1}}{t}\sum_{i\in J}x_i
+  \le Q(t)+\frac1t\sum_{i\in J}\delta_i q_i(t)
+  \le Q(t)+\frac1{4t}\sum_{i\in J}x_i .
+\]
+
+
+Since $1-e^{-1}>5/8$, the preceding bound implies
+\begin{equation}
+ \int_0^\infty \E\sum_{i\in J}x_i\,\frac{dt}{t}
+ \le\frac83\int_0^\infty Q(t)\,dt
+ =\frac8{3\sigma}\sum_B q_B f(B)=\frac8{3\sigma} . \label{bad}
+\end{equation}
+For the complementary indices use $x_i\le4\delta_i q_i(t)$, which gives
+\[
+ \frac{x_i}{t}\ \le\
+ 2\sqrt{x_i\delta_i L_i}\,\sqrt{\frac{q_i(t)}{t^2 L_i}}\qquad(i\notin J,\ L_i>0).
+\]
+When $L_i=0$, $q_i(t)=0$, so there is no contribution from $i\notin J$. The second squared factor has a simple integral:
+\[
+  \int_0^\infty \frac{q_i(t)}{t^2}\,dt
+  =\sum_{B\ni i:\, f(B)>0} q_B\int_{f(B)/\sigma}^\infty\frac{dt}{t^2}
+  =\sigma L_i .
+\]
+The factor $L_i$ from the drift therefore cancels exactly. By Cauchy--Schwarz over time, the random state, and the elements, using \eqref{dint} and \eqref{drift},
+\[
+ \int_0^\infty \E\sum_{i\notin J}x_i\,\frac{dt}{t}
+ \le 2\left(\int_0^\infty \E D(T_t)\,dt\right)^{1/2}\sqrt{n\sigma}
+ \le 2\sqrt{n\sigma}.
+\]
+Combining this with \eqref{mass} and \eqref{bad} and taking $\sigma=2n^{-1/3}$ gives
+\[
+ \sum_A p_A f(A)\le4\sqrt{n\sigma}+\frac{16}{3\sigma}
+   = (4\sqrt{2}+8/3)\, n^{1/3}<9 n^{1/3}.
+\]
+This is \eqref{dual} in the normalized case, proving the theorem.\hfill$\square$
+
+\newpage
+\sect{5}{From a proof to a sample-fitting algorithm}
+
+Let $\mathcal S$ be a finite list of sets with their exact rational labels $f(A)$. We are promised consistency with a normalized monotone submodular function, but cannot query it. Remove elements in zero-labeled sets; they have zero singleton gain and hence zero gain everywhere. Keep only the remaining positive examples and their union. An empty list is trivial. Retain the original $n$ and put $k=\lceil n^{1/3}\rceil$.
+
+\topic{Task}Given nonnegative rational weights $p,q$ on $\mathcal S$ such that
+\[
+               \sum q_B f(B)=1,\qquad \sum p_A f(A)\ge78k,
+\]
+find in polynomial time a set $E$ violating \eqref{dom}. Arbitrary signed weighted hitting-set optimization is not needed. It will suffice to recover the inequalities used in the proof, without observing any residual values.
+
+For each $A$ take the unique power of two $t=t(A)$ with $2t\le f(A)<4t$. Use only these distinct $t$, and put $\mathcal A_t=\{A:t(A)=t\}$. Solve the following polynomial linear feasibility problem with nonnegative variables $\delta_{it},y_i^A,d_{BCt}$:
+\begin{align*}
+ &y_i^A=0\ (i\notin A),\quad y_i^A\le\delta_{it},\quad
+ f(A)/8\le\sum_i y_i^A\le t && (A\in\mathcal A_t),\\
+ &\sum_{i\in B}y_i^A\le f(B) && (A,B\in\mathcal S),\\
+ &d_{BCt}\ge\delta_{it} && (i\in B\cap C),\\
+ &\sum_t t\sum_{B,C}q_Bq_Cd_{BCt}\le 2 .
+\end{align*}
+Here $q_Bq_C$ are given coefficients, not products of variables.
+
+\topic{Feasibility}For each $t$, average the earlier singleton gains over the random state $T_s$ and over $s$ uniform in $[t/2,t]$. For $A\in\mathcal A_t$ average the greedy gains scaled by $t/f(A)$. Their expected sum is at least
+$t(f(A)-t)/f(A)\ge t/2>f(A)/8$. Take $d_{BCt}$ to be the average maximum singleton gain on $B\cap C$ (zero for an empty intersection). Since the intervals have disjoint interiors, the last constraint follows from \eqref{dint} and the singleton bound in Section 3.
+
+These averages need not be computed. Their existence suffices for the rational LP solver to recover a feasible witness of polynomial bit length.
+
+\newpage
+\sect{6}{Efficient separation and recovery}
+
+Set $x_{it}=\sum_{A\in\mathcal A_t}p_A y_i^A$, $\sigma=1/k$ and use $L_i,q_i(t),Q(t)$ as before. Examine these two kinds of tests:
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item For each $t,B$, try $\{i\in B:\delta_{it}>u\}$ at every distinct nonnegative threshold, including zero. If none violates \eqref{dom}, the calculation in Section 3, now restricted on the left of \eqref{dom} to $\mathcal A_t$, gives
+\[
+       \sum_{t,i}t\,x_{it}\delta_{it}L_i
+       \le \sum_{t,B,C}t\,q_Bq_Cd_{BCt}\le 2 .
+\]
+\item For each $t$ use independent inclusion as in Section 4, with $J_t=\{i:x_{it}>4\delta_{it}q_i(t)\}$. Compute the expected left side of \eqref{dom} minus its right side using products of miss probabilities. If positive, fix bits successively without decreasing this conditional expectation to obtain a violating set. Otherwise, by the same calculation as for \eqref{bad},
+\[
+    \sum_t\sum_{i\in J_t}x_{it}\le\frac83\sum_t tQ(t)\le\frac{16}{3\sigma}.
+\]
+\end{enumerate}
+The last inequality uses $\sum_{t<f(B)/\sigma}t\le2f(B)/\sigma$. Also
+$\sum_t q_i(t)/t\le2\sigma L_i$, by the other geometric tail. If both tests fail to find a violation, Cauchy--Schwarz gives
+\[
+ \sum_t\sum_{i\notin J_t}x_{it}
+ \le 2\sqrt{\sum_{t,i}t\,x_{it}\delta_{it}L_i}
+       \sqrt{\sum_{t,i:L_i>0}\frac{q_i(t)}{tL_i}}\le4\sqrt{n\sigma}.
+\]
+Hence $\sum_A p_A f(A)\le8\sum_{i,t}x_{it}\le8(4+16/3)k<78k$, a contradiction.
+
+\topic{Bit complexity}There are at most $|\mathcal S|$ scales of polynomial bit length. All tests are rational operations and comparisons, including the conditional hit probabilities. Products use at most $n$ factors per example. No Poisson clocks or transcendental arithmetic appear in the algorithm.
+
+\newpage
+\sect{7}{Recovering a coverage function}
+
+For completeness, separation returns actual weights, not just a certificate that a fit exists. Put $\alpha=78k$, $m=|\mathcal S|$, $a=\min_{A\in\mathcal S} f(A)>0$, $F=\sum_{A\in\mathcal S} f(A)$, and consider the impossible system
+\[
+ p,q\ge0,\qquad p\cdot f\ge\alpha,\qquad q\cdot f\le1,\qquad
+ p(\text{hit }E)\le q(\text{hit }E)\quad(E\subseteq V).
+\]
+Here $V$ is reduced to the union of the positive examples. Always include the test $E=V$, so all coordinates lie in $[0,1/a]$. Check the elementary constraints first; then $q\cdot f>0$ and dividing both vectors by this number allows Section 6 to return a violated test. The returned cut is an original inequality with coefficients in $\{0,\pm1\}$.
+
+Run the rational ellipsoid feasibility algorithm \cite{gls}, starting in a ball of radius $R=2m/a$ about zero. Keep the tests used and $V$, and call this family $\mathcal E$. After polynomially many iterations the system restricted to $\mathcal E$ cannot contain a Euclidean ball of radius $r$ specified below: each cut retains all solutions for this family, and the final enclosing ellipsoid has volume less than that of an $r$-ball.
+
+\topic{An explicit interior margin}If the sample had no fit with factor $\alpha+k$ using $\mathcal E$, Farkas gives weights $p,q$ satisfying all retained tests with $q\cdot f=1$, $p\cdot f>\alpha+k$. Mix these weights with
+$p'_A=b$, $q'_A=2b$, $b=1/(4F)$, giving the primed point weight $\lambda=1/200$. Every nonempty test has primed slack at least $b$. The mixture has coordinates at least $\lambda b$, test slack at least $\lambda b$, $q$-cost at most $1-\lambda/2$, and $p$-cost greater than $(1-\lambda)79k>78k+1/2$.
+Therefore the restricted region contains a ball of radius
+\[
+ r=\min\{\lambda b/(4m),\ \lambda/(4F)\},
+\]
+since the test normals have $\ell_1$ norm at most $2m$ and the cost normals have norm $F$. This contradicts the volume bound. As $\log(R/r)$ is polynomial in the input length, an ordinary polynomial-size LP on $\mathcal E$ recovers a fit with factor $79k$.
+
+
+\newpage
+\sect{8}{Input length and arbitrary real labels}
+
+Here is how to dispense with any dependence of the arithmetic-operation count on the label sizes. Let $m\ge1$ be the number of positive examples. Sort them by label and start a new group whenever successive labels have ratio greater than $1000m$. For a group with smallest label $L$, remove from all its sets the union $Y$ of the sets in earlier groups. Then $f(Y)\le L/1000$. Use labels
+\[
+          \ell_A=\lceil 1000 f(A)/L\rceil/1000
+\]
+on the reduced examples $A\setminus Y$. The largest ratio within a group is at most $(1000m)^m$, so binary search for these integers takes $O(m\log(2m))$ comparisons per example. Their bit lengths obey the same bound.
+
+On this group $u(S)=f(S)/L$ is an unknown normalized monotone submodular function satisfying
+\[
+            0.99\,\ell_A\le u(A\setminus Y)\le \ell_A.
+\]
+Indeed, removing $Y$ costs at most $L/1000$ and rounding costs at most another $L/1000$ in the original units. In particular each reduced example is nonempty. Repeated sets can be kept as separate indices.
+
+\topic{Robustness}Sections 5--7 apply with the rational labels $\ell$ in place of $f$, without requiring exact consistency. To check feasibility, run the Poisson argument on $u$; its $q$-cost is at most one. For scale $t$ and an example of label $\ell$ average greedy gains scaled by $t/\ell$. The expected sum is at least $t(0.99-t/\ell)\ge\ell/8$: for $z=\ell/t\in[2,4]$ we have $1/z+z/8\le3/4$. All upper bounds still hold since $u\le\ell$ on examples. The remaining calculations involve only the labels and LP constraints.
+
+\topic{Reassembly}Take each group fit supported on the union of its reduced sets, multiply its weights by $L$, and add. On a sample of value $v$, its own group contributes between $v$ and $79k(1.001)v$; later groups contribute nothing. Every atom of an earlier group hits some example of that group. Thus those groups together cost at most $79k(1.001)v/1000$, by summing over their examples. This proves $f\le h\le81k f$ on the sample, with zero labels fitted exactly. For rational input the bit cost is polynomial in $n,m$ and total label length. With exact real comparisons and arithmetic, only sorting, scaling and rounding by binary search involve the original labels; the LPs use polynomial-bit rationals.
+
+\newpage
+\sect{9}{From fitting to distribution-free learning}
+
+We first give a simpler polynomial sample bound, then sharpen it in Sections 10--11. In the PMAC model \cite{bh}, for every distribution on $2^V$, from independent examples $(A,f(A))$ we must output $g$ such that with probability at least $1-\eta$ over the sample,
+\[
+       \Pr_A[g(A)\le f(A)\le121k\,g(A)]\ge1-\varepsilon .
+\]
+Here $\varepsilon,\eta\in(0,1)$, and $A$ in the display is a fresh draw. We will simply output $g=h/(99k)$ for the fit of Section 8.
+
+\topic{Sparse witnesses}Every coverage $h$ has a coverage approximation $h'$ with at most $K=2000n^2$ atoms, satisfying
+$0.9h\le h'\le1.1h$ everywhere. This standard argument is included for clarity; compare \cite[\S4]{bdf}. Discard empty and zero-weight atoms, handling $h=0$ separately. For each remaining atom put
+\[
+       s_E=\frac{w_E}{\min_{i\in E}h(\{i\})},\qquad S=\sum_Es_E\le n.
+\]
+Indeed, charge $s_E$ to a minimizing $i$; each $i$ receives at most one in total. Draw $K$ atoms independently with probabilities $\pi_E=s_E/S$, each time assigning weight $w_E/(K\pi_E)$. For any $A$ with $h(A)>0$, the single-draw estimate before division by $K$, normalized by $h(A)$, has mean one and lies in $[0,n]$. The multiplicative Chernoff bound gives failure probability at most $2e^{-K/(300n)}$. Take a union bound over $2^n$ sets; zeros are automatic. Thus $h'$ exists but need not be computed.
+
+\topic{Generalization}Fix the target $f$. For coverage functions $v$ with at most $K$ atoms consider the error sets where
+$0.9 f(A)\le v(A)\le89.1k f(A)$ fails.
+There are at most $2^{nK}$ ordered supports. For each, the sign patterns of $2^{n+1}$ affine forms in $K$ weight variables, including equalities, number at most $(1+2^{n+2})^K$ by the hyperplane arrangement bound. Thus there are at most $2^{(2n+3)K}$ error sets. With $m\ge((2n+3)K+\log(1/\eta))/\varepsilon$ samples, a union bound shows with probability $1-\eta$ or more that every error set avoided by the sample has mass at most $\varepsilon$.
+
+Apply this to $v=h'$. The sample bounds hold by construction. Outside the error set, $(9/11)f\le h\le99k f$, so $g=h/(99k)$ has the claimed guarantee. The number of examples is independent of label precision. No randomness beyond sampling is needed.
+
+
+\newpage
+\sect{10}{A sharper bound on the example count}
+At fixed accuracy and confidence parameters, \emph{linear} sample size suffices. We use exponential minima as in Cohen's size estimates \cite{cohen}. The random variables below are solely for proving generalization. The learner still returns the deterministic fit from Section 8 divided by $99k$.
+
+Let $a$ be the least odd integer at least $1000\log(200/\varepsilon)$. For a fixed coverage $h$, assign each positive atom $E$ an independent exponential clock of rate $w_E$. Put $T_i$ equal to the earliest clock containing $i$, with empty minimum $+\infty$. Then $U(A)=\min_{i\in A} T_i$ has survival function $\exp(-u h(A))$ at finite $u\ge 0$. From $a$ independent copies set
+\[
+              v(A)=\frac{\log 2}{\operatorname{median}_{j\le a} U_j(A)} ,
+\]
+with value zero for infinite denominator. For fixed $A$,
+\[
+       \Pr[\,v(A)\notin[0.9h(A),1.1h(A)]\,]\le 2e^{-a/1000}\le\varepsilon/100.
+\]
+This is automatic for $h(A)=0$. Otherwise the two one-copy tail probabilities are $1-2^{-10/11}$ and $2^{-10/9}$, both below $0.47$; apply Hoeffding's inequality to the majority.
+
+\topic{Counting errors}For any array of positive or infinite $T_{ij}$, consider the error predicate $v(A)\notin [0.9f(A),89.1k f(A)]$. On $m'\ge n$ specified sets the number of possible error patterns is at most
+\[
+                (em'/n)^{2na}.
+\]
+Indeed each of the two tests on the median is a majority of tests comparing $\min_{i\in A} T_{ij}$ to a prescribed threshold depending on $A$. Each test class $\min_{i\in A} T_i < b(A)$ has VC dimension at most $n$: in a shattered list, each row must be singly selectable. A coordinate witnessing that singleton selection must occur in the row and see a strictly larger threshold there than in every other row containing it. These witnesses are distinct. The same proof works with weak inequality, hence also for complements. When $f(A)=0$ the lower failure is impossible and the upper one tests finiteness of the median. Apply the Sauer--Shelah bound to each of the $2a$ individual tests.
+
+\newpage
+\sect{11}{Generalization and sharp dependence on $n$}
+Suppose that a fit $h$ satisfies $f\le h\le81k f$ on the sample but $g=h/(99k)$ fails the required multiplicative guarantee on mass exceeding $\varepsilon$. The pointwise clock bound and Markov's inequality give a single array whose approximation to $h$ fails on at most $\varepsilon/10$ of both the sample and the population. For this array, the error predicate from Section 10 has empirical frequency at most $\varepsilon/10$ but true frequency greater than $0.9\varepsilon$. Indeed on successful approximations to $h$, any point with $0.9f\le v\le89.1k f$ satisfies $(9/11)f\le h\le99k f$.
+
+For $m\varepsilon\ge 20$ an independent second sample of size $m$ sees frequency at least $\varepsilon/2$ for that predicate with probability at least $1/2$, by the binomial Chernoff bound. Thus it suffices to bound twice the probability that \emph{some} predicate has the indicated low frequency on the first sample and high frequency on the second.
+
+Independently swap the two observations in each of the $m$ pairs with probability $1/2$; this preserves the joint law. Conditional on the original $2m$ observations, fix a pattern of $z$ total errors. For the event in question, $z\ge m\varepsilon/2$ and the first sample contains at most $z/5$ errors. Its mean under swapping is $z/2$. At most $z$ pairs are random contributors, so Hoeffding's inequality bounds the probability by $e^{-0.18z}$. Section 10 now bounds failure probability by
+\[
+      2(2em/n)^{2na}e^{-0.09m\varepsilon}.
+\]
+This is at most $\eta$ for
+\[
+ m\ge\frac{20}{\varepsilon}\big(2na\log(200ea/\varepsilon)+\log(2/\eta)\big),
+\]
+using $\log(m\varepsilon/(100na))\le m\varepsilon/(100na)$. This proves Theorem 2.
+
+\topic{Sample lower bound}For $0<\varepsilon\le1/8$, place mass $4\varepsilon/n$ on each singleton and the rest on the empty set. Take modular functions with independent fair zero-or-one weights. With at most $n/(16\varepsilon)$ samples each singleton is unobserved with probability at least $3/4$. The expected error mass on singletons alone is at least $1.5\varepsilon$ for any finite factor, and at most $4\varepsilon$. Therefore some target has error exceeding $\varepsilon$ with probability at least $1/6$. For $\eta<1/6$, a single rare singleton with mass $2\varepsilon$ similarly requires $\Omega(\log(1/\eta)/\varepsilon)$ examples, since failure is at least $(1-2\varepsilon)^m/2$ for one of its two labels.
+
+\newpage
+\sect{12}{Lower bound: an expander matroid}
+
+Here is a self-contained variant of the lossless-expander construction of Balcan and Harvey \cite[\S3]{bh}. We retune the set size as well as the allowed overlap. Fix an integer $D\ge5$. For sufficiently large $n$ let
+\[
+ M=n^D,\quad r=\lceil100D\log n\rceil,\quad
+ d=\left\lfloor(nr^2/256)^{1/3}\right\rfloor,\quad
+ L=\lceil4d/r\rceil.
+\]
+Thus $d/r=\Omega_D((n/\log n)^{1/3})$. There are $d$-sets $A_1,\ldots,A_M$ in $V$ such that for $U_I=\bigcup_{j\in I} A_j$,
+\[
+ \ell(I):=d|I|-|U_I|\le r|I|/2 \quad( |I|\le L+1).
+\]
+Indeed, choose independent uniform $d$-sets. Expose any $u\le L+1$ of them one element at a time without replacement within each set. Each draw has conditional probability of repeating a previous element at most
+$ud/(n-d)\le 6d^2/(nr)$. Taking $s=\lceil ru/2\rceil$, a union bound over $s$ specified repetitions bounds the failure probability by
+\[
+ \binom{du}{s}\left(\frac{6d^2}{nr}\right)^s
+ \le \left(\frac{12e d^3}{nr^2}\right)^s \le (1/4)^{ru/2}.
+\]
+Summing against at most $M^u$ choices per $u$ gives less than one.
+
+\topic{Independent labels}Designate any indices $J$ as low. Call $X$ independent if $|X|\le d$ and
+\[
+ |X\cap U_I|\le r|I|-\ell(I)
+       \qquad (I\subseteq J,\ |I|\le L).
+\]
+For fixed $X$ the slack $|U_I\setminus X|-(d-r)|I|$ is submodular in $I$. The empty set is independent, and the system is hereditary. If $X$ is independent of size $<d$, any tight constraint has $|I|<2d/r$. Thus the union of two tight constraints is admissible and tight by submodularity of slack. There is a largest tight index set $I_*$. Any element outside $X\cup U_{I_*}$ can be added, since all slacks are integers. A larger independent set $Y$ has $|Y\cap U_{I_*}|\le |X\cap U_{I_*}|$, so supplies such an element. This proves augmentation.
+
+The resulting matroid has rank exactly $r$ on each low set: each singleton index caps it at $r$, and every nonempty index constraint has bound at least $r$. For $j\notin J$, $A_j$ is independent: for nonempty $I$ in the constraints,
+\[
+ |A_j\cap U_I|=\ell(I\cup\{j\})-\ell(I)
+ \le r(|I|+1)/2-\ell(I)\le r|I|-\ell(I).
+\]
+
+\newpage
+\sect{13}{Consequences of the independent labels}
+
+For $M$ prescribed sets, Section 12 realizes all $2^M$ patterns of values $r$ and $d$ as restrictions of matroid ranks. A one-sided multiplicative approximation by a factor $<d/r$ distinguishes the pattern. This elementary fact gives three lower bounds.
+
+\topic{Learning}For any learner with a polynomial sample bound at fixed confidence and error, choose $D$ larger than its polynomial degree plus one. Use the uniform distribution on the $M$ sets and choose the pattern by independent fair bits. Even given the sample and the learner's random bits, every unobserved index is an independent fair bit. Each such index contributes error with probability at least $1/2$. The expected error is therefore at least $(1-o(1))/2$. Some target has error exceeding $1/4$ with probability at least $1/8$. No computational restriction is used.
+
+\topic{Sketches}Any deterministic description from which one recovers a pointwise approximation within that factor requires at least $M$ bits in the worst case. Again take $D$ above the degree of any proposed polynomial bound. Conversely, for targets with positive values in $[1,H]$, Theorem 1 and Section 9 give $O(n^2)$ coverage atoms attaining factor $O(n^{1/3})$. Round their weights down to a grid of mesh $1/(10K)$, losing at most $1/10$ and preserving zeros. Scaling gives a one-sided sketch of $O(n^2(n+\log H))$ bits; this is an existence statement.
+
+\topic{Coverage}For unrestricted real weights take $D=5$. If each of these ranks $f$ were approximable as $f\le h\le(d/(2r))f$, the sparse witnesses of Section 9 would have values at most $0.55d$ for a low index and at least $0.9d$ for a high index. Threshold at $0.7d$. By the same sign-pattern bound these $K$-atom witnesses realize at most $2^{O(n^3)}$ patterns, fewer than $2^M$. Thus some rank needs factor $\Omega((n/\log n)^{1/3})$ even with no support bound. This proves Theorem 3.\hfill$\square$
+
+\topic{What is left}Our upper and lower bounds differ by $O((\log n)^{1/3})$. The argument for polynomial-time learning uses exact labels on random examples. It does not construct a coverage approximation on the whole cube from a value oracle, or require the examples to identify the target uniquely.
+
+\newpage
+\sect{14}{A symmetric lower bound}
+
+A hypergraph cut function assigns each $A$ the total nonnegative weight of edges meeting both $A$ and $V\setminus A$. The same example yields a lower bound $\Omega((n/\log n)^{1/3})$ for approximating symmetric submodular functions by these cuts. Compare the $\Omega(n^{1/3}/\log^2 n)$ lower bound of Beideman et al.\ \cite[Thm.~3]{bccx}.
+
+Add $d$ free elements to each matroid in Section 12 and truncate to rank $d$: a set is independent if its old part was independent and its total size is at most $d$. Write $\rho$ for the new rank and $W$ for the enlarged ground set. Then
+\[
+       F(A)=\rho(A)+\rho(W\setminus A)-d
+\]
+is normalized, symmetric, nonnegative and submodular. On each old subset it equals its original rank, since the complement contains the $d$ free elements. The ground set has size $n+d\le2n$; extra loops allow any sufficiently large size by starting at half the desired size.
+
+For a hypergraph cut function $h$ on $N$ elements, the sampling argument of Section 9 still works. Ignore edges of size below two or weight zero. Use
+$s_E=w_E/\min_{A\text{ splitting }E}h(A)$. The sum of sensitivities is at most $N-1$ by induction. Split at a minimum-weight nontrivial cut: crossing edges contribute exactly one in total when the minimum is positive, and none otherwise. Each remaining edge has sensitivity no larger than in the hypergraph restricted to its own side, because any cut splitting it also splits it on that side. Induct on both sides. Thus Section 13's sign-pattern argument applies without change.
+
+This is a lower bound only. The monotone upper bound cannot be transferred just by subtracting approximations to form a symmetric difference of ranks.
+
+{\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{7}
+\setlength{\itemsep}{1pt}
+\bibitem{bh} M.-F. Balcan and N. J. A. Harvey.
+\href{https://www.cs.cmu.edu/~ninamf/papers/learning-submodular-sicomp.pdf\#page=39}{Submodular functions: Learnability, structure, and optimization}.
+SIAM J. Comput. 47 (2018), 703--754; \href{https://arxiv.org/abs/1008.2159}{arXiv:1008.2159}.
+\bibitem{bccx} C. Beideman, K. Chandrasekaran, C. Chekuri and C. Xu.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2022.6}{Approximate representation of symmetric submodular functions via hypergraph cut functions}. FSTTCS, 2022.
+\bibitem{ddsss} N. R. Devanur, S. Dughmi, R. Schwartz, A. Sharma and M. Singh.
+\href{https://arxiv.org/pdf/1304.4948\#page=15}{On the approximation of submodular functions}. arXiv:1304.4948, 2013, Appendix F.
+\bibitem{ghim} M. X. Goemans, N. J. A. Harvey, S. Iwata and V. S. Mirrokni.
+\href{https://math.mit.edu/~goemans/PAPERS/approx-subm.pdf}{Approximating submodular functions everywhere}. SODA, 2009.
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver.
+\emph{Geometric Algorithms and Combinatorial Optimization}. Springer, 1988, Chapters 2--4.
+\bibitem{cohen} E. Cohen.
+\href{https://doi.org/10.1006/jcss.1997.1534}{Size-estimation framework with applications to transitive closure and reachability}. J. Comput. Syst. Sci. 55 (1997), 441--453.
+\bibitem{bdf} A. Badanidiyuru, S. Dobzinski, H. Fu, R. Kleinberg, N. Nisan and T. Roughgarden.
+\href{https://theory.stanford.edu/~tim/papers/approxxos.pdf\#page=9}{Sketching valuation functions}. SODA, 2012.
+\end{thebibliography}}
+\end{document}
