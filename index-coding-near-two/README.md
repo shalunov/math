@@ -8,4 +8,4 @@ The proof uses [Bukh and Cox’s fractional Haemers bounds](https://arxiv.org/ab
 
 [PDF](broadcast-near-two.pdf) · [TeX source](broadcast-near-two.tex) · [BibTeX](CITATION.bib)
 
-This is a written proof; Lean verification is in progress.
+[Lean statements](Challenge.lean) · [Proofs](Solution.lean) · [Verification notes](FORMALIZATION.md)
