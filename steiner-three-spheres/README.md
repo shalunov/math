@@ -1,5 +1,7 @@
 # Steiner’s three spheres in a tetrahedron: counting and constructibility
 
+> **Correction in progress:** The contact equation and the worked example with one touching pair on page 5 contain an arithmetic error. Do not use that example as printed. The general counting theorem does not rely on the example and has been checked in Lean.
+
 [Preprint](Steiner-three-spheres-in-a-tetrahedron.pdf) · [LaTeX source](Steiner-three-spheres-in-a-tetrahedron.tex) · [Arithmetic certificate](Steiner-three-spheres-in-a-tetrahedron.py)
 
 Can every tetrahedron contain three mutually tangent balls, each touching three faces? **Yes if a fourth face contact is allowed; no if exactly three are required.** [Steiner stated the problem in 1826](https://api.pageplace.de/preview/DT0400.9783111506609_A19623856/preview-9783111506609_A19623856.pdf#page=50), §IV no. 19.
@@ -8,7 +10,7 @@ At each vertex place a test ball touching the three incident faces and the insph
 
 If two test balls touch or overlap, one solution can be constructed with square roots. When all are disjoint, even rational tetrahedra can have four solutions and none expressible by radicals.
 
-This is an AI-developed preprint, not yet a Lean formalization. The result is about three balls; it makes no claim of historical priority.
+This AI-developed preprint contains results beyond the counting theorem that have not yet been checked in Lean. The result is about three balls; it makes no claim of historical priority.
 
 ## Reproduce
 
