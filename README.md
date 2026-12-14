@@ -103,6 +103,8 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 See each note for its verification status and related work.
 
+[Borel hyperfiniteness for nilpotent extensions](borel-hyperfiniteness/): a countable group action partitions a space into orbits. For groups with a nilpotent normal subgroup and a finitely generated nilpotent quotient, these orbits can be built up from finite Borel equivalence classes, even when points have stabilizers. This proves a case of Weiss’s question that includes the restricted wreath product of two integer Heisenberg groups.
+
 [Infinitely many independent resources for reversible tripartite entanglement](signed-tripartite-entanglement/): Bell pairs suffice for reversible pure-state entanglement between two laboratories. For three, no finite list can play that role, even if an exchange can borrow resources that it later returns. This answers the signed-rate question posed by Bennett and coauthors in 1999.
 
 [Correlations and catalysts do not raise the yield of multipartite pure entanglement](marginal-entanglement-rates/): laboratories can produce just as many independent copies of a pure entangled state as they can produce individually accurate but correlated copies. The rates agree for any mixed starting state, and exactly returned catalysts do not improve either rate.
