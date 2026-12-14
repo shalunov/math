@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Pinned Lean: 4.35.0-rc2](https://img.shields.io/badge/Lean-4.35.0--rc2-555.svg)](lean-toolchain)
 
-Standalone Lean proofs, one project per problem. Each project has a readable statement (`Challenge.lean`), an independent proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
+Standalone Lean proofs, one project per problem. Each formalized project has a readable statement (`Challenge.lean`), an independent proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
 
 ## What these proofs add
 
@@ -79,6 +79,8 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 **Registry status:** The badge gives the Lean version, not a verification result. Local checks, [registry preflight runs](https://github.com/shalunov/math/actions/workflows/proof-preflight.yml), and Palomar registration are distinct.
 
 ## Research notes
+
+[The inradius of the cut polytope](cut-polytope-inradius/): two conjectures from 1992 answered. Triangle inequalities are exactly the nearest facets, and a cubic-time arithmetic algorithm finds a cut meeting the sharp bound for signed weights.
 
 [A uniformly 2-rectifiable obstruction to Hilbert dimension reduction](hilbert-flat-disks/): every ball contains a flat disk of comparable size, but the whole set cannot be embedded with bounded distortion in any finite-dimensional space. The preprint includes the full written proof.
 
