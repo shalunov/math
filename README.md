@@ -80,6 +80,8 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 ## Research notes
 
+[A uniformly 2-rectifiable obstruction to Hilbert dimension reduction](hilbert-flat-disks/): every ball contains a flat disk of comparable size, but the whole set cannot be embedded with bounded distortion in any finite-dimensional space. The preprint includes the full written proof.
+
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): an independent written proof, its development timeline, and a comparison with Cao, Qi and Wang’s parallel work. This is not a standalone Lean package.
 
 ## Reproduce
