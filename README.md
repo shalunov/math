@@ -88,6 +88,8 @@ See each note for its verification status and related work.
 
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
 
+[Binary determinants and positive discrepancy](binary-determinants-and-positive-discrepancy/): an exact criterion for when a family of equal-sized sets can defeat every red–blue split, answering a growth question from 1987 with the sharp leading constant. The same construction realizes every integer determinant in an interval that reaches the Hadamard bound on a logarithmic scale.
+
 [The inradius of the cut polytope](cut-polytope-inradius/): two conjectures from 1992 answered. Triangle inequalities are exactly the nearest facets, and a cubic-time arithmetic algorithm finds a cut meeting the sharp bound for signed weights.
 
 [A uniformly 2-rectifiable obstruction to Hilbert dimension reduction](hilbert-flat-disks/): every ball contains a flat disk of comparable size, but the whole set cannot be embedded with bounded distortion in any finite-dimensional space. The preprint includes the full written proof.
