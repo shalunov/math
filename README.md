@@ -80,11 +80,15 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 ## Research notes
 
+Ordered by the significance of the mathematical result; see each note for its verification status and independent overlap.
+
+[Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
+
 [The inradius of the cut polytope](cut-polytope-inradius/): two conjectures from 1992 answered. Triangle inequalities are exactly the nearest facets, and a cubic-time arithmetic algorithm finds a cut meeting the sharp bound for signed weights.
 
 [A uniformly 2-rectifiable obstruction to Hilbert dimension reduction](hilbert-flat-disks/): every ball contains a flat disk of comparable size, but the whole set cannot be embedded with bounded distortion in any finite-dimensional space. The preprint includes the full written proof.
 
-[Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): an independent written proof, its development timeline, and a comparison with Cao, Qi and Wang’s parallel work. This is not a standalone Lean package.
+[Steiner’s three spheres in a tetrahedron](steiner-three-spheres/): the exact number of mutually tangent triples, with or without a permitted fourth face contact, and rational examples where none of the four solutions can be constructed by radicals. The question goes back to 1826.
 
 ## Reproduce
 

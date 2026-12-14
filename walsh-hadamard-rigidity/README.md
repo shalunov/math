@@ -2,15 +2,23 @@
 
 An independent argument developed in this project with AI assistance. It uses OpenAI’s published finite-Fourier tensor-price theorem as an input. The parallel work below proves the same communication separation; this note makes no claim of priority or of a stronger separation.
 
+## Significance
+
+This resolves the inner-product question singled out in [*Limits of Preprocessing* (CCC 2020)](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2020.17). Even if two parties can preprocess their inputs arbitrarily, a constant-depth Boolean circuit of quasipolynomial size cannot compute inner product from their local outputs. Equivalently, inner product is outside the communication polynomial hierarchy. This is a complexity-class separation, not just a better numerical rigidity bound. It concerns communication complexity, not the usual computational polynomial hierarchy.
+
 ## Development timeline (UTC)
 
 | UTC | Event |
 | --- | --- |
-| 2026-12-13 22:57:10 | Our written draft was saved privately. |
-| 2026-12-13 23:21:47 | Our first Lean archive was saved privately. |
+| 2026-12-13 22:28:35 | Earliest surviving private written checkpoint already states and derives the inner-product separation. |
+| 2026-12-13 22:57:07 | Expanded private written proof saved, including the numerical bounds and transfer argument. |
+| 2026-12-13 23:21:11 | Lean 4.33.1 checked the full inner-product separation from the explicit OpenAI spectral-plane hypothesis. The result file and checker log were complete by this time. |
+| 2026-12-13 23:21:47 | The private Lean proof archive was saved. |
 | 2026-12-14 01:37:56 | GitHub records the creation of [Cao, Qi and Wang’s repository](https://github.com/Gunale0926/walsh-rigidity-lean). |
+| 2026-12-14 10:31:51 | A fresh Lean 4.35.0 kernel replay checked both the Walsh rigidity and communication-hierarchy transfer, with the spectral-plane hypothesis still explicit. |
+| 2026-12-14 10:34:17 | This independent written argument and timeline were [posted on GitHub](https://github.com/shalunov/math/commit/99712b0c7012b52e61cb7e6d16cbbdcbe29bc5ec). |
 
-The saved Lean archive predates that GitHub repository’s creation by 2 hours, 16 minutes and 9 seconds (timestamps shown to the second). Neither of our earlier saves was public. The repository creation time does not establish when their proof was completed, when their manuscript first circulated, or who was first. The Git history dates this public note.
+The internal milestones are dated by saved artifacts and checker logs, not public events. The original Lean check was complete about 2 hours and 17 minutes before their repository’s recorded creation. These records establish the order of the artifacts, not when their proof was conceived or first circulated, and not public priority.
 
 ## Parallel work and verification status
 
