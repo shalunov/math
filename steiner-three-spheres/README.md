@@ -1,6 +1,6 @@
 # Steiner’s three spheres in a tetrahedron: counting and constructibility
 
-> **Correction in progress:** The contact equation and the worked example with one touching pair on page 5 contain an arithmetic error. Do not use that example as printed. The general counting theorem does not rely on the example and has been checked in Lean.
+> **Revision, December 14, 2026:** Page 5 now gives the corrected contact equation and examples with one and two touching pairs. The counting theorem and the separate arithmetic example are unchanged. If you downloaded the original PDF, use the revised file below.
 
 [Preprint](Steiner-three-spheres-in-a-tetrahedron.pdf) · [LaTeX source](Steiner-three-spheres-in-a-tetrahedron.tex) · [Arithmetic certificate](Steiner-three-spheres-in-a-tetrahedron.py)
 
