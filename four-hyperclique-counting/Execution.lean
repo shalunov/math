@@ -260,7 +260,7 @@ lemma key_lt (w : Fin d → ℕ) {i j : Fin d} (h : w i < w j) :
   have e := Nat.mul_le_mul_right d h
   rw [Nat.succ_mul] at e
   unfold key
-  omega
+  exact Nat.lt_of_lt_of_le (Nat.add_lt_add_left i.isLt _) (Nat.le_trans e (Nat.le_add_right _ _))
 
 lemma key_inj (w : Fin d → ℕ) : Function.Injective (key w) := by
   intro i j h
@@ -378,11 +378,11 @@ lemma counts_val (w : Fin d → ℕ) (i : Fin d) :
 
 lemma reorder_val (w : Fin d → ℕ) (k : Fin d) :
     (reorder (counts (keys w).val).val).val k = Sort.select w k := by
-  simp only [reorder,Run.tab,fold,fetch,Sort.select]
+  change (∑ i, if (counts (keys w).val).val i = k.val then i.val else 0) =
+    ∑ i, if Sort.pos w i = k then i.val else 0
   refine Finset.sum_congr rfl ?_
   intro i _
-  have h := counts_val w i
-  simp only [h,Fin.val_inj]
+  exact ite_cond_congr ((congrArg (· = k.val) (counts_val w i)).trans (propext Fin.val_inj))
 
 /-- Compute both directions of the sorting permutation. -/
 def order (w : Fin d → ℕ) : Run (Fin d ≃ Fin d) :=
