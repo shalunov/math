@@ -103,7 +103,13 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 See each note for its verification status and related work.
 
+[Infinitely many independent resources for reversible tripartite entanglement](signed-tripartite-entanglement/): Bell pairs suffice for reversible pure-state entanglement between two laboratories. For three, no finite list can play that role, even if an exchange can borrow resources that it later returns. This answers the signed-rate question posed by Bennett and coauthors in 1999.
+
+[Correlations and catalysts do not raise the yield of multipartite pure entanglement](marginal-entanglement-rates/): laboratories can produce just as many independent copies of a pure entangled state as they can produce individually accurate but correlated copies. The rates agree for any mixed starting state, and exactly returned catalysts do not improve either rate.
+
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
+
+[Broadcast rate approaching two, with unbounded linear cost over every field](index-coding-near-two/): a common broadcast can deliver one message to each receiver with a cost arbitrarily close to two message lengths, while any linear code can require arbitrarily many, regardless of its field or block size. At a cost of exactly two, linear codes always suffice.
 
 [Binary determinant intervals](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf): the same construction realizes every integer determinant in a range that approaches the Hadamard bound on a logarithmic scale. This part of the note is not included in the Lean verification.
 

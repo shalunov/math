@@ -1,0 +1,435 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdftitle={Correlations and catalysts do not raise the yield of multipartite pure entanglement},
+ pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Correlations and catalysts do not raise the yield\\[3pt]
+of multipartite pure entanglement\par}
+\vspace{8pt}
+December 14, 2026
+\end{center}
+
+\begin{abstract}
+Suppose several laboratories can manufacture many systems, each
+individually close to the same pure entangled state. Can they manufacture
+equally many independent copies instead? We prove that the optimal rates
+coincide for every mixed input and every multipartite pure target,
+answering a question of Ganardi, Kondra and Streltsov. By a theorem of
+Ao, Philip and Streltsov, neither rate increases even if the laboratories
+can borrow arbitrarily large catalysts and return them exactly in
+marginal. The key is a repair protocol: arbitrary correlated errors of
+vanishing average density can be removed with sublinear quantum
+communication, which the laboratories can supply themselves. We also
+identify the error--dimension scale for approximate catalyst return.
+\end{abstract}
+
+\section{Statement}
+
+Fix a finite number of laboratories, with finite-dimensional systems.
+Allowed operations are local quantum operations and classical
+communication (LOCC). For density operators write
+$d(\rho,\sigma)=\tfrac12\norm{\rho-\sigma}_1$. Let $R(\rho\to\psi)$ be
+the supremum of achievable output copies per input copy, starting from
+$\rho^{\otimes n}$ and requiring the joint output on $m$ systems to
+approach $\psi^{\otimes m}$ in trace distance. In $R_m$ (the subscript
+stands for marginal) only the maximum of the $m$ individual errors must
+vanish. A rate $r$ is achievable if for every $\epsilon,\delta>0$
+some $n,m$ give error below $\epsilon$ and $m/n>r-\delta$. Equivalently
+here one may use sequences of increasing lengths; we explain the
+all-length version below. A subscript $c$ allows a finite-dimensional
+state initially independent of the input, whose entire reduced state
+is returned exactly, possibly correlated with the output. Its dimension
+need not be bounded as a function of block length.
+
+\begin{theorem}\label{thm:main}
+For every source state $\rho$ and every pure state $\psi$,
+\[
+       R(\rho\to\psi)=R_m(\rho\to\psi)
+       =R_c(\rho\to\psi)=R_{mc}(\rho\to\psi).
+\]
+Even vanishing \emph{average} marginal error suffices.
+\end{theorem}
+
+The first equality resolves the multipartite question asked
+in~\cite{GKS}, following Proposition~6 in the 2023 preprint and
+Proposition~4 in the 2024 revision. They proved the bipartite case and
+discussed a network of singlets. The last two equalities are the
+specialization of~\cite[Corollary~2]{APS} to LOCC. The new point is to
+upgrade the marginal output to a product without losing rate, even when
+some laboratories are disentangled in the target and the input is mixed.
+Averaging over a public random permutation makes all marginal errors at
+most the original mean by convexity.
+
+\section{Repairing correlated errors}
+
+\begin{lemma}[Sparse repair]\label{lem:repair}
+On $m$ sites let $P_i$ be specified rank-one target projectors, not
+necessarily identical, each shared among the laboratories with local
+dimensions bounded by a fixed constant. Put $Q_i=I-P_i$ and
+$\epsilon=m^{-1}\sum_i\Tr(Q_i\omega)$ for an arbitrary joint state
+$\omega$. Given an upper bound $\epsilon$ tending to zero, a
+trace-preserving protocol produces a joint state of fidelity
+$\Tr((\bigotimes_i P_i)\,\omega_{\rm out})=1-o(1)$ using at most
+\[
+          O\bigl(m\sqrt{\epsilon}\,(1+\log(1/\epsilon))^2\bigr)
+\]
+transmitted qubits on every branch. No independence or prescribed speed
+of convergence is needed.
+\end{lemma}
+
+\begin{proof}
+Schmitt and Sutter~\cite[Section~3]{SS} use Grover search on short
+lists to find sparse projection errors in a bipartite i.i.d.\ problem.
+Here we use an exact single-mark search, verified replacements and a
+sequence of random partitions to handle arbitrary correlations.
+We never measure the whole error pattern.
+
+\paragraph{One block.}
+Consider up to $L$ sites and let $q=\lceil\pi\sqrt L/4\rceil$,
+$\theta=\pi/(4q+2)$. A referee prepares the address state
+\[
+   \ket{u}=\sin\theta\sum_{i=1}^L\ket{i}
+        +\sqrt{1-L\sin^2\theta}\,\ket{\bot}.
+\]
+It is well-defined since $\sin\theta\le\theta\le L^{-1/2}$.
+The controlled oracle acts as $I-2Q_i$ at address $i$, and as the
+identity on dummy and unused addresses. Apply $q$ iterations of the
+oracle followed by $2\proj{u}-I$ on the address. In a joint eigenspace
+with exactly one defect the amplitude of its address becomes
+$\sin((2q+1)\theta)=1$: these are the usual two-dimensional Grover
+rotations~\cite{BHMT}. Measure the address. On a real site verify it
+by measuring $\{P_i,Q_i\}$. Only on outcome $Q_i$ discard that site and
+prepare its target in its place. Record the address and the verification
+outcome; on a dummy, unused or unmarked address record a miss and do
+nothing further. More than one mark causes no false replacement.
+
+For clarity, the oracle does not assume free access to remote data.
+Use $\lceil\log_2(L+1)\rceil$ address qubits. By computational-basis
+controlled XOR into zero registers the referee creates coherent address
+labels for the other laboratories, sends them, and each laboratory
+conditionally swaps its selected register into a blank port. This
+copies basis labels, not an unknown quantum state into independent copies.
+The ports, padded to constant dimension, travel to the referee for the
+controlled reflection and back. Reverse the swaps, return the address
+labels and undo the XORs. This realizes the oracle exactly, at a cost
+$O(\log(2L))$ qubits per query. Verification and re-preparation at a
+classically known address cost $O(1)$ qubits, by gathering and returning
+the site. Total communication per block is $O(\sqrt L\log(2L))$.
+
+\paragraph{Why classical counting applies.}
+The commuting projectors give orthogonal syndrome spaces indexed by the
+set $S$ of defective sites. Search and verification preserve each such
+space up to a scalar, until a verified site is reset. For a fixed history
+of partitions, addresses and verification outcomes, let $B$ be the set
+of resets. Every contributing input syndrome has $B\subseteq S$ and
+goes to syndrome $S\setminus B$; distinct such $S$ give distinct output
+syndromes. This holds for every Kraus operator of a reset, or by
+retaining the discarded register in an environment. Consequently
+off-diagonal blocks between different input syndromes do not contribute
+to final syndrome probabilities. We can analyze the classical initial
+distribution $\Pr(S)=\Tr((\prod_{i\in S}Q_i\prod_{i\notin S}P_i)\omega)$,
+whose expected size is at most $m\epsilon$.
+
+\paragraph{The schedule.}
+If $\epsilon=0$ there is nothing to repair. For sufficiently small
+$\epsilon>0$ set
+\[
+ a=1+\log(1/\epsilon),\quad
+ k_j=m\epsilon a\,2^{-j},\quad
+ L_j=\left\lfloor\frac{m}{a(j+1)^2 k_j}\right\rfloor.
+\]
+For $j=0,1,\ldots$ while $k_j\ge1$, randomly permute the sites afresh
+and partition into blocks of size $L_j$ with a possible short last block.
+Run the one-block protocol in every block. Here $1\le L_j\le m$
+since $2^j/(j+1)^2$ is bounded away from zero. The thresholds $k_j$ are
+for analysis only. Initially more than $k_0$ defects occur with
+probability at most $1/a$. Given at most $k_j$ defects, each survivor
+had another defect in its block. For $m\ge2$ its survival probability
+is at most $(k_j-1)(L_j-1)/(m-1)\le 2k_jL_j/m$. Hence by Markov the
+probability of exceeding $k_{j+1}$ is at most $4/(a(j+1)^2)$.
+For $m=1$ no round is necessary when $\epsilon$ is small. A union bound
+now gives final infidelity at most
+$(1+4\sum_{j\ge0}(j+1)^{-2})/a$, because the last threshold is less
+than one. This estimate includes every failure: no conditioning on
+a successful run or postselection is used.
+
+There are at most $2m/L_j$ blocks in round $j$. As the floor loses at
+most a factor two,
+\[
+ \sum_j O\left(\frac{m\log(2L_j)}{\sqrt{L_j}}\right)
+  \le O\left(m\sqrt\epsilon\, a
+       \sum_{j\ge0}(j+1)2^{-j/2}(a+j)\right)
+  =O(m\sqrt\epsilon\,a^2).
+\]
+This is $o(m)$ for arbitrarily slow $\epsilon\to0$. Trace distance from
+a pure state is at most the square root of its infidelity.
+\end{proof}
+
+\section{Supplying the communication from the source}
+
+Decompose the pure target into tensor factors on disjoint sets of
+laboratories, splitting recursively across any product cut. A singleton
+factor can be prepared locally. Each remaining factor is a genuinely
+entangled pure state: it does not factor across any nontrivial cut
+of its own laboratories.
+
+\begin{lemma}[Uniform bootstrap]\label{lem:seed}
+For each genuinely entangled factor there is a spanning tree of its
+laboratories and constants $\delta_0,c>0$ such that from $N$ independent
+copies of any fixed state within $\delta_0$ of the factor one can obtain
+$\lfloor cN\rfloor$ Bell pairs on every tree edge by LOCC, with joint
+trace error tending uniformly to zero.
+\end{lemma}
+
+\begin{proof}
+This is a robust form of multipartite entanglement gambling~\cite{TS}.
+Here is a direct proof. Connect two parties when some choice of product
+covectors on the other parties leaves a two-party vector of Schmidt
+rank at least two. Write $f(x_1,\ldots,x_k)$ for the multilinear
+contraction of the state with local covectors. If no edge crosses a cut
+$U,V$, every two-variable slice across the cut has rank at most one.
+Choose a product neighborhood of a point $z$ on which $f$ never vanishes.
+The ratio obtained by replacing one coordinate in $U$ is independent
+of each coordinate in $V$, by the vanishing $2\times2$ minors of the
+slice. Telescoping such ratios gives
+\[
+ f(x_U,x_V)\,f(z)=f(x_U,z_V)\,f(z_U,x_V)
+\]
+on that neighborhood, and hence identically by polynomial identity.
+This would factor the original state. Thus the graph is connected.
+
+Choose a spanning tree. On each edge, project the other parties as
+above, retain two Schmidt terms and locally equalize them by filtering.
+The successful operation $\mathcal F$ is trace-nonincreasing and sends
+the ideal state to $p\Phi_2$, $p>0$, with $\Phi_2$ a Bell pair.
+For any input at trace distance $\delta$, its success probability $p'$
+is at least $p-\delta$ and the conditional output is within
+$2\delta/(p-\delta)$ of $\Phi_2$, by trace-norm contraction including
+a failure flag. Finitely many edges allow a common $\delta_0>0$ so that
+$p'\ge p/2$ and the conditional Bell fidelity is at least $0.95$.
+
+On disjoint fixed fractions of the $N$ copies try the respective filters
+independently. From $N_e$ trials keep the first $\lfloor pN_e/4\rfloor$
+successes. On a shortfall, output fixed dummy registers; the probability
+of this branch tends uniformly to zero by the binomial tail bound.
+Conditioned on enough successes the kept states are i.i.d. Twirl to
+Bell-diagonal form, then if necessary degrade to isotropic fidelity
+$0.95$ by mixing locally with white noise. The channel may depend on
+the known input state; the rate and error bound do not. One-way hashing
+has positive rate because the Bell distribution has entropy at most
+$h_2(0.05)+0.05\log_2 3<1$~\cite{BDSW}. Take any common positive
+rate below these finitely many yields. Summing the trace errors proves
+the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Consider a positive finite marginally achievable rate. By repetition and
+discarding extra outputs, take increasing blocks of $n$ inputs and
+$m=\Theta(n)$ outputs with vanishing marginal errors. For a fully
+product target both rates are infinite. Otherwise a \emph{fixed finite}
+source block already gives one marginal good enough for
+Lemma~\ref{lem:seed}, simultaneously for the finitely many entangled
+factors. Repeating that block independently, and using disjoint runs for
+different factors, supplies Bell pairs at fixed positive rates.
+
+Apply Lemma~\ref{lem:repair} within each factor, with the other factors
+untouched. Its marginal defect is at most the original trace error.
+All quantum transmissions can be teleported along the corresponding
+trees. If their total worst-case cost in Bell pairs is $b_n=o(n)$,
+$O(b_n+\sqrt n)$ extra source copies suffice, including room for
+rounding and an increasing distillation block size. Imperfect Bell
+supply changes the joint trace distance by $o(1)$ by contractivity.
+The commuting projections onto the repaired factor products have
+joint failure probability at most the sum of their failure
+probabilities. This proves $R\ge R_m$; the converse is immediate.
+
+For an all-length formulation, take a sequence of marginal witnesses
+with rates approaching any desired finite achievable rate. At total
+length $N$ choose a witness tending along the sequence sufficiently
+slowly that its input size is $o(N)$; repeat it on fresh blocks and
+discard the remainder. A vanishing fraction of the $N$ inputs can be
+reserved beforehand for the Bell supply, by the uniform cost bound in
+Lemma~\ref{lem:repair} and the fixed positive yields above. Thus one
+obtains a product approximation at every sufficiently large length,
+not merely along a subsequence.
+
+Finally, multipartite LOCC satisfies (A1)--(A5) of~\cite{APS}:
+classical control and processing, local permutations, a full-rank
+product state and a product informationally complete measurement are
+free. Their Corollary~2 gives the two catalytic equalities. For clarity,
+we recall the essential reduction below.
+\end{proof}
+
+\paragraph{How the catalyst can be removed.}
+Here is the argument of~\cite{APS} using the chain rule for relative
+entropy. Freeze a witness block, with catalyst $\tau$ and actual
+joint block output $\mu$. Regard the protocol as a channel on a memory
+with one fresh source block at each invocation. Imagine measuring each
+block output by a fixed product informationally complete POVM, updating
+the memory conditionally. Let $Q_\ell,P_\ell$ be the laws of the first
+$\ell$ outcomes when initialized with $\tau$ or the maximally mixed
+free state $\omega$, respectively. As $\omega\ge c\tau$ for some
+$c>0$, $P_\ell\ge cQ_\ell$. Hence $D(Q_\ell\|P_\ell)$ is increasing
+and bounded by $\log(1/c)$. After a sufficiently long fixed prefix $k$,
+the expected conditional relative entropy of \emph{any} finite future
+string given the prefix, averaged under $Q_k$, is uniformly small:
+it equals $D(Q_{k+j}\|P_{k+j})-D(Q_k\|P_k)$ for a string of length $j$.
+
+Start from $\omega$, observe history $h$ of length $k$, and accept that
+memory with probability $cQ_k(h)/P_k(h)$ on its support. On acceptance
+the history has law $Q_k$ but the conditional memory is the one from
+$\omega$. Reset on rejection and retry up to a fixed $T$ times, using
+fresh inputs; on total failure return dummy outputs, costing probability
+$(1-c)^T$. After acceptance perform arbitrarily many production rounds
+without measuring their outputs. By causality, measuring just the
+$j$th output gives the same statistics as ignoring all other outcomes
+of the imagined future measurements. Pinsker's inequality and the
+bounded inverse of the fixed informationally complete measurement on
+its range give trace distance as small as desired from $\mu$ in each
+round: the reference memory averaged under $Q_k$ is exactly $\tau$.
+Tracing to single sites preserves the estimate. The at most $kT$
+learning rounds have vanishing relative cost as the number of production
+rounds grows. All constants may depend on the frozen witness; no uniform
+bound on catalyst size is assumed.
+
+\section{Approximate return and sublinear communication}
+
+For approximate catalyst return a dimension restriction matters. Write
+$R_q$ for the joint rate with $o(n)$ transmitted qubits in addition to
+LOCC. In the following theorem use sequences with $n\to\infty$. The
+catalyst has total Hilbert-space dimension $D_n$ and its joint marginal
+changes by trace distance at most $\delta_n\to0$.
+
+\begin{theorem}\label{thm:approx}
+For arbitrary $\rho$ and pure $\psi$, the marginal rate with approximate
+catalyst return subject to
+\begin{equation}\label{eq:budget}
+                  \delta_n\log D_n=o(n)
+\end{equation}
+is exactly $R_q(\rho\to\psi)$. This rate equals $R$ if $\psi$ is
+genuinely entangled across all laboratories, or if $\rho$ is pure.
+The scale in~\eqref{eq:budget} is sharp: a budget of order $n$ can
+supply a linear number of Bell pairs for free.
+\end{theorem}
+
+\begin{proof}
+Again take a finite positive rate and $m=\Theta(n)$. Repeat the witness
+$t_n$ times, retaining all outputs, feeding the same catalyst onward and
+using fresh source blocks. Before round $j$ the catalyst marginal is
+within $(j-1)\delta_n$ of its initial state by contractivity and the
+triangle inequality. This bound applies to each additional marginal
+error in that round, even with correlations to earlier outputs.
+Choose $t_n\to\infty$ with
+$t_n\delta_n\to0$ and $\log D_n/(nt_n)\to0$; for example round up
+$\sqrt{(1+(\log D_n)/n)/\delta_n}$ for $\delta_n>0$, and use
+$\lceil n+\log D_n\rceil$ for zero error.
+Preparing and distributing the initial catalyst once costs
+$O(1+\log D_n)$ qubits. The resulting $mt_n$ outputs have vanishing
+average defect and Lemma~\ref{lem:repair} upgrades them at sublinear
+additional cost. Repeating independent groups of this form before
+repair also fills arbitrary sufficiently large lengths.
+
+Conversely, teleport the $o(n)$ communications using a fixed stock
+$\chi$ of Bell pairs on all necessary links with total log dimension
+$o(n)$. To borrow it, put $L$ registers in a uniform mixture of
+$\chi^{\otimes j}\otimes e^{\otimes(L-j)}$, $1\le j\le L$, where $e$
+is a fixed product state. Take the first register and shift in a fresh
+$e$ by local permutations. The borrowed state is exact and independent,
+and the returned catalyst differs by at most $1/L$ in trace distance.
+Thus $\delta_n\log D_n\le\log\dim\chi$ for any $L\to\infty$.
+This shift is the elementary mixed version of coherent state exchange
+\cite{LTW}. Taking instead a linear stock shows the sharpness claim.
+
+For a genuinely entangled target, suppose $R_q>0$. On each tree edge
+of Lemma~\ref{lem:seed} the assisted protocol followed by distillation
+produces $\ell=\Omega(n)$ Bell pairs with fidelity $1-o(1)$.
+Replace the $o(n)$ teleportation pairs by maximally mixed registers.
+They dominate $2^{-o(n)}$ times the resource state in positive order.
+By positivity the resulting \emph{unassisted} edge state has overlap
+at least $2^{-o(n)}(1-o(1))>2^{-\ell}$ with the maximally entangled
+state of rank $2^\ell$. Such a state is distillable: isotropic twirling
+and projection onto matching two-dimensional subspaces give conditional
+Bell fidelity above $1/2$, then recurrence and hashing apply~\cite{BDSW}.
+This is the dilution argument of~\cite[Lemma~2.2]{SS} on each edge.
+Freeze one sufficiently large block per edge. There is now a positive
+unassisted rate on a spanning tree, so $o(n)$ extra inputs suffice to
+simulate any $o(n)$ communications. Hence $R_q=R$. For pure input and
+pure target the equality is the LOCCq theorem of~\cite[Theorem~2]{TS};
+one may also apply the tree argument within each input factor, since
+sublinear communication cannot create linear entanglement across a
+product cut.
+\end{proof}
+
+\paragraph{Rate accounting for several resources.}
+The first part of this proof also works for a fixed finite list of
+different pure output states with linear total count. For a trade with
+inputs and outputs rounded independently to prescribed nonnegative
+rates, choose a witness group of size $nt_n=o(N)$ tending to infinity
+slowly as $N\to\infty$. Repeat independent groups, then repair all
+outputs together. The missing or excess counts are $o(N)$ per label;
+discard surpluses and prepare deficits by $o(N)$ extra qubits.
+Every such trade therefore obeys every additive price monotone for
+all-large-length product conversions, normalized to price one for a
+qubit GHZ state: for each fixed $\eta>0$, adding $\eta N$ GHZ states to
+the input pays for all communications, so the output price per copy is
+at most the input price plus $\eta$. Let $\eta\downarrow0$. This also
+works with separable channels in place of LOCC, since composition,
+tensoring and the additional LOCC steps preserve separability of the
+channel. It does not give a fidelity exponent for unrestricted catalysts,
+nor does it upgrade arbitrary mixed marginal targets.
+
+\begin{thebibliography}{9}\small
+\bibitem{GKS}
+R.~Ganardi, T.~V. Kondra and A.~Streltsov, Catalytic and asymptotic
+equivalence for quantum entanglement, \emph{Phys.\ Rev.\ Lett.}
+\textbf{133}, 250201 (2024). \arx{2305.03488}.
+See \href{https://arxiv.org/pdf/2305.03488v1#page=9}{v1, p.~9}
+(May 5, 2023) and
+\href{https://arxiv.org/pdf/2305.03488v2#page=11}{v2, p.~11}.
+\bibitem{APS}
+J.~Ao, A.~Philip and A.~Streltsov, Equivalence of correlated catalytic
+and marginal asymptotic transformations in quantum resource theories,
+\arx{2611.06573} (2026), Theorem~1 and Corollary~2.
+\bibitem{SS}
+L.~Schmitt and D.~Sutter, Distillable entanglement is continuous,
+\arx{2610.35722} (2026), Lemmas~2.2 and 3.1--3.3.
+\bibitem{BHMT}
+G.~Brassard, P.~H{\o}yer, M.~Mosca and A.~Tapp, Quantum amplitude
+amplification and estimation, \emph{Contemp.\ Math.} \textbf{305},
+53--74 (2002). \arx{quant-ph/0005055}.
+\bibitem{TS}
+A.~V. Thapliyal and J.~A. Smolin, Multipartite entanglement gambling:
+The power of asymptotic state transformations assisted by a sublinear
+amount of quantum communication, \emph{Phys.\ Rev.\ A} \textbf{68},
+062324 (2003). \arx{quant-ph/0212098}.
+\bibitem{BDSW}
+C.~H. Bennett, D.~P. DiVincenzo, J.~A. Smolin and W.~K. Wootters,
+Mixed-state entanglement and quantum error correction,
+\emph{Phys.\ Rev.\ A} \textbf{54}, 3824--3851 (1996).
+\arx{quant-ph/9604024}.
+\bibitem{LTW}
+D.~Leung, B.~Toner and J.~Watrous, Coherent state exchange in
+multi-prover quantum interactive proof systems,
+\emph{Chicago J.\ Theoret.\ Comput.\ Sci.} 2013, Article 11.
+\arx{0804.4118}.
+\end{thebibliography}
+\end{document}
