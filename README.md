@@ -1,7 +1,7 @@
 # Math formalizations
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Pinned Lean: 4.35.0-rc2](https://img.shields.io/badge/Lean-4.35.0--rc2-555.svg)](lean-toolchain)
+[![Default Lean: 4.35.0-rc2](https://img.shields.io/badge/Lean-4.35.0--rc2-555.svg)](lean-toolchain)
 
 Standalone Lean proofs, one project per problem. Each project has a readable statement (`Challenge.lean`), an independent proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
 
@@ -62,6 +62,20 @@ grids, those in which no smaller-dimensional grid of lattice points has
 cell volume below one. Only rotations and reflections of the unit grid
 reach that average.
 
+### Count groups of four without checking every group
+
+Start with $n$ points and a set of allowed triples. How many groups of four
+points have **all four** of their triples allowed? Such a group is called a
+4-hyperclique. Testing each group separately takes order $n^4$ steps.
+
+One deterministic algorithm for all input sizes counts these groups exactly
+in $O(n^{3.731})$ time. It reads a dense $n\times n\times n$ table of bits
+in a strict indexed-array model with $O(\log(n+1))$-bit words. The cost
+includes preparing the tables, calculating addresses and doing arithmetic.
+For comparison, [Chan, Itakura, Ma and Yu, Theorem 2.8](https://arxiv.org/pdf/2611.06813#page=6)
+give a deterministic $O(n^{3.957})$ bound for the four-table version, which
+the same algorithm here also solves.
+
 ## Sources and verification
 
 | Project | Original question / proof | Prior checking evidence |
@@ -75,12 +89,13 @@ reach that average.
 | [Weighted Bernoulli sums: two strict-tail bounds](bernoulli-critical-pair/) | [Left to Solve #257734](https://github.com/lefttosolve2/open-math-agents/pull/257734) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/bernoulli-critical-pair) | Lean 4.33.1 standalone replay |
 | [Arithmetic circuits at carving-width three](carving-width/) | [Graph proof](carving-width/README.md) · [OpenAI matrix formula, result 107](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/107.md) | Direct Lean 4.35.0-rc2 checks, including the matrix formula |
 | [Minkowski’s product conjecture](minkowski-product-linear-forms/) | [Remak (1923)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0017/LOG_0006.pdf) · [Ordentlich–Weiss–Klartag (2026)](https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/Minkowski_42_revised_0.pdf) | Lean 4.33.1 kernel replay of the three results before the module port |
+| [Deterministic 4-hyperclique counting](four-hyperclique-counting/) | [Chan, Itakura, Ma and Yu, Theorem 2.8](https://arxiv.org/pdf/2611.06813#page=6) | Lean 4.33.1 kernel replay of the underlying results before the module port |
 
-**Registry status:** The badge gives the Lean version, not a verification result. Local checks, [registry preflight runs](https://github.com/shalunov/math/actions/workflows/proof-preflight.yml), and Palomar registration are distinct.
+**Registry status:** The badge gives the default Lean version, not a verification result. Project-local toolchains take precedence; four-hyperclique counting uses 4.35.0. Local checks, [registry preflight runs](https://github.com/shalunov/math/actions/workflows/proof-preflight.yml), and Palomar registration are distinct.
 
 ## Reproduce
 
-Check out the commit you want to verify and run these commands from the repository root. The older tagged snapshots linked above predate the carving-width and Minkowski projects.
+Check out the commit you want to verify and run these commands from the repository root. Older tagged snapshots contain only the projects available when tagged.
 
 ```sh
 cd carving-width  # or another project directory from the table
@@ -96,4 +111,4 @@ To cite a Lean formalization, use the `CITATION.bib` entry in its project direct
 
 ## Reusing the Lean code
 
-The code is available under [Apache‑2.0](LICENSE). You can use, modify, and redistribute it. If you redistribute it, include the license and retain the relevant attribution notices; mark the files you changed. [Section 4 of the license](https://www.apache.org/licenses/LICENSE-2.0#redistribution) gives the full terms. Check the project-level `NOTICE` files for credits and any third-party license terms, including the MIT-licensed Brouwer sources in the Minkowski project.
+The code is available under [Apache‑2.0](LICENSE). You can use, modify, and redistribute it. If you redistribute it, include the license and retain the relevant attribution notices; mark the files you changed. [Section 4 of the license](https://www.apache.org/licenses/LICENSE-2.0#redistribution) gives the full terms. Check the project-level `NOTICE` files for credits and any third-party license terms, including the MIT-licensed Brouwer sources in the Minkowski and four-hyperclique projects.
