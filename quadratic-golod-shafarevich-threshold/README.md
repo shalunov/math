@@ -10,7 +10,7 @@ This resolves the finite-dimensionality threshold, not the full generic Hilbert 
 
 [Proof (PDF)](QuadraticThreshold-v5.pdf) · [LaTeX source](QuadraticThreshold-v5.tex) · [CITATION.bib](CITATION.bib)
 
-**Status.** The written proof was independently reviewed; Lean formalization is underway. The proof and draft were developed with OpenAI models. The proof does not require a computer certificate.
+**Status.** The written proof was independently reviewed, and all six formal statements passed a clean Lean 4.35.0 build and a fresh replay with Lean’s kernel. See the [Lean source](QuadraticThreshold.lean) and [verification instructions](VERIFICATION.md). Palomar verification is separate. The proof and draft were developed with OpenAI models. The written proof does not require a computer certificate.
 
 ## Rebuild the PDF
 
