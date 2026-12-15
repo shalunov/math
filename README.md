@@ -31,6 +31,10 @@ reach that average.
 
 Can three balls fit inside a tetrahedron, touch one another, and each touch exactly three faces? [The answer is exactly zero, two, or four unordered triples](steiner-three-spheres/), with the count determined by a simple insphere-radius test at the four corners. A separate exact example has rational vertices but none of its four triples is constructible by radicals. The problem dates to Steiner in 1826.
 
+### The sharp quadratic Golod–Shafarevich threshold
+
+Start with $n$ letters and allow all words in them, with order mattering. How many equations between two-letter words does it take to make all sufficiently long words vanish? [Exactly $\\lfloor n^2/4\\rfloor+1$](quadratic-golod-shafarevich-threshold/) are needed over every field. The classical Golod–Shafarevich bound rules out fewer; the new construction attains it with at most three terms per equation and the smallest possible total number of terms. This settles Iyudu and Shkarin’s finite-dimensionality conjecture.
+
 ### Positive discrepancy: how many sets can defeat every fair split?
 
 Color a collection of objects red and blue. You want each of several overlapping $N$-element sets to have equal numbers of both colors. Let $f(N)$ be the fewest sets that can make that impossible.
@@ -101,6 +105,7 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 | [Tripartite entanglement](tripartite-entanglement/) | [Bennett et al. (1999)](https://arxiv.org/pdf/quant-ph/9908073v1#page=9) | Lean 4.35.0 and independent kernel replay; includes mixed assistance |
 | [Minkowski’s product conjecture](minkowski-product-linear-forms/) | [Remak (1923)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0017/LOG_0006.pdf) · [Ordentlich–Weiss–Klartag (2026)](https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/Minkowski_42_revised_0.pdf) | Lean 4.33.1 kernel replay of the three results before the module port |
 | [Steiner’s three spheres](steiner-three-spheres/) | [Research note and historical source](steiner-three-spheres/) | Lean 4.35.0; geometric classification and nonconstructibility |
+| [Quadratic Golod–Shafarevich threshold](quadratic-golod-shafarevich-threshold/) | [Iyudu and Shkarin, Conjecture 6.3](https://arxiv.org/pdf/1601.00554#page=10) · [Research note](quadratic-golod-shafarevich-threshold/QuadraticThreshold-v5.pdf) | [Lean 4.35.0 and fresh kernel replay](quadratic-golod-shafarevich-threshold/VERIFICATION.md), six statements |
 | [Positive discrepancy](binary-determinants-and-positive-discrepancy/) | [1987 questions](https://math.dartmouth.edu/~carlp/alonetal.pdf#page=10) · [Cherkashin–Petrov](https://arxiv.org/pdf/1706.05539#page=4) · [Research note](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf) | Lean 4.35.0, seven targets: all sizes and leading asymptotics |
 | [Borel hyperfiniteness for nilpotent extensions](borel-hyperfiniteness/) | [Theorem A](borel-hyperfiniteness/nilpotent-extensions.pdf) | [Lean 4.35.0 proof](borel-hyperfiniteness/Solution.lean); all Borel actions, including nonfree actions |
 | [Bing–Bledsoe–Mauldin](bing-bledsoe-mauldin/) | [MathOverflow 258842](https://mathoverflow.net/questions/258842) · [Left to Solve #283360](https://github.com/lefttosolve2/open-math-agents/pull/283360) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/bing-bledsoe-mauldin) | Lean 4.35.0-rc2 + independent kernel replay on the prior package |
