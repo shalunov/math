@@ -33,7 +33,7 @@ Can three balls fit inside a tetrahedron, touch one another, and each touch exac
 
 ### The sharp quadratic Golod–Shafarevich threshold
 
-Start with $n$ letters and allow all words in them, with order mattering. How many equations between two-letter words does it take to make all sufficiently long words vanish? [Exactly $\\lfloor n^2/4\\rfloor+1$](quadratic-golod-shafarevich-threshold/) are needed over every field. The classical Golod–Shafarevich bound rules out fewer; the new construction attains it with at most three terms per equation and the smallest possible total number of terms. This settles Iyudu and Shkarin’s finite-dimensionality conjecture.
+Start with $n$ letters and allow all words in them, with order mattering. How many equations between two-letter words does it take to make all sufficiently long words vanish? [Exactly $\lfloor n^2/4\rfloor+1$](quadratic-golod-shafarevich-threshold/) are needed over every field. The classical Golod–Shafarevich bound rules out fewer; the new construction attains it with at most three terms per equation and the smallest possible total number of terms. This settles Iyudu and Shkarin’s finite-dimensionality conjecture.
 
 ### Positive discrepancy: how many sets can defeat every fair split?
 
