@@ -35,21 +35,29 @@ Can three balls fit inside a tetrahedron, touch one another, and each touch exac
 
 Start with $n$ letters and allow all words in them, with order mattering. How many equations between two-letter words does it take to make all sufficiently long words vanish? [Exactly $\lfloor n^2/4\rfloor+1$](quadratic-golod-shafarevich-threshold/) are needed over every field. The classical Golod–Shafarevich bound rules out fewer; the new construction attains it with at most three terms per equation and the smallest possible total number of terms. This settles Iyudu and Shkarin’s finite-dimensionality conjecture.
 
+### Building infinite orbits from finite pieces
+
+A countable group acts by Borel transformations on a standard Borel space. Two points lie in the same orbit if some group element carries one to the other. Can we repeatedly merge finite clusters so that two points eventually share a cluster exactly when they lie in the same orbit? Every stage must be Borel, all clusters must stay finite, and no exceptional points may be discarded.
+
+[The answer is yes](borel-hyperfiniteness/) if the group has a nilpotent normal subgroup and a finitely generated nilpotent quotient. The normal subgroup can have infinite rank, and different transformations can take a point to the same place. This case of Weiss’s 1984 question includes two integer Heisenberg groups combined by a restricted wreath product, beyond both metabelian groups and groups of finite Hirsch length.
+
+### Flat disks at every scale still don’t make a space finite-dimensional
+
+In this compact subset of Hilbert space, every ball centered on the set with radius at most the set’s diameter contains a solid flat disk with radius proportional to the ball’s radius. The total area in the ball is at most a constant times its radius squared. Yet no map into any finite-dimensional real normed space preserves all distances within a fixed factor. The [Lean proof](hilbert-flat-disks/Solution.lean) shows that even large, perfectly flat pieces at every scale do not give the entire space a finite-dimensional embedding.
+
 ### Positive discrepancy: how many sets can defeat every fair split?
 
 Color a collection of objects red and blue. You want each of several overlapping $N$-element sets to have equal numbers of both colors. Let $f(N)$ be the fewest sets that can make that impossible.
 
 The proof gives an [exact test for every size](binary-determinants-and-positive-discrepancy/#exact-criterion). In particular $f(\gcd(a,b))=\min(f(a),f(b))$ and $f(a+b)\ge\min(f(a),f(b))$. For even $N$, take the first positive integer $d$ that does not divide $N/2$. As $d$ grows, the answer is asymptotic to $2\log d/\log\log d$. This settles the 1987 growth and sum questions and gives the leading constant in Cherkashin and Petrov’s conjecture about growth.
 
+### At broadcast rate two, linear coding works; just above two, it can cost arbitrarily more
+
+A sender has one message for each receiver, and each receiver already knows some of the other messages. The sender broadcasts once, and everyone must recover their own message. If the broadcast needs at most two bits per bit of each message asymptotically, two scalar linear transmissions suffice over every field. But arbitrarily close above two, some problems require arbitrarily many linear transmissions, even when the encoder can choose any finite field and work on long blocks. [Four Lean theorems](index-coding-near-two/Solution.lean) verify both sides of this threshold.
+
 ### Counting 4-hypercliques faster than checking every group
 
 Given $n$ vertices and a list of allowed triples, count the groups of four vertices for which all four triples are allowed. Checking each group separately takes order $n^4$ tests. The [Lean proof](https://github.com/shalunov/math/tree/a278822a0854c23c95138be0a7d07393762c6aa5/four-hyperclique-counting) gives a deterministic algorithm that returns the exact count in $O(n^{3.731})$ time in a specified indexed-array model. The exponent improves on the [published $3.957$ benchmark for the related four-table problem](https://arxiv.org/pdf/2611.06813#page=6), without assuming the two cost models are identical. The [Palomar preflight](https://github.com/shalunov/math/actions/runs/49277404694) did not pass: both external proof checkers reached capacity limits without deciding the proof.
-
-### Building infinite orbits from finite pieces
-
-A countable group acts by Borel transformations on a standard Borel space. Two points lie in the same orbit if some group element carries one to the other. Can we repeatedly merge finite clusters so that two points eventually share a cluster exactly when they lie in the same orbit? Every stage must be Borel, all clusters must stay finite, and no exceptional points may be discarded.
-
-[The answer is yes](borel-hyperfiniteness/) if the group has a nilpotent normal subgroup and a finitely generated nilpotent quotient. The normal subgroup can have infinite rank, and different transformations can take a point to the same place. This case of Weiss’s 1984 question includes two integer Heisenberg groups combined by a restricted wreath product, beyond both metabelian groups and groups of finite Hirsch length.
 
 ### Correlated outputs cannot improve pure entanglement production
 
@@ -101,13 +109,16 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 | Project | Original question / proof | Prior checking evidence |
 | --- | --- | --- |
 | [Signed tripartite entanglement](signed-tripartite-entanglement/) | [Bennett et al. (1999), signed exchange](https://arxiv.org/pdf/quant-ph/9908073v1#page=11) · [Acín, Vidal and Cirac](https://arxiv.org/abs/quant-ph/0202056) | [Passed full Palomar preflight](https://github.com/shalunov/math/actions/runs/49328439570); all-block-length obstruction |
-| [Marginal entanglement rates](marginal-entanglement-rates/) | [Ganardi, Kondra and Streltsov](https://arxiv.org/pdf/2305.03488v1#page=9) | [Local Lean replay and axiom audit](marginal-entanglement-rates/FORMALIZATION.md); main rate theorem, not the catalytic corollary |
 | [Tripartite entanglement](tripartite-entanglement/) | [Bennett et al. (1999)](https://arxiv.org/pdf/quant-ph/9908073v1#page=9) | Lean 4.35.0 and independent kernel replay; includes mixed assistance |
 | [Minkowski’s product conjecture](minkowski-product-linear-forms/) | [Remak (1923)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0017/LOG_0006.pdf) · [Ordentlich–Weiss–Klartag (2026)](https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/Minkowski_42_revised_0.pdf) | Lean 4.33.1 kernel replay of the three results before the module port |
 | [Steiner’s three spheres](steiner-three-spheres/) | [Research note and historical source](steiner-three-spheres/) | Lean 4.35.0; geometric classification and nonconstructibility |
 | [Quadratic Golod–Shafarevich threshold](quadratic-golod-shafarevich-threshold/) | [Iyudu and Shkarin, Conjecture 6.3](https://arxiv.org/pdf/1601.00554#page=10) · [Research note](quadratic-golod-shafarevich-threshold/QuadraticThreshold-v5.pdf) | [Lean 4.35.0 and fresh kernel replay](quadratic-golod-shafarevich-threshold/VERIFICATION.md), six statements |
-| [Positive discrepancy](binary-determinants-and-positive-discrepancy/) | [1987 questions](https://math.dartmouth.edu/~carlp/alonetal.pdf#page=10) · [Cherkashin–Petrov](https://arxiv.org/pdf/1706.05539#page=4) · [Research note](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf) | Lean 4.35.0, seven targets: all sizes and leading asymptotics |
 | [Borel hyperfiniteness for nilpotent extensions](borel-hyperfiniteness/) | [Theorem A](borel-hyperfiniteness/nilpotent-extensions.pdf) | [Lean 4.35.0 proof](borel-hyperfiniteness/Solution.lean); all Borel actions, including nonfree actions |
+| [Hilbert flat disks](hilbert-flat-disks/) | [Proof and comparison with earlier work](hilbert-flat-disks/) | [Passed full Palomar preflight](https://github.com/shalunov/math/actions/runs/49277418888); area bound, flat disks and nonembedding |
+| [Positive discrepancy](binary-determinants-and-positive-discrepancy/) | [1987 questions](https://math.dartmouth.edu/~carlp/alonetal.pdf#page=10) · [Cherkashin–Petrov](https://arxiv.org/pdf/1706.05539#page=4) · [Research note](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf) | Lean 4.35.0, seven targets: all sizes and leading asymptotics |
+| [Near-two index coding](index-coding-near-two/) | [Background and proof](index-coding-near-two/) | [Passed full Palomar preflight](https://github.com/shalunov/math/actions/runs/49338178055); four statements |
+| [4-hyperclique counting](https://github.com/shalunov/math/tree/a278822a0854c23c95138be0a7d07393762c6aa5/four-hyperclique-counting) | [Four-table comparison](https://arxiv.org/pdf/2611.06813#page=6) | Lean accepted the proof; [hosted preflight](https://github.com/shalunov/math/actions/runs/49277404694) did not pass because the external kernels reached their capacity limits |
+| [Marginal entanglement rates](marginal-entanglement-rates/) | [Ganardi, Kondra and Streltsov](https://arxiv.org/pdf/2305.03488v1#page=9) | [Local Lean replay and axiom audit](marginal-entanglement-rates/FORMALIZATION.md); main rate theorem, not the catalytic corollary |
 | [Bing–Bledsoe–Mauldin](bing-bledsoe-mauldin/) | [MathOverflow 258842](https://mathoverflow.net/questions/258842) · [Left to Solve #283360](https://github.com/lefttosolve2/open-math-agents/pull/283360) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/bing-bledsoe-mauldin) | Lean 4.35.0-rc2 + independent kernel replay on the prior package |
 | [Gaussian walk](gaussian-walk/) | [MathOverflow 476168](https://mathoverflow.net/questions/476168) · [Left to Solve #256469](https://github.com/lefttosolve2/open-math-agents/pull/256469) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/gaussian-walk) | Lean 4.33.1 standalone replay on the prior package |
 | [Pseudo-arc: no generic planar embedding](pseudoarc-planar-orbit/) | [Left to Solve #209487](https://github.com/lefttosolve2/open-math-agents/pull/209487) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/pseudoarc-planar-orbit) | Lean 4.33.1 standalone replay |
@@ -127,13 +138,9 @@ See each note for its verification status and related work.
 
 [Cube-root approximation and learning of monotone submodular functions](submodular-cube-root/): from random examples alone, an efficient learner predicts the values of most sets within a factor proportional to the cube root of the number of items. A lower bound shows that the exponent cannot improve, up to logarithms. This closes the polynomial-exponent gap in a question of Balcan and Harvey about learning functions with diminishing returns.
 
-[Broadcast rate approaching two, with unbounded linear cost over every field](index-coding-near-two/): a common broadcast can deliver one message to each receiver with a cost arbitrarily close to two message lengths, while any linear code can require arbitrarily many, regardless of its field or block size. At a cost of exactly two, linear codes always suffice.
-
-[Binary determinant intervals](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf): the same construction realizes every integer determinant in a range that approaches the Hadamard bound on a logarithmic scale. This part of the note is not included in the Lean verification.
-
 [The inradius of the cut polytope](cut-polytope-inradius/): two conjectures from 1992 answered. Triangle inequalities are exactly the nearest facets, and a cubic-time arithmetic algorithm finds a cut meeting the sharp bound for signed weights.
 
-[A uniformly 2-rectifiable obstruction to Hilbert dimension reduction](hilbert-flat-disks/): every ball contains a flat disk of comparable size, but the whole set cannot be embedded with bounded distortion in any finite-dimensional space. The preprint includes the full written proof.
+[Binary determinant intervals](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf): the same construction realizes every integer determinant in a range that approaches the Hadamard bound on a logarithmic scale. This part of the note is not included in the Lean verification.
 
 ## Reproduce
 
