@@ -39,8 +39,18 @@ split, not necessarily an optimal one.
 
 [Proof (PDF)](The-inradius-of-the-cut-polytope.pdf) · [LaTeX source](The-inradius-of-the-cut-polytope.tex)
 
-**Status.** This is a mathematical proof, not a Lean formalization. An
-OpenAI language model developed the proof and drafted the note.
+## Lean verification
+
+[Six theorems](Challenge.lean) cover the sharp weighted bound and all
+equality cases, the exact inradius and unique center, and the supporting
+planes and facets that touch the ball. The [proof](Solution.lean) uses
+both sign contractions. The [verification record](VERIFICATION.md)
+explains the corrected equality calculation on page 2 and gives the
+replay commands. The cubic-time algorithm and its complexity remain
+outside the Lean formalization.
+
+An OpenAI language model developed the proof and drafted the note.
+The Lean formalization was developed with OpenAI agents.
 
 ## Rebuild the PDF
 
