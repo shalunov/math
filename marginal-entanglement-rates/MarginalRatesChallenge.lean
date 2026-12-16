@@ -1,9 +1,63 @@
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import RateGrid
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Logic.Equiv.Prod
 
 @[expose] public section
+
+/-! Operators, local actions and partial traces for finite registers. -/
+open Matrix Finset
+open scoped MatrixOrder ComplexOrder
+noncomputable section
+namespace Marginal.Seed
+
+abbrev Op (X : Type) := Matrix X X ℂ
+variable {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y]
+
+def prob (ρ : Op X) (E : Op X) : ℝ := (Matrix.trace (ρ * E)).re
+def close (ρ σ : Op X) (ε : ℝ) := ∀ E : Op X, 0 ≤ E → E ≤ 1 → |prob ρ E - prob σ E| ≤ ε
+def pure (v : X → ℂ) : Op X := Matrix.of fun a b => v a * star (v b)
+def substate (K : Matrix Y X ℂ) (ρ : Op X) := K * ρ * Kᴴ
+def State (ρ : Op X) := 0 ≤ ρ ∧ prob ρ 1 = 1
+def UnitVec (v : X → ℂ) : Prop := ∑ i,star (v i)*v i=1
+def relabel (e : X ≃ Y) (M : Op Y) : Op X := M.submatrix e e
+
+variable {L : Type} [Fintype L] [DecidableEq L]
+  {D E : L → Type} [∀ p, Fintype (D p)] [∀ p, DecidableEq (D p)]
+  [∀ p, Fintype (E p)] [∀ p, DecidableEq (E p)]
+
+abbrev Product (D : L → Type) := ∀ p, D p
+
+def tensor (S : ∀ p, Matrix (D p) (E p) ℂ) : Matrix (Product D) (Product E) ℂ :=
+  Matrix.of fun r t => ∏ p, S p (r p) (t p)
+
+abbrev Others (D : L → Type) (i : L) := ∀ j : { j : L // j≠i }, D j
+
+def scopedOp (i : L) (M : Op (D i)) : ∀ j, Op (D j) :=
+  Function.update (fun j => 1 : ∀ j, Op (D j)) i M
+
+def act (i : L) (M : Op (D i)) : Op (Product D) := tensor (scopedOp (D:=D) i M)
+
+def insertAt (i : L) (r : Others D i) (a : D i) := (Equiv.piSplitAt i D).symm (a,r)
+
+def marginal (i : L) (ρ : Op (Product D)) : Op (D i) :=
+  ∑ r : Others D i, ρ.submatrix (insertAt i r) (insertAt i r)
+
+end Marginal.Seed
+end
+
+noncomputable section
+namespace Marginal.Seed
+variable {A X : Type} [Fintype A] [DecidableEq A] [Fintype X] [DecidableEq X]
+
+def repeated (A : Type) [Fintype A] (v : X → ℂ) (x : A → X) := ∏ i, v (x i)
+def site (i : A) (E : Op X) : Op (A → X) := act (D:=fun _ => X) i E
+def defects (v : X → ℂ) (ρ : Op (A → X)) := ∑ i : A, (1-prob ρ (site i (pure v)))
+
+end Marginal.Seed
+end
 
 
 /-! Independent Challenge: operational definitions and exact endpoint statements. -/
