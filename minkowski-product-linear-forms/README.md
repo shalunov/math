@@ -1,5 +1,7 @@
 # Minkowski’s Product Conjecture in Dimensions up to 50
 
+[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49186830473/job/151312474025)
+
 **Eight new dimensions of a century-old problem: 43 through 50.**
 This extends the range of the dimension-42 [September 2026
 working draft of Ordentlich, Weiss and Klartag][owk]. [Remak’s 1923

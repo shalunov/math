@@ -1,5 +1,7 @@
 # The sharp quadratic Golod–Shafarevich threshold over every field
 
+[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49762563985/job/153301109875)
+
 Start with $n$ letters, and allow every word in them. Impose relations between words of length two. How many relations does it take before all sufficiently long words vanish?
 
 The Golod–Shafarevich inequality rules out $n^2/4$ or fewer. This note proves that **the very next integer, $\lfloor n^2/4\rfloor+1$, suffices for every $n\ge1$ over every field**. This resolves [Iyudu and Shkarin’s Conjecture 6.3](https://arxiv.org/pdf/1601.00554#page=10) and determines the exact minimum discussed in [Ershov’s survey](https://arxiv.org/pdf/1206.0490#page=7). The leading term was known; the exact minimum was not.

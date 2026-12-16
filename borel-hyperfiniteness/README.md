@@ -1,5 +1,7 @@
 # Hyperfiniteness for nilpotent extensions of finitely generated nilpotent groups
 
+[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49344605977/job/151849196757)
+
 When a countable group acts by Borel maps on a standard Borel space, two points are equivalent if a group element takes one to the other. Can we recover that orbit relation by building up from finite Borel equivalence classes, with no exceptional points? Weiss asked this for actions of all countable amenable groups.
 
 The note answers yes whenever the group has a nilpotent normal subgroup and the quotient is finitely generated and nilpotent. The normal subgroup can have infinite rank and the action can have stabilizers. In particular, the result applies to the restricted wreath product of two integer Heisenberg groups. The proof constructs finite Borel pieces at two scales and shows how to glue them without losing control of their size when stabilizers vary.

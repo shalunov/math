@@ -1,5 +1,7 @@
 # A uniformly 2-rectifiable obstruction to Hilbert dimension reduction
 
+[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49277418888)
+
 Version 1 · 14 December 2026
 
 ## In plain language

@@ -1,6 +1,5 @@
 # Math formalizations
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Pinned Lean: 4.35.0-rc2](https://img.shields.io/badge/Lean-4.35.0--rc2-555.svg)](lean-toolchain)
 
 Standalone Lean proofs, one project per problem. Projects packaged for Palomar have a statement (`Challenge.lean`), a proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
@@ -12,6 +11,14 @@ Standalone Lean proofs, one project per problem. Projects packaged for Palomar h
 Two laboratories can reversibly convert any shared pure entangled state into Bell pairs in the many-copy limit. Bennett, Popescu, Rohrlich, Smolin and Thapliyal asked in 1999 whether a finite list could play the same role for three laboratories. [No finite list works](tripartite-entanglement/): for any candidate list, there are states for which at least one conversion direction has exponentially small fidelity, even allowing separable channels and a limited supply of auxiliary entanglement.
 
 The [signed-rate theorem](signed-tripartite-entanglement/) goes further: no finite catalogue works even if the parties may borrow entanglement and repay it at the agreed rates. There is an explicit infinite family of states such that a list of $k$ extra resources can reversibly generate at most $k$ of them, even with Bell pairs and GHZ states available. Lean verifies the all-block-length obstruction, including mixed resource catalogues; the [paper](signed-tripartite-entanglement/signed-entanglement.pdf) also treats subsequences and auxiliary assistance beyond that formalized scope.
+
+[Bennett et al. (1999), signed exchange](https://arxiv.org/pdf/quant-ph/9908073v1#page=11) · [Acín, Vidal and Cirac](https://arxiv.org/abs/quant-ph/0202056).
+
+**Signed verification:** all-block-length obstruction. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49328439570)
+
+[Bennett et al. (1999)](https://arxiv.org/pdf/quant-ph/9908073v1#page=9).
+
+**Original verification:** Lean 4.35.0 and independent kernel replay; includes mixed assistance. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416051)
 
 ### Minkowski’s product conjecture: eight more dimensions, through 50
 
@@ -27,13 +34,31 @@ grids, those in which no smaller-dimensional grid of lattice points has
 cell volume below one. Only rotations and reflections of the unit grid
 reach that average.
 
+[Lean project](minkowski-product-linear-forms/) · [Remak (1923)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0017/LOG_0006.pdf) · [Ordentlich–Weiss–Klartag (2026)](https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/Minkowski_42_revised_0.pdf).
+
+**Verification:** Lean 4.33.1 kernel replay of the three results before the module port. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49186830473/job/151312474025)
+
 ### Steiner’s three spheres in a tetrahedron
 
 Can three balls fit inside a tetrahedron, touch one another, and each touch exactly three faces? [The answer is exactly zero, two, or four unordered triples](steiner-three-spheres/), with the count determined by a simple insphere-radius test at the four corners. A separate exact example has rational vertices but none of its four triples is constructible by radicals. The problem dates to Steiner in 1826.
 
+**Verification:** Lean 4.35.0; geometric classification and nonconstructibility. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768477467)
+
+### The cut polytope’s largest inscribed ball touches exactly the triangle facets
+
+The cut polytope is the convex hull of all ways to split a complete graph into two parts. For every $n\ge3$, its largest Euclidean ball has radius $1/(2\sqrt3)$, its center is the all-halves vector, and exactly the facets given by triangle inequalities touch it. This settles two [1992 conjectures of Deza, Laurent and Poljak](https://pure.uvt.nl/ws/portalfiles/portal/1216097/ConeIII.pdf). The proof also gives the sharp signed-weight cut bound and its equality cases.
+
+[Lean project](cut-polytope-inradius/) · [Research note and cubic-time algorithm](cut-polytope-inradius/The-inradius-of-the-cut-polytope.pdf).
+
+**Verification:** [Six Lean theorems](cut-polytope-inradius/VERIFICATION.md) cover both conjectures and the sharp bound. The algorithm and its runtime are not formalized. [![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555)](cut-polytope-inradius/VERIFICATION.md)
+
 ### The sharp quadratic Golod–Shafarevich threshold
 
 Start with $n$ letters and allow all words in them, with order mattering. How many equations between two-letter words does it take to make all sufficiently long words vanish? [Exactly $\lfloor n^2/4\rfloor+1$](quadratic-golod-shafarevich-threshold/) are needed over every field. The classical Golod–Shafarevich bound rules out fewer; the new construction attains it with at most three terms per equation and the smallest possible total number of terms. This settles Iyudu and Shkarin’s finite-dimensionality conjecture.
+
+[Iyudu and Shkarin, Conjecture 6.3](https://arxiv.org/pdf/1601.00554#page=10) · [Research note](quadratic-golod-shafarevich-threshold/QuadraticThreshold-v5.pdf).
+
+**Verification:** [Lean 4.35.0 and fresh kernel replay](quadratic-golod-shafarevich-threshold/VERIFICATION.md), six statements. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49762563985/job/153301109875)
 
 ### Building infinite orbits from finite pieces
 
@@ -41,9 +66,17 @@ A countable group acts by Borel transformations on a standard Borel space. Two p
 
 [The answer is yes](borel-hyperfiniteness/) if the group has a nilpotent normal subgroup and a finitely generated nilpotent quotient. The normal subgroup can have infinite rank, and different transformations can take a point to the same place. This case of Weiss’s 1984 question includes two integer Heisenberg groups combined by a restricted wreath product, beyond both metabelian groups and groups of finite Hirsch length.
 
+[Theorem A](borel-hyperfiniteness/nilpotent-extensions.pdf).
+
+**Verification:** [Lean 4.35.0 proof](borel-hyperfiniteness/Solution.lean); all Borel actions, including nonfree actions. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49344605977/job/151849196757)
+
 ### Flat disks at every scale still don’t make a space finite-dimensional
 
 In this compact subset of Hilbert space, every ball centered on the set with radius at most the set’s diameter contains a solid flat disk with radius proportional to the ball’s radius. The total area in the ball is at most a constant times its radius squared. Yet no map into any finite-dimensional real normed space preserves all distances within a fixed factor. The [Lean proof](hilbert-flat-disks/Solution.lean) shows that even large, perfectly flat pieces at every scale do not give the entire space a finite-dimensional embedding.
+
+[Lean project](hilbert-flat-disks/).
+
+**Verification:** area bound, flat disks and nonembedding. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49277418888)
 
 ### Positive discrepancy: how many sets can defeat every fair split?
 
@@ -51,33 +84,63 @@ Color a collection of objects red and blue. You want each of several overlapping
 
 The proof gives an [exact test for every size](binary-determinants-and-positive-discrepancy/#exact-criterion). In particular $f(\gcd(a,b))=\min(f(a),f(b))$ and $f(a+b)\ge\min(f(a),f(b))$. For even $N$, take the first positive integer $d$ that does not divide $N/2$. As $d$ grows, the answer is asymptotic to $2\log d/\log\log d$. This settles the 1987 growth and sum questions and gives the leading constant in Cherkashin and Petrov’s conjecture about growth.
 
+[Lean project](binary-determinants-and-positive-discrepancy/) · [1987 questions](https://math.dartmouth.edu/~carlp/alonetal.pdf#page=10) · [Cherkashin–Petrov](https://arxiv.org/pdf/1706.05539#page=4) · [Research note](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf).
+
+**Verification:** Lean 4.35.0, seven targets: all sizes and leading asymptotics. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416110)
+
 ### At broadcast rate two, linear coding works; just above two, it can cost arbitrarily more
 
 A sender has one message for each receiver, and each receiver already knows some of the other messages. The sender broadcasts once, and everyone must recover their own message. If the broadcast needs at most two bits per bit of each message asymptotically, two scalar linear transmissions suffice over every field. But arbitrarily close above two, some problems require arbitrarily many linear transmissions, even when the encoder can choose any finite field and work on long blocks. [Four Lean theorems](index-coding-near-two/Solution.lean) verify both sides of this threshold.
+
+[Lean project](index-coding-near-two/).
+
+**Verification:** four statements. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49338178055)
 
 ### Counting 4-hypercliques faster than checking every group
 
 Given $n$ vertices and a list of allowed triples, count the groups of four vertices for which all four triples are allowed. Checking each group separately takes order $n^4$ tests. The [Lean proof](https://github.com/shalunov/math/tree/a278822a0854c23c95138be0a7d07393762c6aa5/four-hyperclique-counting) gives a deterministic algorithm that returns the exact count in $O(n^{3.731})$ time in a specified indexed-array model. The exponent improves on the [published $3.957$ benchmark for the related four-table problem](https://arxiv.org/pdf/2611.06813#page=6), without assuming the two cost models are identical. The [Palomar preflight](https://github.com/shalunov/math/actions/runs/49277404694) did not pass: both external proof checkers reached capacity limits without deciding the proof.
 
+**Verification:** Lean accepted the proof; [hosted preflight](https://github.com/shalunov/math/actions/runs/49277404694) did not pass because the external kernels reached their capacity limits.
+
 ### Correlated outputs cannot improve pure entanglement production
 
 Several laboratories share copies of an arbitrary mixed quantum state. They want to produce as many copies as possible of a pure entangled target using local operations and classical messages. Could they increase the yield by making each output look right on its own while allowing correlations between outputs? [No](marginal-entanglement-rates/): at the same asymptotic rate, they can make the entire output close to a product of independent target copies. The [Lean proof](marginal-entanglement-rates/TreeStockProof.lean) builds that protocol without supplied entanglement; the paper’s separate catalytic corollary is not formalized here.
+
+[Ganardi, Kondra and Streltsov](https://arxiv.org/pdf/2305.03488v1#page=9).
+
+**Verification:** [Local Lean replay and axiom audit](marginal-entanglement-rates/FORMALIZATION.md); main rate theorem, not the catalytic corollary. [![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555)](marginal-entanglement-rates/FORMALIZATION.md)
 
 ### Abstract rectangles: a 1974 question answered
 
 If every family of subsets of the real line with as many members as there are real numbers fits inside a collection generated by countably many starting sets using complements and countable unions, then every subset of the plane can be generated from rectangles $A\times B$ with arbitrary real sets $A$ and $B$ by taking complements and countable unions. This answers the implication from condition (5) to condition (1) on [p. 28 of Bing, Bledsoe and Mauldin’s *Sets generated by rectangles*](https://msp.org/pjm/1974/51-1/pjm-v51-n1-p04-p.pdf#page=3) for the real line. The new proof handles the case where the size of the continuum is a limit cardinal, meaning it is not the next cardinal after any smaller one. Combined with the earlier successor-cardinal proof, it settles the implication.
 
+[Lean project](bing-bledsoe-mauldin/) · [MathOverflow 258842](https://mathoverflow.net/questions/258842) · [Left to Solve #283360](https://github.com/lefttosolve2/open-math-agents/pull/283360) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/bing-bledsoe-mauldin).
+
+**Verification:** Lean 4.35.0-rc2 + independent kernel replay on the prior package. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000011&version=1)
+
 ### Gaussian walks: the chance of returning near zero decays as $1/\sqrt{N}$ in the worst case
 
 Start at zero and take steps that are centered Gaussian draws, using fresh randomness each time. The standard deviation is set by a fixed rule that reads your current position and returns a number between 1 and 2. Even if the step-size rule changes abruptly from point to point, the chance of landing within one unit of zero after $N$ steps is at most $C/\sqrt N$, with one constant $C$ for all measurable rules and all $N\ge1$. Ordinary Gaussian steps with a constant standard deviation already attain that order.
+
+[Lean project](gaussian-walk/) · [MathOverflow 476168](https://mathoverflow.net/questions/476168) · [Left to Solve #256469](https://github.com/lefttosolve2/open-math-agents/pull/256469) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/gaussian-walk).
+
+**Verification:** Lean 4.33.1 standalone replay on the prior package. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49762563985/job/153301109742)
 
 ### The pseudo-arc: no single way of drawing it in the plane is generic
 
 The pseudo-arc is a compact connected space that can be covered by a chain of tiny open sets, with only neighboring sets overlapping, no matter how small the sets need to be. Yet no connected compact part of it is the union of two strictly smaller connected compact parts, even if those two parts overlap. Can one drawing account for almost all embeddings in the plane, in the sense that a reversible continuous map of the whole plane takes it to each of those embeddings point for point? Embeddings are close if they move each point only a little; “almost all” means the exceptions fit in countably many sets whose closures have empty interior in this space. The answer is no: such a drawing would let every symmetry of the pseudo-arc extend to the plane. At least one point is reachable by a path that stays outside the drawing until its endpoint. The extended symmetries would make every point reachable that way. The pseudo-arc cannot be drawn like that.
 
+[Lean project](pseudoarc-planar-orbit/) · [Left to Solve #209487](https://github.com/lefttosolve2/open-math-agents/pull/209487) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/pseudoarc-planar-orbit).
+
+**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000016&version=1)
+
 ### Graph contractions: grouping with at most three edges out gives a sharp cost gap
 
 Put an array at each vertex of a finite graph without loops. Each edge is a shared index with $n$ possible values. Choose one value for each edge, multiply the array entries those choices select, and sum the products over all choices. Start with all the vertices in one group and repeatedly split a group in two until each group is a single vertex. If there is a way to do this with at most three edges leaving each group along the way, the arithmetic cost grows with exponent at most $25/8$ in $n$. Two triangles sharing an edge attain that exponent. If no such splitting exists, the exponent is at least $27/8$. The gap holds over every field for circuits using addition, subtraction and multiplication, even when they can reuse intermediate results rather than follow the grouping.
+
+[Lean project](carving-width/) · [Graph proof](carving-width/README.md) · [OpenAI matrix formula, result 107](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/107.md).
+
+**Verification:** Direct Lean 4.35.0-rc2 checks, including the matrix formula. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49774115423/job/153340327818)
 
 ### Boolean algebras: the answer changes at countable cofinality
 
@@ -85,9 +148,17 @@ Take a singular infinite size $\kappa$ (a size that can be reached as the suprem
 
 Then the answer is yes exactly when no countable sequence of smaller sizes approaches $\kappa$. If a countable sequence does approach it, no countably complete Boolean algebra of size $M$ exists at all. The formalization also proves the Comfort–Hager theorem used to rule it out.
 
+[Lean project](boolean-algebra-cofinality/) · [Left to Solve #256567](https://github.com/lefttosolve2/open-math-agents/pull/256567) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/boolean-algebra-cofinality).
+
+**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1)
+
 ### Markov kernels: testing one point at a time is enough
 
 Imagine a countable set of marked points on each vertical line. On each line, choose a probability distribution that varies measurably with the horizontal coordinate: its probability of any fixed Borel set must be a Borel function of that coordinate. Does the probability of landing on a marked point also vary measurably, even though the marked set changes from line to line? The proof shows that you only need to test rules that pick a single point on each line in a Borel-measurable way. A set is Borel if it can be built from open sets by complements and countable unions; a function is Borel if the inputs that land in any open set form a Borel set. The test is whether, for each such point-picking rule, the set of lines where it hits a marked point is Borel. These tests account for every point that can carry positive probability; a countable set of zero-probability points adds no mass. This settles the countable-sections case of the question.
+
+[Lean project](markov-countable-sections/) · [MathOverflow 491880](https://mathoverflow.net/questions/491880) · [Left to Solve #256565](https://github.com/lefttosolve2/open-math-agents/pull/256565) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/markov-countable-sections).
+
+**Verification:** Lean 4.35.0-rc2 + independent kernel replay on the prior package. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000012&version=1)
 
 ### Weighted coin flips: two cases where beating the average is guaranteed often enough
 
@@ -100,35 +171,19 @@ Writing $A\ge B$ for the pair:
 
 Both bounds work for any number of coins and do not count ties. They prove a strict version in these two cases of the [Milojević–Sudakov conjecture](https://arxiv.org/abs/2606.30287), which asks for the same probability bound with ties included, for any positive weights summing to one and $0\le p\le1/3$.
 
+[Lean project](bernoulli-critical-pair/) · [Left to Solve #257734](https://github.com/lefttosolve2/open-math-agents/pull/257734) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/bernoulli-critical-pair).
+
+**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000031&version=1)
+
 ### Boyce’s problem: one five-point pattern cannot produce a counterexample
 
 Two continuous maps from $[0,1]$ to itself can commute (give the same result in either order) and still have no point fixed by both. Take five points $a<b<c<d<e$. Suppose one map sends them to $(c,d,e,b,a)$ and the other to $(e,d,a,b,c)$, respectively. Suppose their composition sends each point no lower on $[0,a]$ and $[d,e]$, and no higher on $[a,b]$ and $[e,1]$. Then both maps must fix the same point somewhere other than the five landmarks. This pattern cannot produce a counterexample, regardless of what the composition does in the two middle intervals or how many fixed points it has.
 
-## Sources and verification
+[Lean project](boyce-five-crossing/) · [MathOverflow 200568](https://mathoverflow.net/questions/200568) · [Left to Solve #269154](https://github.com/lefttosolve2/open-math-agents/pull/269154) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/boyce-five-crossing).
 
-| Project | Original question / proof | Prior checking evidence |
-| --- | --- | --- |
-| [Signed tripartite entanglement](signed-tripartite-entanglement/) | [Bennett et al. (1999), signed exchange](https://arxiv.org/pdf/quant-ph/9908073v1#page=11) · [Acín, Vidal and Cirac](https://arxiv.org/abs/quant-ph/0202056) | all-block-length obstruction<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49328439570) |
-| [Tripartite entanglement](tripartite-entanglement/) | [Bennett et al. (1999)](https://arxiv.org/pdf/quant-ph/9908073v1#page=9) | Lean 4.35.0 and independent kernel replay; includes mixed assistance<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416051) |
-| [Minkowski’s product conjecture](minkowski-product-linear-forms/) | [Remak (1923)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0017/LOG_0006.pdf) · [Ordentlich–Weiss–Klartag (2026)](https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/Minkowski_42_revised_0.pdf) | Lean 4.33.1 kernel replay of the three results before the module port<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49186830473/job/151312474025) |
-| [Steiner’s three spheres](steiner-three-spheres/) | [Research note and historical source](steiner-three-spheres/) | Lean 4.35.0; geometric classification and nonconstructibility<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768477467) |
-| [Quadratic Golod–Shafarevich threshold](quadratic-golod-shafarevich-threshold/) | [Iyudu and Shkarin, Conjecture 6.3](https://arxiv.org/pdf/1601.00554#page=10) · [Research note](quadratic-golod-shafarevich-threshold/QuadraticThreshold-v5.pdf) | [Lean 4.35.0 and fresh kernel replay](quadratic-golod-shafarevich-threshold/VERIFICATION.md), six statements<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49762563985/job/153301109875) |
-| [Borel hyperfiniteness for nilpotent extensions](borel-hyperfiniteness/) | [Theorem A](borel-hyperfiniteness/nilpotent-extensions.pdf) | [Lean 4.35.0 proof](borel-hyperfiniteness/Solution.lean); all Borel actions, including nonfree actions<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49344605977/job/151849196757) |
-| [Hilbert flat disks](hilbert-flat-disks/) | [Proof and comparison with earlier work](hilbert-flat-disks/) | area bound, flat disks and nonembedding<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49277418888) |
-| [Positive discrepancy](binary-determinants-and-positive-discrepancy/) | [1987 questions](https://math.dartmouth.edu/~carlp/alonetal.pdf#page=10) · [Cherkashin–Petrov](https://arxiv.org/pdf/1706.05539#page=4) · [Research note](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf) | Lean 4.35.0, seven targets: all sizes and leading asymptotics<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416110) |
-| [Near-two index coding](index-coding-near-two/) | [Background and proof](index-coding-near-two/) | four statements<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49338178055) |
-| [4-hyperclique counting](https://github.com/shalunov/math/tree/a278822a0854c23c95138be0a7d07393762c6aa5/four-hyperclique-counting) | [Four-table comparison](https://arxiv.org/pdf/2611.06813#page=6) | Lean accepted the proof; [hosted preflight](https://github.com/shalunov/math/actions/runs/49277404694) did not pass because the external kernels reached their capacity limits |
-| [Marginal entanglement rates](marginal-entanglement-rates/) | [Ganardi, Kondra and Streltsov](https://arxiv.org/pdf/2305.03488v1#page=9) | [Local Lean replay and axiom audit](marginal-entanglement-rates/FORMALIZATION.md); main rate theorem, not the catalytic corollary |
-| [Bing–Bledsoe–Mauldin](bing-bledsoe-mauldin/) | [MathOverflow 258842](https://mathoverflow.net/questions/258842) · [Left to Solve #283360](https://github.com/lefttosolve2/open-math-agents/pull/283360) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/bing-bledsoe-mauldin) | Lean 4.35.0-rc2 + independent kernel replay on the prior package<br>[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000011&version=1) |
-| [Gaussian walk](gaussian-walk/) | [MathOverflow 476168](https://mathoverflow.net/questions/476168) · [Left to Solve #256469](https://github.com/lefttosolve2/open-math-agents/pull/256469) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/gaussian-walk) | Lean 4.33.1 standalone replay on the prior package<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49762563985/job/153301109742) |
-| [Pseudo-arc: no generic planar embedding](pseudoarc-planar-orbit/) | [Left to Solve #209487](https://github.com/lefttosolve2/open-math-agents/pull/209487) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/pseudoarc-planar-orbit) | Lean 4.33.1 standalone replay<br>[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000016&version=1) |
-| [Arithmetic circuits at carving-width three](carving-width/) | [Graph proof](carving-width/README.md) · [OpenAI matrix formula, result 107](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/107.md) | Direct Lean 4.35.0-rc2 checks, including the matrix formula<br>[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49774115423/job/153340327818) |
-| [Boolean algebras: a cardinal-gap classification](boolean-algebra-cofinality/) | [Left to Solve #256567](https://github.com/lefttosolve2/open-math-agents/pull/256567) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/boolean-algebra-cofinality) | Lean 4.33.1 standalone replay<br>[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1) |
-| [Markov-kernel graph tests](markov-countable-sections/) | [MathOverflow 491880](https://mathoverflow.net/questions/491880) · [Left to Solve #256565](https://github.com/lefttosolve2/open-math-agents/pull/256565) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/markov-countable-sections) | Lean 4.35.0-rc2 + independent kernel replay on the prior package<br>[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000012&version=1) |
-| [Weighted Bernoulli sums: two strict-tail bounds](bernoulli-critical-pair/) | [Left to Solve #257734](https://github.com/lefttosolve2/open-math-agents/pull/257734) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/bernoulli-critical-pair) | Lean 4.33.1 standalone replay<br>[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000031&version=1) |
-| [Boyce five crossings](boyce-five-crossing/) | [MathOverflow 200568](https://mathoverflow.net/questions/200568) · [Left to Solve #269154](https://github.com/lefttosolve2/open-math-agents/pull/269154) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/boyce-five-crossing) | Lean 4.35.0-rc2 + independent kernel replay on the prior package<br>[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000023&version=1) |
+**Verification:** Lean 4.35.0-rc2 + independent kernel replay on the prior package. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000023&version=1)
 
-**Verification badges:** The header badges show the license and root Lean toolchain, not proof status. A **Hosted preflight passed** badge links to the public check of that project at a pinned revision. A **Palomar registered** badge links to a public, versioned registry entry and covers only the statements and source revision in that entry. Local checks are listed separately.
+**Verification badges:** A **Palomar registered** badge links to the public, versioned registration. A **Hosted preflight passed** badge links to a public check of the selected project at its pinned revision. A **Lean kernel replay passed** badge links to a local verification record. None is a repo-wide result; the header’s Lean badge gives the root toolchain pin.
 
 ## Research notes
 
@@ -142,8 +197,6 @@ See each note for its verification status and related work.
 
 [The Baire ultrafilter is not below Martin measure](baire-ultrafilter/): two infinite bit strings have the same Turing degree if each can serve as an oracle to compute the other. Under the Axiom of Determinacy, every map on these degrees sends all sufficiently powerful oracles into a topologically negligible set. Thus no map turns the rule “holds for all sufficiently powerful oracles” into “holds for a topologically typical oracle.” This answers the Baire half of [Lutz and Siskind’s Question 5](https://arxiv.org/html/2305.19646v3#S7), also asked by Day and Marks; the fair-coin half remains open. The proof gives a separate rigidity theorem for Borel maps into arbitrary countable Borel equivalence relations.
 
-[The inradius of the cut polytope](cut-polytope-inradius/): two conjectures from 1992 answered. Triangle inequalities are exactly the nearest facets, and a cubic-time arithmetic algorithm finds a cut meeting the sharp bound for signed weights.
-
 [Binary determinant intervals](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf): the same construction realizes every integer determinant in a range that approaches the Hadamard bound on a logarithmic scale. This part of the note is not included in the Lean verification.
 
 ## Reproduce
@@ -151,7 +204,7 @@ See each note for its verification status and related work.
 Check out the commit you want to verify and run these commands from the repository root. The older tagged snapshots linked above predate the carving-width and Minkowski projects.
 
 ```sh
-cd carving-width  # or another project directory from the table
+cd carving-width  # or another project directory linked above
 lake exe cache get
 lake build
 ```

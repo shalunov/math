@@ -1,5 +1,7 @@
 # What the Lean proof covers
 
+[![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555)](FORMALIZATION.md)
+
 Can a network of laboratories produce more copies of a pure entangled state
 if each copy need only look right on its own? **No.** Even if the laboratories
 meet the accuracy requirement only on average and the copies may have

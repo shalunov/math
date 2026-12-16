@@ -1,5 +1,7 @@
 # Broadcast rate approaching two, with unbounded linear cost over every field
 
+[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49338178055)
+
 A sender holds one message for each receiver. Each receiver already knows the messages of its neighbors in a graph and must recover its own from the same broadcast. The broadcast rate measures how many bits the sender transmits per bit of each receiver’s message.
 
 For every ε > 0, some graphs admit a broadcast of rate below 2 + ε, yet every linear encoding needs arbitrarily high rate, even if it can choose any finite field and any block length. Exactly at rate 2, this separation is impossible: if any code achieves rate at most 2 in the asymptotic sense, two scalar linear transmissions suffice over every field. The result isolates a sharp threshold for the cost of restricting the encoder to be linear.

@@ -1,5 +1,7 @@
 # The inradius of the cut polytope
 
+[![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555)](VERIFICATION.md)
+
 Split $n\ge 3$ points into two groups. For each pair, record 1 if the split
 separates them and 0 otherwise. The **cut polytope** consists of the
 averages of these vectors under all probability distributions on splits.

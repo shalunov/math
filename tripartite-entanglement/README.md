@@ -1,5 +1,7 @@
 # No finite set reversibly generates tripartite pure-state entanglement
 
+[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416051)
+
 [Research note (PDF)](tripartite-entanglement.pdf) · [LaTeX source](tripartite-entanglement.tex)
 
 **This resolves the finite reversible entanglement generating-set question posed by [Bennett, Popescu, Rohrlich, Smolin and Thapliyal in 1999](https://arxiv.org/pdf/quant-ph/9908073v1#page=9).** No finite list of pure states is a universal reversible resource for three laboratories.

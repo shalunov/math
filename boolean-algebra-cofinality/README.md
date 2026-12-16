@@ -1,5 +1,7 @@
 # When a cardinal gap forces a cofinality test for countably complete Boolean algebras
 
+[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1)
+
 Fix a singular cardinal κ below the first measurable cardinal. If
 κ < 2^{<κ} < 2^κ, a countably complete Boolean algebra of size 2^{<κ}
 with only principal countably complete ultrafilters exists **exactly when
