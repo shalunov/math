@@ -1,3 +1,4 @@
+module
 import QuadraticThreshold
 
 #check Quadratic.uniform_witness

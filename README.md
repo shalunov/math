@@ -61,7 +61,7 @@ Given $n$ vertices and a list of allowed triples, count the groups of four verti
 
 ### Correlated outputs cannot improve pure entanglement production
 
-Several laboratories share copies of an arbitrary mixed quantum state. They want to produce as many copies as possible of a pure entangled target using local operations and classical messages. Could they increase the yield by making each output look right on its own while allowing correlations between outputs? [No](marginal-entanglement-rates/): at the same asymptotic rate, they can make the entire output close to a product of independent target copies. The [Lean proof](marginal-entanglement-rates/lean/TreeStockProof.lean) builds that protocol without supplied entanglement; the paper’s separate catalytic corollary is not formalized here.
+Several laboratories share copies of an arbitrary mixed quantum state. They want to produce as many copies as possible of a pure entangled target using local operations and classical messages. Could they increase the yield by making each output look right on its own while allowing correlations between outputs? [No](marginal-entanglement-rates/): at the same asymptotic rate, they can make the entire output close to a product of independent target copies. The [Lean proof](marginal-entanglement-rates/TreeStockProof.lean) builds that protocol without supplied entanglement; the paper’s separate catalytic corollary is not formalized here.
 
 ### Abstract rectangles: a 1974 question answered
 

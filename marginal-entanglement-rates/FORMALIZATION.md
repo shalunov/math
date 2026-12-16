@@ -10,7 +10,7 @@ target need not connect all laboratories.
 This answers the question following Proposition 4 of
 [Ganardi, Kondra and Streltsov](https://arxiv.org/pdf/2305.03488v2#page=11)
 ([first version, after Proposition 6](https://arxiv.org/pdf/2305.03488v1#page=9)).
-The proof ends in [TreeStockProof.lean](lean/TreeStockProof.lean).
+The proof ends in [TreeStockProof.lean](TreeStockProof.lean).
 This is the first equality in Theorem 1 of the manuscript, with its
 average-error and all-block-length assertions.
 
@@ -94,4 +94,9 @@ arbitrary mixed output states.
 
 ## Replay
 
-Use Lean 4.35.0 with a checkout of [Mathlib at the pinned commit](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). In that checkout, run `lake exe cache get` and then `lake env sh /absolute/path/to/marginal-entanglement-rates/compile.sh`. The script builds the standalone modules in dependency order. The [verification record](verification/record.json) pins Mathlib and records source hashes; the [axiom audit](verification/axioms.txt) gives the three final declarations. The three final declarations use only `propext`, `Classical.choice`, and `Quot.sound`. This was a local Lean replay, not a hosted Palomar check.
+Use Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+In the project directory run `sha256sum -c PROOF-SOURCES.sha256`,
+`lake exe cache get`, then `lake build MarginalRatesChallenge TreeStockProof`.
+Run `lake comparator --config comparator.json` in a compatible sandbox.
+The files under `verification/` record the original proof archive build.
+The current comparison covers the two statements in `comparator.json`.

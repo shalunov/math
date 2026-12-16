@@ -1872,8 +1872,10 @@ theorem subseq_integral_mul {w : ℕ → ℝ → ℝ} {B : ℝ}
   let T := (ContinuousLinearMap.mul ℝ ℝ).lpPairing (volume : Measure ℝ) ∞ 1
   let u : ℕ → WeakDual ℝ E := fun n ↦ StrongDual.toWeakDual (T ((v n).toLp (w n)))
   have hnorm (n : ℕ) : ‖(v n).toLp (w n)‖ ≤ B := by
-    rw [Lp.norm_toLp, eLpNorm_exponent_top]
-    have H := eLpNormEssSup_le_of_ae_bound (μ := volume) (ae_of_all _ (hb n))
+    rw [Lp.norm_toLp]
+    have H : eLpNorm (w n) ∞ (volume : Measure ℝ) ≤ ENNReal.ofReal B := by
+      rw [eLpNorm_exponent_top (hm n).aestronglyMeasurable]
+      exact eLpNormEssSup_le_of_ae_bound (μ := volume) (ae_of_all _ (hb n))
     exact (ENNReal.toReal_le_toReal ((v n).ne) ENNReal.ofReal_ne_top).mpr H |>.trans_eq
       (ENNReal.toReal_ofReal hB)
   have ball (n : ℕ) : u n ∈ WeakDual.toStrongDual ⁻¹' Metric.closedBall (0 : StrongDual ℝ E) (‖T‖ * B) := by

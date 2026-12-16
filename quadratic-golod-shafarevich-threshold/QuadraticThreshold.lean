@@ -1,20 +1,22 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.List.Count
-import Mathlib.Data.List.FinRange
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.LinearAlgebra.FreeAlgebra
-import Mathlib.RingTheory.TwoSidedIdeal.Operations
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.Tactic.Linarith
+module
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.List.Count
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.LinearAlgebra.FreeAlgebra
+public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Tactic.Linarith
 
+@[expose] public section
 /-!
 # The sharp quadratic Golod–Shafarevich threshold, over every field
 

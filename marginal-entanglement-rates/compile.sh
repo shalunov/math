@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"/lean
+cd "$(dirname "$0")"
 mkdir -p build
 export LEAN_PATH="$PWD/build:$LEAN_PATH"
 export LEAN_NUM_THREADS=1
