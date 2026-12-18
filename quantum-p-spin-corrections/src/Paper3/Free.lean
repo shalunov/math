@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Matrix.Normed
 public import Paper3.Loops
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 @[expose] public section

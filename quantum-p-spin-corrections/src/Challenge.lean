@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential

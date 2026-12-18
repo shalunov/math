@@ -17,4 +17,4 @@ The release replay script was exercised in a new build directory. It checked sou
 
 ## Lean 4.35.0 Palomar preflight
 
-The historical verification above refers to the immutable initial release. This snapshot adds module headers without modifying the 371 proof bodies, documented in `SOURCE-PORT.tsv`. The pinned checker independently compares `Challenge` and `Solution` using `comparator.json`. The full Lean 4.35.0 preflight is pending; this snapshot is not a Palomar registration or editorial verdict.
+The historical verification above refers to the immutable initial release. This snapshot adds module headers and explicit Mathlib imports without modifying the 371 proof bodies, documented in `SOURCE-PORT.tsv`. The pinned checker independently compares `Challenge` and `Solution` using `comparator.json`. The full Lean 4.35.0 preflight is pending; this snapshot is not a Palomar registration or editorial verdict.

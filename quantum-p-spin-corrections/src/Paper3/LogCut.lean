@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Matrix.Normed
 public import Paper3.Rewarded
 @[expose] public section
 

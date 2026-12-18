@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Matrix.Normed
 public import FullLoopEnvelope
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.LinearAlgebra.Matrix.Trace
