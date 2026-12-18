@@ -1,4 +1,8 @@
-import Paper3.MomentRate
+module
+
+public import Paper3.MomentRate
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.High

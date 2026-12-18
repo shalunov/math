@@ -1,5 +1,9 @@
-import Paper3.Blocks
-import Paper3.Leading
+module
+
+public import Paper3.Blocks
+public import Paper3.Leading
+@[expose] public section
+
 noncomputable section
 open Matrix Filter Topology MeasureTheory ProbabilityTheory Finset
 namespace Paper3.FrozenUpper

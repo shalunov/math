@@ -1,5 +1,9 @@
-import UnfrozenLawCore
-import MomentLimit
+module
+
+public import UnfrozenLawCore
+public import MomentLimit
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

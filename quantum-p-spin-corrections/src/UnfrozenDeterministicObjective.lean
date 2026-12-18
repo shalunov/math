@@ -1,6 +1,10 @@
-import UnfrozenGaussianClip
-import UnfrozenLowerLoss
-import Paper3.Profiles
+module
+
+public import UnfrozenGaussianClip
+public import UnfrozenLowerLoss
+public import Paper3.Profiles
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

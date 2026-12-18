@@ -1,4 +1,8 @@
-import Paper3.Coordinate
+module
+
+public import Paper3.Coordinate
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Filter
 open scoped Topology

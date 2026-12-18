@@ -1,5 +1,9 @@
-import PhysicalManyFinish
-import ColdAssembly
+module
+
+public import PhysicalManyFinish
+public import ColdAssembly
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Matrix
 namespace Paper3.OpenGlue

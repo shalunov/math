@@ -1,4 +1,8 @@
-import Localized4
+module
+
+public import Localized4
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

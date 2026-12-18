@@ -1,4 +1,8 @@
-import Paper3.ActivityLaw
+module
+
+public import Paper3.ActivityLaw
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

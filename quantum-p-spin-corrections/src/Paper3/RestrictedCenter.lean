@@ -1,4 +1,8 @@
-import Verified4
+module
+
+public import Verified4
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.Cut

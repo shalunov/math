@@ -1,7 +1,11 @@
-import QuantumScoreKernel
-import QuantumEq7Actual
-import QuantumTaylorMoments
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import QuantumScoreKernel
+public import QuantumEq7Actual
+public import QuantumTaylorMoments
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped Topology Interval

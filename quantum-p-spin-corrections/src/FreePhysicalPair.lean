@@ -1,6 +1,10 @@
-import Paper3.Occupation
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import Paper3.Occupation
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Finset Filter

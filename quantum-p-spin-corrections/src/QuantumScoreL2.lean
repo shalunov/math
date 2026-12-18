@@ -1,4 +1,8 @@
-import QuantumScoreLimit
+module
+
+public import QuantumScoreLimit
+
+@[expose] public section
 
 open MeasureTheory Set Filter ProbabilityTheory InformationTheory
 open scoped Topology ENNReal InnerProductSpace

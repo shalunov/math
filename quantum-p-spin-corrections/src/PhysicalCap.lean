@@ -1,4 +1,8 @@
-import PhysicalCell
+module
+
+public import PhysicalCell
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset
 open scoped ENNReal

@@ -1,4 +1,8 @@
-import Paper3.Replica
+module
+
+public import Paper3.Replica
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 namespace Paper3

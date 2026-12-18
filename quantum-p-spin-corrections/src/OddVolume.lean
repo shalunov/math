@@ -1,4 +1,8 @@
-import Paper3.QuenchedCost
+module
+
+public import Paper3.QuenchedCost
+
+@[expose] public section
 
 noncomputable section
 open Filter Topology Set MeasureTheory ProbabilityTheory

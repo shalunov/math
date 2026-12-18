@@ -1,1 +1,5 @@
-import Paper3.RestrictedLaplace
+module
+
+public import Paper3.RestrictedLaplace
+@[expose] public section
+

@@ -1,4 +1,8 @@
-import FrozenShortMoments
+module
+
+public import FrozenShortMoments
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Finset Filter

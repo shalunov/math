@@ -1,6 +1,10 @@
-import QuantumTaylorEnvelope
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Tactic.FieldSimp
+module
+
+public import QuantumTaylorEnvelope
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 open MeasureTheory Set
 namespace FiniteOrderHelper.QuantumLocal

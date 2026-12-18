@@ -1,6 +1,10 @@
-import FrozenSectorSplit
-import FrozenShapeScore
-import FrozenGaussShift
+module
+
+public import FrozenSectorSplit
+public import FrozenShapeScore
+public import FrozenGaussShift
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

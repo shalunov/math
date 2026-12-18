@@ -1,4 +1,8 @@
-import OpenSlot
+module
+
+public import OpenSlot
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Filter
 namespace Paper3.OpenGlue

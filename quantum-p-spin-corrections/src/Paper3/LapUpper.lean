@@ -1,4 +1,8 @@
-import Paper3.LossTail
+module
+
+public import Paper3.LossTail
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

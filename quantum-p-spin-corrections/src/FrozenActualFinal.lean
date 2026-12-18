@@ -1,5 +1,9 @@
-import FrozenPureFinal
-import PhysicalOriginalFrozenLogs
+module
+
+public import FrozenPureFinal
+public import PhysicalOriginalFrozenLogs
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

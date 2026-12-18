@@ -1,4 +1,8 @@
-import UnfrozenClockMoment
+module
+
+public import UnfrozenClockMoment
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

@@ -1,4 +1,8 @@
-import Paper3.Limit
+module
+
+public import Paper3.Limit
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 namespace Paper3

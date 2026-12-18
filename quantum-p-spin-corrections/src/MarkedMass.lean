@@ -1,4 +1,8 @@
-import MarkedPair
+module
+
+public import MarkedPair
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

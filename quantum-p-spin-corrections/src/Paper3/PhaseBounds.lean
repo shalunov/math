@@ -1,4 +1,8 @@
-import Paper3.ActiveSites
+module
+
+public import Paper3.ActiveSites
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.Cut

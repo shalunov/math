@@ -1,4 +1,8 @@
-import PhysicalFinalTransfer
+module
+
+public import PhysicalFinalTransfer
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 open scoped Interval

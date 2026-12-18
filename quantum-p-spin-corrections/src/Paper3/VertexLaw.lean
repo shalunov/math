@@ -1,5 +1,9 @@
-import Paper3.Retained
-import Paper3.AuxGuard
+module
+
+public import Paper3.Retained
+public import Paper3.AuxGuard
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.High

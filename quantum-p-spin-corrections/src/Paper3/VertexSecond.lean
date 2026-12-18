@@ -1,5 +1,9 @@
-import Paper3.VertexMean
-import Paper3.OverlapCount
+module
+
+public import Paper3.VertexMean
+public import Paper3.OverlapCount
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.High

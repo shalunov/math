@@ -1,4 +1,8 @@
-import FreePhysicalPair
+module
+
+public import FreePhysicalPair
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Finset Filter

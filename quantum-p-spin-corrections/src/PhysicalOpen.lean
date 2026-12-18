@@ -1,4 +1,8 @@
-import PhysicalTrace
+module
+
+public import PhysicalTrace
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset Matrix NormedSpace
 namespace Paper3.PhysicalGlue

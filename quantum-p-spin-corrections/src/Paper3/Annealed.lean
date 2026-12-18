@@ -1,4 +1,8 @@
-import Paper3.FeynmanKac
+module
+
+public import Paper3.FeynmanKac
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 namespace Paper3

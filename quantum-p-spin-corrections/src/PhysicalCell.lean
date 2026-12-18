@@ -1,5 +1,9 @@
-import PhysicalTime
-import Mathlib.MeasureTheory.Measure.Haar.Unique
+module
+
+public import PhysicalTime
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 namespace Paper3.PhysicalGlue

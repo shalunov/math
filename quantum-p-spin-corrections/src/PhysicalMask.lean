@@ -1,5 +1,9 @@
-import PhysicalFullProfile
-import ColdFeature
+module
+
+public import PhysicalFullProfile
+public import ColdFeature
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 namespace Paper3.PhysicalGlue

@@ -1,7 +1,11 @@
-import Paper3.Gaussian
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Tactic.FunProp
+module
+
+public import Paper3.Gaussian
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Tactic.FunProp
+@[expose] public section
+
 noncomputable section
 open MeasureTheory ProbabilityTheory Matrix Finset NormedSpace
 open scoped Matrix.Norms.Operator

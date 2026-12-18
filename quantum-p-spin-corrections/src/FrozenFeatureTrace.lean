@@ -1,4 +1,8 @@
-import FrozenFeatureMass
+module
+
+public import FrozenFeatureMass
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Finset Filter

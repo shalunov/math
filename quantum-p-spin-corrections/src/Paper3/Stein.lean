@@ -1,6 +1,10 @@
-import Paper3.Split
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import Paper3.Split
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+@[expose] public section
+
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter
 namespace Paper3.Conc

@@ -1,5 +1,9 @@
-import PhysicalTrace
-import PhysicalCap
+module
+
+public import PhysicalTrace
+public import PhysicalCap
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 namespace Paper3.PhysicalGlue

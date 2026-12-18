@@ -1,5 +1,9 @@
-import UnfrozenLaw
-import PowerLoss
+module
+
+public import UnfrozenLaw
+public import PowerLoss
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set Finset

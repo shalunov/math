@@ -1,6 +1,10 @@
-import UnfrozenGaussianClip
-import Paper3.Envelopes
-import Paper3.FiniteTypical
+module
+
+public import UnfrozenGaussianClip
+public import Paper3.Envelopes
+public import Paper3.FiniteTypical
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

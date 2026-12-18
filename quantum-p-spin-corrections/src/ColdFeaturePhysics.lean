@@ -1,5 +1,9 @@
-import ColdFeature
-import Paper3.Profiles
+module
+
+public import ColdFeature
+public import Paper3.Profiles
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Finset

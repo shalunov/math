@@ -1,5 +1,9 @@
-import FrozenCropLocalization
-import FrozenCoefficient
+module
+
+public import FrozenCropLocalization
+public import FrozenCoefficient
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

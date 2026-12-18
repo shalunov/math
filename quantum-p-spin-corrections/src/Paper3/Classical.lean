@@ -1,4 +1,8 @@
-import Paper3.Comparison
+module
+
+public import Paper3.Comparison
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Matrix Finset ProbabilityTheory
 namespace Paper3

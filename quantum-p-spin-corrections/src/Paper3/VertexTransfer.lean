@@ -1,4 +1,8 @@
-import Paper3.Maximum
+module
+
+public import Paper3.Maximum
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.High

@@ -1,4 +1,8 @@
-import Paper3.Model
+module
+
+public import Paper3.Model
+@[expose] public section
+
 noncomputable section
 open Matrix Finset
 namespace Paper3

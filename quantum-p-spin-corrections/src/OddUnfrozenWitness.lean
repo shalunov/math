@@ -1,4 +1,8 @@
-import OddUnfrozenWeighted
+module
+
+public import OddUnfrozenWeighted
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

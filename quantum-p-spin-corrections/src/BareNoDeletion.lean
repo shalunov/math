@@ -1,6 +1,10 @@
-import OccupationTransport
-import TransferBounds
-import Paper3.PotentialLoops
+module
+
+public import OccupationTransport
+public import TransferBounds
+public import Paper3.PotentialLoops
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

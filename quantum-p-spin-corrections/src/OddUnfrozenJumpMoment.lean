@@ -1,4 +1,8 @@
-import OddUnfrozenCalendar
+module
+
+public import OddUnfrozenCalendar
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

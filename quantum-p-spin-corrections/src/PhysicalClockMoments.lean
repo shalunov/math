@@ -1,4 +1,8 @@
-import PhysicalHalfCuts
+module
+
+public import PhysicalHalfCuts
+@[expose] public section
+
 noncomputable section
 set_option maxHeartbeats 300000
 set_option linter.style.haveILetI false

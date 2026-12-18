@@ -1,4 +1,8 @@
-import DeletedLoss
+module
+
+public import DeletedLoss
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

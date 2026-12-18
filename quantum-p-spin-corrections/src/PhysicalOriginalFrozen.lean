@@ -1,4 +1,8 @@
-import PhysicalRotationHits
+module
+
+public import PhysicalRotationHits
+@[expose] public section
+
 noncomputable section
 set_option linter.style.haveILetI false
 open MeasureTheory Filter

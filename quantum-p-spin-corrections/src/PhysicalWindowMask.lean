@@ -1,5 +1,9 @@
-import PhysicalCutWindows
-import MultiMatrix
+module
+
+public import PhysicalCutWindows
+public import MultiMatrix
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 namespace Paper3.OpenGlue

@@ -1,5 +1,9 @@
-import Paper3.RestrictedCenter
-import Mathlib.Probability.Kernel.Representation
+module
+
+public import Paper3.RestrictedCenter
+public import Mathlib.Probability.Kernel.Representation
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.Cut

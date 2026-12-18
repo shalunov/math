@@ -1,4 +1,8 @@
-import Paper3.Threshold
+module
+
+public import Paper3.Threshold
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.High

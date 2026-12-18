@@ -1,4 +1,8 @@
-import MomentLimit
+module
+
+public import MomentLimit
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set

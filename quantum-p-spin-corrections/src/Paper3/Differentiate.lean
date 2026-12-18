@@ -1,4 +1,8 @@
-import Paper3.GibbsMean
+module
+
+public import Paper3.GibbsMean
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Filter
 open scoped Topology

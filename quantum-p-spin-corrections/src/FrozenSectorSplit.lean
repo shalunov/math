@@ -1,6 +1,10 @@
-import FrozenCropIdentity
-import Paper3.TurnLaw
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import FrozenCropIdentity
+public import Paper3.TurnLaw
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

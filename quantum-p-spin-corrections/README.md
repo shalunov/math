@@ -26,14 +26,17 @@ The remainders are $o(p^{-2})$ in the quantum regime and $o(p^{-1})$ in the two 
 
 [`Paper3.Pass6.strictThermalPressure`](src/Pass6StrictThermalPressure.lean) proves `Paper3.StrictThermalPressure`, the main theorem under the article’s normalization. A separate checked comparison transfers the volume envelopes to the Hamiltonian with distinct interaction indices. The theorem passed an independent Lean kernel replay with only `propext`, `Classical.choice`, and `Quot.sound`. The formal proof verifies the theorem; it need not follow every line of the paper.
 
+The original independent replay used [the Lean 4.33.1 release](https://github.com/shalunov/math/tree/bdbb6eed9c83b73170312c4f8ba1fbec0926cef0/quantum-p-spin-corrections). This compatibility snapshot changes module headers and pins Lean 4.35.0 for Palomar preflight; the proof bodies and paper are unchanged. The 4.35 verification is pending the hosted run.
+
 From this directory, with elan installed:
 
 ```sh
 lake exe cache get
-bash scripts/replay.sh
+lake build
+lake comparator --config comparator.json --out comparator-report.json
 ```
 
-The Lean project pins Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The replay builds the proof from source and checks the final declaration.
+The compatibility snapshot pins Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The challenge contains the expected statement placeholder; the solution imports only the completed proof and is checked separately.
 
 ## Attribution
 

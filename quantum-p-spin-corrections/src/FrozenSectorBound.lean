@@ -1,6 +1,10 @@
-import FrozenFiniteCover
-import FrozenEntropyCell
-import FrozenStaticSigns
+module
+
+public import FrozenFiniteCover
+public import FrozenEntropyCell
+public import FrozenStaticSigns
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter Set

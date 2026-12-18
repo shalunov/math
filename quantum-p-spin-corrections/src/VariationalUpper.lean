@@ -1,4 +1,8 @@
-import DensityBridge
+module
+
+public import DensityBridge
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set

@@ -1,5 +1,9 @@
-import FrozenAsymMoment
-import Paper3.Target
+module
+
+public import FrozenAsymMoment
+public import Paper3.Target
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set

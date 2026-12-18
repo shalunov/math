@@ -1,6 +1,10 @@
-import TwoFlipTrial
-import TrialCoefficient
-import Paper3.Product
+module
+
+public import TwoFlipTrial
+public import TrialCoefficient
+public import Paper3.Product
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

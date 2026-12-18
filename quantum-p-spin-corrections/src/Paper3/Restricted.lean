@@ -1,4 +1,8 @@
-import Paper3.Tensor
+module
+
+public import Paper3.Tensor
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 namespace Paper3

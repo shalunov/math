@@ -1,4 +1,8 @@
-import Paper3.EvenLimit
+module
+
+public import Paper3.EvenLimit
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset ProbabilityTheory
 namespace Paper3.Distinct

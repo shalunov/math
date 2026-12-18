@@ -1,6 +1,10 @@
-import UnfrozenTrialSigns
-import Paper3.AuxGuard
-import Paper3.Replica
+module
+
+public import UnfrozenTrialSigns
+public import Paper3.AuxGuard
+public import Paper3.Replica
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

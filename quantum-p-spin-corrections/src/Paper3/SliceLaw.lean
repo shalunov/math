@@ -1,4 +1,8 @@
-import Paper3.Densities
+module
+
+public import Paper3.Densities
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

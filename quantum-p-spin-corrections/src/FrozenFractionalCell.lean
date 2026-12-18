@@ -1,5 +1,9 @@
-import FrozenGaussShift
-import Mathlib.Analysis.MeanInequalitiesPow
+module
+
+public import FrozenGaussShift
+public import Mathlib.Analysis.MeanInequalitiesPow
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter

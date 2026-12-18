@@ -1,6 +1,10 @@
-import UnfrozenTrialEntropy
-import UnfrozenCalendarCandidate
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import UnfrozenTrialEntropy
+public import UnfrozenCalendarCandidate
+public import Mathlib.MeasureTheory.Measure.WithDensity
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

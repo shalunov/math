@@ -1,5 +1,9 @@
-import QuantumActionControls
-import QuantumIntegratedTaylor
+module
+
+public import QuantumActionControls
+public import QuantumIntegratedTaylor
+
+@[expose] public section
 
 open MeasureTheory Set Filter InformationTheory
 open scoped ENNReal

@@ -1,5 +1,9 @@
-import Paper3.Gaussian
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Paper3.Gaussian
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+@[expose] public section
+
 noncomputable section
 open Finset
 open scoped RealInnerProductSpace

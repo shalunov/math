@@ -1,5 +1,9 @@
-import FrozenShapeScore
-import Mathlib.Analysis.Convex.Mul
+module
+
+public import FrozenShapeScore
+public import Mathlib.Analysis.Convex.Mul
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter

@@ -1,4 +1,8 @@
-import Paper3.Cancellation
+module
+
+public import Paper3.Cancellation
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Filter
 open scoped Topology

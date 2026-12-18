@@ -1,4 +1,8 @@
-import Laplace5
+module
+
+public import Laplace5
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

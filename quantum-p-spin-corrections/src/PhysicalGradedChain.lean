@@ -1,5 +1,9 @@
-import PhysicalOpen
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
+module
+
+public import PhysicalOpen
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset Matrix
 namespace Paper3.PhysicalGlue

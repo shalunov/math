@@ -1,5 +1,9 @@
-import PhysicalRotate
-import Mathlib.MeasureTheory.Measure.Haar.Unique
+module
+
+public import PhysicalRotate
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 open scoped ENNReal

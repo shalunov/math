@@ -1,4 +1,8 @@
-import PhysicalTrace
+module
+
+public import PhysicalTrace
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Paper3.OpenGlue

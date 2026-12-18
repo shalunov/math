@@ -1,5 +1,9 @@
-import FrozenWarmLimits
-import UnfrozenPowerRow
+module
+
+public import FrozenWarmLimits
+public import UnfrozenPowerRow
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

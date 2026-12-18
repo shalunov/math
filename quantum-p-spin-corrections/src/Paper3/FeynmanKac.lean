@@ -1,5 +1,9 @@
-import Paper3.Closure
-import Paper3.Checkpoint
+module
+
+public import Paper3.Closure
+public import Paper3.Checkpoint
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 namespace Paper3

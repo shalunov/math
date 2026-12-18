@@ -1,4 +1,8 @@
-import PhysicalWeightRotate
+module
+
+public import PhysicalWeightRotate
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 open scoped ENNReal

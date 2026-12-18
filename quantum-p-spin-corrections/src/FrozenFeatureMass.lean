@@ -1,5 +1,9 @@
-import FrozenFeatureFinite
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import FrozenFeatureFinite
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Finset Filter

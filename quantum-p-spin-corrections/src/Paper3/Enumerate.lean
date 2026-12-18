@@ -1,4 +1,8 @@
-import Paper3.Induction
+module
+
+public import Paper3.Induction
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Paper3.Labels

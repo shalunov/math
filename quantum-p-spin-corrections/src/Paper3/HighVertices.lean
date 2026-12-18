@@ -1,5 +1,9 @@
-import Paper3.VertexTransfer
-import Paper3.PeakLipschitz
+module
+
+public import Paper3.VertexTransfer
+public import Paper3.PeakLipschitz
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.High

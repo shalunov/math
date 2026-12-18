@@ -1,4 +1,8 @@
-import Paper3.Corrected
+module
+
+public import Paper3.Corrected
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Paper3

@@ -1,4 +1,8 @@
-import Paper3.Resample
+module
+
+public import Paper3.Resample
+@[expose] public section
+
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset
 namespace Paper3.Conc

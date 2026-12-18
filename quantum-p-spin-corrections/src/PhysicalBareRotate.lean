@@ -1,4 +1,8 @@
-import PhysicalRotateLaw
+module
+
+public import PhysicalRotateLaw
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 open scoped ENNReal

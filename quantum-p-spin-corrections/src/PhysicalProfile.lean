@@ -1,4 +1,8 @@
-import PhysicalSlot
+module
+
+public import PhysicalSlot
+@[expose] public section
+
 noncomputable section
 open Finset Filter Topology
 namespace Paper3.PhysicalGlue

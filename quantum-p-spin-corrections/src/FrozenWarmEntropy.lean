@@ -1,4 +1,8 @@
-import FrozenWarmLoss
+module
+
+public import FrozenWarmLoss
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Finset Set

@@ -1,6 +1,10 @@
-import FrozenShortCore
-import Paper3.Occupation
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import FrozenShortCore
+public import Paper3.Occupation
+public import Mathlib.MeasureTheory.Integral.Pi
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Finset

@@ -1,4 +1,8 @@
-import Paper3.AverageBound
+module
+
+public import Paper3.AverageBound
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

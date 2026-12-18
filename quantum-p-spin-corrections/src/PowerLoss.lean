@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.Order.Ring.Pow
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 open Finset

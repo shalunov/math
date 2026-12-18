@@ -1,5 +1,9 @@
-import FrozenFractionalCell
-import FrozenSectorSplit
+module
+
+public import FrozenFractionalCell
+public import FrozenSectorSplit
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter Set

@@ -1,4 +1,8 @@
-import Paper3.FiniteNet
+module
+
+public import Paper3.FiniteNet
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset
 namespace Paper3.Thermo

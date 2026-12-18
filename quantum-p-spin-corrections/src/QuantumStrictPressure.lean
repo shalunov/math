@@ -1,5 +1,9 @@
-import QuantumOptimizer
-import QuantumJoin
+module
+
+public import QuantumOptimizer
+public import QuantumJoin
+
+@[expose] public section
 
 open MeasureTheory Filter ProbabilityTheory
 open scoped Topology

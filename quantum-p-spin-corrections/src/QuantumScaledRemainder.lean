@@ -1,4 +1,8 @@
-import QuantumActionRemainder
+module
+
+public import QuantumActionRemainder
+
+@[expose] public section
 
 open MeasureTheory Filter InformationTheory
 open scoped ENNReal Topology

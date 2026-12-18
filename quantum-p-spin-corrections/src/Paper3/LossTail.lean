@@ -1,4 +1,8 @@
-import Paper3.GridCells
+module
+
+public import Paper3.GridCells
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

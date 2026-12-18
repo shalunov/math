@@ -1,5 +1,9 @@
-import Paper3.Target
-import Paper3.Latest
+module
+
+public import Paper3.Target
+public import Paper3.Latest
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Paper3

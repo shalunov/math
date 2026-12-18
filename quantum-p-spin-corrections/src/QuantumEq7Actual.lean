@@ -1,6 +1,10 @@
-import QuantumEq7
-import FreePhysicalCircleAE
-import Mathlib.Tactic.NormNum
+module
+
+public import QuantumEq7
+public import FreePhysicalCircleAE
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 open MeasureTheory Filter Set InformationTheory
 open scoped ENNReal Topology

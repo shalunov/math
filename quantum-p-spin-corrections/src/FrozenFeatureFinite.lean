@@ -1,5 +1,9 @@
-import FrozenSampledPath
-import Paper3.Classical
+module
+
+public import FrozenSampledPath
+public import Paper3.Classical
+
+@[expose] public section
 
 noncomputable section
 open Finset MeasureTheory

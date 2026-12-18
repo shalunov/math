@@ -1,4 +1,8 @@
-import Paper3.Profiles
+module
+
+public import Paper3.Profiles
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset
 namespace Paper3.Thermo

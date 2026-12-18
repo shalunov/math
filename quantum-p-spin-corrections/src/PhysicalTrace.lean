@@ -1,4 +1,8 @@
-import FrozenMaskedProfile
+module
+
+public import FrozenMaskedProfile
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Matrix
 namespace Paper3.PhysicalGlue

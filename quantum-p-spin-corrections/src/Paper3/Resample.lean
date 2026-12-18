@@ -1,4 +1,8 @@
-import Paper3.Scalar
+module
+
+public import Paper3.Scalar
+@[expose] public section
+
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset
 namespace Paper3.Conc

@@ -1,4 +1,8 @@
-import Paper3.Labels
+module
+
+public import Paper3.Labels
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 namespace Paper3.Labels

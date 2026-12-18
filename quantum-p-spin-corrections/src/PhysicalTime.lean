@@ -1,5 +1,9 @@
-import Paper3.PotentialLoops
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Paper3.PotentialLoops
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 open scoped ENNReal Interval

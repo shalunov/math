@@ -1,4 +1,8 @@
-import Paper3.PathFields
+module
+
+public import Paper3.PathFields
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 namespace Paper3

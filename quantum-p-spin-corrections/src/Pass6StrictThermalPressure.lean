@@ -1,5 +1,9 @@
-import Pass6WithOddVolume
-import FrozenActualEnvelopes
+module
+
+public import Pass6WithOddVolume
+public import FrozenActualEnvelopes
+
+@[expose] public section
 
 namespace Paper3.Pass6
 

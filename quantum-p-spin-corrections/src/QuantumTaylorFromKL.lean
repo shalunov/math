@@ -1,6 +1,10 @@
-import QuantumLocal
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Positivity
+module
+
+public import QuantumLocal
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 namespace FiniteOrderHelper.QuantumLocal
 

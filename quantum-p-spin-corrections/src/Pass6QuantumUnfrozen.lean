@@ -1,5 +1,9 @@
-import Pass6Composition
-import UnfrozenStrictPressure
+module
+
+public import Pass6Composition
+public import UnfrozenStrictPressure
+
+@[expose] public section
 
 namespace Paper3.Pass6
 

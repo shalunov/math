@@ -1,4 +1,8 @@
-import Paper3.Crossings
+module
+
+public import Paper3.Crossings
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.Cut

@@ -1,6 +1,10 @@
-import QuantumEvent
-import CountMGF
-import Paper3.Occupation
+module
+
+public import QuantumEvent
+public import CountMGF
+public import Paper3.Occupation
+
+@[expose] public section
 
 open MeasureTheory Set InformationTheory
 open scoped ENNReal

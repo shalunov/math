@@ -1,5 +1,9 @@
-import Scaled
-import Paper3.Target
+module
+
+public import Scaled
+public import Paper3.Target
+@[expose] public section
+
 open Filter
 open scoped Topology
 namespace FiniteOrderHelper.FreeQuantum

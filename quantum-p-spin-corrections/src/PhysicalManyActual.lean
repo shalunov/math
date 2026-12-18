@@ -1,7 +1,11 @@
-import MultiMatrix
-import MultiCount
-import PhysicalEvent
-import PhysicalGradedChain
+module
+
+public import MultiMatrix
+public import MultiCount
+public import PhysicalEvent
+public import PhysicalGradedChain
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset Matrix
 namespace Paper3.OpenGlue

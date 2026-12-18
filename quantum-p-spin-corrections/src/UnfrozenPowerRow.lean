@@ -1,4 +1,8 @@
-import UnfrozenLinearRow
+module
+
+public import UnfrozenLinearRow
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Set Finset
 namespace Paper3.UnfrozenUpper

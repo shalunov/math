@@ -1,8 +1,12 @@
-import QuantumScoreKernel
-import QuantumPower
-import QuantumLocal
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
+module
+
+public import QuantumScoreKernel
+public import QuantumPower
+public import QuantumLocal
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace FiniteOrderHelper.QuantumScore
 

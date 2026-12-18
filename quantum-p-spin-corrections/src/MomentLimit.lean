@@ -1,4 +1,8 @@
-import MomentUpper
+module
+
+public import MomentUpper
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set

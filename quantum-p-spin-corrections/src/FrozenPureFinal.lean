@@ -1,4 +1,8 @@
-import FrozenCropLocalization
+module
+
+public import FrozenCropLocalization
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

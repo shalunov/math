@@ -1,5 +1,9 @@
-import Compression
-import Paper3.Occupation
+module
+
+public import Compression
+public import Paper3.Occupation
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set

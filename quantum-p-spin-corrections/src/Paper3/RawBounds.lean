@@ -1,4 +1,8 @@
-import Paper3.Raw
+module
+
+public import Paper3.Raw
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset ProbabilityTheory
 namespace Paper3.Distinct

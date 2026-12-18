@@ -1,5 +1,9 @@
-import Paper3.LocalizedUpper
-import Mathlib.Analysis.MeanInequalities
+module
+
+public import Paper3.LocalizedUpper
+public import Mathlib.Analysis.MeanInequalities
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter

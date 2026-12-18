@@ -1,5 +1,9 @@
-import FrozenFeatureParams
-import Paper3.Crossings
+module
+
+public import FrozenFeatureParams
+public import Paper3.Crossings
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Finset ProbabilityTheory

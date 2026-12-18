@@ -1,6 +1,10 @@
-import FrozenWarmSup
-import Pass5Ceiling
-import Paper3.Ties
+module
+
+public import FrozenWarmSup
+public import Pass5Ceiling
+public import Paper3.Ties
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

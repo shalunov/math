@@ -1,4 +1,8 @@
-import FrozenFeatureTrace
+module
+
+public import FrozenFeatureTrace
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Finset Filter ProbabilityTheory

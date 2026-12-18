@@ -1,4 +1,8 @@
-import Paper3.SeparateTimes
+module
+
+public import Paper3.SeparateTimes
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

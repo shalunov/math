@@ -1,4 +1,8 @@
-import Paper3.Stein
+module
+
+public import Paper3.Stein
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Filter
 open scoped Topology

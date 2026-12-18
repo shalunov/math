@@ -1,5 +1,9 @@
-import QuantumFreeCore
-import QuantumScalar
+module
+
+public import QuantumFreeCore
+public import QuantumScalar
+@[expose] public section
+
 open Filter
 namespace FiniteOrderHelper.FreeQuantum
 noncomputable def κ (β Γ : ℝ) := Γ*Real.tanh (β*Γ)

@@ -1,6 +1,10 @@
-import QuantumActionVariation
-import QuantumTaylorFromKL
-import QuantumCoercivePoint
+module
+
+public import QuantumActionVariation
+public import QuantumTaylorFromKL
+public import QuantumCoercivePoint
+
+@[expose] public section
 
 open MeasureTheory Set Filter InformationTheory
 open scoped ENNReal

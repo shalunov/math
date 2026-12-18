@@ -1,4 +1,8 @@
-import Paper3.Restricted
+module
+
+public import Paper3.Restricted
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 namespace Paper3

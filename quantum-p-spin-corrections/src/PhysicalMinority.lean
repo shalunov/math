@@ -1,5 +1,9 @@
-import Paper3.Occupation
-import Mathlib.Tactic
+module
+
+public import Paper3.Occupation
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

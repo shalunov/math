@@ -1,4 +1,8 @@
-import Paper3.Marginal
+module
+
+public import Paper3.Marginal
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

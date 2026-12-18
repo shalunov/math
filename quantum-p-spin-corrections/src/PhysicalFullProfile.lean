@@ -1,4 +1,8 @@
-import PhysicalPair
+module
+
+public import PhysicalPair
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 namespace Paper3.PhysicalGlue

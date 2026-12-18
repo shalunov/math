@@ -1,4 +1,8 @@
-import Paper3.Interpolation
+module
+
+public import Paper3.Interpolation
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Filter
 open scoped Topology

@@ -1,7 +1,11 @@
-import QuantumScoreDefinition
-import Paper3.Profiles
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import QuantumScoreDefinition
+public import Paper3.Profiles
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped Interval

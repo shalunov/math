@@ -1,7 +1,11 @@
-import QuantumScoreL2
-import Paper3.NearEnergy
-import Mathlib.InformationTheory.KullbackLeibler.Basic
-import Mathlib.MeasureTheory.Measure.Tilted
+module
+
+public import QuantumScoreL2
+public import Paper3.NearEnergy
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
+public import Mathlib.MeasureTheory.Measure.Tilted
+
+@[expose] public section
 
 open MeasureTheory InformationTheory Filter Set
 open scoped Topology ENNReal

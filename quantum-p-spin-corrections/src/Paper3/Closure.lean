@@ -1,4 +1,8 @@
-import Paper3.Enumerate
+module
+
+public import Paper3.Enumerate
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Paper3.Labels

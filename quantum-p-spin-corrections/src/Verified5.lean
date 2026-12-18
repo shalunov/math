@@ -1,1 +1,5 @@
-import Paper3.FreeCorrelation
+module
+
+public import Paper3.FreeCorrelation
+@[expose] public section
+

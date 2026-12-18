@@ -1,4 +1,8 @@
-import PhysicalGradedChain
+module
+
+public import PhysicalGradedChain
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset Matrix
 namespace Paper3.PhysicalGlue

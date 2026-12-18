@@ -1,4 +1,8 @@
-import Paper3.TimeGap
+module
+
+public import Paper3.TimeGap
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

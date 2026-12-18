@@ -1,4 +1,8 @@
-import Paper3.Rotate
+module
+
+public import Paper3.Rotate
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 namespace Paper3.Interp

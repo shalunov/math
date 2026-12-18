@@ -1,4 +1,8 @@
-import Paper3.Dyson
+module
+
+public import Paper3.Dyson
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Matrix Finset NormedSpace Filter Topology
 open scoped Matrix.Norms.Operator

@@ -1,5 +1,9 @@
-import Paper3.Remove
-import Paper3.Walk
+module
+
+public import Paper3.Remove
+public import Paper3.Walk
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory
 namespace Paper3.Labels

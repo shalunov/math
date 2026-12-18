@@ -1,6 +1,10 @@
-import QuantumScoreDefinition
-import QuantumPhysicalCumulant
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import QuantumScoreDefinition
+public import QuantumPhysicalCumulant
+public import Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
 
 open MeasureTheory Set Filter ProbabilityTheory
 open scoped Topology Interval ENNReal InnerProductSpace

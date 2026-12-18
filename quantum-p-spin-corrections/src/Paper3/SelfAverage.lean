@@ -1,4 +1,8 @@
-import Paper3.Envelopes
+module
+
+public import Paper3.Envelopes
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 namespace Paper3.Thermo

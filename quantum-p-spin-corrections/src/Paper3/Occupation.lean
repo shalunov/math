@@ -1,4 +1,8 @@
-import Paper3.Product
+module
+
+public import Paper3.Product
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 open scoped ENNReal

@@ -1,4 +1,8 @@
-import Paper3.LapLower
+module
+
+public import Paper3.LapLower
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

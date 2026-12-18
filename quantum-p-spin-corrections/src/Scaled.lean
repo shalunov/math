@@ -1,4 +1,8 @@
-import Physical
+module
+
+public import Physical
+@[expose] public section
+
 open Filter
 open scoped Topology
 namespace FiniteOrderHelper.FreeQuantum

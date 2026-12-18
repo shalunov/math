@@ -1,6 +1,10 @@
-import Paper3.Occupation
-import Paper3.Blocks
-import Paper3.Classical
+module
+
+public import Paper3.Occupation
+public import Paper3.Blocks
+public import Paper3.Classical
+@[expose] public section
+
 noncomputable section
 open Filter Topology
 namespace Paper3

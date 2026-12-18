@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Probability.Moments.Variance
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Probability.Moments.Variance
+
+@[expose] public section
 
 open MeasureTheory Filter Set ProbabilityTheory
 open scoped Topology ENNReal InnerProductSpace

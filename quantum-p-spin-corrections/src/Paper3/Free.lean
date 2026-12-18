@@ -1,5 +1,9 @@
-import Paper3.Loops
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import Paper3.Loops
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Matrix Finset NormedSpace Filter Topology
 open scoped Matrix.Norms.Operator

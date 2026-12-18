@@ -1,5 +1,9 @@
-import TraceScalar
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import TraceScalar
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set

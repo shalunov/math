@@ -1,4 +1,8 @@
-import UnfrozenSup
+module
+
+public import UnfrozenSup
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set

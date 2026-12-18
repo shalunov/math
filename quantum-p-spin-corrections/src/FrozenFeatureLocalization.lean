@@ -1,5 +1,9 @@
-import FrozenFeatureAlmost
-import Paper3.QuenchedCost
+module
+
+public import FrozenFeatureAlmost
+public import Paper3.QuenchedCost
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter Set

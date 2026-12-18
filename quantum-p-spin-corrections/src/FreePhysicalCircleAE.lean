@@ -1,4 +1,8 @@
-import FreePhysicalCircle
+module
+
+public import FreePhysicalCircle
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Finset Filter

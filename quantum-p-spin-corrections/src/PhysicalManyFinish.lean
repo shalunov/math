@@ -1,7 +1,11 @@
-import PhysicalManyActual
-import PhysicalGradedLimit
-import PhysicalCommonRotate
-import PhysicalSymmetric
+module
+
+public import PhysicalManyActual
+public import PhysicalGradedLimit
+public import PhysicalCommonRotate
+public import PhysicalSymmetric
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset Matrix
 open scoped ENNReal

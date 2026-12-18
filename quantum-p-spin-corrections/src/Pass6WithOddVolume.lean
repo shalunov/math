@@ -1,5 +1,9 @@
-import Pass6QuantumUnfrozen
-import UnfrozenVolumeExact
+module
+
+public import Pass6QuantumUnfrozen
+public import UnfrozenVolumeExact
+
+@[expose] public section
 
 namespace Paper3.Pass6
 

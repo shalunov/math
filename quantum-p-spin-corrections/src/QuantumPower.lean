@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Nat.Init
+module
+
+public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Data.Nat.Init
+@[expose] public section
+
 namespace FiniteOrderHelper.QuantumLocal
 
 /-- Degree-exact first difference on a symmetric interval, including odd powers. -/

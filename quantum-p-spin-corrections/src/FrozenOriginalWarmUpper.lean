@@ -1,5 +1,9 @@
-import FrozenSectorBound
-import FrozenCropLocalization
+module
+
+public import FrozenSectorBound
+public import FrozenCropLocalization
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter Set

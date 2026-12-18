@@ -1,4 +1,8 @@
-import Paper3.WitnessRate
+module
+
+public import Paper3.WitnessRate
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.Cut

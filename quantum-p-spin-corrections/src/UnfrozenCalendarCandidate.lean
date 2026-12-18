@@ -1,6 +1,10 @@
-import Paper3.Occupation
-import Paper3.OverlapCount
-import Mathlib.Tactic
+module
+
+public import Paper3.Occupation
+public import Paper3.OverlapCount
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Finset
 noncomputable section

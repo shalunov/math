@@ -1,4 +1,8 @@
-import Paper3.QuantumTransfer
+module
+
+public import Paper3.QuantumTransfer
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.Cut

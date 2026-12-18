@@ -1,4 +1,8 @@
-import FrozenFeatureTail
+module
+
+public import FrozenFeatureTail
+
+@[expose] public section
 
 noncomputable section
 open Filter Set

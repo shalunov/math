@@ -1,5 +1,9 @@
-import Paper3.Blocks
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import Paper3.Blocks
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+@[expose] public section
+
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter RealInnerProductSpace
 namespace Paper3.FrozenUpper

@@ -1,4 +1,8 @@
-import Paper3.EntropyCost
+module
+
+public import Paper3.EntropyCost
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

@@ -1,5 +1,9 @@
-import PhysicalMask
-import PhysicalRotateLaw
+module
+
+public import PhysicalMask
+public import PhysicalRotateLaw
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 open scoped Interval

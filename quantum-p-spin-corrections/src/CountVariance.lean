@@ -1,4 +1,8 @@
-import CountMGF
+module
+
+public import CountMGF
+@[expose] public section
+
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal Topology
 namespace FiniteOrderHelper.JumpVariance

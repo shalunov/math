@@ -1,4 +1,8 @@
-import Paper3.Annealed
+module
+
+public import Paper3.Annealed
+@[expose] public section
+
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset
 namespace Paper3.Conc

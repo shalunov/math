@@ -1,5 +1,9 @@
-import Paper3.Grouping
-import Paper3.RealBasis
+module
+
+public import Paper3.Grouping
+public import Paper3.RealBasis
+@[expose] public section
+
 noncomputable section
 open Finset Matrix
 namespace Paper3.FrozenTrial

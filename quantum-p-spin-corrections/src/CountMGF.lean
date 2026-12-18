@@ -1,7 +1,11 @@
-import Paper3.Product
-import Mathlib.Probability.Moments.MGFAnalytic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Tactic
+module
+
+public import Paper3.Product
+public import Mathlib.Probability.Moments.MGFAnalytic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Tactic
+@[expose] public section
+
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal Topology
 namespace FiniteOrderHelper.JumpVariance

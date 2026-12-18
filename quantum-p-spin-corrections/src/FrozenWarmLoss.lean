@@ -1,5 +1,9 @@
-import FrozenKeptProfiles
-import FrozenShortCoefficient
+module
+
+public import FrozenKeptProfiles
+public import FrozenShortCoefficient
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Finset Set

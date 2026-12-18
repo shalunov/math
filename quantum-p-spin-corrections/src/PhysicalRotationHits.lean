@@ -1,5 +1,9 @@
-import PhysicalWindowVariance
-import PhysicalFrozenCropTransfer
+module
+
+public import PhysicalWindowVariance
+public import PhysicalFrozenCropTransfer
+@[expose] public section
+
 noncomputable section
 set_option maxHeartbeats 1000000
 set_option linter.style.haveILetI false

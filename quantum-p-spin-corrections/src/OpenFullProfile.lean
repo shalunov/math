@@ -1,4 +1,8 @@
-import OpenPair
+module
+
+public import OpenPair
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 namespace Paper3.OpenGlue

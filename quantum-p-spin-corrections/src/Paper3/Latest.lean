@@ -1,4 +1,8 @@
-import Paper3.Triangle
+module
+
+public import Paper3.Triangle
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 namespace Paper3

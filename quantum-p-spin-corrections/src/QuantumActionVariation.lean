@@ -1,4 +1,8 @@
-import QuantumActualAction
+module
+
+public import QuantumActualAction
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped Interval

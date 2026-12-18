@@ -1,5 +1,9 @@
-import FrozenEnvelope
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import FrozenEnvelope
+public import Mathlib.Analysis.SpecificLimits.Normed
+@[expose] public section
+
 noncomputable section
 open Filter Topology
 namespace Paper3.FrozenTrial

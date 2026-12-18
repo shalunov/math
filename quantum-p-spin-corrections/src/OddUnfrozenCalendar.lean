@@ -1,5 +1,9 @@
-import UnfrozenGaussianClip
-import Paper3.TurnLaw
+module
+
+public import UnfrozenGaussianClip
+public import Paper3.TurnLaw
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

@@ -1,5 +1,9 @@
-import Paper3.Superadd
-import Mathlib.Analysis.Subadditive
+module
+
+public import Paper3.Superadd
+public import Mathlib.Analysis.Subadditive
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 namespace Paper3

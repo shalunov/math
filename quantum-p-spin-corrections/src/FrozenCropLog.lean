@@ -1,5 +1,9 @@
-import FrozenSectorEnergy
-import Paper3.RestrictedCenter
+module
+
+public import FrozenSectorEnergy
+public import Paper3.RestrictedCenter
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

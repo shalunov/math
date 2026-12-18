@@ -1,4 +1,8 @@
-import UnfrozenGibbs
+module
+
+public import UnfrozenGibbs
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

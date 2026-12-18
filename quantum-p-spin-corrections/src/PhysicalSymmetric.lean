@@ -1,5 +1,9 @@
-import PhysicalReflect
-import PhysicalOpen
+module
+
+public import PhysicalReflect
+public import PhysicalOpen
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Matrix
 namespace Paper3.PhysicalGlue

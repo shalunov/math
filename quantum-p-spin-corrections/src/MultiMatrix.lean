@@ -1,4 +1,8 @@
-import MultiMask
+module
+
+public import MultiMask
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset Matrix
 namespace Paper3.OpenGlue

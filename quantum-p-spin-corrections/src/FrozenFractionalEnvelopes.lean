@@ -1,6 +1,10 @@
-import FrozenPureFinal
-import FrozenOriginalWarmUpper
-import FrozenTwoSided
+module
+
+public import FrozenPureFinal
+public import FrozenOriginalWarmUpper
+public import FrozenTwoSided
+
+@[expose] public section
 
 noncomputable section
 open Filter

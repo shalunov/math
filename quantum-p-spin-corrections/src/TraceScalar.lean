@@ -1,10 +1,14 @@
-import FullLoopEnvelope
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.FinCases
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.NormNum
+module
+
+public import FullLoopEnvelope
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic.FinCases
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 noncomputable section
 open Matrix NormedSpace

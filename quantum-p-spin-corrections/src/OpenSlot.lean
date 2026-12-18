@@ -1,5 +1,9 @@
-import OpenAlloc
-import PhysicalRelabel
+module
+
+public import OpenAlloc
+public import PhysicalRelabel
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Filter
 namespace Paper3.OpenGlue

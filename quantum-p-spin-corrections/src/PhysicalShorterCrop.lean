@@ -1,5 +1,9 @@
-import PhysicalTwoCrop
-import Paper3.ActiveSites
+module
+
+public import PhysicalTwoCrop
+public import Paper3.ActiveSites
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 namespace Paper3.OpenGlue

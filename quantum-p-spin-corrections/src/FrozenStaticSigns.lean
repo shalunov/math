@@ -1,4 +1,8 @@
-import FrozenSectorEnergy
+module
+
+public import FrozenSectorEnergy
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

@@ -1,4 +1,8 @@
-import Paper3.SelfAverage
+module
+
+public import Paper3.SelfAverage
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 namespace Paper3

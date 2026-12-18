@@ -1,5 +1,9 @@
-import QuantumPass5Adapter
-import QuantumGibbs
+module
+
+public import QuantumPass5Adapter
+public import QuantumGibbs
+
+@[expose] public section
 
 open MeasureTheory Filter InformationTheory Set
 open scoped ENNReal Topology Interval

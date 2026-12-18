@@ -1,5 +1,9 @@
-import UnfrozenVolumeTransfer
-import OddUnfrozenWitness
+module
+
+public import UnfrozenVolumeTransfer
+public import OddUnfrozenWitness
+
+@[expose] public section
 
 noncomputable section
 open Filter Set Topology MeasureTheory ProbabilityTheory

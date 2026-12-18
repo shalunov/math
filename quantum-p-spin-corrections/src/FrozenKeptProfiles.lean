@@ -1,6 +1,10 @@
-import FrozenProductKept
-import PowerLoss
-import UnfrozenLaw
+module
+
+public import FrozenProductKept
+public import PowerLoss
+public import UnfrozenLaw
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set Finset

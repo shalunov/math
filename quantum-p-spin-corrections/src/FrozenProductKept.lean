@@ -1,7 +1,11 @@
-import FrozenShortFractional
-import FrozenAsymMoment
-import FreePhysicalCircle
-import Mathlib.Probability.Moments.Variance
+module
+
+public import FrozenShortFractional
+public import FrozenAsymMoment
+public import FreePhysicalCircle
+public import Mathlib.Probability.Moments.Variance
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Finset Set

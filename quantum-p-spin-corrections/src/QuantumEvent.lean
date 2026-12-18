@@ -1,5 +1,9 @@
-import QuantumLocal
-import Mathlib.InformationTheory.KullbackLeibler.Basic
+module
+
+public import QuantumLocal
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
+@[expose] public section
+
 open MeasureTheory Set InformationTheory
 open scoped ENNReal
 namespace FiniteOrderHelper.QuantumLocal

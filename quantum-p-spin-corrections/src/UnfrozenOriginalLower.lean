@@ -1,6 +1,10 @@
-import UnfrozenTrialAssembly
-import UnfrozenDeterministicObjective
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import UnfrozenTrialAssembly
+public import UnfrozenDeterministicObjective
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

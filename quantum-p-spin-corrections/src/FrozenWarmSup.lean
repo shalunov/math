@@ -1,5 +1,9 @@
-import FrozenWarmSequence
-import UnfrozenSup
+module
+
+public import FrozenWarmSequence
+public import UnfrozenSup
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

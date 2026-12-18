@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

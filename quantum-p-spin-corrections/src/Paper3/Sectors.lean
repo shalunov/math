@@ -1,4 +1,8 @@
-import Paper3.Occupation
+module
+
+public import Paper3.Occupation
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 open scoped ENNReal

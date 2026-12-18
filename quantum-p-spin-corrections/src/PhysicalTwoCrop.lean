@@ -1,6 +1,10 @@
-import PhysicalVectorJoin
-import PhysicalManyActual
-import ColdAssembly
+module
+
+public import PhysicalVectorJoin
+public import PhysicalManyActual
+public import ColdAssembly
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 namespace Paper3.OpenGlue

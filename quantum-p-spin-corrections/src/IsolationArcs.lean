@@ -1,4 +1,8 @@
-import MarkedSingle
+module
+
+public import MarkedSingle
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

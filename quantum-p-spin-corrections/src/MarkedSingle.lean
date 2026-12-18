@@ -1,5 +1,9 @@
-import MarkedMass
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+module
+
+public import MarkedMass
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

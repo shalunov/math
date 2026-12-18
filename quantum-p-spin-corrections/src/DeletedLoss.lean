@@ -1,4 +1,8 @@
-import UnfrozenRows
+module
+
+public import UnfrozenRows
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

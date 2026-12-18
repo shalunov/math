@@ -1,5 +1,9 @@
-import PhysicalMask
-import PhysicalProfile
+module
+
+public import PhysicalMask
+public import PhysicalProfile
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 namespace Paper3.PhysicalGlue

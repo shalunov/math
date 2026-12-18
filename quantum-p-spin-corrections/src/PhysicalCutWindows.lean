@@ -1,4 +1,8 @@
-import PhysicalHalfCuts
+module
+
+public import PhysicalHalfCuts
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 open scoped Interval

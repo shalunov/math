@@ -1,4 +1,8 @@
-import Paper3.Leading
+module
+
+public import Paper3.Leading
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Filter Topology
 namespace Paper3.Cut

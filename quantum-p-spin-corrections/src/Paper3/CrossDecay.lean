@@ -1,4 +1,8 @@
-import Paper3.ProfileDecay
+module
+
+public import Paper3.ProfileDecay
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

@@ -1,4 +1,8 @@
-import Paper3.Buckets
+module
+
+public import Paper3.Buckets
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset
 namespace Paper3.Distinct

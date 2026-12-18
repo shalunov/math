@@ -1,7 +1,11 @@
-import BareNoDeletion
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.GCongr
+module
+
+public import BareNoDeletion
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Finset Filter

@@ -1,5 +1,9 @@
-import FrozenFeatureRateTail
-import Paper3.Narrow
+module
+
+public import FrozenFeatureRateTail
+public import Paper3.Narrow
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter Set

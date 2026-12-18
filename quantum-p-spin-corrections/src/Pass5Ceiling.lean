@@ -1,5 +1,9 @@
-import ShapeScore
-import Paper3.LocalizedUpper
+module
+
+public import ShapeScore
+public import Paper3.LocalizedUpper
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

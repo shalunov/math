@@ -1,4 +1,8 @@
-import VariationalUpper
+module
+
+public import VariationalUpper
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

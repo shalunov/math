@@ -1,5 +1,9 @@
-import Paper3.RowTail
-import Paper3.BallEntropy
+module
+
+public import Paper3.RowTail
+public import Paper3.BallEntropy
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.Cut

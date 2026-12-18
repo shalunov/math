@@ -1,4 +1,8 @@
-import Paper3.Grouping
+module
+
+public import Paper3.Grouping
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Finset
 namespace Paper3.Distinct

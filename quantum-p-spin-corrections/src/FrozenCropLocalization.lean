@@ -1,6 +1,10 @@
-import FrozenCropLog
-import FrozenFeatureLocalization
-import ColdAssembly
+module
+
+public import FrozenCropLog
+public import FrozenFeatureLocalization
+public import ColdAssembly
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

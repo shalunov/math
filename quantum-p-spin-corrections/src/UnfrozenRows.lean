@@ -1,4 +1,8 @@
-import UnfrozenPowerRow
+module
+
+public import UnfrozenPowerRow
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Set Finset
 open scoped ENNReal

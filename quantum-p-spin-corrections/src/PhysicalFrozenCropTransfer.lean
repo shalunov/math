@@ -1,5 +1,9 @@
-import PhysicalShorterCrop
-import PhysicalFinalTransfer
+module
+
+public import PhysicalShorterCrop
+public import PhysicalFinalTransfer
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Matrix
 namespace Paper3.OpenGlue

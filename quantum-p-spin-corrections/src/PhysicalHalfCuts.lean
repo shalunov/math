@@ -1,5 +1,9 @@
-import PhysicalShorterCrop
-import CutGeometry3
+module
+
+public import PhysicalShorterCrop
+public import CutGeometry3
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 open scoped ENNReal

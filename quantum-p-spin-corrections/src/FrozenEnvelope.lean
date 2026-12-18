@@ -1,5 +1,9 @@
-import FrozenTrial
-import Paper3.StaticEnvelopes
+module
+
+public import FrozenTrial
+public import Paper3.StaticEnvelopes
+@[expose] public section
+
 noncomputable section
 open Finset MeasureTheory Filter Topology ProbabilityTheory
 namespace Paper3.FrozenTrial

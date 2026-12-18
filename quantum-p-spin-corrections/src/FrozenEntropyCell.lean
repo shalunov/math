@@ -1,6 +1,10 @@
-import FrozenScalarBin
-import FrozenSectorEnergy
-import FrozenFractionalCell
+module
+
+public import FrozenScalarBin
+public import FrozenSectorEnergy
+public import FrozenFractionalCell
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Finset Filter Set

@@ -1,6 +1,10 @@
-import Pass5Ceiling
-import UnfrozenOriginalLower
-import Paper3.Leading
+module
+
+public import Pass5Ceiling
+public import UnfrozenOriginalLower
+public import Paper3.Leading
+
+@[expose] public section
 
 noncomputable section
 open Filter

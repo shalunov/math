@@ -1,7 +1,11 @@
-import FrozenGreedy
-import ColdFeaturePhysics
-import Paper3.BallEntropy
-import Paper3.ActiveSites
+module
+
+public import FrozenGreedy
+public import ColdFeaturePhysics
+public import Paper3.BallEntropy
+public import Paper3.ActiveSites
+
+@[expose] public section
 
 noncomputable section
 open Finset MeasureTheory

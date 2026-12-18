@@ -1,4 +1,8 @@
-import Paper3.BLBall
+module
+
+public import Paper3.BLBall
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.Cut

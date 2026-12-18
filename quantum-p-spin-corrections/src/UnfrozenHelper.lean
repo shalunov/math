@@ -1,5 +1,9 @@
-import TwoFlipCube
-import PhysicalMinority
+module
+
+public import TwoFlipCube
+public import PhysicalMinority
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

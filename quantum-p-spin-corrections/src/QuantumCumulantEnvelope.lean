@@ -1,6 +1,10 @@
-import QuantumCenteredTilt
-import QuantumCumulantLimit
-import QuantumL2
+module
+
+public import QuantumCenteredTilt
+public import QuantumCumulantLimit
+public import QuantumL2
+
+@[expose] public section
 
 open MeasureTheory Filter Set ProbabilityTheory InformationTheory
 open scoped Topology ENNReal

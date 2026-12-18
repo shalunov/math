@@ -1,4 +1,8 @@
-import Paper3.JointTail
+module
+
+public import Paper3.JointTail
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.High

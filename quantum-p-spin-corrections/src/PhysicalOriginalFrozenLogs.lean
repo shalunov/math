@@ -1,4 +1,8 @@
-import PhysicalOriginalFrozen
+module
+
+public import PhysicalOriginalFrozen
+@[expose] public section
+
 set_option maxHeartbeats 800000
 noncomputable section
 open MeasureTheory Filter Topology

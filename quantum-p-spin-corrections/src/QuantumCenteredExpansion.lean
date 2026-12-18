@@ -1,6 +1,10 @@
-import QuantumCumulantScalars
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Tactic.Positivity
+module
+
+public import QuantumCumulantScalars
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 open MeasureTheory
 namespace FiniteOrderHelper.QuantumLocal

@@ -1,5 +1,9 @@
-import MomentSharp
-import Paper3.ClassicalSector
+module
+
+public import MomentSharp
+public import Paper3.ClassicalSector
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set

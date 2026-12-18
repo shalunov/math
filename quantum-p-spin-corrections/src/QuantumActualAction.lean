@@ -1,5 +1,9 @@
-import QuantumCircleFold
-import QuantumScoreL2
+module
+
+public import QuantumCircleFold
+public import QuantumScoreL2
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 open scoped Interval

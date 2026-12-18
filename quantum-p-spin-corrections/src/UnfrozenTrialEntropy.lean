@@ -1,4 +1,8 @@
-import UnfrozenPhysicalTrial
+module
+
+public import UnfrozenPhysicalTrial
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

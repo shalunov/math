@@ -1,5 +1,9 @@
-import OpenFullProfile
-import PhysicalOpen
+module
+
+public import OpenFullProfile
+public import PhysicalOpen
+@[expose] public section
+
 noncomputable section
 open Finset
 namespace Paper3.OpenGlue

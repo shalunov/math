@@ -1,6 +1,10 @@
-import QuantumCumulantScalars
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Positivity
+module
+
+public import QuantumCumulantScalars
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 open Filter
 open scoped Topology

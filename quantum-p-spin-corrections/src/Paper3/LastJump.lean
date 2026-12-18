@@ -1,4 +1,8 @@
-import Paper3.SignLaw
+module
+
+public import Paper3.SignLaw
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

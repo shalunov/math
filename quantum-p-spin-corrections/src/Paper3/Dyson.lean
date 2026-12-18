@@ -1,4 +1,8 @@
-import Paper3.Model
+module
+
+public import Paper3.Model
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Matrix Finset NormedSpace Filter Topology
 open scoped Matrix.Norms.Operator

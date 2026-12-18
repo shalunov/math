@@ -1,5 +1,9 @@
-import OddUnfrozenJumpMoment
-import UnfrozenTrialAssembly
+module
+
+public import OddUnfrozenJumpMoment
+public import UnfrozenTrialAssembly
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

@@ -1,5 +1,9 @@
-import Paper3.NearEnergy
-import QuantumActionCoercivity
+module
+
+public import Paper3.NearEnergy
+public import QuantumActionCoercivity
+
+@[expose] public section
 
 open MeasureTheory Set Filter InformationTheory
 open scoped ENNReal Topology

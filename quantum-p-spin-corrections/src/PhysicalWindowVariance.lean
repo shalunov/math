@@ -1,5 +1,9 @@
-import PhysicalWindowMask
-import PhysicalClockMoments
+module
+
+public import PhysicalWindowMask
+public import PhysicalClockMoments
+@[expose] public section
+
 noncomputable section
 set_option maxHeartbeats 220000
 

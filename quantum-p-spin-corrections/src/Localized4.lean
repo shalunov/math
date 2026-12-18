@@ -1,1 +1,5 @@
-import Paper3.QuenchedCost
+module
+
+public import Paper3.QuenchedCost
+@[expose] public section
+

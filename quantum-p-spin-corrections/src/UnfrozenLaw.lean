@@ -1,4 +1,8 @@
-import UnfrozenLawCore
+module
+
+public import UnfrozenLawCore
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Set Filter
 namespace Paper3.UnfrozenUpper

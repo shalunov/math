@@ -1,4 +1,8 @@
-import Paper3.Shuffle
+module
+
+public import Paper3.Shuffle
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset
 namespace Paper3

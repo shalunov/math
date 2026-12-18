@@ -1,6 +1,10 @@
-import QuantumCenteredExpansion
-import Mathlib.InformationTheory.KullbackLeibler.Basic
-import Mathlib.MeasureTheory.Measure.Tilted
+module
+
+public import QuantumCenteredExpansion
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
+public import Mathlib.MeasureTheory.Measure.Tilted
+
+@[expose] public section
 
 open MeasureTheory InformationTheory Set
 open scoped ENNReal

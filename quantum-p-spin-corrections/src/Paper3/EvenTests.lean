@@ -1,4 +1,8 @@
-import Paper3.TurnLaw
+module
+
+public import Paper3.TurnLaw
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 open scoped Classical ENNReal

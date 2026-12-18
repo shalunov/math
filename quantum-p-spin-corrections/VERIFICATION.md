@@ -11,6 +11,10 @@ The checked statement covers bounded quenched expected pressures, the volume lim
 
 `src/SHA256SUMS` pins the shipped Lean sources. `modules.txt` lists their dependency order. The standalone replay command is in the [README](README.md). Some parts of the checked proof, including second-moment and shorter-circle bounds, take different routes from the written proof.
 
-## Release-package check
+## Original Lean 4.33.1 release-package check
 
 The release replay script was exercised in a new build directory. It checked source and object hashes for 370 previously verified dependency objects, re-elaborated the exact final theorem from the shipped source, and independently replayed the result with stock `leanchecker`. A full source-only rebuild without those prior project objects is a separate check.
+
+## Lean 4.35.0 Palomar preflight
+
+The historical verification above refers to the immutable initial release. This snapshot adds module headers without modifying the 371 proof bodies, documented in `SOURCE-PORT.tsv`. The pinned checker independently compares `Challenge` and `Solution` using `comparator.json`. The full Lean 4.35.0 preflight is pending; this snapshot is not a Palomar registration or editorial verdict.

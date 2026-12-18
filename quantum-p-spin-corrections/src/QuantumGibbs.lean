@@ -1,8 +1,12 @@
-import Mathlib.InformationTheory.KullbackLeibler.Basic
-import Mathlib.Probability.Moments.Tilted
-import Mathlib.Probability.Moments.MGFAnalytic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
+public import Mathlib.Probability.Moments.Tilted
+public import Mathlib.Probability.Moments.MGFAnalytic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
+
 open MeasureTheory Set InformationTheory
 open scoped ENNReal
 namespace FiniteOrderHelper.QuantumLocal

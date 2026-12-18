@@ -1,5 +1,9 @@
-import PhysicalEvent
-import PhysicalBareRotate
+module
+
+public import PhysicalEvent
+public import PhysicalBareRotate
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Finset
 open scoped ENNReal

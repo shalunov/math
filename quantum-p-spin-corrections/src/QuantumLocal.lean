@@ -1,5 +1,9 @@
-import Mathlib.InformationTheory.KullbackLeibler.KLFun
-import Mathlib.Tactic
+module
+
+public import Mathlib.InformationTheory.KullbackLeibler.KLFun
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open InformationTheory
 namespace FiniteOrderHelper.QuantumLocal

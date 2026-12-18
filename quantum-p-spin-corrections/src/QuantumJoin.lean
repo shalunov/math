@@ -1,5 +1,9 @@
-import ParentTarget
-import CountVariance
+module
+
+public import ParentTarget
+public import CountVariance
+@[expose] public section
+
 open Filter MeasureTheory ProbabilityTheory
 open scoped Topology
 namespace FiniteOrderHelper.QuantumJoin

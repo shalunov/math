@@ -1,4 +1,8 @@
-import Paper3.Free
+module
+
+public import Paper3.Free
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset NormedSpace
 open scoped ENNReal

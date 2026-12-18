@@ -1,5 +1,9 @@
-import PhysicalAlloc
-import PhysicalRelabel
+module
+
+public import PhysicalAlloc
+public import PhysicalRelabel
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Finset Filter
 namespace Paper3.PhysicalGlue

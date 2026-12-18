@@ -1,6 +1,10 @@
-import OddVolume
-import Paper3.LocalizedUpper
-import Paper3.AuxGuard
+module
+
+public import OddVolume
+public import Paper3.LocalizedUpper
+public import Paper3.AuxGuard
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology MeasureTheory ProbabilityTheory

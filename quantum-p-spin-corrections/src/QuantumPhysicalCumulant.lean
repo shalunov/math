@@ -1,6 +1,10 @@
-import QuantumCumulantEnvelope
-import CountVariance
-import Mathlib.Tactic.FieldSimp
+module
+
+public import QuantumCumulantEnvelope
+public import CountVariance
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 open MeasureTheory Filter Set InformationTheory ProbabilityTheory
 open scoped Topology ENNReal

@@ -1,5 +1,9 @@
-import FrozenActualFinal
-import FrozenFractionalEnvelopes
+module
+
+public import FrozenActualFinal
+public import FrozenFractionalEnvelopes
+
+@[expose] public section
 
 noncomputable section
 open Filter

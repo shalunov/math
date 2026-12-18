@@ -1,4 +1,8 @@
-import Paper3.Transfer
+module
+
+public import Paper3.Transfer
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 namespace Paper3

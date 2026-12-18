@@ -1,6 +1,10 @@
-import Verified5
-import Paper3.EvenLimit
-import QuantumStrictPressure
+module
+
+public import Verified5
+public import Paper3.EvenLimit
+public import QuantumStrictPressure
+
+@[expose] public section
 
 open Filter
 open scoped Topology

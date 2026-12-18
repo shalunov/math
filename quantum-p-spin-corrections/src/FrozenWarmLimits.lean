@@ -1,4 +1,8 @@
-import FrozenWarmEntropy
+module
+
+public import FrozenWarmEntropy
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

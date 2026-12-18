@@ -1,6 +1,10 @@
-import QuantumScoreGibbs
-import QuantumScaledRemainder
-import QuantumTiltAdmissible
+module
+
+public import QuantumScoreGibbs
+public import QuantumScaledRemainder
+public import QuantumTiltAdmissible
+
+@[expose] public section
 
 open MeasureTheory Filter InformationTheory ProbabilityTheory
 open scoped ENNReal Topology

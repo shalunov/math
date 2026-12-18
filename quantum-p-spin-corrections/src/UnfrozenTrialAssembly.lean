@@ -1,6 +1,10 @@
-import UnfrozenPaleyTransfer
-import UnfrozenFubiniAdapters
-import Paper3.Profiles
+module
+
+public import UnfrozenPaleyTransfer
+public import UnfrozenFubiniAdapters
+public import Paper3.Profiles
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Finset

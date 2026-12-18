@@ -1,4 +1,8 @@
-import Paper3.Narrow
+module
+
+public import Paper3.Narrow
+@[expose] public section
+
 noncomputable section
 open Filter Topology Finset MeasureTheory ProbabilityTheory
 namespace Paper3.Cut

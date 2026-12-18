@@ -1,6 +1,10 @@
-import FrozenWarmSup
-import ColdFeaturePhysics
-import PhysicalShorterCrop
+module
+
+public import FrozenWarmSup
+public import ColdFeaturePhysics
+public import PhysicalShorterCrop
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory ProbabilityTheory Set Finset

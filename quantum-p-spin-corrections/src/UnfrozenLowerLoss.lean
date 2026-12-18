@@ -1,4 +1,8 @@
-import UnfrozenTrialEntropy
+module
+
+public import UnfrozenTrialEntropy
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter
