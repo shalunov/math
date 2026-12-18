@@ -1,0 +1,42 @@
+# Finite-order corrections to the quantum random-energy limit
+
+The quantum random-energy model describes the leading pressure of a quantum $p$-spin glass as the interaction order $p$ goes to infinity. **How far off is that prediction at large but finite $p$?** The [paper](paper/FiniteOrder.pdf) proves the three predicted $1/p$ corrections and computes the $1/p^2$ correction in the quantum regime. The [Lean proof](src/Pass6StrictThermalPressure.lean) checks the main theorem starting from the finite-spin Hamiltonian.
+
+[Paper (PDF)](paper/FiniteOrder.pdf) · [TeX](paper/FiniteOrder.tex) · [Lean source](src/)
+
+## What is new
+
+The leading limit was already known. [Kouraich, Manai and Warzel (2025), Remark 2 and Eq. (1.11)](https://arxiv.org/html/2505.02458v1#S1.SS2) explicitly asked for a proof of the three predicted $1/p$ corrections. This paper proves all three, gives an explicit quantum $1/p^2$ term with a spin-flip variance contribution, and proves fixed-order volume existence for all sufficiently large odd $p$ in the strict quantum and unfrozen regimes.
+
+## What the theorem says
+
+The model is a Gaussian $p$-spin glass in a transverse field $\Gamma$. For spin configurations with overlap $R$, the Gaussian energies have covariance $NR^p/2$. The pressure is $N^{-1}\mathbb{E}\log(2^{-N}\operatorname{Tr}e^{-\beta H})$. First take $N\to\infty$ at fixed integer $p\ge 2$, using lower and upper limits where needed. Then take $p\to\infty$ at fixed $\beta,\Gamma>0$.
+
+Write $a=\sqrt{\log 2}$, $b=\beta\Gamma$, $\kappa=\Gamma\tanh b$, and $f=\log\cosh b$. The classical random-energy pressure $P$ is $\beta^2/4$ for $\beta\le 2a$ and $\beta a-\log 2$ for $\beta>2a$.
+
+| Regime | Leading pressure | $1/p$ coefficient | $1/p^2$ coefficient |
+| --- | --- | --- | --- |
+| Quantum: $f>P$ | $f$ | $\beta/(4\kappa)$ | $\frac{\beta(\Gamma^2-\kappa^2)}{4\kappa^3}+\frac{b\tanh b+b^2/\cosh^2 b}{32\kappa^4}$ |
+| Classical, unfrozen: $f<P$, $\beta<2a$ | $\beta^2/4$ | $\Gamma^2$ | Not asserted |
+| Classical, frozen: $f<P$, $\beta>2a$ | $\beta a-\log 2$ | $\beta\Gamma^2/(2a)$ | Not asserted |
+
+The remainders are $o(p^{-2})$ in the quantum regime and $o(p^{-1})$ in the two classical regimes. These expansions hold for both parities and for both volume envelopes. The fixed-$p$ volume limit exists at every even order and at all sufficiently large odd orders in the strict quantum and unfrozen regimes. No fixed-odd-order volume limit is asserted in the frozen regime. The expansions exclude coexistence ($f=P$) and the classical freezing boundary ($f<P$ and $\beta=2a$). The limits are taken in order, not jointly.
+
+## Verification
+
+[`Paper3.Pass6.strictThermalPressure`](src/Pass6StrictThermalPressure.lean) proves `Paper3.StrictThermalPressure`, the main theorem under the article’s normalization. A separate checked comparison transfers the volume envelopes to the Hamiltonian with distinct interaction indices. The theorem passed an independent Lean kernel replay with only `propext`, `Classical.choice`, and `Quot.sound`. The formal proof verifies the theorem; it need not follow every line of the paper.
+
+From this directory, with elan installed:
+
+```sh
+lake exe cache get
+bash scripts/replay.sh
+```
+
+The Lean project pins Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The replay builds the proof from source and checks the final declaration.
+
+## Attribution
+
+The predictions go back to [Dobrosavljević and Thirumalai (1990)](https://doi.org/10.1088/0305-4470/23/15/013); see also [De Cesare et al. (1996)](https://doi.org/10.1088/0305-4470/29/8/009). [Kouraich, Manai and Warzel (2025)](https://arxiv.org/html/2505.02458v1#S1.SS2) proved the leading limit in Theorem 1.2 and listed all three predicted first-order corrections in Remark 2, Eq. (1.11). The variance in their all-index convention is $N$, rather than $N/2$; converting parameters gives the coefficients above. The paper makes no priority claim for the quantum second-order coefficient.
+
+**AI assistance:** AI tools assisted proof development, exposition, and Lean formalization. Verification is by the Lean kernel.
