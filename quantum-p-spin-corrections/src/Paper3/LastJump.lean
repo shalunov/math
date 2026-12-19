@@ -15,7 +15,7 @@ variable {k : ℕ}
 def signal (w : Loop) (t : ℝ) := pm (Paper3.value w t)
 theorem sig_int (β : ℝ) (w : Loop) : Integrable (signal w) (clock β) := by
   refine Interp.B.int _ (Interp.B.of_bound
-    ((measurable_of_countable pm).comp (measurable_value.comp
+    ((measurable_of_countable pm).comp (measurable_value.comp (f := fun t : ℝ => (w, t))
       (measurable_const.prodMk measurable_id))) (c:=1) ?_)
   intro t
   change |pm (Paper3.value w t)| ≤ 1

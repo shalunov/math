@@ -63,7 +63,7 @@ theorem empirical_act (w : Paper3.Paths n) :
 
 theorem empirical_pair (w : Paper3.Paths n) (z : ℝ×ℝ) :
     (∫ ω, Paper3.Thermo.pair ω z ∂empiricalLoop w) = Paper3.Thermo.q w z :=
-  empiricalLoop_integral w (Paper3.Thermo.pair_meas.comp (measurable_id.prodMk measurable_const))
+  empiricalLoop_integral w (Paper3.Thermo.pair_meas.comp (f := fun w : Paper3.Loop => (w, z)) (measurable_id.prodMk measurable_const))
 
 /-- The exact shorter-circle trace from physical gluing uses precisely the
     empirical activity and S/L^2 cutoffs in the printed fractional estimate. -/

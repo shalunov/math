@@ -36,7 +36,7 @@ theorem product_minus_length {L : ℝ} {C : Set ℝ} (hCL : C⊆Icc 0 L)
   have hi : IsFiniteMeasure (volume.restrict C) :=
     isFiniteMeasure_restrict.mpr (ne_of_lt ((measure_mono hCL).trans_lt measure_Icc_lt_top))
   have h1 (i : Fin p) : Integrable (mbit L (ws i)) (volume.restrict C) :=
-    integrable_bit_general ((mbit_meas L).comp (measurable_const.prodMk measurable_id)) (mbit_bounds L (ws i))
+    integrable_bit_general ((mbit_meas L).comp (f := fun t : ℝ => (ws i, t)) (measurable_const.prodMk measurable_id)) (mbit_bounds L (ws i))
   simp only [totalMinus,minorOcc]
   rw [← integral_finsetSum _ (fun i _ => h1 i)]
   exact integral_mono (minus_weight_integrable _ _ p (aligned_meas L) (aligned_abs L) ws)
@@ -106,7 +106,7 @@ theorem product_occupation_second {L : ℝ} {C : Set ℝ} (hL : 0≤L) (hCL : C�
 theorem aligned_mean (L : ℝ) (ν : Measure Paper3.Loop) [IsProbabilityMeasure ν] (t : ℝ) :
     (∫ w, alignedSign L w t ∂ν) = 1-2*mprob L ν t := by
   have hm : Integrable (fun w => mbit L w t) ν := integrable_bit_general (μ:=ν)
-    ((mbit_meas L).comp (measurable_id.prodMk measurable_const)) (fun w => mbit_bounds L w t)
+    ((mbit_meas L).comp (f := fun w : Paper3.Loop => (w, t)) (measurable_id.prodMk measurable_const)) (fun w => mbit_bounds L w t)
   unfold alignedSign mprob
   rw [integral_sub (integrable_const _) (hm.const_mul _),integral_const_mul]
   simp

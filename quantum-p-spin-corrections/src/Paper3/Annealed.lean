@@ -17,7 +17,7 @@ theorem joint_exp (n p : ℕ) (L : ℝ) : Measurable (rewardPair n p L) := by
   have hm : Measurable (fun z : (Paths n × Couplings n p) × ℝ =>
       U z.1.2 (state z.1.1 z.2)) := by
     have hs : Measurable (fun z : (Paths n × Couplings n p) × ℝ => state z.1.1 z.2) :=
-      measurable_state.comp (measurable_fst.fst.prodMk measurable_snd)
+      measurable_state.comp (f := fun z : (Paths n × Couplings n p) × ℝ => (z.1.1, z.2)) (measurable_fst.fst.prodMk measurable_snd)
     unfold U
     apply Finset.measurable_sum
     intro w _

@@ -20,7 +20,7 @@ def integralZ (μ : Measure Loop) (p : ℕ) (β : ℝ) (E : Set (Paths n)) :=
   ∫ w in E, weight p β w ∂law μ n
 
 theorem pair_site (z : Time) : B (fun x => pair x z) :=
-  B.of_bound (pair_meas.comp (measurable_id.prodMk measurable_const)) fun x => (pair_abs x z).le
+  B.of_bound (pair_meas.comp (f := fun w : Paper3.Loop => (w, z)) (measurable_id.prodMk measurable_const)) fun x => (pair_abs x z).le
 
 theorem corr_unit (ν : Measure Loop) [IsProbabilityMeasure ν] : UnitProfile (corr ν) := by
   refine ⟨pair_meas.stronglyMeasurable.integral_prod_left'.measurable,?_⟩

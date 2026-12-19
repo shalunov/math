@@ -54,7 +54,7 @@ theorem defective_trace_sampled (hn : 0<n) {k : ℕ} (hk : 0<k)
     intro w
     change ‖∏ i, initTilt (y i) u (w i)‖ ≤ 1
     rw [Real.norm_eq_abs,abs_of_nonneg (Finset.prod_nonneg (fun _ _ => initTilt_nn _ _ _))]
-    apply Finset.prod_le_one (fun _ _ => initTilt_nn _ _ _)
+    apply Finset.prod_le_one₀ (fun _ _ => initTilt_nn _ _ _)
     intro i _
     unfold initTilt
     split

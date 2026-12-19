@@ -14,7 +14,8 @@ def disagree (s t : ℝ) : Set Paper3.Loop := {w | Paper3.value w s ≠ Paper3.v
 
 theorem disagree_measurable (s t : ℝ) : MeasurableSet (disagree s t) := by
   have hm (u : ℝ) : Measurable (fun w : Paper3.Loop => Paper3.value w u) :=
-    Paper3.measurable_value.comp (measurable_id.prodMk measurable_const)
+    Paper3.measurable_value.comp (f := fun w : Paper3.Loop => (w, u))
+      (measurable_id.prodMk measurable_const)
   exact (measurableSet_eq_fun (hm s) (hm t)).compl
 
 /-- Actual normalized one-site loop law: the two-time mismatch event is a

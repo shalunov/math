@@ -1,6 +1,7 @@
 module
 
 public import Paper3.Squeeze
+public import Mathlib.Analysis.Convex.Deriv
 @[expose] public section
 
 noncomputable section
@@ -17,13 +18,15 @@ def pair (w : Loop) (z : Time) := pm (value w z.1)*pm (value w z.2)
 def q (w : Paths n) (z : Time) := total (fun x => pair x z) w / n
 theorem pair_meas : Measurable (fun z : Loop × Time => pair z.1 z.2) := by
   have hp := measurable_of_countable pm
-  exact (hp.comp (measurable_value.comp (measurable_fst.prodMk measurable_snd.fst))).mul
-    (hp.comp (measurable_value.comp (measurable_fst.prodMk measurable_snd.snd)))
+  exact (hp.comp (measurable_value.comp (f := fun z : Loop × ℝ × ℝ => (z.1, z.2.1))
+    (measurable_fst.prodMk measurable_snd.fst))).mul
+    (hp.comp (measurable_value.comp (f := fun z : Loop × ℝ × ℝ => (z.1, z.2.2))
+      (measurable_fst.prodMk measurable_snd.snd)))
 theorem pair_abs (w : Loop) (z : Time) : |pair w z| = 1 := by
   have h (b : Bool) : |pm b| = 1 := by cases b <;> norm_num [pm]
   rw [pair,abs_mul,h,h,one_mul]
 theorem pair_B (w : Loop) : B (pair w) :=
-  B.of_bound (pair_meas.comp (measurable_const.prodMk measurable_id)) (fun z => (pair_abs w z).le)
+  B.of_bound (pair_meas.comp (f := fun z : Time => (w, z)) (measurable_const.prodMk measurable_id)) (fun z => (pair_abs w z).le)
 
 theorem q_meas (w : Paths n) : Measurable (q w) :=
   (Finset.measurable_sum univ (fun i _ => (pair_B (w i)).meas)).div_const _

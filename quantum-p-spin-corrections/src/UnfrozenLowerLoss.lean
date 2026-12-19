@@ -18,13 +18,13 @@ instance (L : ℝ) : IsFiniteMeasure (area L) := by unfold area; infer_instance
 
 theorem bit_meas (w : Loop) : Measurable (bit w) :=
   Measurable.ite (measurableSet_eq_fun
-    (measurable_value.comp (measurable_const.prodMk measurable_id)) measurable_const)
+    (measurable_value.comp (f := fun t : ℝ => (w, t)) (measurable_const.prodMk measurable_id)) measurable_const)
     measurable_const measurable_const
 
 theorem disagree_meas : Measurable (Function.uncurry disagree) :=
   Measurable.ite (measurableSet_eq_fun
-    (measurable_value.comp (measurable_fst.prodMk measurable_snd.fst))
-    (measurable_value.comp (measurable_fst.prodMk measurable_snd.snd)))
+    (measurable_value.comp (f := fun z : Paper3.Loop × ℝ × ℝ => (z.1, z.2.1)) (measurable_fst.prodMk measurable_snd.fst))
+    (measurable_value.comp (f := fun z : Paper3.Loop × ℝ × ℝ => (z.1, z.2.2)) (measurable_fst.prodMk measurable_snd.snd)))
       measurable_const measurable_const
 
 theorem disagree_point (w : Loop) (s t : ℝ) :
@@ -78,7 +78,7 @@ theorem probD_meas (L p G : ℝ) (hL : 0 ≤ L) (hG : 0 ≤ G) :
     Measurable (probD p L G) := by
   have : IsFiniteMeasure (bare L G) := ⟨by rw [bare_mass hL hG]; exact ENNReal.ofReal_lt_top⟩
   have hh : Measurable (fun zw : (ℝ × ℝ) × Loop => dens p L G zw.2 * disagree zw.2 zw.1) :=
-    ((dens_meas p L G).comp measurable_snd).mul (disagree_meas.comp
+    ((dens_meas p L G).comp measurable_snd).mul (disagree_meas.comp (f := fun z : (ℝ × ℝ) × Loop => (z.2, z.1))
       (measurable_snd.prodMk measurable_fst))
   exact (hh.stronglyMeasurable.integral_prod_right' (ν:=bare L G)).measurable
 

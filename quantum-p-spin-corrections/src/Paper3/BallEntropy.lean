@@ -1,6 +1,7 @@
 module
 
 public import Paper3.Witnesses
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 @[expose] public section
 
 noncomputable section

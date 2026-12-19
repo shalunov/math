@@ -137,7 +137,7 @@ theorem product_initTilt_integrable {n : ℕ} {L Γ : ℝ} (hL : 0 ≤ L) (hΓ :
   intro w
   change ‖∏ i, initTilt (y i) s (w i)‖ ≤ _
   rw [Real.norm_eq_abs,abs_of_nonneg (Finset.prod_nonneg fun _ _ => initTilt_nn _ _ _)]
-  apply Finset.prod_le_prod (fun _ _ => initTilt_nn _ _ _)
+  apply Finset.prod_le_prod₀ (fun _ _ => initTilt_nn _ _ _)
   intro i _
   unfold initTilt
   split

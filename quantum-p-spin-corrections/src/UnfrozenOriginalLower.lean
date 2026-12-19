@@ -23,7 +23,7 @@ theorem densProduct_meas (p L G : ℝ) :
 theorem densProduct_bounds {p L G : ℝ} (hp : 0 < p) (hL : 0 ≤ L) (w : Paths n) :
     0 ≤ densProduct p L G w ∧ densProduct p L G w ≤ 1 := by
   exact ⟨Finset.prod_nonneg (fun i _ => (dens_bounds (G:=G) hp hL (w i)).1),
-    Finset.prod_le_one (fun i _ => (dens_bounds (G:=G) hp hL (w i)).1)
+    Finset.prod_le_one₀ (fun i _ => (dens_bounds (G:=G) hp hL (w i)).1)
       (fun i _ => (dens_bounds (G:=G) hp hL (w i)).2)⟩
 
 theorem trial_vector_exact_density {p L G : ℝ} (hp : 0 < p) (hL : 0 < L) (hG : 0 ≤ G) :

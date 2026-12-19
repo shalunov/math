@@ -43,14 +43,14 @@ theorem mbit_meas (L : ℝ) : Measurable (fun z : Paper3.Loop × ℝ => mbit L z
 theorem disbit_meas :
     Measurable (fun z : Paper3.Loop × (ℝ × ℝ) => disbit z.1 z.2.1 z.2.2) :=
   Measurable.ite (measurableSet_eq_fun
-    (Paper3.measurable_value.comp (measurable_fst.prodMk measurable_snd.fst))
-    (Paper3.measurable_value.comp (measurable_fst.prodMk measurable_snd.snd)))
+    (Paper3.measurable_value.comp (f := fun z : Paper3.Loop × ℝ × ℝ => (z.1, z.2.1)) (measurable_fst.prodMk measurable_snd.fst))
+    (Paper3.measurable_value.comp (f := fun z : Paper3.Loop × ℝ × ℝ => (z.1, z.2.2)) (measurable_fst.prodMk measurable_snd.snd)))
     measurable_const measurable_const
 
 theorem rowbit_meas (L : ℝ) :
     Measurable (fun z : Paper3.Loop × (ℝ × ℝ) => rowbit L z.1 z.2.1 z.2.2) :=
-  (measurable_const.sub ((mbit_meas _).comp (measurable_fst.prodMk measurable_snd.fst))).mul
-    ((mbit_meas _).comp (measurable_fst.prodMk measurable_snd.snd))
+  (measurable_const.sub ((mbit_meas L).comp (f := fun z : Paper3.Loop × ℝ × ℝ => (z.1, z.2.1)) (measurable_fst.prodMk measurable_snd.fst))).mul
+    ((mbit_meas L).comp (f := fun z : Paper3.Loop × ℝ × ℝ => (z.1, z.2.2)) (measurable_fst.prodMk measurable_snd.snd))
 
 theorem mbit_bounds (L : ℝ) (ω : Paper3.Loop) (t : ℝ) : 0≤mbit L ω t ∧ mbit L ω t≤1 := by
   unfold mbit; split <;> norm_num

@@ -67,8 +67,8 @@ theorem err_bd (k : ℕ) (w : Loop) (z : Time) : |err k w z| ≤ 2 := by
   rw [err,abs_abs]
   exact (abs_sub _ _).trans_eq (by rw [pair_abs,pair_abs]; norm_num)
 theorem err_joint (k : ℕ) : Joint (err k) :=
-  B.of_bound (pair_meas.sub (pair_meas.comp
-    (measurable_fst.prodMk ((sample_meas k).comp measurable_snd)))).abs fun _ => err_bd _ _ _
+  B.of_bound (pair_meas.sub (pair_meas.comp (f := fun z : Loop × Time => (z.1, sample k z.2))
+    (measurable_fst.prodMk ((sample_meas k).comp measurable_snd)))).norm fun _ => err_bd _ _ _
 theorem loss_bd (L : ℝ) (k : ℕ) (w : Loop) :
     |loss L k w| ≤ 2 * (area L).real Set.univ := by
   simpa only [loss,site,Real.norm_eq_abs] using norm_integral_le_of_norm_le_const
@@ -82,7 +82,7 @@ theorem loss_zero (L : ℝ) (w : Loop) : Tendsto (fun k => loss L k w) atTop (�
     filter_upwards [ae_restrict_mem measurableSet_Icc] with y hy
     exact ⟨hx.1,hy.1⟩
   have hm (k : ℕ) : Measurable (err k w) :=
-    (B.meas (err_joint k)).comp (measurable_const.prodMk measurable_id)
+    (B.meas (err_joint k)).comp (f := fun z : Time => (w, z)) (measurable_const.prodMk measurable_id)
   have hh : ∀ᵐ z ∂area L, Tendsto (fun k => err k w z) atTop (𝓝 ((fun _ => (0:ℝ)) z)) := by
     filter_upwards [ha] with z hz
     apply tendsto_const_nhds.congr'

@@ -81,7 +81,7 @@ theorem shapeValues_le {L Γ d : ℝ} (hL : 0<L) (hd : d≤1/2)
       (∫ w,g w*Paper3.Thermo.pair w z ∂(Paper3.bare L Γ).map shape)
         = ∫ w,Paper3.Thermo.pair w z ∂f.law := by
     have hp : Measurable (fun w=>Paper3.Thermo.pair w z) :=
-      Paper3.Thermo.pair_meas.comp (measurable_id.prodMk measurable_const)
+      Paper3.Thermo.pair_meas.comp (f := fun w : Paper3.Loop => (w, z)) (measurable_id.prodMk measurable_const)
     have hm : Measurable (fun w=>g w*Paper3.Thermo.pair w z) := hgm.mul hp
     rw [integral_map hs.aemeasurable hm.aestronglyMeasurable,f.expect]
     simp_rw [hf,Function.comp_apply,hpair]

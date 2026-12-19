@@ -24,7 +24,7 @@ theorem bin_meas (β δ : ℝ) (n : ℕ) (y : Mesh k → ℝ) : MeasurableSet (b
   change MeasurableSet {w : Paths n | ∀ j, |q w (locate k j)-y j| ≤ δ}
   rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun j => measurableSet_le
-    ((((total_B (pair_site (locate k j)) n).meas.div_const n).sub_const (y j)).abs)
+    ((((total_B (pair_site (locate k j)) n).meas.div_const n).sub_const (y j)).norm)
     measurable_const
 
 theorem bin_net (k : ℕ) (hδ : 0 < δ) :

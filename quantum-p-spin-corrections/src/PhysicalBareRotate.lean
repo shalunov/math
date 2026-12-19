@@ -15,7 +15,7 @@ def rotateLoop (T r : ℝ) (ω : Loop) : Loop :=
 
 theorem rotateLoop_meas (T r : ℝ) : Measurable (rotateLoop T r) := by
   apply Measurable.prodMk
-  · exact measurable_value.comp (measurable_id.prodMk measurable_const)
+  · exact measurable_value.comp (f := fun w : Loop => (w, r)) (measurable_id.prodMk measurable_const)
   apply Measurable.prodMk measurable_snd.fst
   apply measurable_pi_iff.mpr
   intro j

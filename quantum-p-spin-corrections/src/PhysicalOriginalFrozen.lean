@@ -49,7 +49,7 @@ theorem actual_original_half_rotations (hn : 0<n) (p m : ℕ) {δ : ℝ} (hδ : 
     have hh : 1-‖bareFeatureMean p T (pack x q (nest q w))‖^2≤e := by rw [hp]; exact hG.2
     have H := physical_rotation_hits hn p m hδ q x w hr hw ha hh hno
       (by rw [hp]; exact hA)
-    change rotateTogether T r ω ∈ _
+    change rotateTogether T r ω ∈ frozenManyEvent p δ α (frozenEta (m+1) e) m
     rw [← hp]
     exact H
   have hμreal : μ.real A ≤ μ.real B :=

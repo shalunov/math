@@ -1,7 +1,11 @@
 module
 
+public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
@@ -26,6 +30,58 @@ def monomial (x : Spin n) (w : Word n p) : ℝ := ∏ j, spin x (w j)
 def coeff (x : Spin n) (w : Word n p) : ℝ :=
   Real.sqrt ((n:ℝ) / 2 / (n:ℝ)^p) * monomial x w
 def U (g : Couplings n p) (x : Spin n) := ∑ w, coeff x w * g w
+
+-- Keep the model and target in one elaboration unit so Lean shares the
+-- auxiliary numeral proofs across the definitions in the statement.
+section
+open Matrix NormedSpace Filter Topology
+open scoped Matrix.Norms.Operator
+
+def flip (i : Fin n) (x : Spin n) : Spin n := fun j => if j = i then !(x j) else x j
+
+def transverse (n : ℕ) : Matrix (Spin n) (Spin n) ℝ :=
+  Matrix.of fun x y => ∑ i : Fin n, if flip i x = y then (1:ℝ) else 0
+
+def H (Γ : ℝ) (g : Couplings n p) : Matrix (Spin n) (Spin n) ℝ :=
+  -(diagonal (U g) + Γ • transverse n)
+def gibbs (β Γ : ℝ) (g : Couplings n p) := (-β) • H Γ g
+def Z (β Γ : ℝ) (g : Couplings n p) := trace (exp (gibbs β Γ g)) / (2:ℝ)^n
+def pressure (n p : ℕ) (β Γ : ℝ) : ℝ :=
+  (∫ g, Real.log (Z β Γ g) ∂disorder n p) / n
+
+def a := Real.sqrt (Real.log 2)
+def rem (β : ℝ) := if β ≤ 2*a then β^2/4 else β*a - Real.log 2
+
+def free (β Γ : ℝ) := Real.log (Real.cosh (β*Γ))
+def kappa (β Γ : ℝ) := Γ * Real.tanh (β*Γ)
+def quantum1 (β Γ : ℝ) := β / (4 * kappa β Γ)
+def quantum2 (β Γ : ℝ) :=
+  β * (Γ^2 - kappa β Γ ^ 2) / (4 * kappa β Γ ^ 3) +
+  ((β*Γ) * Real.tanh (β*Γ) + (β*Γ)^2 / Real.cosh (β*Γ)^2) / (32 * kappa β Γ ^ 4)
+def frozen1 (β Γ : ℝ) := β * Γ^2 / (2*a)
+
+def volumeLimit (β Γ : ℝ) (p : ℕ) :=
+  ∃ z : ℝ, Tendsto (fun n : ℕ => pressure n p β Γ) atTop (𝓝 z)
+def lower (β Γ : ℝ) (p : ℕ) := liminf (fun n : ℕ => pressure n p β Γ) atTop
+def upper (β Γ : ℝ) (p : ℕ) := limsup (fun n : ℕ => pressure n p β Γ) atTop
+
+def StrictThermalPressure : Prop :=
+  ∀ β Γ : ℝ, 0 < β → 0 < Γ →
+  (∀ p : ℕ, 2 ≤ p → BddAbove (Set.range (fun n => pressure n p β Γ)) ∧
+                       BddBelow (Set.range (fun n => pressure n p β Γ))) ∧
+  (∀ p : ℕ, 2 ≤ p → Even p → volumeLimit β Γ p) ∧
+  ((free β Γ > rem β ∨ (free β Γ < rem β ∧ β < 2*a)) →
+    ∀ᶠ p in atTop, volumeLimit β Γ p) ∧
+  ∀ Φ : ℕ → ℝ, (∀ p, Φ p = lower β Γ p ∨ Φ p = upper β Γ p) →
+  (free β Γ > rem β →
+    Tendsto (fun p : ℕ => (p:ℝ)^2 * (Φ p - free β Γ - quantum1 β Γ / p))
+      atTop (𝓝 (quantum2 β Γ))) ∧
+  (free β Γ < rem β → β < 2*a →
+    Tendsto (fun p : ℕ => (p:ℝ) * (Φ p - β^2/4)) atTop (𝓝 (Γ^2))) ∧
+  (free β Γ < rem β → β > 2*a →
+    Tendsto (fun p : ℕ => (p:ℝ) * (Φ p - (β*a-Real.log 2))) atTop (𝓝 (frozen1 β Γ)))
+
+end
 
 theorem card_spin : Fintype.card (Spin n) = 2 ^ n := by simp [Spin]
 theorem overlap_self (hn : 0 < n) (x : Spin n) : overlap x x = 1 := by

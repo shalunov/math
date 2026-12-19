@@ -55,10 +55,13 @@ theorem physical_common_rotation_half {n : ℕ} (V : Spin n → ℝ) {T Γ : ℝ
   have hF : Measurable F := measurable_const.indicator hB
   have hH : Measurable H := (hw.comp measurable_fst).mul (hF.comp (rotateTogether_joint_meas n T))
   have he (ω : Paths n) : (∫⁻ r, H (ω,r) ∂ν) = w ω * ν {r | rotateTogether T r ω ∈ B} := by
+    have hr : Measurable (fun r : ℝ => rotateTogether T r ω) :=
+      (rotateTogether_joint_meas n T).comp (f := fun r : ℝ => (ω, r))
+        (measurable_const.prodMk measurable_id)
     have hm : Measurable (fun r => F (rotateTogether T r ω)) :=
-      hF.comp ((rotateTogether_joint_meas n T).comp (measurable_const.prodMk measurable_id))
+      hF.comp hr
     have hs : MeasurableSet {r | rotateTogether T r ω ∈ B} :=
-      hB.preimage ((rotateTogether_joint_meas n T).comp (measurable_const.prodMk measurable_id))
+      hB.preimage hr
     change (∫⁻ r, w ω * F (rotateTogether T r ω) ∂ν) = _
     rw [lintegral_const_mul _ hm]
     change w ω * (∫⁻ r, {r | rotateTogether T r ω ∈ B}.indicator (fun _ => 1) r ∂ν) = _

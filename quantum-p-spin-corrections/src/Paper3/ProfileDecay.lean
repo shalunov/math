@@ -59,7 +59,7 @@ theorem sequence_decay (hβ : 0 < β) (hΓ : 0 < Γ)
     exact pow_le_pow_left₀ (abs_nonneg _) (hh _ hj _ (hn j) _ (hw j)) _
   simpa only [integral_zero] using tendsto_integral_of_dominated_convergence
     (μ:=area β) (F:=fun j z => |q (w j) z| ^ (P j)) (f:=fun _ => 0) (fun _ => (1:ℝ))
-    (fun j => ((q_meas (w j)).abs.pow_const _).aestronglyMeasurable)
+    (fun j => ((q_meas (w j)).norm.pow_const _).aestronglyMeasurable)
     (integrable_const _) (fun j => ae_of_all _ fun z => by
       rw [Real.norm_of_nonneg (by positivity)]
       exact pow_le_one₀ (abs_nonneg _) (q_bd _ _)) hh

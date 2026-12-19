@@ -38,7 +38,7 @@ theorem meanSign_abs (ν : Measure Loop) [IsProbabilityMeasure ν] (t : ℝ) : |
     (ae_of_all _ (fun w=>by rw [Real.norm_eq_abs,sign_abs]))
 
 theorem empSign_meas (w : Paths n) : Measurable (empSign w) :=
-  (Finset.measurable_sum (f:=fun i t=>sourceSign (w i) t) _ (fun _i _ => signJoint_meas.comp (measurable_const.prodMk measurable_id))).div_const _
+  (Finset.measurable_sum (f:=fun i t=>sourceSign (w i) t) _ (fun i _ => signJoint_meas.comp (f := fun t : ℝ => (w i, t)) (measurable_const.prodMk measurable_id))).div_const _
 
 theorem meanSign_meas (ν : Measure Loop) [IsProbabilityMeasure ν] : Measurable (meanSign ν) :=
   signJoint_meas.stronglyMeasurable.integral_prod_left'.measurable

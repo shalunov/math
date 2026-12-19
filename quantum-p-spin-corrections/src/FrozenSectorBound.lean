@@ -111,7 +111,7 @@ theorem sector_finite_bound (hp : 0<p) (hL : 0<L) (hΓ : 0≤Γ) (hθ : 0<θ) (h
     | none => exact measurableSet_le measurable_const (total_B (site_B L (err_joint k)) n).meas
     | some i =>
       exact (hE'.inter (bin_meas _ _ _ _)).inter
-        (measurableSet_le ((pathR_meas _ _).sub_const _).abs measurable_const)
+        (measurableSet_le ((pathR_meas _ _).sub_const _).norm measurable_const)
   have hP (w : Paths n) (hw : w∈E') (t : ℝ) : 0≤empSign w t :=
     crop_sign_of_support hn p hd hw.2 hw.1 t
   have hD (w : Paths n) (hw : w∈E') : pathR L p w ∈ Icc 0 L := by

@@ -21,6 +21,7 @@ def reverseAll (w : Paths n) := reflect ∘ w
 theorem unit_symmetric (β Γ : ℝ) : Symmetric (unitLaw (bare β Γ)) := by
   refine ⟨flip_meas,?_⟩
   rw [unitLaw,Measure.map_smul,(flip_preserving β Γ).map_eq]
+  exact flip_meas.aemeasurable
 
 theorem turns_meas (s : Spin n) : Measurable (turns s) := by
   apply measurable_pi_iff.mpr

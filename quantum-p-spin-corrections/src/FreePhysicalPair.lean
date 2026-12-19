@@ -15,8 +15,10 @@ def pm (b : Bool) : ℝ := if b then 1 else -1
 def pair (w : Loop) (z : ℝ × ℝ) := pm (value w z.1)*pm (value w z.2)
 theorem pair_meas : Measurable (fun z : Loop × (ℝ × ℝ) => pair z.1 z.2) := by
   have hp := measurable_of_countable pm
-  exact (hp.comp (measurable_value.comp (measurable_fst.prodMk measurable_snd.fst))).mul
-    (hp.comp (measurable_value.comp (measurable_fst.prodMk measurable_snd.snd)))
+  exact (hp.comp (measurable_value.comp (f := fun z : Loop × ℝ × ℝ => (z.1, z.2.1))
+    (measurable_fst.prodMk measurable_snd.fst))).mul
+    (hp.comp (measurable_value.comp (f := fun z : Loop × ℝ × ℝ => (z.1, z.2.2))
+      (measurable_fst.prodMk measurable_snd.snd)))
 theorem pair_abs (w : Loop) (z : ℝ × ℝ) : |pair w z| = 1 := by
   have h (b : Bool) : |pm b| = 1 := by cases b <;> norm_num [pm]
   rw [pair,abs_mul,h,h,one_mul]

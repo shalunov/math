@@ -30,6 +30,7 @@ theorem rotationProb_preserves {T r : ℝ} (hr : 0 ≤ r) (hrt : r ≤ T) :
   refine ⟨circle_clock_meas _ _,?_⟩
   unfold rotationProb
   rw [Measure.map_smul, (circle_clock_preserves hr hrt).map_eq]
+  exact (circle_clock_meas _ _).aemeasurable
 
 theorem rotationProb_mean (p : ℕ) {T : ℝ} (hT : 0 ≤ T) (ω : Paths n) :
     (∫ t, FrozenUpper.physical_feature p (state ω t) ∂rotationProb T) = bareFeatureMean p T ω := by
@@ -54,7 +55,7 @@ theorem physical_good_cut_probability (hn : 0<n) (p M : ℕ) (hM : 0<M) {δ : �
   let v (t : ℝ) := FrozenUpper.physical_feature p (state ω t)
   let z := bareFeatureMean p T ω
   have hv : Measurable v := (measurable_of_countable (FrozenUpper.physical_feature (n:=n) p)).comp
-    (measurable_state.comp (measurable_const.prodMk measurable_id))
+    (measurable_state.comp (f := fun t : ℝ => (ω, t)) (measurable_const.prodMk measurable_id))
   have hu (t : ℝ) : ‖v t‖=1 := FrozenUpper.feature_unit hn p _
   have hi : Integrable v μ := Integrable.of_bound hv.aestronglyMeasurable 1
     (ae_of_all _ fun t => (hu t).le)

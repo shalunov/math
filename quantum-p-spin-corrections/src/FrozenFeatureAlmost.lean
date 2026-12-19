@@ -83,7 +83,7 @@ theorem absolute_energy_ae {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [I
     have h : MeasurableSet {g : Couplings n p | ∀ y : Spin n, |U g y|≤n*A} := by
       rw [he]
       exact MeasurableSet.iInter fun y => measurableSet_le
-        ((continuous_apply y).comp continuous_U).measurable.abs measurable_const
+        ((continuous_apply y).comp continuous_U).measurable.norm measurable_const
     exact h.compl
   have he : ∀ᶠ n : ℕ in atTop, μ.real (g n ⁻¹' E n) ≤ Real.exp (n*(-c)) := by
     have ht : Tendsto (fun n : ℕ => (n:ℝ)*c) atTop atTop :=
@@ -123,7 +123,7 @@ theorem sampled_defective_ae {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} 
           ⋂ y : Spin n, {g0 | |U g0 y|≤n*A} := by ext; simp
       rw [he]
       exact MeasurableSet.iInter fun y => measurableSet_le
-        ((continuous_apply y).comp continuous_U).measurable.abs measurable_const
+        ((continuous_apply y).comp continuous_U).measurable.norm measurable_const
     have hf : Measurable (fun g0 : Couplings n p => Cut.piece L Γ g0 (defective p L (R n) s)) := by
       unfold Cut.piece
       have hbfin : IsFiniteMeasure (bareN n L Γ) :=

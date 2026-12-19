@@ -15,7 +15,7 @@ open Paper3.UnfrozenUpper Paper3.Lap
 def sourceSign (w : Paper3.Loop) (t : ℝ) : ℝ := Paper3.Thermo.pm (Paper3.value w t)
 
 theorem sourceSign_meas (t : ℝ) : Measurable (fun w=>sourceSign w t) :=
-  (((measurable_of_countable Paper3.Thermo.pm).comp Paper3.measurable_value).comp
+  (((measurable_of_countable Paper3.Thermo.pm).comp Paper3.measurable_value).comp (f := fun w : Paper3.Loop => (w, t))
     (measurable_id.prodMk measurable_const))
 
 theorem balance_difference (L : ℝ) (w : Paper3.Loop) :
@@ -24,7 +24,7 @@ theorem balance_difference (L : ℝ) (w : Paper3.Loop) :
   have hi (b : Bool) : Integrable (fun t=>if Paper3.value w t=b then (1:ℝ) else 0) (clockMeasure L) := by
     apply integrable_bit_general
     · exact Measurable.ite (measurableSet_eq_fun
-        (Paper3.measurable_value.comp (measurable_const.prodMk measurable_id)) measurable_const)
+        (Paper3.measurable_value.comp (f := fun t : ℝ => (w, t)) (measurable_const.prodMk measurable_id)) measurable_const)
           measurable_const measurable_const
     · intro t; split <;> norm_num
   change (∫ t, Paper3.Thermo.pm (Paper3.value w t) ∂clockMeasure L) =
@@ -78,7 +78,7 @@ theorem shape_score_pullback {L Γ : ℝ} (hL : 0<L) (hΓ : 0≤Γ)
   refine ⟨f,?_,?_,?_,he⟩
   · simpa [actProb,pass5_moving] using (hx moving moving_B.meas (pass5_moving_shape L))
   · intro z
-    exact hx _ (Paper3.Thermo.pair_meas.comp (measurable_id.prodMk measurable_const))
+    exact hx _ (Paper3.Thermo.pair_meas.comp (f := fun w : Paper3.Loop => (w, z)) (measurable_id.prodMk measurable_const))
       (fun w=>pair_shape L w z)
   · intro t
     let G (w : Paper3.Loop) := sourceSign (shape L w) t

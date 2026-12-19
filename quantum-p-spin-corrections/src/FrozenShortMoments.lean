@@ -35,7 +35,7 @@ theorem lifted_meas (hs : Measurable (fun z : Ω × T => σ z.1 z.2)) :
 theorem lifted_abs (hb : ∀ x t, |σ x t| ≤ 1) (r : Fin p → Ω) (t : T) :
     |productSign σ p r t| ≤ 1 := by
   rw [productSign,abs_prod]
-  exact Finset.prod_le_one (fun _ _ => abs_nonneg _) (fun i _ => hb (r i) t)
+  exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun i _ => hb (r i) t)
 
 private theorem bounded_int {α : Type*} [MeasurableSpace α] (m : Measure α) [IsFiniteMeasure m]
     {f : α → ℝ} (hf : Measurable f) {C : ℝ} (hb : ∀ x, |f x| ≤ C) :

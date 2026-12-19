@@ -30,7 +30,7 @@ theorem disagreement_square {L : ℝ} {C : Set ℝ} (hCL : C⊆Icc 0 L)
   have hdi : Integrable (fun z : ℝ × ℝ => dprob ν z.2 z.1) (μ.prod μ) :=
     integrable_bit_general (μ:=μ.prod μ) hdm (fun z=>hh z.2 z.1)
   let F : (ℝ × ℝ) × Paper3.Loop → ℝ := fun z=>disbit z.2 z.1.2 z.1.1
-  have hm : Measurable F := disbit_meas.comp
+  have hm : Measurable F := disbit_meas.comp (f := fun z : (ℝ × ℝ) × Paper3.Loop => (z.2, z.1.2, z.1.1))
     (measurable_snd.prodMk (measurable_fst.snd.prodMk measurable_fst.fst))
   have hf : Integrable F ((μ.prod μ).prod ν) :=
     integrable_bit_general hm (fun z=>disbit_bounds _ _ _)
@@ -43,7 +43,7 @@ theorem disagreement_square {L : ℝ} {C : Set ℝ} (hCL : C⊆Icc 0 L)
   filter_upwards [] with w
   change (∫ z, disbit w z.2 z.1 ∂μ.prod μ) = _
   have hb : Integrable (mbit L w) μ := integrable_bit_general
-    ((mbit_meas _).comp (measurable_const.prodMk measurable_id)) (fun s=>mbit_bounds _ _ _)
+    ((mbit_meas L).comp (f := fun s : ℝ => (w, s)) (measurable_const.prodMk measurable_id)) (fun s=>mbit_bounds _ _ _)
   have hcomp : Integrable (fun s=>1-mbit L w s) μ := (integrable_const _).sub hb
   have hmu : μ.real univ=ell := by simp [μ,ell,Measure.real]
   have hc : (∫ s, (1-mbit L w s) ∂μ)=ell-minorOcc L C w := by

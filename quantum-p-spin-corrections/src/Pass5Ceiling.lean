@@ -104,7 +104,7 @@ theorem pass5_shapeSup_bound {L Γ d : ℝ} (hL : 0<L) (hΓ : 0≤Γ)
   have hEn : energyP p L (changeLaw (shapeProb L Γ) h) = L^2/4-fullLoss L p f.law := by
     unfold energyP corr
     have he (z : ℝ×ℝ) :=
-      hex (fun w=>Paper3.Thermo.pair w z) (Paper3.Thermo.pair_meas.comp
+      hex (fun w=>Paper3.Thermo.pair w z) (Paper3.Thermo.pair_meas.comp (f := fun w : Paper3.Loop => (w, z))
         (measurable_id.prodMk measurable_const)) (fun w=>pair_shape L w z)
     simp_rw [he]
     linarith [centered_pair_score hL p f.law (hα.le.trans hd')]

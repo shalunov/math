@@ -32,7 +32,7 @@ theorem original_variance_action (hn : 0<n) (p : ℕ) {T : ℝ} (hT : 0<T)
   let v (t : ℝ) := FrozenUpper.physical_feature p (state ω t)
   let z := bareFeatureMean p T ω
   have hv : Measurable v := (measurable_of_countable (FrozenUpper.physical_feature (n:=n) p)).comp
-    (measurable_state.comp (measurable_const.prodMk measurable_id))
+    (measurable_state.comp (f := fun t : ℝ => (ω, t)) (measurable_const.prodMk measurable_id))
   have hu (t : ℝ) : ‖v t‖=1 := FrozenUpper.feature_unit hn p _
   have hi : Integrable v (rotationProb T) := Integrable.of_bound hv.aestronglyMeasurable 1
     (ae_of_all _ fun t => (hu t).le)

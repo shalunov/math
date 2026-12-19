@@ -220,7 +220,7 @@ theorem occ_after_deleting {L eta : ℝ} {T B : Set ℝ} (hT : MeasurableSet T)
   let D := {t : ℝ | Paper3.value ω t=s}
   have hD : MeasurableSet D :=
     measurableSet_eq_fun
-      (Paper3.measurable_value.comp (measurable_const.prodMk measurable_id :
+      (Paper3.measurable_value.comp (f := fun t : ℝ => (ω, t)) (measurable_const.prodMk measurable_id :
         Measurable (fun t : ℝ => (ω,t)))) measurable_const
   have hocc : occ C s ω = volume.real (C∩D) := by
     unfold occ

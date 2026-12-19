@@ -66,7 +66,7 @@ theorem keep_occupation {L : ℝ} (hL : 0≤L) {C : Set ℝ}
   have hp := keepClockPreserving hL hC hCL
   have hmeas : Measurable f := by
     have hv : Measurable (fun t => Paper3.value (Paper3.encode k b (a ∘ u)) t) :=
-      Paper3.measurable_value.comp (measurable_const.prodMk measurable_id)
+      Paper3.measurable_value.comp (f := fun t : ℝ => (Paper3.encode k b (a ∘ u), t)) (measurable_const.prodMk measurable_id)
     exact Measurable.ite (measurableSet_eq_fun hv measurable_const) measurable_const measurable_const
   change _ = ∫ t in Icc (0:ℝ) (volume.real C), f t
   rw [← hp.map_eq, integral_map hp.measurable.aemeasurable hmeas.aestronglyMeasurable]
@@ -97,7 +97,7 @@ theorem keep_cube_reward {L : ℝ} (hL : 0≤L) {C : Set ℝ}
       (Measure.pi (fun _ : Fin (2*k) => volume.restrict C)) (Paper3.cube ell k) := hprod
   have hval : Measurable (fun z : (Fin (2*k) → ℝ) × ℝ =>
       Paper3.value (Paper3.encode k b z.1) z.2) :=
-    Paper3.measurable_value.comp (((Paper3.encode_meas k b).comp measurable_fst).prodMk measurable_snd)
+    Paper3.measurable_value.comp (f := fun z : (Fin (2*k) → ℝ) × ℝ => (Paper3.encode k b z.1, z.2)) (((Paper3.encode_meas k b).comp measurable_fst).prodMk measurable_snd)
   have hval' : Measurable (fun z : (Fin (2*k) → ℝ) × ℝ =>
       if Paper3.value (Paper3.encode k b z.1) z.2 = s then (1:ℝ) else 0) :=
     Measurable.ite (measurableSet_eq_fun hval measurable_const) measurable_const measurable_const

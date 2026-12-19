@@ -48,7 +48,7 @@ theorem area_real (L : ℝ) (hL : 0 ≤ L) : (area L).real univ = L^2 := by
 theorem sampleDisagree_int (w : Paths n) (L : ℝ) :
     Integrable (sampleDisagreeSum w) (area L) := by
   have hm (i : Fin n) : Measurable (disagree (w i)) :=
-    disagree_meas.comp (measurable_const.prodMk measurable_id)
+    disagree_meas.comp (f := fun z : ℝ × ℝ => (w i, z)) (measurable_const.prodMk measurable_id)
   apply Integrable.of_bound (Finset.measurable_sum _ (fun i _ => hm i)).aestronglyMeasurable (n:ℝ)
   refine .of_forall fun z => ?_
   obtain ⟨h0,h1⟩ := sampleDisagree_bounds w z

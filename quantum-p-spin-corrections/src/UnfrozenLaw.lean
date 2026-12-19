@@ -18,21 +18,21 @@ theorem actProb_bounds (ν : Measure Paper3.Loop) [IsProbabilityMeasure ν] :
 theorem mbit_integrable {L t : ℝ} (ν : Measure Paper3.Loop) [IsFiniteMeasure ν] :
     Integrable (fun ω=>mbit L ω t) ν :=
   integrable_bit_general (μ:=ν) (f:=fun ω=>mbit L ω t)
-    ((mbit_meas L).comp (measurable_id.prodMk measurable_const))
+    ((mbit_meas L).comp (f := fun ω : Paper3.Loop => (ω, t)) (measurable_id.prodMk measurable_const))
     (fun ω=>mbit_bounds L ω t)
 
 theorem disbit_integrable {s t : ℝ} (ν : Measure Paper3.Loop) [IsFiniteMeasure ν] :
     Integrable (fun ω=>disbit ω s t) ν := by
   have hId : Measurable (fun ω : Paper3.Loop => (ω,(s,t))) :=
     measurable_id.prodMk measurable_const
-  have hM : Measurable (fun ω : Paper3.Loop => disbit ω s t) := disbit_meas.comp hId
+  have hM : Measurable (fun ω : Paper3.Loop => disbit ω s t) := disbit_meas.comp (f := fun ω : Paper3.Loop => (ω, (s, t))) hId
   exact integrable_bit_general hM (fun ω=>disbit_bounds ω s t)
 
 theorem rowbit_integrable {L s t : ℝ} (ν : Measure Paper3.Loop) [IsFiniteMeasure ν] :
     Integrable (fun ω=>rowbit L ω s t) ν := by
   have hId : Measurable (fun ω : Paper3.Loop => (ω,(s,t))) :=
     measurable_id.prodMk measurable_const
-  have hM : Measurable (fun ω : Paper3.Loop => rowbit L ω s t) := (rowbit_meas L).comp hId
+  have hM : Measurable (fun ω : Paper3.Loop => rowbit L ω s t) := (rowbit_meas L).comp (f := fun ω : Paper3.Loop => (ω, (s, t))) hId
   exact integrable_bit_general hM (fun ω=>rowbit_bounds L ω s t)
 
 theorem active_integrable (ν : Measure Paper3.Loop) [IsFiniteMeasure ν] :

@@ -69,8 +69,6 @@ theorem static_fractional (hn : 0 < n) (p : ℕ) (β : ℝ) {θ : ℝ} (hθ : 0 
     Real.log_rpow hp,Real.log_pow,Real.log_exp,Real.log_exp]
   ring
 
-def a := Real.sqrt (Real.log 2)
-def rem (β : ℝ) := if β ≤ 2*a then β^2/4 else β*a - Real.log 2
 def cost (β θ : ℝ) := (1/θ - 1)*Real.log 2 + θ*β^2/4
 
 theorem a_pos : 0 < a := Real.sqrt_pos.mpr (Real.log_pos (by norm_num))

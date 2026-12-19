@@ -37,7 +37,7 @@ theorem h_meas (L : ℝ) : Measurable (h L) := by
 theorem h_bounds {L : ℝ} (hL : 0 ≤ L) (w : Loop) : 0 ≤ h L w ∧ h L w ≤ L := by
   have hm : Measurable (fun t : ℝ => if value w t = w.1 then (0:ℝ) else 1) :=
     Measurable.ite (measurableSet_eq_fun
-      (measurable_value.comp (measurable_const.prodMk measurable_id)) measurable_const)
+      (measurable_value.comp (f := fun t : ℝ => (w, t)) (measurable_const.prodMk measurable_id)) measurable_const)
       measurable_const measurable_const
   have hb : ∀ t : ℝ, ‖(if value w t = w.1 then (0:ℝ) else 1)‖ ≤ 1 := by
     intro t; split <;> simp

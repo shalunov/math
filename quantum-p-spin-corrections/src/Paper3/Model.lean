@@ -56,12 +56,9 @@ theorem trExp_bounds [Nonempty ι] {A : Matrix ι ι ℝ} (h : A.IsHermitian) :
 end
 
 variable {n p : ℕ}
-def flip (i : Fin n) (x : Spin n) : Spin n := fun j => if j = i then !(x j) else x j
 theorem flip_flip (i : Fin n) : Function.Involutive (flip i) := by
   intro x; funext j; by_cases hj : j = i <;> simp [flip,hj]
 
-def transverse (n : ℕ) : Matrix (Spin n) (Spin n) ℝ :=
-  Matrix.of fun x y => ∑ i : Fin n, if flip i x = y then (1:ℝ) else 0
 theorem transverse_symm : (transverse n).IsHermitian := by
   unfold Matrix.IsHermitian
   ext x y
@@ -70,13 +67,6 @@ theorem transverse_symm : (transverse n).IsHermitian := by
   intro i _
   have hh : flip i y = x ↔ flip i x = y := (flip_flip i).eq_iff.trans eq_comm
   simp only [hh]
-
-def H (Γ : ℝ) (g : Couplings n p) : Matrix (Spin n) (Spin n) ℝ :=
-  -(diagonal (U g) + Γ • transverse n)
-def gibbs (β Γ : ℝ) (g : Couplings n p) := (-β) • H Γ g
-def Z (β Γ : ℝ) (g : Couplings n p) := trace (exp (gibbs β Γ g)) / (2:ℝ)^n
-def pressure (n p : ℕ) (β Γ : ℝ) : ℝ :=
-  (∫ g, Real.log (Z β Γ g) ∂disorder n p) / n
 
 theorem gibbs_symm (β Γ : ℝ) (g : Couplings n p) : (gibbs β Γ g).IsHermitian :=
   ((isHermitian_diagonal _).add (transverse_symm.smul (IsSelfAdjoint.all Γ))).neg.smul

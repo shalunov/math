@@ -167,7 +167,7 @@ theorem cost_integ (L r : ℝ) (w : Loop) :
     exact Measurable.ite (measurableSet_le (measurable_id.add_const _) measurable_const)
       (measurable_id.add_const _) ((measurable_id.add_const _).sub_const _)
   have hm : Measurable (fun t => pair w (t,shifted L r t)) :=
-    pair_meas.comp (measurable_const.prodMk (measurable_id.prodMk hs))
+    pair_meas.comp (f := fun t : ℝ => (w, t, shifted L r t)) (measurable_const.prodMk (measurable_id.prodMk hs))
   refine Integrable.of_bound ((measurable_const.sub hm).div_const _).aestronglyMeasurable 1 ?_
   apply ae_of_all
   intro t

@@ -61,7 +61,7 @@ theorem occupation_integrable (L : ℝ) (ω : Fin n → Loop) (x : Spin n) :
     change Measurable (fun t : ℝ => value (ω i) t)
     have hp : Measurable (fun t : ℝ => (ω i, t)) :=
       (measurable_const : Measurable (fun _ : ℝ => ω i)).prodMk measurable_id
-    exact measurable_value.comp hp
+    exact measurable_value.comp (f := fun t : ℝ => (ω i, t)) hp
   apply Integrable.of_bound (Measurable.ite (measurableSet_eq_fun ha measurable_const)
     measurable_const measurable_const).aestronglyMeasurable 1
   apply Filter.Eventually.of_forall

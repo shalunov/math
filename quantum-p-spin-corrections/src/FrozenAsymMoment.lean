@@ -21,7 +21,7 @@ theorem minorOcc_meas (L : ℝ) (C : Set ℝ) :
 theorem minorOcc_half {L : ℝ} {C : Set ℝ} (hL : 0≤L) (hCL : C ⊆ Icc 0 L) (w : Paper3.Loop) :
     0 ≤ minorOcc L C w ∧ minorOcc L C w ≤ L/2 := by
   have hi : IntegrableOn (mbit L w) (Icc 0 L) := by
-    exact integrable_bit_general ((mbit_meas L).comp (measurable_const.prodMk measurable_id))
+    exact integrable_bit_general ((mbit_meas L).comp (f := fun t : ℝ => (w, t)) (measurable_const.prodMk measurable_id))
       (mbit_bounds L w)
   refine ⟨integral_nonneg (fun t => (mbit_bounds L w t).1),?_⟩
   have hm : minorOcc L C w ≤ minorOcc L (Icc 0 L) w :=

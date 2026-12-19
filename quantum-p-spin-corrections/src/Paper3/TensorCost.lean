@@ -61,7 +61,7 @@ theorem Density.cost_test (a : Density μ h) {F : Paths n → ℝ} (hf : B F) :
   have hu : d w ≤ Real.exp (L w) := by
     unfold L total
     rw [Real.exp_sum]
-    exact prod_le_prod (fun _ _ => a.nn _) (fun i _ => by
+    exact prod_le_prod₀ (fun _ _ => a.nn _) (fun i _ => by
       rcases (a.nn (w i)).eq_or_lt with hx|hx
       · exact hx.ge.trans (Real.exp_pos _).le
       exact (Real.exp_log hx).ge)

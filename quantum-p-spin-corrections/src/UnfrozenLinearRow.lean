@@ -16,7 +16,7 @@ theorem linear_row_lower {L : ℝ} (hL : 0<L) (ν : Measure Paper3.Loop)
     (L/2)*mprob L ν t ≤ ∫ s, rprob L ν s t ∂clockMeasure L := by
   let μ := clockMeasure L
   let F : ℝ × Paper3.Loop → ℝ := fun z => rowbit L z.2 z.1 t
-  have hfm : Measurable F := (rowbit_meas _).comp (measurable_snd.prodMk
+  have hfm : Measurable F := (rowbit_meas L).comp (f := fun z : ℝ × Paper3.Loop => (z.2, z.1, t)) (measurable_snd.prodMk
     (measurable_fst.prodMk measurable_const))
   have hi : Integrable F (μ.prod ν) := integrable_bit_general hfm (fun z=>rowbit_bounds _ _ _ _)
   have he : (∫ s, rprob L ν s t ∂μ) =
@@ -26,21 +26,21 @@ theorem linear_row_lower {L : ℝ} (hL : 0<L) (ν : Measure Paper3.Loop)
     apply integral_congr_ae
     filter_upwards [] with w
     have hb : Integrable (mbit L w) μ := integrable_bit_general
-      ((mbit_meas _).comp (measurable_const.prodMk measurable_id)) (fun s=>mbit_bounds _ _ _)
+      ((mbit_meas L).comp (f := fun s : ℝ => (w, s)) (measurable_const.prodMk measurable_id)) (fun s=>mbit_bounds _ _ _)
     change (∫ s,(1-mbit L w s)*mbit L w t ∂μ) = _
     rw [integral_mul_const,integral_sub (integrable_const _) hb,integral_const,smul_eq_mul,mul_one,
       clock_length hL.le]
     rfl
   rw [he]
   have hm : Integrable (fun w=>mbit L w t) ν := integrable_bit_general
-    ((mbit_meas _).comp (measurable_id.prodMk measurable_const)) (fun _=>mbit_bounds _ _ _)
+    ((mbit_meas L).comp (f := fun w : Paper3.Loop => (w, t)) (measurable_id.prodMk measurable_const)) (fun _=>mbit_bounds _ _ _)
   have hn : Integrable (fun w=>(L-minorOcc L (Icc 0 L) w)*mbit L w t) ν := by
     have hmin : Measurable (minorOcc L (Icc 0 L)) := by
       have hh : Measurable (occFold (Icc 0 L)) := (occ_meas _ _).min (occ_meas _ _)
       rw [show minorOcc L (Icc 0 L) = occFold (Icc 0 L) from funext minorOcc_full]
       exact hh
     apply Integrable.of_bound (C:=L) ((measurable_const.sub hmin).mul
-      ((mbit_meas _).comp (measurable_id.prodMk measurable_const))).aestronglyMeasurable
+      ((mbit_meas L).comp (f := fun w : Paper3.Loop => (w, t)) (measurable_id.prodMk measurable_const))).aestronglyMeasurable
     apply Eventually.of_forall
     intro w
     have hb := occFold_bounds (L:=L) (C:=Icc 0 L) Subset.rfl w
