@@ -29,14 +29,30 @@ The proof uses [Ax’s differential theorem](https://doi.org/10.2307/1970774), n
 
 ## Status and reproduction
 
-An OpenAI language model developed the arguments and drafted the research note. The PDF and TeX are the written proof. The full surface theorem has **not** been verified end to end in Lean.
+An OpenAI language model developed the arguments and drafted the research note. The PDF and TeX are the written proof. The [Lean source](lean/) is a partial formalization; the full surface theorem has **not** been verified end to end in Lean.
 
 **Lean checkpoint, December 2026.** The checked development includes the differential residue argument on the actual analytic germs and the real-root sign sums used to describe the coordinate graphs. It also proves uniform charts for semialgebraic curves, with bounds on the number of charts and on derivatives through each requested order. The separate one-dimensional principal-log obligations reduce to one local chart input; the full chart assumption for the main exclusion is now equivalent to its higher-dimensional part. The latest checkpoint rebuilt from source and replayed in stock Lean 4.35.0, using only `propext`, `Classical.choice` and `Quot.sound`.
 
 The first remaining chart input is a uniform derivative-bounded parametrization of the two-dimensional chart family in three coordinates. The complete theorem also still needs the specialized-component and scaled-window arguments. These are open obligations in the Lean development, not statements about gaps in the written proof.
+
+### Replay the Lean checkpoint
+
+From the repository root, with Git, Python 3, Bash and [elan](https://github.com/leanprover/elan) installed:
+
+```sh
+cd exponential-algebraic-closedness-surfaces/lean
+elan toolchain install leanprover/lean4:v4.35.0
+lake exe cache get
+bash replay.sh
+```
+
+The [Lean README](lean/README.md) gives the exact dependency pins, what the replay verifies, and the open obligations. This rebuilds the checked source and audits the Pass 13 increment; it does not prove the missing surface claims.
+
+### Rebuild the written note
 
 To rebuild the written note with TeX Live, run:
 
 ```sh
 latexmk -pdf -halt-on-error -interaction=nonstopmode exponential-algebraic-closedness-surfaces.tex
 ```
+
