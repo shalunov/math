@@ -35,7 +35,7 @@ theorem ranked_meas (n : ℕ) : Measurable (ranked (n:=n)) := by
       (show Monotone (x ∘ σ) from hs)]
     exact hx]
   exact MeasurableSet.iUnion fun σ => (hm σ).inter
-    (hS.preimage (show Measurable (Y σ) from measurable_pi_lambda _ fun _ => measurable_pi_apply _))
+    (hS.preimage (show Measurable (Y σ) from measurable_pi_iff.mpr fun _ => measurable_pi_apply _))
 
 def clocks (k : ℕ) (x : ℕ → ℝ) (i : ℕ) :=
   if hi : i < 2*k then ranked (fun j : Fin (2*k) => x j) ⟨i,hi⟩ else 0
@@ -46,7 +46,7 @@ def code (ω : Loop) : ℕ → ℝ
   | i+2 => clocks ω.2.1 ω.2.2 i
 
 theorem code_meas : Measurable code := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   rintro (_|(_|i))
   · exact (measurable_of_countable (fun b : Bool => if b then (1:ℝ) else 0)).comp measurable_fst
   · exact (measurable_of_countable (fun k : ℕ => (k:ℝ))).comp measurable_snd.fst
@@ -57,7 +57,7 @@ theorem code_meas : Measurable code := by
     · simp only [clocks,dif_pos hi]
       exact (measurable_pi_apply (⟨i,hi⟩ : Fin (2*k))).comp ((ranked_meas (2*k)).comp
         (show Measurable (fun x : ℕ → ℝ => fun j : Fin (2*k) => x j) from
-          measurable_pi_lambda _ fun j => measurable_pi_apply j.val))
+          measurable_pi_iff.mpr fun j => measurable_pi_apply j.val))
     simp only [clocks,dif_neg hi]
     exact measurable_const
   exact hh.comp (measurable_snd.snd.prodMk measurable_snd.fst)

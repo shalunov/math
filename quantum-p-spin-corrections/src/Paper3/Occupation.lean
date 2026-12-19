@@ -26,7 +26,7 @@ theorem measurable_value : Measurable (fun z : Loop × ℝ => value z.1 z.2) := 
     (measurable_fst.fst.prodMk h)
 
 theorem measurable_state : Measurable (fun z : (Fin n → Loop) × ℝ => state z.1 z.2) :=
-  measurable_pi_lambda _ fun i => measurable_value.comp (f:=fun z : (Fin n → Loop) × ℝ => (z.1 i,z.2))
+  measurable_pi_iff.mpr fun i => measurable_value.comp (f:=fun z : (Fin n → Loop) × ℝ => (z.1 i,z.2))
     (((measurable_pi_apply i).comp measurable_fst).prodMk measurable_snd)
 
 theorem measurable_action (g : Couplings n p) (L : ℝ) : Measurable (action L g) := by
@@ -55,8 +55,13 @@ def occupation (L : ℝ) (ω : Fin n → Loop) (x : Spin n) : ℝ :=
 theorem occupation_integrable (L : ℝ) (ω : Fin n → Loop) (x : Spin n) :
     Integrable (fun t => if state ω t = x then (1:ℝ) else 0)
       (volume.restrict (Set.Icc (0:ℝ) L)) := by
-  have ha : Measurable (fun t => state ω t) :=
-    measurable_state.comp (measurable_const.prodMk measurable_id)
+  have ha : Measurable (fun t : ℝ => state ω t) := by
+    refine measurable_pi_iff.mpr ?_
+    intro i
+    change Measurable (fun t : ℝ => value (ω i) t)
+    have hp : Measurable (fun t : ℝ => (ω i, t)) :=
+      (measurable_const : Measurable (fun _ : ℝ => ω i)).prodMk measurable_id
+    exact measurable_value.comp hp
   apply Integrable.of_bound (Measurable.ite (measurableSet_eq_fun ha measurable_const)
     measurable_const measurable_const).aestronglyMeasurable 1
   apply Filter.Eventually.of_forall

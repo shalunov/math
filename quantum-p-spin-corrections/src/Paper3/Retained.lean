@@ -26,7 +26,7 @@ theorem gap (g : Couplings n p) : |retained g-peak g| ≤ noise g := by
 
 theorem retained_meas (n p : ℕ) : Measurable (retained (n:=n) (p:=p)) := by
   apply (peak_meas n p).comp (f:=keep)
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro w
   by_cases h : Function.Injective w
   · simp only [keep,if_pos h]; exact measurable_pi_apply _

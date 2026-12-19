@@ -43,7 +43,7 @@ theorem pathSplit_law {L Γ : ℝ} (hL : 0≤L) (hΓ : 0≤Γ) :
   have hmap : (Paper3.bare L Γ).map f=fair.prod (shapeLaw L Γ) := split_law _ _ (bare_fin hL hΓ)
   have hProd : MeasurePreserving (fun (w : Paper3.Paths n) i => f (w i)) (law (Paper3.bare L Γ) n)
       (Measure.pi (fun _ : Fin n=>fair.prod (shapeLaw L Γ))) := by
-    refine ⟨measurable_pi_lambda _ (fun i=>hf.comp (measurable_pi_apply i)),?_⟩
+    refine ⟨measurable_pi_iff.mpr (fun i=>hf.comp (measurable_pi_apply i)),?_⟩
     rw [Measure.pi_map_pi (f:=fun (_ : Fin n)=>f) (fun _=>hf.aemeasurable),hmap]
   have hProd' := MeasureTheory.measurePreserving_arrowProdEquivProdArrow Bool Paper3.Loop (Fin n)
     (fun _=>fair) (fun _=>shapeLaw L Γ)
@@ -56,7 +56,7 @@ theorem turns_recover (L : ℝ) (w : Paper3.Paths n) :
 
 theorem turns_joint_meas :
     Measurable (fun z : Paper3.Spin n × Paper3.Paths n=>turns z.1 z.2) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro i
   change Measurable (fun z : Paper3.Spin n × Paper3.Paths n =>
     if z.1 i then z.2 i else Paper3.Cut.reflect (z.2 i))

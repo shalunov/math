@@ -60,7 +60,7 @@ theorem push_moment (hβ : 0 ≤ β) (hΓ : 0 ≤ Γ) (p n : ℕ) (r : ℝ) :
     integralZ (bare β Γ) p β (mobile n r)ᶜ = integralZ (shapeLaw β Γ) p β (mobile n r)ᶜ := by
   have := bare_fin hβ hΓ
   let T := fun w : Paths n => shape β ∘ w
-  have hm : Measurable T := measurable_pi_lambda _ fun i => (shape_meas β).comp (measurable_pi_apply i)
+  have hm : Measurable T := measurable_pi_iff.mpr fun i => (shape_meas β).comp (measurable_pi_apply i)
   have he : (law (bare β Γ) n).map T = law (shapeLaw β Γ) n :=
     Measure.pi_map_pi (μ:=fun _ : Fin n => bare β Γ) (f:=fun _ => shape β)
       (fun _ => (shape_meas β).aemeasurable)

@@ -15,7 +15,7 @@ variable {μ ν : Measure Loop} [IsProbabilityMeasure μ] [IsProbabilityMeasure 
 variable {h f : Loop → ℝ} {δ ε r : ℝ}
 def replaceAt (i : Fin n) (z : Paths n × Loop) := Function.update z.1 i z.2
 theorem replace_meas (i : Fin n) : Measurable (replaceAt i) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro j
   by_cases he : j=i
   · subst j; simp only [replaceAt,Function.update_self]; exact measurable_snd

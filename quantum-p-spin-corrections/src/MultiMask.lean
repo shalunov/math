@@ -29,7 +29,7 @@ theorem splitTest_meas {q : Profile n} (L : ℝ)
     ext w
     simp [splitTest,E]
   have hc : Measurable (chosenPattern L : (OpenSlots q → ℝ) → Pattern (OpenSlots q)) := by
-    apply measurable_pi_lambda
+    apply measurable_pi_iff.mpr
     intro j
     have hp : (fun w : OpenSlots q → ℝ => chosenPattern L w j) =
         (fun w : OpenSlots q → ℝ => if w j < L then true else false) := by
@@ -41,9 +41,9 @@ theorem splitTest_meas {q : Profile n} (L : ℝ)
   apply MeasurableSet.iUnion
   intro b
   let z := (patternFeasibleEquiv q).symm b
-  have ha : Measurable (extractLeft z.2) := measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  have ha : Measurable (extractLeft z.2) := measurable_pi_iff.mpr fun _ => measurable_pi_apply _
   have hb : Measurable (extractRight z.2 L) :=
-    measurable_pi_lambda _ fun _ => (measurable_pi_apply _).sub_const _
+    measurable_pi_iff.mpr fun _ => (measurable_pi_apply _).sub_const _
   exact ((measurableSet_singleton b).preimage hc).inter
     (((hA _).preimage ha).inter ((hB _).preimage hb))
 

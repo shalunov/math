@@ -37,7 +37,7 @@ def encode (k : ℕ) (b : Bool) (u : Fin (2*k) → ℝ) : Loop :=
 theorem encode_meas (k : ℕ) (b : Bool) : Measurable (encode k b) := by
   apply measurable_const.prodMk
   apply measurable_const.prodMk
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro j
   by_cases hj : j < 2*k
   · simp only [dif_pos hj]; exact measurable_pi_apply _

@@ -98,13 +98,13 @@ theorem selectedProfile_integrable (q : Profile n) (L R : ℝ) (V : Spin n → �
   haveI : IsFiniteMeasure μ := by unfold μ Latest.rect Latest.timeLaw; infer_instance
   have hm (p : Pattern (OpenSlots q)) : Measurable (profilePatternReward q L R V x A B p) := by
     let z := (patternFeasibleEquiv q).symm p
-    have ha : Measurable (extractLeft z.2) := measurable_pi_lambda _ fun _ => measurable_pi_apply _
+    have ha : Measurable (extractLeft z.2) := measurable_pi_iff.mpr fun _ => measurable_pi_apply _
     have hb : Measurable (extractRight z.2 L) :=
-      measurable_pi_lambda _ fun _ => (measurable_pi_apply _).sub_const _
+      measurable_pi_iff.mpr fun _ => (measurable_pi_apply _).sub_const _
     exact (((measurable_const.indicator (hA _)).comp ha).mul ((measurable_const.indicator (hB _)).comp hb)).mul
       ((work_meas V (site q) x (L+R)).exp)
   have hc : Measurable (chosenPattern L : (OpenSlots q → ℝ) → Pattern (OpenSlots q)) := by
-    apply measurable_pi_lambda
+    apply measurable_pi_iff.mpr
     intro j
     have he : (fun w : OpenSlots q → ℝ => chosenPattern L w j) =
         (fun w : OpenSlots q → ℝ => if w j < L then true else false) := by

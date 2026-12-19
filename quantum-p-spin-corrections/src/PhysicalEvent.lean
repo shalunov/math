@@ -14,7 +14,7 @@ def rawSlots (q : Profile n) (ω : Paths n) : Slots q → ℝ :=
   fun j => (ω j.1).2.2 j.2
 
 theorem rawSlots_meas (q : Profile n) : Measurable (rawSlots q) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro j
   exact (measurable_pi_apply _).comp ((measurable_snd.comp measurable_snd).comp (measurable_pi_apply j.1))
 
@@ -42,9 +42,9 @@ def acceptPattern {q : Profile n} (p : ℕ) (L R α η : ℝ) (x : Spin n) (b : 
 theorem acceptPattern_meas {q : Profile n} (p : ℕ) (L R α η : ℝ) (x : Spin n) (b : Pattern (Slots q)) :
     MeasurableSet (acceptPattern p L R α η x b) := by
   let z := (patternFeasibleEquiv q).symm b
-  have ha : Measurable (extractLeft z.2) := measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  have ha : Measurable (extractLeft z.2) := measurable_pi_iff.mpr fun _ => measurable_pi_apply _
   have hb : Measurable (extractRight z.2 L) :=
-    measurable_pi_lambda _ fun _ => (measurable_pi_apply _).sub_const _
+    measurable_pi_iff.mpr fun _ => (measurable_pi_apply _).sub_const _
   exact ((frozenBlockMask_meas _ _ _ _ _ _ _).preimage ha).inter
     ((frozenBlockMask_meas _ _ _ _ _ _ _).preimage hb)
 
@@ -53,7 +53,7 @@ def acceptBox {q : Profile n} (p : ℕ) (L R α η : ℝ) (x : Spin n) : Set (Sl
 
 theorem chosenPattern_meas (q : Profile n) (L : ℝ) :
     Measurable (chosenPattern L : (Slots q → ℝ) → Pattern (Slots q)) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro j
   have he : (fun w : Slots q → ℝ => chosenPattern L w j) =
       (fun w : Slots q → ℝ => if w j < L then true else false) := by

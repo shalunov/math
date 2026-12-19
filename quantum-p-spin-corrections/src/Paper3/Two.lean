@@ -48,7 +48,7 @@ def pairLoop (x : Spin n) (i : Fin n) (k : ℕ) (u : Fin (2*k) → ℝ) : Fin n 
 
 theorem pairLoop_meas (x : Spin n) (i : Fin n) (k : ℕ) :
     Measurable (pairLoop x i k) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro j
   by_cases hj : j = i
   · simp only [pairLoop,if_pos hj]; exact encode_meas _ _

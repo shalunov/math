@@ -22,7 +22,7 @@ instance rest_finite (L : ℝ) (i : ι) : IsFiniteMeasure (rest L i) := by
 def fill (i : ι) (z : ℝ × (ι → ℝ)) := Function.update z.2 i z.1
 omit [Fintype ι] in
 theorem fill_meas (i : ι) : Measurable (fill i) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro j
   by_cases h : j=i
   · subst j; simp only [fill,Function.update_self]; exact measurable_fst

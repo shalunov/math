@@ -9,7 +9,7 @@ namespace Paper3.Conc
 variable {ι : Type} [DecidableEq ι]
 def replaceAt (i : ι) (z : (ι → ℝ) × ℝ) := Function.update z.1 i z.2
 theorem replace_meas (i : ι) : Measurable (replaceAt i) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro j
   by_cases h : j=i
   · subst j; simp only [replaceAt,Function.update_self]; exact measurable_snd

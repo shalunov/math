@@ -17,7 +17,7 @@ theorem rotateLoop_meas (T r : ℝ) : Measurable (rotateLoop T r) := by
   apply Measurable.prodMk
   · exact measurable_value.comp (measurable_id.prodMk measurable_const)
   apply Measurable.prodMk measurable_snd.fst
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro j
   exact Measurable.ite (measurableSet_lt measurable_const (measurable_const.mul measurable_snd.fst))
     ((circle_clock_meas T r).comp ((measurable_pi_apply j).comp measurable_snd.snd)) measurable_const

@@ -46,7 +46,7 @@ theorem cell_meas (x : Spin n) (q : Profile n) : MeasurableSet (cell x q) :=
   MeasurableSet.pi Set.countable_univ fun _ _ => strand_meas _ _
 
 theorem pack_meas (x : Spin n) (q : Profile n) : Measurable (pack x q) :=
-  measurable_pi_lambda _ fun i => (encode_meas _ _).comp (measurable_pi_apply i)
+  measurable_pi_iff.mpr fun i => (encode_meas _ _).comp (measurable_pi_apply i)
 
 instance cube_finite (L : ℝ) (k : ℕ) : IsFiniteMeasure (cube L k) := by
   unfold cube; infer_instance

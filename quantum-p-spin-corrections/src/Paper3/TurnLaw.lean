@@ -23,7 +23,7 @@ theorem unit_symmetric (β Γ : ℝ) : Symmetric (unitLaw (bare β Γ)) := by
   rw [unitLaw,Measure.map_smul,(flip_preserving β Γ).map_eq]
 
 theorem turns_meas (s : Spin n) : Measurable (turns s) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro i
   by_cases hs : s i
   · simp only [turns,hs,ite_true]; exact measurable_pi_apply _

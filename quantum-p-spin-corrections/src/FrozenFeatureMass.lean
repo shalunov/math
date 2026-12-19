@@ -150,7 +150,7 @@ theorem init_activity_mass {n : ℕ} {L Γ s : ℝ} (hL : 0 ≤ L) (hΓ : 0 ≤ 
       Real.exp (s*R)*(activeMass L Γ s/2)^n := by
   let E : Set (Paths n) := {w | initial w = y ∧ Cut.active w ≤ R}
   have hinit : Measurable (initial (n:=n)) :=
-    measurable_pi_lambda _ (fun i => (measurable_pi_apply i).fst)
+    measurable_pi_iff.mpr (fun i => (measurable_pi_apply i).fst)
   have hE : MeasurableSet E :=
     (measurableSet_eq_fun hinit measurable_const).inter (measurableSet_le (Cut.active_meas n) measurable_const)
   have hfin : IsFiniteMeasure (bare L Γ) := ⟨by rw [bare_mass hL hΓ]; exact ENNReal.ofReal_lt_top⟩

@@ -47,7 +47,7 @@ theorem inside_open (m : (X → ℝ) → ℝ) (δ : ℝ) (n : ℕ) : IsOpen (ins
 theorem bl_meas (μ : Measure Loop) (hφ : Measurable φ) (δ : ℝ) (n : ℕ) :
     MeasurableSet (blBall μ φ δ n) :=
   (inside_open _ δ n).measurableSet.preimage
-    (show Measurable (fun ω : Paths n => φ ∘ ω) from measurable_pi_lambda _
+    (show Measurable (fun ω : Paths n => φ ∘ ω) from measurable_pi_iff.mpr
       fun i => hφ.comp (measurable_pi_apply i))
 
 omit [IsFiniteMeasure μ] [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X] in

@@ -20,7 +20,7 @@ theorem at_end (c : ι → Fin n) (y : Spin n) (u : ι → ℝ) (t : ℝ) (ht : 
 
 theorem at_meas (c : ι → Fin n) (y : Spin n) :
     Measurable (fun z : (ι → ℝ) × ℝ => atTime c y z.1 z.2) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro i
   apply (measurable_of_countable (fun k : ℕ => xor (y i) (decide (k % 2 = 1)))).comp
     (f:=fun z : (ι → ℝ) × ℝ => ∑ a, if c a = i ∧ z.1 a ≤ z.2 then 1 else 0)
@@ -96,7 +96,7 @@ theorem before_last (c : ι → Fin n) (y : Spin n) (a : ι) (u : ι → ℝ) {s
 
 omit [Fintype ι] [LinearOrder ι] in
 theorem omit_meas (a : ι) : Measurable (omitOne a) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  measurable_pi_iff.mpr fun _ => measurable_pi_apply _
 
 theorem omit_law (a : ι) (s : ℝ) :
     (Latest.rest s a).map (omitOne a) = Latest.rect (LeftOver a) s := by

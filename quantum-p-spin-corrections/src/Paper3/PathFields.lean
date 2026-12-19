@@ -67,7 +67,7 @@ theorem part_B (i : Fin r → Fin n) (p : ℕ) {L : ℝ} (hL : 0 ≤ L) (j : Wor
     B (part i p L j) := by
   have h := field_B r p hL j
   obtain ⟨k,_,hk⟩ := h.bd
-  have hs : Measurable (subpaths i) := measurable_pi_lambda _ fun a => measurable_pi_apply (i a)
+  have hs : Measurable (subpaths i) := measurable_pi_iff.mpr fun a => measurable_pi_apply (i a)
   exact B.of_bound (h.meas.comp hs) fun w => hk _
 def block (r t p : ℕ) (L : ℝ) :=
   Sum.elim (part (Fin.castAdd t : Fin r → Fin (r+t)) p L) (part (Fin.natAdd r : Fin t → Fin (r+t)) p L)

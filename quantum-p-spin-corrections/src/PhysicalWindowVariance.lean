@@ -17,7 +17,7 @@ def clockFeature (p : ℕ) (q : Profile n) (x : Spin n) (w : OpenSlots q → ℝ
 
 theorem labeled_state_fixed_meas {ι : Type} [Fintype ι] (c : ι → Fin n)
     (x : Spin n) (w : ι → ℝ) : Measurable (fun t : ℝ => atTime c x w t) := by
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro i
   apply (measurable_of_countable (fun k : ℕ => xor (x i) (decide (k % 2 = 1)))).comp
     (f:=fun t : ℝ => ∑ a : ι, if c a = i ∧ w a ≤ t then 1 else 0)

@@ -12,9 +12,9 @@ def flatten (q : Profile n) (u : Locations q) (a : Slots q) := u a.1 a.2
 def nest (q : Profile n) (v : Slots q → ℝ) : Locations q := fun i j => v ⟨i,j⟩
 
 theorem flat_meas (q : Profile n) : Measurable (flatten q) :=
-  measurable_pi_lambda _ fun a => (measurable_pi_apply a.2).comp (measurable_pi_apply a.1)
+  measurable_pi_iff.mpr fun a => (measurable_pi_apply a.2).comp (measurable_pi_apply a.1)
 theorem nest_meas (q : Profile n) : Measurable (nest q) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  measurable_pi_iff.mpr fun _ => measurable_pi_iff.mpr fun _ => measurable_pi_apply _
 
 theorem flat_law (L : ℝ) (q : Profile n) :
     (boxes L q).map (flatten q) = Latest.rect (Slots q) L := by

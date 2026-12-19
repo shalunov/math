@@ -16,7 +16,7 @@ def rotateTogether (T r : ℝ) (ω : Paths n) : Paths n :=
 theorem rotateLoop_joint_meas (T : ℝ) : Measurable (fun z : Loop × ℝ => rotateLoop T z.2 z.1) := by
   apply Measurable.prodMk measurable_value
   apply Measurable.prodMk (measurable_snd.fst.comp measurable_fst)
-  apply measurable_pi_lambda
+  apply measurable_pi_iff.mpr
   intro j
   let s (z : Loop × ℝ) := z.1.2.2 j
   have hs : Measurable s := (measurable_pi_apply j).comp (measurable_snd.snd.comp measurable_fst)
@@ -30,7 +30,7 @@ theorem rotateLoop_joint_meas (T : ℝ) : Measurable (fun z : Loop × ℝ => rot
 theorem rotateTogether_joint_meas (n : ℕ) (T : ℝ) :
     Measurable (fun z : Paths n × ℝ => rotateTogether T z.2 z.1) :=
   by
-    apply measurable_pi_lambda
+    apply measurable_pi_iff.mpr
     intro i
     unfold rotateTogether
     exact (rotateLoop_joint_meas T).comp

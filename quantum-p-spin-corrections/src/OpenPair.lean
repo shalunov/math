@@ -75,8 +75,8 @@ theorem profile_cell_factors {q k : Profile n} (a : Allocations q k) (V : Spin n
     A.indicator (fun _ => (1:ℝ)) (extractLeft a w) *
       B.indicator (fun _ => (1:ℝ)) (extractRight a L w) *
         Real.exp (work V (site q) x (L+R) w)
-  have ha : Measurable (extractLeft a) := by unfold extractLeft; exact measurable_pi_lambda _ fun _ => measurable_pi_apply _
-  have hb : Measurable (extractRight a L) := by unfold extractRight; exact measurable_pi_lambda _ fun _ => (measurable_pi_apply _).sub_const _
+  have ha : Measurable (extractLeft a) := by unfold extractLeft; exact measurable_pi_iff.mpr fun _ => measurable_pi_apply _
+  have hb : Measurable (extractRight a L) := by unfold extractRight; exact measurable_pi_iff.mpr fun _ => (measurable_pi_apply _).sub_const _
   have hF : Measurable F :=
     (((measurable_const.indicator hA).comp ha).mul ((measurable_const.indicator hB).comp hb)).mul
       ((work_meas V (site q) x (L+R)).exp)
