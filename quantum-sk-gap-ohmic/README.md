@@ -2,7 +2,7 @@
 
 In 1993, [Jonathan Miller and David A. Huse](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.3147) predicted that the local longitudinal spin autocorrelation in imaginary time of the quantum Sherrington–Kirkpatrick model decays as $t^{-2}$ at its zero-temperature critical field. This paper derives that law from the original Gaussian many-spin Hamiltonian. It shows that the same local spectrum has a hard gap at every strictly higher field, and that the coefficient of the critical time decay also fixes the low-frequency spectral weight.
 
-[Paper (PDF)](paper/SK-Gap-Ohmic.pdf) · [TeX](paper/SK-Gap-Ohmic.tex) · [Theorem map](THEOREMS.md)
+[Paper (PDF)](paper/SK-Gap-Ohmic.pdf) · [TeX](paper/SK-Gap-Ohmic.tex) · [Theorem map](THEOREMS.md) · [Lean source](src/SKOriginalArticle21.lean) · [Native source and verification notes](NATIVE-SOURCE.md)
 
 **Lean status:** Stock Lean 4.33.1 independently accepted the original type and proof of `SK.gap_ohmic_dichotomy` in an empty kernel. Its concrete whole-line telegraph law is proved, not a caller premise. The separate Lean 4.35.0 source port and Palomar comparator are pending.
 
@@ -42,6 +42,6 @@ The gap is not a many-body energy gap. The critical time variable is imaginary t
 
 The final declaration is `SK.gap_ohmic_dichotomy` in module `SKOriginalArticle21`. The strict native rebuild compiled 1,274 updated modules against locked predecessor artifacts. A separate stock Lean 4.33.1 process recursively traversed the theorem type and all proof bodies, then checked the resulting closure in an initially empty kernel. It accepted 87,253 reachable declarations and reported only `propext`, `Classical.choice`, and `Quot.sound`. The pinned Mathlib revision was `0df444a360eaa60ab8c11dca51a86af692955474`. See [the verification record](verification.json).
 
-This is an article and verification-record release. The complete native replay bundle is being packaged separately; this checkout alone does not reproduce the replay. A clean source-only rebuild and the independent statement comparison on the Lean 4.35.0 port are separate checks. No Palomar preflight, private review, or registration has been performed for this article.
+The [native Lean 4.33.1 source snapshot](src/) contains 1,753 project modules. The independent replay used a locked build: 1,274 modules were rebuilt from source and 479 carried precompiled artifacts. For 231 of those 479, the archived candidate sources lack a direct source-to-object receipt. This checkout is therefore not a verified clean rebuild. The Lean 4.35.0 port and Palomar comparator are separate work. No Palomar preflight, private review, or registration has been performed for this article.
 
 **AI assistance:** OpenAI models assisted mathematical argument development, exposition, and Lean formalization. See [NOTICE](NOTICE).
