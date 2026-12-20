@@ -1,10 +1,12 @@
 # A hard gap and critical Ohmic response in the transverse-field SK model
 
+[![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/50597814178/job/156125803609)
+
 In 1993, [Jonathan Miller and David A. Huse](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.3147) predicted that the local longitudinal spin autocorrelation in imaginary time of the quantum Sherrington–Kirkpatrick model decays as $t^{-2}$ at its zero-temperature critical field. This paper derives that law from the original Gaussian many-spin Hamiltonian. It shows that the same local spectrum has a hard gap at every strictly higher field, and that the coefficient of the critical time decay also fixes the low-frequency spectral weight.
 
 [Paper (PDF)](paper/SK-Gap-Ohmic.pdf) · [TeX](paper/SK-Gap-Ohmic.tex) · [Theorem map](THEOREMS.md) · [Lean source](src/SKOriginalArticle21.lean) · [Native source and verification notes](NATIVE-SOURCE.md)
 
-**Lean status:** All 1,753 project modules build from source on stock Lean 4.35.0 with pinned Mathlib. The exact headline theorem passed, as did the standalone Comparator and an independent `con-ron` kernel replay. The hosted Palomar preflight has not run.
+**Lean status:** All 1,753 project modules build from source on stock Lean 4.35.0 with pinned Mathlib. The exact headline theorem passed, as did the standalone Comparator and an independent `con-ron` kernel replay. The hosted Palomar preflight passed on Lean 4.35.0.
 
 ## Model and order of limits
 
@@ -53,6 +55,6 @@ lake build NativeHeadline
 lake build Solution
 ```
 
-`NativeHeadline` checks the original-model theorem `SK.gap_ohmic_dichotomy` and prints its axioms. The [standalone Challenge](entrypoints/Challenge.lean) imports only Mathlib; its intentional placeholder is not imported by the [Solution](entrypoints/Solution.lean). The [Comparator configuration](comparator.json) names `SK.Palomar.gap_ohmic_dichotomy`. The local comparison passed the stock Lean kernel and the independent `con-ron` replay accepted 87,007 declarations; advisory NanoDa also passed. See the [4.35.0 verification record](lean-4.35-verification.json) and [source hashes](LEAN-4.35-SOURCES.tsv). No hosted preflight, Palomar intake or registration has run for this paper.
+`NativeHeadline` checks the original-model theorem `SK.gap_ohmic_dichotomy` and prints its axioms. The [standalone Challenge](entrypoints/Challenge.lean) imports only Mathlib; its intentional placeholder is not imported by the [Solution](entrypoints/Solution.lean). The [Comparator configuration](comparator.json) names `SK.Palomar.gap_ohmic_dichotomy`. The local comparison passed the stock Lean kernel and the independent `con-ron` replay accepted 87,007 declarations; advisory NanoDa also passed. See the [4.35.0 verification record](lean-4.35-verification.json) and [source hashes](LEAN-4.35-SOURCES.tsv). The [hosted Palomar preflight](https://github.com/shalunov/math/actions/runs/50597814178) also passed at commit `5a3b1b7`; con-ron accepted 87,007 declarations. This is mechanical preflight, not registry registration.
 
 **AI assistance:** OpenAI models assisted mathematical argument development, exposition, and Lean formalization. See [NOTICE](NOTICE).

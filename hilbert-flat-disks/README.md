@@ -1,6 +1,6 @@
 # A uniformly 2-rectifiable obstruction to Hilbert dimension reduction
 
-[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49277418888)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000161.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000161&version=1)
 
 Version 1 · 14 December 2026
 

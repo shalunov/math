@@ -1,6 +1,6 @@
 # When a cardinal gap forces a cofinality test for countably complete Boolean algebras
 
-[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000014.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1)
 
 Fix a singular cardinal κ below the first measurable cardinal. If
 κ < 2^{<κ} < 2^κ, a countably complete Boolean algebra of size 2^{<κ}
@@ -35,7 +35,6 @@ lake build Challenge Solution
 
 Target: Lean and Mathlib `v4.35.0-rc2`. Both packaged modules replay on
 `v4.33.1`; both Solution theorems use only `propext`, `Classical.choice`
-and `Quot.sound`. The `v4.35.0-rc2` build and full Palomar preflight
-have not yet run.
+and `Quot.sound`. The pinned registry snapshot subsequently passed verification and is registered as [PALOMAR-2026-12-16-000014 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1).
 See [CITATION.bib](CITATION.bib), [NOTICE](NOTICE), and the repository's
 [Apache 2.0 license](../LICENSE).

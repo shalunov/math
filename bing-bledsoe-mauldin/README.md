@@ -1,6 +1,6 @@
 # Abstract rectangles and countable generation
 
-[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000011&version=1)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000011.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000011&version=1)
 
 **Result.** Suppose every continuum-sized family of subsets of the real line fits inside a countably generated σ-algebra. Then every subset of the plane can be generated from rectangles $A\times B$ with arbitrary $A,B\subseteq\mathbb R$, using complements and countable unions.
 

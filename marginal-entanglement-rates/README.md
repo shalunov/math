@@ -1,6 +1,6 @@
 # What the Lean proof covers
 
-[![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555)](FORMALIZATION.md)
+[![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49857626377/job/153633735970)
 
 Can a network of laboratories produce more copies of a pure entangled state
 if each copy need only look right on its own? **No.** Even if the laboratories
@@ -101,4 +101,4 @@ In the project directory run `sha256sum -c PROOF-SOURCES.sha256`,
 `lake exe cache get`, then `lake build MarginalRatesChallenge TreeStockProof`.
 Run `lake comparator --config comparator.json` in a compatible sandbox.
 The files under `verification/` record the original proof archive build.
-The current comparison covers the two statements in `comparator.json`.
+The current comparison covers the two statements in `comparator.json`. The [hosted Palomar preflight](https://github.com/shalunov/math/actions/runs/49857626377) passed at commit `cd7d9a9`.

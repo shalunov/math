@@ -1,6 +1,6 @@
 # Borel graph tests for Markov kernels on countable sections
 
-[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000012&version=1)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000012.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000012&version=1)
 
 **Result.** For a relation with countable vertical sections, testing against individual Borel functions is enough to guarantee measurability against every Borel Markov kernel. The new proof covers the point masses of a kernel by countably many Borel graphs; any points left in a countable section contribute zero mass.
 

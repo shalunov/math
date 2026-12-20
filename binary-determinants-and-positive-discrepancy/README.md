@@ -1,6 +1,6 @@
 # Binary determinants, exact denominators, and hypergraphs of positive discrepancy
 
-[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416110)
+[![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416110)
 
 [Research note, version 2 (December 14, 2026, PDF)](binary-determinants-and-positive-discrepancy.pdf) · [LaTeX source](binary-determinants-and-positive-discrepancy.tex) · [Finite-case checker](verify_discrepancy_cases.py)
 

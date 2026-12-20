@@ -1,6 +1,6 @@
 # No generic parametrized planar embedding of the pseudo-arc
 
-[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000016&version=1)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000016.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000016&version=1)
 
 The space of planar embeddings of the pseudo-arc carries the compact-open topology. The plane's homeomorphisms act by postcomposition. We disprove the existence of a comeager orbit for this action, answering Benjamin Vejnar's [parametrized embedding question](https://mathoverflow.net/questions/495605/generic-embedding-of-the-pseudoarc-in-the-plane). This does not address a hyperspace of unparametrized images, or assert that every orbit is meagre.
 
@@ -14,5 +14,4 @@ Run `lake exe cache get` and `lake build` with the pinned Lean toolchain. Paloma
 
 **Validation:** The standalone modules replayed on Lean 4.33.1, and
 `#print axioms OMA.disproof` reported only `propext`, `Classical.choice`,
-and `Quot.sound`. The pinned 4.35.0-rc2 build and Palomar full mechanical
-preflight have not yet run.
+and `Quot.sound`. The pinned registry snapshot subsequently passed verification and is registered as [PALOMAR-2026-12-16-000016 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000016&version=1).

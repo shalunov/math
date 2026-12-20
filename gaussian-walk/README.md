@@ -1,6 +1,6 @@
 # Uniform anticoncentration for a Gaussian walk with state-dependent step sizes
 
-[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49762563985/job/153301109742)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000159.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000159&version=1)
 
 **Result.** A one-dimensional Gaussian walk started at zero puts at most $C/\sqrt{N}$ probability in $[-1,1]$ after $N$ steps, even when the volatility is any measurable function of position taking values in $[1,2]$. Constant volatility already attains this order. The new argument constructs an invariant density bounded above and below, then uses it to control smoothing in both time directions.
 

@@ -1,6 +1,6 @@
 # Hyperfiniteness for nilpotent extensions of finitely generated nilpotent groups
 
-[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49344605977/job/151849196757)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000296.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000296&version=1)
 
 When a countable group acts by Borel maps on a standard Borel space, two points are equivalent if a group element takes one to the other. Can we recover that orbit relation by building up from finite Borel equivalence classes, with no exceptional points? Weiss asked this for actions of all countable amenable groups.
 

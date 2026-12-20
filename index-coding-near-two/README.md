@@ -1,6 +1,6 @@
 # Broadcast rate approaching two, with unbounded linear cost over every field
 
-[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49338178055)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000158.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000158&version=1)
 
 A sender holds one message for each receiver. Each receiver already knows the messages of its neighbors in a graph and must recover its own from the same broadcast. The broadcast rate measures how many bits the sender transmits per bit of each receiver’s message.
 

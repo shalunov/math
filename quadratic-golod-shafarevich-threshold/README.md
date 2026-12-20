@@ -1,6 +1,6 @@
 # The sharp quadratic Golod–Shafarevich threshold over every field
 
-[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49762563985/job/153301109875)
+[![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/50624449124/job/156209225978)
 
 Start with $n$ letters, and allow every word in them. Impose relations between words of length two. How many relations does it take before all sufficiently long words vanish?
 
@@ -12,7 +12,7 @@ This resolves the finite-dimensionality threshold, not the full generic Hilbert 
 
 [Proof (PDF)](QuadraticThreshold-v5.pdf) · [LaTeX source](QuadraticThreshold-v5.tex) · [CITATION.bib](CITATION.bib)
 
-**Status.** All six formal statements passed a clean Lean 4.35.0 build and a fresh replay with Lean’s kernel. These checks concern the formal statements and proofs; no independent assessment of the written proof is asserted. See the [Lean source](QuadraticThreshold.lean) and [verification instructions](VERIFICATION.md). Palomar verification is separate. The proof and draft were developed with OpenAI models. The written proof does not require a computer certificate.
+**Status.** All six formal statements passed a clean Lean 4.35.0 build and a fresh replay with Lean’s kernel. These checks concern the formal statements and proofs; no independent assessment of the written proof is asserted. See the [Lean source](QuadraticThreshold.lean) and [verification instructions](VERIFICATION.md). The [corrected snapshot's Palomar preflight](https://github.com/shalunov/math/actions/runs/50624449124) also passed. The proof and draft were developed with OpenAI models. The written proof does not require a computer certificate.
 
 ## Rebuild the PDF
 

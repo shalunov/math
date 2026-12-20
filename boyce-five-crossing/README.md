@@ -1,6 +1,6 @@
 # A common fixed point in the five-crossing case
 
-[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000023&version=1)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000023.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000023&version=1)
 
 **Result.** Two commuting continuous maps of the unit interval with the five-crossing pattern described below must share a fixed point. The prescribed action moves all five landmarks, so the common fixed point occurs elsewhere. The proof uses the signs on the two exterior intervals and the two adjoining landmark intervals. It does not use the two middle-gap signs, the finiteness assumption, or the bound of ten fixed points.
 

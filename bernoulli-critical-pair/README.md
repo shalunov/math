@@ -1,6 +1,6 @@
 # Two strict-tail bounds for weighted Bernoulli sums
 
-[![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000031&version=1)
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000031.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000031&version=1)
 
 Choose each of finitely many nonnegative weights independently with probability `p`. The weights sum to one, so the selected weight `X` has mean `p`. If two distinct weights `A ≥ B` sum to `p`, this project proves `Pr[X > p] ≥ p` in two cases:
 

@@ -1,5 +1,7 @@
 # Finite-order corrections to the quantum random-energy limit
 
+[![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/50508214852/job/155846516378)
+
 The quantum random-energy model describes the leading pressure of a quantum $p$-spin glass as the interaction order $p$ goes to infinity. **How far off is that prediction at large but finite $p$?** The [paper](paper/FiniteOrder.pdf) proves the three predicted $1/p$ corrections and computes the $1/p^2$ correction in the quantum regime. The [Lean proof](src/Pass6StrictThermalPressure.lean) checks the main theorem starting from the finite-spin Hamiltonian.
 
 [Paper (PDF)](paper/FiniteOrder.pdf) · [TeX](paper/FiniteOrder.tex) · [Lean source](src/)
@@ -26,7 +28,7 @@ The remainders are $o(p^{-2})$ in the quantum regime and $o(p^{-1})$ in the two 
 
 [`Paper3.Pass6.strictThermalPressure`](src/Pass6StrictThermalPressure.lean) proves `Paper3.StrictThermalPressure`, the main theorem under the article’s normalization. A separate checked comparison transfers the volume envelopes to the Hamiltonian with distinct interaction indices. The theorem passed an independent Lean kernel replay with only `propext`, `Classical.choice`, and `Quot.sound`. The formal proof verifies the theorem; it need not follow every line of the paper.
 
-The original independent replay used [the Lean 4.33.1 release](https://github.com/shalunov/math/tree/bdbb6eed9c83b73170312c4f8ba1fbec0926cef0/quantum-p-spin-corrections). This compatibility snapshot pins Lean 4.35.0 for Palomar preflight and updates module headers and Lean API calls. The theorem, mathematical proof, and paper are unchanged. The 4.35 verification is pending the hosted run.
+The original independent replay used [the Lean 4.33.1 release](https://github.com/shalunov/math/tree/bdbb6eed9c83b73170312c4f8ba1fbec0926cef0/quantum-p-spin-corrections). This compatibility snapshot pins Lean 4.35.0 for Palomar preflight and updates module headers and Lean API calls. The theorem, mathematical proof, and paper are unchanged. The [hosted Palomar preflight](https://github.com/shalunov/math/actions/runs/50508214852) passed on Lean 4.35.0 at commit `30d016d`. This is mechanical preflight, not registry registration.
 
 From this directory, with elan installed:
 

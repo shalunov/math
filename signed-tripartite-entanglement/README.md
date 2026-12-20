@@ -1,6 +1,6 @@
 # Infinitely many independent resources for reversible tripartite entanglement
 
-[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49328439570)
+[![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49328439570/job/151790910415)
 
 Two laboratories can use Bell pairs as a universal currency for pure entanglement. For three laboratories, [Bennett, Popescu, Rohrlich, Smolin and Thapliyal](https://arxiv.org/pdf/quant-ph/9908073v1#page=11) asked in 1999 whether a finite list could do the same, even if an exchange can borrow resources and return them later.
 

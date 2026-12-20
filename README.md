@@ -1,6 +1,7 @@
 # Math formalizations
 
 [![Pinned Lean: 4.35.0-rc2](https://img.shields.io/badge/Lean-4.35.0--rc2-555.svg)](lean-toolchain)
+[![Palomar registry entries](https://data.palomar-registry.org/badges/repo/shalunov/math.svg)](https://palomar-registry.org/?repo=shalunov%2Fmath)
 
 Standalone Lean proofs, one project per problem. Projects packaged for Palomar have a statement (`Challenge.lean`), a proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
 
@@ -14,17 +15,17 @@ The [signed-rate theorem](signed-tripartite-entanglement/) goes further: no fini
 
 [Bennett et al. (1999), signed exchange](https://arxiv.org/pdf/quant-ph/9908073v1#page=11) · [Acín, Vidal and Cirac](https://arxiv.org/abs/quant-ph/0202056).
 
-**Signed verification:** all-block-length obstruction. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49328439570)
+**Signed verification:** all-block-length obstruction. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49328439570/job/151790910415)
 
 [Bennett et al. (1999)](https://arxiv.org/pdf/quant-ph/9908073v1#page=9).
 
-**Original verification:** Lean 4.35.0 and independent kernel replay; includes mixed assistance. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416051)
+**Original verification:** Lean 4.35.0 and independent kernel replay; includes mixed assistance. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416051)
 
 ### The hard gap and critical Ohmic law in the original quantum SK model
 
 [Miller and Huse (1993)](https://doi.org/10.1103/PhysRevLett.70.3147) predicted inverse-square decay of the critical local spin autocorrelation. This paper derives it from the original Gaussian many-spin Hamiltonian, proves a hard gap in the local spectrum above the critical field, and identifies the same coefficient in the critical time and frequency laws. The thermodynamic limit precedes the cold limit.
 
-[Paper](quantum-sk-gap-ohmic/paper/SK-Gap-Ohmic.pdf) · [Theorem and verification](quantum-sk-gap-ohmic/). The original-model Lean theorem passed an independent stock-kernel replay, and the public Lean 4.35.0 source build and local Comparator both passed. Hosted Palomar preflight has not run.
+[Paper](quantum-sk-gap-ohmic/paper/SK-Gap-Ohmic.pdf) · [Theorem and verification](quantum-sk-gap-ohmic/). The original-model Lean theorem passed an independent stock-kernel replay, and the public Lean 4.35.0 source build and local Comparator both passed. The hosted Palomar preflight passed. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/50597814178/job/156125803609)
 
 ### The predicted pressure corrections for quantum p-spin glasses
 
@@ -32,7 +33,7 @@ The quantum random energy model gives the limiting pressure as the number $p$ of
 
 [Paper](quantum-p-spin-corrections/paper/FiniteOrder.pdf) · [Lean project](quantum-p-spin-corrections/).
 
-**Verification:** Lean 4.33.1 and independent kernel replay verify the exact pressure expansion and the stated volume limits. Fixed odd-order volume existence is proved for sufficiently large orders in the strict quantum and unfrozen regimes; the frozen expansion holds for both volume envelopes.
+**Verification:** Lean 4.33.1 and independent kernel replay verify the exact pressure expansion and the stated volume limits. Fixed odd-order volume existence is proved for sufficiently large orders in the strict quantum and unfrozen regimes; the frozen expansion holds for both volume envelopes. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/50508214852/job/155846516378)
 
 ### Minkowski’s product conjecture: eight more dimensions, through 50
 
@@ -50,13 +51,13 @@ reach that average.
 
 [Lean project](minkowski-product-linear-forms/) · [Remak (1923)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0017/LOG_0006.pdf) · [Ordentlich–Weiss–Klartag (2026)](https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/Minkowski_42_revised_0.pdf).
 
-**Verification:** Lean 4.33.1 kernel replay of the three results before the module port. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49186830473/job/151312474025)
+**Verification:** Lean 4.33.1 kernel replay of the three results before the module port. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000295.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000295&version=1)
 
 ### Steiner’s three spheres in a tetrahedron
 
 Can three balls fit inside a tetrahedron, touch one another, and each touch exactly three faces? [The answer is exactly zero, two, or four unordered triples](steiner-three-spheres/), with the count determined by a simple insphere-radius test at the four corners. A separate exact example has rational vertices but none of its four triples is constructible by radicals. The problem dates to Steiner in 1826.
 
-**Verification:** Lean 4.35.0; geometric classification and nonconstructibility. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768477467)
+**Verification:** Lean 4.35.0; geometric classification and nonconstructibility. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000157.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000157&version=1)
 
 ### The cut polytope’s largest inscribed ball touches exactly the triangle facets
 
@@ -72,7 +73,7 @@ Start with $n$ letters and allow all words in them, with order mattering. How ma
 
 [Iyudu and Shkarin, Conjecture 6.3](https://arxiv.org/pdf/1601.00554#page=10) · [Research note](quadratic-golod-shafarevich-threshold/QuadraticThreshold-v5.pdf).
 
-**Verification:** [Lean 4.35.0 and fresh kernel replay](quadratic-golod-shafarevich-threshold/VERIFICATION.md), six statements. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49762563985/job/153301109875)
+**Verification:** [Lean 4.35.0 and fresh kernel replay](quadratic-golod-shafarevich-threshold/VERIFICATION.md), six statements. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/50624449124/job/156209225978)
 
 ### Building infinite orbits from finite pieces
 
@@ -82,7 +83,7 @@ A countable group acts by Borel transformations on a standard Borel space. Two p
 
 [Theorem A](borel-hyperfiniteness/nilpotent-extensions.pdf).
 
-**Verification:** [Lean 4.35.0 proof](borel-hyperfiniteness/Solution.lean); all Borel actions, including nonfree actions. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49344605977/job/151849196757)
+**Verification:** [Lean 4.35.0 proof](borel-hyperfiniteness/Solution.lean); all Borel actions, including nonfree actions. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000296.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000296&version=1)
 
 ### Flat disks at every scale still don’t make a space finite-dimensional
 
@@ -90,7 +91,7 @@ In this compact subset of Hilbert space, every ball centered on the set with rad
 
 [Lean project](hilbert-flat-disks/).
 
-**Verification:** area bound, flat disks and nonembedding. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49277418888)
+**Verification:** area bound, flat disks and nonembedding. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000161.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000161&version=1)
 
 ### Positive discrepancy: how many sets can defeat every fair split?
 
@@ -100,7 +101,7 @@ The proof gives an [exact test for every size](binary-determinants-and-positive-
 
 [Lean project](binary-determinants-and-positive-discrepancy/) · [1987 questions](https://math.dartmouth.edu/~carlp/alonetal.pdf#page=10) · [Cherkashin–Petrov](https://arxiv.org/pdf/1706.05539#page=4) · [Research note](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf).
 
-**Verification:** Lean 4.35.0, seven targets: all sizes and leading asymptotics. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416110)
+**Verification:** Lean 4.35.0, seven targets: all sizes and leading asymptotics. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416110)
 
 ### At broadcast rate two, linear coding works; just above two, it can cost arbitrarily more
 
@@ -108,13 +109,13 @@ A sender has one message for each receiver, and each receiver already knows some
 
 [Lean project](index-coding-near-two/).
 
-**Verification:** four statements. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49338178055)
+**Verification:** four statements. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000158.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000158&version=1)
 
 ### Counting 4-hypercliques faster than checking every group
 
 Given $n$ vertices and a list of allowed triples, count the groups of four vertices for which all four triples are allowed. Checking each group separately takes order $n^4$ tests. The [Lean proof](https://github.com/shalunov/math/tree/a278822a0854c23c95138be0a7d07393762c6aa5/four-hyperclique-counting) gives a deterministic algorithm that returns the exact count in $O(n^{3.731})$ time in a specified indexed-array model. The exponent improves on the [published $3.957$ benchmark for the related four-table problem](https://arxiv.org/pdf/2611.06813#page=6), without assuming the two cost models are identical. The [Palomar preflight](https://github.com/shalunov/math/actions/runs/49277404694) did not pass: both external proof checkers reached capacity limits without deciding the proof.
 
-**Verification:** Lean accepted the proof; [hosted preflight](https://github.com/shalunov/math/actions/runs/49277404694) did not pass because the external kernels reached their capacity limits.
+**Verification:** Lean accepted the proof; [hosted preflight](https://github.com/shalunov/math/actions/runs/49277404694) did not pass because the external kernels reached their capacity limits. [![Palomar preflight capacity-limited](https://img.shields.io/badge/Palomar%20preflight-inconclusive-orange)](https://github.com/shalunov/math/actions/runs/49277404694)
 
 ### Correlated outputs cannot improve pure entanglement production
 
@@ -122,7 +123,7 @@ Several laboratories share copies of an arbitrary mixed quantum state. They want
 
 [Ganardi, Kondra and Streltsov](https://arxiv.org/pdf/2305.03488v1#page=9).
 
-**Verification:** [Local Lean replay and axiom audit](marginal-entanglement-rates/FORMALIZATION.md); main rate theorem, not the catalytic corollary. [![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555)](marginal-entanglement-rates/FORMALIZATION.md)
+**Verification:** [Local Lean replay and axiom audit](marginal-entanglement-rates/FORMALIZATION.md); main rate theorem, not the catalytic corollary. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49857626377/job/153633735970)
 
 ### Abstract rectangles: a 1974 question answered
 
@@ -130,7 +131,7 @@ If every family of subsets of the real line with as many members as there are re
 
 [Lean project](bing-bledsoe-mauldin/) · [MathOverflow 258842](https://mathoverflow.net/questions/258842) · [Left to Solve #283360](https://github.com/lefttosolve2/open-math-agents/pull/283360) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/bing-bledsoe-mauldin).
 
-**Verification:** Lean 4.35.0-rc2 + independent kernel replay on the prior package. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000011&version=1)
+**Verification:** Lean 4.35.0-rc2 + independent kernel replay on the prior package. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000011.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000011&version=1)
 
 ### Gaussian walks: the chance of returning near zero decays as $1/\sqrt{N}$ in the worst case
 
@@ -138,7 +139,7 @@ Start at zero and take steps that are centered Gaussian draws, using fresh rando
 
 [Lean project](gaussian-walk/) · [MathOverflow 476168](https://mathoverflow.net/questions/476168) · [Left to Solve #256469](https://github.com/lefttosolve2/open-math-agents/pull/256469) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/gaussian-walk).
 
-**Verification:** Lean 4.33.1 standalone replay on the prior package. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49762563985/job/153301109742)
+**Verification:** Lean 4.33.1 standalone replay on the prior package. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000159.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000159&version=1)
 
 ### The pseudo-arc: no single way of drawing it in the plane is generic
 
@@ -146,7 +147,7 @@ The pseudo-arc is a compact connected space that can be covered by a chain of ti
 
 [Lean project](pseudoarc-planar-orbit/) · [Left to Solve #209487](https://github.com/lefttosolve2/open-math-agents/pull/209487) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/pseudoarc-planar-orbit).
 
-**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000016&version=1)
+**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000016.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000016&version=1)
 
 ### Graph contractions: grouping with at most three edges out gives a sharp cost gap
 
@@ -154,7 +155,7 @@ Put an array at each vertex of a finite graph without loops. Each edge is a shar
 
 [Lean project](carving-width/) · [Graph proof](carving-width/README.md) · [OpenAI matrix formula, result 107](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/107.md).
 
-**Verification:** Direct Lean 4.35.0-rc2 checks, including the matrix formula. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49774115423/job/153340327818)
+**Verification:** Direct Lean 4.35.0-rc2 checks, including the matrix formula. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000160.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000160&version=1)
 
 ### Boolean algebras: the answer changes at countable cofinality
 
@@ -164,7 +165,7 @@ Then the answer is yes exactly when no countable sequence of smaller sizes appro
 
 [Lean project](boolean-algebra-cofinality/) · [Left to Solve #256567](https://github.com/lefttosolve2/open-math-agents/pull/256567) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/boolean-algebra-cofinality).
 
-**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1)
+**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000014.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1)
 
 ### Markov kernels: testing one point at a time is enough
 
@@ -172,7 +173,7 @@ Imagine a countable set of marked points on each vertical line. On each line, ch
 
 [Lean project](markov-countable-sections/) · [MathOverflow 491880](https://mathoverflow.net/questions/491880) · [Left to Solve #256565](https://github.com/lefttosolve2/open-math-agents/pull/256565) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/markov-countable-sections).
 
-**Verification:** Lean 4.35.0-rc2 + independent kernel replay on the prior package. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000012&version=1)
+**Verification:** Lean 4.35.0-rc2 + independent kernel replay on the prior package. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000012.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000012&version=1)
 
 ### Weighted coin flips: two cases where beating the average is guaranteed often enough
 
@@ -187,7 +188,7 @@ Both bounds work for any number of coins and do not count ties. They prove a str
 
 [Lean project](bernoulli-critical-pair/) · [Left to Solve #257734](https://github.com/lefttosolve2/open-math-agents/pull/257734) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/bernoulli-critical-pair).
 
-**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000031&version=1)
+**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000031.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000031&version=1)
 
 ### Boyce’s problem: one five-point pattern cannot produce a counterexample
 
@@ -195,9 +196,9 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 [Lean project](boyce-five-crossing/) · [MathOverflow 200568](https://mathoverflow.net/questions/200568) · [Left to Solve #269154](https://github.com/lefttosolve2/open-math-agents/pull/269154) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13/boyce-five-crossing).
 
-**Verification:** Lean 4.35.0-rc2 + independent kernel replay on the prior package. [![Palomar registered](https://img.shields.io/badge/Palomar-registered-16a34a)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000023&version=1)
+**Verification:** Lean 4.35.0-rc2 + independent kernel replay on the prior package. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000023.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000023&version=1)
 
-**Verification badges:** A **Palomar registered** badge links to the public, versioned registration. A **Hosted preflight passed** badge links to a public check of the selected project at its pinned revision. A **Lean kernel replay passed** badge links to a local verification record. None is a repo-wide result; the header’s Lean badge gives the root toolchain pin.
+**Verification badges:** An official **Palomar registered** badge links to the public, versioned registration. A **Palomar preflight passed** badge links to a successful public check of the selected project at its pinned revision; it does not claim editorial review or registration. An inconclusive capacity-limited preflight is not a successful verification. A **Lean kernel replay passed** badge links to a local verification record. None is a repo-wide result; the header’s Lean badge gives the root toolchain pin.
 
 ## Research notes
 

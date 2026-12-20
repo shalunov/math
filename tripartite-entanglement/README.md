@@ -1,6 +1,6 @@
 # No finite set reversibly generates tripartite pure-state entanglement
 
-[![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416051)
+[![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416051)
 
 [Research note (PDF)](tripartite-entanglement.pdf) · [LaTeX source](tripartite-entanglement.tex)
 
