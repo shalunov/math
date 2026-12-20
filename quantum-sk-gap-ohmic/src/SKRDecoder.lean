@@ -46,7 +46,7 @@ theorem decode_marked_meas (i : Fin n) (l : Fin m → Fin d) :
     Measurable (decodeMarked i l) := by
   have q : Measurable (fun z : Fin d → Rail n => fun j : Fin d × Fin d =>
       decodeBlock (z j.1,z j.2)) :=
-    measurable_pi_lambda _ fun j => (decode_meas n).comp
+    Measurable.of_eval fun j => (decode_meas n).comp
       ((measurable_pi_apply j.1).prodMk (measurable_pi_apply j.2))
   have v : Measurable (fun z : Fin d → Rail n => (∑ a : Fin n, decodedSite l a z)/n) :=
     (Finset.measurable_fun_sum _ fun a _ => decoded_site_meas l a).div_const _

@@ -1,5 +1,10 @@
-import SKColdOriginalCappedThresholdCold
-import SKNativePhysicalDeficitOriginal
+module
+
+public import SKColdOriginalCappedThresholdCold
+public import SKNativePhysicalDeficitOriginal
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Passive Transfer Marked

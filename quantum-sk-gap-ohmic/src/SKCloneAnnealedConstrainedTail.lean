@@ -1,4 +1,5 @@
 module
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import SKClonePressureTailConcentration
 
 @[expose] public section

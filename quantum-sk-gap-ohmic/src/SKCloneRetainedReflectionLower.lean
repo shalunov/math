@@ -46,7 +46,7 @@ theorem clone_retained_reflection_actual_lower {n : ℕ} {Γ β w : ℝ}
     exact clone_pin_smear_cap (E j).κ (p (E j).r₁) (p (E j).r₂)
   have hf : Tame F :=
     ⟨(clone_reflect_test_cont b).measurable.comp
-      (measurable_pi_lambda _ (fun j=>clonePanelSmooth_meas (n:=n) (E j))),K,hB⟩
+      (Measurable.of_eval (fun j=>clonePanelSmooth_meas (n:=n) (E j))),K,hB⟩
   have hi : Integrable f (disorder n) := by
     refine Integrable.of_bound (hf.1.stronglyMeasurable.integral_kernel (κ:=κ)).aestronglyMeasurable K ?_
     filter_upwards with g

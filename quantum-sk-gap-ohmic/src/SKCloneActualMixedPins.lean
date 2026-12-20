@@ -107,11 +107,11 @@ theorem clone_actual_mixed_pins_event_bound [Fintype R]
   have hFc (p : R→History n) : |F p|≤1 := by
     change |∏ i,clonePanelRaw (E i) p ^ k i|≤1
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>by rw [abs_pow]; exact pow_le_one₀ (abs_nonneg _) (hF p i))
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>by rw [abs_pow]; exact pow_le_one₀ (abs_nonneg _) (hF p i))
   have hGc (p : R→History n) : |G p|≤1 := by
     change |∏ i,clonePanelSmooth (E i) p ^ k i|≤1
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>by rw [abs_pow]; exact pow_le_one₀ (abs_nonneg _) (hG p i))
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>by rw [abs_pow]; exact pow_le_one₀ (abs_nonneg _) (hG p i))
   have hFi : Integrable F μ := (integrable_const (1:ℝ)).mono'
     ((Finset.measurable_fun_prod _ (fun i _=>(clonePanelRaw_meas (n:=n) (E i)).pow_const (k i))).aestronglyMeasurable)
     (Eventually.of_forall fun p=>by rw [Real.norm_eq_abs]; exact hFc p)

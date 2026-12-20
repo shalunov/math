@@ -72,7 +72,7 @@ theorem physical_attachment (h : GridLimit hg hb ν) :
     ∀ᵐ w ∂ν.toMeasure, ∃ x, physicalAt hg hb N ρ x 0 w := by
   obtain ⟨N,i,ρ,η,e⟩ := attach_grid_limit h
   have f := sampled_physical e.1
-  have p : Measure.QuasiMeasurePreserving Prod.fst η.toMeasure ρ.toMeasure :=
+  have p : MeasureTheory.QuasiMeasurePreserving Prod.fst η.toMeasure ρ.toMeasure :=
     ⟨measurable_fst,by rw [e.2.2.1]⟩
   refine ⟨N,i,ρ,η,e,?_,?_,?_⟩
   · filter_upwards [p.ae f,paired_mark e] with y a b

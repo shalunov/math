@@ -1,4 +1,5 @@
 module
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import PosteriorStep
 
 
@@ -151,7 +152,7 @@ theorem centerAvg (u : Field n) (i : Fin (n+1)) :
   force_mean _ _ _ _ _ _
 
 theorem centerMeas : Measurable (centerX D) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   simp_rw [centerAvg]
   exact Finset.measurable_fun_sum _ fun b _ => (draw_meas D b).mul_const _

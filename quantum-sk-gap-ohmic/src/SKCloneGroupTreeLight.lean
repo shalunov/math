@@ -30,7 +30,7 @@ theorem clone_group_linear_step_light (U : ℕ→V→J→ℝ) (k : ℕ) {F : (V�
   have hw : lightLog (white J) (fun z=>∑ v,|c v z|) :=
     light_sum (fun v=>clone_light_absolute (hc v))
   exact light_dom (B:=C) hw
-    (hF.1.comp (measurable_pi_lambda _ fun v=>(hc v).1))
+    (hF.1.comp (Measurable.of_eval fun v=>(hc v).1))
     (fun z=>by
       have hnonneg : 0≤∑ v,|c v z| := Finset.sum_nonneg fun _ _=>abs_nonneg _
       rw [abs_of_nonneg hnonneg]
@@ -74,7 +74,7 @@ theorem clone_group_linear_move_light [NeZero m] (U : ℕ→V→J→ℝ)
   have hDom : lightLog (μ.prod ν) (fun z=>∑ v,|t v z|) :=
     light_sum (fun v=>clone_light_absolute (ht v))
   exact light_dom (B:=C) hDom
-    (hF.1.comp (measurable_pi_lambda _ fun v=>(ht v).1))
+    (hF.1.comp (Measurable.of_eval fun v=>(ht v).1))
     (fun z=>by
       have hnonneg : 0≤∑ v,|t v z| := Finset.sum_nonneg fun _ _=>abs_nonneg _
       rw [abs_of_nonneg hnonneg]

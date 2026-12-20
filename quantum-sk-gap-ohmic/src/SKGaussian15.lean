@@ -102,7 +102,7 @@ theorem g_part_law (a : ℕ → ℝ) (n : ℕ) (r : ℝ)
     (e : r^2 = ∑ i ∈ Finset.range n, a i^2) :
     MeasurePreserving (gPart a n) gNoise (incGaussian r) := by
   have w : MeasurePreserving (fun g : GStream => fun i : Fin n => g i) gNoise (white (Fin n)) :=
-    ⟨measurable_pi_lambda _ fun _ => measurable_pi_apply _,head_projection _ n⟩
+    ⟨Measurable.of_eval fun _ => measurable_pi_apply _,head_projection _ n⟩
   rw [← Fin.sum_univ_eq_sum_range] at e
   have s := (g_white (fun i : Fin n => a i) r e).comp w
   have k : gPart a n = (fun z : Fin n → ℝ => ∑ i, a i.val*z i) ∘
@@ -144,7 +144,7 @@ theorem g_clip_cap (x : ℝ) : |gClip x| ≤ 1 := by
   exact min_le_left _ _
 
 theorem g_clip_meas : Measurable gClip :=
-  measurable_const.min measurable_id.abs
+  measurable_const.min (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable
 
 omit [IsProbabilityMeasure μ] in
 theorem g_test {Z : ℕ → P → ℝ} {f : ℝ → ℝ} {C : ℝ} {s : ℕ → ℝ} {r : ℝ}
@@ -421,7 +421,7 @@ theorem common_gaussian (hb : 0 < β)
         ∀ᵐ b ∂ω.toMeasure, gConverges v β N b := by
   obtain ⟨v,e⟩ := g_frame
   let μ := ξ.toMeasure ⊗ₘ directingKernel
-  have : IsProbabilityMeasure (μ.map Prod.snd) := Measure.isProbabilityMeasure_map measurable_snd.aemeasurable
+  have : IsProbabilityMeasure (μ.map Prod.snd) := ((Measure.isProbabilityMeasure_map_iff measurable_snd.aemeasurable).2 inferInstance)
   obtain ⟨N,u,w⟩ := g_convergence (μ.map Prod.snd) e β
   have a : ∀ᵐ z ∂μ, gConverges v β N z.2 :=
     ae_of_ae_map (p:=gConverges v β N) measurable_snd.aemeasurable w

@@ -48,7 +48,7 @@ theorem edge_tilt (g : Sample n) {Γ β h u : ℝ} (hΓ : 0 ≤ Γ) (hb : 0 ≤ 
   unfold edge free count
   rw [mul_left_comm, mul_sum,Real.exp_sum,← prod_mul_distrib,← mul_assoc β]
   apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
-  exact prod_le_prod (fun i _ => mul_nonneg (Real.exp_pos _).le
+  exact prod_le_prod₀ (fun i _ => mul_nonneg (Real.exp_pos _).le
     (pair_nn (mul_nonneg hb hΓ) hh _ _)) (fun i _ => tilt_pair (mul_nonneg hb hΓ) hh hu _ _)
 
 end SK

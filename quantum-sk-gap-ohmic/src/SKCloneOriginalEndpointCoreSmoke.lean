@@ -119,7 +119,7 @@ theorem clone_original_grouped_at_full_endpoint {I : Type} [Fintype I]
     have hPc (p : I→History 1) : |panel p|≤1 := by
       unfold panel
       rw [Finset.abs_prod]
-      exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>hc i _)
+      exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>hc i _)
     have hTrack : tracks (fun k=>clockIndex k 1) 1 :=
       tracks_floor (r:=fun _=>(1:ℝ)) (fun _=>by simp) tendsto_const_nhds
     have e := clone_pass12_after_top_terminal_predictor hΓ hβ X hη (by simp : (1:ℝ)∈Icc 0 1)
@@ -134,7 +134,7 @@ theorem clone_original_grouped_at_full_endpoint {I : Type} [Fintype I]
       refine ⟨Finset.measurable_fun_prod _ (fun i _=>(hT i).1.1),1,fun y=>?_⟩
       unfold G
       rw [Finset.abs_prod]
-      exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>(hT i).2 y)
+      exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>(hT i).2 y)
     refine e.congr' (Eventually.of_forall fun k=>?_ )
     have hb := clone_original_full_prefix_bias (α:=α) hΓ hβ X k (k+1) hTame
     have hF : trailing Γ β X α k (k+1)=printedScalarTerminal Γ β X 1 := by

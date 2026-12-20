@@ -43,7 +43,7 @@ theorem batch_shift (g : Sample n) (Γ β : ℝ) (x : Cube n) (k : ℕ) :
     split
     · exact ENNReal.ofReal_mul (Real.exp_pos _).le
     · simp
-  rw [batch,batch,h,withDensity_smul _ (closed_meas _ _ _ _ _),Measure.map_smul]
+  rw [batch,batch,h,withDensity_smul _ (closed_meas _ _ _ _ _),Measure.map_smul _ (measurable_record x k).aemeasurable]
 
 theorem mass_shift (g : Sample n) (Γ β : ℝ) :
     loopMass (energy g) Γ β = offsetCost g β • loopMass (reduced g) Γ β := by

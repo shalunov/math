@@ -1,6 +1,11 @@
-import SKR102TwoSlabNormalized
-import SKR102IntervalOscillatorModulation
-import SKPressureTail
+module
+
+public import SKR102TwoSlabNormalized
+public import SKR102IntervalOscillatorModulation
+public import SKPressureTail
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Set

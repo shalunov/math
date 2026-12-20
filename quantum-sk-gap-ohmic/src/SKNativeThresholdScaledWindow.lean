@@ -21,7 +21,7 @@ theorem rateFamily_freeWindow_dilate_eq
   intro b hb
   have ha0 := zero_lt_one.trans_le ha
   let ν := Measure.map (DilateTape ha0) μ₁
-  let : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (DilateTape_meas ha0).aemeasurable
+  let : IsProbabilityMeasure ν := ((Measure.isProbabilityMeasure_map_iff (DilateTape_meas ha0).aemeasurable).2 inferInstance)
   have hν := rate_map_dilateTape ha0 prior₁
   have hnn (t : ℝ) : 0≤(coldDilate a K).val t := hn (a*t)
   have hCross := le_antisymm

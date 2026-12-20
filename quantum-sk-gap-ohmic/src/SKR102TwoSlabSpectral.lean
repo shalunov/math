@@ -1,5 +1,10 @@
-import SKR102DoublyStochasticSlabHolder
-import SKOriginalThermalTrace
+module
+
+public import SKR102DoublyStochasticSlabHolder
+public import SKOriginalThermalTrace
+
+@[expose] public section
+
 
 noncomputable section
 open scoped ENNReal InnerProductSpace lp

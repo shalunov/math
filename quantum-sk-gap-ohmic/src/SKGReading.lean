@@ -70,7 +70,7 @@ theorem g_draw_limit (m : Measurable f) (n : Measurable g) (i : Integrable f μ)
       atTop (𝓝 ((∫ p, f p ∂μ)/(∫ p, g p ∂μ))) := by
   have t (L : ℕ) : MeasurePreserving (fun y : ℕ → P => fun k : Fin L => y k)
       (iidStream μ) (iidPaths μ L) :=
-    ⟨measurable_pi_lambda _ fun _ => measurable_pi_apply _, head_projection _ L⟩
+    ⟨Measurable.of_eval fun _ => measurable_pi_apply _, head_projection _ L⟩
   simp_rw [← fun L => sampled_integral (t L) (g_draw_meas m n L)]
   let c := (∫ p, f p ∂μ)/(∫ p, g p ∂μ)
   have l : c = ∫ _ : ℕ → P, c ∂iidStream μ := by simp
@@ -143,7 +143,7 @@ theorem g_read_raw [NeZero L] {I : Type} [Fintype I] (A : I → Fin L → ℝ)
     unfold rawGram rowDot B
     exact (e.symm.sum_comp (fun i => A i p.1 * A i p.2)).symm
   have k : MeasurePreserving (fun g : I → ℝ => g ∘ e.symm) (white I) (white (Fin (Fintype.card I))) := by
-    refine ⟨measurable_pi_lambda _ fun _ => measurable_pi_apply _,?_⟩
+    refine ⟨Measurable.of_eval fun _ => measurable_pi_apply _,?_⟩
     unfold white
     rw [← Measure.infinitePi_eq_pi,← Measure.infinitePi_eq_pi]
     exact @Measure.map_infinitePi_infinitePi_of_inj I (Fin (Fintype.card I)) (fun _ => ℝ) _
@@ -188,7 +188,7 @@ theorem g_load_read [NeZero L] (A : Fin n → Fin L → ℝ) (s : Fin L → ℝ)
     unfold f gRead drawRatio drawMeanOf
     fun_prop
   have h : MeasurePreserving (fun g : GStream => fun i : Fin n => g i) gNoise (white (Fin n)) :=
-    ⟨measurable_pi_lambda _ fun _ => measurable_pi_apply _,head_projection _ n⟩
+    ⟨Measurable.of_eval fun _ => measurable_pi_apply _,head_projection _ n⟩
   rw [g_read_raw _ b]
   refine Eq.trans ?_ ((sampled_integral (white_pair (Fin n) (Fin L)) m).trans
     (sampled_integral (h.prod (MeasurePreserving.id _)) m).symm)

@@ -1,5 +1,10 @@
-import SKPhysicalKernelHS
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SKPhysicalKernelHS
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter MeasureTheory

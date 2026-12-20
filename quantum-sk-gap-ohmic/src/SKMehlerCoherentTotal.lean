@@ -1,6 +1,11 @@
-import SKMehlerCoherentGram
-import Mathlib.Probability.Moments.ComplexMGF
-import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+module
+
+public import SKMehlerCoherentGram
+public import Mathlib.Probability.Moments.ComplexMGF
+public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Set

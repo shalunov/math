@@ -1,4 +1,9 @@
-import SKRealSpectralHeat
+module
+
+public import SKRealSpectralHeat
+
+@[expose] public section
+
 
 noncomputable section
 open scoped InnerProductSpace ENNReal lp

@@ -52,7 +52,7 @@ theorem exception_small (hg : 0 ≤ Γ) (hb : 0 < β) {δ : ℝ} (hd : 0 < δ) (
     have i : MemLp (centeredMark Γ β x.1 x.2) 2 (disorder n) :=
       (volume_ltwo hg hb n 1 _ _).sub (memLp_const _)
     have b := mul_meas_ge_le_integral_of_nonneg (Eventually.of_forall fun g => sq_nonneg _)
-      ((memLp_two_iff_integrable_sq i.1).mp i) (δ^2)
+      ((memLp_two_iff_integrable_sq i.aestronglyMeasurable).mp i) (δ^2)
     rw [le_div_iff₀' (by positivity : 0 < δ^2)]
     refine le_trans (mul_le_mul_of_nonneg_left ?_ (sq_nonneg δ)) (b.trans (finite_variance hg hb hn _ _))
     refine measureReal_mono ?_ (measure_ne_top _ _)

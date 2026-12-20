@@ -40,10 +40,10 @@ theorem fresh_eq (g : Sample (n+1)) (i : Fin n) :
   rw [freshRow,div_eq_inv_mul]; rfl
 
 theorem old_meas (n : ℕ) : Measurable (bathBonds (n:=n)) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  Measurable.of_eval fun _ => measurable_pi_apply _
 
 theorem fresh_meas (n : ℕ) : Measurable (freshRow (n:=n)) :=
-  measurable_pi_lambda _ fun i => by simp_rw [fresh_eq]; exact coupling_meas _
+  Measurable.of_eval fun i => by simp_rw [fresh_eq]; exact coupling_meas _
 
 theorem deleted_disorder (n : ℕ) : (disorder (n+1)).map bathBonds = disorder n := by
   have e := (independent (n+1)).precomp (old_inj n)

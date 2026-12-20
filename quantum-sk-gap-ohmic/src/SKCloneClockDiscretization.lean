@@ -95,7 +95,7 @@ theorem clone_grid_jumps_le {β : ℝ} (hb : 0<β) (k : ℕ) {n : ℕ} (p : Hist
 
 theorem cloneMeshIndicator (k : ℕ) (i : CloneGrid k) :
     MemLp ((r102GridCellPair k i).indicator (fun _=> (1:ℝ))) 2 clock2 :=
-  (memLp_const 1).indicator (r102_grid_cell_pair_meas k i)
+  (memLp_const 1).indicator (r102_grid_cell_pair_meas k i).nullMeasurableSet
 
 def cloneMeshKernel (k : ℕ) (w : CloneGrid k→ℝ) : Kern :=
   ∑ i,w i • (cloneMeshIndicator k i).toLp _

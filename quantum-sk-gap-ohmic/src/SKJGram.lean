@@ -360,7 +360,7 @@ def jZ (hb : 0 < β) (A : FullBlocks) : GramSample :=
   fun i => (jVec hb A i,A (2*i+1,2*i+1))
 
 theorem j_z_meas (hb : 0 < β) : Measurable (jZ hb) :=
-  measurable_pi_lambda _ fun i => (j_vec_meas hb i).prodMk (measurable_pi_apply _)
+  Measurable.of_eval fun i => (j_vec_meas hb i).prodMk (measurable_pi_apply _)
 
 def jShift (r : ℕ ↪ ℕ) (z : GramSample) : GramSample := z ∘ r
 
@@ -380,14 +380,14 @@ theorem j_equiv (hb : 0 < β) (r : ℕ ↪ ℕ) :
   rfl
 
 def jLaw (hb : 0 < β) (τ : ProbabilityMeasure FullBlocks) :=
-  τ.map (j_z_meas hb).aemeasurable
+  τ.map (jZ hb)
 
 def JInvariant (σ : ProbabilityMeasure GramSample) :=
   ∀ r : ℕ ↪ ℕ, MeasurePreserving (jShift r) σ.toMeasure σ.toMeasure
 
 theorem j_invariant (hb : 0 < β) (u : realizesPanels τ Λ) : JInvariant (jLaw hb τ) := by
   intro r
-  have m : Measurable (jShift r) := measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  have m : Measurable (jShift r) := Measurable.of_eval fun _ => measurable_pi_apply _
   have w := array_preserving u ⟨jOdds r,j_inj r⟩
   refine ⟨m,?_⟩
   change (τ.toMeasure.map (jZ hb)).map _ = τ.toMeasure.map (jZ hb)
@@ -410,7 +410,7 @@ theorem j_blocks (a : atLastSite hg hb M ν ρ η) (p : deletedConvergence hg hb
 def jHead (d : ℕ) (z : GramSample) : Fin d → GramPoint := fun i => z i
 
 theorem j_head_meas (d : ℕ) : Measurable (jHead d) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  Measurable.of_eval fun _ => measurable_pi_apply _
 
 theorem j_gram_cont (hb : 0 < β) : Continuous (gramPanel (d:=d) hb) := by
   apply continuous_pi

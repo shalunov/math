@@ -1,6 +1,11 @@
-import SKClockCone
-import SKOscillator
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import SKClockCone
+public import SKOscillator
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
+
 
 noncomputable section
 open Filter MeasureTheory Set WardSpectral Micro

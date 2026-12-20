@@ -1,4 +1,9 @@
-import SKOriginalMarkedSpinPath
+module
+
+public import SKOriginalMarkedSpinPath
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset

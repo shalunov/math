@@ -1,4 +1,9 @@
-import SKR102FixedGenericPartitionPrefix
+module
+
+public import SKR102FixedGenericPartitionPrefix
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral

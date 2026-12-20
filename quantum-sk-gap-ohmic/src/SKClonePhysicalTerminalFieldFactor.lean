@@ -110,10 +110,10 @@ theorem clone_physical_terminal_field_factor (hΓ : 0≤Γ) (hβ : 0<β) (hn : 0
   refine Finset.prod_congr rfl fun i _=>?_
   let μ := freeLoops 1 Γ β
   have (a : R) : IsProbabilityMeasure (μ.map (rail β)) :=
-    Measure.isProbabilityMeasure_map (rail_m β).aemeasurable
+    ((Measure.isProbabilityMeasure_map_iff (rail_m β).aemeasurable).2 inferInstance)
   have hMap (a : R) : SigmaFinite (μ.map (rail β)) := inferInstance
   have hΨ : Measurable (fun p : R→History 1=>fun a=>rail β (p a)) :=
-    measurable_pi_lambda _ fun a=>(rail_m β).comp (measurable_pi_apply a)
+    Measurable.of_eval fun a=>(rail_m β).comp (measurable_pi_apply a)
   have hF := clone_physical_terminal_rail_action_meas K θ r (y i)
   have hMapEq := Measure.pi_map_pi (μ:=fun _ : R=>μ) (f:=fun _ : R=>rail β)
     (fun _=>(rail_m β (n:=1)).aemeasurable)
@@ -133,7 +133,7 @@ theorem clone_physical_terminal_field_factor (hΓ : 0≤Γ) (hβ : 0<β) (hn : 0
       (mean_tame β (0:Fin 1)).1.comp (measurable_pi_apply (r j))
   · intro p
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun j _=>mean_abs β (0:Fin 1) (p (r j)))
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun j _=>mean_abs β (0:Fin 1) (p (r j)))
 
 end SK
 end

@@ -1,6 +1,11 @@
-import SKR102SlabDrivenClosedKernel
-import SKOriginalDiagonalHeatMatch
-import SKR102OriginalModulatedOscillator
+module
+
+public import SKR102SlabDrivenClosedKernel
+public import SKOriginalDiagonalHeatMatch
+public import SKR102OriginalModulatedOscillator
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset MeasureTheory Micro Finset

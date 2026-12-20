@@ -1,6 +1,11 @@
-import SKAnchored19
-import SKR102OriginalGenericSelectionFromPartition
-import SKClonePrimalMarkedSampledCap
+module
+
+public import SKAnchored19
+public import SKR102OriginalGenericSelectionFromPartition
+public import SKClonePrimalMarkedSampledCap
+
+@[expose] public section
+
 
 /- SKGibbs19 -/
 
@@ -162,7 +167,7 @@ theorem diagonal_event (hg : 0≤Γ) (hb : 0<β) (K Y : Kern) (i : Fin n) (j : �
   let S := {p : History n | r < ‖Qblock β p-Y‖}
   have hs : MeasurableSet S := by
     have e : Measurable (fun p : History n => Qblock β p) :=
-      (clone_panel_full_meas (n:=n) β () ()).comp (measurable_pi_lambda _ fun _ => measurable_id)
+      (clone_panel_full_meas (n:=n) β () ()).comp (Measurable.of_eval fun _ => measurable_id)
     exact measurableSet_lt measurable_const (e.sub measurable_const).norm
   change cloneOriginalInfinite Γ β 0 K g ((fun p => p j) ⁻¹' S) = clonePanelMarked Γ β 0 K g S
   rw [←Measure.map_apply (measurable_pi_apply j) hs]

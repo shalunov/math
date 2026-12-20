@@ -68,7 +68,7 @@ theorem cost_decay (hg : 0 ≤ Γ) (hb : 0 < β) (hn' : Tendsto N atTop atTop)
   have p : (disorder n).real (correctionEvent Γ β Y δ n) ≤ β^2 / n / δ^2 := by
     rw [le_div_iff₀' (by positivity : 0 < δ^2)]
     exact (mul_meas_ge_le_integral_of_nonneg (Eventually.of_forall fun _ => sq_nonneg _)
-      ((memLp_two_iff_integrable_sq i.1).mp i) _).trans (finite_variance hg hb hn _ _)
+      ((memLp_two_iff_integrable_sq i.aestronglyMeasurable).mp i) _).trans (finite_variance hg hb hn _ _)
   refine le_trans ?_ (add_le_add ((measureReal_union_le (fluctEvent Γ β 0 δ n)
     (correctionEvent Γ β Y δ n)).trans (add_le_add le_rfl p)) le_rfl)
   apply split_sample hg hb (net_meas β r {D} n)

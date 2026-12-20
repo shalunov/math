@@ -1,5 +1,10 @@
-import SKFiniteDrivenFockMehler
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+module
+
+public import SKFiniteDrivenFockMehler
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Finset
@@ -19,7 +24,7 @@ coordinate force parameter for a fixed spin, with -f Q in the generator. -/
 def physicalSpinForce (Ω g : J→ℝ) (s : Bool) (j : J) : ℝ :=
   -physicalSpinSign s * g j * Real.sqrt (2*Ω j)
 
-private def spinHeatDelta (s r : Bool) : ℝ := if r=s then 1 else 0
+def spinHeatDelta (s r : Bool) : ℝ := if r=s then 1 else 0
 
 def spinDiagonalKernel (Ω g : J→ℝ) (t : ℝ) (x y : Bool×(J→ℝ)) : ℝ :=
   spinHeatDelta x.1 y.1 * finiteDrivenKernel Ω (physicalSpinForce Ω g x.1) t x.2 y.2
@@ -36,7 +41,7 @@ private theorem finiteDrivenKernel_ct (Ω f : J→ℝ) (t : ℝ) :
   unfold drivenKernel kernel exponent
   fun_prop
 
-private theorem spinDiagonalKernel_measurable (Ω g : J→ℝ) (t : ℝ) :
+theorem spinDiagonalKernel_measurable (Ω g : J→ℝ) (t : ℝ) :
     Measurable (fun q : (Bool×(J→ℝ))×(Bool×(J→ℝ)) => spinDiagonalKernel Ω g t q.1 q.2) := by
   let k (p : (Bool×Bool)×((J→ℝ)×(J→ℝ))) : ℝ :=
     spinHeatDelta p.1.1 p.1.2 * finiteDrivenKernel Ω (physicalSpinForce Ω g p.1.1) t p.2.1 p.2.2

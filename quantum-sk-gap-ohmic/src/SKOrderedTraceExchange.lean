@@ -1,5 +1,10 @@
-import SKMehlerTraceCalendar
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import SKMehlerTraceCalendar
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Finset

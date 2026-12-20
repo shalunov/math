@@ -1,7 +1,12 @@
-import SKR102OriginalFourierStationarity
-import SKR102IntervalOscillatorModulation
-import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import SKR102OriginalFourierStationarity
+public import SKR102IntervalOscillatorModulation
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Micro WardSpectral AddCircle

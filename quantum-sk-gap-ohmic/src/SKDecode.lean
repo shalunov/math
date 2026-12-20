@@ -14,7 +14,7 @@ def unrollRail (x : Rail n) (t : ℝ) : Cube n :=
 
 theorem unrollRail_joint (n : ℕ) :
     Measurable (fun z : Rail n × ℝ => unrollRail z.1 z.2) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   have m : Measurable (Int.ceil : ℝ → ℤ) := measurable_to_countable fun k => by
     simpa only [Int.preimage_ceil_singleton] using measurableSet_Ioc

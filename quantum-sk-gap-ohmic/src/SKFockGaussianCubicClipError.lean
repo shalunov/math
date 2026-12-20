@@ -53,7 +53,7 @@ theorem gaussian_continuous_cubic_clip_error (m : ℝ) (v : ℝ≥0) {χ V R : �
       exact abs_le.mpr ⟨le_max_left ..,max_le (by linarith) (min_le_left ..)⟩)
   have ht : Integrable (fun x : ℝ=>if R < |x| then |x|^3 else 0) μ := by
     have ha : Integrable (fun x : ℝ=>|x|^3) μ := by simpa only [abs_pow] using h₃.abs
-    exact ha.indicator (measurableSet_lt measurable_const measurable_abs)
+    exact ha.indicator (measurableSet_lt measurable_const (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable)
   rw [← integral_sub h₃ hR₃,←Real.norm_eq_abs]
   refine (norm_integral_le_integral_norm _).trans ?_
   refine (integral_mono (h₃.sub hR₃).norm ht (fun x=>?_)).trans

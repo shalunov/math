@@ -1,6 +1,11 @@
-import SKOriginalCountingMixtureLaw
-import SKOriginalExactCircleMatching
-import SKOriginalPoissonFiniteCut
+module
+
+public import SKOriginalCountingMixtureLaw
+public import SKOriginalExactCircleMatching
+public import SKOriginalPoissonFiniteCut
+
+@[expose] public section
+
 
 -- SOURCE SEGMENT SKOriginalClockSpinOnActualCells
 

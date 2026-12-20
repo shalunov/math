@@ -1,5 +1,6 @@
 module
 public import SKProduct
+public import Mathlib.Analysis.Matrix.Normed
 
 @[expose] public section
 noncomputable section
@@ -116,6 +117,7 @@ theorem generator (g : Sample n) (Γ β : ℝ) :
 
 def slices (g : Sample n) (Γ β : ℝ) (k : ℕ) := step g Γ β (k : ℝ)⁻¹ ^ k
 
+set_option maxHeartbeats 800000 in
 theorem trotter (g : Sample n) (Γ β : ℝ) :
     Tendsto (slices g Γ β) atTop (𝓝 (energyExp (H g Γ) (-(β : ℂ)))) :=
   product_formula (init g Γ β) (generator g Γ β)

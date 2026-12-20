@@ -1,4 +1,9 @@
-import SKR102MixedSlabTraceBound
+module
+
+public import SKR102MixedSlabTraceBound
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset MeasureTheory

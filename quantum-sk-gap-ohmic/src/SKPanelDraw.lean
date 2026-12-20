@@ -48,7 +48,7 @@ def paddedTape (hg : 0 ≤ Γ) (hb : 0 < β) (hn : 0 < n)
     (ha : ∀ j, a j ∈ Set.Icc (1:ℝ) 2) (γ : ℝ) (X : Kern) (m : ℕ) : ProbabilityMeasure ReplicaTape :=
   (show ProbabilityMeasure (Fin m → History n) from
     ⟨replicaMixture hg hb n m γ X a,mix_prob hg hb hn ha γ X m⟩).map
-      (overlap_tape_meas β m n).aemeasurable
+      (overlapTape β)
 
 theorem sample_panel (hg : 0 ≤ Γ) (hb : 0 < β) (hn : 0 < n)
     (ha : ∀ j, a j ∈ Set.Icc (1:ℝ) 2) (γ : ℝ) (X : Kern)

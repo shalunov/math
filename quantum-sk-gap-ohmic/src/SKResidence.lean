@@ -77,7 +77,7 @@ theorem path_integrable (d : Cube n → ℝ) (x : Cube n) (k : ℕ) (w : Tape n 
     have e : Integrable (fun _ : ℝ => d x) (volume.restrict (Set.uIoc a b)) :=
       intervalIntegrable_iff.mp intervalIntegrable_const
     classical
-    exact Integrable.piecewise (measurableSet_Iio (a := w.2.1)) e.integrableOn
+    exact Integrable.piecewise (measurableSet_Iio (a := w.2.1)).nullMeasurableSet e.integrableOn
       (intervalIntegrable_iff.mp (ih (Micro.flip w.1 x) w.2.2)).integrableOn
 
 theorem density_formula (x : Cube n) (h : valid β s k w) :

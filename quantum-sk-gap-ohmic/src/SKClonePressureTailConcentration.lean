@@ -12,7 +12,7 @@ theorem clone_squared_markov {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] {f : Ω→ℝ} (hf : MemLp f 2 μ)
     {v τ : ℝ} (hτ : 0<τ) (hv : (∫ g,(f g)^2 ∂μ)≤v) :
     μ.real {g | τ≤|f g|}≤v/τ^2 := by
-  have hI := (memLp_two_iff_integrable_sq hf.1).mp hf
+  have hI := (memLp_two_iff_integrable_sq hf.aestronglyMeasurable).mp hf
   have h := mul_meas_ge_le_integral_of_nonneg (Eventually.of_forall fun g=>sq_nonneg (f g)) hI (τ^2)
   rw [le_div_iff₀' (by positivity : 0<τ^2)]
   refine (mul_le_mul_of_nonneg_left (measureReal_mono ?_ (measure_ne_top _ _))

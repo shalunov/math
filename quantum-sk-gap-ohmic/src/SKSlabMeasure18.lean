@@ -1,4 +1,9 @@
-import SKSlabOccupation18
+module
+
+public import SKSlabOccupation18
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Set Filter MeasureTheory

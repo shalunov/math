@@ -53,7 +53,7 @@ def railFeature (e : I→ClockVector) (x : Rail 1) (j : I) := inner ℝ (e j) (s
 
 omit [Fintype I] in
 theorem railFeature_meas (e : I→ClockVector) : Measurable (railFeature e) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   have eq (x : Rail 1) : railFeature e x j = ∫ t,e j t*spinRail x t ∂clock := by
     unfold railFeature

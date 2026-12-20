@@ -1,4 +1,9 @@
-import SKStrongDysonBounds
+module
+
+public import SKStrongDysonBounds
+
+@[expose] public section
+
 
 noncomputable section
 namespace SK.PhysicalRenewal.Mehl

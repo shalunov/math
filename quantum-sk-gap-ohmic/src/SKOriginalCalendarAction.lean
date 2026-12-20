@@ -1,4 +1,9 @@
-import SKOriginalDiagonalHeatMatch
+module
+
+public import SKOriginalDiagonalHeatMatch
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset

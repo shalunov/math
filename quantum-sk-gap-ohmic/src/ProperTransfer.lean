@@ -2231,12 +2231,12 @@ theorem link_blocks (m : ∀ t, Measurable (A t))
       (Measurable.aestronglyMeasurable (by unfold linkProduct; fun_prop))
     filter_upwards with x
     rw [Real.norm_of_nonneg (p i j x)]
-    exact prod_le_one (fun t _ => (r t x).1) (fun t _ => (r t x).2)
+    exact prod_le_one₀ (fun t _ => (r t x).1) (fun t _ => (r t x).2)
   refine ⟨e,fun j => by simp [blocksOf,linkProduct],fun j => integral_nonneg (p _ _),?_⟩
   intro i j _
   apply integral_mono (h _ _) (h _ _)
   intro x
-  exact prod_le_prod_of_subset_of_le_one
+  exact prod_le_prod_of_subset_of_le_one₀
     (Finset.Ico_subset_Ico (Nat.le_succ i) le_rfl)
     (fun t _ => (r t x).1) (fun t _ _ => (r t x).2)
 

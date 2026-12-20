@@ -1,5 +1,10 @@
-import SKR102SameCenterFullSequence
-import SKR102OriginalMarkedContinuousOptimizer
+module
+
+public import SKR102SameCenterFullSequence
+public import SKR102OriginalMarkedContinuousOptimizer
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral

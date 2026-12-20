@@ -1,19 +1,24 @@
-import SKCloneActualSiteExchange
-import SKCloneMarkedPriceAndLikelihoodShift
-import SKClonePrimalMarkedSampledCap
-import SKCloneRetainedStatic
-import SKDProduct
-import SKDProject
-import SKJDirecting
-import SKJPanels
-import SKR102ActualMarkedAnnealedError
-import SKR102ActualMarkedFixedSizeLimit
-import SKR102EventFloorCompactness
-import SKR102MarkedActualCommonField
-import SKR102MarkedDeletedCompare
-import SKR102MarkedGaussianBatchJoin
-import SKR102MarkedGaussianFieldWeight
-import SKSigned19
+module
+
+public import SKCloneActualSiteExchange
+public import SKCloneMarkedPriceAndLikelihoodShift
+public import SKClonePrimalMarkedSampledCap
+public import SKCloneRetainedStatic
+public import SKDProduct
+public import SKDProject
+public import SKJDirecting
+public import SKJPanels
+public import SKR102ActualMarkedAnnealedError
+public import SKR102ActualMarkedFixedSizeLimit
+public import SKR102EventFloorCompactness
+public import SKR102MarkedActualCommonField
+public import SKR102MarkedDeletedCompare
+public import SKR102MarkedGaussianBatchJoin
+public import SKR102MarkedGaussianFieldWeight
+public import SKSigned19
+
+@[expose] public section
+
 
 /- SKR102MarkedBareTightness.lean -/
 noncomputable section
@@ -28,8 +33,8 @@ theorem r102_marked_bare_compact (hg : 0≤Γ) (hb : 0<β) (K : Kern)
     (hρ : Tendsto (fun k=>cloneRetainedLaw hg hb 0 K (lastSpin (M k))) atTop (𝓝 ρ)) (d : ℕ) :
     IsCompact (closure (Set.range (fun k=>r102MarkedBarePanelLaw hg hb K (M k) d))) := by
   let D := fun k=>cloneRetainedLaw hg hb 0 K (lastSpin (M k))
-  let V := fun k=>(D k).map (marked_proj_cont d).measurable.aemeasurable
-  have t : Tendsto V atTop (𝓝 (ρ.map (marked_proj_cont d).measurable.aemeasurable)) :=
+  let V := fun k=>(D k).map (markedProjection d)
+  have t : Tendsto V atTop (𝓝 (ρ.map (markedProjection d))) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous D ρ hρ (marked_proj_cont d)
   have hV : IsCompact (closure (Set.range V)) :=
     t.isCompact_insert_range.closure_of_subset (Set.subset_insert _ _)
@@ -74,9 +79,9 @@ theorem r102_marked_restrict_before (hg : 0 ≤ Γ) (hb : 0 < β) (K : Kern) (n 
   let : IsProbabilityMeasure (clonePrimalMarkedDeleted Γ β K J) :=
     r102_marked_deleted_probability hg hb K J
   have hr : Measurable (fun x : Fin m→History n=>fun i : Fin d=>x (r i)) :=
-    measurable_pi_lambda _ (fun i=>measurable_pi_apply (r i))
+    Measurable.of_eval (fun i=>measurable_pi_apply (r i))
   have h : Measurable (clone_original_full_overlap_panel (n:=n) (R:=Fin d) β) :=
-    measurable_pi_lambda _ fun _ => clone_panel_full_meas ..
+    Measurable.of_eval fun _ => clone_panel_full_meas ..
   rw [← restrict_samples (clonePrimalMarkedDeleted Γ β K J) r,integral_map
     (f:=fun p => F (clone_original_full_overlap_panel β p))
     hr.aemeasurable (f.1.comp h).aestronglyMeasurable]
@@ -88,7 +93,7 @@ theorem r102_marked_joint_project (hg : 0≤Γ) (hb : 0<β) (K : Kern)
   let D := fun k=>r102MarkedBeforePanelLaw hg hb K (M k) m
   let D' := fun k=>r102MarkedBeforePanelLaw hg hb K (M k) d
   let P := fun (ν : ProbabilityMeasure (PinPanel m))=>
-    ν.map (restrict_cont r).measurable.aemeasurable
+    ν.map (restrictPanel r)
   have a : Tendsto (fun k=>P (D k)) atTop (𝓝 (P (Λ m))) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous D (Λ m) (p m) (restrict_cont r)
   have eq (k : ℕ) : P (D k)=D' k :=
@@ -148,7 +153,7 @@ theorem r102_marked_before_integral_as_coupled (hg : 0≤Γ) (hb : 0<β) (K : Ke
   apply integral_congr_ae
   filter_upwards with J
   have q : Measurable (clone_original_full_overlap_panel (n:=n) (R:=Fin d) β) :=
-    measurable_pi_lambda _ fun _=>clone_panel_full_meas ..
+    Measurable.of_eval fun _=>clone_panel_full_meas ..
   rw [←r102_marked_project_bath hg hb K J d,integral_map
     (f:=fun p=>F (clone_original_full_overlap_panel β p))
     (show Measurable (fun z : Fin d→Duo n 1=>fun i=>(z i).1) by fun_prop).aemeasurable
@@ -218,7 +223,7 @@ variable {Γ β : ℝ} {d m : ℕ} {M : ℕ→ℕ} {Λ : JointPanels}
 
 theorem r102_projective_pad_stabilizes (p : ∀ d m (r : Fin d↪Fin m),
       (Λ m).toMeasure.map (restrictPanel r) = (Λ d).toMeasure) (r : Fin d ↪ ℕ) :
-    ∀ᶠ k in atTop, (paddedJoint Λ k).map (panel_continuous r).measurable.aemeasurable = Λ d := by
+    ∀ᶠ k in atTop, (paddedJoint Λ k).map (panelRead r) = Λ d := by
   filter_upwards [eventually_gt_atTop (Finset.univ.sup r)] with k h
   have u (j : Fin d) : r j < k := lt_of_le_of_lt (Finset.le_sup (f:=r) (Finset.mem_univ j)) h
   let f : Fin d ↪ Fin k := ⟨fun j => ⟨r j,u j⟩,fun _ _ e => r.injective (congrArg Fin.val e)⟩
@@ -236,8 +241,8 @@ theorem r102_projective_pad_coord_tight (p : ∀ d m (r : Fin d↪Fin m),
     IsTightMeasureSet (Set.range (fun n => (paddedJoint Λ n).toMeasure.map (fun x => x a))) := by
   let d := a.1+a.2+1
   let i : Fin d × Fin d := (⟨a.1,by unfold d;omega⟩,⟨a.2,by unfold d;omega⟩)
-  let f := fun n => (paddedJoint Λ n).map (measurable_pi_apply a).aemeasurable
-  have t : Tendsto f atTop (𝓝 ((Λ d).map (measurable_pi_apply i).aemeasurable)) := by
+  let f := fun n => (paddedJoint Λ n).map (fun x => x a)
+  have t : Tendsto f atTop (𝓝 ((Λ d).map (fun x => x i))) := by
     apply tendsto_const_nhds.congr'
     filter_upwards [r102_projective_pad_stabilizes p (initialPins d)] with n e
     rw [← e]
@@ -564,7 +569,7 @@ theorem r102_marked_deleted_closed (hg : 0≤Γ) (hb : 0<β) (K : Kern)
     rw [Measure.map_apply
       (show Measurable (fun z : Sample (M k)×(Fin d→History (M k))=>
         clone_original_full_overlap_panel β z.2) from
-        (measurable_pi_lambda _ fun _=>clone_panel_full_meas ..).comp measurable_snd) o.measurableSet]
+        (Measurable.of_eval fun _=>clone_panel_full_meas ..).comp measurable_snd) o.measurableSet]
     have E : (fun z : Sample (M k)×(Fin d→History (M k))=>
         clone_original_full_overlap_panel β z.2) ⁻¹' C = Set.univ :=
       Set.eq_univ_of_forall (fun z=>f k z.2)
@@ -816,7 +821,7 @@ theorem r102_marked_bias_cap (hg : 0≤Γ) (hb : 0<β) (K : Kern)
     (r : Fin d↪ℕ) (l : Fin m→Fin d) (u : BiasTape) :
     |r102MarkedBiasWord Γ hb K r l u|≤1 := by
   rw [r102MarkedBiasWord,Finset.abs_prod]
-  exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun _ _=>local_power_cap hg hb ..)
+  exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun _ _=>local_power_cap hg hb ..)
 
 theorem r102_marked_bias_tame (hg : 0≤Γ) (hb : 0<β) (K : Kern)
     (r : Fin d↪ℕ) (l : Fin m→Fin d) : Tame (r102MarkedBiasWord Γ hb K r l) := by
@@ -967,7 +972,7 @@ def r102MarkedSuccessorLaw (hg : 0≤Γ) (hb : 0<β) (K : Kern) (B : ℝ)
     (ξ : ProbabilityMeasure (ProbabilityMeasure GramPoint)) (μ : Measure P) [IsProbabilityMeasure μ]
     (h : Measurable (Function.uncurry Y)) : ProbabilityMeasure BiasTape :=
   ⟨(r102MarkedSuccessorMeasure hg hb K B ξ μ h).map (reachedTape (ProbabilityMeasure GramPoint) hb Y),
-   Measure.isProbabilityMeasure_map (reached_meas (ProbabilityMeasure GramPoint) hb h).aemeasurable⟩
+   ((Measure.isProbabilityMeasure_map_iff (reached_meas (ProbabilityMeasure GramPoint) hb h).aemeasurable).2 inferInstance)⟩
 
 theorem r102_marked_successor_on_valid (hg : 0≤Γ) (hb : 0<β) (K : Kern) (B : ℝ)
     (h : Measurable (Function.uncurry Y)) (ω : ProbabilityMeasure GramPoint) (g : P)
@@ -1029,7 +1034,7 @@ theorem r102_marked_gaussian_gain_cap (hg : 0≤Γ) (hb : 0<β) (K : Kern)
     |r102MarkedGaussianThermalGain Γ hb K Y₀ x l F|≤‖F‖ := by
   unfold r102MarkedGaussianThermalGain
   rw [abs_mul,Finset.abs_prod]
-  exact (mul_le_of_le_one_right (abs_nonneg _) (Finset.prod_le_one (fun _ _=>abs_nonneg _)
+  exact (mul_le_of_le_one_right (abs_nonneg _) (Finset.prod_le_one₀ (fun _ _=>abs_nonneg _)
     (fun _ _=>local_power_cap hg hb ..))).trans ((Real.norm_eq_abs _).symm.trans_le (F.norm_coe_le_norm _))
 
 private theorem r102_gain_fields (Γ : ℝ) (hb : 0<β) (K : Kern)
@@ -1130,7 +1135,7 @@ theorem r102_marked_joint_read (hg : 0≤Γ) (hb : 0<β) (K : Kern) (B : ℝ)
     ∂iidStream (r102MarkedDrawnKernel hg hb K B h (ω,g)))=_
   have hm : Measurable (Y g) := h.comp (measurable_const.prodMk measurable_id)
   rw [←integral_map (φ:=fun z : GramSample=>fun i : Fin d=>z i.val)
-    (measurable_pi_lambda _ fun _=>measurable_pi_apply _).aemeasurable
+    (Measurable.of_eval fun _=>measurable_pi_apply _).aemeasurable
     (r102_marked_gaussian_gain_meas hg hb K hm l F).aestronglyMeasurable,head_projection,x]
   exact r102_marked_successor_panel_normalization hb K B u l F
 

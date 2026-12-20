@@ -47,14 +47,15 @@ theorem renewal_matrix_restriction {V : Type} [Fintype V] (v : V ↪ ℤ)
   simp only [hEq]
   have hTu (x : ℤ) : (∑' j : V,F x*K (w j-x)*G (v b-v a-w j)) ≤
       ∑' z : ℤ,F x*K (z-x)*G (v b-v a-z) :=
-    ENNReal.tsum_comp_le_tsum_of_injective w.injective _
+    ENNReal.tsum_comp_le_tsum_of_injective w.injective (fun z => F x*K (z-x)*G (v b-v a-z))
   calc
     _ = ∑' i : V,∑' j : V,F (w i)*K (w j-w i)*G (v b-v a-w j) := by
       simp only [tsum_fintype]
     _ ≤ ∑' i : V,∑' z : ℤ,F (w i)*K (z-w i)*G (v b-v a-z) :=
       ENNReal.tsum_le_tsum (fun i => hTu (w i))
     _ ≤ ∑' x : ℤ,∑' z : ℤ,F x*K (z-x)*G (v b-v a-z) :=
-      ENNReal.tsum_comp_le_tsum_of_injective w.injective _
+      ENNReal.tsum_comp_le_tsum_of_injective w.injective
+        (fun x => ∑' z : ℤ,F x*K (z-x)*G (v b-v a-z))
     _ = _ := by
       unfold latticeConv
       rw [ENNReal.tsum_comm]

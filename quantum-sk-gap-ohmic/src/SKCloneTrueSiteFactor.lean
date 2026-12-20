@@ -15,8 +15,8 @@ variable {I R : Type} {Ω : Type*} [Fintype I] [Fintype R] [MeasurableSpace Ω]
 Gaussian/spin coordinate, including coincident labels. -/
 def cloneMatrixFlatten : (I→R→Ω) ≃ᵐ (I×R→Ω) :=
   ⟨⟨fun x ij=>x ij.1 ij.2, fun x i r=>x (i,r), fun _=>rfl,fun x=>funext (by rintro ⟨i,r⟩;rfl)⟩,
-    measurable_pi_lambda _ fun j=>(measurable_pi_apply j.2).comp (measurable_pi_apply j.1),
-    measurable_pi_lambda _ fun i=>measurable_pi_lambda _ fun r=>measurable_pi_apply (i,r)⟩
+    Measurable.of_eval fun j=>(measurable_pi_apply j.2).comp (measurable_pi_apply j.1),
+    Measurable.of_eval fun i=>Measurable.of_eval fun r=>measurable_pi_apply (i,r)⟩
 
 theorem clone_matrix_flatten_product :
     (Measure.pi (fun _ : I=>Measure.pi (fun _ : R=>μ))).map
@@ -44,13 +44,13 @@ theorem clone_matrix_transpose_product :
       Measure.pi (fun _ : I=>Measure.pi (fun _ : R=>μ)) := by
   apply (cloneMatrixFlatten (I:=I) (R:=R) (Ω:=Ω)).measurableEmbedding.map_injective
   have hT : Measurable (fun x : R→I→Ω=>fun i r=>x r i) :=
-    measurable_pi_lambda _ fun i=>measurable_pi_lambda _ fun r=>
+    Measurable.of_eval fun i=>Measurable.of_eval fun r=>
       (measurable_pi_apply i).comp (measurable_pi_apply r)
   rw [clone_matrix_flatten_product,Measure.map_map cloneMatrixFlatten.measurable hT]
   have he : (cloneMatrixFlatten : (I→R→Ω)→(I×R→Ω)) ∘ (fun x : R→I→Ω=>fun i r=>x r i) =
       (fun z : R×I→Ω=>fun ij : I×R=>z ij.swap) ∘ cloneMatrixFlatten := rfl
   have hS : Measurable (fun z : R×I→Ω=>fun ij : I×R=>z ij.swap) :=
-    measurable_pi_lambda _ (fun ij=>measurable_pi_apply ij.swap)
+    Measurable.of_eval (fun ij=>measurable_pi_apply ij.swap)
   rw [he,← Measure.map_map hS
     (cloneMatrixFlatten (I:=R) (R:=I) (Ω:=Ω)).measurable,clone_matrix_flatten_product]
   symm
@@ -81,13 +81,13 @@ theorem clone_actual_free_site_panel_product (hΓ : 0≤Γ) (hβ : 0<β) :
   have := free_prob hΓ hβ n
   have := free_prob hΓ hβ 1
   let ν := (freeLoops 1 Γ β).map (rail β)
-  have hν : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (rail_m β).aemeasurable
+  have hν : IsProbabilityMeasure ν := ((Measure.isProbabilityMeasure_map_iff (rail_m β).aemeasurable).2 inferInstance)
   have (r : R) : IsProbabilityMeasure ((freeLoops n Γ β).map (ProjectedOverlap.siteHistory β n)) :=
-    Measure.isProbabilityMeasure_map (ProjectedOverlap.siteHistory_meas β n).aemeasurable
+    ((Measure.isProbabilityMeasure_map_iff (ProjectedOverlap.siteHistory_meas β n).aemeasurable).2 inferInstance)
   have h₁ : Measurable (fun p : R→History n=>fun r=>ProjectedOverlap.siteHistory β n (p r)) :=
-    measurable_pi_lambda _ fun r=>(ProjectedOverlap.siteHistory_meas β n).comp (measurable_pi_apply r)
+    Measurable.of_eval fun r=>(ProjectedOverlap.siteHistory_meas β n).comp (measurable_pi_apply r)
   have h₂ : Measurable (fun p : R→Fin n→Rail 1=>fun i : Fin n=>fun r : R=>p r i) :=
-    measurable_pi_lambda _ fun i=>measurable_pi_lambda _ fun r=>
+    Measurable.of_eval fun i=>Measurable.of_eval fun r=>
       (measurable_pi_apply i).comp (measurable_pi_apply r)
   change (Measure.pi (fun _ : R=>freeLoops n Γ β)).map
     ((fun p : R→Fin n→Rail 1=>fun i : Fin n=>fun r : R=>p r i) ∘
@@ -108,9 +108,9 @@ theorem clone_actual_free_site_exponential_factor (hΓ : 0≤Γ) (hβ : 0<β)
         ∂Measure.pi (fun _ : R=>(freeLoops 1 Γ β).map (rail β)) := by
   have := free_prob hΓ hβ 1
   have : IsProbabilityMeasure ((freeLoops 1 Γ β).map (rail β)) :=
-    Measure.isProbabilityMeasure_map (rail_m β).aemeasurable
+    ((Measure.isProbabilityMeasure_map_iff (rail_m β).aemeasurable).2 inferInstance)
   let ψ := fun p : R→History n=>fun i : Fin n=>fun r : R=>ProjectedOverlap.siteHistory β n (p r) i
-  have hψ : Measurable ψ := measurable_pi_lambda _ fun i=>measurable_pi_lambda _ fun r=>
+  have hψ : Measurable ψ := Measurable.of_eval fun i=>Measurable.of_eval fun r=>
     (measurable_pi_apply i).comp ((ProjectedOverlap.siteHistory_meas β n).comp (measurable_pi_apply r))
   have he : Measurable (fun p : Fin n→R→Rail 1=>Real.exp (∑ i,F i (p i))) :=
     (Finset.measurable_fun_sum _ fun i _=>(hF i).comp (measurable_pi_apply i)).exp

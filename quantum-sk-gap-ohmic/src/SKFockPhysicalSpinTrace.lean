@@ -1,5 +1,10 @@
-import SKRealSpectralStrong
-import SKFockGibbsSpinWeak
+module
+
+public import SKRealSpectralStrong
+public import SKFockGibbsSpinWeak
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory

@@ -1,5 +1,10 @@
-import SKR102OriginalUnperturbedSlabChecked
-import SKWordLimit
+module
+
+public import SKR102OriginalUnperturbedSlabChecked
+public import SKWordLimit
+
+@[expose] public section
+
 
 noncomputable section
 open scoped BigOperators InnerProductSpace lp Classical

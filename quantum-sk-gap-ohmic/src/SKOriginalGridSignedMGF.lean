@@ -105,7 +105,7 @@ theorem actual_grid_rail_MGF_of_same_bias (hg : 0<Γ) (hb : 0<β) (K : Kern)
     refine ⟨r102_mesh_mark_meas β K k, (1:ℕ) * (∫ z, |K z| ∂clock2),?_⟩
     exact r102_mesh_mark_cap β K k
   have : IsProbabilityMeasure W := reweight_prob μ hW
-  have : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (r102_grid_sample_meas β k).aemeasurable
+  have : IsProbabilityMeasure ν := ((Measure.isProbabilityMeasure_map_iff (r102_grid_sample_meas β k).aemeasurable).2 inferInstance)
   have eν (F : R102GridStates k→ℝ) :
       (∫ p,F p ∂ν)=weightedBiasAvg a b J (fun _=>0) F := by
     rw [show ν=W.map (r102GridSample β k) from rfl,

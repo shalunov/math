@@ -53,7 +53,7 @@ theorem block_norm (c : Fin m → E) {M : E → ℕ → ℝ}
     (h : ∀ a r, 0 < r → |M a r| ≤ q^r) : |blocks c M| ≤ q^m := by
   unfold blocks
   rw [Finset.abs_prod,← prod_pow_eq_pow_sum (used c) (copies c) q |>.trans (congrArg (q ^ ·) (block_total c))]
-  exact prod_le_prod (fun _ _ => abs_nonneg _) (fun a ha => h _ _ (copies_pos c ha))
+  exact prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun a ha => h _ _ (copies_pos c ha))
 
 theorem block_derivative (c : Fin m → E) (M : ℝ → E → ℕ → ℝ) (A B : E → ℕ → ℝ)
     (h : ∀ a r, 0 < r → HasDerivAt (fun s => M s a r) (r * (A a r - B a r)) t) :

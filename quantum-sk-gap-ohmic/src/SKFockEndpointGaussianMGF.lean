@@ -1,6 +1,11 @@
-import SKOriginalCommonRingGaussian
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Moments.ComplexMGF
+module
+
+public import SKOriginalCommonRingGaussian
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.Moments.ComplexMGF
+
+@[expose] public section
+
 
 noncomputable section
 

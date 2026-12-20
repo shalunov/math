@@ -1,5 +1,10 @@
-import SKStrongDuhamelCalculus
-import SKMehlerTraceCalendar
+module
+
+public import SKStrongDuhamelCalculus
+public import SKMehlerTraceCalendar
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set

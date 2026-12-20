@@ -16,10 +16,10 @@ def stitch (β : ℝ) (z : History m × History n) : Rail (m+n) :=
   fun t => tensorSite m n (rail β z.1 t, rail β z.2 t)
 
 theorem rail_m (β : ℝ) : Measurable (rail (n:=n) β) :=
-  measurable_pi_lambda _ fun _ => (measurable_pi_apply _).comp spin_meas
+  Measurable.of_eval fun _ => (measurable_pi_apply _).comp spin_meas
 
 theorem stitch_m (β : ℝ) : Measurable (stitch (m:=m) (n:=n) β) :=
-  measurable_pi_lambda _ fun t => (measurable_of_countable (tensorSite m n)).comp
+  Measurable.of_eval fun t => (measurable_of_countable (tensorSite m n)).comp
     ((((measurable_pi_apply (t:ℝ)).comp (rail_m (n:=m) β)).comp measurable_fst).prodMk
       (((measurable_pi_apply (t:ℝ)).comp (rail_m (n:=n) β)).comp measurable_snd))
 

@@ -29,8 +29,8 @@ variable {M : ℕ → ℕ} {η : ProbabilityMeasure (R102RetainedGrid β)}
 theorem bare_compact (a : atLastSite hg hb M ν ρ η) (d : ℕ) :
     IsCompact (closure (Set.range (fun k => barePanelLaw hg hb (M k) d))) := by
   let D := fun k => cloneRetainedLaw hg hb 0 0 (lastSpin (M k))
-  let V := fun k => (D k).map (marked_proj_cont d).measurable.aemeasurable
-  have t : Tendsto V atTop (𝓝 (ρ.map (marked_proj_cont d).measurable.aemeasurable)) :=
+  let V := fun k => (D k).map (markedProjection d)
+  have t : Tendsto V atTop (𝓝 (ρ.map (markedProjection d))) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous D ρ a.2.1.1.2 (marked_proj_cont d)
   have j := isTightMeasureSet_of_isCompact_closure
     (t.isCompact_insert_range.closure_of_subset (Set.subset_insert _ _))
@@ -94,7 +94,7 @@ def beforePanel (β : ℝ) (n d : ℕ) (z : Sample n × (Fin d → Duo n 1)) : P
   fun i => Rblock β (z.2 i.1).1 (z.2 i.2).1
 
 theorem before_panel_meas (β : ℝ) (n d : ℕ) : Measurable (beforePanel β n d) :=
-  measurable_pi_lambda _ fun i => (clone_panel_full_meas (n:=n) (R:=Fin d) β i.1 i.2).comp
+  Measurable.of_eval fun i => (clone_panel_full_meas (n:=n) (R:=Fin d) β i.1 i.2).comp
     (f:=fun z : Sample n × (Fin d → Duo n 1) => fun i => (z.2 i).1) (by fun_prop)
 
 def beforeLaw (hg : 0 ≤ Γ) (hb : 0 < β) (n d : ℕ) :=
@@ -124,7 +124,7 @@ theorem before_read (hg : 0 ≤ Γ) (hb : 0 < β) (n : ℕ)
   apply integral_congr_ae
   filter_upwards with J
   have m : Measurable (clone_original_full_overlap_panel (n:=n) (R:=Fin d) β) :=
-    measurable_pi_lambda _ fun _ => clone_panel_full_meas .. 
+    Measurable.of_eval fun _ => clone_panel_full_meas .. 
   rw [← project_bath hg hb J d, integral_map
     (f:=fun p => F (clone_original_full_overlap_panel β p))
     (show Measurable (fun z : Fin d → Duo n 1 => fun i => (z i).1) by fun_prop).aemeasurable
@@ -239,7 +239,7 @@ def flattenRows (z : Fin L → Fin d → P) (i : Fin (L*d)) :=
   z (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2
 
 theorem flat_meas (L d : ℕ) : Measurable (flattenRows (L:=L) (d:=d) (P:=P)) :=
-  measurable_pi_lambda _ fun _ => (measurable_pi_apply _).comp (measurable_pi_apply _)
+  Measurable.of_eval fun _ => (measurable_pi_apply _).comp (measurable_pi_apply _)
 
 omit [MeasurableSpace P] in
 theorem flat_eval (z : Fin L → Fin d → P) (i : Fin L) (a : Fin d) :
@@ -250,7 +250,7 @@ theorem flat_iid (μ : Measure P) [IsProbabilityMeasure μ] (L d : ℕ) :
   let e : Fin (L*d) → Fin L × Fin d := finProdFinEquiv.symm
   let f := fun x : Fin L × Fin d → P => fun i => x (e i)
   let c := (MeasurableEquiv.curry (Fin L) (Fin d) P).symm
-  have p : Measurable f := measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  have p : Measurable f := Measurable.of_eval fun _ => measurable_pi_apply _
   have a := Measure.infinitePi_map_curry_symm (fun (_ : Fin L) (_ : Fin d) => μ)
   have b := @Measure.map_infinitePi_infinitePi_of_inj (Fin L × Fin d) (Fin (L*d))
     (fun _ => P) _ (fun _ => μ) _ e (Equiv.injective _)
@@ -367,11 +367,11 @@ def feedResponse (β : ℝ) (w : Fin m → Fin d) (F : PinPanel d →ᵇ ℝ) (z
 theorem feed_meas (β : ℝ) (w : Fin m → Fin d) (L : ℕ) :
     Measurable (fun z : PanelScale L d × SpinDraw L d => feedData β w z.1 z.2) := by
   unfold feedData
-  refine measurable_fst.fst.prodMk ((measurable_pi_lambda _ (fun j =>
+  refine measurable_fst.fst.prodMk ((Measurable.of_eval (fun j =>
     (measurable_pi_apply _).comp measurable_fst.snd)).prodMk (Measurable.prodMk ?_
     (measurable_const.prodMk ?_)))
-  · exact measurable_pi_lambda _ fun j => (clone_panel_full_meas β _ _).comp measurable_snd
-  · exact measurable_pi_lambda _ fun i => (clone_original_site_moment_meas β w (0:Fin 1)).comp
+  · exact Measurable.of_eval fun j => (clone_panel_full_meas β _ _).comp measurable_snd
+  · exact Measurable.of_eval fun i => (clone_original_site_moment_meas β w (0:Fin 1)).comp
       (f:=fun z : PanelScale L d × SpinDraw L d => fun a => z.2 (finProdFinEquiv (i,a))) (by fun_prop)
 
 theorem feed_tame [NeZero L] (β : ℝ) (w : Fin m → Fin d) (F : PinPanel d →ᵇ ℝ) :
@@ -455,7 +455,7 @@ theorem freeze_bath [NeZero L] (hg : 0 ≤ Γ) (hb : 0 < β) (J : Sample n) (w :
   have g : Measurable G :=
     (measurable_const.prodMk ((show Measurable
       (clone_original_full_overlap_panel (n:=n) (R:=Fin (L*d)) β) from
-      measurable_pi_lambda _ fun _ => clone_panel_full_meas ..).comp measurable_fst)).prodMk measurable_snd
+      Measurable.of_eval fun _ => clone_panel_full_meas ..).comp measurable_fst)).prodMk measurable_snd
   have t : Tame (fun z => feedResponse β w F (G z)) := pair_tame (feed_tame β w F) g
   have k := separate_iid (deletedGibbs Γ β J) (freeLoops 1 Γ β) L d
   simp_rw [feed_exact β w F]

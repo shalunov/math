@@ -1,4 +1,9 @@
-import SKPhysicalBoundedComposition
+module
+
+public import SKPhysicalBoundedComposition
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -9,7 +14,7 @@ open scoped ENNReal NNReal
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-private theorem bounded_coordinate_mul_memLp (q : X→ℝ) (hq : Measurable q)
+theorem bounded_coordinate_mul_memLp (q : X→ℝ) (hq : Measurable q)
     (C : ℝ) (h : ∀ x, |q x|≤C) (u : Lp ℝ 2 μ) :
     MemLp (fun x=>q x*u x) 2 μ := by
   apply ((Lp.memLp u).const_mul C).mono (hq.aestronglyMeasurable.mul (Lp.aestronglyMeasurable u))
@@ -18,7 +23,7 @@ private theorem bounded_coordinate_mul_memLp (q : X→ℝ) (hq : Measurable q)
     rw [norm_mul,Real.norm_eq_abs (q x),norm_mul]
     exact mul_le_mul_of_nonneg_right ((h x).trans (le_abs_self C)) (norm_nonneg (u x)))
 
-private def boundedCoordinateMulLinear (q : X→ℝ) (hq : Measurable q) (C : ℝ)
+def boundedCoordinateMulLinear (q : X→ℝ) (hq : Measurable q) (C : ℝ)
     (h : ∀ x, |q x|≤C) : Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ where
   toFun u := (bounded_coordinate_mul_memLp q hq C h u).toLp _
   map_add' u v := by

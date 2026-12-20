@@ -33,11 +33,10 @@ theorem paired_mark (h : pairedAlong hg hb N i ρ ν j η) :
     (continuous_snd : Continuous (Prod.snd : R102RetainedGrid β → GridSpace β))
   have l : GridLimit hg hb ν := by
     refine ⟨N,n,?_⟩
-    have b : η.map (measurable_snd.aemeasurable :
-        AEMeasurable Prod.snd η.toMeasure) = ν := ProbabilityMeasure.toMeasure_injective s
+    have b : η.map Prod.snd = ν := ProbabilityMeasure.toMeasure_injective s
     rw [← b]
     exact k.congr fun m => r102_retained_pair_snd hg hb (i m) j
-  have m : Measure.QuasiMeasurePreserving Prod.snd η.toMeasure ν.toMeasure :=
+  have m : QuasiMeasurePreserving Prod.snd η.toMeasure ν.toMeasure :=
     ⟨measurable_snd,by rw [s]⟩
   filter_upwards [r102_retained_grid_hilbert_agreement hg hb N n i j e,
       m.ae (sampled_optimizer l)] with x r g
@@ -79,7 +78,7 @@ theorem grid_with_common_fiber (h : pairedAlong hg hb N i ρ ν j η)
     {A : CloneRetained → Prop} (a : ∀ᵐ x ∂ρ.toMeasure, A x) :
     ∀ᵐ w ∂ν.toMeasure, ∃ x, A x ∧ retainedGood Γ hb ρ x ∧ retainedMark Γ hb (x.1 (j,j)) w ∧
       cloneActualDualRadius hb x j ≤ profile Γ hb w (β/2) := by
-  have m : Measure.QuasiMeasurePreserving Prod.fst η.toMeasure ρ.toMeasure :=
+  have m : QuasiMeasurePreserving Prod.fst η.toMeasure ρ.toMeasure :=
     ⟨measurable_fst,by rw [h.2.2.1]⟩
   have b := project_full η.toMeasure Prod.snd continuous_snd
     ((m.ae a).and ((m.ae (retained_good h.1)).and (paired_mark h)))

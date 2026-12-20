@@ -59,7 +59,7 @@ theorem clone_original_site_moment_cap {R ι : Type*} [Fintype ι]
     (β : ℝ) (r : ι→R) (i : Fin n) (p : R→History n) :
     |cloneOriginalSiteMoment β r p i|≤1 := by
   rw [cloneOriginalSiteMoment,Finset.abs_prod]
-  exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun a _=>mean_abs β i (p (r a)))
+  exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun a _=>mean_abs β i (p (r a)))
 
 end SK
 end

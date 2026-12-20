@@ -67,7 +67,7 @@ theorem pair_mean (hn : 0 < n) (Γ : ℝ) (hb : 0 < β) :
   rw [Measure.bind_apply hs (ordered_spectrum_meas hn Γ hb).aemeasurable,
     Measure.bind_apply hs h.aemeasurable,← original_law]
   erw [lintegral_map
-      ((Measure.measurable_coe hs).comp h) (measurable_pi_lambda _ coupling_meas)]
+      ((Measure.measurable_coe hs).comp h) (Measurable.of_eval coupling_meas)]
   simp_rw [original_spectrum];rfl
 
 theorem mean_lag (hn : 0 < n) (hg : 0 ≤ Γ) (hb : 0 < β) (ht : t ∈ Icc 0 β) :

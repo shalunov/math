@@ -1,4 +1,9 @@
-import SKFockFiniteCoherent
+module
+
+public import SKFockFiniteCoherent
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Finset
@@ -8,7 +13,7 @@ namespace SK.PhysicalRenewal.Mehl
 
 variable {J : Type*} [Fintype J]
 
-private def occupationInReal (q : J→ℕ) : J→ℝ := fun j => q j
+def occupationInReal (q : J→ℕ) : J→ℝ := fun j => q j
 
 private theorem occupation_embedding : MeasurableEmbedding (occupationInReal (J:=J)) := by
   refine ⟨fun x y h => ?_, measurable_of_countable _, ?_⟩

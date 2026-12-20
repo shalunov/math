@@ -1,5 +1,10 @@
-import SKPhysical19
-import SKR102ActualFixedMarkedFoldedCap
+module
+
+public import SKPhysical19
+public import SKR102ActualFixedMarkedFoldedCap
+
+@[expose] public section
+
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5000
 

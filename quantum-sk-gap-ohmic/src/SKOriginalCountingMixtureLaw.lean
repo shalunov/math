@@ -1,5 +1,10 @@
-import SKOriginalPoissonFiniteCut
-import DLRPrior
+module
+
+public import SKOriginalPoissonFiniteCut
+public import DLRPrior
+
+@[expose] public section
+
 
 -- SOURCE SEGMENT SKOriginalClockOnRatePPathSpace
 
@@ -80,7 +85,7 @@ def physicalAbsoluteClockPath {n : ℕ} (s : Bool) (d : Fin n→ℝ) : Marked.Pa
 
 theorem physicalAbsoluteClockPath_measurable (n : ℕ) (s : Bool) :
     Measurable (physicalAbsoluteClockPath (n:=n) s) :=
-  (measurable_pi_lambda _ (physicalClockSpinAt_measurable_clock (n:=n) s)).subtype_mk
+  (Measurable.of_eval (physicalClockSpinAt_measurable_clock (n:=n) s)).subtype_mk
 
 theorem physicalAbsoluteClockPath_bit {n : ℕ} (s : Bool) (d : Fin n→ℝ) (t : ℝ) :
     Marked.bitP (physicalAbsoluteClockPath s d) t=physicalClockSpinAt s d t := rfl

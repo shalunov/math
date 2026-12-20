@@ -1,4 +1,9 @@
-import SKR102PositiveOscillatorHalfWeight
+module
+
+public import SKR102PositiveOscillatorHalfWeight
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Topology MeasureTheory ProbabilityTheory Micro WardSpectral
@@ -11,7 +16,7 @@ private theorem cylinderEval_tame {n : ℕ} {S : Finset ℝ} {F : (ℝ→Cube n)
   classical
   let tab : (↥S→Cube n)→ℝ := fun z=>F (fillTimes S z)
   let read : History n→ (↥S→Cube n) := fun p t=>spinPath p (τ t.val)
-  have mRead : Measurable read := measurable_pi_lambda _ fun t=>
+  have mRead : Measurable read := Measurable.of_eval fun t=>
     (measurable_pi_apply (a:=τ t.val)).comp spin_meas
   have e (p : History n) : F (fun t=>spinPath p (τ t))=tab (read p) := by
     apply hF _ _

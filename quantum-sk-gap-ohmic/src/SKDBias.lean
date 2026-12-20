@@ -40,7 +40,7 @@ theorem pinned_bias_meas (hb : 0 < β) (j : ℕ) : Measurable (pinnedBias hb j) 
 theorem bias_cap (hg : 0 ≤ Γ) (hb : 0 < β) (r : Fin d ↪ ℕ) (l : Fin m → Fin d) (u : BiasTape) :
     |biasWord Γ hb r l u| ≤ 1 := by
   rw [biasWord,Finset.abs_prod]
-  exact Finset.prod_le_one (fun _ _ => abs_nonneg _) (fun _ _ => local_power_cap hg hb ..)
+  exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun _ _ => local_power_cap hg hb ..)
 
 theorem bias_tame (hg : 0 ≤ Γ) (hb : 0 < β) (r : Fin d ↪ ℕ) (l : Fin m → Fin d) :
     Tame (biasWord Γ hb r l) := by
@@ -54,7 +54,7 @@ abbrev biasPosterior (π : ProbabilityMeasure BiasTape) : Kernel FullBlocks Bias
 theorem bias_comp (π : ProbabilityMeasure BiasTape) :
     π.toMeasure.map Prod.fst ⊗ₘ biasPosterior π = π.toMeasure := by
   unfold biasPosterior
-  rw [compProd_map_condDistrib measurable_snd.aemeasurable]
+  rw [compProd_map_condDistrib measurable_fst.aemeasurable measurable_snd.aemeasurable]
   exact Measure.map_id
 
 def posteriorValue (π : ProbabilityMeasure BiasTape) (f : BiasTape → ℝ) (A : FullBlocks) :=

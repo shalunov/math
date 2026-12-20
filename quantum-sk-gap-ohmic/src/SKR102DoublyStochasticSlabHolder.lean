@@ -1,5 +1,10 @@
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
+
 
 noncomputable section
 open scoped ENNReal

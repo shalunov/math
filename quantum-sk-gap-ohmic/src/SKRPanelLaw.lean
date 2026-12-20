@@ -28,20 +28,20 @@ open scoped ProbabilityTheory
 
 theorem block_part_e (β : ℝ) (d : ℕ) (n l : ℕ) : Measurable (fun z : BathDraw n d l => fun j : RepGrid l d =>
       Rblock β (z j.1.1 j.1.2).1 (z j.2.1 j.2.2).1) :=
-    measurable_pi_lambda _ fun j => (clone_panel_full_meas (n:=n) (R:=Fin l × Fin d) β j.1 j.2).comp (f:=fun z : BathDraw n d l => fun i : Fin l × Fin d => (z i.1 i.2).1) (by fun_prop)
+    Measurable.of_eval fun j => (clone_panel_full_meas (n:=n) (R:=Fin l × Fin d) β j.1 j.2).comp (f:=fun z : BathDraw n d l => fun i : Fin l × Fin d => (z i.1 i.2).1) (by fun_prop)
 
 theorem block_part_f (β : ℝ) (d : ℕ) (n l : ℕ) : Measurable (fun z : BathDraw n d l => fun j : RepGrid l d =>
       Rblock β (z j.1.1 j.1.2).2 (z j.2.1 j.2.2).2) :=
-    measurable_pi_lambda _ fun j => (clone_panel_full_meas (n:=1) (R:=Fin l × Fin d) β j.1 j.2).comp (f:=fun z : BathDraw n d l => fun i : Fin l × Fin d => (z i.1 i.2).2) (by fun_prop)
+    Measurable.of_eval fun j => (clone_panel_full_meas (n:=1) (R:=Fin l × Fin d) β j.1 j.2).comp (f:=fun z : BathDraw n d l => fun i : Fin l × Fin d => (z i.1 i.2).2) (by fun_prop)
 
 theorem block_part_g (β : ℝ) (w : Fin m → Fin d) (n l : ℕ) : Measurable (fun z : BathDraw n d l => fun i =>
       clone_original_actual_empirical_moment β w (fun a => (z i a).1)) :=
-    measurable_pi_lambda _ fun i => (clone_empirical_moment_meas (n:=n) β w).comp
+    Measurable.of_eval fun i => (clone_empirical_moment_meas (n:=n) β w).comp
       (f:=fun z : BathDraw n d l => fun a => (z i a).1) (by fun_prop)
 
 theorem block_part_j (β : ℝ) (w : Fin m → Fin d) (n l : ℕ) : Measurable (fun z : BathDraw n d l => fun i =>
       cloneOriginalSiteMoment β w (fun a => (z i a).2) 0) :=
-    measurable_pi_lambda _ fun i => (clone_original_site_moment_meas β w (0:Fin 1)).comp
+    Measurable.of_eval fun i => (clone_original_site_moment_meas β w (0:Fin 1)).comp
       (f:=fun z : BathDraw n d l => fun a => (z i a).2) (by fun_prop)
 
 theorem panel_data_meas (β : ℝ) (w : Fin m → Fin d) (n l : ℕ) :
@@ -66,7 +66,7 @@ theorem data_on_pairs (β : ℝ) (w : Fin m → Fin d) (n l : ℕ) :
 
 def measuredPush {A B : Type} [MeasurableSpace A] [MeasurableSpace B]
     (μ : Measure A) [IsProbabilityMeasure μ] {v : A → B} (m : Measurable v) :
-    ProbabilityMeasure B := ⟨μ.map v,Measure.isProbabilityMeasure_map m.aemeasurable⟩
+    ProbabilityMeasure B := ⟨μ.map v,((Measure.isProbabilityMeasure_map_iff m.aemeasurable).2 inferInstance)⟩
 
 def physicalDataLaw (hg : 0 ≤ Γ) (hb : 0 < β) (w : Fin m → Fin d) (l n : ℕ) :
     ProbabilityMeasure (BatchData l d) :=

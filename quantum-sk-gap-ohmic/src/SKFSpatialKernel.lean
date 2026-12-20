@@ -20,7 +20,8 @@ def spatialLaw (F : ℝ → ℝ) (d s x : ℝ) :=
 
 theorem spatial_prob (h : controlledLog C F) (d s x : ℝ) : IsProbabilityMeasure (spatialLaw F d s x) := by
   have := heat_draw_prob h d s x
-  exact Measure.isProbabilityMeasure_map (by fun_prop : AEMeasurable (fun z : ℝ => x+s*z) _)
+  unfold spatialLaw
+  exact inferInstance
 
 theorem spatial_integral (g : Measurable G) (F : ℝ → ℝ) (d s x : ℝ) :
     (∫ y, G y ∂spatialLaw F d s x) = transportCell F d s G x :=
@@ -48,7 +49,7 @@ theorem advance_facts (h : controlledLog C F) (p : 0 ≤ d) (s : ℝ)
   have : IsMarkovKernel K := ⟨spatial_prob h d s⟩
   have e : advance F d s μ = (μ.compProd K).map Prod.snd := (Measure.snd_compProd μ K).symm
   rw [e]
-  refine ⟨Measure.isProbabilityMeasure_map measurable_snd.aemeasurable,fun G g => ?_⟩
+  refine ⟨((Measure.isProbabilityMeasure_map_iff measurable_snd.aemeasurable).2 inferInstance),fun G g => ?_⟩
   have i : Integrable (fun z : ℝ × ℝ => G z.2) (μ.compProd K) := by
     obtain ⟨m,b,v⟩ := g
     exact tame_int ⟨m.comp measurable_snd,b,fun _ => v _⟩

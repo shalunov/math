@@ -1,6 +1,11 @@
-import SKRealSpectralHeat
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import SKRealSpectralHeat
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter MeasureTheory

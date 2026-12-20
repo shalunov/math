@@ -1,4 +1,9 @@
-import SKR102OriginalCanonicalClockJoined
+module
+
+public import SKR102OriginalCanonicalClockJoined
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Topology MeasureTheory Marked

@@ -1,4 +1,9 @@
-import SKClonePrimalMarkedSampledCap
+module
+
+public import SKClonePrimalMarkedSampledCap
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral ProbabilityTheory

@@ -1,4 +1,5 @@
 module
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import SKCloneBridgeDominatedEndpointLimit
 public import SKGaussLaplaceSlope
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence

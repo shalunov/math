@@ -1,5 +1,10 @@
-import SKFockNormalizedEndpointGaussian
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import SKFockNormalizedEndpointGaussian
+public import Mathlib.MeasureTheory.Integral.Pi
+
+@[expose] public section
+
 
 noncomputable section
 

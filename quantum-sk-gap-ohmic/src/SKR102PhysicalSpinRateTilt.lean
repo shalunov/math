@@ -1,5 +1,10 @@
-import SKR102PhysicalMarkedRateTrace
-import SKSlabOriginal
+module
+
+public import SKR102PhysicalMarkedRateTrace
+public import SKSlabOriginal
+
+@[expose] public section
+
 
 noncomputable section
 open Micro SK.Next17 SK.PhysicalRenewal.Mehl
@@ -31,8 +36,9 @@ theorem r102_exact_physical_rate_tilt (d a b : Frame17 n m) (D A B : Index n m�
     (eq_of_graph a A Γ hA) (eq_of_graph b B (Γ*Real.cosh θ) hB) lo hb ta tb
   have he : insert n m (Γ*Real.cosh θ) - insert n m Γ = insert n m (Γ*(Real.cosh θ-1)) := by
     unfold insert r102OriginalTransverseInsertion
-    rw [←sub_smul]
-    congr 1
+    ext u p
+    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
+      lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     ring
   have hp : 0≤Γ*(Real.cosh θ-1) := mul_nonneg hg (sub_nonneg.mpr (Real.one_le_cosh θ))
   have bnd : ‖insert n m (Γ*Real.cosh θ) - insert n m Γ‖ ≤ n*(Γ*(Real.cosh θ-1)) := by

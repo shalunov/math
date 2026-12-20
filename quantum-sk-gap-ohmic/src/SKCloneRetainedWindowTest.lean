@@ -74,7 +74,7 @@ theorem clone_window_test_actual_integral {n : ℕ} {Γ β a : ℝ} (K : Kern) (
   let G := cloneWindowRetainedTest A k F hF M hM
   let H (p : R→History n) := F (fun j=>clonePanelSmooth (E j) p)
   have hf : Tame H := by
-    refine ⟨hF.measurable.comp (measurable_pi_lambda _ (fun j=>clonePanelSmooth_meas (n:=n) (E j))),M,?_⟩
+    refine ⟨hF.measurable.comp (Measurable.of_eval (fun j=>clonePanelSmooth_meas (n:=n) (E j))),M,?_⟩
     intro p
     apply hM
     intro j
@@ -100,11 +100,11 @@ theorem clone_window_test_actual_integral {n : ℕ} {Γ β a : ℝ} (K : Kern) (
   rw [integral_map (clone_retained_actual_meas β i).aemeasurable
     G.continuous.measurable.aestronglyMeasurable,hpre,
     clone_integral_markov_comp (disorder n) κ (pair_tame (f:=H) hf
-      (measurable_pi_lambda _ (fun j=>measurable_pi_apply (r j))))]
+      (Measurable.of_eval (fun j=>measurable_pi_apply (r j))))]
   apply integral_congr_ae
   filter_upwards with g
   change (∫ p,H (fun s=>p (r s)) ∂cloneOriginalInfinite Γ β a K g) = _
-  rw [← integral_map (measurable_pi_lambda _ (fun j=>measurable_pi_apply (r j))).aemeasurable
+  rw [← integral_map (Measurable.of_eval (fun j=>measurable_pi_apply (r j))).aemeasurable
     hf.1.aestronglyMeasurable,clone_actual_finite_replica_map hΓ hβ a K r g]
 
 end SK

@@ -1,5 +1,10 @@
-import SKArticleLeftRightPinClosure
-import SKR102OriginalGenericPeriodicOutput
+module
+
+public import SKArticleLeftRightPinClosure
+public import SKR102OriginalGenericPeriodicOutput
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Marked Set SKCold.Winding

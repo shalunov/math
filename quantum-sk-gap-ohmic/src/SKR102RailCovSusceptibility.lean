@@ -28,7 +28,7 @@ theorem r102_ring_cov_schur (hg : 0≤Γ) (hb : 0<β) (K : Kern) (f : ClockVecto
     (∫ z,r102AbsRailPair f z*r102RingCov Γ β K z ∂clock2) ≤ d*‖f‖^2 := by
   let C := r102RingCov Γ β K
   let u (x : ℝ) := f x^2
-  have hu : Integrable u clock := (memLp_two_iff_integrable_sq (Lp.memLp f).1).mp (Lp.memLp f)
+  have hu : Integrable u clock := (memLp_two_iff_integrable_sq (Lp.memLp f).aestronglyMeasurable).mp (Lp.memLp f)
   have hd : Measurable C := r102_ring_cov_meas hg hb K
   have hfm : Measurable (fun x=>f x) := (Lp.stronglyMeasurable f).measurable
   have hup : Measurable u := hfm.pow_const 2

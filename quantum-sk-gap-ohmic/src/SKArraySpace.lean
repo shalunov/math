@@ -40,14 +40,14 @@ theorem first_panel_cont (m : ℕ) : Continuous (firstPanel m) :=
 
 theorem overlap_panel_meas (β : ℝ) (m n : ℕ) :
     Measurable (overlapPanel (n:=n) (m:=m) β) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro z
   have t : Measurable (fun x : Fin m → History n => (x z.1,x z.2)) := by fun_prop
   exact ((static_tame β n).1.comp t).subtype_mk
 
 theorem overlap_tape_meas (β : ℝ) (m n : ℕ) :
     Measurable (overlapTape (n:=n) (m:=m) β) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro z
   unfold overlapTape
   split

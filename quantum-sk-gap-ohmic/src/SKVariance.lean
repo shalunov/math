@@ -19,7 +19,7 @@ theorem twins_second (e : Bond n) :
     Integrable (fun x : Twins n => x.1 e ^ 2 + x.2 e ^ 2) (twins n) ∧
     (∫ x, x.1 e ^ 2 + x.2 e ^ 2 ∂twins n) = 2 := by
   have i : Integrable (fun g => g e ^ 2) (disorder n) :=
-    (memLp_two_iff_integrable_sq (ltwo e).1).mp (ltwo e)
+    (memLp_two_iff_integrable_sq (ltwo e).aestronglyMeasurable).mp (ltwo e)
   have a : (∫ g, g e ^ 2 ∂disorder n) = 1 := by simp only [sq,orthogonal,if_true]
   refine ⟨(i.comp_fst _).add (i.comp_snd _),?_⟩
   rw [integral_add (i.comp_fst _) (i.comp_snd _),integral_fun_fst (fun g : Sample n => g e ^ 2),
@@ -61,7 +61,7 @@ theorem variance_sum (h : MemLp f 2 (disorder n)) (b : EdgeBound f L) (S : Finse
 theorem independent_variance (h : MemLp f 2 (disorder n)) (b : EdgeBound f L) :
     (∫ g, (f g - ∫ x, f x ∂disorder n)^2 ∂disorder n) ≤ n^2 * (2*L^2) := by
   have a : covHybrid f ∅ = ∫ x, f x^2 ∂disorder n := by
-    have i := (memLp_two_iff_integrable_sq h.1).mp h
+    have i := (memLp_two_iff_integrable_sq h.aestronglyMeasurable).mp h
     have e (x : Twins n) : hybrid f ∅ x = (f x.1)^2 := by
       change f x.1 * f (switchAt ∅ x) = _
       rw [show switchAt ∅ x = x.1 by ext;simp [switchAt],sq]
@@ -75,7 +75,7 @@ theorem independent_variance (h : MemLp f 2 (disorder n)) (b : EdgeBound f L) :
   have p := variance_sum h b Finset.univ
   rw [a,d,card_univ,Fintype.card_prod,Fintype.card_fin,Nat.cast_mul,← sq] at p
   have i := h.integrable (by norm_num)
-  have j := (memLp_two_iff_integrable_sq h.1).mp h
+  have j := (memLp_two_iff_integrable_sq h.aestronglyMeasurable).mp h
   simp_rw [sub_sq]
   erw [integral_add (j.sub ((i.const_mul 2).mul_const _)) (integrable_const _),
     integral_sub j ((i.const_mul 2).mul_const _),integral_mul_const,integral_const_mul,

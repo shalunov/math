@@ -1,5 +1,10 @@
-import SKR102SmallPositiveGenericProbeFamily
-import SKR102ExactPeriodicOscillatorPSD
+module
+
+public import SKR102SmallPositiveGenericProbeFamily
+public import SKR102ExactPeriodicOscillatorPSD
+
+@[expose] public section
+
 
 noncomputable section
 open Filter MeasureTheory Set Micro WardSpectral

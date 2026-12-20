@@ -33,7 +33,7 @@ abbrev tableLaw (ρ : ProbabilityMeasure CloneRetained) : Kernel FullBlocks Test
 theorem table_exact (ρ : ProbabilityMeasure CloneRetained) :
     ρ.toMeasure.map Prod.fst ⊗ₘ tableLaw ρ = ρ.toMeasure := by
   unfold tableLaw
-  rw [compProd_map_condDistrib measurable_snd.aemeasurable]
+  rw [compProd_map_condDistrib measurable_fst.aemeasurable measurable_snd.aemeasurable]
   exact Measure.map_id
 
 def restoredMean (ρ : ProbabilityMeasure CloneRetained) (x : CloneRetained) (k : CloneMomentKey) :=

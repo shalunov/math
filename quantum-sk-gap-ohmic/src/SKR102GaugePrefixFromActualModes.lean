@@ -1,4 +1,9 @@
-import SKR102GaugeExactFinitePrefixBound
+module
+
+public import SKR102GaugeExactFinitePrefixBound
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Matrix

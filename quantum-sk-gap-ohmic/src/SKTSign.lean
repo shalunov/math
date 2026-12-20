@@ -62,7 +62,7 @@ theorem exchange_law (Γ β : ℝ) (n : ℕ) :
     MeasurePreserving exchangePath (freeLoops n Γ β) (freeLoops n Γ β) := by
   refine ⟨exchange_meas _,?_⟩
   unfold freeLoops gibbsLoops
-  rw [Measure.map_smul]
+  rw [Measure.map_smul _ (exchange_meas n).aemeasurable]
   congr 1
   ext S h
   rw [Measure.map_apply (exchange_meas _) h]

@@ -157,7 +157,7 @@ variable {Γ : ℝ} {K : ℝ → ℝ} (g : Grid) (h : Sizes Γ K)
 theorem reachBath (l m : ℕ) (d : ℝ) (x : Set ℝ) :
     reachX (bathStage g h l m) d x ≤
       ENNReal.ofReal (markedCost l m) * (reachHom d (fullBag g h (l-1+m))).μ x := by
-  rw [reachX,bathStage,scaleRoute,Measure.map_smul,Measure.smul_apply,smul_eq_mul]
+  rw [reachX,bathStage,scaleRoute,Measure.map_smul _ measurable_snd.aemeasurable,Measure.smul_apply,smul_eq_mul]
   apply (mul_le_mul_right (reachCross g h l m d x) _).trans
   rw [← mul_assoc,← ENNReal.ofReal_mul (countPos _ _)]
   exact le_of_eq (congrArg (fun v => ENNReal.ofReal v * _) (show countX4 l m *
@@ -191,11 +191,11 @@ theorem reachGrade (q : ℕ) (d : ℝ) :
   have p := quotaPos q
   have v : reachX (freeStage g h q) d x ≤
       ENNReal.ofReal (quotaX q) * (reachHom d (chainBag g h q)).μ x := by
-    rw [reachX,freeStage,scaleRoute,Measure.map_smul,Measure.smul_apply,smul_eq_mul]
+    rw [reachX,freeStage,scaleRoute,Measure.map_smul _ measurable_snd.aemeasurable,Measure.smul_apply,smul_eq_mul]
     exact mul_le_mul_left (ENNReal.ofReal_le_ofReal u) _
   have w := add_le_add v (reachGroup g h q d x)
   rw [← mul_add,← Measure.add_apply (μ₁:=(reachHom d (chainBag g h q)).μ),uniformWalk] at w
-  rw [reachX,gradeX,scaleRoute,Measure.map_smul,Measure.smul_apply,smul_eq_mul,rawStage,addRoute,
+  rw [reachX,gradeX,scaleRoute,Measure.map_smul _ measurable_snd.aemeasurable,Measure.smul_apply,smul_eq_mul,rawStage,addRoute,
     Measure.map_add _ _ measurable_snd,Measure.add_apply]
   apply (mul_le_mul_right w (ENNReal.ofReal (1/quotaX q))).trans
   rw [← mul_assoc,← ENNReal.ofReal_mul (by positivity),one_div,inv_mul_cancel₀ p.ne',
@@ -388,7 +388,7 @@ theorem freePeakBound :
     rw [Nat.add_sub_of_le v] at o
     exact coverAtom p o a b
   apply (sum_le_sum z).trans
-  rw [centreX,freeStage,scaleRoute,Measure.map_smul,Measure.smul_apply,smul_eq_mul,
+  rw [centreX,freeStage,scaleRoute,Measure.map_smul _ measurable_fst.aemeasurable,Measure.smul_apply,smul_eq_mul,
     sum_const,card_range,nsmul_eq_mul,ENNReal.ofReal_add (by positivity) (by positivity),
     ENNReal.ofReal_natCast,ENNReal.ofReal_one,Nat.cast_add,Nat.cast_one]
   exact le_rfl
@@ -410,7 +410,7 @@ theorem bathPeakBound (f : ratioX p < 1) :
       ∑ k ∈ Finset.Ico 1 (q+1), ENNReal.ofReal (2*((q:ℝ)+1)^2) *
         (∑ r ∈ range k, ∑ s ∈ Finset.Ico k (q+1),
           ENNReal.ofReal (4*((m:ℝ)+1)) * passage p g h q r s m (p.x b-p.x a)) := by
-    rw [bathStage,centreX,scaleRoute,Measure.map_smul,Measure.smul_apply,smul_eq_mul,
+    rw [bathStage,centreX,scaleRoute,Measure.map_smul _ measurable_fst.aemeasurable,Measure.smul_apply,smul_eq_mul,
       countX4,ENNReal.ofReal_mul (by positivity),mul_assoc]
     change _ * (_ * centreX _ _ _) = _
     rw [crossValue]

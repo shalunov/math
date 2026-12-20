@@ -1,5 +1,10 @@
-import SKFockCoupling
-import SKFockFiniteCoherent
+module
+
+public import SKFockCoupling
+public import SKFockFiniteCoherent
+
+@[expose] public section
+
 
 noncomputable section
 open scoped ENNReal lp

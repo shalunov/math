@@ -1,5 +1,7 @@
 # Quantum SK gap-Ohmic dichotomy: historical Lean source snapshot
 
+This note describes the [immutable Lean 4.33.1 snapshot](https://github.com/shalunov/math/tree/4ae97de0c43d47eaa4afa181d03192607da9b011/quantum-sk-gap-ohmic), not the current Lean 4.35.0 source. For the current build, see [Lean verification in the README](README.md#lean-verification). The historical source tables below describe that immutable commit.
+
 This is a source-only record of the original Lean 4.33.1 proof project, for archival reference. It is not a verified build from source, a Palomar submission, or the later toolchain port. It contains no compiled artifacts or private manuscript material.
 
 The main theorem is `SK.gap_ohmic_dichotomy` in `src/SKOriginalArticle21.lean`. It binds the concrete original telegraph prior, establishes that the threshold lies strictly between one and two, and gives the original-model hard local gap above the threshold and Ohmic behavior at it. The conclusion immediately below the threshold concerns existing cold accumulations of the specified strong-support phases; it is not a claim that all low-field phases exist or are unique.
@@ -18,4 +20,4 @@ The snapshot retains the original module headers, including 268 legacy headers, 
 - `SOURCE-ALLOWED-PATHS.tsv`: relative source paths and their SHA-256 hashes.
 - `MATHLIB-DIRECT-ROOTS.txt`: explicit imported modules from the separate pinned Mathlib foundation.
 - `VERIFICATION-HISTORY.json`: sanitized historical build and independent kernel-replay facts; not a receipt for an archive-only build.
-- `SHA256SUMS`: hashes of all payload files. From the project directory, `sha256sum --check SHA256SUMS` verifies the archive contents without invoking Lean.
+- `SHA256SUMS`: from the project directory at the historical commit, `sha256sum --check SHA256SUMS` verifies the archived payload without invoking Lean. On current `main`, the regenerated `SHA256SUMS` checks the current payload.

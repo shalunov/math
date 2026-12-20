@@ -1,5 +1,10 @@
-import SKTraceSplitHS
-import SKMehlerTraceCalendar
+module
+
+public import SKTraceSplitHS
+public import SKMehlerTraceCalendar
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset

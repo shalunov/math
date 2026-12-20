@@ -55,7 +55,7 @@ theorem restrict_before (hg : 0 ≤ Γ) (hb : 0 < β) (n : ℕ) (r : Fin d ↪ F
   have := free_prob hg hb n
   have : IsProbabilityMeasure (deletedGibbs Γ β J) := reweight_prob _ (bath_action_tame β J)
   have h : Measurable (clone_original_full_overlap_panel (n:=n) (R:=Fin d) β) :=
-    measurable_pi_lambda _ fun _ => clone_panel_full_meas ..
+    Measurable.of_eval fun _ => clone_panel_full_meas ..
   rw [← restrict_samples (deletedGibbs Γ β J) r,integral_map
     (f:=fun p => F (clone_original_full_overlap_panel β p))
     (show Measurable (fun x : Fin m → History n => fun i => x (r i)) by fun_prop).aemeasurable
@@ -65,7 +65,7 @@ theorem restrict_before (hg : 0 ≤ Γ) (hb : 0 < β) (n : ℕ) (r : Fin d ↪ F
 theorem joint_project (p : deletedConvergence hg hb M φ Λ) (r : Fin d ↪ Fin m) :
     (Λ m).toMeasure.map (restrictPanel r) = (Λ d).toMeasure := by
   have a := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ (p.2 m) (restrict_cont r)
-  have e (n : ℕ) : (beforeLaw hg hb n m).map (restrict_cont r).measurable.aemeasurable =
+  have e (n : ℕ) : (beforeLaw hg hb n m).map (restrictPanel r) =
       beforeLaw hg hb n d := Subtype.ext (restrict_before hg hb n r)
   simp_rw [e] at a
   exact congrArg ProbabilityMeasure.toMeasure (tendsto_nhds_unique a (p.2 d))
@@ -138,13 +138,13 @@ variable {M : ℕ → ℕ} {η : ProbabilityMeasure (R102RetainedGrid β)}
 variable {φ : ℕ → ℕ} {Λ : JointPanels}
 
 def paddedJoint (Λ : JointPanels) (n : ℕ) : ProbabilityMeasure FullBlocks :=
-  (Λ n).map (pad_continuous n).measurable.aemeasurable
+  (Λ n).map (padBlock (n := n))
 
 def realizesPanels (τ : ProbabilityMeasure FullBlocks) (Λ : JointPanels) :=
   ∀ {d : ℕ} (r : Fin d ↪ ℕ), τ.toMeasure.map (panelRead r) = (Λ d).toMeasure
 
 theorem pad_stabilizes (p : deletedConvergence hg hb M φ Λ) (r : Fin d ↪ ℕ) :
-    ∀ᶠ k in atTop, (paddedJoint Λ k).map (panel_continuous r).measurable.aemeasurable = Λ d := by
+    ∀ᶠ k in atTop, (paddedJoint Λ k).map (panelRead r) = Λ d := by
   filter_upwards [eventually_gt_atTop (Finset.univ.sup r)] with k h
   have u (j : Fin d) : r j < k := lt_of_le_of_lt (Finset.le_sup (f:=r) (Finset.mem_univ j)) h
   let f : Fin d ↪ Fin k := ⟨fun j => ⟨r j,u j⟩,fun _ _ e => r.injective (congrArg Fin.val e)⟩
@@ -161,8 +161,8 @@ theorem pad_coord_tight (p : deletedConvergence hg hb M φ Λ) (a : ℕ × ℕ) 
     IsTightMeasureSet (Set.range (fun n => (paddedJoint Λ n).toMeasure.map (fun x => x a))) := by
   let d := a.1+a.2+1
   let i : Fin d × Fin d := (⟨a.1,by unfold d;omega⟩,⟨a.2,by unfold d;omega⟩)
-  let f := fun n => (paddedJoint Λ n).map (measurable_pi_apply a).aemeasurable
-  have t : Tendsto f atTop (𝓝 ((Λ d).map (measurable_pi_apply i).aemeasurable)) := by
+  let f := fun n => (paddedJoint Λ n).map (fun x => x a)
+  have t : Tendsto f atTop (𝓝 ((Λ d).map (fun x => x i))) := by
     apply tendsto_const_nhds.congr'
     filter_upwards [pad_stabilizes p (initialPins d)] with n e
     rw [← e]

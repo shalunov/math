@@ -1,6 +1,11 @@
-import SKArticleLeftStrongGeometry
-import SKArticleLeftStrongScalar
-import SKArticleLeftStrongPrice
+module
+
+public import SKArticleLeftStrongGeometry
+public import SKArticleLeftStrongScalar
+public import SKArticleLeftStrongPrice
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Topology ProbabilityTheory Marked SKCold.Winding

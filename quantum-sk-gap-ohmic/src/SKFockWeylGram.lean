@@ -1,4 +1,9 @@
-import SKFiniteDrivenFockMehler
+module
+
+public import SKFiniteDrivenFockMehler
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Finset
@@ -44,7 +49,7 @@ theorem weylCoherent_gram (θ z w : J→ℝ) :
   congr 1
   ring
 
-private theorem weylCoherent_dense (θ : J→ℝ) :
+theorem weylCoherent_dense (θ : J→ℝ) :
     Dense ((Submodule.span ℝ (range (weylCoherent θ))) : Set (FiniteBathFock J)) := by
   let K : Submodule ℝ (FiniteBathFock J) := Submodule.span ℝ (range (weylCoherent θ))
   let L : Submodule ℝ (FiniteBathFock J) := Submodule.span ℝ (range finiteFockCoherent)

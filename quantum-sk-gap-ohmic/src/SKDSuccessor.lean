@@ -60,14 +60,14 @@ def reachedTape (T : Type) (hb : 0 < β) (Y : P → GramPoint → ℝ) (r : Reac
 theorem reached_meas (T : Type) [MeasurableSpace T] (hb : 0 < β)
     (h : Measurable (Function.uncurry Y)) : Measurable (reachedTape T hb Y) :=
   ((gram_continuous_blocks hb).measurable.comp measurable_snd).prodMk
-    (measurable_pi_lambda _ fun i => h.comp (show Measurable
+    (Measurable.of_eval fun i => h.comp (show Measurable
       (fun r : Reach T P => (r.1.2,r.2 i)) by fun_prop))
 
 def successorLaw (hg : 0 ≤ Γ) (hb : 0 < β) (ξ : Measure T) [IsProbabilityMeasure ξ]
     (μ : Measure P) [IsProbabilityMeasure μ] (κ : Kernel T GramPoint) [IsMarkovKernel κ]
     (h : Measurable (Function.uncurry Y)) : ProbabilityMeasure BiasTape :=
   ⟨(successorMeasure hg hb ξ μ κ h).map (reachedTape T hb Y),
-   Measure.isProbabilityMeasure_map (reached_meas T hb h).aemeasurable⟩
+   ((Measure.isProbabilityMeasure_map_iff (reached_meas T hb h).aemeasurable).2 inferInstance)⟩
 
 omit [IsProbabilityMeasure ξ] in
 theorem normalized_successor (hg : 0 ≤ Γ) (h : Measurable (Function.uncurry Y))

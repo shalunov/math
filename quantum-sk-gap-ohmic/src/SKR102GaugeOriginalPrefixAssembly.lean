@@ -1,6 +1,11 @@
-import SKR102GaugePhysicalModes
-import SKR102GaugePhysicalPrefixFrames
-import SKR102GaugePrefixFromActualModes
+module
+
+public import SKR102GaugePhysicalModes
+public import SKR102GaugePhysicalPrefixFrames
+public import SKR102GaugePrefixFromActualModes
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Set Submodule

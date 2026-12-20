@@ -1,4 +1,9 @@
-import SKVolterraIteration
+module
+
+public import SKVolterraIteration
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Finset

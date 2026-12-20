@@ -15,7 +15,7 @@ def refreshPower (k : ℕ) (z : PowerDraw n × TensorSample n (k+1)) : PowerDraw
 theorem refresh_power_law (n k : ℕ) :
     MeasurePreserving (refreshPower (n:=n) k) ((powerLaw n).prod (tensorLaw n (k+1))) (powerLaw n) := by
   have m : Measurable (refreshPower (n:=n) k) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     by_cases y : i = k
     · subst i;simp [refreshPower];exact measurable_snd

@@ -92,7 +92,7 @@ theorem rounded_hierarchy (hg : 0 ≤ Γ) (hb : 0 < β) (s : SelectedArray Γ β
     (k : ℕ) {ξ : Measure (Edges m)} (h : Hierarchy (overlapMarginal ρ) m ξ) :
     Hierarchy ((overlapMarginal ρ).map (rounded k)) m (ξ.map (coarse k)) := by
   rw [hierarchy_unique h (selected_hierarchy hg hb s m)]
-  refine ⟨Measure.isProbabilityMeasure_map (coarse_meas k m).aemeasurable,fun u => ?_⟩
+  refine ⟨((Measure.isProbabilityMeasure_map_iff (coarse_meas k m).aemeasurable).2 inferInstance),fun u => ?_⟩
   rw [measureReal_def,Measure.map_apply (coarse_meas k m) isClosed_Ici.measurableSet,jointOverlaps,
     Measure.map_apply (show Measurable (fun x => edgeOf m (firstPanel m x)) from
       ((edge_cont m).comp (first_panel_cont m)).measurable)

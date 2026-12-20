@@ -1,5 +1,10 @@
-import SKOriginalSpinWeyl
-import SKOriginalFockCoherentMatrix
+module
+
+public import SKOriginalSpinWeyl
+public import SKOriginalFockCoherentMatrix
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset

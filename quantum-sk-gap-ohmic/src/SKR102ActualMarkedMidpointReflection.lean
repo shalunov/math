@@ -1,4 +1,9 @@
-import SKR102MidpointOscillatorAction
+module
+
+public import SKR102MidpointOscillatorAction
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Topology MeasureTheory ProbabilityTheory Micro WardSpectral

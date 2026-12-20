@@ -1,5 +1,10 @@
-import SKMehlerCoherentGram
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import SKMehlerCoherentGram
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory

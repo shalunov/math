@@ -71,7 +71,7 @@ theorem clone_mixed_powers_modulus {ι : Type*} [Fintype ι]
   have hprod (J : Finset ι) (a : ι→ℝ) (ha : ∀ i,|a i|≤1) :
       |∏ i∈J,a i^k i|≤1 := by
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>by
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>by
       rw [abs_pow]
       exact pow_le_one₀ (abs_nonneg _) (ha i))
   have hmain (J : Finset ι) :

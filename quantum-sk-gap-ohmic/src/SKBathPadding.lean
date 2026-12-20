@@ -49,7 +49,7 @@ theorem marked_bath_event (hg : 0 ≤ Γ) (hb : 0 < β) (X : Kern) (V : History 
     rw [bath_offset hg hb X g]
   rw [e,Measure.real,Measure.real,← original_law]
   exact ENNReal.toReal_mono (measure_ne_top _ _)
-    (Measure.le_map_apply (measurable_pi_lambda _ coupling_meas).aemeasurable _)
+    (Measure.le_map_apply (Measurable.of_eval coupling_meas).aemeasurable _)
 
 -- REPORTS
 end SK

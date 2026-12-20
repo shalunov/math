@@ -1,5 +1,10 @@
-import SKMehlerHermiteGenerating
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import SKMehlerHermiteGenerating
+public import Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory

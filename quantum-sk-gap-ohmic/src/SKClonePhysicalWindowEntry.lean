@@ -38,7 +38,7 @@ def cloneHilbertWindowEntry {R : Type*} (r₁ r₂ : R) {β a b c e t s : ℝ}
   κ := (cloneWindowMeasure A).map (cloneWindowScale β)
   κ_probability := by
     have := cloneWindowMeasure_probability hm
-    exact Measure.isProbabilityMeasure_map (cloneWindowScale_meas β).aemeasurable
+    exact ((Measure.isProbabilityMeasure_map_iff (cloneWindowScale_meas β).aemeasurable).2 inferInstance)
   κ_support := by
     have hMeas : MeasurableSet {x : ℝ×ℝ|x.1∈Icc a b ∧ x.2∈Icc c e} := by
       change MeasurableSet (Prod.fst ⁻¹' Icc a b ∩ Prod.snd ⁻¹' Icc c e)

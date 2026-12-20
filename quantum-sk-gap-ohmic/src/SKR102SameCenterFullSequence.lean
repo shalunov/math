@@ -1,4 +1,9 @@
-import SKR102DensePresentGenericFamily
+module
+
+public import SKR102DensePresentGenericFamily
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral

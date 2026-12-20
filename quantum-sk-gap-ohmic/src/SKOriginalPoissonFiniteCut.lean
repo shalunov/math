@@ -1,7 +1,12 @@
-import SKOriginalExactCircleMatching
-import DLRPrior
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import SKOriginalExactCircleMatching
+public import DLRPrior
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
+
 
 -- SOURCE SEGMENT SKExactSingleCutPoissonParity
 
@@ -224,7 +229,7 @@ theorem absoluteCalendarGaps_pos (n : ℕ) {β : ℝ} (hβ : 0<β)
     · simpa only [absoluteCalendarGaps,Fin.snoc_last] using sub_pos.mpr hL.2
     · simpa only [absoluteCalendarGaps,Fin.snoc_castSucc] using hn hL.1 hP j
 
-private def finiteGapPrefix {n : ℕ} (d : Fin (n+1)→ℝ) (m : ℕ) : ℝ :=
+def finiteGapPrefix {n : ℕ} (d : Fin (n+1)→ℝ) (m : ℕ) : ℝ :=
   ∑ k∈range m,if h : k<n+1 then d ⟨k,h⟩ else 0
 
 theorem ringCellStart_prefix {n : ℕ} (d : Fin (n+1)→ℝ) (i : Fin (n+1)) :
@@ -335,7 +340,7 @@ theorem joinedPhysicalCutClock_preserves_restricted (p q : ℕ) {β τ : ℝ}
   let sh (y : Fin q→ℝ) := fun i=>y i+τ
   let un (y : Fin q→ℝ) := fun i=>y i-τ
   let U := un ⁻¹' T
-  have hu : Measurable un := measurable_pi_lambda _ (fun i=>(measurable_pi_apply i).sub measurable_const)
+  have hu : Measurable un := Measurable.of_eval (fun i=>(measurable_pi_apply i).sub measurable_const)
   have hmU : MeasurableSet U := hu (strictAbsoluteCalendar_measurable q (β-τ))
   have hsh : MeasurePreserving sh (volume : Measure (Fin q→ℝ)) volume := by
     change MeasurePreserving (fun y : Fin q→ℝ => y+(fun _=>τ)) volume volume

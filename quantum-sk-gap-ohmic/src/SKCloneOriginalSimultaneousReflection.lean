@@ -22,7 +22,7 @@ def cloneRetainedReflectVals (β : ℝ) (u : I→ℝ) (r₀ : R ↪ ℕ) (r : I�
 set_option linter.unusedSectionVars false in
 theorem clone_retained_reflect_vals_meas (β : ℝ) (u : I→ℝ) (r₀ : R ↪ ℕ) (r : I→R) :
     Measurable (cloneRetainedReflectVals β u r₀ r) :=
-  measurable_pi_lambda _ fun j=>
+  Measurable.of_eval fun j=>
     (clone_retained_physical_pin_meas _ _ _).comp
       ((continuous_apply (cloneReflectLabels r₀ r j)).comp
         (continuous_fst : Continuous (Prod.fst : CloneRetained→_))).measurable

@@ -1,8 +1,13 @@
-import SKMarkedSupport
-import SKReplicaCost
-import SKStaticCoordinate
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.MeasureTheory.Measure.Support
+module
+
+public import SKMarkedSupport
+public import SKReplicaCost
+public import SKStaticCoordinate
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.MeasureTheory.Measure.Support
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set ProbabilityTheory

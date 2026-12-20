@@ -1,4 +1,9 @@
-import SKOriginalSpinSlices
+module
+
+public import SKOriginalSpinSlices
+
+@[expose] public section
+
 
 noncomputable section
 open scoped InnerProductSpace lp

@@ -1,4 +1,9 @@
-import SKR102PhysicalMarkedGaugeDomain
+module
+
+public import SKR102PhysicalMarkedGaugeDomain
+
+@[expose] public section
+
 
 noncomputable section
 open Micro

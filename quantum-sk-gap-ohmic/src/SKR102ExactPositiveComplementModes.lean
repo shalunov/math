@@ -1,4 +1,9 @@
-import SKR102OriginalGenericSelectionFromPartition
+module
+
+public import SKR102OriginalGenericSelectionFromPartition
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Finset Micro WardSpectral

@@ -24,7 +24,7 @@ theorem clone_canonical_lag_cont {Γ β : ℝ} (hΓ : 0≤Γ) (hβ : 0<β) (D : 
 theorem clone_canonical_lag_meas {Γ β : ℝ} (hβ : 0<β) (t : ℝ) :
     Measurable (fun D : Kern=>cloneCanonicalLag Γ hβ D t) := by
   have hG : Measurable (cloneCanonicalGrid (β:=β)) :=
-    measurable_pi_lambda _ (fun j=>(clone_retained_physical_pin_meas β j.1.val j.2.val).subtype_mk)
+    Measurable.of_eval (fun j=>(clone_retained_physical_pin_meas β j.1.val j.2.val).subtype_mk)
   exact (profile_meas Γ hβ t).comp hG
 
 theorem clone_profile_from_tick_samples {Γ β : ℝ} (hΓ : 0≤Γ) (hβ : 0<β)

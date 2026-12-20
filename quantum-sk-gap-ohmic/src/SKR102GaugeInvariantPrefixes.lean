@@ -1,5 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import SKTraceSplitHS
+module
+
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import SKTraceSplitHS
+
+@[expose] public section
+
 
 noncomputable section
 open scoped InnerProductSpace ENNReal

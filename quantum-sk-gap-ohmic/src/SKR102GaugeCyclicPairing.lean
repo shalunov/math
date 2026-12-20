@@ -1,5 +1,10 @@
-import SKR102GaugeInvariantPrefixes
-import SKOriginalMarkedSpinPath
+module
+
+public import SKR102GaugeInvariantPrefixes
+public import SKOriginalMarkedSpinPath
+
+@[expose] public section
+
 
 noncomputable section
 open scoped InnerProductSpace ENNReal

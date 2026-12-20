@@ -1,8 +1,13 @@
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
+
 
 noncomputable section
 open Function MeasureTheory

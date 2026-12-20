@@ -1,5 +1,10 @@
-import SKR102OriginalGenericSelectionFromPartition
-import Mathlib.Logic.Denumerable
+module
+
+public import SKR102OriginalGenericSelectionFromPartition
+public import Mathlib.Basic.Denumerable
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral
@@ -7,12 +12,12 @@ open scoped Topology ENNReal InnerProductSpace lp Classical
 namespace SK
 open PhysicalRenewal.Mehl
 
-private def occPermuteVector {A B : Type*} (e : A≃B) (u : ℓ²(A,ℝ)) : ℓ²(B,ℝ) :=
+def occPermuteVector {A B : Type*} (e : A≃B) (u : ℓ²(A,ℝ)) : ℓ²(B,ℝ) :=
   ⟨fun b=>u (e.symm b),memℓp_gen <|
     ((memℓp_gen_iff (by norm_num : 0 < (2:ℝ≥0∞).toReal)).mp (lp.memℓp u)).comp_injective
       e.symm.injective⟩
 
-private theorem occ_permute_norm {A B : Type*} (e : A≃B) (u : ℓ²(A,ℝ)) :
+theorem occ_permute_norm {A B : Type*} (e : A≃B) (u : ℓ²(A,ℝ)) :
     ‖occPermuteVector e u‖=‖u‖ := by
   have hp : 0 < (2:ℝ≥0∞).toReal := by norm_num
   have hs : ‖occPermuteVector e u‖ ^ (2:ℝ≥0∞).toReal=‖u‖ ^ (2:ℝ≥0∞).toReal := by
@@ -20,7 +25,7 @@ private theorem occ_permute_norm {A B : Type*} (e : A≃B) (u : ℓ²(A,ℝ)) :
     exact e.symm.tsum_eq (fun a=>‖u a‖^(2:ℝ≥0∞).toReal)
   exact (Real.rpow_left_inj (norm_nonneg _) (norm_nonneg _) hp.ne').mp hs
 
-private def occPermute {A B : Type*} (e : A≃B) : ℓ²(A,ℝ) ≃ₗᵢ[ℝ] ℓ²(B,ℝ) where
+def occPermute {A B : Type*} (e : A≃B) : ℓ²(A,ℝ) ≃ₗᵢ[ℝ] ℓ²(B,ℝ) where
   toFun := occPermuteVector e
   invFun := occPermuteVector e.symm
   left_inv u := lp.ext (funext fun a=>congrArg u (e.symm_apply_apply a))
@@ -29,7 +34,7 @@ private def occPermute {A B : Type*} (e : A≃B) : ℓ²(A,ℝ) ≃ₗᵢ[ℝ] �
   map_smul' _ _ := lp.ext (funext fun _=>rfl)
   norm_map' := occ_permute_norm e
 
-private def occBasis {A B : Type*} (e : A≃B) (b : HilbertBasis A ℝ ℓ²(A,ℝ)) :
+def occBasis {A B : Type*} (e : A≃B) (b : HilbertBasis A ℝ ℓ²(A,ℝ)) :
     HilbertBasis B ℝ ℓ²(B,ℝ) :=
   HilbertBasis.ofRepr ((occPermute e).symm.trans (b.repr.trans (occPermute e)))
 

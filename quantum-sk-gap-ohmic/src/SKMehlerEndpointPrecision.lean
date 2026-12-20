@@ -1,6 +1,11 @@
-import SKMehlerCycleGaussian
-import SKPeriodicGaussianCompleteSquare
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SKMehlerCycleGaussian
+public import SKPeriodicGaussianCompleteSquare
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Finset Set
@@ -8,7 +13,7 @@ open MeasureTheory Finset Set
 namespace SK.PhysicalRenewal.Mehl
 variable {J : Type*} [Fintype J]
 
-private def edgePrecision (Ω t : ℝ) (i j : J) (x y : J→ℝ) : ℝ :=
+def edgePrecision (Ω t : ℝ) (i j : J) (x y : J→ℝ) : ℝ :=
   (Ω/Real.sinh (Ω*t))*(Real.cosh (Ω*t)*(x i*y i+x j*y j)-x i*y j-x j*y i)
 
 /-- Exact original Gaussian endpoint precision: adjacent duplications when

@@ -25,7 +25,7 @@ theorem clone_group_read_step_meas (U : ℕ→V→J→ℝ) (m : ℝ)
     {F B : (V→ℝ)→ℝ} (hF : Measurable F) (hB : Measurable B) :
     Measurable (cloneGroupReadStep U m F B) := by
   have hMove : Measurable (fun p : (V→ℝ)×(J→ℝ)=>p.1+cloneWindLinear U 0 p.2) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro v
     exact ((measurable_pi_apply v).comp measurable_fst).add
         ((light_wind (U 0 v)).1.comp measurable_snd)
@@ -119,7 +119,7 @@ theorem clone_group_read_sandwich {F G B H : (V→ℝ)→ℝ} {C D : ℝ}
       exact ⟨(neg_le_neg (le_max_right _ _)).trans (hQd u),(hRd u).trans (le_max_left _ _)⟩
     let L := fun z=>x+cloneWindLinear U 0 z
     have hm : Measurable L := by
-      apply measurable_pi_lambda
+      apply Measurable.of_eval
       intro v
       exact measurable_const.add (light_wind (U 0 v)).1
     have f := clone_group_linear_step_light U 0 hF' x
@@ -157,14 +157,14 @@ variable {J V P : Type} [Fintype J] [Fintype V] [MeasurableSpace P]
 set_option linter.unusedSectionVars false in
 private theorem clone_group_shift_meas (U : ℕ→V→J→ℝ) (x : V→ℝ) :
     Measurable (fun z=>x+cloneWindLinear U 0 z) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro v
   exact measurable_const.add (light_wind (U 0 v)).1
 
 set_option linter.unusedSectionVars false in
 theorem clone_group_joint_shift_meas (U : ℕ→V→J→ℝ) :
     Measurable (fun p : (V→ℝ)×(J→ℝ)=>p.1+cloneWindLinear U 0 p.2) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro v
   exact ((measurable_pi_apply v).comp measurable_fst).add
     ((light_wind (U 0 v)).1.comp measurable_snd)

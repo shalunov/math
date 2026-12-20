@@ -1,10 +1,15 @@
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Data.Fin.Tuple.Basic
-import SKSeparablePhysicalKernel
-import Mathlib.Logic.Equiv.Fin.Rotate
-import SKOriginalMarkedSpinPath
-import SKOriginalCalendarClosedTrace
+module
+
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Data.Fin.Tuple.Basic
+public import SKSeparablePhysicalKernel
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import SKOriginalMarkedSpinPath
+public import SKOriginalCalendarClosedTrace
+
+@[expose] public section
+
 
 -- SOURCE SEGMENT SKCalendarFiniteFubini
 
@@ -145,7 +150,7 @@ def chain (κ : ℕ→BoundedPhysicalKernel w) : ℕ→BoundedPhysicalKernel w
   | 0 => κ 0
   | n+1 => comp hw hm hL (κ (n+1)) (chain κ n)
 
-private def literalOpenVertices (z : Fin n→X) (out input : X) : Fin (n+2)→X :=
+def literalOpenVertices (z : Fin n→X) (out input : X) : Fin (n+2)→X :=
   Fin.cons input (Fin.snoc z out)
 
 /-- Finite product over the actual elapsed physical endpoint list. The
@@ -312,7 +317,7 @@ theorem physical_chain_closed_literal_cycle (κ : ℕ→BoundedPhysicalKernel w)
     rw [Finset.abs_prod]
     calc
       _ ≤ ∏ i : Fin (n+1),(κ i).bound*w (z (finRotate (n+1) i))*w (z i) :=
-        Finset.prod_le_prod (fun i _ => abs_nonneg _) (fun i _ => (κ i).dom _ _)
+        Finset.prod_le_prod₀ (fun i _ => abs_nonneg _) (fun i _ => (κ i).dom _ _)
       _ = _ := by
         simp_rw [Finset.prod_mul_distrib]
         have hp := Equiv.prod_comp (finRotate (n+1)) (fun i => w (z i))

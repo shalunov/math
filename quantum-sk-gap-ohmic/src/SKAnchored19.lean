@@ -1,5 +1,10 @@
-import SKSlabMeasure18
-import SKR102OriginalAllThreeScalarPartitions
+module
+
+public import SKSlabMeasure18
+public import SKR102OriginalAllThreeScalarPartitions
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral

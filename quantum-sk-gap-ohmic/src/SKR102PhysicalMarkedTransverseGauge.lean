@@ -1,5 +1,10 @@
-import SKR102OriginalLabeledSpinOperator
-import SKRealSpectralHeat
+module
+
+public import SKR102OriginalLabeledSpinOperator
+public import SKRealSpectralHeat
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Finset
@@ -28,16 +33,16 @@ theorem r102_film_labeled_signed_change (i : Fin n) (v x : Cube n) :
     simp [r102FilmBoolSign,Micro.flip,hj]
   · simp
 
-private def filmGaugeWeight (v : Cube n) (h : ℝ) (p : R102SpinOccupation n J) : ℝ :=
+def filmGaugeWeight (v : Cube n) (h : ℝ) (p : R102SpinOccupation n J) : ℝ :=
   Real.exp (h*r102FilmFieldSum v p.1)
 
-private def filmGaugeCap (v : Cube n) (h : ℝ) : ℝ :=
+def filmGaugeCap (v : Cube n) (h : ℝ) : ℝ :=
   ∑ x : Cube n, Real.exp (h*r102FilmFieldSum v x)
 
-private theorem film_gauge_cap_nonneg (v : Cube n) (h : ℝ) : 0≤filmGaugeCap v h :=
+theorem film_gauge_cap_nonneg (v : Cube n) (h : ℝ) : 0≤filmGaugeCap v h :=
   sum_nonneg (fun _ _=>(Real.exp_pos _).le)
 
-private theorem film_gauge_weight_bound (v : Cube n) (h : ℝ) (p : R102SpinOccupation n J) :
+theorem film_gauge_weight_bound (v : Cube n) (h : ℝ) (p : R102SpinOccupation n J) :
     |filmGaugeWeight v h p|≤filmGaugeCap v h := by
   rw [filmGaugeWeight,abs_of_pos (Real.exp_pos _),filmGaugeCap]
   exact single_le_sum (f:=fun x : Cube n=>Real.exp (h*r102FilmFieldSum v x))

@@ -29,7 +29,7 @@ def insertBonds (x : Sample n × (Fin n → ℝ)) (p : Bond (n+1)) : ℝ :=
   else 0
 
 theorem insert_bonds_meas (n : ℕ) : Measurable (insertBonds (n:=n)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro p
   unfold insertBonds
   split_ifs

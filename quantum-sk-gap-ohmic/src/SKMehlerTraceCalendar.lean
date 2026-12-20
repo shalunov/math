@@ -1,6 +1,11 @@
-import SKMehlerScalar
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import SKMehlerScalar
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Finset
@@ -77,7 +82,7 @@ theorem driven_bath_long_interval_bound {J : Type*} [Fintype J]
     (∏ j, ∫ x, drivenKernel (Ω j) t (f j) x x) ≤
       (∏ j, Real.exp (β*(f j)^2/(2*(Ω j)^2))/((Ω j)*β)) * ((n:ℝ)+1)^(Fintype.card J) := by
   rw [← Finset.card_univ, ← Finset.prod_const, ← Finset.prod_mul_distrib]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro j _
     rw [driven_diag_trace (hΩ j) ht]
     have ho := hΩ j

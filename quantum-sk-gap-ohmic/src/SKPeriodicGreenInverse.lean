@@ -1,5 +1,10 @@
-import SKMehlerEndpointPrecision
-import SKMehlerEndpointFlux
+module
+
+public import SKMehlerEndpointPrecision
+public import SKMehlerEndpointFlux
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset

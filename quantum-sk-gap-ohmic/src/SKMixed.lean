@@ -25,7 +25,7 @@ theorem deriv_meas (e : Pair n) {f : Bonds n → ℂ} (hf : Measurable f)
   refine measurable_of_tendsto_metrizable (f := fun k J =>
     (u k)⁻¹ • (f (shiftJ J e (0+u k)) - f (shiftJ J e 0))) ?_ ?_
   · have a (t : ℝ) : Measurable (fun J : Bonds n => shiftJ J e t) := by
-      apply measurable_pi_lambda
+      apply Measurable.of_eval
       intro i
       exact (measurable_pi_apply i).add measurable_const
     intro k

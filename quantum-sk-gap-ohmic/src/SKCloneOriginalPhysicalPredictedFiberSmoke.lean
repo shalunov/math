@@ -599,7 +599,7 @@ theorem clone_original_uniform_split_predictor {Γ β T : ℝ} (hΓ : 0≤Γ) (h
     refine ⟨Finset.measurable_fun_prod _ (fun i _=>(hB i).comp (measurable_pi_apply i)),1,fun p=>?_⟩
     unfold B'
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>hb i (p i))
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>hb i (p i))
   have e := clone_original_uniform_remove_final_cells hΓ hβ d k b a ha hT X hB' α
   change cloneGroupBackward (F T) (b+2) U w=cloneGroupBackward (F q) b U w ∧
     cloneGroupRead (F T) (Z T) (b+2) U w=cloneGroupRead (F q) (Z q) b U w at e
@@ -684,7 +684,7 @@ theorem clone_original_per_copy_word (β : ℝ) (word : I→Fin d) :
   · intro i p
     unfold cloneOriginalPerCopyWord
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun _ _=>mean_abs β (0:Fin 1) p)
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun _ _=>mean_abs β (0:Fin 1) p)
   · funext p
     unfold clonePhysicalTerminalMonomial cloneOriginalPerCopyWord
     exact (Finset.prod_fiberwise' (Finset.univ : Finset I) word
@@ -955,7 +955,7 @@ theorem clone_original_finite_pressure_on_mesh {Γ β T ε θ : ℝ} (hΓ : 0≤
     rw [hP.2.2]
     refine ⟨Finset.measurable_fun_prod _ (fun i _=>(hP.1 i).comp (measurable_pi_apply i)),1,fun p=>?_⟩
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>hP.2.1 i (p i))
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>hP.2.1 i (p i))
   have hZ : Tame Z := by
     refine ⟨(hB.1.stronglyMeasurable.integral_kernel (κ:=K)).measurable,1,fun y=>?_⟩
     have := IsMarkovKernel.isProbabilityMeasure (κ:=K) y
@@ -965,7 +965,7 @@ theorem clone_original_finite_pressure_on_mesh {Γ β T ε θ : ℝ} (hΓ : 0≤
     rw [Real.norm_eq_abs]
     change |clonePhysicalTerminalMonomial β word p|≤1
     rw [hP.2.2,Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>hP.2.1 i (p i))
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>hP.2.1 i (p i))
   have hSl : controlledLog |printedScalarTerminal Γ β X T 0| (printedScalarTerminal Γ β X T) := by
     refine ⟨(continuous_iff_continuousAt.mpr fun y=>
       (scalar_terminal_actual_mean hΓ hβ X T y).continuousAt).measurable,fun y=>?_⟩

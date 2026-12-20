@@ -144,7 +144,7 @@ theorem orthogonal (p q : Bond n) :
       (measurable_id.pow_const 2).aestronglyMeasurable] at h
     simpa only [if_true, sq] using h
   · have h := ((independent n).indepFun hp).integral_mul_eq_mul_integral
-      (ltwo p).1 (ltwo q).1
+      (ltwo p).aestronglyMeasurable (ltwo q).aestronglyMeasurable
     simpa only [Pi.mul_apply,mean_zero,zero_mul,if_neg hp] using h
 
 theorem linear_cov (a b : Sample n) :

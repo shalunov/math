@@ -1,4 +1,9 @@
-import SKR102ActualMarkedFinitePanel
+module
+
+public import SKR102ActualMarkedFinitePanel
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Finset Set ProbabilityTheory
@@ -26,7 +31,7 @@ def r102MarkedBeforePanelLaw (hg : 0≤Γ) (hb : 0<β) (K : Kern) (n d : ℕ) :
     ProbabilityMeasure (PinPanel d) :=
   measuredPush ((disorder n) ⊗ₘ r102MarkedDeletedDrawKernel hg hb K n d)
     (show Measurable (fun z : Sample n × (Fin d→History n)=>clone_original_full_overlap_panel β z.2)
-      from (measurable_pi_lambda _ fun _=>clone_panel_full_meas ..).comp measurable_snd)
+      from (Measurable.of_eval fun _=>clone_panel_full_meas ..).comp measurable_snd)
 
 theorem r102_marked_before_read (hg : 0≤Γ) (hb : 0<β) (K : Kern) (n : ℕ)
     {F : PinPanel d→ℝ} (hF : Tame F) :
@@ -34,7 +39,7 @@ theorem r102_marked_before_read (hg : 0≤Γ) (hb : 0<β) (K : Kern) (n : ℕ)
       ∫ J : Sample n,∫ p,F (clone_original_full_overlap_panel β p)
         ∂iidPaths (clonePrimalMarkedDeleted Γ β K J) d ∂disorder n := by
   have h : Measurable (fun z : Sample n × (Fin d→History n)=>clone_original_full_overlap_panel β z.2) :=
-    (measurable_pi_lambda _ fun _=>clone_panel_full_meas ..).comp measurable_snd
+    (Measurable.of_eval fun _=>clone_panel_full_meas ..).comp measurable_snd
   rw [r102MarkedBeforePanelLaw,measuredPush,ProbabilityMeasure.coe_mk,
     integral_map h.aemeasurable hF.1.aestronglyMeasurable,
     Measure.integral_compProd (tame_int (pair_tame hF h))]

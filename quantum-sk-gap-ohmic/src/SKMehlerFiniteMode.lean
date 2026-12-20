@@ -1,6 +1,11 @@
-import SKMehlerSpatialTrace
-import SKMehlerTraceCalendar
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import SKMehlerSpatialTrace
+public import SKMehlerTraceCalendar
+public import Mathlib.MeasureTheory.Integral.Pi
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set

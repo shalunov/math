@@ -1,5 +1,10 @@
-import SKPass16OriginalUnmarkedLeftJoin
-import SKArticleLeftPass16
+module
+
+public import SKPass16OriginalUnmarkedLeftJoin
+public import SKArticleLeftPass16
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Marked

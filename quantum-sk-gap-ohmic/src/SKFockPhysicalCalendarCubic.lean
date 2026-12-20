@@ -1,6 +1,11 @@
-import SKFockCollectiveCalendarGaussian
-import SKFockMehlerFoldedMatch
-import SKFockCalendarProductDensity
+module
+
+public import SKFockCollectiveCalendarGaussian
+public import SKFockMehlerFoldedMatch
+public import SKFockCalendarProductDensity
+
+@[expose] public section
+
 
 noncomputable section
 

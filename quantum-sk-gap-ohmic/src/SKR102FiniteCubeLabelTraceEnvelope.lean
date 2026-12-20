@@ -1,4 +1,9 @@
-import SKR102TwoSlabFactorialTraceExchange
+module
+
+public import SKR102TwoSlabFactorialTraceExchange
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset MeasureTheory

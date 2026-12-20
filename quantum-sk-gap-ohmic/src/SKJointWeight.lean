@@ -54,7 +54,7 @@ theorem joint_law (hg : 0 ≤ Γ) (hb : 0 ≤ β) :
   exact (joint_mass Γ β MeasurableSet.univ).inv.mul (joint_mass Γ β hs)
 
 theorem energy_meas : Measurable (energy (n := n)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro x
   unfold energy
   exact measurable_const.mul (Finset.measurable_fun_sum _

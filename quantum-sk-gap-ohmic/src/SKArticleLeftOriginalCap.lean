@@ -1,5 +1,10 @@
-import SKArticleLeftOriginalPhaseClock
-import SKR102ActualMarkedScalarContact
+module
+
+public import SKArticleLeftOriginalPhaseClock
+public import SKR102ActualMarkedScalarContact
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Topology Marked SKCold.Winding SK SK.ScalarCascade
@@ -114,7 +119,7 @@ theorem closed_original_left_witnesses_of_unmarked_contact
   let ν := (η z.val).toMeasure
   let M := ν.map f
   have hf : Measurable f := measurable_id.div_const _
-  let _ : IsProbabilityMeasure M := Measure.isProbabilityMeasure_map hf.aemeasurable
+  let _ : IsProbabilityMeasure M := ((Measure.isProbabilityMeasure_map_iff hf.aemeasurable).2 inferInstance)
   let J := D-z.val • probeMark hβ 0
   have hMass :=
     (original_unmarked_phase_ordinary_residual_mass hΓ.le hβ hHper hKperiodic hD

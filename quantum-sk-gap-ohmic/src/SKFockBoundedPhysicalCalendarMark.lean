@@ -1,10 +1,15 @@
-import SKFockBoundedPhysicalMultiplier
-import SKOriginalCalendarClosedTrace
-import SKFockOriginalExteriorOrderedTrace
-import SKOriginalExactCircleMatching
-import SKOriginalCommonRingGaussian
-import SKFockCalendarProductDensity
-import SKOriginalCommonRatePRing
+module
+
+public import SKFockBoundedPhysicalMultiplier
+public import SKOriginalCalendarClosedTrace
+public import SKFockOriginalExteriorOrderedTrace
+public import SKOriginalExactCircleMatching
+public import SKOriginalCommonRingGaussian
+public import SKFockCalendarProductDensity
+public import SKOriginalCommonRatePRing
+
+@[expose] public section
+
 
 
 -- SOURCE SEGMENT SKFockMarkedCalendarExterior
@@ -595,7 +600,7 @@ theorem scalar_actual_calendar_root_measure {Ω : ℝ} (hΩ : 0<Ω)
   have hA : Measurable E := measurable_pi_apply 0
   let hL : IsProbabilityMeasure L := cubic_endpoint_law_probability hΩ dt ft hD
   let hLE : IsProbabilityMeasure (Measure.map E L) :=
-    Measure.isProbabilityMeasure_map hA.aemeasurable
+    ((Measure.isProbabilityMeasure_map_iff hA.aemeasurable).2 inferInstance)
   have hGm : Measurable G := scalar_physical_root_density_measurable hΩ d f n
   have hGi : Integrable G := scalar_physical_root_density_integrable hΩ d f n
   have hGn : ∀x,0≤G x := scalar_physical_root_density_nonnegative hΩ d f n
@@ -683,7 +688,7 @@ theorem physical_calendar_root_modes_density {Ω : J→ℝ} (hΩ : ∀j,0<Ω j)
   let hμ (j : J) : IsProbabilityMeasure (μ j) :=
     cubic_endpoint_law_probability (hΩ j) _ _ (fun i=>(d i).property)
   let hmap (j : J) : IsProbabilityMeasure (Measure.map (F j) (μ j)) :=
-    Measure.isProbabilityMeasure_map (measurable_pi_apply 0).aemeasurable
+    ((Measure.isProbabilityMeasure_map_iff (measurable_pi_apply 0).aemeasurable).2 inferInstance)
   change Measure.map (fun x j=>F j (x j)) (Measure.pi μ) = _
   rw [Measure.pi_map_pi (fun _=>(measurable_pi_apply 0).aemeasurable)]
   have he (j : J) :

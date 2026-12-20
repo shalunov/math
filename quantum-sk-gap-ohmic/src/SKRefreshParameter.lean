@@ -13,7 +13,7 @@ def refreshParam (k : ℕ) (z : (ℕ → ℝ) × ℝ) : (ℕ → ℝ) :=
 theorem refresh_parameter (k : ℕ) :
     MeasurePreserving (refreshParam k) ((boxLaw).prod (boxSide)) (boxLaw) := by
   have m : Measurable (refreshParam k) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     by_cases y : i = k
     · subst i;simp [refreshParam];exact measurable_snd

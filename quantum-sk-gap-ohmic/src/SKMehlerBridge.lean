@@ -1,5 +1,10 @@
-import SKMehlerSemigroup
-import Mathlib.Probability.Distributions.Gaussian.Real
+module
+
+public import SKMehlerSemigroup
+public import Mathlib.Probability.Distributions.Gaussian.Real
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter ProbabilityTheory

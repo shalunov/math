@@ -31,7 +31,7 @@ theorem bond_ratio_rate (hg : 0 ≤ Γ) (hb : 0 < β)
   filter_upwards [contact_rate hg hb d hd] with n h
   have m : MeasurableSet (badRatio Γ β δ K D n) :=
     measurableSet_le measurable_const (loss_meas hg hb K D n)
-  rw [Measure.real,← original_law,Measure.map_apply (measurable_pi_lambda _ coupling_meas)
+  rw [Measure.real,← original_law,Measure.map_apply (Measurable.of_eval coupling_meas)
     ((pad_meas n) m)]
   have e : (fun g => fun i => coupling i g) ⁻¹' (padBonds ⁻¹' badRatio Γ β δ K D n) =
       badRatio Γ β δ K D n := by

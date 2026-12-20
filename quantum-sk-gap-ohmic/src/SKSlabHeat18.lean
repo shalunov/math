@@ -1,9 +1,14 @@
-import SKR102ActualCubeDuhamelTraceExchange
-import Mathlib.Data.Fin.Tuple.Basic
-import SKR102TwoSlabNormalized
-import SKSlabOriginal
-import SKR102OriginalUnperturbedSlabChecked
-import SKVolterraSeries
+module
+
+public import SKR102ActualCubeDuhamelTraceExchange
+public import Mathlib.Data.Fin.Tuple.Basic
+public import SKR102TwoSlabNormalized
+public import SKSlabOriginal
+public import SKR102OriginalUnperturbedSlabChecked
+public import SKVolterraSeries
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Set Filter MeasureTheory

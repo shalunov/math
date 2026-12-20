@@ -1,7 +1,12 @@
-import Next17
-import SKR102OriginalLabeledSpinOperator
-import SKSlabDomain
-import Mathlib.Analysis.InnerProductSpace.LinearPMap
+module
+
+public import Next17
+public import SKR102OriginalLabeledSpinOperator
+public import SKSlabDomain
+public import Mathlib.Analysis.InnerProductSpace.LinearPMap
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Set Filter MeasureTheory

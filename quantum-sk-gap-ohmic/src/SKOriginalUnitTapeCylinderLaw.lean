@@ -1,6 +1,11 @@
-import SKOriginalCountingMixtureLaw
-import Mathlib.Probability.Independence.InfinitePi
-import SKR102UnitTapeGlue
+module
+
+public import SKOriginalCountingMixtureLaw
+public import Mathlib.Probability.Independence.InfinitePi
+public import SKR102UnitTapeGlue
+
+@[expose] public section
+
 
 -- SKOriginalUnitBlockRegeneration.lean SHA256 294d0ef4be139891a5f20c2a5583c0cb686bf470eec2ab79868f45cd17c6ab6b
 noncomputable section
@@ -209,9 +214,9 @@ theorem clock_reads_with_pin_map {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
       (originalFixedSpinClockMeasure Γ s a).map
         (fun z=>(Marked.bitP z s,fun i=>Marked.bitP z (x i))) := by
   have mA : Measurable (fun z=>(read z s,fun i=>read z (x i))) :=
-    (m s).prodMk (measurable_pi_lambda _ (fun i=>m (x i)))
+    (m s).prodMk (Measurable.of_eval (fun i=>m (x i)))
   have mB : Measurable (fun z : Marked.PathP=>(Marked.bitP z s,fun i=>Marked.bitP z (x i))) :=
-    (Marked.bitMeas s).prodMk (measurable_pi_lambda _ (fun i=>Marked.bitMeas (x i)))
+    (Marked.bitMeas s).prodMk (Measurable.of_eval (fun i=>Marked.bitMeas (x i)))
   apply Measure.ext_of_singleton
   rintro ⟨b,u⟩
   rw [Measure.map_apply mA (measurableSet_singleton _),
@@ -274,9 +279,9 @@ theorem clock_reads_append_product {Ω : Type*} [MeasurableSpace Ω] {μ : Measu
     {q | q.1.2=u ∧ ∀ i,(q.1.1 ^^ Marked.bitP q.2 (y i))=v i}
   have : IsProbabilityMeasure W := originalFixedSpinClockMeasure_probability Γ s hΓ hs a
   have : IsProbabilityMeasure Z := originalFixedSpinClockMeasure_probability Γ t hΓ ht false
-  have mf : Measurable f := (m s).prodMk (measurable_pi_lambda _ (fun i=>m (x i)))
+  have mf : Measurable f := (m s).prodMk (Measurable.of_eval (fun i=>m (x i)))
   have mg : Measurable g := (Marked.bitMeas s).prodMk
-    (measurable_pi_lambda _ (fun i=>Marked.bitMeas (x i)))
+    (Measurable.of_eval (fun i=>Marked.bitMeas (x i)))
   have mX : Measurable (fun q : Bool×Bool=>q.1 ^^ q.2) := measurable_of_finite _
   have mE : MeasurableSet E := by
     have hE : E={q : D×Marked.PathP | q.1.2=u} ∩
@@ -391,7 +396,7 @@ theorem finite_unit_read_measurable (n : ℕ) (a : Bool) (t : ℝ) :
   | zero => exact measurable_const
   | succ n ih =>
     let rest : (Fin (n+1)→Marked.PathP)→(Fin n→Marked.PathP) := fun q i=>q i.castSucc
-    have hR : Measurable rest := measurable_pi_lambda _ (fun i=>measurable_pi_apply i.castSucc)
+    have hR : Measurable rest := Measurable.of_eval (fun i=>measurable_pi_apply i.castSucc)
     have mX : Measurable (fun z : Bool×Bool=>z.1 ^^ z.2) := measurable_of_finite _
     by_cases h : t≤(n:ℝ)
     · simp only [finiteUnitRead,if_pos h]
@@ -544,7 +549,7 @@ def clippedUnitBlocks (lo : ℤ) (n : ℕ) (z : ℤ→PathP) (i : Fin n) : PathP
   z (lo+(i.val:ℤ))
 
 private theorem clippedUnitBlocks_meas (lo : ℤ) (n : ℕ) : Measurable (clippedUnitBlocks lo n) :=
-  measurable_pi_lambda _ (fun i=>measurable_pi_apply (lo+(i.val:ℤ)))
+  Measurable.of_eval (fun i=>measurable_pi_apply (lo+(i.val:ℤ)))
 
 theorem clipped_unit_blocks_product (lo : ℤ) (n : ℕ) :
     infiniteUnitBlocks.map (clippedUnitBlocks lo n) = finiteUnitBlocks n := by

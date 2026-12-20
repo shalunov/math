@@ -1,5 +1,10 @@
-import SKR102PositiveOscillatorProbe
-import SKR102FixedLabeledOscillatorWord
+module
+
+public import SKR102PositiveOscillatorProbe
+public import SKR102FixedLabeledOscillatorWord
+
+@[expose] public section
+
 noncomputable section
 open Set Filter Topology MeasureTheory Micro WardSpectral
 namespace SK

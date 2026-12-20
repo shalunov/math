@@ -1,10 +1,15 @@
-import SKOriginalCountingMixtureLaw
-import SKNativeOpenTimeShift
-import SKColdDistinctCyclicQuadrature
-import SKColdActualFixedPeriodUnconditional
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
-import SKOriginalRealClockAction
-import SKOriginalUnmarkedWeightSegment
+module
+
+public import SKOriginalCountingMixtureLaw
+public import SKNativeOpenTimeShift
+public import SKColdDistinctCyclicQuadrature
+public import SKColdActualFixedPeriodUnconditional
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+public import SKOriginalRealClockAction
+public import SKOriginalUnmarkedWeightSegment
+
+@[expose] public section
+
 
 
 -- SOURCE SEGMENT SKOriginalCenteredLoopSampleEquality
@@ -1138,7 +1143,7 @@ theorem original_uncentered_loop_to_centered (Γ β : ℝ) :
   unfold originalUncenteredLoopPrior physicalLoopPrior originalCenteredClockMeasure
   rw [Measure.map_apply (translateTape_meas (β/2)) (physicalLoopEvent_meas β),
     original_loop_event_translate,Measure.restrict_map (translateTape_meas (β/2)) (physicalLoopEvent_meas β),
-    original_loop_event_translate,Measure.map_smul]
+    original_loop_event_translate,Measure.map_smul _ (translateTape_meas (β/2)).aemeasurable]
 
 theorem original_closed_weight_ratio_eq_prior {μ : Measure PathP} [IsProbabilityMeasure μ]
     {Γ β : ℝ} (prior : RateP Γ μ) (hΓ : 0<Γ) (hβ : 0<β)

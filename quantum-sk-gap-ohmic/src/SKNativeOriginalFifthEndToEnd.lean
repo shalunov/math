@@ -1,30 +1,35 @@
-import SKOriginalContinuousGaussianForce
-import SKFockPhysicalForceGraphMaps
-import SKFockBoundedPhysicalMultiplier
-import SKOriginalSpinWeyl
-import SKFockSpatialCubicDominated
-import SKFockGroundFifthLineExact
-import SKFockOneRootPhysicalForce
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import SKFockBareCenteredKernelDom
-import SKFockCubicTiltPathObservable
-import SKFockGaussianCubicClipError
-import SKFockSourceCalendarForceLaw
-import SKFockBoundedPhysicalCalendarMark
-import SKFockBoundedSingleGibbs
-import SKFockCubicClipLimit
-import SKFockRootedRingSpectralReflection
-import SKFockCubicWrappedClock
-import SKOriginalCenteredClockTwoPin
-import SKColdFixedBathPhysicalLimit
-import SKFockCubicNaturalPair
-import SKFockCubicTripleConvergence
-import SKFockFifthCanonicalReceiver
-import SKFockCutoffThirdLimitExact
-import SKFockCubicBareFirst
-import SKFockPhysicalFixedPointThirdWard
-import SKNativeColdCompactSpectra
-import SKNativeDeficitPhysicalExclusion
+module
+
+public import SKOriginalContinuousGaussianForce
+public import SKFockPhysicalForceGraphMaps
+public import SKFockBoundedPhysicalMultiplier
+public import SKOriginalSpinWeyl
+public import SKFockSpatialCubicDominated
+public import SKFockGroundFifthLineExact
+public import SKFockOneRootPhysicalForce
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import SKFockBareCenteredKernelDom
+public import SKFockCubicTiltPathObservable
+public import SKFockGaussianCubicClipError
+public import SKFockSourceCalendarForceLaw
+public import SKFockBoundedPhysicalCalendarMark
+public import SKFockBoundedSingleGibbs
+public import SKFockCubicClipLimit
+public import SKFockRootedRingSpectralReflection
+public import SKFockCubicWrappedClock
+public import SKOriginalCenteredClockTwoPin
+public import SKColdFixedBathPhysicalLimit
+public import SKFockCubicNaturalPair
+public import SKFockCubicTripleConvergence
+public import SKFockFifthCanonicalReceiver
+public import SKFockCutoffThirdLimitExact
+public import SKFockCubicBareFirst
+public import SKFockPhysicalFixedPointThirdWard
+public import SKNativeColdCompactSpectra
+public import SKNativeDeficitPhysicalExclusion
+
+@[expose] public section
+
 
 -- SOURCE: SKFockSpatialCoherentCoordinate.lean
 noncomputable section
@@ -185,7 +190,7 @@ private theorem original_spin_slice_inner (s : Bool) (u : Fock J) (v : FiniteBat
   rw [inner_add_left,originalSpinPlace_inner,originalSpinPlace_inner] at h
   cases s <;> simpa using h.symm
 
-private def originalSpinSliceLinear (s : Bool) : Fock J→ₗ[ℝ] FiniteBathFock J where
+def originalSpinSliceLinear (s : Bool) : Fock J→ₗ[ℝ] FiniteBathFock J where
   toFun := originalSpinSlice s
   map_add' u v := by
     apply lp.ext
@@ -886,7 +891,7 @@ theorem origin_clipped_mark_on_actual_calendar {Ω : J→ℝ} (hΩ : ∀j,0<Ω j
     apply Finset.sum_congr rfl
     intro j _
     ring
-  have hp : Measurable pr := measurable_pi_lambda _ (fun j=>
+  have hp : Measurable pr := Measurable.of_eval (fun j=>
     (measurable_pi_apply 0).comp (measurable_pi_apply j))
   have hQM : Measurable Q := by unfold Q actualOriginalBathCoordinate; fun_prop
   have hMap : Measure.map Q (Measure.map pr X) =
@@ -1821,7 +1826,7 @@ theorem physicalFixedPoint_original_fifth_ward
     (fun t=>(uncappedFreeLineValue_eq (J (φ j)) t).trans (hEq (φ j) t))
   have hfive := original_fifth_printed_canonical_of_cutoff hw Γ M Mb Q T m q t₃ hM hMb hQ hT hCut
   have hF : Integrable (fun w : ℝ=>|w|^5) (σ : Measure ℝ) :=
-    ⟨(measurable_abs.pow_const 5).aestronglyMeasurable,
+    ⟨((continuous_abs : Continuous (abs : ℝ → ℝ)).measurable.pow_const 5).aestronglyMeasurable,
       (hasFiniteIntegral_iff_ofReal (ae_of_all _ (fun w=>pow_nonneg (abs_nonneg w) _))).mpr
         (hfive.trans_lt ENNReal.ofReal_lt_top)⟩
   have ht₃ : 0≤t₃ := integral_nonneg (fun p=>mul_nonneg (mul_nonneg (hK₀ p.1) (hK₀ p.2)) (hK₀ _))

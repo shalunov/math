@@ -1,6 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
+
 
 noncomputable section
 open scoped InnerProductSpace InnerProduct ENNReal

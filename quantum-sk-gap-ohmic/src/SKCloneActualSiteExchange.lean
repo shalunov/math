@@ -38,7 +38,7 @@ theorem clone_site_marked_preserving (e : Equiv.Perm (Fin n)) (Γ β a : ℝ)
     intro p
     exact congrArg ENNReal.ofReal (clone_site_mark_weight e g p β 1 a K)
   unfold clonePanelMarked
-  rw [Measure.map_smul,clone_map_density_transport (clone_site_free_preserving e Γ β) hw ht,
+  rw [Measure.map_smul _ (clone_site_free_preserving e Γ β).measurable.aemeasurable,clone_map_density_transport (clone_site_free_preserving e Γ β) hw ht,
     clone_site_marked_partition]
 
 def cloneSiteReplicaEquiv {R : Type*} (e : Equiv.Perm (Fin n)) :

@@ -1,4 +1,9 @@
-import SKClonePureOscillatorFullReflection
+module
+
+public import SKClonePureOscillatorFullReflection
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Topology Micro WardSpectral ProbabilityTheory Finset
@@ -70,7 +75,7 @@ theorem r102_original_marked_readout_tame {n : ℕ} (β : ℝ) (S : Finset ℝ) 
     Tame (fun p : History n=>F (forwardRead S p)*F (reflectRead S β p)) := by
   have mf : Measurable F := measurable_of_finite F
   have mread (d : ℝ→ℝ) : Measurable (fun p : History n=>(fun t : ↥S=>spinPath p (d t.val))) :=
-    measurable_pi_lambda _ (fun t=>(measurable_pi_apply (a:=d t.val)).comp spin_meas)
+    Measurable.of_eval (fun t=>(measurable_pi_apply (a:=d t.val)).comp spin_meas)
   let A := ∑ x : HalfPins S n,|F x|
   have hA (x : HalfPins S n) : |F x|≤A :=
     Finset.single_le_sum (fun y _=>abs_nonneg (F y)) (Finset.mem_univ x)

@@ -57,7 +57,7 @@ theorem disorder_stationarity :
   have q := (annealed_defect hn Γ hh hd.le hg he.le).1.aestronglyMeasurable
   unfold MSn
   rw [← original_law] at q ⊢
-  exact integral_map (measurable_pi_lambda _ coupling_meas).aemeasurable q
+  exact integral_map (Measurable.of_eval coupling_meas).aemeasurable q
 
 -- REPORTS
 end SK

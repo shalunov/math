@@ -25,8 +25,8 @@ theorem freqX_cont (β : ℝ) : Continuous (freqX β) := by
   unfold freqX
   exact Continuous.subtype_mk (by fun_prop) _
 
-def compactify (β : ℝ) (ν : SpectrumP) : CompactP := ν.map (freqX_cont β).measurable.aemeasurable
-def decode (β : ℝ) (ρ : CompactP) : SpectrumP := ρ.map (fromX_meas β).aemeasurable
+def compactify (β : ℝ) (ν : SpectrumP) : CompactP := ν.map (freqX β)
+def decode (β : ℝ) (ρ : CompactP) : SpectrumP := ρ.map (fromX β)
 
 theorem freq_inverse (hb : 0 < β) {x : ℝ} (hx : 0 ≤ x) : fromX β (freqX β x) = x := by
   simp only [fromX,freqX,Real.log_exp,min_eq_left (mul_nonpos_of_nonpos_of_nonneg

@@ -30,7 +30,7 @@ theorem l_therm_prob (hg : 0 < Γ) (hb : 0 < β) (D : Kern) (s u : ℝ) :
     IsProbabilityMeasure (meanThermal Γ hb D s u) := by
   have : IsProbabilityMeasure (thermalTilt Γ hb D s u) := by
     rw [thermal_identification hg.le];exact conditional_prob hg.le hb _ _ _
-  exact Measure.isProbabilityMeasure_map (mean_tame β 0).1.aemeasurable
+  exact ((Measure.isProbabilityMeasure_map_iff (mean_tame β 0).1.aemeasurable).2 inferInstance)
 
 theorem l_product (n : ν ≤ lBase v u C) {Z : ℝ} (hZ : 0 < Z) (β s q m : ℝ) :
     ENNReal.ofReal (Real.exp (-β^2*q*m^2/2)) *

@@ -1,4 +1,9 @@
-import SKR102ActualMarkedBathSample
+module
+
+public import SKR102ActualMarkedBathSample
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Finset Set ProbabilityTheory
@@ -110,7 +115,7 @@ theorem r102_freeze_marked_bath [NeZero L] (hg : 0≤Γ) (hb : 0<β) (K : Kern)
   have g : Measurable G :=
     (measurable_const.prodMk ((show Measurable
       (clone_original_full_overlap_panel (n:=n) (R:=Fin (L*d)) β) from
-      measurable_pi_lambda _ fun _=>clone_panel_full_meas ..).comp measurable_fst)).prodMk measurable_snd
+      Measurable.of_eval fun _=>clone_panel_full_meas ..).comp measurable_fst)).prodMk measurable_snd
   have t : Tame (fun z=>feedResponse β w F (G z)) := pair_tame (feed_tame β w F) g
   have k := separate_iid (clonePrimalMarkedDeleted Γ β K J) (ringLaw Γ β K) L d
   simp_rw [feed_exact β w F]

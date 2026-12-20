@@ -1,6 +1,11 @@
-import SKR102TwoSlabSpectral
-import SKOriginalMarkedSpinPath
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import SKR102TwoSlabSpectral
+public import SKOriginalMarkedSpinPath
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory

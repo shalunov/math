@@ -1,5 +1,10 @@
-import SKR102ActualMarkedAnnealedCompact
-import SKR102OriginalMarkedStationarityJoin
+module
+
+public import SKR102ActualMarkedAnnealedCompact
+public import SKR102OriginalMarkedStationarityJoin
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Topology Micro WardSpectral ProbabilityTheory AddCircle
@@ -9,8 +14,8 @@ namespace SK
 def r102ClosedPairMap (p : R102ClosedPair) : R102UnitCircle×R102UnitCircle :=
   ((p.1.val:R102UnitCircle),(p.2.val:R102UnitCircle))
 
-private def r102ClosedZero : R102ClosedUnit := ⟨0,by constructor <;> norm_num⟩
-private def r102ClosedOne : R102ClosedUnit := ⟨1,by constructor <;> norm_num⟩
+def r102ClosedZero : R102ClosedUnit := ⟨0,by constructor <;> norm_num⟩
+def r102ClosedOne : R102ClosedUnit := ⟨1,by constructor <;> norm_num⟩
 
 private def r102ClosedEndpointPos (x : R102ClosedUnit) : R102ClosedUnit :=
   if x=r102ClosedZero then r102ClosedOne else x

@@ -34,7 +34,7 @@ theorem clone_physical_group_private_bias_update (b : ℕ→ℝ) (m : ℝ)
   let L (z : Fin d→ℝ) (i : Fin d) := x i+b 0*z i
   let W (z : Fin d→ℝ) := m*∑ i,F (L z i)
   have hf : MeasurePreserving f (white (Unit⊕Fin d)) (white (Fin d)) := white_crop Sum.inr_injective
-  have hL : Measurable L := measurable_pi_lambda _ fun i=>
+  have hL : Measurable L := Measurable.of_eval fun i=>
     measurable_const.add (measurable_const.mul (measurable_pi_apply i))
   have hW : Measurable W := measurable_const.mul (Finset.measurable_fun_sum _ fun i _=>
     hF.comp ((measurable_pi_apply i).comp hL))
@@ -63,7 +63,7 @@ theorem clone_physical_group_common_bias_update (a : ℕ→ℝ) (m : ℝ) (hd : 
   let L (z : ℝ) (_ : Fin d) := x+a 0*z
   let W (z : ℝ) := (m/(d:ℝ))*∑ i,F (L z i)
   have hf : MeasurePreserving f (white (Unit⊕Fin d)) (gaussianReal 0 1) := clone_physical_white_common
-  have hL : Measurable L := measurable_pi_lambda _ fun i=>
+  have hL : Measurable L := Measurable.of_eval fun i=>
     measurable_const.add (measurable_const.mul measurable_id)
   have hW : Measurable W := measurable_const.mul (Finset.measurable_fun_sum _ fun i _=>
     hF.comp ((measurable_pi_apply i).comp hL))

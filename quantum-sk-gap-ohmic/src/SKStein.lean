@@ -46,7 +46,7 @@ def resample (e : Pair n) (p : Bonds n × ℝ) : Bonds n :=
 theorem resample_law (e : Pair n) :
     MeasurePreserving (resample e) ((bondLaw n).prod (gaussianReal 0 1)) (bondLaw n) := by
   have hm : Measurable (resample e) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i;unfold resample;split <;> fun_prop
   refine ⟨hm,Eq.symm (Measure.pi_eq fun s hs => ?_)⟩
   let r := fun i => if i = e then (Set.univ : Set ℝ) else s i

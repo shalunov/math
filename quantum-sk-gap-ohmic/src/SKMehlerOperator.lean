@@ -1,5 +1,10 @@
-import SKMehlerL2Action
-import SKMehlerCoherentDense
+module
+
+public import SKMehlerL2Action
+public import SKMehlerCoherentDense
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -34,7 +39,7 @@ theorem scalarHeatApply_ae {Ω t : ℝ} (hΩ : 0<Ω) (ht : 0<t) (u : PhysicalL2)
     scalarHeatApply hΩ ht u =ᵐ[volume] heatAction Ω t u :=
   ((kernel_act_l2 hΩ ht (Lp.memLp u)).1).coeFn_toLp
 
-private def scalarHeatLinear {Ω t : ℝ} (hΩ : 0<Ω) (ht : 0<t) :
+def scalarHeatLinear {Ω t : ℝ} (hΩ : 0<Ω) (ht : 0<t) :
     PhysicalL2 →ₗ[ℝ] PhysicalL2 where
   toFun := scalarHeatApply hΩ ht
   map_add' u v := by
@@ -63,7 +68,7 @@ private theorem norm_sq_physicalLp (u : PhysicalL2) :
     change ⟪u x,u x⟫_ℝ = (u x)^2
     rw [Real.inner_apply,pow_two]
 
-private theorem scalarHeat_norm {Ω t : ℝ} (hΩ : 0<Ω) (ht : 0<t) (u : PhysicalL2) :
+theorem scalarHeat_norm {Ω t : ℝ} (hΩ : 0<Ω) (ht : 0<t) (u : PhysicalL2) :
     ‖scalarHeatLinear hΩ ht u‖ ≤ Real.sqrt ((2*Real.sinh (Ω*(t+t)/2))⁻¹) * ‖u‖ := by
   have he : ‖scalarHeatLinear hΩ ht u‖^2 = ∫ x, heatAction Ω t u x ^ 2 := by
     rw [norm_sq_physicalLp]

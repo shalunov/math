@@ -1,6 +1,11 @@
-import SKPhysicalL2Kernel
-import SKMehlerSpatialTrace
-import SKTraceSplitHS
+module
+
+public import SKPhysicalL2Kernel
+public import SKMehlerSpatialTrace
+public import SKTraceSplitHS
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter MeasureTheory

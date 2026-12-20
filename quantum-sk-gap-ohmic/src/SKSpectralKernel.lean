@@ -55,7 +55,7 @@ theorem kernel_meas {X : Type} [MeasurableSpace X] [TopologicalSpace X] [OpensMe
 theorem ordered_spectrum_meas (hn : 0 < n) (Γ : ℝ) (hb : 0 < β) :
     Measurable (fun g => (orderedSpectrum hn Γ β g : Measure ℝ)) := by
   simp_rw [original_spectrum]
-  exact (kernel_meas (bond_spectrum_cont hn Γ hb)).comp (measurable_pi_lambda _ coupling_meas)
+  exact (kernel_meas (bond_spectrum_cont hn Γ hb)).comp (Measurable.of_eval coupling_meas)
 
 theorem ordered_spectrum_cont (hn : 0 < n) (Γ : ℝ) (hb : 0 < β) :
     Continuous (orderedSpectrum hn Γ β) := by

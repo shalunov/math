@@ -546,7 +546,7 @@ private theorem clone_unit_product_difference (S : Finset I) (f g : I→ℝ)
     have hSg (i : I) (hi : i∈S) := hg i (Finset.mem_insert_of_mem hi)
     have hF : |∏ i∈S,f i|≤1 := by
       rw [Finset.abs_prod]
-      exact Finset.prod_le_one (fun _ _=>abs_nonneg _) hSf
+      exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) hSf
     rw [Finset.prod_insert hj,Finset.prod_insert hj,Finset.sum_insert hj,
       show f j*(∏ i∈S,f i)-g j*(∏ i∈S,g i)=
         (f j-g j)*(∏ i∈S,f i)+g j*((∏ i∈S,f i)-(∏ i∈S,g i)) by ring]
@@ -628,7 +628,7 @@ theorem clone_actual_grouped_full_product_limit [Fintype I]
     continuous_finsetProd _ (fun i _=>hc i)
   have prodCap (H : I→ℝ) (c : ∀ i,|H i|≤1) : |∏ i,H i|≤1 := by
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>c i)
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>c i)
   exact ⟨P,hc,hPc,hP,clone_integrate_uniform_prediction hpMeas
     (fun n y=>prodCap _ fun i=>hSc i n y) hpC (fun y=>prodCap _ fun i=>hPc i y)
     (clone_unit_group_products_uniform hSc hPc hP) hη⟩

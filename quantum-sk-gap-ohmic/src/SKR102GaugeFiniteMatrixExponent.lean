@@ -1,5 +1,10 @@
-import SKWordLimit
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+module
+
+public import SKWordLimit
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+
+@[expose] public section
+
 
 noncomputable section
 open Matrix NormedSpace Micro

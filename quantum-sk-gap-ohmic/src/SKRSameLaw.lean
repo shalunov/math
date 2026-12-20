@@ -40,7 +40,7 @@ theorem retained_successor_attachment (h : GridLimit hg hb ν) :
         0 < liminf (fun k => panelMass Γ β l (Nat.succ_pos (M k)) U) atTop) := by
   obtain ⟨M,ρ,η,v,e⟩ := last_pin_grid h
   have f := sampled_physical e.1
-  have p : Measure.QuasiMeasurePreserving Prod.fst η.toMeasure ρ.toMeasure :=
+  have p : MeasureTheory.QuasiMeasurePreserving Prod.fst η.toMeasure ρ.toMeasure :=
     ⟨measurable_fst,by rw [e.2.2.1]⟩
   refine ⟨M,ρ,η,⟨v,e,successor_readings v e.1⟩,?_,?_,?_,?_⟩
   · filter_upwards [p.ae f,paired_mark e] with y a b

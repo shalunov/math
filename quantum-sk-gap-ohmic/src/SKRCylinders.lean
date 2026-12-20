@@ -37,7 +37,7 @@ theorem bit_meas (t : ℝ) : Measurable (fun p => pathBit p t) :=
 def recordPins (u : ι → ℝ) (p : SingleLoop) (k : ι) := pathBit p (u k)
 
 theorem record_meas (u : ι → ℝ) : Measurable (recordPins u) :=
-  measurable_pi_lambda _ fun _ => bit_meas _
+  Measurable.of_eval fun _ => bit_meas _
 
 def matchesPins (u : ι → ℝ) (z : ι → Bool) (S : Finset ι) : Set SingleLoop :=
   {p | ∀ i ∈ S, pathBit p (u i) = z i}

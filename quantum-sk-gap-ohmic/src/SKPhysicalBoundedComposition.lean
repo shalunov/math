@@ -1,4 +1,9 @@
-import SKSeparablePhysicalKernel
+module
+
+public import SKSeparablePhysicalKernel
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter MeasureTheory

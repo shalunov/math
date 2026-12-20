@@ -1,4 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.LinearPMap
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearPMap
+
+@[expose] public section
+
 
 noncomputable section
 open Set

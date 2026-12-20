@@ -1,6 +1,11 @@
-import SKSpectralDomain
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import SKSpectralDomain
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter MeasureTheory

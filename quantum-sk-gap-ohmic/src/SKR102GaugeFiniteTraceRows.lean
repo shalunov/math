@@ -1,4 +1,9 @@
-import SKR102GaugeFiniteMatrixExponent
+module
+
+public import SKR102GaugeFiniteMatrixExponent
+
+@[expose] public section
+
 
 noncomputable section
 open Matrix Micro

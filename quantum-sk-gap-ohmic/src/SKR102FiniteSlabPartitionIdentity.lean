@@ -1,4 +1,9 @@
-import SKR102FixedGenericSlabNormalization
+module
+
+public import SKR102FixedGenericSlabNormalization
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral

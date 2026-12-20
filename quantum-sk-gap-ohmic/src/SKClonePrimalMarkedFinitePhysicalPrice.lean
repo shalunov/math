@@ -44,7 +44,7 @@ theorem clone_primal_marked_finite_physical_group_price {Γ β s ε θ : ℝ} (h
     · intro p
       unfold clonePhysicalTerminalMonomial
       rw [Finset.abs_prod]
-      exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun j _=>mean_abs β (0:Fin 1) (p (r j)))
+      exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun j _=>mean_abs β (0:Fin 1) (p (r j)))
   obtain ⟨hMeas,C,hC⟩ := clone_actual_terminal_test_control hΓ hβ X (t k) θ hM.1 hM.2
   have hF : cloneVecControlled C F := ⟨hMeas,hC⟩
   have hR (j : ℕ) : 0≤R j := Real.sqrt_nonneg _

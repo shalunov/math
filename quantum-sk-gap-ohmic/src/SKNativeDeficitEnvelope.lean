@@ -1,5 +1,6 @@
 module
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic
 
 @[expose] public section

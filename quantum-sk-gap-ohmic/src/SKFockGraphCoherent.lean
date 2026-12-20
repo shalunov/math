@@ -1,5 +1,10 @@
-import SKFockWeightedTotal
-import SKFockRelative
+module
+
+public import SKFockWeightedTotal
+public import SKFockRelative
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Finset

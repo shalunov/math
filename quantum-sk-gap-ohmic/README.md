@@ -4,7 +4,7 @@ In 1993, [Jonathan Miller and David A. Huse](https://journals.aps.org/prl/abstra
 
 [Paper (PDF)](paper/SK-Gap-Ohmic.pdf) · [TeX](paper/SK-Gap-Ohmic.tex) · [Theorem map](THEOREMS.md) · [Lean source](src/SKOriginalArticle21.lean) · [Native source and verification notes](NATIVE-SOURCE.md)
 
-**Lean status:** Stock Lean 4.33.1 independently accepted the original type and proof of `SK.gap_ohmic_dichotomy` in an empty kernel. Its concrete whole-line telegraph law is proved, not a caller premise. The separate Lean 4.35.0 source port and Palomar comparator are pending.
+**Lean status:** All 1,753 project modules build from source on stock Lean 4.35.0 with pinned Mathlib. The exact headline theorem passed, as did the standalone Comparator and an independent `con-ron` kernel replay. The hosted Palomar preflight has not run.
 
 ## Model and order of limits
 
@@ -42,6 +42,17 @@ The gap is not a many-body energy gap. The critical time variable is imaginary t
 
 The final declaration is `SK.gap_ohmic_dichotomy` in module `SKOriginalArticle21`. The strict native rebuild compiled 1,274 updated modules against locked predecessor artifacts. A separate stock Lean 4.33.1 process recursively traversed the theorem type and all proof bodies, then checked the resulting closure in an initially empty kernel. It accepted 87,253 reachable declarations and reported only `propext`, `Classical.choice`, and `Quot.sound`. The pinned Mathlib revision was `0df444a360eaa60ab8c11dca51a86af692955474`. See [the verification record](verification.json).
 
-The [native Lean 4.33.1 source snapshot](src/) contains 1,753 project modules. The independent replay used a locked build: 1,274 modules were rebuilt from source and 479 carried precompiled artifacts. For 231 of those 479, the archived candidate sources lack a direct source-to-object receipt. This checkout is therefore not a verified clean rebuild. The Lean 4.35.0 port and Palomar comparator are separate work. No Palomar preflight, private review, or registration has been performed for this article.
+The [immutable Lean 4.33.1 snapshot](https://github.com/shalunov/math/tree/4ae97de0c43d47eaa4afa181d03192607da9b011/quantum-sk-gap-ohmic) is preserved separately. Its locked build rebuilt 1,274 of 1,753 modules and carried 479 existing objects. The current Lean 4.35.0 build compiled all 1,753 project modules from source; only pinned Mathlib dependencies were cached. The headline theorem’s type and proof text were preserved.
+
+With the stock toolchain pinned by `lean-toolchain`, run from this directory:
+
+```sh
+lake exe cache get $(cat LEAN-4.35-MATHLIB-ROOTS.txt)
+lake exe cache get Mathlib
+lake build NativeHeadline
+lake build Solution
+```
+
+`NativeHeadline` checks the original-model theorem `SK.gap_ohmic_dichotomy` and prints its axioms. The [standalone Challenge](entrypoints/Challenge.lean) imports only Mathlib; its intentional placeholder is not imported by the [Solution](entrypoints/Solution.lean). The [Comparator configuration](comparator.json) names `SK.Palomar.gap_ohmic_dichotomy`. The local comparison passed the stock Lean kernel and the independent `con-ron` replay accepted 87,007 declarations; advisory NanoDa also passed. See the [4.35.0 verification record](lean-4.35-verification.json) and [source hashes](LEAN-4.35-SOURCES.tsv). No hosted preflight, Palomar intake or registration has run for this paper.
 
 **AI assistance:** OpenAI models assisted mathematical argument development, exposition, and Lean formalization. See [NOTICE](NOTICE).

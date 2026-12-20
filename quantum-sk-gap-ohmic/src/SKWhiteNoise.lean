@@ -28,7 +28,7 @@ def reseed (e : ι) (p : (ι → ℝ) × ℝ) : (ι → ℝ) :=
 theorem reseed_law (e : ι) :
     MeasurePreserving (reseed e) ((white ι).prod (gaussianReal 0 1)) (white ι) := by
   have hm : Measurable (reseed e) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i;unfold reseed;split <;> fun_prop
   refine ⟨hm,Eq.symm (Measure.pi_eq fun s hs => ?_)⟩
   let r := fun i => if i = e then (Set.univ : Set ℝ) else s i

@@ -1,5 +1,10 @@
-import SKOriginalFockDuhamel
-import SKVolterraSeries
+module
+
+public import SKOriginalFockDuhamel
+public import SKVolterraSeries
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter

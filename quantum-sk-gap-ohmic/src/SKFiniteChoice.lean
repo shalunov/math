@@ -21,7 +21,7 @@ theorem simultaneous (hg : 0 ≤ Γ) (hb : 0 < β) (s : Finset (ℝ × Kern))
   have i (x) (_ : x ∈ s) : Integrable (f x) (disorder n) := by
     have q : MemLp (centeredMark Γ β x.1 x.2) 2 (disorder n) :=
       (volume_ltwo hg hb n 1 x.1 x.2).sub (memLp_const _)
-    exact (memLp_two_iff_integrable_sq q.1).mp q
+    exact (memLp_two_iff_integrable_sq q.aestronglyMeasurable).mp q
   obtain ⟨g,hg'⟩ := exists_le_integral (integrable_finsetSum s i)
   rw [integral_finsetSum s i] at hg'
   have h : (∑ x ∈ s, f x g) < δ^2 := by

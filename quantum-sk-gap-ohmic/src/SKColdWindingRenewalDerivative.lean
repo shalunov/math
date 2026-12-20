@@ -1,6 +1,7 @@
 module
 public import SKColdWindingRenewalAlgebra
 public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.SpecificLimits.Normed
 

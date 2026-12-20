@@ -16,7 +16,7 @@ variable {n : ℕ} {Γ β : ℝ}
 def joinRails (x : Fin n→Rail 1) : Rail n := fun t i=>x i t 0
 
 theorem joinRails_meas (n : ℕ) : Measurable (joinRails (n:=n)) :=
-  measurable_pi_lambda _ fun t=>measurable_pi_lambda _ fun i=>
+  Measurable.of_eval fun t=>Measurable.of_eval fun i=>
     (measurable_pi_apply (0:Fin 1)).comp ((measurable_pi_apply t).comp (measurable_pi_apply i))
 
 theorem join_site (x : Rail n) : joinRails (siteRails x) = x := rfl
@@ -80,7 +80,7 @@ def markedSite (Γ β : ℝ) (K : Kern) : Measure (Rail 1) :=
 
 theorem freeSite_prob (hg : 0≤Γ) (hb : 0<β) : IsProbabilityMeasure (freeSite Γ β) := by
   have := free_prob hg hb 1
-  exact Measure.isProbabilityMeasure_map (rail_m β).aemeasurable
+  exact ((Measure.isProbabilityMeasure_map_iff (rail_m β).aemeasurable).2 inferInstance)
 
 theorem markedSite_prob (hg : 0≤Γ) (hb : 0<β) (K : Kern) :
     IsProbabilityMeasure (markedSite Γ β K) := by
@@ -103,7 +103,7 @@ theorem marked_site_is_ring (hg : 0≤Γ) (hb : 0<β) (K : Kern) :
   have := freeSite_prob hg hb
   have := markedSite_prob hg hb K
   have : IsProbabilityMeasure ((ringLaw Γ β K).map (rail β)) :=
-    Measure.isProbabilityMeasure_map (rail_m β).aemeasurable
+    ((Measure.isProbabilityMeasure_map_iff (rail_m β).aemeasurable).2 inferInstance)
   ext S hS
   apply ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) (measure_ne_top _ _) |>.mp
   change (markedSite Γ β K).real S =

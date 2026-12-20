@@ -1,4 +1,9 @@
-import SKR102OriginalLabeledTape
+module
+
+public import SKR102OriginalLabeledTape
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Micro Finset

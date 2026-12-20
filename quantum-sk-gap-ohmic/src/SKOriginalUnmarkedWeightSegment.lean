@@ -1,4 +1,9 @@
-import SKOriginalExactCircleMatching
+module
+
+public import SKOriginalExactCircleMatching
+
+@[expose] public section
+
 
 noncomputable section
 open Set MeasureTheory Finset

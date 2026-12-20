@@ -98,7 +98,7 @@ theorem obs_meas (m : Plan n) : Measurable (fun f => observe f m) := by
   | cons a m ih => exact ((measurable_of_finite a.2).comp (measurable_pi_apply a.1)).mul ih
 
 theorem traj_meas (x : Cube n) (k : ℕ) : Measurable (trajectory x k) :=
-  measurable_pi_lambda _ fun t => path_meas t x k
+  Measurable.of_eval fun t => path_meas t x k
 
 theorem ray_meas (d : Cube n → ℝ) (Γ β s : ℝ) (x y : Cube n) (m : Plan n) (k : ℕ) :
     Measurable (ray d Γ β s x y m k) := by

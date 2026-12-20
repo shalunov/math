@@ -1,5 +1,10 @@
-import SKClonePanelPhysicalTilt
-import SKMarkedLaw
+module
+
+public import SKClonePanelPhysicalTilt
+public import SKMarkedLaw
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Topology Micro WardSpectral ProbabilityTheory

@@ -42,7 +42,7 @@ theorem folding_exists (hb : 0 < β) (h : Foldable β c) : ∃ ν, FoldedLaw β 
   obtain ⟨ρ,e⟩ := compact_law hb h
   have a := no_escape h e
   let ν := (ρ : Measure CompactX).map (fromX β)
-  have pr : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (fromX_meas β).aemeasurable
+  have pr : IsProbabilityMeasure ν := ((Measure.isProbabilityMeasure_map_iff (fromX_meas β).aemeasurable).2 inferInstance)
   refine ⟨ν,pr,?_,fun t ht => ?_⟩
   · unfold ν
     apply (ae_map_iff (fromX_meas β).aemeasurable measurableSet_Ici).mpr

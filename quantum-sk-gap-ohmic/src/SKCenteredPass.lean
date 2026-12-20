@@ -17,7 +17,7 @@ theorem l1_of_variance (i : MemLp f 2 μ) {B t : ℝ} (p : 0 < t)
   let E := ∫ x, f x ∂μ
   let W := fun y => f y - E
   have m : MemLp W 2 μ := i.sub (memLp_const E)
-  have j := (memLp_two_iff_integrable_sq m.1).mp m
+  have j := (memLp_two_iff_integrable_sq m.aestronglyMeasurable).mp m
   have r := integral_mono (((m.integrable (by norm_num)).abs).const_mul (2*t))
     (j.add (integrable_const (t^2))) (by
       intro x

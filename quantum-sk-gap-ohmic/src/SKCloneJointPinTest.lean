@@ -66,10 +66,10 @@ theorem clone_actual_joint_pin_test {Γ β a ε u η M L : ℝ}
     have := (E i).κ_probability
     exact clone_pin_smear_cap (E i).κ (p (E i).r₁) (p (E i).r₂)
   have hPi : Integrable P μ := (integrable_const M).mono'
-    (hFm.comp (measurable_pi_lambda _ (fun i=>clonePanelRaw_meas (n:=n) (E i)))).aestronglyMeasurable
+    (hFm.comp (Measurable.of_eval (fun i=>clonePanelRaw_meas (n:=n) (E i)))).aestronglyMeasurable
     (Eventually.of_forall fun p=>by rw [Real.norm_eq_abs];exact hM _ (hP p))
   have hQi : Integrable Q μ := (integrable_const M).mono'
-    (hFm.comp (measurable_pi_lambda _ (fun i=>clonePanelSmooth_meas (n:=n) (E i)))).aestronglyMeasurable
+    (hFm.comp (Measurable.of_eval (fun i=>clonePanelSmooth_meas (n:=n) (E i)))).aestronglyMeasurable
     (Eventually.of_forall fun p=>by rw [Real.norm_eq_abs];exact hM _ (hQ p))
   have hh : ∀ᵐ p ∂μ, |P p-Q p|≤D+A.indicator (fun _=>2*M) p := by
     filter_upwards [hvalid] with p hp

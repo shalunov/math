@@ -1,6 +1,11 @@
-import SKOscillatorContact
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import SKOscillatorContact
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+
+@[expose] public section
+
 
 noncomputable section
 open Set
@@ -29,12 +34,12 @@ private theorem r102CenteredCoshMode_zero (β : ℝ) : r102CenteredCoshMode β 0
   change Real.cosh (0*(β/2-t.val))=1
   simp
 
-private def r102CoshSpan (β : ℝ) := Submodule.span ℝ (range (r102CenteredCoshMode β))
+def r102CoshSpan (β : ℝ) := Submodule.span ℝ (range (r102CenteredCoshMode β))
 
 private theorem r102CoshSpan_base (β w : ℝ) : r102CenteredCoshMode β w∈r102CoshSpan β :=
   Submodule.subset_span ⟨w,rfl⟩
 
-private theorem r102CoshSpan_mul (β : ℝ) {f g : C(R102HalfLag β,ℝ)}
+theorem r102CoshSpan_mul (β : ℝ) {f g : C(R102HalfLag β,ℝ)}
     (hf : f∈r102CoshSpan β) (hg : g∈r102CoshSpan β) : f*g∈r102CoshSpan β := by
   induction hf,hg using Submodule.span_induction₂ with
   | mem_mem x y hx hy =>

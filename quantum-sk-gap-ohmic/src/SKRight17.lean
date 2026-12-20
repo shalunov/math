@@ -185,7 +185,7 @@ def r102GridRail (k : ℕ) (σ : R102GridStates k) (u : ℝ) : Cube 1 :=
 
 theorem r102_grid_sample_meas (β : ℝ) (k : ℕ) :
     Measurable (r102GridSample β k) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact (measurable_pi_apply (0:Fin 1)).comp
     ((measurable_pi_apply (r102GridPin k i)).comp (rail_m β))
@@ -219,7 +219,7 @@ def r102GridLaw (Γ β : ℝ) (k : ℕ) : Measure (R102GridStates k) :=
 theorem r102_grid_law_prob (hg : 0 ≤ Γ) (hb : 0 < β) (k : ℕ) :
     IsProbabilityMeasure (r102GridLaw Γ β k) := by
   have := free_prob hg hb 1
-  exact Measure.isProbabilityMeasure_map (r102_grid_sample_meas β k).aemeasurable
+  exact ((Measure.isProbabilityMeasure_map_iff (r102_grid_sample_meas β k).aemeasurable).2 inferInstance)
 
 theorem r102_grid_atom_mass (Γ β : ℝ) (k : ℕ) (σ : R102GridStates k) :
     (r102GridLaw Γ β k).real {σ} =
@@ -6232,7 +6232,7 @@ theorem ray_limit_avoids (l : rayLimit hg hb K ρ) {U : Set CloneRetained}
 set_option maxHeartbeats 1600000 in
 theorem ray_diagonal_meas (β : ℝ) (n : ℕ) : Measurable (Qblock (n:=n) β) := by
   have f : Measurable (fun p : History n => fun _ : Unit => p) :=
-    measurable_pi_lambda _ (fun _ => measurable_id)
+    Measurable.of_eval (fun _ => measurable_id)
   intro A hA
   have e := clone_panel_full_meas (n:=n) β () () hA
   exact f e
@@ -7109,8 +7109,7 @@ theorem ray_same_law_slope (hg : 0 < Γ) (hb : 0 < β)
   have sym := ray_sym_diff j ref
   have atch := ray_physical_bias hg.le hb opt p a price h l floor
   let μ := Measure.map (fun y : ℝ => y/β) (η z.val).toMeasure
-  let _ : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map
-    (show Measurable (fun y : ℝ => y/β) from measurable_id.div_const _).aemeasurable
+  let _ : IsProbabilityMeasure μ := ((Measure.isProbabilityMeasure_map_iff (show Measurable (fun y : ℝ => y/β) from measurable_id.div_const _).aemeasurable).2 inferInstance)
   have m := r102_original_AE_right_physical_scalar_step hg hb χ0 (μ:=μ) ref.meas
     r.meas l.meas ref.period r.period l.period ref.bound r.bound l.bound j.dyad ref.dyad
     sym le_rfl base atch

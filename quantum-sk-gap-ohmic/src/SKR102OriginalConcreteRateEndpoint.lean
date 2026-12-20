@@ -1,7 +1,12 @@
-import SKOriginalUnitTapeCylinderLaw
-import SKNativeThresholdPhase
-import SKNativeThresholdScaleCore
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+module
+
+public import SKOriginalUnitTapeCylinderLaw
+public import SKNativeThresholdPhase
+public import SKNativeThresholdScaleCore
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+
+@[expose] public section
+
 
 
 -- SOURCE UNIT SKR102UnitIntegerWindow.lean
@@ -166,7 +171,7 @@ instance originalRateMeasureFromOne_prob (μ₁ : Measure PathP)
   unfold originalRateMeasureFromOne
   split
   · rename_i hr
-    exact Measure.isProbabilityMeasure_map (DilateTape_meas hr).aemeasurable
+    exact ((Measure.isProbabilityMeasure_map_iff (DilateTape_meas hr).aemeasurable).2 inferInstance)
   · infer_instance
 
 /-- The exact seed is a unit-rate, fair, right-continuous original

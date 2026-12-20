@@ -1,4 +1,9 @@
-import SKOriginalDrivenGraph
+module
+
+public import SKOriginalDrivenGraph
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset
@@ -13,7 +18,7 @@ def drivenMode (Ω g : J→ℝ) (q : SKFock.Index J) : SKFock.Fock J :=
 def drivenEigenvalue (Ω g : J→ℝ) (q : SKFock.Index J) : ℝ :=
   (∑ j, Ω j*(q.2 j : ℝ))-physicalElastic Ω g
 
-private theorem drivenMode_orthonormal (Ω g : J→ℝ) : Orthonormal ℝ (drivenMode Ω g) := by
+theorem drivenMode_orthonormal (Ω g : J→ℝ) : Orthonormal ℝ (drivenMode Ω g) := by
   rw [orthonormal_iff_ite]
   rintro ⟨s,q⟩ ⟨r,p⟩
   unfold drivenMode
@@ -43,7 +48,7 @@ theorem finiteBath_map_eq_of_single {F : Type*} [NormedAddCommGroup F] [NormedSp
     simp
   rw [ha,map_smul,map_smul,h]
 
-private theorem drivenMode_orthogonal_eq_bot (Ω g : J→ℝ) :
+theorem drivenMode_orthogonal_eq_bot (Ω g : J→ℝ) :
     (Submodule.span ℝ (range (drivenMode Ω g)))ᗮ=⊥ := by
   let K : Submodule ℝ (SKFock.Fock J) := Submodule.span ℝ (range (drivenMode Ω g))
   apply le_antisymm _ bot_le

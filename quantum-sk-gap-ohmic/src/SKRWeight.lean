@@ -70,7 +70,7 @@ theorem paired_panel_test (h : retainedAlong hg hb N i ρ)
     read_marked_finite hg hb (i j) r l (panel_weight_tame F true)]
   symm
   exact clone_actual_site_restoration_to_empirical hg hb 0 0 l F
-    (F.continuous.measurable.comp (measurable_pi_lambda _ (fun a => clone_panel_full_meas β a.1 a.2)))
+    (F.continuous.measurable.comp (Measurable.of_eval (fun a => clone_panel_full_meas β a.1 a.2)))
     (norm_nonneg F) (fun _ => (Real.norm_eq_abs _).symm.trans_le (F.norm_coe_le_norm _)) (i j)
 
 -- REPORTS

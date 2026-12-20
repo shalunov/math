@@ -33,7 +33,7 @@ theorem r102_L2_abs_schur (H : Kern) (B : R102SquareClock→ℝ) (mB : Measurabl
   let f (u : ℝ×ℝ) := (H u)^2
   have mH : Measurable (fun u=>H u) := (Lp.stronglyMeasurable H).measurable
   have mf : Measurable f := mH.pow_const 2
-  have fi : Integrable f clock2 := (memLp_two_iff_integrable_sq (Lp.memLp H).1).mp (Lp.memLp H)
+  have fi : Integrable f clock2 := (memLp_two_iff_integrable_sq (Lp.memLp H).aestronglyMeasurable).mp (Lp.memLp H)
   have i0 : Integrable (fun w : R102SquareClock => |H w.1| * |H w.2|) (clock2.prod clock2) :=
     (r102_kern_L1 H).abs.mul_prod (r102_kern_L1 H).abs
   have i1 : Integrable (fun w : R102SquareClock=>f w.1) (clock2.prod clock2) := by

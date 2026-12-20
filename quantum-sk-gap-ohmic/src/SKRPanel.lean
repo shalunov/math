@@ -45,7 +45,7 @@ theorem marked_continuous (r : Fin d ↪ ℕ) (l : Fin m → Fin d) : Continuous
 theorem originalRead_meas (β : ℝ) (a : Fin n) (l : Fin m → Fin d) :
     Measurable (originalRead β a l) := by
   have h : Measurable (clone_original_full_overlap_panel (R:=Fin d) (n:=n) β) :=
-    measurable_pi_lambda _ fun j => clone_panel_full_meas β j.1 j.2
+    Measurable.of_eval fun j => clone_panel_full_meas β j.1 j.2
   exact h.prodMk ((clone_original_site_moment_meas β l a).subtype_mk.prodMk
     (clone_empirical_moment_meas β l).subtype_mk)
 
@@ -58,7 +58,7 @@ theorem read_marked_finite (hg : 0 ≤ Γ) (hb : 0 < β) (a : Fin n)
   let H := F ∘ originalRead β a l
   have f : Tame H := pair_tame (f:=F) h (originalRead_meas β a l)
   have q : Measurable (fun p : ℕ → History n => fun j => p (r j)) :=
-    measurable_pi_lambda _ fun j => measurable_pi_apply _
+    Measurable.of_eval fun j => measurable_pi_apply _
   change (∫ x, F (markedRead r l x) ∂((κ ∘ₘ disorder n).map (cloneRetainedActual β a))) = _
   rw [integral_map (f:=fun x => F (markedRead r l x)) (clone_retained_actual_meas β a).aemeasurable
     (h.1.comp (marked_continuous r l).measurable).aestronglyMeasurable]

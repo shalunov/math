@@ -1,4 +1,5 @@
 module
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import SKWardPassage
 
 @[expose] public section
@@ -37,7 +38,7 @@ theorem pair_sample (pos : ∀ k, 0 < N k)
   have m : MeasurableSet {J | ε < |thermalLag β (bondSpectrum (pos k) Γ β J) t - c t|} :=
     measurableSet_lt measurable_const ((bond_lag_cont (pos k) Γ β t).measurable.sub measurable_const).abs
   dsimp only
-  rw [← original_law,Measure.map_apply (measurable_pi_lambda _ coupling_meas) m]
+  rw [← original_law,Measure.map_apply (Measurable.of_eval coupling_meas) m]
   simp_rw [original_spectrum];rfl
 
 theorem unmarked_response (hg : 0 ≤ Γ) (h : SecantUpper Γ hb K)

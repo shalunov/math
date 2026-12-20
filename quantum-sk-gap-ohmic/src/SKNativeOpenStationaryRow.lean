@@ -50,7 +50,7 @@ theorem physicalWindow_pair_le_line_lag {μ : Measure PathP} [IsProbabilityMeasu
     (hn : ∀ u,0≤K.val u) (hs : s∈Icc (-T) T) (ht : t∈Icc (-T) T) :
     orderedWindowPair μ T K s t≤(physicalFreeLineUpdate μ K).val (t-s) := by
   let ν := Measure.map (translateTape s) μ
-  let : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (translateTape_meas s).aemeasurable
+  let : IsProbabilityMeasure ν := ((Measure.isProbabilityMeasure_map_iff (translateTape_meas s).aemeasurable).2 inferInstance)
   have hν : RateP Γ ν := rate_translateTape prior s
   let τ := patchTime (-T-s) (T-s)
   obtain ⟨U,hU⟩ := exists_nat_gt (T+|s|+1)

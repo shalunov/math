@@ -1,4 +1,5 @@
 module
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import SKRight17
 public import SKClonePressureTailConcentration
 
@@ -20,7 +21,7 @@ set_option maxHeartbeats 2400000 in
 private theorem source_marked_Qblock_meas (β : ℝ) (n : ℕ) :
     Measurable (Qblock β : History n → Kern) := by
   let τ : History n → Unit → History n := fun p _=>p
-  have ht : Measurable τ := measurable_pi_lambda _ (fun _=>(measurable_id : Measurable (id : History n→History n)))
+  have ht : Measurable τ := Measurable.of_eval (fun _=>(measurable_id : Measurable (id : History n→History n)))
   let f : (Unit→History n) → Kern := fun p=>Rblock β (p ()) (p ())
   have hf : Measurable f := clone_panel_full_meas (n:=n) β () ()
   exact (hf.comp ht : Measurable (f ∘ τ))

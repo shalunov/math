@@ -1,5 +1,10 @@
-import SKMehlerCoherentTotal
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+module
+
+public import SKMehlerCoherentTotal
+public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set

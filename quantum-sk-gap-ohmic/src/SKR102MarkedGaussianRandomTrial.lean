@@ -1,4 +1,9 @@
-import SKR102MarkedGaussianFixedBatch
+module
+
+public import SKR102MarkedGaussianFixedBatch
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Finset Set ProbabilityTheory

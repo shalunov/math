@@ -1,6 +1,11 @@
-import SKR102ModulationFourierMultiplier
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import SKR102ModulationFourierMultiplier
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.MeasureTheory.Measure.OpenPos
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set AddCircle

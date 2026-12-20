@@ -1,6 +1,11 @@
-import SKFiniteModeFockMehler
-import SKMehlerDrivenOperator
-import SKMehlerBridge
+module
+
+public import SKFiniteModeFockMehler
+public import SKMehlerDrivenOperator
+public import SKMehlerBridge
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Finset
@@ -10,7 +15,7 @@ namespace SK.PhysicalRenewal.Mehl
 
 variable {J : Type*} [Fintype J]
 
-private theorem finiteDriven_pair_continuous (Ω f : J→ℝ) (t : ℝ) :
+theorem finiteDriven_pair_continuous (Ω f : J→ℝ) (t : ℝ) :
     Continuous (fun q : (J→ℝ)×(J→ℝ) => finiteDrivenKernel Ω f t q.1 q.2) := by
   unfold finiteDrivenKernel
   apply continuous_finsetProd
@@ -44,7 +49,7 @@ private theorem finiteDriven_pos {Ω f : J→ℝ} {t : ℝ} (hΩ : ∀ j,0<Ω j)
   exact mul_pos (Real.exp_pos _) (kernel_pos (hΩ j) ht _ _)
 
 set_option maxHeartbeats 450000 in
-private theorem finiteDriven_row_memLp {Ω f : J→ℝ} {t : ℝ}
+theorem finiteDriven_row_memLp {Ω f : J→ℝ} {t : ℝ}
     (hΩ : ∀ j, 0<Ω j) (ht : 0<t) (x : J→ℝ) :
     MemLp (finiteDrivenKernel Ω f t x) 2 volume := by
   have hc : Continuous (finiteDrivenKernel Ω f t x) := by

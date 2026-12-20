@@ -1,5 +1,10 @@
-import SKR102PositiveOscillatorProbe
-import SKCommonProbes
+module
+
+public import SKR102PositiveOscillatorProbe
+public import SKCommonProbes
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Micro WardSpectral
@@ -15,13 +20,13 @@ def r102RawModulatedProbe (β a w ε : ℝ) (f : ℝ → ℝ) (v : ℝ × ℝ) :
 private theorem r102_osc_mul_mem {β w : ℝ} (hb : 0<β) {f : (ℝ×ℝ) → ℝ}
     (mf : Measurable f) {M : ℝ} (hM : 0≤M) (bf : ∀ v, |f v|≤M) :
     MemLp (fun v=>f v*oscillator β w v) 2 clock2 := by
-  refine MemLp.of_bound (mf.aestronglyMeasurable.mul (osc_mem hb w).1) M ?_
+  refine MemLp.of_bound (mf.aestronglyMeasurable.mul (osc_mem hb w).aestronglyMeasurable) M ?_
   filter_upwards [osc_bound hb] with v hv
   simp only [Real.norm_eq_abs,abs_mul]
   exact (mul_le_mul_of_nonneg_right (bf v) (abs_nonneg _)).trans
     (mul_le_of_le_one_right hM (hv w))
 
-private theorem r102_osc_mul_linear_mem {β w : ℝ} (hb : 0<β) {f : ℝ→ℝ} (tf : Tame f) :
+theorem r102_osc_mul_linear_mem {β w : ℝ} (hb : 0<β) {f : ℝ→ℝ} (tf : Tame f) :
     MemLp (fun v=>((f v.1+f v.2)*oscillator β w v)) 2 clock2 :=
   r102_osc_mul_mem (f:=fun v=>f v.1+f v.2) hb
     ((tf.1.comp measurable_fst).add (tf.1.comp measurable_snd))
@@ -30,7 +35,7 @@ private theorem r102_osc_mul_linear_mem {β w : ℝ} (hb : 0<β) {f : ℝ→ℝ}
     (fun v=>(abs_add_le (f v.1) (f v.2)).trans
       (add_le_add (tf.2.choose_spec _) (tf.2.choose_spec _)))
 
-private theorem r102_osc_mul_quad_mem {β w : ℝ} (hb : 0<β) {f : ℝ→ℝ} (tf : Tame f) :
+theorem r102_osc_mul_quad_mem {β w : ℝ} (hb : 0<β) {f : ℝ→ℝ} (tf : Tame f) :
     MemLp (fun v=>((f v.1*f v.2)*oscillator β w v)) 2 clock2 := by
   refine r102_osc_mul_mem (f:=fun v=>f v.1*f v.2) hb
     ((tf.1.comp measurable_fst).mul (tf.1.comp measurable_snd))

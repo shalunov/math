@@ -33,7 +33,7 @@ theorem usable_panel (u : usableWeight μ f) (d : ℕ) :
   have h : ∀ᵐ x ∂Measure.pi (fun _ : Fin d => μ), ∀ i, 1 ≤ f (x i) :=
     Measure.ae_le_pi (μ:=fun _ : Fin d => μ) (f:=fun _ _ => (1:ℝ)) (f':=fun _ => f) (fun _ => u.2.2)
   filter_upwards [h] with x a
-  exact Finset.one_le_prod (fun i _ => a i)
+  exact Finset.one_le_prod₀ (fun i _ => a i)
 
 theorem product_draw (u : usableWeight μ f) (d : ℕ) :
     Measure.pi (fun _ : Fin d => weightedDraw μ f) =

@@ -1,4 +1,9 @@
-import SKR102FiniteSlabPartitionIdentity
+module
+
+public import SKR102FiniteSlabPartitionIdentity
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral

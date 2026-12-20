@@ -50,7 +50,7 @@ theorem tilt_recover (h : FoldedLaw β c ν) :
     (bothTilt β ν).map abs = halfTilt β ν + halfTilt β ν := by
   have a : ∀ᵐ x ∂halfTilt β ν, 0 ≤ x :=
     (withDensity_absolutelyContinuous _ _).ae_le h.support
-  rw [bothTilt,Measure.map_add _ _ measurable_abs,Measure.map_map measurable_abs measurable_neg]
+  rw [bothTilt,Measure.map_add _ _ (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable,Measure.map_map (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable measurable_neg]
   have e : abs =ᵐ[halfTilt β ν] id := a.mono fun _ hx => abs_of_nonneg hx
   have f : abs ∘ Neg.neg =ᵐ[halfTilt β ν] id :=
     a.mono fun x hx => (abs_neg x).trans (abs_of_nonneg hx)

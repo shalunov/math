@@ -1,4 +1,9 @@
-import SKR102MarkedGaussianRowMoments
+module
+
+public import SKR102MarkedGaussianRowMoments
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Finset Set ProbabilityTheory
@@ -37,7 +42,7 @@ theorem r102_marked_gaussian_fixed_weight_integrable (hg : 0≤Γ) (hb : 0<β) (
       (iidPaths (ringLaw Γ β K) d) := by
     refine (integrable_const (∏ i,C i)).mono' mf.aestronglyMeasurable (.of_forall fun p=>?_ )
     rw [Real.norm_eq_abs,gMass,Finset.abs_prod]
-    exact Finset.prod_le_prod (fun _ _=>abs_nonneg _) (fun i _=>hC i (p i))
+    exact Finset.prod_le_prod₀ (fun _ _=>abs_nonneg _) (fun i _=>hC i (p i))
   apply g_pos_fubini mfj (fun _=>Real.exp_pos _) mi
   exact .of_forall fun p=>⟨Finset.prod_pos (fun _ _=>Real.exp_pos _),g_mass_identity hb Y (x,p) hx⟩
 

@@ -123,7 +123,9 @@ theorem physical_lattice_sector_cover (Coup : ℕ → C → ℝ)
             (cover p.val.1 p.val.2) J K JM KM P)
       have heq : classSum key q (mass before)=classSum key q (mass (after z')) :=
         (eqFor before).trans ((congrArg ENNReal.ofReal he).trans (eqFor (after z')).symm)
-      exact le_of_eq heq |>.trans (ENNReal.le_tsum z')
+      exact le_of_eq heq |>.trans
+        (ENNReal.le_tsum (f := fun z : {z : ℤ // project r z=b} =>
+          classSum key q (mass (after z))) z')
     · have hn (p : {p // key p=q}) : mass before p.val=0 := by
         unfold mass
         simp [show ¬before p.val from fun hh => h ⟨p,hh⟩]

@@ -179,6 +179,7 @@ theorem j_split (e : JInvariant σ) (n : ℕ) :
     (e _).measurable.prodMk (measurable_pi_apply _)
   have w : σ.toMeasure ⊗ₘ jK σ = σ.toMeasure.map (fun z => (jShift (jDrop 1) z,z 0)) := by
     have k := compProd_map_condDistrib (mβ:=inferInstanceAs (MeasurableSpace GramSample)) (μ:=σ.toMeasure) (X:=jShift (jDrop 1))
+      (e (jDrop 1)).measurable.aemeasurable
       (show Measurable (fun z : GramSample => z 0) from measurable_pi_apply _).aemeasurable
     rw [(e _).map_eq] at k
     exact k
@@ -399,7 +400,7 @@ def jDirect (σ : ProbabilityMeasure GramSample) (z : GramSample) : ProbabilityM
 theorem j_direct_meas (σ : ProbabilityMeasure GramSample) : Measurable (jDirect σ) :=
   (jK σ).measurable.subtype_mk
 
-def jXi (σ : ProbabilityMeasure GramSample) := σ.map (j_direct_meas σ).aemeasurable
+def jXi (σ : ProbabilityMeasure GramSample) := σ.map (jDirect σ)
 
 theorem j_mixture (e : JInvariant σ) {f : (Fin d → GramPoint) → ℝ} (b : Tame f) :
     (∫ x, f x ∂σ.toMeasure.map (jHead d)) =

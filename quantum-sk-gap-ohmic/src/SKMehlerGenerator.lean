@@ -1,5 +1,10 @@
-import SKMehlerScalar
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import SKMehlerScalar
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter

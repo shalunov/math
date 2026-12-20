@@ -31,7 +31,7 @@ theorem clone_primal_marked_read_marked_finite (K₀ : Kern) (hg : 0 ≤ Γ) (hb
   let H := F ∘ originalRead β a l
   have f : Tame H := pair_tame (f:=F) h (originalRead_meas β a l)
   have q : Measurable (fun p : ℕ → History n => fun j => p (r j)) :=
-    measurable_pi_lambda _ fun j => measurable_pi_apply _
+    Measurable.of_eval fun j => measurable_pi_apply _
   change (∫ x, F (markedRead r l x) ∂((κ ∘ₘ disorder n).map (cloneRetainedActual β a))) = _
   rw [integral_map (f:=fun x => F (markedRead r l x)) (clone_retained_actual_meas β a).aemeasurable
     (h.1.comp (marked_continuous r l).measurable).aestronglyMeasurable]
@@ -68,7 +68,7 @@ theorem clone_primal_marked_paired_panel_test (h : Tendsto (fun k => cloneRetain
     clone_primal_marked_read_marked_finite K₀ hg hb (i j) r l (panel_weight_tame F true)]
   symm
   exact clone_actual_site_restoration_to_empirical hg hb 0 K₀ l F
-    (F.continuous.measurable.comp (measurable_pi_lambda _ (fun a => clone_panel_full_meas β a.1 a.2)))
+    (F.continuous.measurable.comp (Measurable.of_eval (fun a => clone_panel_full_meas β a.1 a.2)))
     (norm_nonneg F) (fun _ => (Real.norm_eq_abs _).symm.trans_le (F.norm_coe_le_norm _)) (i j)
 
 theorem clone_primal_marked_paired_full_test (h : Tendsto (fun k => cloneRetainedLaw hg hb 0 K₀ (i k)) atTop (𝓝 ρ)) (k : CloneMomentKey) (F : FullBlocks →ᵇ ℝ) :

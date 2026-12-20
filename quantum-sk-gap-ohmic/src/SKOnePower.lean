@@ -18,7 +18,7 @@ theorem feature_tame (β : ℝ) (i : TensorIndex n k) : Tame (powerFeature β i)
   refine ⟨Finset.measurable_fun_prod Finset.univ (fun (j : Fin k) _ => (mean_tame β (i j)).1.div_const (Real.sqrt n)),
     ∏ _ : Fin k, (1:ℝ)/Real.sqrt n, fun p => ?_⟩
   simp only [powerFeature,multiCoeff,abs_prod]
-  apply Finset.prod_le_prod (fun _ _ => abs_nonneg _)
+  apply Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _)
   intro j _
   rw [abs_div,abs_of_nonneg (Real.sqrt_nonneg n)]
   exact div_le_div_of_nonneg_right (mean_abs ..) (Real.sqrt_nonneg _)

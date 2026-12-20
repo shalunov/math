@@ -1,5 +1,10 @@
-import SKColdOriginalHighFieldCanonical
-import SKNativeOriginalStrictThresholdInterval
+module
+
+public import SKColdOriginalHighFieldCanonical
+public import SKNativeOriginalStrictThresholdInterval
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Passive Transfer Marked

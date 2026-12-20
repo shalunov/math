@@ -57,7 +57,7 @@ private theorem closed_weight_invert (Γ β : ℝ) (x : Cube n) (k : ℕ) :
 def invertRail (x : Rail n) : Rail n := fun t=>invertCube (x t)
 
 theorem invertRail_meas (n : ℕ) : Measurable (invertRail (n:=n)) :=
-  measurable_pi_lambda _ fun t=>
+  Measurable.of_eval fun t=>
     (measurable_of_finite (invertCube (n:=n))).comp (measurable_pi_apply t)
 
 theorem rail_record_invert (β : ℝ) (x : Cube n) (k : ℕ) (w : Tape n k) :
@@ -78,7 +78,8 @@ private theorem invert_site_batch (β Γ : ℝ) (x : Cube 1) (k : ℕ) :
 
 theorem invert_freeSite (Γ β : ℝ) : (freeSite Γ β).map invertRail = freeSite Γ β := by
   unfold freeSite freeLoops gibbsLoops loopMass fromStart
-  simp only [Measure.map_smul]
+  simp only [Measure.map_smul _ (rail_m β).aemeasurable,
+    Measure.map_smul _ (invertRail_meas 1).aemeasurable]
   congr 1
   rw [Measure.map_sum (rail_m β).aemeasurable,Measure.map_sum (invertRail_meas 1).aemeasurable]
   rw [← Measure.sum_comp_equiv (invertCubeEquiv 1)]

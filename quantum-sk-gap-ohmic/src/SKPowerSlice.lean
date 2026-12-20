@@ -39,7 +39,7 @@ theorem slice_tame_load (I : Fin n → Fin m) (β γ : ℝ) (a : ℕ → ℝ) (s
   refine ⟨Finset.measurable_fun_prod _ (fun i _ => (mean_tame _ _).1.div_const _),
     ∏ _ : Fin (j.1.val+1), (1:ℝ)/Real.sqrt n, fun p => ?_⟩
   simp only [multiCoeff,abs_prod]
-  apply Finset.prod_le_prod (fun _ _ => abs_nonneg _)
+  apply Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _)
   intro i _
   rw [abs_div,abs_of_nonneg (Real.sqrt_nonneg n)]
   exact div_le_div_of_nonneg_right (mean_abs ..) (Real.sqrt_nonneg _)

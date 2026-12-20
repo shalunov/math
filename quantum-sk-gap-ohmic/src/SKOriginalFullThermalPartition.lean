@@ -1,9 +1,14 @@
-import SKOriginalCalendarAbsoluteBound
-import SKOriginalFockSeries
-import SKOriginalThermalTrace
-import SKExactOrderedTraceInfrastructure
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import SKOriginalCalendarClosedTrace
+module
+
+public import SKOriginalCalendarAbsoluteBound
+public import SKOriginalFockSeries
+public import SKOriginalThermalTrace
+public import SKExactOrderedTraceInfrastructure
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import SKOriginalCalendarClosedTrace
+
+@[expose] public section
+
 
 -- SOURCE SEGMENT SKOriginalGapWord
 

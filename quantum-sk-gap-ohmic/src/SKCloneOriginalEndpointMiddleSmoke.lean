@@ -91,7 +91,7 @@ theorem clone_original_actual_grouped_cut_limit_closed_top {I : Type} [Fintype I
     le_of_tendsto ((hP i).tendsto_at y).abs (Eventually.of_forall fun k=>fCap i k y)
   have nCap (f : I→ℝ) (h : ∀ i,|f i|≤1) : |∏ i,f i|≤1 := by
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>h i)
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>h i)
   have cT (k : ℕ) : Tame (CgP k) :=
     ⟨Finset.measurable_fun_prod _ fun i _=>
       (clone_scalar_pull_tame (hF _) (gT i _).1 _ (fun _=>measureReal_nonneg) _ _).1,

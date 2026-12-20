@@ -1,5 +1,10 @@
-import SKR102FiniteCubeLabelTraceEnvelope
-import SKR102FixedLabeledOscillatorWord
+module
+
+public import SKR102FiniteCubeLabelTraceEnvelope
+public import SKR102FixedLabeledOscillatorWord
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset MeasureTheory Micro

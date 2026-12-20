@@ -67,7 +67,7 @@ theorem mesh_slice (k j : ℕ) (z : ↥Band) :
 def coarse (k : ℕ) (u : Edges m) : Edges m := fun e => rounded k (u e)
 
 theorem coarse_meas (k m : ℕ) : Measurable (coarse (m:=m) k) :=
-  measurable_pi_lambda _ fun e => (mesh_meas k).comp (measurable_pi_apply e)
+  Measurable.of_eval fun e => (mesh_meas k).comp (measurable_pi_apply e)
 
 theorem affine_all {w : ℝ} (h : 0 ≤ w) (r u b : ℝ) :
     massStep w r (fun x => x+b) u = u+b+w*r^2/2 := by

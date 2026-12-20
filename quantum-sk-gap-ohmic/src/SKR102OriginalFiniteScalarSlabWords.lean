@@ -1,8 +1,15 @@
-import SKR102FixedLabeledOscillatorWord
-import SKOriginalExactCircleMatching
-import SKR102LabeledSlabCells
-import SKR102OriginalRatePActionBridge
-import SKR102IntervalOscillatorModulation
+module
+
+public import SKR102FixedLabeledOscillatorWord
+public import SKOriginalExactCircleMatching
+public import SKR102LabeledSlabCells
+public import SKR102OriginalRatePActionBridge
+import all SKOriginalRealClockAction
+import all SKR102OriginalRatePActionBridge
+public import SKR102IntervalOscillatorModulation
+
+@[expose] public section
+
 
 -- Source unit SKR102FixedLabeledFoldedAction
 
@@ -617,7 +624,7 @@ open scoped ENNReal InnerProductSpace lp BigOperators Classical
 namespace SK
 open PhysicalRenewal.Mehl
 
-private def r102ExtendTapeLabels {N d : ℕ} (hN : 0<N) (l : Fin d→Fin N)
+def r102ExtendTapeLabels {N d : ℕ} (hN : 0<N) (l : Fin d→Fin N)
     (i : ℕ) : Fin N := if e : i < d then l ⟨i,e⟩ else ⟨0,hN⟩
 
 private theorem r102_extendTapeLabels_on {N d : ℕ} (hN : 0<N) (l : Fin d→Fin N) :

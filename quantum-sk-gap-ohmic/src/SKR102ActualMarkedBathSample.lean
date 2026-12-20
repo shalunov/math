@@ -1,5 +1,10 @@
-import SKR102MarkedGaussianRingPrior
-import SKDPhysical
+module
+
+public import SKR102MarkedGaussianRingPrior
+public import SKDPhysical
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Finset Set ProbabilityTheory

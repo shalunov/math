@@ -15,7 +15,7 @@ def cloneWindowFn (A : Set (ℝ×ℝ)) (x : ℝ×ℝ) : ℝ :=
 
 theorem cloneWindow_mem {A : Set (ℝ×ℝ)} (hA : MeasurableSet A) :
     MemLp (cloneWindowFn A) 2 clock2 :=
-  (memLp_const _).indicator hA
+  (memLp_const _).indicator hA.nullMeasurableSet
 
 def cloneWindowKern {A : Set (ℝ×ℝ)} (hA : MeasurableSet A) : Kern :=
   (cloneWindow_mem hA).toLp _

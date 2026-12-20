@@ -1,4 +1,9 @@
-import SKR102OriginalLabeledMeasure
+module
+
+public import SKR102OriginalLabeledMeasure
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Micro Finset

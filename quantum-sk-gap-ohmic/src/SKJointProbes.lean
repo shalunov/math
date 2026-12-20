@@ -17,7 +17,7 @@ def approxProbes (hb : 0 < β) (m : ℕ) (z : GridSpace β) :=
 
 omit [Fintype ι] in
 theorem probes_meas (n : ℕ) : Measurable (probes (n := n) x y) :=
-  measurable_pi_lambda _ fun _ => Q_meas ..
+  Measurable.of_eval fun _ => Q_meas ..
 
 omit [Fintype ι] in
 theorem approx_cont (hb : 0 < β) (m : ℕ) : Continuous (approxProbes x y hb m) :=

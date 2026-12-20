@@ -1,4 +1,5 @@
 module
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import SKDGeometry
 
 @[expose] public section
@@ -66,7 +67,7 @@ theorem normal_laplace_scaled {r t : ℝ} (k : Measurable f) (h : μ.map f = sca
     Integrable (fun g => Real.exp (t * |f g|)) μ ∧
     (∫ g, Real.exp (t * |f g|) ∂μ) ≤ 2 * Real.exp (8 * β^2) := by
   have e (s : ℝ) : (∫ g, Real.exp (s * f g) ∂μ) = Real.exp (β^2 * (r*s)^2/2) := by
-    have a := mgf_gaussianReal (μ:=0) (v:=⟨β^2*r^2,by positivity⟩) h s
+    have a := mgf_gaussianReal (μ:=0) (v:=⟨β^2*r^2,by positivity⟩) ⟨k.aemeasurable, h⟩ s
     rw [mgf] at a
     refine a.trans ?_
     congr 1

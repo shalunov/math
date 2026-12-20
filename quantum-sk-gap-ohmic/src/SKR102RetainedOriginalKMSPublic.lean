@@ -50,12 +50,10 @@ def r102RetainedGridLaw (hΓ : 0≤Γ) (hβ : 0<β) (i : Fin n) (j : ℕ) :
     unfold r102OriginalRaw
     infer_instance
   exact ⟨(r102OriginalRaw hΓ hβ).map (r102RetainedGridMap β i j),
-    Measure.isProbabilityMeasure_map (r102_retained_grid_map_meas β i j).aemeasurable⟩
+    ((Measure.isProbabilityMeasure_map_iff (r102_retained_grid_map_meas β i j).aemeasurable).2 inferInstance)⟩
 
 theorem r102_retained_pair_fst (hΓ : 0≤Γ) (hβ : 0<β) (i : Fin n) (j : ℕ) :
-    (r102RetainedGridLaw hΓ hβ i j).map
-      (continuous_fst.measurable.aemeasurable : AEMeasurable Prod.fst
-        (r102RetainedGridLaw hΓ hβ i j : Measure (R102RetainedGrid β))) =
+    (r102RetainedGridLaw hΓ hβ i j).map Prod.fst =
       cloneRetainedLaw hΓ hβ 0 0 i := by
   apply ProbabilityMeasure.toMeasure_injective
   change ((r102OriginalRaw hΓ hβ).map (r102RetainedGridMap β i j)).map Prod.fst =
@@ -64,9 +62,7 @@ theorem r102_retained_pair_fst (hΓ : 0≤Γ) (hβ : 0<β) (i : Fin n) (j : ℕ)
   rfl
 
 theorem r102_retained_pair_snd (hΓ : 0≤Γ) (hβ : 0<β) (i : Fin n) (j : ℕ) :
-    (r102RetainedGridLaw hΓ hβ i j).map
-      (continuous_snd.measurable.aemeasurable : AEMeasurable Prod.snd
-        (r102RetainedGridLaw hΓ hβ i j : Measure (R102RetainedGrid β))) =
+    (r102RetainedGridLaw hΓ hβ i j).map Prod.snd =
       gridLaw hΓ hβ n := by
   apply ProbabilityMeasure.toMeasure_injective
   change ((r102OriginalRaw hΓ hβ).map (r102RetainedGridMap β i j)).map Prod.snd =
@@ -86,7 +82,7 @@ theorem r102_retained_grid_extend (hΓ : 0≤Γ) (hβ : 0<β)
     (hρ : Tendsto (fun k=>cloneRetainedLaw hΓ hβ 0 0 (i k)) atTop (𝓝 ρ)) :
     ∃ (φ : ℕ→ℕ) (η : ProbabilityMeasure (R102RetainedGrid β)), StrictMono φ ∧
       Tendsto (fun k=>r102RetainedGridLaw hΓ hβ (i (φ k)) j) atTop (𝓝 η) ∧
-      η.map (measurable_fst.aemeasurable : AEMeasurable Prod.fst (η : Measure (R102RetainedGrid β))) = ρ := by
+      η.map Prod.fst = ρ := by
   let μ := fun k=>r102RetainedGridLaw hΓ hβ (i k) j
   have ht : IsTightMeasureSet {((ν : ProbabilityMeasure (R102RetainedGrid β)) : Measure (R102RetainedGrid β)) |
       ν ∈ Set.range μ} := by
@@ -99,7 +95,7 @@ theorem r102_retained_grid_extend (hΓ : 0≤Γ) (hβ : 0<β)
     have he : (C ×ˢ (Set.univ : Set (GridSpace β)))ᶜ =
         (Prod.fst : R102RetainedGrid β→CloneRetained) ⁻¹' Cᶜ := by ext; simp
     rw [he,← Measure.map_apply measurable_fst hC.isClosed.measurableSet.compl]
-    change ((μ m).map (measurable_fst.aemeasurable) : Measure CloneRetained) Cᶜ≤ε
+    change ((μ m).map Prod.fst : Measure CloneRetained) Cᶜ≤ε
     rw [r102_retained_pair_fst hΓ hβ (i m) j]
     exact hcut (N m) 0 0 (i m) le_rfl
   have hclosed : IsCompact (closure (Set.range μ)) := isCompact_closure_of_isTightMeasureSet ht
@@ -143,8 +139,7 @@ theorem r102_retained_grid_hilbert_agreement (hΓ : 0≤Γ) (hβ : 0<β)
     (hη : Tendsto (fun k=>r102RetainedGridLaw hΓ hβ (i k) j) atTop (𝓝 η)) :
     ∀ᵐ x ∂(η : Measure (R102RetainedGrid β)),
       unitProfile Γ hβ x.2 =ᵐ[clock2] x.1.1 (j,j) := by
-  let ν : ProbabilityMeasure (GridSpace β) := η.map
-    (measurable_snd.aemeasurable : AEMeasurable Prod.snd (η : Measure (R102RetainedGrid β)))
+  let ν : ProbabilityMeasure (GridSpace β) := η.map Prod.snd
   have hG : Tendsto (fun k=>gridLaw hΓ hβ (N k)) atTop (𝓝 ν) := by
     have b := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ hη
       (continuous_snd : Continuous (Prod.snd : R102RetainedGrid β→GridSpace β))
@@ -226,15 +221,14 @@ theorem r102_retained_original_kms (hΓ : 0≤Γ) (hβ : 0<β)
     {ρ : ProbabilityMeasure CloneRetained}
     (hρ : Tendsto (fun k=>cloneRetainedLaw hΓ hβ 0 0 (i k)) atTop (𝓝 ρ)) :
     ∃ (η : ProbabilityMeasure (R102RetainedGrid β)) (f : GridSpace β→SpectrumP),
-      η.map (measurable_fst.aemeasurable : AEMeasurable Prod.fst (η : Measure (R102RetainedGrid β))) = ρ ∧
+      η.map Prod.fst = ρ ∧
       Measurable (fun z => (f z : Measure ℝ)) ∧
       ∀ᵐ x ∂(η : Measure (R102RetainedGrid β)),
         unitProfile Γ hβ x.2 =ᵐ[clock2] x.1.1 (j,j) ∧
         FoldedLaw β (profile Γ hβ x.2) (f x.2 : Measure ℝ) ∧
         contactValue β (physicalF Γ β) 0 (x.1.1 (j,j)) = envelope β (physicalF Γ β) 0 := by
   obtain ⟨φ,η,hφ,hη,e⟩ := r102_retained_grid_extend hΓ hβ N i j hρ
-  let ν : ProbabilityMeasure (GridSpace β) := η.map
-    (measurable_snd.aemeasurable : AEMeasurable Prod.snd (η : Measure (R102RetainedGrid β)))
+  let ν : ProbabilityMeasure (GridSpace β) := η.map Prod.snd
   have hG : Tendsto (fun k=>gridLaw hΓ hβ (N (φ k))) atTop (𝓝 ν) := by
     have b := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ hη
       (continuous_snd : Continuous (Prod.snd : R102RetainedGrid β→GridSpace β))

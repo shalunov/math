@@ -45,7 +45,7 @@ theorem clone_original_finite_tested_price {Γ β s ε θ : ℝ} (hΓ : 0≤Γ) 
   have hc (p : Fin d→History 1) : |B p|≤1 := by
     unfold B clonePhysicalTerminalMonomial
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun j _=>mean_abs β (0:Fin 1) (p (r j)))
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun j _=>mean_abs β (0:Fin 1) (p (r j)))
   let G := cloneActualTerminalLog Γ β X (t k) θ B
   have hfin := clone_finite_physical_group_price (θ:=θ) hΓ hβ hs hε hn k t ht hm hT hL u hA r w
     (fun j=>(hw j).1) (fun j=>(hw j).2) hW hE

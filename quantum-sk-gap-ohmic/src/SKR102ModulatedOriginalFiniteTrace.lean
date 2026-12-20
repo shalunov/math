@@ -1,4 +1,9 @@
-import SKR102OriginalModulatedOscillator
+module
+
+public import SKR102OriginalModulatedOscillator
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Micro WardSpectral

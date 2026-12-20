@@ -1,6 +1,11 @@
-import SKR102GaugeOriginalPrefixAssembly
-import SKR102RootedGaugeTraceBound
-import SKSpectralHeatSplit
+module
+
+public import SKR102GaugeOriginalPrefixAssembly
+public import SKR102RootedGaugeTraceBound
+public import SKSpectralHeatSplit
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Set

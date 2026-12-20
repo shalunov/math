@@ -1,5 +1,10 @@
-import SKTraceSplitHS
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import SKTraceSplitHS
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter
@@ -12,13 +17,13 @@ private theorem realLp_norm_sq {I : Type*} (u : lp (fun _ : I => ℝ) 2) :
   simpa only [ENNReal.toReal_ofNat,← Nat.cast_ofNat (R:=ℝ) (n:=2),Real.rpow_natCast,
     Real.norm_eq_abs,sq_abs] using lp.norm_rpow_eq_tsum (by simp : 0<(2:ℝ≥0∞).toReal) u
 
-private theorem realLp_sq_mem {I : Type*} (u : I→ℝ) :
+theorem realLp_sq_mem {I : Type*} (u : I→ℝ) :
     Memℓp u 2 ↔ Summable (fun i => (u i)^2) := by
   rw [memℓp_gen_iff (by simp : 0<(2:ℝ≥0∞).toReal)]
   simp only [ENNReal.toReal_ofNat,← Nat.cast_ofNat (R:=ℝ) (n:=2),Real.rpow_natCast,
     Real.norm_eq_abs,sq_abs]
 
-private def realDiagonalApply {I : Type*} (w : I→ℝ) {C : ℝ} (h : ∀i, |w i|≤C)
+def realDiagonalApply {I : Type*} (w : I→ℝ) {C : ℝ} (h : ∀i, |w i|≤C)
     (u : lp (fun _ : I => ℝ) 2) : lp (fun _ : I => ℝ) 2 :=
   ⟨fun i => w i * u i, (realLp_sq_mem _).mpr (by
     have hS := (realLp_sq_mem (⇑u)).mp (lp.memℓp u)
@@ -29,7 +34,7 @@ private def realDiagonalApply {I : Type*} (w : I→ℝ) {C : ℝ} (h : ∀i, |w 
     rw [mul_pow]
     exact mul_le_mul_of_nonneg_right hh (sq_nonneg _))⟩
 
-private def realDiagonalLinear {I : Type*} (w : I→ℝ) {C : ℝ} (h : ∀i, |w i|≤C) :
+def realDiagonalLinear {I : Type*} (w : I→ℝ) {C : ℝ} (h : ∀i, |w i|≤C) :
     (lp (fun _ : I => ℝ) 2) →ₗ[ℝ] lp (fun _ : I => ℝ) 2 where
   toFun := realDiagonalApply w h
   map_add' u v := lp.ext (funext fun i => by
@@ -39,7 +44,7 @@ private def realDiagonalLinear {I : Type*} (w : I→ℝ) {C : ℝ} (h : ∀i, |w
     change w i*(r*u i) = r*(w i*u i)
     ring)
 
-private theorem realDiagonal_bound {I : Type*} (w : I→ℝ) {C : ℝ} (hc : 0≤C)
+theorem realDiagonal_bound {I : Type*} (w : I→ℝ) {C : ℝ} (hc : 0≤C)
     (h : ∀i, |w i|≤C) (u : lp (fun _ : I => ℝ) 2) :
     ‖realDiagonalLinear w h u‖ ≤ C*‖u‖ := by
   apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hc (norm_nonneg _))).mp
@@ -67,7 +72,7 @@ theorem realDiagonal_at {I : Type*} (w : I→ℝ) (C : ℝ) (hc : 0≤C) (h : �
 
 variable {I K E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private theorem spectral_weight_bound (ell : I→ℝ) {C t : ℝ} (hC : ∀i, -C≤ell i) (ht : 0≤t) (i : I) :
+theorem spectral_weight_bound (ell : I→ℝ) {C t : ℝ} (hC : ∀i, -C≤ell i) (ht : 0≤t) (i : I) :
     |Real.exp (-t*ell i)| ≤ Real.exp (t*C) := by
   rw [abs_of_pos (Real.exp_pos _)]
   apply Real.exp_le_exp.mpr

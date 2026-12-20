@@ -1,5 +1,10 @@
-import SKRealSpectralHeat
-import SKFockDiagonal
+module
+
+public import SKRealSpectralHeat
+public import SKFockDiagonal
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter

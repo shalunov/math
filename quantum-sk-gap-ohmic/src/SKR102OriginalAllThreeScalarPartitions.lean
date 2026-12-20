@@ -1,5 +1,11 @@
-import SKR102OriginalFiniteScalarAggregate
-import SKR102FiniteSlabPartitionIdentity
+module
+
+public import SKR102OriginalFiniteScalarAggregate
+import all SKR102OriginalFiniteScalarSlabWords
+public import SKR102FiniteSlabPartitionIdentity
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Finset Micro WardSpectral
@@ -76,7 +82,7 @@ def r102CalibratedFullSlabScalarSum {N : ℕ} (hN : 0<N) {β b : ℝ}
     (G : Sample N) (k l : Fin 2) : ℝ≥0∞ :=
   r102ClosedTwoSlabScalarSum Γ β (β*b)
     (r102ReplicatedOriginalTwoSlabWord hN (mul_pos hβ h0)
-      (by simpa only [mul_one] using mul_lt_mul_of_pos_left h1 hβ)
+      (show β*b<β by simpa only [mul_one] using mul_lt_mul_of_pos_left h1 hβ)
       (r102_calibrated_mode_frequency_pos hw hW) U (r102SlabCalibratedCoupling β a w A W)
       (r102SlabCalibratedMultiplier b ε k) (r102SlabCalibratedMultiplier b ε l) G)
 

@@ -1,6 +1,11 @@
-import SKR102OriginalCanonicalClockJoined
-import SKWholeClockSelected
-import SKR102OriginalResidualFields
+module
+
+public import SKR102OriginalCanonicalClockJoined
+public import SKWholeClockSelected
+public import SKR102OriginalResidualFields
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Topology ProbabilityTheory Marked

@@ -1,9 +1,14 @@
-import SKFockMehlerFoldedMatch
-import SKOriginalMarkedSpinPath
-import SKFockCutoffPeriodization
-import SKOriginalCommonRingGaussian
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SKFockMehlerFoldedMatch
+public import SKOriginalMarkedSpinPath
+public import SKFockCutoffPeriodization
+public import SKOriginalCommonRingGaussian
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
+
 
 -- SOURCE SEGMENT SKExactFoldedPhysicalCalendar
 
@@ -318,7 +323,7 @@ private theorem strictAbsoluteCalendar_joint_measurable (n : ℕ) :
     let A (p : ℝ×(Fin (n+1)→ℝ)) := p.2 (Fin.last n)
     let B (p : ℝ×(Fin (n+1)→ℝ)) := Fin.init p.2
     have hA : Measurable A := (measurable_pi_apply _).comp measurable_snd
-    have hB : Measurable B := measurable_pi_lambda _ (fun i =>
+    have hB : Measurable B := Measurable.of_eval (fun i =>
       (measurable_pi_apply i.castSucc).comp measurable_snd)
     change MeasurableSet ({p : ℝ×(Fin (n+1)→ℝ) | 0<A p} ∩
       {p | A p<p.1} ∩ (fun p => (A p,B p)) ⁻¹' {q : ℝ×(Fin n→ℝ) | q.2∈strictAbsoluteCalendar n q.1})

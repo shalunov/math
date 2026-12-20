@@ -36,13 +36,13 @@ def observeGrid (β : ℝ) (p : History n) : GridSpace β :=
   fun q => ⟨Q p q.1 q.2,abs_le.mp (Q_cap ..)⟩
 
 theorem observe_grid_meas (β : ℝ) (n : ℕ) : Measurable (observeGrid (n := n) β) :=
-  measurable_pi_lambda _ (fun _ => (Q_meas _ _ _).subtype_mk)
+  Measurable.of_eval (fun _ => (Q_meas _ _ _).subtype_mk)
 
 variable {Γ β : ℝ}
 
 def gridLaw (hg : 0 ≤ Γ) (hb : 0 < β) (n : ℕ) : ProbabilityMeasure (GridSpace β) :=
   (show ProbabilityMeasure (History n) from ⟨annealed n Γ β,annealed_prob hg hb.le n⟩).map
-    (observe_grid_meas β n).aemeasurable
+    (observeGrid β)
 
 structure GridLimit (hg : 0 ≤ Γ) (hb : 0 < β) (μ : ProbabilityMeasure (GridSpace β)) : Prop where
   subsequence : ∃ N : ℕ → ℕ, Tendsto N atTop atTop ∧

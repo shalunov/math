@@ -1,5 +1,10 @@
-import SKR102Pass18SelectionJoin
-import SKCloneMarkedWindowLower
+module
+
+public import SKR102Pass18SelectionJoin
+public import SKCloneMarkedWindowLower
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral

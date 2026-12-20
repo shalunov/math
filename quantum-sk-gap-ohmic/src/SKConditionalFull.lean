@@ -16,7 +16,7 @@ theorem profile_integral (hl : GridLimit hg hb μ) {ι : Type} [Fintype ι]
   obtain ⟨C,hC⟩ := (show IsCompact (cubeRange ι) from isCompact_Icc).exists_bound_of_continuousOn
     hp.continuousOn
   refine (integrable_const C).mono' (hp.measurable.comp
-    (measurable_pi_lambda _ fun _ => profile_meas ..)).aestronglyMeasurable ?_
+    (Measurable.of_eval fun _ => profile_meas ..)).aestronglyMeasurable ?_
   filter_upwards [grid_good hl] with z hz
   exact hC _ ⟨fun i => (profile_bound hg hz (hu i)).1,fun i => (profile_bound hg hz (hu i)).2⟩
 

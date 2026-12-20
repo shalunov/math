@@ -10,7 +10,7 @@ open scoped ENNReal NNReal Classical BoundedContinuousFunction BigOperators
 namespace SK
 
 def cloneClockIndicator {s : Set ℝ} (hs : MeasurableSet s) : ClockVector :=
-  ((memLp_const (μ:=clock) (p:=2) (1:ℝ)).indicator hs).toLp _
+  ((memLp_const (μ:=clock) (p:=2) (1:ℝ)).indicator hs.nullMeasurableSet).toLp _
 
 private theorem clone_rank_rectangle (A : Kern) {s t : Set ℝ}
     (hs : MeasurableSet s) (ht : MeasurableSet t) :
@@ -18,7 +18,7 @@ private theorem clone_rank_rectangle (A : Kern) {s t : Set ℝ}
       ∫ z in s×ˢt,A z ∂clock2 := by
   have e (s : Set ℝ) (hs : MeasurableSet s) :
       (cloneClockIndicator hs : ℝ→ℝ)=ᵐ[clock] s.indicator (fun _=>1) :=
-    ((memLp_const (μ:=clock) (p:=2) (1:ℝ)).indicator hs).coeFn_toLp
+    ((memLp_const (μ:=clock) (p:=2) (1:ℝ)).indicator hs.nullMeasurableSet).coeFn_toLp
   have h₁ := (Measure.quasiMeasurePreserving_fst (μ:=clock) (ν:=clock)).ae_eq (e s hs)
   have h₂ := (Measure.quasiMeasurePreserving_snd (μ:=clock) (ν:=clock)).ae_eq (e t ht)
   rw [L2.inner_def,← integral_indicator (hs.prod ht)]

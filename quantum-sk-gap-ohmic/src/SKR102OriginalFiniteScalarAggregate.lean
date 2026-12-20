@@ -1,4 +1,9 @@
-import SKR102OriginalFiniteScalarSlabWords
+module
+
+public import SKR102OriginalFiniteScalarSlabWords
+
+@[expose] public section
+
 noncomputable section
 open Set Filter Finset MeasureTheory Micro
 open scoped ENNReal InnerProductSpace lp BigOperators Classical

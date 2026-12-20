@@ -1956,7 +1956,7 @@ abbrev Field (n : ℕ) := Fin (n+1) → ℝ
 def fieldOf (W : Matrix (Fin (n+1)) (Fin (n+1)) ℝ) (u : Field n) : Field n := W.mulVec u
 
 theorem field_meas (W : Matrix (Fin (n+1)) (Fin (n+1)) ℝ) : Measurable (fieldOf W) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   unfold fieldOf mulVec dotProduct
   fun_prop

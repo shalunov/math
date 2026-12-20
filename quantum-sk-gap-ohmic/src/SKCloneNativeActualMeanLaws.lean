@@ -24,7 +24,7 @@ theorem clone_actual_mean_coordinate_measurable (β : ℝ) :
 
 def cloneActualMeanLaw (β : ℝ) (μ : Measure (History 1)) [IsProbabilityMeasure μ] : CloneMeanLaw :=
   ⟨μ.map (cloneActualMeanCoordinate β),
-    Measure.isProbabilityMeasure_map (clone_actual_mean_coordinate_measurable β).aemeasurable⟩
+    ((Measure.isProbabilityMeasure_map_iff (clone_actual_mean_coordinate_measurable β).aemeasurable).2 inferInstance)⟩
 
 theorem clone_actual_mean_law_powers (β : ℝ) (μ : Measure (History 1)) [IsProbabilityMeasure μ] (p : ℕ) :
     cloneMomentObservable p (cloneActualMeanLaw β μ) =
@@ -52,7 +52,7 @@ def cloneActualContinuationMean (β : ℝ) (K : Kernel ℝ (History 1)) [IsMarko
 theorem clone_actual_continuation_mean_measurable (β : ℝ) (K : Kernel ℝ (History 1))
     [IsMarkovKernel K] : Measurable (cloneActualContinuationMean β K) := by
   apply clone_actual_mean_coordinates_embedding.measurableEmbedding.measurable_comp_iff.mp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro n
   have h := (mean_tame β (0:Fin 1)).1.pow_const n
   simpa only [Function.comp_apply,cloneActualMeanCoordinates,cloneActualContinuationMean,

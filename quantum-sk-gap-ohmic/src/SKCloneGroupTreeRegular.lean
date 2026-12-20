@@ -40,7 +40,7 @@ theorem clone_group_log_step_control (U : ℕ→V→J→ℝ) {w C : ℝ}
   refine ⟨C+|logDraw (white J) w g|+|logDraw (white J) w (fun z=>-g z)|,?_,?_⟩
   · have hm : Measurable (fun p : (V→ℝ)×(J→ℝ)=>F (p.1+cloneWindLinear U 0 p.2)) := by
       apply hF.1.comp
-      apply measurable_pi_lambda
+      apply Measurable.of_eval
       intro v
       exact ((measurable_pi_apply v).comp measurable_fst).add
         ((light_wind (U 0 v)).1.comp measurable_snd)

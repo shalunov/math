@@ -1,4 +1,9 @@
-import SKSlabResolvent
+module
+
+public import SKSlabResolvent
+
+@[expose] public section
+
 noncomputable section
 open Set Filter MeasureTheory
 open scoped InnerProductSpace lp ENNReal Topology

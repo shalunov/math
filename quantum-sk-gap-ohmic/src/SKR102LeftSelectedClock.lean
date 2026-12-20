@@ -1,4 +1,9 @@
-import SKR102GenuineLeftContact
+module
+
+public import SKR102GenuineLeftContact
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Marked

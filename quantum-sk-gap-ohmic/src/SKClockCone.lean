@@ -18,8 +18,8 @@ theorem separated_mem (u v : ClockVector) : MemLp (separableTest u v) 2 clock2 :
     measurable_fst).mul ((Lp.stronglyMeasurable v).measurable.comp measurable_snd)
   apply (memLp_two_iff_integrable_sq m.aestronglyMeasurable).mpr
   simp only [separableTest,mul_pow]
-  exact ((memLp_two_iff_integrable_sq (Lp.memLp u).1).mp (Lp.memLp u)).mul_prod
-    ((memLp_two_iff_integrable_sq (Lp.memLp v).1).mp (Lp.memLp v))
+  exact ((memLp_two_iff_integrable_sq (Lp.memLp u).aestronglyMeasurable).mp (Lp.memLp u)).mul_prod
+    ((memLp_two_iff_integrable_sq (Lp.memLp v).aestronglyMeasurable).mp (Lp.memLp v))
 
 def clockRank (u v : ClockVector) : Kern := (separated_mem u v).toLp _
 

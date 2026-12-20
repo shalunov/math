@@ -1,5 +1,10 @@
-import SKMehlerGenerator
-import Mathlib.MeasureTheory.Group.Integral
+module
+
+public import SKMehlerGenerator
+public import Mathlib.MeasureTheory.Group.Integral
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter

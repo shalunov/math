@@ -1,6 +1,11 @@
-import SKFockMultiplierGraphCore
-import SKOriginalFockCoherentMatrix
-import SKFockWardFieldQuadratic
+module
+
+public import SKFockMultiplierGraphCore
+public import SKOriginalFockCoherentMatrix
+public import SKFockWardFieldQuadratic
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -11,7 +16,7 @@ open scoped ENNReal InnerProductSpace lp
 
 variable {J : Type*} [Fintype J] [DecidableEq J]
 
-private def wardGraphModeBound (Ω : J→ℝ) (j : J) : ℝ :=
+def wardGraphModeBound (Ω : J→ℝ) (j : J) : ℝ :=
   Real.sqrt (1/(4*Ω j*1)+1/1^2)
 
 omit [Fintype J] [DecidableEq J] in

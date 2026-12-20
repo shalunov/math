@@ -1,7 +1,12 @@
-import SKOriginalDrivenMatrix
-import SKClosedGraphCoordinate
-import SKRealSpectralHeat
-import SKFockCompactCoupled
+module
+
+public import SKOriginalDrivenMatrix
+public import SKClosedGraphCoordinate
+public import SKRealSpectralHeat
+public import SKFockCompactCoupled
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset
@@ -15,7 +20,7 @@ private theorem graphWeight_one_le {Ω : J→ℝ} (hΩ : ∀j,0<Ω j) (q : J→�
   unfold freeGraphWeight
   exact le_add_of_nonneg_right (Finset.sum_nonneg fun j _ => mul_nonneg (hΩ j).le (by positivity))
 
-private theorem graphInv_bound {Ω : J→ℝ} (hΩ : ∀j,0<Ω j) (q : J→ℕ) :
+theorem graphInv_bound {Ω : J→ℝ} (hΩ : ∀j,0<Ω j) (q : J→ℕ) :
     |(freeGraphWeight Ω q)⁻¹|≤1 := by
   have h := graphWeight_one_le hΩ q
   rw [abs_of_nonneg (inv_nonneg.mpr (by linarith))]

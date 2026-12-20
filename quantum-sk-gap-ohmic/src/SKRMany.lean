@@ -30,7 +30,7 @@ theorem many_map (μ : Measure P) [IsProbabilityMeasure μ] {f : P → T}
   Measure.pi_map_pi (μ:=fun _ : Fin k => μ) (f:=fun _ => f) (fun _ => a.aemeasurable)
 
 theorem read_many_meas {f : P → T} (k : ℕ) (a : Measurable f) : Measurable (readMany k f) :=
-  measurable_pi_lambda _ fun _ => a.comp (measurable_pi_apply _)
+  Measurable.of_eval fun _ => a.comp (measurable_pi_apply _)
 
 theorem restored_joint_paths (hg : 0 ≤ Γ) (hb : 0 < β) (hn : 0 < n)
     (g : Sample (n+1)) (k : ℕ) :

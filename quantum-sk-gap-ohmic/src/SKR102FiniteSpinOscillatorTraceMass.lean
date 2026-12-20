@@ -1,5 +1,10 @@
-import SKSpectralHeatSplit
-import SKFockGeometric
+module
+
+public import SKSpectralHeatSplit
+public import SKFockGeometric
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset
@@ -106,7 +111,7 @@ theorem r102_free_bath_partition_gap_bound {J : Type*} [Fintype J] {Ω : J→ℝ
     exact (div_le_div_iff₀ (sub_pos.mpr (e t ht)) (sub_pos.mpr (e β hβ))).mpr (by simpa using h3)
   unfold r102FreeBathPartition
   rw [←Finset.card_univ,←Finset.prod_const,←Finset.prod_mul_distrib]
-  exact Finset.prod_le_prod (fun j _=>inv_nonneg.mpr (sub_nonneg.mpr
+  exact Finset.prod_le_prod₀ (fun j _=>inv_nonneg.mpr (sub_nonneg.mpr
     (Real.exp_lt_one_iff.mpr (mul_neg_of_neg_of_pos (neg_lt_zero.mpr ht) (hΩ j))).le)) (fun j _=>H j)
 
 def r102WalshBathEnergy {σ J : Type*} [Fintype J] (Ω : J→ℝ) (offset : σ→ℝ)

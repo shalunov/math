@@ -1,7 +1,12 @@
-import SKScalarFockMehlerMatch
-import SKProjectedLaplaceTotal
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+module
+
+public import SKScalarFockMehlerMatch
+public import SKProjectedLaplaceTotal
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Finset

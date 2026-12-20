@@ -1,5 +1,10 @@
-import SKR102ClockIntervalRows
-import SKR102OriginalFoldedProbeSeparation
+module
+
+public import SKR102ClockIntervalRows
+public import SKR102OriginalFoldedProbeSeparation
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set AddCircle Micro WardSpectral

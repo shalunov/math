@@ -48,14 +48,14 @@ theorem scan_meas (hb : 0 < β) :
     exact tends_meas (fun n => variable_eval (K:=pinnedBias hb) (k n i) (pinned_bias_meas hb))
       (pinned_bias_meas hb j)
   have r (n : ℕ) : Measurable (fun u : BiasTape => panelRead (physicalSearch hb j d n u.1) u.1) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     rintro ⟨i,l⟩
     refine variable_eval (K:=fun a (u : BiasTape) => u.1 (a,physicalSearch hb j d n u.1 l)) (k n i)
       (fun a => ?_)
     exact variable_eval (K:=fun b (u : BiasTape) => u.1 (a,b)) (k n l)
       (fun _ => (measurable_pi_apply _).comp measurable_fst)
   have s : Measurable (fun u : BiasTape => physicalSplit hb (blockCompletion u.1) j d) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     unfold physicalSplit splitPanel
     split

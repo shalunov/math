@@ -47,7 +47,7 @@ def rescaledLaw (t : ℝ) (α : Measure ↥Band) := α.map (timeMap t)
 
 instance rescaled_prob [IsProbabilityMeasure α] (t : ℝ) :
     IsProbabilityMeasure (rescaledLaw t α) :=
-  Measure.isProbabilityMeasure_map (time_meas _).aemeasurable
+  ((Measure.isProbabilityMeasure_map_iff (time_meas _).aemeasurable).2 inferInstance)
 
 theorem rescaled_cell (t : ℝ) (α : Measure ↥Band) (k j : ℕ) :
     slabMass (rescaledLaw t α) k j =

@@ -34,8 +34,7 @@ def scanGood (hb : 0 < β) (R : BlockScan) (u : BiasTape) :=
 
 def commonBias (π : ProbabilityMeasure BiasTape) (A : FullBlocks) (j : ℕ) :
     ProbabilityMeasure ℝ :=
-  ⟨(biasPosterior π A).map (fun y => y j), Measure.isProbabilityMeasure_map
-    (measurable_pi_apply j).aemeasurable⟩
+  ⟨(biasPosterior π A).map (fun y => y j), ((Measure.isProbabilityMeasure_map_iff (measurable_pi_apply j).aemeasurable).2 inferInstance)⟩
 
 def sameBiasPower (Γ : ℝ) (hb : 0 < β) (A : FullBlocks) (j : ℕ)
     (l : Fin m → Fin d) (y : ℝ) :=

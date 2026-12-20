@@ -1,6 +1,11 @@
-import SKArticleLeftOriginalCap
-import SKRSpinLaw
-import SKR102OriginalResidualFields
+module
+
+public import SKArticleLeftOriginalCap
+public import SKRSpinLaw
+public import SKR102OriginalResidualFields
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Topology ProbabilityTheory Marked Micro SKCold.Winding
@@ -60,7 +65,7 @@ theorem article_left_actual_retained_raw_at_closed_pin
   have iA : Integrable A ν := by
     let f := fun y : ℝ=>y/β
     have hf : Measurable f := measurable_id.div_const _
-    let _ : IsProbabilityMeasure (ν.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+    let _ : IsProbabilityMeasure (ν.map f) := ((Measure.isProbabilityMeasure_map_iff hf.aemeasurable).2 inferInstance)
     exact (article_left_raw_bias_integrable hΓ hβ B (0,u) (ν.map f)).comp_aemeasurable hf.aemeasurable
   have iM : Integrable (fun y=>(m y)^2) ν := tame_int (mean_square_tame hΓ hβ X q)
   have iC : Integrable C ν := (iA.sub iM).congr (.of_forall fun y=>by

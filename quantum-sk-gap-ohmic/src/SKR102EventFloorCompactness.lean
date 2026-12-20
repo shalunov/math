@@ -1,4 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+
+@[expose] public section
+
 
 open MeasureTheory Filter Set Topology
 open scoped ENNReal

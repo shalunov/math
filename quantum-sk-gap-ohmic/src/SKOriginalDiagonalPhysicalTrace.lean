@@ -1,6 +1,11 @@
-import SKOriginalDiagonalHeatMatch
-import SKOriginalThermalTrace
-import SKPhysicalKernelHS
+module
+
+public import SKOriginalDiagonalHeatMatch
+public import SKOriginalThermalTrace
+public import SKPhysicalKernelHS
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset MeasureTheory

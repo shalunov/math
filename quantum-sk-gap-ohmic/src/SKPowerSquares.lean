@@ -21,7 +21,7 @@ theorem feature_bound (ha : ∀ i, a i ∈ Set.Icc (1:ℝ) 2) (β γ : ℝ) (s :
   refine mul_le_mul (mul_le_mul_of_nonneg_left ?_ (by positivity)) ?_ (abs_nonneg _) (by positivity)
   · exact (mul_le_mul_of_nonneg_left (ha _).2 (by positivity)).trans_eq (by ring)
   simp only [multiCoeff,abs_prod]
-  refine Finset.prod_le_prod (fun _ _ => abs_nonneg _) fun j _ => ?_
+  refine Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) fun j _ => ?_
   rw [abs_div,abs_of_nonneg (Real.sqrt_nonneg n)]
   exact div_le_div_of_nonneg_right (mean_abs ..) (Real.sqrt_nonneg _)
 

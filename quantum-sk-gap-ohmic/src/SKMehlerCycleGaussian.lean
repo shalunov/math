@@ -1,5 +1,10 @@
-import SKMehlerScalar
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import SKMehlerScalar
+public import Mathlib.MeasureTheory.Integral.Pi
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset MeasureTheory
@@ -93,7 +98,7 @@ theorem driven_cycle_integrable_quadratic {Ω : ℝ} (hΩ : 0<Ω)
       rw [Real.norm_of_nonneg (mul_nonneg
         (Finset.prod_nonneg (fun j _ => by positivity))
         (Finset.prod_nonneg (fun j _ => hpos j))),←Finset.prod_mul_distrib]
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro j _
         apply mul_nonneg (by positivity)
         exact hpos j

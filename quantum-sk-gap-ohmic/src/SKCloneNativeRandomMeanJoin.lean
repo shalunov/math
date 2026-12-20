@@ -56,7 +56,7 @@ theorem clone_native_random_mean_map_of_mixed_powers
     (h : ∀ (d : ℕ),2≤d→∀ w : Fin d→ℕ,
       (∫ y,∏ i : Fin d,cloneMomentObservable (w i) (P y) ∂σ.toMeasure) =
       ∫ y,∏ i : Fin d,cloneMomentObservable (w i) (Q y) ∂τ.toMeasure) :
-    σ.map hp.aemeasurable = τ.map hq.aemeasurable := by
+    σ.map P = τ.map Q := by
   apply clone_random_mean_law_from_fin_powers
   intro d hd w
   change
@@ -75,13 +75,13 @@ images; no Gaussian field enlargement or measurable choice is needed. -/
 theorem clone_actual_forward_mean_in_thermal_range
     (P Q : ℝ→CloneMeanLaw) (hp : Measurable P) (hq : Continuous Q)
     (σ τ : ProbabilityMeasure ℝ)
-    (h : σ.map hp.aemeasurable = τ.map hq.measurable.aemeasurable) :
+    (h : σ.map P = τ.map Q) :
     ∀ᵐ u ∂σ.toMeasure,∃ y,P u=Q y := by
   obtain ⟨K,hK,e⟩ := isSigmaCompact_range hq
   have m : MeasurableSet (range Q) := e ▸ MeasurableSet.iUnion (fun n=>(hK n).measurableSet)
   have v : σ.toMeasure (P ⁻¹' range Q)=1 := by
     rw [← Measure.map_apply hp m]
-    change (σ.map hp.aemeasurable).toMeasure (range Q)=1
+    change (σ.map P).toMeasure (range Q)=1
     rw [h]
     change (τ.toMeasure.map Q) (range Q)=1
     rw [Measure.map_apply hq.measurable m,preimage_range,measure_univ]

@@ -37,7 +37,7 @@ theorem cost_prod (u : Costs μ ν b) (A : Set (P × P)) :
     exact u s m
   have h := ENNReal.toReal_mono (measure_ne_top _ A) (Measure.prod_mono l l A)
   have a : ν.prod (r • ν) = r • ν.prod ν := by
-    rw [← Measure.prod_swap (μ:=r • ν) (ν:=ν),Measure.prod_smul_left,Measure.map_smul,
+    rw [← Measure.prod_swap (μ:=r • ν) (ν:=ν),Measure.prod_smul_left,Measure.map_smul _ measurable_swap.aemeasurable,
       Measure.prod_swap]
   rw [Measure.prod_smul_left,a,Measure.smul_apply,Measure.smul_apply,smul_eq_mul,smul_eq_mul,
     ENNReal.toReal_mul,ENNReal.toReal_mul,show r.toReal = Real.exp b from

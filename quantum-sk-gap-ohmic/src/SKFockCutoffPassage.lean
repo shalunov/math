@@ -145,7 +145,7 @@ theorem cutoff_passage (σs : ℕ → FiniteMeasure ℝ) (B : ℝ≥0)
     ∃ σ : Measure ℝ, IsFiniteMeasure σ ∧ (∀ᵐ w ∂σ, 0 < w) ∧
       ∀ x, 0 < x → (∫ w, w^2/(w^2+x) ∂σ) = f x := by
   let ν (n : ℕ) := (σs n).map encodeFrequency
-  have hν (n : ℕ) : (ν n).mass ≤ B := (FiniteMeasure.mass_map_le _ _).trans (hB n)
+  have hν (n : ℕ) : (ν n).mass ≤ B := (FiniteMeasure.mass_map_le (μ := σs n) encodeFrequency_measurable.aemeasurable).trans (hB n)
   have hi (x : ℝ) (hx : 0 < x) (n : ℕ) :
       (∫ q, cutoffTest x q ∂(ν n : Measure CutInterval)) = ∫ w, w^2/(w^2+x) ∂(σs n : Measure ℝ) := by
     rw [show (ν n : Measure CutInterval) = Measure.map encodeFrequency (σs n : Measure ℝ) by rfl,

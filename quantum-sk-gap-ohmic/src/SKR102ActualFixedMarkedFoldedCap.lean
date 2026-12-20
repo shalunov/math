@@ -1,7 +1,12 @@
-import SKR102OriginalMarkedClockBound
-import SKR102SameOriginalMarkedAttachment
-import SKR102DirectFixedMarkedCap
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import SKR102OriginalMarkedClockBound
+public import SKR102SameOriginalMarkedAttachment
+public import SKR102DirectFixedMarkedCap
+public import Mathlib.Topology.Instances.AddCircle.Real
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral ProbabilityTheory

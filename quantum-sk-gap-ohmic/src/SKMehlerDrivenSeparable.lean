@@ -1,7 +1,12 @@
-import SKMehlerCycleGaussian
-import SKSpinDiagonalHeat
-import SKSeparablePhysicalKernel
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import SKMehlerCycleGaussian
+public import SKSpinDiagonalHeat
+public import SKSeparablePhysicalKernel
+public import Mathlib.MeasureTheory.Integral.Pi
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset MeasureTheory
@@ -90,7 +95,7 @@ def finiteDrivenBoundedPhysical {Ω : J→ℝ} {t : ℝ} (hΩ : ∀j,0<Ω j) (ht
       unfold drivenKernel
       exact mul_nonneg (Real.exp_pos _).le (kernel_pos (hΩ j) ht _ _).le
     rw [abs_of_nonneg (Finset.prod_nonneg fun j _ => hpos j),←Finset.prod_mul_distrib,←Finset.prod_mul_distrib]
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · exact fun j _ => hpos j
     · intro j _
       refine (driven_mehler_two_sided_weight (hΩ j) ht (f j) (x j) (y j)).trans ?_

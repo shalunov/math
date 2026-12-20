@@ -1,4 +1,9 @@
-import SKR102OriginalLabeledTape
+module
+
+public import SKR102OriginalLabeledTape
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Micro Finset
@@ -8,8 +13,8 @@ open PhysicalRenewal.Mehl
 
 set_option backward.isDefEq.respectTransparency false
 
-private def originalTimeBox (β : ℝ) : Measure ℝ := volume.restrict (Ioo 0 β)
-private def originalTimeProduct (β : ℝ) (k : ℕ) : Measure (Fin k→ℝ) :=
+def originalTimeBox (β : ℝ) : Measure ℝ := volume.restrict (Ioo 0 β)
+def originalTimeProduct (β : ℝ) (k : ℕ) : Measure (Fin k→ℝ) :=
   Measure.pi (fun _=>originalTimeBox β)
 
 private instance originalTimeBox_finite (β : ℝ) : IsFiniteMeasure (originalTimeBox β) :=

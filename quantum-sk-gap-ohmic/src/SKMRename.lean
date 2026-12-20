@@ -53,7 +53,7 @@ theorem pin_norm (c : Fin m → E) {M D : E → ℕ → ℝ} (h : ∀ a r, 0 < r
     (g : ∀ a r, 0 < r → |D a r| ≤ L*q^(r-1)) (i : Fin m) :
     |pinBlock c M D i| ≤ L*q^(m-1) := by
   have p := copies_pos c (copy_mem c i)
-  have w := prod_le_prod (s:=(used c).erase (c i)) (f:=fun a => |M a (copies c a)|)
+  have w := prod_le_prod₀ (s:=(used c).erase (c i)) (f:=fun a => |M a (copies c a)|)
     (g:=fun a => q^(copies c a)) (fun _ _ => abs_nonneg _)
     (fun a ha => h _ _ (copies_pos c (mem_erase.mp ha).2))
   rw [block_one_out,abs_mul,Finset.abs_prod]

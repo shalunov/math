@@ -75,7 +75,8 @@ theorem bad_square_meas (n : ℕ) : MeasurableSet (badSquare β ε i j n) := by
   refine MeasurableSet.biUnion (c i) (fun t _ => MeasurableSet.biUnion (c j) (fun v _ => ?_))
   unfold missCell bilinear along
   apply measurableSet_lt measurable_const
-  repeat' first | exact Q_meas _ _ _ | exact measurable_const | apply Measurable.abs |
+  apply (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable.comp
+  repeat' first | exact Q_meas _ _ _ | exact measurable_const |
     apply Measurable.add | apply Measurable.mul | apply Measurable.neg
 
 theorem bad_grid_meas (n m : ℕ) : MeasurableSet (badGrid β ε n m) :=

@@ -1,5 +1,10 @@
-import SKR102FiniteSpinOscillatorTraceMass
-import SKR102IndexedSlabTraceCut
+module
+
+public import SKR102FiniteSpinOscillatorTraceMass
+public import SKR102IndexedSlabTraceCut
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset MeasureTheory

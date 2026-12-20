@@ -19,13 +19,16 @@ def jointError (Γ β t a : ℝ) (n : ℕ) := ∫ g, pathError Γ β t a g ∂di
 
 theorem pathError_int (hg : 0 ≤ Γ) (hb : 0 < β) (t a : ℝ) (n : ℕ) :
     Integrable (pathError Γ β t a) (disorder n) := by
+  have hM : Measurable (fun p : History n => |Q p 0 t-a|) :=
+    (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable.comp
+      ((Q_meas n 0 t).sub measurable_const)
   have m : Measurable (pathError (n := n) Γ β t a) := by
     have e (g : Sample n) : pathError Γ β t a g =
         (∫⁻ p, ENNReal.ofReal |Q p 0 t-a| ∂gibbsLoops (energy g) Γ β).toReal :=
       integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun _ => abs_nonneg _)
-        ((Q_meas _ _ _).sub measurable_const).abs.aestronglyMeasurable
+        hM.aestronglyMeasurable
     simp_rw [funext e]
-    exact ((Measure.measurable_lintegral ((Q_meas _ _ _).sub measurable_const).abs.ennreal_ofReal).comp
+    exact ((Measure.measurable_lintegral hM.ennreal_ofReal).comp
       ((joint_law hg hb.le).comp energy_meas)).ennreal_toReal
   apply Integrable.of_bound m.aestronglyMeasurable (1+|a|)
   filter_upwards with g

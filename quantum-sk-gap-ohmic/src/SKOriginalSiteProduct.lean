@@ -16,8 +16,8 @@ def siteRails {n : ℕ} (x : Rail n) : Fin n→Rail 1 :=
   fun i t _=>x t i
 
 theorem siteRails_meas (n : ℕ) : Measurable (siteRails (n:=n)) :=
-  measurable_pi_lambda _ fun i=>measurable_pi_lambda _ fun t=>
-    measurable_pi_lambda _ fun _=>(measurable_pi_apply i).comp (measurable_pi_apply t)
+  Measurable.of_eval fun i=>Measurable.of_eval fun t=>
+    Measurable.of_eval fun _=>(measurable_pi_apply i).comp (measurable_pi_apply t)
 
 def siteHistory (β : ℝ) (n : ℕ) := siteRails (n:=n) ∘ rail β
 
@@ -49,7 +49,7 @@ theorem free_site_product {Γ β : ℝ} (hg : 0≤Γ) (hb : 0<β) (n : ℕ) :
       iidPaths ((freeLoops 1 Γ β).map (rail β)) n := by
   let ν := (freeLoops 1 Γ β).map (rail β)
   have := free_prob hg hb 1
-  have hν : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (rail_m β).aemeasurable
+  have hν : IsProbabilityMeasure ν := ((Measure.isProbabilityMeasure_map_iff (rail_m β).aemeasurable).2 inferInstance)
   change (freeLoops n Γ β).map (siteHistory β n) = iidPaths ν n
   induction n with
   | zero =>

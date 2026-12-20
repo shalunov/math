@@ -1,4 +1,9 @@
-import SKOriginalDrivenEigenframe
+module
+
+public import SKOriginalDrivenEigenframe
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset

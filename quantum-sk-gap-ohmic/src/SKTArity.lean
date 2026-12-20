@@ -68,7 +68,7 @@ theorem draw_capture (b : ℕ) [NeZero b] (h : ℝ) :
   rw [integral_sub j₁ u, integral_sub (integrable_const _) j,
     integral_const,probReal_univ,one_smul,integral_indicator_const _ m,smul_eq_mul,
     show (∫ z, |z 0| ∂white (Fin b)) = drawFee from sampled_integral (measurePreserving_eval (fun _ : Fin b => gaussianReal 0 1) 0)
-      (g:=fun z => |z|) measurable_id.abs] at q
+      (g:=fun z => |z|) (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable] at q
   rw [draw_mean]; exact q
 
 -- REPORTS

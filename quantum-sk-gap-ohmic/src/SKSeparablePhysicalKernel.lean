@@ -1,5 +1,10 @@
-import SKPhysicalL2Kernel
-import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+module
+
+public import SKPhysicalL2Kernel
+public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter
@@ -25,7 +30,7 @@ private theorem K_meas_l (k : BoundedPhysicalKernel w) (x : X) :
     Measurable (k.value x) := k.jointly.comp (measurable_const.prodMk measurable_id)
 
 include hL in
-private theorem K_row_integrable (k : BoundedPhysicalKernel w) (x : X) :
+theorem K_row_integrable (k : BoundedPhysicalKernel w) (x : X) :
     MemLp (k.value x) 2 μ := by
   apply (hL.const_mul (k.bound*w x)).mono' (K_meas_l k x).aestronglyMeasurable
   exact ae_of_all _ fun y => by

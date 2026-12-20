@@ -1,5 +1,10 @@
-import SKRealSpectralStrong
-import SKFockCompactCoupled
+module
+
+public import SKRealSpectralStrong
+public import SKFockCompactCoupled
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter

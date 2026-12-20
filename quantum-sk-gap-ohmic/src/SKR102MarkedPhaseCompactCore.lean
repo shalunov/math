@@ -1,7 +1,12 @@
-import SKR102ActualMarkedPairModulus
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Order.Filter.Ultrafilter.Defs
+module
+
+public import SKR102ActualMarkedPairModulus
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+
+@[expose] public section
+
 
 noncomputable section
 open Filter Set Topology

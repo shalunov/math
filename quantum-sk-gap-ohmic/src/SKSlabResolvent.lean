@@ -1,10 +1,15 @@
-import SKRealSpectralHeat
-import SKFockCompactSpectral
-import SKRealSpectralStrong
-import SKSpectralHeatSplit
-import SKStrongDuhamelCalculus
-import Mathlib.Analysis.Normed.Algebra.Spectrum
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import SKRealSpectralHeat
+public import SKFockCompactSpectral
+public import SKRealSpectralStrong
+public import SKSpectralHeatSplit
+public import SKStrongDuhamelCalculus
+public import Mathlib.Analysis.Normed.Algebra.Spectrum
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
+
 noncomputable section
 open Set Filter
 open scoped InnerProductSpace lp ENNReal Topology

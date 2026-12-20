@@ -1,5 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+@[expose] public section
+
 
 noncomputable section
 open Set
@@ -16,13 +21,13 @@ abbrev R102BathSector (J : Type*) := lp (fun _ : J→ℕ => ℝ) 2
 definitionally the exact R102SpinBath once the original model is imported. -/
 abbrev R102BlockBath (S J : Type*) := lp (fun _ : S×(J→ℕ) => ℝ) 2
 
-private theorem r102_lp_square_iff {I : Type*} (u : I→ℝ) :
+theorem r102_lp_square_iff {I : Type*} (u : I→ℝ) :
     Summable (fun i=>(u i)^2) ↔ Memℓp u 2 := by
   rw [memℓp_gen_iff (by simp : 0 < (2:ℝ≥0∞).toReal)]
   simp only [ENNReal.toReal_ofNat, ←Nat.cast_ofNat (R:=ℝ) (n:=2),Real.rpow_natCast,
     Real.norm_eq_abs,sq_abs]
 
-private theorem r102_scalar_lp_summable {I : Type*} (u : lp (fun _ : I=>ℝ) 2) :
+theorem r102_scalar_lp_summable {I : Type*} (u : lp (fun _ : I=>ℝ) 2) :
     Summable (fun q=>(u q)^2) :=
   (r102_lp_square_iff _).mpr (lp.memℓp u)
 

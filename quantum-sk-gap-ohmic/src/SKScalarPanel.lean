@@ -67,7 +67,7 @@ theorem static_project (hb : 0 < β) (p q : History n) :
 
 theorem zpanel_meas (hb : 0 < β) (D : Kern) (m : ℕ) :
     Measurable (Function.uncurry (zPanel (m:=m) hb D)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   rintro ⟨i,j⟩
   simp only [Function.uncurry,zPanel,scalarBlock]
   split_ifs with h

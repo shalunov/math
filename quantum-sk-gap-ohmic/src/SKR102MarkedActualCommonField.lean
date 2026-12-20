@@ -1,4 +1,9 @@
-import SKR102MarkedGaussianBatchJoin
+module
+
+public import SKR102MarkedGaussianBatchJoin
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Finset Set ProbabilityTheory

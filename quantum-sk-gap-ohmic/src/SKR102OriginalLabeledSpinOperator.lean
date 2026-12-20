@@ -1,6 +1,11 @@
-import SKClock
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.l2Space
+module
+
+public import SKClock
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -20,7 +25,7 @@ abbrev R102SpinBath (n : ℕ) (J : Type*) := lp (fun _ : R102SpinOccupation n J 
 
 variable {n : ℕ} {J : Type*}
 
-private theorem r102_micro_flip_involutive (i : Fin n) : Function.Involutive (Micro.flip i) := by
+theorem r102_micro_flip_involutive (i : Fin n) : Function.Involutive (Micro.flip i) := by
   intro x
   funext j
   by_cases h : j=i <;> simp [Micro.flip,h]
@@ -40,12 +45,12 @@ def r102LabeledSpinIndexFlip (i : Fin n) : R102SpinOccupation n J ≃ R102SpinOc
     r102LabeledSpinIndexFlip i (r102LabeledSpinIndexFlip i q)=q :=
   (r102LabeledSpinIndexFlip i).left_inv q
 
-private def r102SpinFlipVector (i : Fin n) (u : R102SpinBath n J) : R102SpinBath n J :=
+def r102SpinFlipVector (i : Fin n) (u : R102SpinBath n J) : R102SpinBath n J :=
   ⟨fun q => u (r102LabeledSpinIndexFlip i q),memℓp_gen <|
     ((memℓp_gen_iff (by norm_num : 0 < (2:ℝ≥0∞).toReal)).mp (lp.memℓp u)).comp_injective
       (r102LabeledSpinIndexFlip i).injective⟩
 
-private theorem r102_spin_flip_vector_norm (i : Fin n) (u : R102SpinBath n J) :
+theorem r102_spin_flip_vector_norm (i : Fin n) (u : R102SpinBath n J) :
     ‖r102SpinFlipVector i u‖=‖u‖ := by
   have hp : 0 < (2:ℝ≥0∞).toReal := by norm_num
   have hs : ‖r102SpinFlipVector i u‖ ^ (2:ℝ≥0∞).toReal=‖u‖ ^ (2:ℝ≥0∞).toReal := by

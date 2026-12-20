@@ -38,7 +38,7 @@ theorem physical_empirical_meas (β : ℝ) (l : Fin m → Fin d) (hn : 0 < n) :
     Measurable (physicalEmpirical β l hn) :=
   by
   have a : Measurable (clone_original_full_overlap_panel (R:=Fin d) (n:=n) β) :=
-    measurable_pi_lambda _ fun j => clone_panel_full_meas β j.1 j.2
+    Measurable.of_eval fun j => clone_panel_full_meas β j.1 j.2
   exact a.prodMk (clone_empirical_moment_meas (n:=n) β l).subtype_mk
 
 def panelMass (Γ β : ℝ) (l : Fin m → Fin d) (hn : 0 < n) (U : Set (PinPanel d × ↥Band)) :=
@@ -54,7 +54,7 @@ theorem panel_mass_exact (hg : 0 ≤ Γ) (hb : 0 < β) (a : Fin n) (l : Fin m �
   have v := (panel_empirical_cont l).measurable o
   have w := physical_empirical_meas β l (Fin.pos a) o
   have t : Measurable (fun p : ℕ → History n => fun j => p (r j)) :=
-    measurable_pi_lambda _ (fun j => measurable_pi_apply (r j))
+    Measurable.of_eval (fun j => measurable_pi_apply (r j))
   change ((κ ∘ₘ disorder n).map (cloneRetainedActual β a)) (panelEmpirical l ⁻¹' U) = _
   rw [Measure.map_apply (clone_retained_actual_meas β a) v,Measure.bind_apply
     ((clone_retained_actual_meas β a) v) κ.aemeasurable]

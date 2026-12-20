@@ -28,7 +28,7 @@ def translateTape (v : ℝ) (y : PathP) : PathP := by
 
 theorem translateTape_meas (v : ℝ) : Measurable (translateTape v) := by
   apply Measurable.subtype_mk
-  exact measurable_pi_lambda _ (fun t=>bitMeas (t+v))
+  exact Measurable.of_eval (fun t=>bitMeas (t+v))
 
 theorem translateTape_sign (v : ℝ) (y : PathP) (t : ℝ) :
     signP (translateTape v y) t=signP y (t+v) := rfl

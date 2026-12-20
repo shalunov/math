@@ -1,4 +1,9 @@
-import SKSlabDomain
+module
+
+public import SKSlabDomain
+
+@[expose] public section
+
 
 noncomputable section
 open scoped InnerProductSpace lp Classical

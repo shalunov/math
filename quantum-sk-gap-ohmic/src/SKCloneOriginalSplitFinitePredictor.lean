@@ -91,7 +91,7 @@ theorem clone_original_split_finite_predictor (hΓ : 0≤Γ) (hβ : 0<β) (hd : 
     intro y
     unfold G₁
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>
       clone_scalar_pull_unit_bound hF (hG i).1 (hG i).2 w₁ h₁ s₁ b y)
   have eC₁ : C₁=fun y : Fin d→ℝ=>∑ i,F₁ (y i) := by
     dsimp only [C₁]
@@ -109,7 +109,7 @@ theorem clone_original_split_finite_predictor (hΓ : 0≤Γ) (hβ : 0<β) (hd : 
     refine ⟨Finset.measurable_fun_prod _ (fun i _=>(clone_scalar_pull_tame hF (hG i).1 w₁ h₁ s₁ b).1.comp (measurable_pi_apply i)),1,?_⟩
     intro y
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>
       clone_scalar_pull_unit_bound hF (hG i).1 (hG i).2 w₁ h₁ s₁ b (y i))
   have hCdiag (y : ℝ) : C₁ (fun _=>y)=(d:ℝ)*F₁ y := by
     rw [eC₁]

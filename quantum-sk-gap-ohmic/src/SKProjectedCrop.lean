@@ -112,7 +112,7 @@ theorem projected_original_crop_floor {P I : Type} [MeasurableSpace P] [Fintype 
   have hLs := score_ltwo (μ:=μ) (tame_const (0:ℝ)) hF (renorm 1)
   have hVar : Integrable (fun g=>(Real.log (rowMass μ F g)-
       (∫ w,Real.log (rowMass μ F w) ∂white (Bond n)))^2) (white (Bond n)) := by
-    exact (memLp_two_iff_integrable_sq (hLs.sub (memLp_const _)).1).mp
+    exact (memLp_two_iff_integrable_sq (hLs.sub (memLp_const _)).aestronglyMeasurable).mp
       (hLs.sub (memLp_const _))
   have hVarCap := loaded_variance (μ:=μ) (R:=fun _=>R)
     (tame_const (0:ℝ)) hF (renorm 1) hBound

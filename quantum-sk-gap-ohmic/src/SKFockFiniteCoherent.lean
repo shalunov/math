@@ -1,8 +1,13 @@
-import SKFockOneModeCoherent
-import SKProjectedLaplaceTotal
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+module
+
+public import SKFockOneModeCoherent
+public import SKProjectedLaplaceTotal
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Finset

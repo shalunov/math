@@ -1,5 +1,10 @@
-import SKR102ReflectedMidpointClock
-import SKR102OriginalResidualFields
+module
+
+public import SKR102ReflectedMidpointClock
+public import SKR102OriginalResidualFields
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Topology MeasureTheory ProbabilityTheory Micro WardSpectral

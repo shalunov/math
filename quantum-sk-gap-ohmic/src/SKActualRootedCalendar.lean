@@ -1,13 +1,18 @@
-import SKPeriodicGreenInverse
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import SKPeriodicGreenInverse
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter Finset
 
 namespace SK.PhysicalRenewal.Mehl
 
-private def orderedPrefix {m : ℕ} (d : Fin (m+1) → ℝ) (i : ℕ) : ℝ :=
+def orderedPrefix {m : ℕ} (d : Fin (m+1) → ℝ) (i : ℕ) : ℝ :=
   ∑ j∈range i, if h : j<m+1 then d ⟨j,h⟩ else 0
 
 private theorem orderedPrefix_step {m : ℕ} (d : Fin (m+1)→ℝ) (i : Fin (m+1)) :

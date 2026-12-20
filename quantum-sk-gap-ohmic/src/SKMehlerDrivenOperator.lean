@@ -1,6 +1,11 @@
-import SKMehlerOperator
-import SKMehlerCoherentLadder
-import Mathlib.MeasureTheory.Group.Measure
+module
+
+public import SKMehlerOperator
+public import SKMehlerCoherentLadder
+public import Mathlib.MeasureTheory.Group.Measure
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -8,7 +13,7 @@ open scoped ENNReal
 
 namespace SK.PhysicalRenewal.Mehl
 
-private theorem spatialTranslate_mPreserving (d : ℝ) :
+theorem spatialTranslate_mPreserving (d : ℝ) :
     MeasurePreserving (fun x : ℝ => x-d) volume volume := by
   simpa only [sub_eq_add_neg] using measurePreserving_add_right (volume : Measure ℝ) (-d)
 

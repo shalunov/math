@@ -1,5 +1,10 @@
-import SKR102GaugeFiniteTraceRows
-import SKR102GaugeHermitianEigenCompression
+module
+
+public import SKR102GaugeFiniteTraceRows
+public import SKR102GaugeHermitianEigenCompression
+
+@[expose] public section
+
 
 noncomputable section
 open NormedSpace Matrix Micro

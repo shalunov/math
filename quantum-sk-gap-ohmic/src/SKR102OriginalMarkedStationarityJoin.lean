@@ -1,4 +1,9 @@
-import SKR102FoldedRowsEvenLag
+module
+
+public import SKR102FoldedRowsEvenLag
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set AddCircle Micro WardSpectral

@@ -1,5 +1,10 @@
-import SKFockFoldedOscillatorBath
-import SKMehlerMatsubara
+module
+
+public import SKFockFoldedOscillatorBath
+public import SKMehlerMatsubara
+
+@[expose] public section
+
 
 noncomputable section
 

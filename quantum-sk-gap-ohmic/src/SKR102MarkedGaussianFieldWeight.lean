@@ -1,4 +1,9 @@
-import SKR102MarkedGaussianRandomTrial
+module
+
+public import SKR102MarkedGaussianRandomTrial
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Finset Set ProbabilityTheory

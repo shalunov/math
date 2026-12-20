@@ -1,4 +1,5 @@
 module
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import MarkedPosterior
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 
@@ -262,7 +263,7 @@ theorem jet_move (f : Jet n) (z : Pair n) (θ t : ℝ) (i : Fin (n+1)) :
   simpa [Pi.single_apply] using f.chain (move_diff z θ t i)
 
 theorem mix_meas (θ : ℝ) : Measurable (mix (n:=n) θ) :=
-  measurable_pi_lambda _ fun _ => by unfold mix; fun_prop
+  Measurable.of_eval fun _ => by unfold mix; fun_prop
 
 theorem step_meas (θ t : ℝ) (i : Fin (n+1)) :
     Measurable (fun z : Pair n => (z+move θ t i).1) := by fun_prop

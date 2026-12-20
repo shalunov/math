@@ -13,7 +13,7 @@ def padBonds (J : Bonds n) : Sample n := fun i =>
   if h : i.1 < i.2 then Real.sqrt 2 * J ⟨i,h⟩ else 0
 
 theorem pad_meas (n : ℕ) : Measurable (padBonds (n:=n)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   unfold padBonds
   split <;> fun_prop
@@ -74,7 +74,7 @@ theorem bond_quenched_exact (hg : 0 ≤ Γ) (hb : 0 < β) (n : ℕ) (l a : ℝ) 
   have c : Measurable (fun J : Bonds n => Real.log (bondZ Γ β l a K J) / n) := by
     simp_rw [← pad_z]
     exact (((volume_meas hg hb n l a K).comp (pad_meas n)).log.div_const _)
-  rw [bondQuenched,← original_law,integral_map (measurable_pi_lambda _ coupling_meas).aemeasurable
+  rw [bondQuenched,← original_law,integral_map (Measurable.of_eval coupling_meas).aemeasurable
     c.aestronglyMeasurable]
   have e (g : Sample n) : Real.log (bondZ Γ β l a K (fun i => coupling i g)) / n =
       samplePressure Γ β l a g K - l*(-β * offset g) / n := by

@@ -42,7 +42,7 @@ theorem clone_param_tilt_map_markov (μ : Measure B) [IsProbabilityMeasure μ]
   intro x
   have := isProbabilityMeasure_tilted (hp x)
   change IsProbabilityMeasure ((μ.tilted (fun z=>F (x,z))).map (fun z=>G (x,z)))
-  exact Measure.isProbabilityMeasure_map (hG.comp (measurable_const.prodMk measurable_id)).aemeasurable
+  exact ((Measure.isProbabilityMeasure_map_iff (hG.comp (measurable_const.prodMk measurable_id)).aemeasurable).2 inferInstance)
 
 def cloneScalarGaussianStep (F : ℝ→ℝ) (hF : Measurable F) (m r : ℝ) : Kernel ℝ ℝ :=
   cloneParamTiltMap (gaussianReal 0 1) (fun p=>m*F (p.1+r*p.2)) (fun p=>p.1+r*p.2)
@@ -86,7 +86,7 @@ theorem clone_true_common_gaussian_update {F : ℝ→ℝ}
   change _ = (((gaussianReal 0 1).tilted (fun z=>m*F (x+r*z))).map
     (fun z=>x+r*z)).map (fun y : ℝ=>fun _ : Fin d=>y)
   have hdiag : Measurable (fun y : ℝ=>fun _ : Fin d=>y) :=
-    measurable_pi_lambda _ (fun _=>measurable_id)
+    Measurable.of_eval (fun _=>measurable_id)
   have hg : Measurable (fun z : ℝ=>x+r*z) := measurable_const.add (measurable_const.mul measurable_id)
   exact (Measure.map_map hdiag hg).symm
 
@@ -107,7 +107,7 @@ theorem clone_true_independent_gaussian_update {F : ℝ→ℝ} {C : ℝ}
     clone_gaussian_step_integrable hF hCap m r (x i)
   have hm (i : I) : IsProbabilityMeasure (((gaussianReal 0 1).tilted (f i)).map (g i)) := by
     have := isProbabilityMeasure_tilted (hint i)
-    exact Measure.isProbabilityMeasure_map (hg i).aemeasurable
+    exact ((Measure.isProbabilityMeasure_map_iff (hg i).aemeasurable).2 inferInstance)
   have (i : I) : SigmaFinite (((gaussianReal 0 1).tilted (f i)).map (g i)) :=
     by have := hm i; infer_instance
   change (((Measure.pi fun _ : I=>gaussianReal 0 1).tilted

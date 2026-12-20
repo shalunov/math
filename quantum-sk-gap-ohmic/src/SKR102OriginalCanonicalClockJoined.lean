@@ -1,10 +1,15 @@
-import SKColdCenteredTwoPinMesh
-import SKOriginalCommonRatePRing
-import SKColdPhysicalTwoPinTranslation
-import SKR102OriginalRatePActionBridge
-import SKR102OriginalStrictRingIdentification
-import SKR102OriginalExactWarmGate
-import SKOneTapeOriginalClosedLaw
+module
+
+public import SKColdCenteredTwoPinMesh
+public import SKOriginalCommonRatePRing
+public import SKColdPhysicalTwoPinTranslation
+public import SKR102OriginalRatePActionBridge
+public import SKR102OriginalStrictRingIdentification
+public import SKR102OriginalExactWarmGate
+public import SKOneTapeOriginalClosedLaw
+
+@[expose] public section
+
 
 -- SOURCE SKR102RatePContinuousBathPair
 
@@ -248,7 +253,7 @@ before applying the original finite physical law. -/
 def actualPeriodicArray (n : ℕ) (h : ℝ) (P : ℝ→ℝ) (i j : Fin (n+1)) : ℝ :=
   (h^2/2)*P (h*((j.val:ℝ)-i.val))
 
-private def actualPeriodicRingAction (n : ℕ) (Γ h : ℝ) (P : ℝ→ℝ)
+def actualPeriodicRingAction (n : ℕ) (Γ h : ℝ) (P : ℝ→ℝ)
     (σ : ZMod (n+1)→Parity) : ℝ :=
   (∑ i : ZMod (n+1),meshFreeBond (Marked.rho Γ h)*spinChar (σ i+σ (i+1)))+
     ∑ i : ZMod (n+1),∑ j : ZMod (n+1),

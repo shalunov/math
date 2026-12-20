@@ -1,5 +1,10 @@
-import SKFockOneRootPhysicalForce
-import SKFockSpatialCubicDominated
+module
+
+public import SKFockOneRootPhysicalForce
+public import SKFockSpatialCubicDominated
+
+@[expose] public section
+
 
 noncomputable section
 

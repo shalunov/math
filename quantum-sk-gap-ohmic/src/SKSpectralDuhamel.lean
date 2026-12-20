@@ -1,5 +1,10 @@
-import SKSpectralGenerator
-import SKStrongDuhamelCalculus
+module
+
+public import SKSpectralGenerator
+public import SKStrongDuhamelCalculus
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter

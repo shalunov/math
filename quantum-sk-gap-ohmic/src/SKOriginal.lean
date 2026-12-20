@@ -25,7 +25,9 @@ theorem no_reverse (p q : Pair n) : p.val ≠ q.val.swap := by
 theorem coupling_law (p : Pair n) :
     (disorder n).map (coupling p) = gaussianReal 0 1 := by
   have h := gaussianReal_add_gaussianReal_of_indepFun
-    ((independent n).indepFun (no_reverse p p)) (standard _) (standard _)
+    ((independent n).indepFun (no_reverse p p))
+    ⟨(measurable_pi_apply p.val).aemeasurable, standard p.val⟩
+    ⟨(measurable_pi_apply p.val.swap).aemeasurable, standard p.val.swap⟩
   let f := (fun g : Sample n => g p.val) + (fun g => g p.val.swap)
   have hf : Measurable f := (measurable_pi_apply _).add (measurable_pi_apply _)
   change (disorder n).map ((fun z : ℝ => (Real.sqrt 2)⁻¹ * z) ∘ f) = _
@@ -54,7 +56,7 @@ def extend (S : Finset (Bond n)) (f : S → ℝ) : Sample n :=
   fun p => if h : p ∈ S then f ⟨p,h⟩ else 0
 
 theorem extend_meas (S : Finset (Bond n)) : Measurable (extend S) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro p
   by_cases h : p ∈ S
   · simp only [extend,dif_pos h];exact measurable_pi_apply _
@@ -249,10 +251,10 @@ theorem characteristic (d : Cube n → ℝ) (Γ β t : ℝ) :
 theorem fold_map (d : Cube n → ℝ) (Γ β : ℝ) :
     folded d Γ β Z = (signed d Γ β Z).map abs := by
   ext s hs
-  rw [Measure.map_apply (show Measurable (abs : ℝ → ℝ) from measurable_id.abs) hs]
+  rw [Measure.map_apply (show Measurable (abs : ℝ → ℝ) from (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable) hs]
   unfold folded signed siteLaw mix
   rw [atoms_apply _ _ (weights_nn _ _ (pop_nn _ _)) _ hs,
-    atoms_apply _ _ (weights_nn _ _ (pop_nn _ _)) _ ((show Measurable (abs : ℝ → ℝ) from measurable_id.abs) hs)]
+    atoms_apply _ _ (weights_nn _ _ (pop_nn _ _)) _ ((show Measurable (abs : ℝ → ℝ) from (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable) hs)]
   congr 1
 
 

@@ -1,5 +1,10 @@
-import SKR102GaugeInvariantPrefixes
-import SKR102PhysicalMarkedTransverseGauge
+module
+
+public import SKR102GaugeInvariantPrefixes
+public import SKR102PhysicalMarkedTransverseGauge
+
+@[expose] public section
+
 
 noncomputable section
 open scoped InnerProductSpace

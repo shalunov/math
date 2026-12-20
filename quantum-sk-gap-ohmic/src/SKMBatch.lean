@@ -49,7 +49,7 @@ theorem draw_term_bound (h : boundedBranch L F) (c : Pattern m l) (r : ℕ → �
   apply mark_expect_bound
   filter_upwards with z
   rw [Finset.abs_prod]
-  apply Finset.prod_le_one (fun _ _ => abs_nonneg _)
+  apply Finset.prod_le_one₀ (fun _ _ => abs_nonneg _)
   intro i _
   have b := loss_range (h.2 (field r z.1 (c (e i))) (z.2 (e i)))
   exact (abs_of_nonneg b.1).trans_le (b.2.trans (loss_lt L).le)

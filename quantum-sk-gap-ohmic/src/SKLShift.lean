@@ -30,7 +30,7 @@ theorem l_tilt_le (hc : 0 < C) (hd : 0 < δ) (hw : 0 ≤ v)
   have g : (∫ x, C * Real.exp ((m+e)*x) ∂G) = C * Real.exp (u*(m+e) + v*(m+e)^2/2) := by
     rw [integral_const_mul]
     change C * mgf id G (m+e) = _
-    rw [mgf_gaussianReal (show G.map id = gaussianReal u v.toNNReal from Measure.map_id),
+    rw [mgf_gaussianReal (show HasLaw id (gaussianReal u v.toNNReal) G from ⟨measurable_id.aemeasurable, Measure.map_id⟩),
       Real.coe_toNNReal _ hw]
   rw [← g]
   refine (integral_mono_measure hp (f:=f) (Eventually.of_forall fun _ => (Real.exp_pos _).le) i).trans ?_

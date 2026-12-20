@@ -1,4 +1,9 @@
-import SKR102MarkedDeletedDensity
+module
+
+public import SKR102MarkedDeletedDensity
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Finset Set ProbabilityTheory

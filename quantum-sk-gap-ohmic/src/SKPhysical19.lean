@@ -1,6 +1,11 @@
-import SKPhase19
-import SKR102Pass18SelectionJoin
-import SKCloneSummableOscillatorReflection
+module
+
+public import SKPhase19
+public import SKR102Pass18SelectionJoin
+public import SKCloneSummableOscillatorReflection
+
+@[expose] public section
+
 
 /- SKGeneric19 -/
 

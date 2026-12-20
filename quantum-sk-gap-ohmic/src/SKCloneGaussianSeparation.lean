@@ -1,6 +1,7 @@
 module
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Moments.ComplexMGF
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 @[expose] public section

@@ -24,7 +24,7 @@ The [signed-rate theorem](signed-tripartite-entanglement/) goes further: no fini
 
 [Miller and Huse (1993)](https://doi.org/10.1103/PhysRevLett.70.3147) predicted inverse-square decay of the critical local spin autocorrelation. This paper derives it from the original Gaussian many-spin Hamiltonian, proves a hard gap in the local spectrum above the critical field, and identifies the same coefficient in the critical time and frequency laws. The thermodynamic limit precedes the cold limit.
 
-[Paper](quantum-sk-gap-ohmic/paper/SK-Gap-Ohmic.pdf) · [Theorem and verification](quantum-sk-gap-ohmic/). The original-model Lean theorem passed independent stock-kernel replay. The public replay bundle and Palomar-compatible port are separate follow-up work.
+[Paper](quantum-sk-gap-ohmic/paper/SK-Gap-Ohmic.pdf) · [Theorem and verification](quantum-sk-gap-ohmic/). The original-model Lean theorem passed an independent stock-kernel replay, and the public Lean 4.35.0 source build and local Comparator both passed. Hosted Palomar preflight has not run.
 
 ### The predicted pressure corrections for quantum p-spin glasses
 

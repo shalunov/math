@@ -24,7 +24,7 @@ theorem pair_transfer (pos : ∀ k, 0 < N k) (hb : 0 < β)
   have m : MeasurableSet {J | bondSpectrum (pos k) Γ β J ∉ interior U} :=
     ((isOpen_interior.preimage (bond_spectrum_cont (pos k) Γ hb)).isClosed_compl).measurableSet
   dsimp only
-  rw [← original_law,Measure.map_apply (measurable_pi_lambda _ coupling_meas) m]
+  rw [← original_law,Measure.map_apply (Measurable.of_eval coupling_meas) m]
   simp_rw [original_spectrum];rfl
 
 theorem physical_after_selection (h : FixedLag hg hb c)

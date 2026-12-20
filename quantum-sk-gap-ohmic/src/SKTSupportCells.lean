@@ -38,7 +38,7 @@ theorem slab_open_gap (ht : t < z.val)
     by_contra! e
     have h : y.val < z.val := lt_of_not_ge
       (fun u => (not_lt_of_ge (v.trans (time_mono p u))) j)
-    exact o y.val ⟨lt_of_not_ge e,h⟩ ⟨y,hy,rfl⟩
+    exact o y.val ⟨e,h⟩ ⟨y,hy,rfl⟩
   intro j
   exact lt_of_le_of_lt (time_after p j) (by unfold level; positivity)
 

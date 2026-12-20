@@ -1,4 +1,5 @@
 module
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import SKCloneGroupTreeLight
 public import SKCloneGroupStaticField
 public import SKTTrialLoads
@@ -319,7 +320,7 @@ theorem clone_raw_final_gaussian_anneal {b : P→ℝ} {F : I→P→ℝ} {H : J�
   have hMeas : Measurable L := by
     rw [show L=(fun z=>gLog μ b (Sum.elim F H) 1 0 (Sum.elim z.1 z.2)) from funext hAll]
     refine ((g_z_m μ hb hUnion 1 0).log).comp ?_
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     rintro (i|j)
     · exact (measurable_pi_apply i).comp measurable_fst
     · exact (measurable_pi_apply j).comp measurable_snd
@@ -419,7 +420,7 @@ theorem clone_finite_physical_group_price {Γ β s ε θ : ℝ} (hΓ : 0≤Γ) (
     · intro p
       unfold clonePhysicalTerminalMonomial
       rw [Finset.abs_prod]
-      exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun j _=>mean_abs β (0:Fin 1) (p (r j)))
+      exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun j _=>mean_abs β (0:Fin 1) (p (r j)))
   obtain ⟨hMeas,C,hC⟩ := clone_actual_terminal_test_control hΓ hβ X (t k) θ hM.1 hM.2
   have hF : cloneVecControlled C F := ⟨hMeas,hC⟩
   have hR (j : ℕ) : 0≤R j := Real.sqrt_nonneg _

@@ -1,6 +1,11 @@
-import SKMehlerSemigroup
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import SKMehlerSemigroup
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set

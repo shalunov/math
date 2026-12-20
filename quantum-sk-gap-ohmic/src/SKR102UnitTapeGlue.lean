@@ -1,5 +1,10 @@
-import DLRPrior
-import Mathlib.MeasureTheory.Function.Floor
+module
+
+public import DLRPrior
+public import Mathlib.MeasureTheory.Function.Floor
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set
@@ -191,7 +196,7 @@ def path (q : Tape) : PathP :=
     gluedBit_right q⟩
 
 theorem path_meas : Measurable path :=
-  (measurable_pi_lambda _ gluedBit_meas_tape).subtype_mk
+  (Measurable.of_eval gluedBit_meas_tape).subtype_mk
 
 theorem path_bit (q : Tape) (t : ℝ) : bitP (path q) t=gluedBit q t := rfl
 

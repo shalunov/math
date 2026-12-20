@@ -30,7 +30,7 @@ theorem spectrum_support (hn : 0 < n) (d : Cube n → ℝ) (Γ β : ℝ) :
     NonnegFreq (gibbsSpectrum hn d Γ β) := by
   change ∀ᵐ x ∂folded d Γ β Z, 0 ≤ x
   rw [fold_map]
-  exact (ae_map_iff measurable_id.abs.aemeasurable measurableSet_Ici).mpr
+  exact (ae_map_iff (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable.aemeasurable measurableSet_Ici).mpr
     (Eventually.of_forall fun x => abs_nonneg x)
 
 theorem spectrum_kms (hn : 0 < n) (d : Cube n → ℝ) (Γ β t : ℝ) :

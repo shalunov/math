@@ -33,13 +33,13 @@ theorem shortGenP : (inferInstance : MeasurableSpace TwinsP) =
     simpa only [MeasurableSpace.comap_id] using measurable_iff_comap_le.mp v
   let _ : MeasurableSpace TwinsP := MeasurableSpace.generateFrom shortP
   have l : Measurable (fun p : TwinsP => bitP p.1) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro t E h
     apply MeasurableSpace.measurableSet_generateFrom
     exact ⟨(bitMeas t).comp measurable_fst h,{t},fun p q w =>
       iff_of_eq (congrArg (· ∈ E) (w t (mem_singleton_self _)).1)⟩
   have r : Measurable (fun p : TwinsP => bitP p.2) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro t E h
     apply MeasurableSpace.measurableSet_generateFrom
     exact ⟨(bitMeas t).comp measurable_snd h,{t},fun p q w =>

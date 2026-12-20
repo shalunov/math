@@ -1,4 +1,9 @@
-import SKMehlerScalar
+module
+
+public import SKMehlerScalar
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory

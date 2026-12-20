@@ -1,4 +1,9 @@
-import SKR102UnmarkedActualWholeClock
+module
+
+public import SKR102UnmarkedActualWholeClock
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set Topology ProbabilityTheory Marked

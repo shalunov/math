@@ -44,7 +44,7 @@ theorem gram_continuous_blocks (hb : 0 < β) : Continuous (gramBlocks hb) := by
 
 theorem gram_tape_meas (hb : 0 < β) {Y : GramPoint → ℝ} (m : Measurable Y) :
     Measurable (gramTape hb Y) :=
-  (gram_continuous_blocks hb).measurable.prodMk (measurable_pi_lambda _ fun _ => m.comp
+  (gram_continuous_blocks hb).measurable.prodMk (Measurable.of_eval fun _ => m.comp
     (measurable_pi_apply _))
 
 theorem gram_off (hb : 0 < β) (z : GramSample) (u : j ≠ a) :

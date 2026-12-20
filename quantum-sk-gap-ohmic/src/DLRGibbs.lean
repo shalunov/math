@@ -126,7 +126,7 @@ def glueP (T : ℝ) (z y : PathP) : PathP :=
 
 theorem glueMeas (T : ℝ) : Measurable (Function.uncurry (glueP T)) := by
   have m : Measurable (fun p : PathP × PathP => stitchP T p.1 p.2) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro u
     unfold stitchP
     by_cases w : u ∈ Set.Ico (-T) T

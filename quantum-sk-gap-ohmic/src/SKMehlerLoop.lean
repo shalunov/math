@@ -1,4 +1,9 @@
-import SKMehlerBridge
+module
+
+public import SKMehlerBridge
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter ProbabilityTheory

@@ -1,4 +1,9 @@
-import SKR102FixedGenericPhase
+module
+
+public import SKR102FixedGenericPhase
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral

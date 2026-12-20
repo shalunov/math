@@ -61,7 +61,7 @@ theorem normalized_joint_read (hg : 0 ≤ Γ) (h : Measurable (Function.uncurry 
       unfold C finiteGain
       refine Measurable.mul ?_ (Finset.measurable_prod _ fun i _ => ?_)
       · apply F.continuous.measurable.comp
-        apply measurable_pi_lambda
+        apply Measurable.of_eval
         intro p
         unfold gramPanel
         split <;> fun_prop
@@ -73,7 +73,7 @@ theorem normalized_joint_read (hg : 0 ≤ Γ) (h : Measurable (Function.uncurry 
     refine ⟨a,‖F‖,fun r => ?_⟩
     unfold C finiteGain
     rw [abs_mul,Finset.abs_prod]
-    exact (mul_le_of_le_one_right (abs_nonneg _) (Finset.prod_le_one (fun _ _ => abs_nonneg _)
+    exact (mul_le_of_le_one_right (abs_nonneg _) (Finset.prod_le_one₀ (fun _ _ => abs_nonneg _)
       (fun _ _ => local_power_cap hg hb ..))).trans ((Real.norm_eq_abs _).symm.trans_le (F.norm_coe_le_norm _))
   have t := kernel_tame K k
   have i := tame_int (μ:=successorMeasure hg hb ξ μ κ h) k
@@ -94,7 +94,7 @@ theorem normalized_joint_read (hg : 0 ≤ Γ) (h : Measurable (Function.uncurry 
     ∂iidStream (drawnKernel hg hb κ h (a,g))) = _
   have hm : Measurable (Y g) := h.comp (measurable_const.prodMk measurable_id)
   rw [← integral_map (φ:=fun z : GramSample => fun i : Fin d => z i.val)
-    (measurable_pi_lambda _ fun _ => measurable_pi_apply _).aemeasurable
+    (Measurable.of_eval fun _ => measurable_pi_apply _).aemeasurable
     (gain_meas hg hb hm l F).aestronglyMeasurable,head_projection,x]
   exact panel_normalization u _
 

@@ -144,7 +144,7 @@ theorem clone_site_free_preserving (e : Equiv.Perm (Fin n)) (Γ β : ℝ) :
     MeasurePreserving (cloneSiteHistoryEquiv e) (freeLoops n Γ β) (freeLoops n Γ β) := by
   refine ⟨clone_site_history_meas e,?_⟩
   change (freeLoops n Γ β).map (cloneSiteHistory e)=freeLoops n Γ β
-  rw [freeLoops,gibbsLoops,Measure.map_smul,clone_site_free_loopMass]
+  rw [freeLoops,gibbsLoops,Measure.map_smul _ (clone_site_history_meas e).aemeasurable,clone_site_free_loopMass]
 
 end SK
 end

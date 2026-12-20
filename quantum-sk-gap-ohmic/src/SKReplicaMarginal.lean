@@ -20,15 +20,15 @@ def linkedLaw (ρ : ProbabilityMeasure ReplicaTape) (m i j : ℕ) :=
   (ρ : Measure ReplicaTape).map (fun x => (firstPanel m x,x (i,j)))
 
 instance marginalProb (ρ : ProbabilityMeasure ReplicaTape) : IsProbabilityMeasure (overlapMarginal ρ) :=
-  Measure.isProbabilityMeasure_map (measurable_pi_apply _).aemeasurable
+  ((Measure.isProbabilityMeasure_map_iff (measurable_pi_apply _).aemeasurable).2 inferInstance)
 
 instance panelProb (ρ : ProbabilityMeasure ReplicaTape) (m : ℕ) : IsProbabilityMeasure (panelLaw ρ m) :=
-  Measure.isProbabilityMeasure_map (first_panel_cont m).measurable.aemeasurable
+  ((Measure.isProbabilityMeasure_map_iff (first_panel_cont m).measurable.aemeasurable).2 inferInstance)
 
 instance linkedProb (ρ : ProbabilityMeasure ReplicaTape) (m i j : ℕ) :
     IsProbabilityMeasure (linkedLaw ρ m i j) :=
-  Measure.isProbabilityMeasure_map ((first_panel_cont m).measurable.prodMk
-    (measurable_pi_apply _)).aemeasurable
+  ((Measure.isProbabilityMeasure_map_iff ((first_panel_cont m).measurable.prodMk
+    (measurable_pi_apply _)).aemeasurable).2 inferInstance)
 
 def mixedPair (F : ReplicaPanel m → ℝ) (k : ℕ) (z : ReplicaPanel m × ↥Band) :=
   F z.1 * z.2.val ^ k

@@ -1,5 +1,10 @@
-import SKAnchored19
-import SKMarkedLaw
+module
+
+public import SKAnchored19
+public import SKMarkedLaw
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Set MeasureTheory Filter Finset WardSpectral

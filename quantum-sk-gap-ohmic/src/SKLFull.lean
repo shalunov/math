@@ -57,7 +57,7 @@ theorem continuation_full_laplace (hg : 0 < Γ) (hb : 0 < β) (D : Kern) (s : �
     l_ratio_local p n lt Z (l_floor β s hq),l_ratio_analytic n Z u v,
     l_both hc hd hv hw hp lt (clone_thermal_mean_partition_pos hg.le hb D s u),?_,eq⟩
   have : IsProbabilityMeasure ((L u).map (timeMean β 0)) :=
-    Measure.isProbabilityMeasure_map (mean_tame β 0).1.aemeasurable
+    ((Measure.isProbabilityMeasure_map_iff (mean_tame β 0).1.aemeasurable).2 inferInstance)
   simpa only [Measure.restrict_univ,probReal_univ] using (eq univ MeasurableSet.univ).symm
 
 -- REPORTS

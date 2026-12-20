@@ -1,4 +1,9 @@
-import SKR102ActualMarkedAnnealedError
+module
+
+public import SKR102ActualMarkedAnnealedError
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Micro WardSpectral Finset Set ProbabilityTheory

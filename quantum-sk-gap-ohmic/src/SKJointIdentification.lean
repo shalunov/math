@@ -29,7 +29,7 @@ theorem edge_cont (m : ℕ) : Continuous (edgeOf m) := by unfold edgeOf;fun_prop
 
 instance jointProb (ρ : ProbabilityMeasure ReplicaTape) (m : ℕ) :
     IsProbabilityMeasure (jointOverlaps ρ m) :=
-  Measure.isProbabilityMeasure_map ((edge_cont m).comp (first_panel_cont m)).measurable.aemeasurable
+  ((Measure.isProbabilityMeasure_map_iff ((edge_cont m).comp (first_panel_cont m)).measurable.aemeasurable).2 inferInstance)
 
 theorem grid_event (u : Edges m) :
     (fun x => edgeOf m (firstPanel m x)) ⁻¹' Set.Ici u = upperRect m (gridOf u) := by

@@ -1,5 +1,10 @@
-import SKOriginalDrivenEigenframe
-import SKSpectralDuhamel
+module
+
+public import SKOriginalDrivenEigenframe
+public import SKSpectralDuhamel
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter MeasureTheory Finset

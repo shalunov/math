@@ -1,8 +1,13 @@
-import Next17
-import SKR102FiniteSlabPartitionIdentity
-import SKR102ExactPositiveComplementModes
-import SKR102OriginalSlabOccupationReindex
-import SKSlabMeasure18
+module
+
+public import Next17
+public import SKR102FiniteSlabPartitionIdentity
+public import SKR102ExactPositiveComplementModes
+public import SKR102OriginalSlabOccupationReindex
+public import SKSlabMeasure18
+
+@[expose] public section
+
 
 
 -- Source unit: SKR102Next17AnchoredPartition.lean

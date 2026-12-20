@@ -1,5 +1,10 @@
-import SKPhysicalBoundedComposition
-import SKPhysicalKernelPairTrace
+module
+
+public import SKPhysicalBoundedComposition
+public import SKPhysicalKernelPairTrace
+
+@[expose] public section
+
 
 noncomputable section
 open Set Filter MeasureTheory

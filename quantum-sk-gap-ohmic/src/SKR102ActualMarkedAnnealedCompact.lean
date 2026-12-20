@@ -1,6 +1,11 @@
-import SKR102MarkedPhaseCompactCore
-import SKR102CorrectedPhaseOptimizerIdentification
-import SKCloneRetainedStatic
+module
+
+public import SKR102MarkedPhaseCompactCore
+public import SKR102CorrectedPhaseOptimizerIdentification
+public import SKCloneRetainedStatic
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral ProbabilityTheory

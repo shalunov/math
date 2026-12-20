@@ -98,7 +98,7 @@ theorem clone_primal_marked_retained_window_signed_measure (hΓ : 0≤Γ) (hβ :
   have hE : MeasurableSet E := (clone_exact_group_window_meas β D ε).inter
     (measurableSet_lt measurable_const (measurable_const.mul (clone_empirical_moment_meas β l)))
   have hM : Measurable (fun p : ℕ→History n=>fun j=>p (r j)) :=
-    measurable_pi_lambda _ (fun j=>measurable_pi_apply (r j))
+    Measurable.of_eval (fun j=>measurable_pi_apply (r j))
   change ((κ ∘ₘ disorder n).map (cloneRetainedActual β i)) U=_
   rw [Measure.map_apply (clone_retained_actual_meas β i) hU,Measure.bind_apply
     ((clone_retained_actual_meas β i) hU) κ.aemeasurable]

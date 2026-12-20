@@ -76,9 +76,9 @@ def cloneRetainedActual {n : ℕ} (β : ℝ) (i : Fin n) (p : ℕ→History n) :
 theorem clone_retained_actual_meas {n : ℕ} (β : ℝ) (i : Fin n) :
     Measurable (cloneRetainedActual β i) := by
   have h : Measurable (clone_original_full_overlap_panel (R:=ℕ) (n:=n) β) :=
-    measurable_pi_lambda _ (fun ij : ℕ×ℕ=>clone_panel_full_meas β ij.1 ij.2)
+    Measurable.of_eval (fun ij : ℕ×ℕ=>clone_panel_full_meas β ij.1 ij.2)
   apply h.prodMk
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro k
   exact (clone_original_site_moment_meas β k.2 i).subtype_mk.prodMk
     (clone_empirical_moment_meas β k.2).subtype_mk
@@ -86,7 +86,7 @@ theorem clone_retained_actual_meas {n : ℕ} (β : ℝ) (i : Fin n) :
 def cloneRetainedLaw {n : ℕ} {Γ β : ℝ} (hΓ : 0≤Γ) (hβ : 0<β) (a : ℝ) (K : Kern)
     (i : Fin n) : ProbabilityMeasure CloneRetained :=
   ⟨(cloneOriginalInfiniteKernel hΓ hβ a K ∘ₘ disorder n).map (cloneRetainedActual β i),
-    Measure.isProbabilityMeasure_map (clone_retained_actual_meas β i).aemeasurable⟩
+    ((Measure.isProbabilityMeasure_map_iff (clone_retained_actual_meas β i).aemeasurable).2 inferInstance)⟩
 
 def cloneRetainedCompact (β : ℝ) (B : ℕ→ℝ) : Set CloneRetained :=
   (Set.univ.pi (fun ij : ℕ×ℕ=>cloneCompactBlocks β (B ij.1+B ij.2))) ×ˢ Set.univ

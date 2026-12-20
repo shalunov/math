@@ -29,7 +29,7 @@ theorem clone_group_read_step_integral (U : ℕ→A→J→ℝ) (m : ℝ)
     {H B : (A→ℝ)→ℝ} {D : ℝ} (hH : cloneVecControlled D H) (hB : Measurable B) (x : A→ℝ) :
     cloneGroupReadStep U m H B x=∫ y,B y ∂cloneGroupBiasKernel U m hH x := by
   have hL : Measurable (fun z=>x+cloneWindLinear U 0 z) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro a
     exact measurable_const.add (light_wind (U 0 a)).1
   exact (integral_map hL.aemeasurable hB.aestronglyMeasurable).symm
@@ -163,7 +163,7 @@ theorem clone_original_common_split_read (hd : 0<d) (hF : controlledLog C F)
     rw [clone_group_read_step_integral U (w 0/(d:ℝ)) hH' hB'.1,
       clone_physical_common_bias_diagonal hd hF' hH' hVal' (fun _=>s) (w 0) x]
     have hm : Measurable (fun y : ℝ=>fun _ : Fin d=>y) :=
-      measurable_pi_lambda _ fun _=>measurable_id
+      Measurable.of_eval fun _=>measurable_id
     rw [integral_map hm.aemeasurable hB'.1.aestronglyMeasurable]
     simp_rw [hRead']
     rw [clone_pass12_spatial_kernel_exact hF',spatial_integral hG'.1,pull_left]

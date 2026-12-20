@@ -1,5 +1,10 @@
-import SKR102PhysicalGaugeCompressionJensen
-import Mathlib.Analysis.InnerProductSpace.Spectrum
+module
+
+public import SKR102PhysicalGaugeCompressionJensen
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+
+@[expose] public section
+
 
 noncomputable section
 open scoped InnerProductSpace

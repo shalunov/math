@@ -1,4 +1,9 @@
-import SKR102OriginalFixedGenericSelection
+module
+
+public import SKR102OriginalFixedGenericSelection
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral

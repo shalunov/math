@@ -1,5 +1,10 @@
-import SKMehlerL2Action
-import Mathlib.Analysis.InnerProductSpace.l2Space
+module
+
+public import SKMehlerL2Action
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set

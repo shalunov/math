@@ -1,5 +1,10 @@
-import SKFockEndpointGaussianMGF
-import SKFockCubicGaussianMoment
+module
+
+public import SKFockEndpointGaussianMGF
+public import SKFockCubicGaussianMoment
+
+@[expose] public section
+
 
 noncomputable section
 

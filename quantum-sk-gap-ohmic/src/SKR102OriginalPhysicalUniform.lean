@@ -1,5 +1,10 @@
-import SKStrongSelection
-import SKOriginalPinTail
+module
+
+public import SKStrongSelection
+public import SKOriginalPinTail
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Marked

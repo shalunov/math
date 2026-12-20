@@ -109,7 +109,7 @@ structure RateP (Γ : ℝ) (μ : Measure PathP) : Prop where
 
 variable {μ : Measure PathP}
 theorem sampleMeas (x : SiteX n → ℝ) : Measurable (sampleP x) :=
-  measurable_pi_lambda _ (fun i => bitMeas (x i))
+  Measurable.of_eval (fun i => bitMeas (x i))
 theorem cylinderMeas (x : SiteX n → ℝ) (a : Spins n) : MeasurableSet (cylP x a) :=
   measurableSet_eq_fun (sampleMeas x) measurable_const
 

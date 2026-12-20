@@ -46,7 +46,7 @@ theorem tower_unit (h : controlledLog C F) (j : unitSlope F)
 def heatModulus (s : ℝ) := massStep 1 s (fun x => |x|) 0
 
 theorem abs_control : controlledLog 0 (fun x => |x|) :=
-  ⟨measurable_id.abs,by simp⟩
+  ⟨(continuous_abs : Continuous (abs : ℝ → ℝ)).measurable,by simp⟩
 
 theorem heat_last_bound (h : controlledLog C F) (j : unitSlope F)
     (a : 0 ≤ d) (u : d ≤ 1) (x s : ℝ) :

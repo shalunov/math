@@ -23,7 +23,7 @@ def DilateTape {a : ℝ} (ha : 0<a) (y : PathP) : PathP := by
 
 theorem DilateTape_meas {a : ℝ} (ha : 0<a) : Measurable (DilateTape ha) := by
   apply Measurable.subtype_mk
-  exact measurable_pi_lambda _ (fun t=>bitMeas (a*t))
+  exact Measurable.of_eval (fun t=>bitMeas (a*t))
 
 theorem rate_map_dilateTape {μ : Measure PathP} {a r : ℝ} (ha : 0<a)
     (prior : RateP r μ) :

@@ -1,5 +1,10 @@
-import SKR102SameMarkedGrid
-import SKR102OriginalMarkedSampledPricing
+module
+
+public import SKR102SameMarkedGrid
+public import SKR102OriginalMarkedSampledPricing
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral ProbabilityTheory

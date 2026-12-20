@@ -1,5 +1,10 @@
-import SKColdOriginalCanonicalGapIntegrated
-import ResolvedChapter
+module
+
+public import SKColdOriginalCanonicalGapIntegrated
+public import ResolvedChapter
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Passive Transfer Marked

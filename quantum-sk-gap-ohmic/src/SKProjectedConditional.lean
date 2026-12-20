@@ -133,7 +133,7 @@ theorem finite_projected_conditional [MeasurableSpace P] (ν : Measure P) [IsPro
     · change (∫ y : Fin n→P, (∏ i,Real.exp (∑ v,w i v*φ (y i) v))
           ∂Measure.pi (fun _ : Fin n=>ν)) ≤ M g
       rw [integral_fintype_prod_eq_prod (fun i y=>Real.exp (∑ v,w i v*φ y v))]
-      refine (Finset.prod_le_prod (fun i _=>integral_nonneg (fun _=>(Real.exp_pos _).le))
+      refine (Finset.prod_le_prod₀ (fun i _=>integral_nonneg (fun _=>(Real.exp_pos _).le))
         (fun i _=>hs (w i))).trans ?_
       rw [← Real.exp_sum]
       unfold M c

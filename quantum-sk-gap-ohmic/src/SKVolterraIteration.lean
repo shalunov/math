@@ -1,5 +1,10 @@
-import SKStrongDysonBounds
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SKStrongDysonBounds
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set

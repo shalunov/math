@@ -61,7 +61,7 @@ theorem monom_lp (es : List (Pair n)) (p : ℝ≥0∞) (hp : p ≠ ∞) :
       rw [← two_mul,ENNReal.mul_inv (by simp) (by simp),← mul_assoc,
         ENNReal.mul_inv_cancel (by norm_num) (by norm_num),one_mul]
     simp only [monom]
-    exact (ih _ hq).mul' he.ofReal
+    exact he.ofReal.fun_mul (r := p) (ih _ hq)
 
 -- REPORTS
 end SK

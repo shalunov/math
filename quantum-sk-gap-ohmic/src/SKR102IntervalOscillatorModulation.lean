@@ -1,4 +1,9 @@
-import SKR102ModulatedOriginalFiniteTrace
+module
+
+public import SKR102ModulatedOriginalFiniteTrace
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Micro WardSpectral

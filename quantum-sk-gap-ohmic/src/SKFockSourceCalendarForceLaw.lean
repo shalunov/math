@@ -1,4 +1,9 @@
-import SKFockOneRootPhysicalForce
+module
+
+public import SKFockOneRootPhysicalForce
+
+@[expose] public section
+
 
 noncomputable section
 

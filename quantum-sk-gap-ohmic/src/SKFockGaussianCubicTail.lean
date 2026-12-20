@@ -29,7 +29,7 @@ theorem gaussian_absolute_cubic_tail (m : ℝ) (v : ℝ≥0) {χ V R : ℝ}
     simpa only [abs_pow] using h.abs
   have ht : Integrable (fun x : ℝ=>if R < |x| then |x|^3 else 0) μ := by
     let P := {x : ℝ | R < |x|}
-    have hp : MeasurableSet P := measurableSet_lt measurable_const measurable_abs
+    have hp : MeasurableSet P := measurableSet_lt measurable_const (continuous_abs : Continuous (abs : ℝ → ℝ)).measurable
     exact h3.indicator hp
   have hu : Integrable (fun x : ℝ=>(24/R)*(Real.exp x+Real.exp (-x))) μ :=
     (hE₁.add hE₂).const_mul _

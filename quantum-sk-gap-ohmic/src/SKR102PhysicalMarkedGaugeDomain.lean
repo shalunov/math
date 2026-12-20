@@ -1,5 +1,10 @@
-import SKR102PhysicalMarkedTransverseGauge
-import SKR102OriginalUnperturbedSlabChecked
+module
+
+public import SKR102PhysicalMarkedTransverseGauge
+public import SKR102OriginalUnperturbedSlabChecked
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Finset

@@ -62,8 +62,7 @@ theorem pair_retained (h : retainedAlong hg hb N i ρ) (j : ℕ) :
       StrictMono φ ∧ pairedAlong hg hb (N ∘ φ) (fun k => i (φ k)) ρ ν j η ∧
       Tendsto (fun k => gridLaw hg hb (N (φ k))) atTop (𝓝 ν) := by
   obtain ⟨φ,η,u,l,e⟩ := r102_retained_grid_extend hg hb N i j h.2
-  let ν := η.map (measurable_snd.aemeasurable :
-    AEMeasurable Prod.snd (η : Measure (R102RetainedGrid β)))
+  let ν := η.map Prod.snd
   have b := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ l
     (continuous_snd : Continuous (Prod.snd : R102RetainedGrid β → GridSpace β))
   refine ⟨φ,η,ν,u,⟨⟨h.1.comp u.tendsto_atTop,h.2.comp u.tendsto_atTop⟩,l,?_,rfl⟩,?_⟩

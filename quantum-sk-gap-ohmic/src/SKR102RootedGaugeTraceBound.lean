@@ -1,5 +1,10 @@
-import SKR102GaugeCyclicPairing
-import SKFilmTail
+module
+
+public import SKR102GaugeCyclicPairing
+public import SKFilmTail
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Micro

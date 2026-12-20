@@ -22,7 +22,7 @@ theorem wctwins_second (e : ι) :
     Integrable (fun x : wcTwins ι => x.1 e ^ 2 + x.2 e ^ 2) (wctwins ι) ∧
     (∫ x, x.1 e ^ 2 + x.2 e ^ 2 ∂wctwins ι) = 2 := by
   have i : Integrable (fun g => g e ^ 2) (white ι) :=
-    (memLp_two_iff_integrable_sq (wcltwo e).1).mp (wcltwo e)
+    (memLp_two_iff_integrable_sq (wcltwo e).aestronglyMeasurable).mp (wcltwo e)
   have a : (∫ g, g e ^ 2 ∂white ι) = 1 := by
     have h := variance_id_gaussianReal (μ := 0) (v := 1)
     rw [variance_eq_integral aemeasurable_id] at h
@@ -71,7 +71,7 @@ theorem wcvariance_sum (h : MemLp f 2 (white ι)) (b : wcEdgeBound f L) (S : Fin
 theorem wcindependent_variance (h : MemLp f 2 (white ι)) (b : wcEdgeBound f L) :
     (∫ g, (f g - ∫ x, f x ∂white ι)^2 ∂white ι) ≤ ∑ e, 2*(L e)^2 := by
   have a : wccovHybrid f ∅ = ∫ x, f x^2 ∂white ι := by
-    have i := (memLp_two_iff_integrable_sq h.1).mp h
+    have i := (memLp_two_iff_integrable_sq h.aestronglyMeasurable).mp h
     have e (x : wcTwins ι) : wchybrid f ∅ x = (f x.1)^2 := by
       change f x.1 * f (wcswitchAt ∅ x) = _
       rw [show wcswitchAt ∅ x = x.1 by ext;simp [wcswitchAt],sq]
@@ -85,7 +85,7 @@ theorem wcindependent_variance (h : MemLp f 2 (white ι)) (b : wcEdgeBound f L) 
   have p := wcvariance_sum h b Finset.univ
   rw [a,d] at p
   have i := h.integrable (by norm_num)
-  have j := (memLp_two_iff_integrable_sq h.1).mp h
+  have j := (memLp_two_iff_integrable_sq h.aestronglyMeasurable).mp h
   simp_rw [sub_sq]
   erw [integral_add (j.sub ((i.const_mul 2).mul_const _)) (integrable_const _),
     integral_sub j ((i.const_mul 2).mul_const _),integral_mul_const,integral_const_mul,

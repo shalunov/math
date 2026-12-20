@@ -142,7 +142,7 @@ theorem g_seq_thermal (hg : 0 ≤ Γ) (hb : 0 < β) (D : Kern) (s : ℝ) :
 
 theorem g_seq_kernel (β : ℝ) (L : Kernel ℝ (History 1)) [IsMarkovKernel L] :
     Measurable (gSeq β L) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact band_continuous.measurable.comp
     (((mean_tame β 0).1.pow_const i).stronglyMeasurable.integral_kernel (κ:=L)).measurable

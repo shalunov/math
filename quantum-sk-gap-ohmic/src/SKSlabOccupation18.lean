@@ -1,5 +1,10 @@
-import SKSlabHeat18
-import SKR102LabeledSlabCells
+module
+
+public import SKSlabHeat18
+public import SKR102LabeledSlabCells
+
+@[expose] public section
+
 
 noncomputable section
 open Micro Set Filter MeasureTheory

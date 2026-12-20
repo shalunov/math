@@ -30,7 +30,7 @@ abbrev iidStream (μ : Measure P) [IsProbabilityMeasure μ] :=
 def takeLane (j : ℕ) (r : ℕ → ℕ) (z : ℕ → P) := (z j,fun n => z (r n))
 
 theorem lane_meas (j : ℕ) (r : ℕ → ℕ) : Measurable (takeLane (P:=P) j r) :=
-  (measurable_pi_apply _).prodMk (measurable_pi_lambda _ fun _ => measurable_pi_apply _)
+  (measurable_pi_apply _).prodMk (Measurable.of_eval fun _ => measurable_pi_apply _)
 
 theorem head_tail_law (μ : Measure P) [IsProbabilityMeasure μ] :
     (iidStream μ).map (takeLane 0 Nat.succ) = μ.prod (iidStream μ) := by
@@ -57,7 +57,7 @@ theorem head_tail_law (μ : Measure P) [IsProbabilityMeasure μ] :
   calc
     _ = ((W.map b).map g).map (takeLane 0 Nat.succ) := by rw [w]
     _ = _ := by
-      have k : Measurable g := measurable_pi_lambda _ fun _ => measurable_pi_apply _
+      have k : Measurable g := Measurable.of_eval fun _ => measurable_pi_apply _
       rw [Measure.map_map (lane_meas ..) k,Measure.map_map ((lane_meas ..).comp k) b.measurable]
       rfl
 
@@ -74,7 +74,7 @@ theorem lane_law (μ : Measure P) [IsProbabilityMeasure μ] {r : ℕ → ℕ}
   have c : (iidStream μ).map (fun z k => z (f k)) = iidStream μ :=
     @Measure.map_infinitePi_infinitePi_of_inj ℕ ℕ (fun _ => P) _ (fun _ => μ) _ _ i
   have q := congrArg (fun ν : Measure (ℕ → P) => ν.map (takeLane 0 Nat.succ)) c
-  have m : Measurable (fun (z : ℕ → P) k => z (f k)) := measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  have m : Measurable (fun (z : ℕ → P) k => z (f k)) := Measurable.of_eval fun _ => measurable_pi_apply _
   rw [Measure.map_map (lane_meas ..) m,
     head_tail_law] at q
   exact q

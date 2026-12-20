@@ -1,5 +1,10 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -79,13 +84,13 @@ theorem action_memLp (k : PhysicalL2Kernel μ) (u : Lp ℝ 2 μ) : MemLp (k.acti
     rw [Real.norm_of_nonneg (sq_nonneg _)]
     exact k.action_pointwise_bound u x
 
-private def actionLp (k : PhysicalL2Kernel μ) (u : Lp ℝ 2 μ) : Lp ℝ 2 μ :=
+def actionLp (k : PhysicalL2Kernel μ) (u : Lp ℝ 2 μ) : Lp ℝ 2 μ :=
   (k.action_memLp u).toLp _
 
 private theorem actionLp_ae (k : PhysicalL2Kernel μ) (u : Lp ℝ 2 μ) :
     k.actionLp u =ᵐ[μ] k.action u := (k.action_memLp u).coeFn_toLp
 
-private def linearAction (k : PhysicalL2Kernel μ) : Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ where
+def linearAction (k : PhysicalL2Kernel μ) : Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ where
   toFun := k.actionLp
   map_add' u v := by
     have h := k.actionLp_ae (u+v)
@@ -109,7 +114,7 @@ private def linearAction (k : PhysicalL2Kernel μ) : Lp ℝ 2 μ →ₗ[ℝ] Lp 
     rw [h2] at h
     exact Lp.ext (h.trans (((k.actionLp_ae u).const_smul r).symm.trans (Lp.coeFn_smul _ _).symm))
 
-private theorem linearAction_norm (k : PhysicalL2Kernel μ) (u : Lp ℝ 2 μ) :
+theorem linearAction_norm (k : PhysicalL2Kernel μ) (u : Lp ℝ 2 μ) :
     ‖k.linearAction u‖ ≤ Real.sqrt (∫ x, ∫ y, k.K x y ^ 2 ∂μ ∂μ)*‖u‖ := by
   have hc := (memLp_two_iff_integrable_sq (k.action_aesm u)).mp (k.action_memLp u)
   have hb := integral_mono hc (k.diag.mul_const (‖u‖^2)) (k.action_pointwise_bound u)

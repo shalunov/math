@@ -90,7 +90,7 @@ theorem clone_primal_marked_retargeted_pressure {Γ β T s ε θ : ℝ} (hΓ : 0
   have hBc (p : Fin d→History 1) : |B p|≤1 := by
     unfold B
     rw [hP.2.2,Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>hP.2.1 i (p i))
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>hP.2.1 i (p i))
   have hB : Tame B := ⟨hBm,1,hBc⟩
   have hM := clone_original_projected_price_stable hΓ hβ X X' T θ hBm hBc (b+2) U w
     (fun j=>(hw.1 j).1) 0

@@ -116,7 +116,7 @@ theorem clone_retained_window_signed_measure (hΓ : 0≤Γ) (hβ : 0<β) (i : Fi
   have hE : MeasurableSet E := (clone_exact_group_window_meas β D ε).inter
     (measurableSet_lt measurable_const (measurable_const.mul (clone_empirical_moment_meas β l)))
   have hM : Measurable (fun p : ℕ→History n=>fun j=>p (r j)) :=
-    measurable_pi_lambda _ (fun j=>measurable_pi_apply (r j))
+    Measurable.of_eval (fun j=>measurable_pi_apply (r j))
   change ((κ ∘ₘ disorder n).map (cloneRetainedActual β i)) U=_
   rw [Measure.map_apply (clone_retained_actual_meas β i) hU,Measure.bind_apply
     ((clone_retained_actual_meas β i) hU) κ.aemeasurable]
@@ -248,7 +248,7 @@ theorem clone_original_actual_grouped_cut_limit {I : Type} [Fintype I]
     le_of_tendsto ((hP i).tendsto_at y).abs (Eventually.of_forall fun k=>fCap i k y)
   have nCap (f : I→ℝ) (h : ∀ i,|f i|≤1) : |∏ i,f i|≤1 := by
     rw [Finset.abs_prod]
-    exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>h i)
+    exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>h i)
   have cT (k : ℕ) : Tame (CgP k) :=
     ⟨Finset.measurable_fun_prod _ fun i _=>
       (clone_scalar_pull_tame (hF _) (gT i _).1 _ (fun _=>measureReal_nonneg) _ _).1,

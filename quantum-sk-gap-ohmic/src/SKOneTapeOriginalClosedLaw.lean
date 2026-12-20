@@ -1,7 +1,12 @@
-import SKFreeTilt
-import SKOriginalCountingMixtureLaw
-import SKOriginalCommonRatePRing
-import SKOriginalPinModulus
+module
+
+public import SKFreeTilt
+public import SKOriginalCountingMixtureLaw
+public import SKOriginalCommonRatePRing
+public import SKOriginalPinModulus
+
+@[expose] public section
+
 
 
 noncomputable section
@@ -21,7 +26,7 @@ theorem one_tapeTimes_measurable (k : ℕ) : Measurable (oneTapeTimes k) := by
   induction k with
   | zero => exact measurable_const
   | succ k ih =>
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · exact measurable_fst.comp measurable_snd
@@ -249,7 +254,8 @@ theorem one_free_batch_map_absolutePath (Γ β : ℝ) (x : Cube 1) (k : ℕ) :
     · rw [Set.indicator_of_notMem (show w∉V from h),closedWeight,density_support _ h]
       simp
   rw [batch,Measure.map_map one_historyAbsolutePath_meas (measurable_record x k),hcl,
-    withDensity_indicator (one_valid_set_meas β k),withDensity_const,Measure.map_smul,
+    withDensity_indicator (one_valid_set_meas β k),withDensity_const,
+    Measure.map_smul _ (one_historyAbsolutePath_meas.comp (measurable_record x k)).aemeasurable,
     show one_historyAbsolutePath ∘ record x k = physicalAbsoluteClockPath (x 0) ∘ oneTapeTimes k from rfl,
     ← Measure.map_map (physicalAbsoluteClockPath_measurable k (x 0)) (one_tapeTimes_measurable k),
     one_baseTape_valid_map_calendar]
@@ -272,7 +278,7 @@ private def oneStartEquiv : Cube 1 ≃ Bool where
   left_inv x := funext (fun i => congrArg x (Subsingleton.elim (0:Fin 1) i))
   right_inv _ := rfl
 
-private def absoluteCalendarLayer (Γ β : ℝ) (s : Bool) (k : ℕ) : Measure Marked.PathP :=
+def absoluteCalendarLayer (Γ β : ℝ) (s : Bool) (k : ℕ) : Measure Marked.PathP :=
   (if Even k then ENNReal.ofReal (Γ^k) else 0) •
     ((volume : Measure (Fin k→ℝ)).restrict (strictAbsoluteCalendar k β)).map
       (physicalAbsoluteClockPath s)
@@ -359,7 +365,7 @@ theorem free_one_map_absolutePath {Γ β : ℝ} (hΓ : 0≤Γ) (hβ : 0<β) :
   have hbt : b≠⊤ := by
     exact ENNReal.mul_ne_top (by simp) ENNReal.ofReal_ne_top
   have hDyson : (freeLoops 1 Γ β).map one_historyAbsolutePath = a • M := by
-    rw [freeLoops,gibbsLoops,free_partition,pow_one,Measure.map_smul]
+    rw [freeLoops,gibbsLoops,free_partition,pow_one,Measure.map_smul _ one_historyAbsolutePath_meas.aemeasurable]
   have hPoisson : (originalFairClockMeasure Γ β).restrict (originalPhysicalLoopEvent β) = b • M :=
     one_fair_clock_restrict_loopMass Γ β
   have := free_prob hΓ hβ 1

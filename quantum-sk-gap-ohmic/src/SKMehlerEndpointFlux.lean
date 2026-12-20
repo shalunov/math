@@ -1,4 +1,9 @@
-import SKMehlerMatsubara
+module
+
+public import SKMehlerMatsubara
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Finset

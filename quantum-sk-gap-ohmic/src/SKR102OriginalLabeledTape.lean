@@ -1,6 +1,11 @@
-import SKOneTapeOriginalClosedLaw
-import SKOriginalCountingMixtureLaw
-import SKR102FixedLabeledOscillatorWord
+module
+
+public import SKOneTapeOriginalClosedLaw
+public import SKOriginalCountingMixtureLaw
+public import SKR102FixedLabeledOscillatorWord
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Set Filter Micro Finset
@@ -20,7 +25,7 @@ theorem r102_labeled_tape_meas {n : ℕ} (k : ℕ) (l : Fin k→Fin n) :
   | zero => exact measurable_const
   | succ k ih =>
     exact measurable_const.prodMk ((measurable_pi_apply 0).prodMk
-      ((ih fun i=>l i.succ).comp (measurable_pi_lambda _ (fun i=>measurable_pi_apply i.succ))))
+      ((ih fun i=>l i.succ).comp (Measurable.of_eval (fun i=>measurable_pi_apply i.succ))))
 
 private theorem r102_labeled_valid_one {n : ℕ} (k : ℕ) (l : Fin k→Fin n) (a : Fin k→ℝ)
     (β s : ℝ) :

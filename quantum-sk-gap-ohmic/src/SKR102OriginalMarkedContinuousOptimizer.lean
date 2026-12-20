@@ -1,5 +1,10 @@
-import SKR102ActualMarkedTorusCompact
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import SKR102ActualMarkedTorusCompact
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
+
 
 noncomputable section
 open MeasureTheory Filter Topology Set Micro WardSpectral ProbabilityTheory
