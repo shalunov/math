@@ -20,6 +20,12 @@ The [signed-rate theorem](signed-tripartite-entanglement/) goes further: no fini
 
 **Original verification:** Lean 4.35.0 and independent kernel replay; includes mixed assistance. [![Hosted preflight passed](https://img.shields.io/badge/Hosted%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416051)
 
+### The hard gap and critical Ohmic law in the original quantum SK model
+
+[Miller and Huse (1993)](https://doi.org/10.1103/PhysRevLett.70.3147) predicted inverse-square decay of the critical local spin autocorrelation. This paper derives it from the original Gaussian many-spin Hamiltonian, proves a hard gap in the local spectrum above the critical field, and identifies the same coefficient in the critical time and frequency laws. The thermodynamic limit precedes the cold limit.
+
+[Paper](quantum-sk-gap-ohmic/paper/SK-Gap-Ohmic.pdf) · [Theorem and verification](quantum-sk-gap-ohmic/). The original-model Lean theorem passed independent stock-kernel replay. The public replay bundle and Palomar-compatible port are separate follow-up work.
+
 ### The predicted pressure corrections for quantum p-spin glasses
 
 The quantum random energy model gives the limiting pressure as the number $p$ of spins in each interaction grows. [Kouraich, Manai and Warzel (2025), Eq. (1.11)](https://arxiv.org/html/2505.02458v1#S1.SS2) asked for a proof of the predicted $1/p$ corrections. This paper proves all three corrections in the strict quantum, unfrozen classical and frozen classical regimes. It also computes the quantum $1/p^2$ term and proves fixed-order volume existence at sufficiently large odd orders in the strict quantum and unfrozen regimes. The system size tends to infinity before $p$.
