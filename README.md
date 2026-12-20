@@ -101,7 +101,7 @@ The proof gives an [exact test for every size](binary-determinants-and-positive-
 
 [Lean project](binary-determinants-and-positive-discrepancy/) · [1987 questions](https://math.dartmouth.edu/~carlp/alonetal.pdf#page=10) · [Cherkashin–Petrov](https://arxiv.org/pdf/1706.05539#page=4) · [Research note](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf).
 
-**Verification:** Lean 4.35.0, seven targets: all sizes and leading asymptotics. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49322146320/job/151768416110)
+**Verification:** Lean 4.35.0, seven targets: all sizes and leading asymptotics. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000068.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000068&version=1)
 
 ### At broadcast rate two, linear coding works; just above two, it can cost arbitrarily more
 
