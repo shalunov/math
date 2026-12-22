@@ -1,6 +1,6 @@
 # Partial Lean formalization
 
-This source snapshot checks portions of the published [395-page monograph](../Invariants-and-Universality-VII.pdf) at [commit 1621996](https://github.com/shalunov/math/tree/1621996e10de8a2503cd8b990e4a54b1fd83e6bc/invariants-and-universality). It is **not** a formalization of the whole book, a verification of the later written results, or a Palomar submission or registration.
+This source snapshot checks portions of the published [395-page monograph](https://github.com/shalunov/math/blob/8b49197a581e31377c7a8b7df946a8bd8f20e68a/invariants-and-universality/Invariants-and-Universality-VII.pdf) at [commit 1621996](https://github.com/shalunov/math/tree/1621996e10de8a2503cd8b990e4a54b1fd83e6bc/invariants-and-universality). It is **not** a formalization of the whole book, a verification of the later written results, or a Palomar submission or registration.
 
 | Source | Checked scope |
 | --- | --- |
