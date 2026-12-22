@@ -1,0 +1,15 @@
+import OneTargetFairCantor
+
+#print axioms InvariantsUniversality.Transport.ConditionalRead.conditionalReal_rect
+#print axioms InvariantsUniversality.Transport.ConditionalRead.conditionalStandard_rect
+#print axioms InvariantsUniversality.Transport.ConditionalRead.exact_real_replay
+#print axioms InvariantsUniversality.Transport.ConditionalRead.exists_standardBorel_replay_with
+#print axioms InvariantsUniversality.Transport.ConditionalRead.conditional_diffuse_iff_independent_real
+#print axioms InvariantsUniversality.Transport.ConditionalRead.conditional_diffuse_iff_independent_with
+#print axioms InvariantsUniversality.Transport.OneTarget.hasReplaySampling_of_atomless
+#print axioms InvariantsUniversality.Transport.OneTarget.nonempty_replayPair_of_atomless
+#print axioms InvariantsUniversality.Transport.OneTarget.perfect_replay_iff_diffuseForward
+#print axioms InvariantsUniversality.Transport.OneTarget.one_target_exact_worst_gap
+#print axioms InvariantsUniversality.Transport.OneTarget.one_target_all_three
+#print axioms InvariantsUniversality.Transport.OneTarget.fairTape_prefix
+#print axioms InvariantsUniversality.Transport.OneTarget.one_target_fairCantor

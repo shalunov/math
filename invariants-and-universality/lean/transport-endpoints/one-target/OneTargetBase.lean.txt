@@ -1,0 +1,501 @@
+module
+
+public import KellererBorel
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+
+public section
+
+open scoped Classical Topology ENNReal
+open Set Filter MeasureTheory Function Topology
+open InvariantsUniversality.Transport.Capacity
+open InvariantsUniversality.Transport.MomentSchedule
+open InvariantsUniversality.Transport.Quotas
+
+namespace InvariantsUniversality.Transport.OneTarget
+
+/-- Analyticity is preserved by a Borel map on a Polish source, using
+a Borel image of the whole Baire domain of the analytic presentation. -/
+theorem analytic_image_of_measurable {X Y : Type*} [TopologicalSpace X] [PolishSpace X]
+    [MeasurableSpace X] [BorelSpace X] [TopologicalSpace Y] [SecondCountableTopology Y]
+    [MeasurableSpace Y] [OpensMeasurableSpace Y]
+    {A : Set X} (hA : AnalyticSet A) {f : X → Y} (hf : Measurable f) : AnalyticSet (f '' A) := by
+  rw [AnalyticSet] at hA
+  rcases hA with rfl | ⟨g,hg,rfl⟩
+  · rw [image_empty]; exact analyticSet_empty
+  · rw [← range_comp,← image_univ]
+    exact MeasurableSet.univ.analyticSet_image (hf.comp hg.measurable)
+
+section CompactMeasure
+
+variable {Z : Type*} [MetricSpace Z] [CompactSpace Z] [MeasurableSpace Z] [BorelSpace Z]
+
+private theorem probability_measureReal_capacity (μ : Measure Z) [IsProbabilityMeasure μ]
+    {A : Set Z} (hA : AnalyticSet A) :
+    IsLUB {v : ℝ | ∃ K ⊆ A, IsCompact K ∧ μ.real K = v} (μ.real A) := by
+  apply analytic_capacity_inner_compact (fun s => μ.real s) (fun s t h => measureReal_mono h (measure_ne_top _ _)) _ _ hA
+  · intro S hS
+    refine ⟨?_,?_⟩
+    · rintro _ ⟨n,rfl⟩
+      exact measureReal_mono (subset_iUnion S n) (measure_ne_top _ _)
+    · intro v hv
+      have h0 : 0 ≤ v := measureReal_nonneg.trans (hv ⟨0,rfl⟩)
+      apply (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top μ _) h0).mp
+      rw [hS.measure_iUnion]
+      exact iSup_le fun n => (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top μ _) h0).mpr
+        (hv ⟨n,rfl⟩)
+  · intro K hK hC
+    refine ⟨?_,?_⟩
+    · rintro _ ⟨n,rfl⟩
+      exact measureReal_mono (iInter_subset K n) (measure_ne_top _ _)
+    · intro v hv
+      apply (ENNReal.ofReal_le_iff_le_toReal (measure_ne_top μ _)).mp
+      rw [hK.measure_iInter (fun n => (hC n).isClosed.measurableSet.nullMeasurableSet)
+        ⟨0,measure_ne_top μ _⟩]
+      exact le_iInf fun n => (ENNReal.ofReal_le_iff_le_toReal (measure_ne_top μ _)).mpr (hv ⟨n,rfl⟩)
+
+/-- For compact metric presentations, the proved Kellerer/Choquet
+capacity construction gives an actual Borel core with equal mass. -/
+theorem analytic_compact_presentation_has_borel_core (μ : Measure Z) [IsProbabilityMeasure μ]
+    {A : Set Z} (hA : AnalyticSet A) :
+    ∃ B ⊆ A, MeasurableSet B ∧ μ B = μ A := by
+  have hS := probability_measureReal_capacity μ hA
+  have hC (n : ℕ) : ∃ K ⊆ A, IsCompact K ∧ μ.real A - ((2 : ℝ)^n)⁻¹ < μ.real K := by
+    have hn : μ.real A - ((2 : ℝ)^n)⁻¹ < μ.real A := by
+      exact sub_lt_self _ (by positivity)
+    obtain ⟨v,⟨K,hK,hKc,heq⟩,hv,_⟩ := hS.exists_between hn
+    exact ⟨K,hK,hKc,heq.symm ▸ hv⟩
+  choose K hsub hcomp hnear using hC
+  let B := ⋃ n, K n
+  have hB : B ⊆ A := iUnion_subset hsub
+  have hμ : μ.real A ≤ μ.real B := by
+    have hlim : Tendsto (fun n : ℕ => μ.real A - ((2 : ℝ)^n)⁻¹) atTop (𝓝 (μ.real A)) := by
+      have h0 : Tendsto (fun n : ℕ => ((2 : ℝ)^n)⁻¹) atTop (𝓝 0) := by
+        simpa only [inv_pow] using
+          tendsto_pow_atTop_nhds_zero_of_lt_one (r := (2 : ℝ)⁻¹) (by norm_num) (by norm_num)
+      simpa only [sub_zero] using tendsto_const_nhds.sub h0
+    exact le_of_tendsto' hlim fun n =>
+      (hnear n).le.trans (measureReal_mono (subset_iUnion K n) (measure_ne_top _ _))
+  refine ⟨B,hB,MeasurableSet.iUnion (fun n => (hcomp n).isClosed.measurableSet),le_antisymm (measure_mono hB) ?_⟩
+  exact (ENNReal.toReal_le_toReal (measure_ne_top μ _) (measure_ne_top μ _)).mp hμ
+
+end CompactMeasure
+
+/-- Analytic events in the actual Polish Borel space are measurable in
+the completion of every probability, without replacing the event by a
+single uniformly chosen Borel subset. -/
+theorem analytic_nullMeasurable_for_probability
+    {X : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
+    (μ : Measure X) [IsProbabilityMeasure μ] {A : Set X} (hA : AnalyticSet A) :
+    NullMeasurableSet A μ := by
+  obtain ⟨K,hK,⟨e⟩⟩ := exists_closed_cantor_measurable_presentation X
+  let : CompactSpace ↥K := isCompact_iff_compactSpace.mp hK.isCompact
+  let : MetricSpace ↥K := TopologicalSpace.metrizableSpaceMetric _
+  let : IsProbabilityMeasure (μ.map e) := ⟨by
+    rw [Measure.map_apply e.measurable MeasurableSet.univ,preimage_univ,measure_univ]⟩
+  obtain ⟨B,hB,hBm,hBμ⟩ := analytic_compact_presentation_has_borel_core (μ.map e)
+    (analytic_image_of_measurable hA e.measurable)
+  let U := e ⁻¹' B
+  have hU : U ⊆ A := fun x hx => by
+    obtain ⟨z,hz,heq⟩ := hB hx
+    exact (e.injective heq) ▸ hz
+  have hUm : MeasurableSet U := e.measurable hBm
+  have heq : μ U = μ A := by
+    rw [e.measurableEmbedding.map_apply,e.measurableEmbedding.map_apply,
+      preimage_image_eq _ e.injective] at hBμ
+    exact hBμ
+  refine ⟨U,hUm,?_⟩
+  change ∀ᵐ x ∂μ, (x ∈ A) = (x ∈ U)
+  rw [ae_iff]
+  have hH : μ (toMeasurable μ A \ U) = 0 := by
+    rw [measure_sdiff (hU.trans (subset_toMeasurable _ _)) hUm.nullMeasurableSet (measure_ne_top _ _),
+      measure_toMeasurable,heq,tsub_self]
+  exact measure_mono_null (fun x hx => by
+    refine ⟨subset_toMeasurable _ _ ?_,?_⟩
+    · by_contra h
+      exact hx (propext ⟨fun h' => (h h').elim,fun h' => (h (hU h')).elim⟩)
+    · intro h
+      exact hx (propext ⟨fun _ => h,fun _ => hU h⟩)) hH
+
+section ReplayLaw
+
+variable {X U : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace U]
+
+/-- A physical map's success on the indicated pair event. -/
+@[expose] noncomputable def graphScore (μ : ProbabilityMeasure X) (E : Set (X × X)) (T : X → X) : ℝ :=
+  (μ : Measure X).real ((fun x => (x,T x)) ⁻¹' E)
+
+/-- A pair with exactly the prescribed source reading and independent spare
+law; no independence from the original physical source is asserted. -/
+structure ReplayPair (μ : ProbabilityMeasure X) (m : ProbabilityMeasure U) where
+  read : X → X × U
+  measurable_read : Measurable read
+  law : μ.map read = MeasureTheory.ProbabilityMeasure.prod μ m
+
+/-- This is the exact sampler interface to be discharged by a
+standard-Borel conditional representation theorem. -/
+def HasReplaySampling (μ : ProbabilityMeasure X) (m : ProbabilityMeasure U) : Prop :=
+  ∀ (ν : ProbabilityMeasure X) (q : CompactQuotaLaw μ ν),
+    ∃ F : X × U → X, Measurable F ∧
+      ((MeasureTheory.ProbabilityMeasure.prod μ m : ProbabilityMeasure (X × U)) : Measure (X × U)).map (fun z => (z.1,F z)) = q.measure
+
+private theorem probMap_comp {A B C : Type*} [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C]
+    (μ : ProbabilityMeasure A) {f : A → B} {g : B → C} (hf : Measurable f) (hg : Measurable g) :
+    (μ.map f).map g = μ.map (g ∘ f) :=
+  Subtype.ext (Measure.map_map hg hf)
+
+private theorem map_coe {A B : Type*} [MeasurableSpace A] [MeasurableSpace B]
+    {m₁ m₂ : ProbabilityMeasure B} (h : m₁ = m₂) :
+    (m₁ : Measure B) = m₂ := congrArg (fun v : ProbabilityMeasure B => (v : Measure B)) h
+
+omit [TopologicalSpace X] [PolishSpace X] [BorelSpace X] in
+private theorem right_budget_coe {μ ν : ProbabilityMeasure X} (q : CompactQuotaLaw μ ν) :
+    q.measure.map Prod.snd = (ν : Measure X) := map_coe (A := X) q.property.2
+
+private theorem image_set_nullMeasurable (μ : ProbabilityMeasure X)
+    {R : Set (X × X)} (hR : AnalyticSet R) {J : X → X × X} (hJ : Measurable J) :
+    NullMeasurableSet (J ⁻¹' R) (μ : Measure X) := by
+  let p := μ.map J
+  have h := analytic_nullMeasurable_for_probability (p : Measure (X × X)) hR
+  exact h.preimage (MeasurePreserving.quasiMeasurePreserving ⟨hJ,rfl⟩)
+
+/-- One actual replay works for every success that survived the
+source movement. The relation need only be analytic, not Borel. -/
+theorem replay_keeps_agreement_except_failed_source
+    (μ ν : ProbabilityMeasure X) (m : ProbabilityMeasure U) (q : CompactQuotaLaw μ ν)
+    (P : ReplayPair μ m) {R : Set (X × X)} (hR : AnalyticSet R)
+    (htrans : ∀ x y z : X, (x,y) ∈ R → (y,z) ∈ R → (x,z) ∈ R)
+    (F : X × U → X) (hF : Measurable F)
+    (hLaw : ((MeasureTheory.ProbabilityMeasure.prod μ m : ProbabilityMeasure (X × U)) : Measure (X × U)).map
+      (fun z => (z.1,F z)) = q.measure) :
+    ∃ T : X → X, Measurable T ∧ μ.map T = ν ∧
+      q.measure.real R ≤ graphScore μ R T + (1-graphScore μ R (Prod.fst ∘ P.read)) := by
+  let T := F ∘ P.read
+  let G (z : X × U) := (z.1,F z)
+  let J := G ∘ P.read
+  have hG : Measurable G := measurable_fst.prodMk hF
+  have hJ : Measurable J := hG.comp P.measurable_read
+  have hT : Measurable T := hF.comp P.measurable_read
+  have hJlaw : (μ : Measure X).map J = q.measure := by
+    have hp := map_coe (A := X) P.law
+    change (μ : Measure X).map P.read = _ at hp
+    rw [← Measure.map_map hG P.measurable_read,hp]
+    exact hLaw
+  have hTarget : μ.map T = ν := by
+    apply Subtype.ext
+    change (μ : Measure X).map (Prod.snd ∘ J) = _
+    rw [← Measure.map_map measurable_snd hJ,hJlaw,right_budget_coe q]
+    rfl
+  have hA : q.measure.real R = (μ : Measure X).real (J ⁻¹' R) := by
+    have hn : NullMeasurableSet R ((μ : Measure X).map J) := by
+      rw [hJlaw]
+      exact analytic_nullMeasurable_for_probability (q.val : Measure (X × X)) hR
+    rw [← hJlaw,measureReal_def,Measure.map_apply₀ hJ.aemeasurable hn,← measureReal_def]
+  let B := (fun x => (x,T x)) ⁻¹' R
+  let Bad := ((fun x => (x,(P.read x).1)) ⁻¹' R)ᶜ
+  have hB : J ⁻¹' R ⊆ B ∪ Bad := by
+    intro x hx
+    by_cases hg : (x,(P.read x).1) ∈ R
+    · exact Or.inl (htrans x (P.read x).1 (T x) hg hx)
+    · exact Or.inr hg
+  have hbad : (μ : Measure X).real Bad = 1-graphScore μ R (Prod.fst ∘ P.read) :=
+    probReal_compl_eq_one_sub₀ (image_set_nullMeasurable μ hR
+      (measurable_id.prodMk (measurable_fst.comp P.measurable_read)))
+  refine ⟨T,hT,hTarget,?_⟩
+  rw [hA]
+  calc
+    _ ≤ (μ : Measure X).real (B ∪ Bad) := measureReal_mono hB (measure_ne_top _ _)
+    _ ≤ (μ : Measure X).real B + (μ : Measure X).real Bad := measureReal_union_le _ _
+    _ = _ := congrArg (fun r => (μ : Measure X).real B + r) hbad
+
+/-- For an analytic pair event, the failed source mass is the
+literal probability of the complement (not a formal score deficit). -/
+theorem graph_failure_eq_one_sub (μ : ProbabilityMeasure X) {R : Set (X × X)}
+    (hR : AnalyticSet R) {S : X → X} (hS : Measurable S) :
+    (μ : Measure X).real {x | (x,S x) ∉ R} = 1-graphScore μ R S :=
+  probReal_compl_eq_one_sub₀ (image_set_nullMeasurable μ hR (measurable_id.prodMk hS))
+
+end ReplayLaw
+
+section ProtectedTarget
+
+variable {X U : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace U]
+
+/-- The fixed target is the coded product law, not one chosen
+separately for each coupling. -/
+@[expose] noncomputable def protectedTarget (μ : ProbabilityMeasure X) (m : ProbabilityMeasure U)
+    (i : X × U → X) : ProbabilityMeasure X := (MeasureTheory.ProbabilityMeasure.prod μ m).map i
+
+@[expose] noncomputable def coupledScores (μ ν : ProbabilityMeasure X) (R : Set (X × X)) : Set ℝ :=
+  range (fun q : CompactQuotaLaw μ ν => q.measure.real R)
+
+@[expose] noncomputable def mapScores (μ ν : ProbabilityMeasure X) (R : Set (X × X)) : Set ℝ :=
+  {v | ∃ T : X → X, Measurable T ∧ μ.map T = ν ∧ graphScore μ R T = v}
+
+@[expose] noncomputable def forwardScores (μ : ProbabilityMeasure X) (m : ProbabilityMeasure U)
+    (R : Set (X × X)) : Set ℝ :=
+  range (fun P : ReplayPair μ m => graphScore μ R (Prod.fst ∘ P.read))
+
+private theorem probability_nonempty {V : Type*} [MeasurableSpace V] (p : ProbabilityMeasure V) :
+    Nonempty V := by
+  rcases isEmpty_or_nonempty V with h | h
+  · have hu : (p : Measure V) univ = 1 := measure_univ
+    rw [Set.univ_eq_empty_iff.mpr h,measure_empty] at hu
+    exact (zero_ne_one hu).elim
+  · exact h
+
+omit [TopologicalSpace X] [PolishSpace X] [BorelSpace X] in
+/-- The full set of deterministic scores at the protected target
+is exactly the set of forward pair scores. In particular this is not
+an existence of an optimal-pair assumption. -/
+theorem protected_target_map_scores_eq_forward_scores (μ : ProbabilityMeasure X) (m : ProbabilityMeasure U)
+    {i : X × U → X} (hi : MeasurableEmbedding i) {R : Set (X × X)}
+    (htrans : ∀ x y z : X, (x,y) ∈ R → (y,z) ∈ R → (x,z) ∈ R)
+    (hprot : ∀ z : X × U, (i z,z.1) ∈ R ∧ (z.1,i z) ∈ R) :
+    mapScores μ (protectedTarget μ m i) R = forwardScores μ m R := by
+  let : Nonempty X := probability_nonempty μ
+  let : Nonempty U := probability_nonempty m
+  ext v
+  constructor
+  · rintro ⟨T,hT,hTarget,hScore⟩
+    let P := hi.invFun ∘ T
+    have hP : Measurable P := hi.measurable_invFun.comp hT
+    have hPμ : μ.map P = MeasureTheory.ProbabilityMeasure.prod μ m := by
+      rw [← probMap_comp μ hT hi.measurable_invFun,hTarget]
+      change ((MeasureTheory.ProbabilityMeasure.prod μ m).map i).map hi.invFun = _
+      rw [probMap_comp _ hi.measurable hi.measurable_invFun,
+        hi.leftInverse_invFun.id]
+      apply Subtype.ext
+      exact Measure.map_id
+    let Q : ReplayPair μ m := ⟨P,hP,hPμ⟩
+    refine ⟨Q,?_⟩
+    have hν : (protectedTarget μ m i : Measure X) (range i) = 1 := by
+      change ((MeasureTheory.ProbabilityMeasure.prod μ m : Measure (X × U)).map i) (range i) = 1
+      rw [hi.map_apply,show i ⁻¹' range i = univ from eq_univ_of_forall (mem_range_self (f := i)),measure_univ]
+    have ha : ∀ᵐ x ∂(μ : Measure X), T x ∈ range i := by
+      have hm : ((μ : Measure X).map T) (range i)ᶜ = 0 := by
+        have he := map_coe (A := X) hTarget
+        change (μ : Measure X).map T = _ at he
+        rw [he]
+        exact (prob_compl_eq_zero_iff hi.measurableSet_range).mpr hν
+      rw [Measure.map_apply hT hi.measurableSet_range.compl] at hm
+      exact ae_iff.mpr hm
+    have h : (fun x => (x, (P x).1)) ⁻¹' R =ᵐ[(μ : Measure X)] (fun x => (x,T x)) ⁻¹' R := by
+      filter_upwards [ha] with x hx
+      obtain ⟨z,hz⟩ := hx
+      change ((x,(P x).1) ∈ R) = ((x,T x) ∈ R)
+      have he : P x = z := by
+        change hi.invFun (T x) = z
+        rw [← hz]
+        exact hi.leftInverse_invFun z
+      rw [he,← hz]
+      exact propext ⟨fun ht => htrans x z.1 (i z) ht (hprot z).2,
+        fun ht => htrans x (i z) z.1 ht (hprot z).1⟩
+    change graphScore μ R (Prod.fst ∘ P) = v
+    rw [← hScore]
+    exact congrArg ENNReal.toReal (measure_congr h)
+  · rintro ⟨P,rfl⟩
+    have ht := hi.measurable.comp P.measurable_read
+    refine ⟨i ∘ P.read,ht,?_,?_⟩
+    · rw [← probMap_comp _ P.measurable_read hi.measurable,P.law]
+      rfl
+    · have hEq : (fun x => (x,i (P.read x))) ⁻¹' R = (fun x => (x,(P.read x).1)) ⁻¹' R := by
+        ext x
+        exact ⟨fun hx => htrans x (i (P.read x)) (P.read x).1 hx (hprot (P.read x)).1,
+          fun hx => htrans x (P.read x).1 (i (P.read x)) hx (hprot (P.read x)).2⟩
+      change (μ : Measure X).real ((fun x => (x,i (P.read x))) ⁻¹' R) = _
+      rw [hEq]
+      rfl
+
+/-- The protected target has an actual randomized perfect coupling. -/
+theorem protected_target_has_perfect_coupling (μ : ProbabilityMeasure X) (m : ProbabilityMeasure U)
+    {i : X × U → X} (hi : Measurable i) {R : Set (X × X)} (hR : AnalyticSet R)
+    (hprot : ∀ z : X × U, (z.1,i z) ∈ R) :
+    ∃ q : CompactQuotaLaw μ (protectedTarget μ m i), q.measure.real R = 1 := by
+  let p := MeasureTheory.ProbabilityMeasure.prod μ m
+  let J (z : X × U) := (z.1,i z)
+  have hJ : Measurable J := measurable_fst.prodMk hi
+  let q : CompactQuotaLaw μ (protectedTarget μ m i) := ⟨p.map J,Subtype.ext (by
+    change (((p : Measure (X × U)).map J).map Prod.fst) = _
+    rw [Measure.map_map measurable_fst hJ]
+    change ((μ : Measure X).prod (m : Measure U)).map Prod.fst = _
+    rw [Measure.map_fst_prod,measure_univ,one_smul]
+    rfl),Subtype.ext (by
+    change (((p : Measure (X × U)).map J).map Prod.snd) = _
+    rw [Measure.map_map measurable_snd hJ]
+    change (p : Measure (X × U)).map i = _
+    rfl)⟩
+  refine ⟨q,?_⟩
+  have hn : NullMeasurableSet R (q.val : Measure (X × X)) :=
+    analytic_nullMeasurable_for_probability (q.val : Measure (X × X)) hR
+  change ((p : Measure (X × U)).map J).real R = 1
+  have he : J ⁻¹' R = univ := eq_univ_of_forall hprot
+  rw [measureReal_def,Measure.map_apply₀ hJ.aemeasurable hn,he,measure_univ,ENNReal.toReal_one]
+
+end ProtectedTarget
+
+section Identity
+
+variable {X U : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace U]
+
+private noncomputable def arbitraryCoupling (μ ν : ProbabilityMeasure X) : CompactQuotaLaw μ ν :=
+  ⟨MeasureTheory.ProbabilityMeasure.prod μ ν, ProbabilityMeasure.map_fst_prod μ ν,
+    ProbabilityMeasure.map_snd_prod μ ν⟩
+
+private theorem map_score_is_coupled_score (μ ν : ProbabilityMeasure X)
+    {R : Set (X × X)} (hR : AnalyticSet R) {T : X → X} (hT : Measurable T) (hLaw : μ.map T = ν) :
+    graphScore μ R T ∈ coupledScores μ ν R := by
+  let J (x : X) := (x,T x)
+  have hJ : Measurable J := measurable_id.prodMk hT
+  let q : CompactQuotaLaw μ ν := ⟨μ.map J,Subtype.ext (by
+    change (((μ : Measure X).map J).map Prod.fst) = _
+    rw [Measure.map_map measurable_fst hJ]
+    exact Measure.map_id),Subtype.ext (by
+    change (((μ : Measure X).map J).map Prod.snd) = _
+    rw [Measure.map_map measurable_snd hJ]
+    exact map_coe (A := X) hLaw)⟩
+  refine ⟨q,?_⟩
+  have hn : NullMeasurableSet R (q.val : Measure (X × X)) :=
+    analytic_nullMeasurable_for_probability (q.val : Measure (X × X)) hR
+  change ((μ : Measure X).map J).real R = (μ : Measure X).real (J ⁻¹' R)
+  rw [measureReal_def,Measure.map_apply₀ hJ.aemeasurable hn,← measureReal_def]
+
+omit [TopologicalSpace X] [PolishSpace X] [BorelSpace X] in
+private theorem forward_score_bddAbove (μ : ProbabilityMeasure X) (m : ProbabilityMeasure U)
+    (R : Set (X × X)) : BddAbove (forwardScores μ m R) := by
+  refine ⟨1,?_⟩
+  rintro v ⟨p,rfl⟩
+  exact measureReal_le_one
+
+omit [TopologicalSpace X] [PolishSpace X] [BorelSpace X] in
+private theorem map_score_bddAbove (μ ν : ProbabilityMeasure X) (R : Set (X × X)) :
+    BddAbove (mapScores μ ν R) := by
+  refine ⟨1,?_⟩
+  rintro v ⟨T,_,_,rfl⟩
+  exact measureReal_le_one
+
+omit [TopologicalSpace X] [PolishSpace X] [BorelSpace X] in
+private theorem coupled_score_bddAbove (μ ν : ProbabilityMeasure X) (R : Set (X × X)) :
+    BddAbove (coupledScores μ ν R) := by
+  refine ⟨1,?_⟩
+  rintro v ⟨q,rfl⟩
+  exact measureReal_le_one
+
+/-- Exact worst-gap identity at the printed quantifier order,
+for a class of priors equipped with an actual joint replay sampler.
+The hypothesis speaks only about sampling each known coupling,
+not existence of a maximizing coupling or deterministic map. -/
+theorem one_target_exact_worst_gap_with_sampling
+    (μ : ProbabilityMeasure X) (m : ProbabilityMeasure U)
+    (hs : HasReplaySampling μ m) (hp : Nonempty (ReplayPair μ m))
+    {i : X × U → X} (hi : MeasurableEmbedding i) {R : Set (X × X)} (hR : AnalyticSet R)
+    (htrans : ∀ x y z : X, (x,y) ∈ R → (y,z) ∈ R → (x,z) ∈ R)
+    (hprot : ∀ z : X × U, (i z,z.1) ∈ R ∧ (z.1,i z) ∈ R) :
+    sSup (range (fun ν : ProbabilityMeasure X =>
+      sSup (coupledScores μ ν R) - sSup (mapScores μ ν R))) =
+      1-sSup (mapScores μ (protectedTarget μ m i) R) ∧
+    1-sSup (mapScores μ (protectedTarget μ m i) R) =
+      sInf (range (fun P : ReplayPair μ m =>
+        (μ : Measure X).real {x | (x,(P.read x).1) ∉ R})) := by
+  have he : (fun P : ReplayPair μ m => (μ : Measure X).real {x | (x,(P.read x).1) ∉ R}) =
+      (fun P : ReplayPair μ m => 1-graphScore μ R (Prod.fst ∘ P.read)) := by
+    funext P
+    exact graph_failure_eq_one_sub μ hR (measurable_fst.comp P.measurable_read)
+  rw [he]
+  let ν₀ := protectedTarget μ m i
+  let gap (ν : ProbabilityMeasure X) := sSup (coupledScores μ ν R) - sSup (mapScores μ ν R)
+  let A := forwardScores μ m R
+  have hA : A.Nonempty := ⟨_,Nonempty.some hp,rfl⟩
+  have hAb : BddAbove A := forward_score_bddAbove μ m R
+  have hiEq : mapScores μ ν₀ R = A := protected_target_map_scores_eq_forward_scores μ m hi htrans hprot
+  obtain ⟨q₀,hq₀⟩ := protected_target_has_perfect_coupling μ m hi.measurable hR
+    (fun z => (hprot z).2)
+  have hp₀ : sSup (coupledScores μ ν₀ R) = 1 := by
+    have hN : (coupledScores μ ν₀ R).Nonempty := ⟨q₀.measure.real R,⟨q₀,rfl⟩⟩
+    have hUp : ∀ v ∈ coupledScores μ ν₀ R, v ≤ 1 := by
+      intro v hv
+      obtain ⟨q,hq⟩ := hv
+      rw [← hq]
+      exact measureReal_le_one
+    apply le_antisymm (csSup_le hN hUp)
+    have H := le_csSup (coupled_score_bddAbove μ ν₀ R) (show q₀.measure.real R ∈ coupledScores μ ν₀ R from ⟨q₀,rfl⟩)
+    rwa [hq₀] at H
+  have hupper (ν : ProbabilityMeasure X) : gap ν ≤ 1-sSup A := by
+    have ht : sSup A ≤ sSup (mapScores μ ν R)+1-sSup (coupledScores μ ν R) := by
+      apply csSup_le hA
+      rintro _ ⟨P,rfl⟩
+      have hc : sSup (coupledScores μ ν R) ≤
+          sSup (mapScores μ ν R) + (1-graphScore μ R (Prod.fst ∘ P.read)) := by
+        have hN : (coupledScores μ ν R).Nonempty :=
+          ⟨(arbitraryCoupling μ ν).measure.real R,⟨arbitraryCoupling μ ν,rfl⟩⟩
+        apply csSup_le hN
+        rintro _ ⟨q,rfl⟩
+        obtain ⟨F,hF,hLaw⟩ := hs ν q
+        obtain ⟨T,hT,hTarget,hvalue⟩ := replay_keeps_agreement_except_failed_source
+          μ ν m q P hR htrans F hF hLaw
+        have hbelow := le_csSup (map_score_bddAbove μ ν R)
+          (show graphScore μ R T ∈ mapScores μ ν R from ⟨T,hT,hTarget,rfl⟩)
+        linarith
+      linarith
+    dsimp [gap]
+    linarith
+  have hEqg : gap ν₀ = 1-sSup A := by
+    change sSup (coupledScores μ ν₀ R) - sSup (mapScores μ ν₀ R) = _
+    rw [hp₀,hiEq]
+  have hB : BddAbove (range gap) := ⟨_,by rintro _ ⟨ν,rfl⟩; exact hupper ν⟩
+  have hSup : sSup (range gap) = 1-sSup A := by
+    have hN : (range gap).Nonempty := ⟨gap ν₀,mem_range_self ν₀⟩
+    apply le_antisymm (csSup_le hN (by rintro _ ⟨ν,rfl⟩; exact hupper ν))
+    simpa only [hEqg] using (le_csSup hB (mem_range_self ν₀))
+  rw [show protectedTarget μ m i = ν₀ from rfl,hiEq]
+  refine ⟨hSup,?_⟩
+  let B := range (fun P : ReplayPair μ m => 1-graphScore μ R (Prod.fst ∘ P.read))
+  have hBb : BddBelow B := by
+    refine ⟨0,?_⟩
+    rintro _ ⟨P,rfl⟩
+    exact sub_nonneg.mpr measureReal_le_one
+  let : Nonempty (ReplayPair μ m) := hp
+  apply le_antisymm
+  · apply le_csInf (range_nonempty _)
+    rintro _ ⟨P,rfl⟩
+    exact sub_le_sub_left (le_csSup hAb (mem_range_self P)) 1
+  · have ht : sSup A ≤ 1-sInf B := by
+      apply csSup_le hA
+      rintro _ ⟨P,rfl⟩
+      have H := csInf_le hBb (show 1-graphScore μ R (Prod.fst ∘ P.read) ∈ B from ⟨P,rfl⟩)
+      linarith
+    exact le_sub_comm.mp ht
+
+/-- The two first attainment assertions of the printed theorem,
+when the actual kernel sampling interface is supplied. -/
+theorem one_target_attainment_iff_with_sampling (μ : ProbabilityMeasure X) (m : ProbabilityMeasure U)
+    (hs : HasReplaySampling μ m) {i : X × U → X} (hi : MeasurableEmbedding i)
+    {R : Set (X × X)} (hR : AnalyticSet R)
+    (htrans : ∀ x y z : X, (x,y) ∈ R → (y,z) ∈ R → (x,z) ∈ R)
+    (hprot : ∀ z : X × U, (i z,z.1) ∈ R ∧ (z.1,i z) ∈ R) :
+    (∀ (ν : ProbabilityMeasure X) (q : CompactQuotaLaw μ ν),
+      IsGreatest (coupledScores μ ν R) (q.measure.real R) →
+      q.measure.real R ∈ mapScores μ ν R) ↔
+    1 ∈ mapScores μ (protectedTarget μ m i) R := by
+  constructor
+  · intro h
+    obtain ⟨q,hq⟩ := protected_target_has_perfect_coupling μ m hi.measurable hR (fun z => (hprot z).2)
+    rw [← hq]
+    exact h _ q ⟨⟨q,rfl⟩,by rintro _ ⟨p,rfl⟩; rw [hq]; exact measureReal_le_one⟩
+  · intro h ν q hq
+    rw [protected_target_map_scores_eq_forward_scores μ m hi htrans hprot] at h
+    obtain ⟨P,hP⟩ := h
+    change graphScore μ R (Prod.fst ∘ P.read) = 1 at hP
+    obtain ⟨F,hF,hLaw⟩ := hs ν q
+    obtain ⟨T,hT,hTarget,hval⟩ := replay_keeps_agreement_except_failed_source
+      μ ν m q P hR htrans F hF hLaw
+    have hle : graphScore μ R T ≤ q.measure.real R := hq.2
+      (map_score_is_coupled_score μ ν hR hT hTarget)
+    have hge : q.measure.real R ≤ graphScore μ R T := by rwa [hP,sub_self,add_zero] at hval
+    exact ⟨T,hT,hTarget,le_antisymm hle hge⟩
+
+end Identity
+
+end InvariantsUniversality.Transport.OneTarget

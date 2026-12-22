@@ -1,13 +1,14 @@
 # Partial Lean formalization
 
-This source snapshot checks portions of the published [395-page monograph](https://github.com/shalunov/math/blob/8b49197a581e31377c7a8b7df946a8bd8f20e68a/invariants-and-universality/Invariants-and-Universality-VII.pdf) at [commit 1621996](https://github.com/shalunov/math/tree/1621996e10de8a2503cd8b990e4a54b1fd83e6bc/invariants-and-universality). It is **not** a formalization of the whole book, a verification of the later written results, or a Palomar submission or registration.
+This source tree checks selected results in the [422-page monograph](../Invariants-and-Universality.pdf). See the table for the exact scope. The [original checked snapshot](https://github.com/shalunov/math/tree/8b49197a581e31377c7a8b7df946a8bd8f20e68a/invariants-and-universality/lean) remains available for reproduction. This is **not** a full-book formalization or a Palomar submission or registration.
 
 | Source | Checked scope |
 | --- | --- |
 | [Valency](valency/) | The exact `Wρ` host-family count at ℵω for every exception budget, with matching upper and arbitrary-host lower bounds. Induced embeddings preserve actual ambient valency. |
 | [Sparse graphs](sparse/) | Root calculation and the sparse external isometric upper construction. Ordinary maximal blocks and bridges determine the incidence presentation; unfolding and uniform subdivision preserve exact valencies. Does not establish the internal same-class host bound. |
-| [Measure extensions](measure/) | Signed decoders and band correspondence, compact Radon extreme lifts preserving the whole measure algebra, carrier-maximizing lifts, representation of finite positive charges, and raw countable-additivity tests. Only scoped directions and supporting lemmas of the full σ-join theorem are included. |
+| [Measure extensions](measure/) | Signed decoders and band correspondence, compact Radon extreme lifts preserving the whole measure algebra, carrier-maximizing lifts, representation of finite positive charges, and raw countable-additivity tests. Also includes Theorem 11.7.2 (σ-join, printed p. 206): all three equivalent conditions and the generation conclusion in the book’s Stone model. The separate signed-charge variation isometry is not formalized here. |
 | [Transport](transport/) | Theorem 13.4.1, including outer schedules and the inner bounded Borel Kellerer dual; smooth agreement tests and continuous marginal potentials, with separate nonsmooth counterexamples for failed attainment and an ordinary price gap. |
+| [Transport endpoints](transport-endpoints/) | Full Theorems 13.3.2 (Borel tests, printed p. 249) and 14.4.1 (deterministic versus randomized one-target gap and attainment, printed p. 274). |
 | [Borel relations](marked/) | HKL and DJK components, the marked-roster obstruction, both E₃ and EΠ examples with exact E₀ whole-fiber degree, and associated rank and product results. |
 
 ## Replay
@@ -16,6 +17,7 @@ Use stock Lean **4.35.0**. The committed Lake manifest pins Mathlib at
 `56a005855ea17e0b0958f73ec801ae140b0a1679` and fixes all inherited packages.
 From this directory use `bash replay.sh measure`, `bash replay.sh valency`,
 `bash replay.sh sparse`, `bash replay.sh marked`, or `bash replay.sh transport` to check a source lane.
+For the two new transport endpoints, use the [separate replay commands](transport-endpoints/#source-replay).
 Build lanes separately: some intentionally use the same Lean module names with different purposes.
 The initial dependency/cache installation needs a network connection and additional disk space.
 If reusing an existing checkout, `IU_MATHLIB_LEAN_PATH` may be set to its exact pinned,

@@ -8,7 +8,7 @@ Other chapters treat invariant choice, affine product decompositions, entropy-re
 
 [Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Browse the TeX source](Source) · [Problem and credit ledger](Count-and-scope.md)
 
-The full book is AI-assisted written research. A [partial Lean 4.35.0 formalization](lean/) gives checked source, endpoint scope, and replay instructions for portions of the book; it predates this manuscript revision. The source does not formally verify the full book and this is not a Palomar registration.
+The full book is AI-assisted written research. A [partial Lean 4.35.0 formalization](lean/) gives checked source, endpoint scope, and replay instructions for selected results in the book. The source does not formally verify the full book and this is not a Palomar registration.
 
 ## Build the PDF
 
