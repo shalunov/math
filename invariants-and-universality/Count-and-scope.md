@@ -1,7 +1,7 @@
-# Invariants and Universality VII: count and scope
+# Invariants and Universality VIII: count and scope
 
-The strict ledger covers **107 index rows: 73 F, 9 P, 5 D, 19 S, 1 U**.
-It is not a claim of 73 priority results or 73 independent proof methods.
+The strict ledger covers **122 index rows: 87 F, 9 P, 5 D, 20 S, 1 U**.
+It is not a claim of publication priority or 87 independent proof methods.
 
 - **F:** a distinct established question answered in the stated setting, beyond a direct prior-only deduction.
 - **P:** an answer from earlier results or a direct deduction from prior machinery.
@@ -9,7 +9,7 @@ It is not a claim of 73 priority results or 73 independent proof methods.
 - **S:** a scoped result, an individual clause, or a related formulation not counted as a complete source question.
 - **U:** still unresolved in the draft.
 
-The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. Under the historical Kechris–Louveau ccc convention, the earlier Clemens 3.1 entry also fits the same theorem; that overlap does not give a second full count. The index is organized by topic; identifiers below preserve the Edition V audit order, then list the additions in Editions VI and VII. V-91 now names Shani’s actual (E_\Pi) benchmark. The unindexed sharp Kanovei–Zapletal comparison adds no full-answer credit: Shani already refuted the general conjecture. The new comparison proves a positive smooth-fiber result for countable products and a sharp failure at E0 fibers for the E3 base.
+The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. Under the historical Kechris–Louveau ccc convention, the earlier Clemens 3.1 entry also fits the same theorem; that overlap does not give a second full count. The index is organized by topic; identifiers below preserve the Edition V audit order, then list later additions. V-91 now names Shani’s actual (E_\Pi) benchmark. The unindexed sharp Kanovei–Zapletal comparison adds no full-answer credit: Shani already refuted the general conjecture. The new comparison proves a positive smooth-fiber result for countable products and a sharp failure at E0 fibers for the E3 base.
 
 | Entry | Class | Source wording or locus | Proof label |
 | --- | --- | --- | --- |
@@ -120,3 +120,19 @@ The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. U
 | VI-6 | S | Chan–Meehan Q20.2, ternary and full Jónsson only | `quot:thm:cm202-ternary` |
 | VII-1 | F | Calderoni–Motto Ros 4.5(6) | `ls:cmr45-6` |
 | VII-2 | P | Jaffe §1.4, entropy regularization | `geo:t:jaffe-entropy` |
+
+| VIII-1 | F | [Thomas Q3.22](https://sites.math.rutgers.edu/~sthomas/Popa2.pdf#page=11) | `new:dec:thomas322` |
+| VIII-2 | S | [Thomas 2012, Theorem 3.4](https://ems.press/content/serial-article-files/29622#page=6) | `new:dec:thomas34` |
+| VIII-3 | F | [Thomas 2012, Q3.6](https://ems.press/content/serial-article-files/29622#page=7) | `new:dec:thomas36` |
+| VIII-4 | F | [Smythe, arXiv 5.4](https://arxiv.org/pdf/1810.04704v2#page=16) | `new:rand:all` |
+| VIII-5 | F | [Smythe, arXiv 5.5](https://arxiv.org/pdf/1810.04704v2#page=16) | `new:rand:smythe55` |
+| VIII-6 | F | [Dales--Plebanek 4.1(ii)](https://www.math.uni.wroc.pl/~grzes/papers2/2018_DP_SM.pdf#page=10) | `new:atom:dp41` |
+| VIII-7 | F | [Marciszewski--Plebanek 4.1](https://www.math.uni.wroc.pl/~grzes/papers/wm_gp_ceofka_sent.pdf#page=7) | `new:atom:mp41` |
+| VIII-8 | F | [Avilés et al. 3.4](https://arxiv.org/pdf/2109.00832v1#page=11) | `new:atom:av34` |
+| VIII-9 | F | [Dales--Plebanek 4.5](https://www.math.uni.wroc.pl/~grzes/papers2/2018_DP_SM.pdf#page=12) | `new:atom:dp45` |
+| VIII-10 | F | [Harangi--Niu--Bai Q2.4 and Conj. 6.16](https://arxiv.org/abs/2208.14899v3) | `new:entropy:formula` |
+| VIII-11 | F | [Doucha 3.10--3.11](https://arxiv.org/pdf/1410.1380v4#page=40) | `new:host:doucha` |
+| VIII-12 | F | [Antonyan 4.5](https://u.math.biu.ac.il/~megereli/megrel_opit.pdf#page=6) | `new:host:antonyan` |
+| VIII-13 | F | [Darji--Matheron 4.12](https://matheron.perso.math.cnrs.fr/recherche_fichiers/Udayan.pdf#page=11) | `new:host:darji` |
+| VIII-14 | F | [Grebík--Higgins 6.1](https://arxiv.org/pdf/2411.08797#page=13) | `new:app:gh61` |
+| VIII-15 | F | [Thornton 43](https://arxiv.org/pdf/2507.03972#page=13) | `new:app:thornton43` |
