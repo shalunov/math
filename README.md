@@ -225,11 +225,3 @@ lake build
 ```
 
 Placeholders in Challenge files state the comparison targets; they are not part of the Solution proofs. For registry verification use the project’s Comparator configuration and [Palomar’s documented preflight](https://submit.palomar-registry.org/llms.txt), not the local build alone.
-
-## Citation
-
-Use the `CITATION.bib` entry in the result’s directory. To cite the underlying mathematics of a formalization, cite its original source separately.
-
-## Reusing the Lean code
-
-The code is available under [Apache‑2.0](LICENSE). You can use, modify, and redistribute it. If you redistribute it, include the license and retain the relevant attribution notices; mark the files you changed. [Section 4 of the license](https://www.apache.org/licenses/LICENSE-2.0#redistribution) gives the full terms. Check the project-level `NOTICE` files for credits and any third-party license terms, including the MIT-licensed Brouwer sources in the Minkowski project.
