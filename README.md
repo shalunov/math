@@ -13,7 +13,7 @@ Can a system of polynomial equations in complex arguments and their exponentials
 
 [Paper and Lean project](exponential-algebraic-closedness-surfaces/) · [Lean theorem](exponential-algebraic-closedness-surfaces/lean/EACSurfaceExistence16.lean).
 
-**Verification:** Lean 4.35.0 and [independent stock-kernel replay](exponential-algebraic-closedness-surfaces/lean/verification/replay43/receipt.json) verify existence (result (i)). The paper's Zariski-density statements are separate and are not covered by the Lean theorem.
+**Verification:** Lean 4.35.0 and [independent stock-kernel replay](exponential-algebraic-closedness-surfaces/lean/verification/replay43/receipt.json) verify existence (result (i)). The paper's Zariski-density statements are separate and are not covered by the Lean theorem. [![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555.svg)](exponential-algebraic-closedness-surfaces/lean/verification/replay43/receipt.json)
 
 ### No finite reversible currency for tripartite entanglement
 
@@ -212,7 +212,7 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 See each note for its verification status and related work.
 
-[Invariants and Universality](invariants-and-universality/): a monograph on restriction theorems for countable Friedman–Stanley jumps, invariant choice, measure extensions, and universality for embeddings. [PDF](invariants-and-universality/Invariants-and-Universality-VII.pdf) · [TeX sources](invariants-and-universality/Source/) · [Problem and credit ledger](invariants-and-universality/Count-and-scope.md). Written research; not yet formalized in Lean.
+[Invariants and Universality](invariants-and-universality/): a monograph on restriction theorems for countable Friedman–Stanley jumps, invariant choice, measure extensions, and universality for embeddings. [PDF](invariants-and-universality/Invariants-and-Universality-VII.pdf) · [TeX sources](invariants-and-universality/Source/) · [Problem and credit ledger](invariants-and-universality/Count-and-scope.md). Written research; not yet formalized in Lean. [![Written research](https://img.shields.io/badge/Status-written%20research-555.svg)](invariants-and-universality/)
 
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
 
