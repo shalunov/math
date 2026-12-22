@@ -29,24 +29,9 @@ The proof uses [Ax’s differential theorem](https://doi.org/10.2307/1970774), n
 
 ## Status and reproduction
 
-An OpenAI language model developed the arguments and drafted the research note. The PDF and TeX are the written proof. The [Lean source](lean/) is a partial formalization; the full surface theorem has **not** been verified end to end in Lean.
+The [Lean theorem](lean/EACSurfaceExistence16.lean) proves **existence (result (i))**: every closed irreducible free rotund variety in positive ambient dimension whose additive projection has dimension at most two contains a point on the graph of complex exponentiation. [The formal statement](lean/Solution.lean) uses the usual complex exponential. This Lean result does not assert Zariski density; the paper treats the density statements separately.
 
-**Lean checkpoint, December 2026.** The checked development includes the differential residue argument on the actual analytic germs and the real-root sign sums used to describe the coordinate graphs. It also proves uniform charts for semialgebraic curves, with bounds on the number of charts and on derivatives through each requested order. The separate one-dimensional principal-log obligations reduce to one local chart input; the full chart assumption for the main exclusion is now equivalent to its higher-dimensional part. The latest checkpoint rebuilt from source and replayed in stock Lean 4.35.0, using only `propext`, `Classical.choice` and `Quot.sound`.
-
-The first remaining chart input is a uniform derivative-bounded parametrization of the two-dimensional chart family in three coordinates. The complete theorem also still needs the specialized-component and scaled-window arguments. These are open obligations in the Lean development, not statements about gaps in the written proof.
-
-### Replay the Lean checkpoint
-
-From the repository root, with Git, Python 3, Bash and [elan](https://github.com/leanprover/elan) installed:
-
-```sh
-cd exponential-algebraic-closedness-surfaces/lean
-elan toolchain install leanprover/lean4:v4.35.0
-lake exe cache get
-bash replay.sh
-```
-
-The [Lean README](lean/README.md) gives the exact dependency pins, what the replay verifies, and the open obligations. This rebuilds the checked source and audits the Pass 13 increment; it does not prove the missing surface claims.
+Stock Lean 4.35.0 accepted the headline theorem. Its [axiom report](lean/verification/EACSurfaceExistence16-stock.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. An [independent replay](lean/verification/replay43/receipt.json) checked all 101,057 reachable declarations in a fresh stock kernel at trust level zero. This is not a cold source-build or hosted Palomar result. See the [Lean project](lean/) for the pinned dependencies, build commands and historical Pass 13 materials. The older status sentence at the end of the paper predates the completed Lean proof of (i). An OpenAI language model developed the arguments and drafted the note; the Lean proof was also AI-assisted.
 
 ### Rebuild the written note
 

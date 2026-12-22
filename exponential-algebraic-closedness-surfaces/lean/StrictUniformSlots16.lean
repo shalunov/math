@@ -1,0 +1,60 @@
+module
+public import StrictUniformRows16
+public import StrictOldPhysicalSlots16
+public import WeightedPhysicalOldArc16
+@[expose] public section
+noncomputable section
+set_option maxHeartbeats 1200000
+open Set Filter Topology Matrix Real
+open scoped Classical
+namespace EACJensen16.OldGrowth
+open EAC EAC.ResultI EAC.ResultI.Count EAC.ResultI.Count.HP EAC.ResultI.Phase15 EAC.ResultI.StrictCone EAC.ResultI.StrictCone.Freeze15 EAC.ResultI.Weighted15.Leaf16
+variable {n k:ℕ}{V:Set (Point n)}
+def capFilter (w:WeightedContact V)(U:ℝ):Filter (ℂ×Vec 2):=Filter.principal {p|p.1≠0 ∧ ‖p.1‖≤1 ∧ ‖w.s p‖<U}
+theorem cap_basic (w:WeightedContact V)(U:ℝ):∀ᶠp in capFilter w U,p.1≠0 ∧ ‖p.1‖≤1 ∧1≤scale w.a p ∧ ‖w.s p‖<U:=by
+  apply Filter.eventually_principal.mpr;intro p h
+  exact ⟨h.1,h.2.1,(one_le_inv₀ (pow_pos (norm_pos_iff.mpr h.1) _)).mpr (pow_le_one₀ (norm_nonneg _) h.2.1),h.2.2⟩
+theorem uniform_row (w:WeightedContact V)(U:ℝ)(up:0<U)(b:Row n):
+    Moderate (capFilter w U) (scale w.a) (fun p=>lin b (reading w p)):=by
+  let B:Rows 1 n:=fun _=>b
+  obtain ⟨C,cp,bound⟩:=Raw16.size_on_box w B w.b (fun _ j _=>by unfold scaleWeights;split <;> first | exact w.gap.le | rfl) U up
+  have big:=cap_basic w U
+  obtain ⟨K,kp,h⟩:=const (capFilter w U) (scale w.a) (big.mono fun _ h=>h.2.2.1) (C:ℂ)
+  refine ⟨K+w.b,by positivity,?_⟩
+  filter_upwards [big,h] with p h₀ hc
+  have bound:=bound p h₀.2.2.2 h₀.1 h₀.2.1 (0:Fin 1)
+  have one:1≤‖p.1‖⁻¹:=(one_le_inv₀ (norm_pos_iff.mpr h₀.1)).mpr h₀.2.1
+  have powb:=power_le_exp one w.pos w.b
+  simp only [inv_pow] at powb
+  have kc:C≤exp (K*scale w.a p):=by simpa [Complex.norm_real,Real.norm_eq_abs,abs_of_pos cp] using hc
+  exact bound.trans (by rw [add_mul,exp_add]; exact mul_le_mul kc powb (by positivity) (exp_pos _).le)
+theorem uniform_exp (w:WeightedContact V)(U:ℝ)(up:0<U)(A:Rows k n)
+    (ord:∀i j,(A*w.H) i j≠0→scaleWeights w j≤w.a)(b:Row k):
+    Moderate (capFilter w U) (scale w.a) (fun p=>Complex.exp (lin (rowProd b A) (reading w p))):=by
+  let B:Rows 1 k:=fun _=>b
+  have good(i:Fin 1)(j:Fin n)(h:((B*A)*w.H) i j≠0):scaleWeights w j≤w.a:=by
+    by_contra c
+    apply h;rw [Matrix.mul_assoc,Matrix.mul_apply];apply Finset.sum_eq_zero;intro t _
+    have z:(A*w.H) t j=0:=by by_contra ne;exact c (ord t j ne)
+    rw [z,mul_zero]
+  obtain ⟨C,cp,bound⟩:=Raw16.size_on_box w (B*A) w.a good U up
+  refine ⟨C,cp.le,?_⟩
+  filter_upwards [cap_basic w U] with p h
+  rw [Complex.norm_exp];apply exp_le_exp.mpr
+  apply (Complex.re_le_norm _).trans;exact bound p h.2.2.2 h.1 h.2.1 (0:Fin 1)
+theorem uniform_slot (w:WeightedContact V)(U:ℝ)(up:0<U)(A:Rows k n)
+    (ord:∀i j,(A*w.H) i j≠0→scaleWeights w j≤w.a)(i:Slots n k):
+    Moderate (capFilter w U) (scale w.a) (fun p=>signals (EAC.graph (reading w p)) (labels A i)):=by
+  rcases i with (i|j)|(b|b)
+  · have h:=uniform_row w U up (fun j=>if i=j then 1 else 0)
+    simpa [lin,signals,labels,coords,EAC.ResultI.raw,EAC.graph] using h
+  · change Moderate _ _ (fun p=>chi (A j) (expo (reading w p)))
+    simp_rw [chi_expo]
+    have e:rowProd (fun l=>if j=l then 1 else 0) A=A j:=by ext s;simp [rowProd,Finset.sum_ite_eq]
+    rw [←e];exact uniform_exp w U up A ord _
+  · exact uniform_row w U up b
+  · change Moderate _ _ (fun p=>chi (rowProd b A) (expo (reading w p)))
+    simp_rw [chi_expo];exact uniform_exp w U up A ord b
+end EACJensen16.OldGrowth
+end
+

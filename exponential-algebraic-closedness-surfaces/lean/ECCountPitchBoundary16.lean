@@ -1,0 +1,63 @@
+module
+public import ECCountGuardedFrontierNet16
+@[expose] public section
+noncomputable section
+open Set Filter Topology Metric
+open scoped Classical
+namespace EAC.ResultI.Weighted15.BoundaryNet
+open EAC.ResultI.Count EAC.ResultI.Count.HP EAC.ResultI.Count.HP.Uniform Phase15 Divisor16 EACJensen16 EACJensen16.Raw16 StrictCone StrictCone.Freeze15
+variable {p n b:ℕ}{V:Set (Point n)}
+theorem pitch_depth_boundary (sf:Surface V)(w:WeightedContact V)(base:w.onBase)
+    (v:Fin 2→ℝ)(inside:imagCenter v∈w.O)(H:Rows b n)(L:ℕ)(ord:∀i j,(H*w.H) i j≠0→scaleWeights w j≤L)
+    (c a:Fin b→Fin p)(F G:MvPolynomial (Vars p 3 n b) ℂ):
+    ∃ε:ℝ,0<ε ∧ ∃U∈𝓝 ((0:ℂ),imagCenter v),IsOpen U ∧
+    ∀ᶠu in 𝓝 v,∃ᶠs in 𝓝 u,∃O∈𝓝 (Freeze15.center s),IsOpen O ∧ ∃K B:ℕ,
+    ∀(t:ℂ),t≠0→‖t‖≤1→∀y:Vec 2,(t,y)∈U→∀q:Vec p,(∀j,q (c j)=addMap H (restored w t y) j)→
+    ∀(mid:CR 2)(r δ level:ℝ),0<r→0<δ→0≤level→
+    (∀x∈cubePart mid r,vecClock (t,x)∈O ∧ (t,pairVec x)∈U ∧dist (pairVec x) y≤ε*‖t‖^L)→
+    let f:=fiberValue (jointPhysical w) H c a q t F;let g:=fiberValue (jointPhysical w) H c a q t G
+    ∃N:ℕ,(N:ℝ)≤2+B*r/δ ∧ ∃centers:Fin K→Fin N→CR 2,∀x∈cubePart mid r,
+      x∈depthBoundary f g level→¬f=ᶠ[𝓝 x] 0→∃i j,∀v,|planeHome x v-centers i j v|≤δ:=by
+  obtain ⟨ε,ep,U,un,op,cap'⟩:=guarded_pitch w _ inside H L ord c
+  obtain ⟨W,win,wo,wb⟩:=_root_.mem_nhds_iff.mp ((w.hol (imagCenter v) inside).eventually_analyticAt)
+  refine ⟨ε,ep,U∩W,inter_mem un (wo.mem_nhds wb),op.inter wo,?_⟩
+  filter_upwards [physical_code_near sf w base v inside] with u hu
+  apply hu.mono;intro s hs
+  obtain ⟨A,ac,hit⟩:=hs.2
+  obtain ⟨O,sub,oo,ctr⟩:=_root_.mem_nhds_iff.mp hit
+  let c':=Fin.succ∘(Fin.succ∘c);let a':=Fin.succ∘(Fin.succ∘a)
+  let P:=cutBundle (fixOld F) (MvPolynomial.rename upVar G)
+  let R:=Raw16.raw A 1 H c' a' P
+  obtain ⟨K,B,net⟩:=guarded_boundary_net (raw_coded A ac 1 H c' a' P)
+  refine ⟨O,oo.mem_nhds ctr,oo,K,B,?_⟩;intro t tn ts y yu q cq mid r δ level rp lp ap inP f g
+  have raw(x:Plane)(hx:x∈cubePart mid r):GermRead (R:=R) (F:=f) (G:=g) q t x:=by
+    obtain ⟨xo,xu,xy⟩:=inP x hx
+    have cp:∀ᶠz in 𝓝 (vecClock (t,x)),cap 1 H c q (jointPhysical w) z:=by
+      rw [clock_cons];exact cap' t _ y xu.1 yu.1 tn ts xy q cq
+    have nn:∀ᶠz in 𝓝 (vecClock (t,x)),z 0≠0:=(continuous_apply (0:Fin 3)).continuousAt.eventually_ne (show vecClock (t,x) 0≠0 from tn)
+    have adm:ContinuousAt (fun v:Plane=>vecClock (t,v)) x:=vecClock.continuous.continuousAt.comp (continuousAt_const.prodMk continuousAt_id)
+    have near:∀ᶠz in 𝓝 (vecClock (t,x)),z∈O ∧cap 1 H c q (jointPhysical w) z ∧ z 0≠0:=inter_mem (oo.mem_nhds xo) (cp.and nn)
+    filter_upwards [adm.eventually near] with z hz e
+    have cap'':∀i,-Real.pi<(Raw16.shift H c' (Fin.cons e (Fin.cons t q)) (jointPhysical w (vecClock (t,z))) i/1).im ∧ (Raw16.shift H c' (Fin.cons e (Fin.cons t q)) (jointPhysical w (vecClock (t,z))) i/1).im≤Real.pi:=by simpa [c',cap,Raw16.shift] using hz.2.1
+    have zz:=(on_box (jointPhysical w) (vecClock (t,z)) (sub hz.1 hz.2.2) (by decide:0<1) H c' a' P _ (by simpa only [Nat.cast_one] using cap'')).trans (read_fixed _ H c a q t e (t,z) F G)
+    exact zz.trans (and_iff_right rfl)
+  have hol(x:Plane)(hx:x∈cubePart mid r):AnalyticAt ℂ f x ∧ AnalyticAt ℂ g x:=by
+    have atx:AnalyticAt ℂ (jointPhysical w) (vecClock (t,x)):=by
+      apply joint_hol _ _ tn;rw [clock_cons];simpa only [unpack,Fin.cons_zero,Fin.cons_succ] using (show AnalyticAt ℂ w.s (t,pairVec x) from win (inP x hx).2.1.2)
+    exact ⟨fiberValue_analytic _ _ _ _ _ _ F _ atx,fiberValue_analytic _ _ _ _ _ _ G _ atx⟩
+  let N:=⌈(B:ℝ)*r/δ⌉₊+1
+  have np:0<N:=Nat.succ_pos _
+  have qp:0≤(B:ℝ)*r/δ:=by positivity
+  have hh:(N:ℝ)≤2+B*r/δ:=by dsimp [N];push_cast;linarith [Nat.ceil_lt_add_one qp]
+  obtain ⟨C,bc⟩:=net q t f g mid r level rp ap raw hol N np
+  have nf:0<(N:ℝ):=by exact_mod_cast np
+  have le:(B:ℝ)*r/δ≤N:=by dsimp [N];push_cast;linarith [Nat.le_ceil ((B:ℝ)*r/δ)]
+  have upper:r*((N:ℝ)⁻¹*B)≤δ:=by
+    have h:=(div_le_iff₀ lp).mp le
+    calc r*((N:ℝ)⁻¹*B)=((B:ℝ)*r)/N:=by ring
+         _≤δ:=(div_le_iff₀ nf).mpr (by linarith)
+  refine ⟨N,hh,C,?_⟩;intro x hx hz non
+  obtain ⟨i,j,vals⟩:=bc x hx hz non
+  exact ⟨i,j,fun v=>(vals v).trans upper⟩
+end EAC.ResultI.Weighted15.BoundaryNet
+end

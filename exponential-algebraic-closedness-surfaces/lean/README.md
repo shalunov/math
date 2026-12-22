@@ -1,27 +1,30 @@
-# EAC Lean checkpoint
+# Exponential-algebraic closedness: existence over additive surfaces
 
-This is the **unfinished Pass 13** Lean development for the [additive-surfaces research note](../README.md), not an end-to-end proof of result (i). The source includes the original dependency chain through Pass 13. No compiled binaries or third-party caches are included.
+[The original statement](Solution.lean) is `EAC.ExistenceTarget`. [The proof](EACSurfaceExistence16.lean) exports `EAC.surface_exponential_algebraic_closedness : EAC.ExistenceTarget`. In any positive ambient dimension, a closed irreducible free rotund variety whose additive projection has dimension at most two meets the graph of coordinatewise complex exponentiation. This is [the paper](../README.md)’s result (i), not the separate density claims.
 
-## Replay from source
+## Build from source
 
-Use Linux x86-64, Git, Bash, Python 3 and [elan](https://github.com/leanprover/elan). From the repository root:
+From the repository root, with Git and [elan](https://github.com/leanprover/elan):
 
 ```sh
 cd exponential-algebraic-closedness-surfaces/lean
 elan toolchain install leanprover/lean4:v4.35.0
 lake exe cache get
-bash replay.sh
+lake build EACSurfaceExistence16
 ```
 
-The pinned versions are Lean v4.35.0 (commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; `lake-manifest.json` pins the remaining dependencies. Do not run `lake update` to change these pins. The cache command downloads third-party objects and uses several GiB. If some Mathlib objects are not cached, the source build will compile the required pinned modules. Expect the initial build to take longer than a replay against a warm cache.
+Use this project directory, not the repository root: its [toolchain](lean-toolchain) pins Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. Its [manifest](lake-manifest.json) pins Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and its dependencies. No `lake update` is needed. The unqualified cache command downloads the entire Mathlib cache; allow substantial disk space. No third-party checkout, binary proof object or cache is committed here.
 
-The script rebuilds `Frontier13` and its imports, checks dependency revisions, prints the audited statement types, runs the Pass 13 axiom audit and replays the Pass 13 constant table with the stock kernel at trust level zero. Success ends with `Joint kernel replay passed`. The expected audit contains only `propext`, `Classical.choice` and `Quot.sound`; see the [archived audit output](verification/axioms13.log). Compilation of earlier modules is part of the source build; the separate joint replay is specifically for the Pass 13 increment.
+The [source manifest](verification/EACSurfaceExistence16.sources.sha256) covers the 2,628 project modules reachable from the headline. Verify their bytes on Linux with `sha256sum -c verification/EACSurfaceExistence16.sources.sha256` from this directory. [The original stock Lean axiom report](verification/EACSurfaceExistence16-stock.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. An [independent stock Lean replay](verification/replay43/receipt.json) checked 101,057 reachable declarations from 4,910 owner modules in a fresh kernel at trust level zero, with precisely these three axioms. [Replay transcript](verification/replay43/EACIndependentReplay43-result.log) · [checker source](verification/replay43/EACIndependentReplay43.lean).
 
-## Checked scope
+After building the headline from this directory, the reproduction command is:
 
-- [Frontier13.lean](Frontier13.lean) exposes the exact conditional theorem `conditional13`. Its conclusion is the unchanged `EAC.ResultI.Target`.
-- Uniform semialgebraic curve charts, differential residues, polynomial sign sums, and the reduction of the remaining chart input to parameter dimension at least two are checked.
-- `HigherInput`, `RelativeComponents`, and `StrictGeometry` remain open inputs to that conditional theorem. The first surface chart obligation is [shown separately](verification/SurfaceGap13.lean.txt); diagnostic goal files are **not** compiled by the replay.
+```sh
+lake env bash verification/replay43/EACIndependentReplay43.sh
+```
 
-The proof sources are unchanged from the checked checkpoint (original archive SHA-256 `bf37837d4739fdfa1008d710b3f35c3b6476c728691b5eb0d3fa3e9a5d211a6e`). The flat Lake package and replay instructions make that checkpoint available as source without publishing the nested binary archives.
+The recorded run checked the original compiled bodies; it does not certify a fresh source build from this checkout or constitute a Palomar hosted verdict.
 
+## Historical checkpoint
+
+The earlier [conditional theorem](Frontier13.lean), [audit output](verification/axioms13.log) and `bash replay.sh` are preserved. The script builds and audits Pass 13; it is **not** the verifier for the final headline. The AI-assisted final development builds on these sources in place, without a second copy.
