@@ -1,0 +1,104 @@
+\section{Reassortment after finitely many reads}\label{tr:sec:finite-reads}
+A kernel choosing a finite permutation may inspect the entire input.
+\href{https://arxiv.org/pdf/2207.14239#page=16}{Jaffe, \S2.3}
+asks when one can also stop reading after finitely many coordinates.
+The answer is a single schedule of deadlines tested by finite-horizon
+prices. The stopping rules are Borel; no effective presentation of the
+laws or computation of conditional expectations is assumed.
+
+Let \(S\) be standard Borel, \(X=S^{\mathbb N}\) with indices starting
+at \(1\), and \(\mu,\nu\) probability laws on \(X\). Put
+\(\mathcal F_n=\sigma(x_1,\ldots,x_n)\); let \(G_n\) be the permutations
+of the first \(n\) coordinates, fixing the rest. A rule sees an independent
+uniform seed and successively longer prefixes. At stage \(n\) it may stop
+and output \(\sigma x\), for \(\sigma\in G_n\), or continue.
+The horizon is the largest index examined or moved, not the number of
+distinct reads. For existence this prefix convention loses nothing:
+simulate any Borel adaptive finite-read, finite-write rule using the
+prefix up to the largest index it requests or moves, deferring a decision
+until that index is available. Such a maximum is finite on every
+terminating run. Termination below is required \(\mu\)-almost surely.
+
+Fix a countable algebra \(\mathcal A\) generating the Borel sets of
+\(X\). For a strictly increasing sequence \(N_k\) of positive integers and
+finite nonnegative rational price families \((p_A)_{A\in\mathcal A}\),
+\((b_k)_{k\ge1}\) (all other entries zero), put
+\[
+ c=\sum_{A\in\mathcal A}p_A1_A,\qquad
+ H=\max\bigl(\{N_k:b_k>0\}\cup\{0\}\bigr),\qquad
+ B_n=\sum_{k:n\le N_k}b_k .
+\]
+If \(H>0\), set \(V_{H+1}=0\) and compute backwards for \(1\le n\le H\):
+\begin{equation}\label{tr:eq:finite-read-recursion}
+ V_n=\max\left\{
+    \mathbb E_\mu[V_{n+1}\mid\mathcal F_n],\
+    B_n-\min_{\sigma\in G_n}
+                    \mathbb E_\mu[c(\sigma x)\mid\mathcal F_n]
+                            \right\}.
+\end{equation}
+Write \(V=\int V_1\,d\mu\), or \(V=0\) if \(H=0\).
+
+\begin{theorem}[Finite-read reassortment]\label{tr:jaffe:finite-reads}
+A randomized finite-read rule from \(\mu\) to \(\nu\) exists if and
+only if there is a strictly increasing schedule \(N_k\) such that, for
+every finite price family above,
+\begin{equation}\label{tr:eq:finite-read-prices}
+       V\ \ge\ \sum_k b_k(1-2^{-k})-\nu(c).
+\end{equation}
+For each such schedule there is one Borel rule with output law exactly
+\(\nu\), stopping by \(N_k\) with probability at least \(1-2^{-k}\)
+for every \(k\). No exchangeability, absolute continuity, or
+hypothesis on a fixed ambient coupling is needed.
+\end{theorem}
+
+\begin{proof}
+Record a rule by the conditional probabilities \(a_{n,\sigma}(x)\),
+over its seed, of stopping at stage \(n\) and using \(\sigma\). These
+are \(\mathcal F_n\)-measurable, nonnegative, and
+\(\sum_{n\le m,\sigma\in G_n}a_{n,\sigma}\le1\) for every \(m\).
+Conversely any such array gives a rule: in stage order, allocate
+successive disjoint half-open intervals of the seed to the
+probabilities \(a_{n,\sigma}(x)\) and stop if the seed enters one
+of the intervals of this stage. Only the observed prefix enters the
+endpoints. Choose Borel versions and cap each interval by the
+unallocated length if necessary; this changes nothing on the
+common conull set where the inequalities hold.
+
+The arrays form a compact convex set \(K\) in the product of the
+weak-star topologies of the unit boxes in \(L^\infty(\mathcal F_n,\mu)\)
+(Banach--Alaoglu). To check closedness of a cumulative inequality, test
+it against all nonnegative \(L^1(\mu)\) functions, using their
+conditional expectations on the coordinate fields for the individual
+terms. For \(a\in K\) define
+\[
+   D_m(a)=\sum_{n\le m,\sigma\in G_n}\int a_{n,\sigma}\,d\mu,\qquad
+   \rho_a(A)=\sum_{n,\sigma\in G_n}
+                     \int a_{n,\sigma}(x)1_A(\sigma x)\,d\mu .
+\]
+Each \(D_m\) and every finite partial sum defining \(\rho_a(A)\) is
+continuous affine by the same conditional-expectation argument.
+Hence \(a\mapsto-\rho_a(A)\) is bounded upper semicontinuous affine,
+and \(\rho_a\) is a countably additive subprobability.
+Apply Lemma~\ref{geo:l:prices} on \(K\) with quotas
+\[
+ D_{N_k}(a)\ge1-2^{-k},\qquad -\rho_a(A)\ge-\nu(A)
+                                \quad(A\in\mathcal A).
+\]
+They imply \(\rho_a(X)=1\); domination on the generating algebra
+extends by the monotone-class theorem, so \(\rho_a=\nu\).
+Thus feasibility of the quotas gives the required rule. Conversely a
+terminating rule gives such quotas with a single increasing schedule,
+because its stop probabilities tend to one.
+
+For a price list the support value in the lemma is
+\(\max_{a\in K}[\sum_k b_kD_{N_k}(a)-\rho_a(c)]\).
+Truncation after \(H\) retains every priced deadline and only removes
+nonpositive terms from the objective, since \(c\ge0\). With horizon
+\(H\), stopping at \(n\) and using \(\sigma\) earns the conditional
+reward \(B_n-\mathbb E_\mu[c(\sigma x)\mid\mathcal F_n]\); not stopping
+earns zero after the last stage. Backwards conditional expectation
+therefore gives \eqref{tr:eq:finite-read-recursion}. Randomization
+cannot improve a maximum of finitely many conditional choices, and
+first maximizers give a Borel rule at that horizon. This yields \(V\),
+and the price test is exactly \eqref{tr:eq:finite-read-prices}.
+\end{proof}
