@@ -1,0 +1,13 @@
+module
+public import MarkedRank
+public import RankCut
+
+#print axioms InvariantsUniversality.DJK.exists_borel_reduction_to_EThree_of_smooth_fibers
+#print axioms InvariantsUniversality.FreshMarked.marked_head_not_epi_on_nonmeagre
+#print axioms InvariantsUniversality.FreshMarked.marked_counterexample_over_EThree
+#print axioms InvariantsUniversality.EPiSharp.marked_counterexample_over_EPi
+#print axioms InvariantsUniversality.EPiSharp.epi_times_eZero_bireductions
+#print axioms InvariantsUniversality.MarkedRank.literal_PCPStar_not_epi
+#print axioms InvariantsUniversality.MarkedRank.epi_strictly_below_jOne
+#print axioms InvariantsUniversality.RankCut.leading_cut_isLeast
+#print axioms InvariantsUniversality.RankCut.uniformlyPrime_iff_homCopyDichotomy

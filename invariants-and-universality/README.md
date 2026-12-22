@@ -1,6 +1,6 @@
 # Invariants and Universality
 
-[![Written research](https://img.shields.io/badge/Status-written%20research-555.svg)](Invariants-and-Universality-VII.pdf)
+[![Lean partial](https://img.shields.io/badge/Lean-partial%20formalization-blue.svg)](lean/)
 
 This research monograph develops a restriction theory for countable Friedman–Stanley jumps. Its fiber theorem characterizes when every Borel homomorphism from a given jump must have one fiber carrying a prescribed smaller jump. A universal smooth-fiber extension keeps the acting group and its stabilizers. Finite traces then give exact degree preservation for each countable Friedman–Stanley jump, the hyperfinite product $E_3$, and Shani’s pointwise countable product $E_\Pi$. The same fixed-degree assertion fails for some countable bases.
 
@@ -8,7 +8,7 @@ Other chapters treat invariant choice, affine product decompositions, entropy-re
 
 [Read the monograph (PDF)](Invariants-and-Universality-VII.pdf) · [Browse the TeX source](Source) · [Problem and credit ledger](Count-and-scope.md)
 
-This is AI-assisted written research, not a Lean formalization or a Palomar registration.
+The full book is AI-assisted written research. A [partial Lean 4.35.0 formalization](lean/) gives checked source, endpoint scope, and replay instructions for portions of the published edition. The source does not formally verify the full book and this is not a Palomar registration.
 
 ## Build the PDF
 
