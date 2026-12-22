@@ -7,6 +7,14 @@ Standalone Lean proofs, one project per problem. Projects packaged for Palomar h
 
 ## What these proofs add
 
+### Exponential-algebraic closedness over additive surfaces
+
+Can a system of polynomial equations in complex arguments and their exponentials have a solution when the arguments move on a surface, even if there are many exponential coordinates? Yes: under the freeness and rotundity hypotheses, a solution exists whenever the additive projection has dimension at most two.
+
+[Paper and Lean project](exponential-algebraic-closedness-surfaces/) · [Lean theorem](exponential-algebraic-closedness-surfaces/lean/EACSurfaceExistence16.lean).
+
+**Verification:** Lean 4.35.0 and [independent stock-kernel replay](exponential-algebraic-closedness-surfaces/lean/verification/replay43/receipt.json) verify existence (result (i)). The paper's Zariski-density statements are separate and are not covered by the Lean theorem.
+
 ### No finite reversible currency for tripartite entanglement
 
 Two laboratories can reversibly convert any shared pure entangled state into Bell pairs in the many-copy limit. Bennett, Popescu, Rohrlich, Smolin and Thapliyal asked in 1999 whether a finite list could play the same role for three laboratories. [No finite list works](tripartite-entanglement/): for any candidate list, there are states for which at least one conversion direction has exponentially small fidelity, even allowing separable channels and a limited supply of auxiliary entanglement.
@@ -204,11 +212,11 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 See each note for its verification status and related work.
 
+[Invariants and Universality](invariants-and-universality/): a monograph on restriction theorems for countable Friedman–Stanley jumps, invariant choice, measure extensions, and universality for embeddings. [PDF](invariants-and-universality/Invariants-and-Universality-VII.pdf) · [TeX sources](invariants-and-universality/Source/) · [Problem and credit ledger](invariants-and-universality/Count-and-scope.md). Written research; not yet formalized in Lean.
+
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
 
 [Cube-root approximation and learning of monotone submodular functions](submodular-cube-root/): from random examples alone, an efficient learner predicts the values of most sets within a factor proportional to the cube root of the number of items. A lower bound shows that the exponent cannot improve, up to logarithms. This closes the polynomial-exponent gap in a question of Balcan and Harvey about learning functions with diminishing returns.
-
-[Exponential-algebraic closedness over additive surfaces](exponential-algebraic-closedness-surfaces/): a system of polynomial equations in complex variables and their exponentials can impose algebraic constraints on the inputs themselves. If the allowed inputs form a surface and the system meets Zilber’s freeness and dimension conditions, the equations have a solution, no matter how many coordinates there are. With strict dimension inequalities, the solution pairs are Zariski dense: no additional polynomial equation holds for all of them. This includes the curved example singled out by [Mantova and Masser in 2024](https://doi.org/10.1112/plms.12627). The [Lean theorem](exponential-algebraic-closedness-surfaces/lean/EACSurfaceExistence16.lean) verifies existence (result (i)); the density statement is separate. [Independent Lean kernel replay](exponential-algebraic-closedness-surfaces/lean/verification/replay43/receipt.json) passed.
 
 [The Baire ultrafilter is not below Martin measure](baire-ultrafilter/): two infinite bit strings have the same Turing degree if each can serve as an oracle to compute the other. Under the Axiom of Determinacy, every map on these degrees sends all sufficiently powerful oracles into a topologically negligible set. Thus no map turns the rule “holds for all sufficiently powerful oracles” into “holds for a topologically typical oracle.” This answers the Baire half of [Lutz and Siskind’s Question 5](https://arxiv.org/html/2305.19646v3#S7), also asked by Day and Marks; the fair-coin half remains open. The proof gives a separate rigidity theorem for Borel maps into arbitrary countable Borel equivalence relations.
 
