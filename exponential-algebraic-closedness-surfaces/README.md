@@ -1,5 +1,7 @@
 # Exponential-algebraic closedness over additive surfaces
 
+[![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555.svg)](lean/verification/replay43/receipt.json)
+
 [Paper (PDF)](exponential-algebraic-closedness-surfaces.pdf) · [LaTeX source](exponential-algebraic-closedness-surfaces.tex) · [BibTeX](CITATION.bib) · [Checksums](SHA256SUMS)
 
 When do polynomial constraints on complex numbers and on their exponentials have a simultaneous solution? For example, can one solve both
