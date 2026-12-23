@@ -29,3 +29,5 @@ The independent marked-endpoint replay is distinct from local elaboration checks
 A successful local source check is not an official export/Comparator result.
 This snapshot adds no CI dispatch or public-registry action.
 Third-party code notices and proof provenance are included alongside the relevant sources.
+
+[New checked results and replay lanes](Recent-coverage.md).

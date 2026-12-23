@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# From this directory: bash replay.sh valency|sparse|measure|transport|marked
+# From this directory: bash replay.sh valency|sparse|measure|transport|marked|ordinal
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 root="$PWD"
-lane=${1:?select one lane: valency, sparse, measure, transport, marked}
-case "$lane" in valency|sparse|measure|transport|marked) ;; *) echo "Unknown lane" >&2; exit 2;; esac
+lane=${1:?select one lane: valency, sparse, measure, transport, marked, ordinal}
+case "$lane" in valency|sparse|measure|transport|marked|ordinal) ;; *) echo "Unknown lane" >&2; exit 2;; esac
 test -f "$lane/build-order.txt"
 lean --version | grep -F 'version 4.35.0,'
 test "$(lean --githash)" = eb6cafb7290e8bd5f2937522d8d804f58f02bafc
