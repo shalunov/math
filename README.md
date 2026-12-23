@@ -212,7 +212,7 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 See each note for its verification status and related work.
 
-[Invariants and Universality](invariants-and-universality/): a monograph on restriction theorems for countable Friedman–Stanley jumps, invariant choice, measure extensions, and universality for embeddings. [PDF](invariants-and-universality/Invariants-and-Universality.pdf) · [TeX sources](invariants-and-universality/Source/) · [Problem and credit ledger](invariants-and-universality/Count-and-scope.md). [Lean sources](invariants-and-universality/lean/) (partial formalization). [![Lean partial](https://img.shields.io/badge/Lean-partial%20formalization-blue.svg)](invariants-and-universality/lean/)
+[Invariants and Universality](invariants-and-universality/): a monograph on restriction theorems for countable Friedman–Stanley jumps, invariant choice, measure extensions, and universality for embeddings. Its junction-tree theorem links compact quota repair, entropy loss, and common-copy regret. [PDF](invariants-and-universality/Invariants-and-Universality.pdf) · [TeX sources](invariants-and-universality/Source/) · [Problem and credit ledger](invariants-and-universality/Count-and-scope.md). [Lean sources](invariants-and-universality/lean/) (partial formalization). [![Lean partial](https://img.shields.io/badge/Lean-partial%20formalization-blue.svg)](invariants-and-universality/lean/)
 
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
 

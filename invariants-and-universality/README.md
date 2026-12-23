@@ -4,7 +4,9 @@
 
 This research monograph develops a restriction theory for countable Friedman–Stanley jumps. Its fiber theorem characterizes when every Borel homomorphism from a given jump must have one fiber carrying a prescribed smaller jump. A universal smooth-fiber extension keeps the acting group and its stabilizers. Finite traces then give exact degree preservation for each countable Friedman–Stanley jump, the hyperfinite product $E_3$, and Shani’s pointwise countable product $E_\Pi$. The same fixed-degree assertion fails for some countable bases.
 
-Other chapters treat invariant choice, affine product decompositions, entropy-regularized coupling, and universality for embeddings. The 422-page manuscript has 122 indexed entries. Its conservative ledger distinguishes 87 full distinct answers from direct applications of earlier work, absorbed claims, scoped results, and a remaining unresolved question. The count does not assert publication priority or count independent proof methods.
+A common finite-head theorem links compact quota repair, entropy-regularized coupling, and common-copy regret for countable junction trees under a finite-head approximation condition. The canonical entropy result also applies without a tail condition. Applications include bounded-degree planar host graphs, a counterexample to complete mixability from scalar projections, and an observable criterion for interval censoring.
+
+The 428-page manuscript has 126 indexed entries. The conservative ledger counts 88 full distinct answers and separates prior-only deductions, absorbed claims, and scoped results. This is not a claim of publication priority or a count of independent proof methods.
 
 [Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Browse the TeX source](Source) · [Problem and credit ledger](Count-and-scope.md)
 

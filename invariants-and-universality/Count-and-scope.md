@@ -1,7 +1,7 @@
-# Invariants and Universality VIII: count and scope
+# Invariants and Universality: count and scope
 
-The strict ledger covers **122 index rows: 87 F, 9 P, 5 D, 20 S, 1 U**.
-It is not a claim of publication priority or 87 independent proof methods.
+The strict ledger covers **126 index rows: 88 F, 10 P, 5 D, 22 S, 1 U**.
+It is not a claim of publication priority or 88 independent proof methods.
 
 - **F:** a distinct established question answered in the stated setting, beyond a direct prior-only deduction.
 - **P:** an answer from earlier results or a direct deduction from prior machinery.
@@ -136,3 +136,7 @@ The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. U
 | VIII-13 | F | [Darji--Matheron 4.12](https://matheron.perso.math.cnrs.fr/recherche_fichiers/Udayan.pdf#page=11) | `new:host:darji` |
 | VIII-14 | F | [Grebík--Higgins 6.1](https://arxiv.org/pdf/2411.08797#page=13) | `new:app:gh61` |
 | VIII-15 | F | [Thornton 43](https://arxiv.org/pdf/2507.03972#page=13) | `new:app:thornton43` |
+| Planar-host | F | Huynh–Mohar–Šámal–Thomassen–Wood, §7: planar maximum-degree-three case | `uni:val:planar-bounded` |
+| Mixability | S | Wang (2015), Open Problem 6: negative to unconditional sufficiency, not a classification of sufficient extra hypotheses | `geo:t:mix-projection` |
+| Intervals | S | Chesher–Rosen, §7.1.2, (54): scalar finite-endpoint intervals and unrestricted independent latent law | `geo:t:interval-identification` |
+| Minor-ideals | P | Georgakopoulos, Question 7.4: direct deduction from surface universality and finite excluded minors | `new:app:cofinite` |

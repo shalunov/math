@@ -1,6 +1,6 @@
 # Chapter 17
 
-These declarations correspond to the [422-page Edition VIII PDF](../../Invariants-and-Universality.pdf), Git blob `13720b5287ce36e372ebfbc9db04b0a879b492e5`.
+These declarations correspond to the [checked 422-page snapshot](https://github.com/shalunov/math/blob/a6627a05095029124778a2cc4c558f0a2bdf80bb/invariants-and-universality/Invariants-and-Universality.pdf), Git blob `13720b5287ce36e372ebfbc9db04b0a879b492e5`.
 
 | Book result | Lean declaration | Scope |
 | --- | --- | --- |
