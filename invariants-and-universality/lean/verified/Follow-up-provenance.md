@@ -1,0 +1,3 @@
+# Follow-up Lean source provenance
+
+`BBMRegularOntoExact.lean` carries the independent `BBM.onto` result from the repository's [Bing–Bledsoe–Mauldin formalization](../../../bing-bledsoe-mauldin/NOTICE), using the [pinned published source](https://github.com/shalunov/math/blob/6e5152f8c8255fa92e35e401db38fad8b72d8892/bing-bledsoe-mauldin/BBM/General.lean). Its Lean 4.35.0 replay narrows imports and updates a deprecated lemma name; no mathematical novelty is asserted for that dependency. The notes for each original project and Mathlib's licenses continue to apply. Mathlib source is not vendored in this batch.

@@ -120,3 +120,65 @@ Use `bash verified/replay.sh universality` with the same Lean and Mathlib pins. 
 | 15.5.3 | [JointGroupsProductTransportExact](verified/JointGroupsProductTransportExact.lean) |
 | 17.8.1 | [JointGroupsSimultaneousExact](verified/JointGroupsSimultaneousExact.lean) |
 | 17.8.2 | [JointGroupsValencyPrueferExact](verified/JointGroupsValencyPrueferExact.lean) |
+
+## Measure, transport, and decision rates
+
+Run `bash verified/replay.sh measure-followup` to rebuild this lane from source on the pinned Lean and Mathlib. This is partial monograph coverage and not a hosted Palomar verdict.
+
+| Book result | Endpoint source |
+| --- | --- |
+| 7.1.1 | [PrintedMarginalPrices](verified/followup/PrintedMarginalPrices.lean) |
+| 7.3.1 | [PrintedSimultaneousImprovement](verified/followup/PrintedSimultaneousImprovement.lean) |
+| 7.3.3 | [PrintedSeparateAccuracies](verified/followup/PrintedSeparateAccuracies.lean) |
+| 7.4.1 | [PrintedJointOptimalLaws](verified/followup/PrintedJointOptimalLaws.lean) |
+| 7.5.1 | [PrintedFinitePermutationPrices](verified/followup/PrintedFinitePermutationPrices.lean) |
+| 7.5.2 | [PrintedWeightedLocalRank](verified/followup/PrintedWeightedLocalRank.lean) |
+| 11.4.1 | [PrintedLocalMultiplicity1141](verified/followup/PrintedLocalMultiplicity1141.lean) |
+| 12.2.2 | [PrintedSeparableMetricKernels](verified/followup/PrintedSeparableMetricKernels.lean) |
+| 12.3.1 | [PrintedDecisionVertexCriterion](verified/followup/PrintedDecisionVertexCriterion.lean) |
+| 12.3.2 | [PrintedThreeStateOdds](verified/followup/PrintedThreeStateOdds.lean) |
+| 12.3.3 | [PrintedThresholdStability](verified/followup/PrintedThresholdStability.lean) |
+| 12.4.1 | [FairCoinPrintedModelIdentity](verified/followup/FairCoinPrintedModelIdentity.lean) |
+| 12.4.3 | [PrintedRandomTestingOdds](verified/followup/PrintedRandomTestingOdds.lean) |
+| 12.4.4 | [PrintedOddsAdditiveSubgroups](verified/followup/PrintedOddsAdditiveSubgroups.lean) |
+| 12.4.6 | [PrintedOddsForcedOnlyMarking](verified/followup/PrintedOddsForcedOnlyMarking.lean) |
+| 12.4.8 | [PrintedBrierSecondMomentEndpoint](verified/followup/PrintedBrierSecondMomentEndpoint.lean) |
+| 13.A.1 | [PrintedProductSwitches](verified/followup/PrintedProductSwitches.lean) |
+| 13.A.2 | [PrimeCompactProductPermutation](verified/followup/PrimeCompactProductPermutation.lean) · [CompactPowerCancellation](verified/followup/CompactPowerCancellation.lean) · [CompactPrimeAndChoquetCancellation](verified/followup/CompactPrimeAndChoquetCancellation.lean) |
+| 13.A.3 | [PrintedExtremeProducts](verified/followup/PrintedExtremeProducts.lean) |
+| 14.5.1 | [FiniteReadReassortment](verified/followup/FiniteReadReassortment.lean) |
+| 14.6.3 | [PrintedOrbitReconstruction](verified/followup/PrintedOrbitReconstruction.lean) |
+
+
+## Rank uniformization, groups, and universality
+
+Run `bash verified/replay.sh algebra-followup` to rebuild this lane from source on the pinned Lean and Mathlib. This is partial monograph coverage and not a hosted Palomar verdict.
+
+| Book result | Endpoint source |
+| --- | --- |
+| 15.1.1 | [JointGroupsTablesTensorsGroupsExact](verified/followup/JointGroupsTablesTensorsGroupsExact.lean) |
+| 15.4.6 | [JointGroupsCountableHostRestrictionsExact](verified/followup/JointGroupsCountableHostRestrictionsExact.lean) |
+| 15.4.7 | [JointGroupsInterpolationWithoutClosureExact](verified/followup/JointGroupsInterpolationWithoutClosureExact.lean) |
+| 15.6.2 | [JointGroupsOneIntervalExact](verified/followup/JointGroupsOneIntervalExact.lean) |
+| 15.8.2 | [JointGroupsSmallQuotientExtensionNumbersExact](verified/followup/JointGroupsSmallQuotientExtensionNumbersExact.lean) |
+| 16.1.1 | [WideRankUniformizationExact](verified/followup/WideRankUniformizationExact.lean) |
+| 16.1.2 | [SimultaneousRankPackingExact](verified/followup/SimultaneousRankPackingExact.lean) |
+| 16.1.3 | [EvaluatorEquivalenceExact](verified/followup/EvaluatorEquivalenceExact.lean) |
+| 16.1.4 | [EvaluatorLocalObstructionExact](verified/followup/EvaluatorLocalObstructionExact.lean) |
+| 16.2.2 | [KunenBorelShiftExact](verified/followup/KunenBorelShiftExact.lean) |
+| 16.2.3 | [CoordinateLiteralPrimeBasisExact](verified/followup/CoordinateLiteralPrimeBasisExact.lean) |
+| 16.2.4 | [LevelDivisionJointEvaluationExact](verified/followup/LevelDivisionJointEvaluationExact.lean) · [LevelDivisionAmbientBorelExact](verified/followup/LevelDivisionAmbientBorelExact.lean) |
+| 16.2.5 | [SuccessiveRootsExact](verified/followup/SuccessiveRootsExact.lean) |
+| 16.2.7 | [TopologicalBoundaryExact](verified/followup/TopologicalBoundaryExact.lean) |
+| 16.4.1 | [MissingColorsExact](verified/followup/MissingColorsExact.lean) |
+| 16.4.2 | [UnequalAxesExact](verified/followup/UnequalAxesExact.lean) |
+| 16.4.6 | [BinaryHostOmissionExact](verified/followup/BinaryHostOmissionExact.lean) |
+| 16.4.7 | [OmittedGroupSimultaneousExact](verified/followup/OmittedGroupSimultaneousExact.lean) |
+| 16.4.8 | [OmittedGroupPoolExact](verified/followup/OmittedGroupPoolExact.lean) · [OmittedGroupSimultaneousExact](verified/followup/OmittedGroupSimultaneousExact.lean) |
+| 16.4.9 | [OmittedMetrizableGroupsExact](verified/followup/OmittedMetrizableGroupsExact.lean) |
+| 17.6.5 | [HolyQuestionFourOneExact](verified/followup/HolyQuestionFourOneExact.lean) |
+| 17.9.7 | [ShkarinProblemSixExact](verified/followup/ShkarinProblemSixExact.lean) |
+| 17.11.1 | [AntonyanFixedGroupHostsExact](verified/followup/AntonyanFixedGroupHostsExact.lean) |
+| 17.12.1 | [DarjiMatheronCommonHostsExact](verified/followup/DarjiMatheronCommonHostsExact.lean) |
+| 17.12.2 | [DarjiMatheronAnalyticExact](verified/followup/DarjiMatheronAnalyticExact.lean) |
+
