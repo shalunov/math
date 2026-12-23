@@ -1,6 +1,6 @@
 # Partial formalization: new checked results
 
-The statement references below use the [425-page published manuscript](https://github.com/shalunov/math/blob/f6cbb349edc8933d1fdfaced691c73d3a0e0aa69/invariants-and-universality/Invariants-and-Universality.pdf). The theorem labels and statements in this batch are unchanged from the source revision used for formalization. This is partial coverage, not a proof of every result in a listed section. Each row uses stock Lean 4.35.0 and pinned Mathlib with no nonstandard axioms. This is local Lean verification, not a hosted Palomar verdict.
+The statement references below use the [published manuscript](https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf). The theorem labels and statements in this batch are unchanged from the source revision used for formalization. This is partial coverage, not a proof of every result in a listed section. Each row uses stock Lean 4.35.0 and pinned Mathlib with no nonstandard axioms. This is local Lean verification, not a hosted Palomar verdict.
 
 | Printed claims | Lean modules | Scope |
 | --- | --- | --- |
@@ -13,6 +13,34 @@ The statement references below use the [425-page published manuscript](https://g
 | 17.4.5 | [WeakSpectrumExact](sparse/WeakSpectrumExact.lean) | All three covering-budget equivalences at each fixed subdivision length |
 | 17.6.2–17.6.4 | [RadiusTestExact](sparse/RadiusTestExact.lean), [DegreeThresholdExact](sparse/DegreeThresholdExact.lean), [DegreeThresholdRemoval](sparse/DegreeThresholdRemoval.lean) | Exact graph test classes, degree threshold and threshold removal at the printed scope |
 
-The conditional results towards Theorems 1.3.1 and 1.4.1 and the joint-fiber equivalence in Theorem 13.1.2 are not claimed as complete proofs of those three numbered statements.
+The conditional result toward Theorem 1.3.1 and the joint-fiber equivalence in Theorem 13.1.2 are not claimed as complete proofs of those two statements. The complete proof of 1.4.1 is listed below.
 
-Run `bash replay.sh ordinal`, `bash replay.sh marked`, `bash replay.sh measure`, `bash replay.sh transport`, or `bash replay.sh sparse` from this directory. The source uses the committed toolchain and Lake lock.
+See the replay commands below for the committed toolchain and Lake lock.
+
+## Additional complete numbered results
+
+The source proofs below use the same Lean 4.35.0 and Mathlib locks. Paths in this table are relative to this Lean directory. Several files carry shared proof infrastructure; auxiliary Lean declarations are not counted as separate numbered results.
+
+| Book result | Scope | Endpoint source |
+| --- | --- | --- |
+| 1.4.1 | Simultaneous attainment | [Ordinal proof](ordinal/IUPrintedSimultaneousAttainment.lean) |
+| 4.2.2 | Raw interval degrees and the literal spaced schedule | [Instantiated interval theorem](ordinal/IUInstantiatedPrintedIntervalTheorem.lean) |
+| 4.6.6 | Compact product | [Compact product](marked/CompactProduct.lean) |
+| 9.4.2 | Compact cofinal row tests | [Marked row endpoint](marked/MarkedCofinal.lean) |
+| 11.2.1 | Disjoint observation capacity and weak/setwise compactness | [Disjoint observations](measure/DisjointObservations.lean) |
+| 11.2.2 | Optimal domination, exact radius and centers | [Optimal domination](measure/OptimalDomination.lean) |
+| 11.2.3 | Algebraic ideals | [Algebraic ideals](measure/AlgebraicIdeals.lean) |
+| 11.2.4 | Same-rank packing | [Packing endpoint](measure/PackingFromSameRanks.lean) |
+| 14.4.3 | Atomless product forward randomizer, values and attainment | [Product sources](transport-endpoints/one-target/ProductMonge.lean) |
+| 17.1.1 | Exact singular valencies at aleph-omega | [Main singular-valency theorem](sparse/MainSingularValencyExact.lean) |
+| 17.2.3 | Bipartite product lower bound | [Bipartite product](sparse/BipartiteProductExact.lean) |
+| 17.3.1 | Global valency bounds and exact cases at singular cardinals | [Global singular valency](sparse/SingularValencyGlobalExact.lean) |
+| 17.3.4 | Local degree capping | [Local capping](sparse/LocalDegreeCappingExact.lean) |
+| 17.3.5 | Eventual SCH | [Eventual SCH](sparse/EventualSCHExact.lean) |
+| 17.3.6 | Attained minimum over tail cardinal products | [Cardinal products](sparse/CardinalProductExact.lean) |
+| 17.4.1 | Weak forest and countable-block unfolding | [Block unfolding](sparse/BlockUnfoldingExact.lean) |
+| 17.6.1 | Singular aleph fixed points and radius-two tree tests | [Fixed-point valencies](sparse/FixedPointValencyExact.lean) |
+| 17.9.1 | Simultaneous preservation of original left metrics and identities | [Group universality](group/GroupUniversality.lean) |
+| 17.9.2 | Smaller-character group universality | [Group universality](group/GroupUniversality.lean) |
+
+For a source replay, run ./replay.sh with one of ordinal, marked, measure, sparse, group or product-monge. The product lane builds the unchanged one-target conditional-reading source before ProductMonge; the group lane shares one completion and elementary-model development between both endpoints. This is partial book coverage, not a claim of whole-book formalization or hosted registry verification.
