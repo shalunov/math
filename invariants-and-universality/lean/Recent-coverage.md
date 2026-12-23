@@ -47,3 +47,26 @@ The source proofs below use the same Lean 4.35.0 and Mathlib locks. Paths in thi
 | 17.9.2 | Smaller-character group universality | [Group universality](group/GroupUniversality.lean) |
 
 For a source replay, run ./replay.sh with one of ordinal, marked, measure, sparse, group or product-monge. The product lane builds the unchanged one-target conditional-reading source before ProductMonge; the group lane shares one completion and elementary-model development between both endpoints. This is partial book coverage, not a claim of whole-book formalization or hosted registry verification.
+
+## Measure geometry and statistical experiments
+
+Run `bash replay.sh measure` to check these additional numbered results with the pinned toolchain.
+
+| Book result | Endpoint source |
+| --- | --- |
+| 11.3.1 | [MetricDecoding](measure/MetricDecoding.lean) |
+| 11.3.2 | [SecondMarginal](measure/SecondMarginal.lean) |
+| 11.3.3 | [AffineProductRefinement](measure/AffineProductRefinement.lean) |
+| 11.3.4 | [RigidReconstruction](measure/RigidReconstruction.lean) |
+| 11.3.5 | [FiniteRankClassification](measure/FiniteRankClassification.lean) |
+| 11.5.1 | [BestApproximations](measure/BestApproximations.lean) |
+| 11.5.2 | [EqualWeightsRounding](measure/EqualWeightsRounding.lean) + [EqualWeightsAttainment](measure/EqualWeightsAttainment.lean) |
+| 11.6.1 | [PurificationSequences](measure/PurificationSequences.lean) |
+| 11.6.2 | [AdditionalMomentConstraints](measure/AdditionalMomentConstraints.lean) |
+| 11.7.1 | [OrdinaryJoin](measure/OrdinaryJoin.lean) |
+| 11.8.1 | [MinimaxRecovery](measure/MinimaxRecovery.lean) |
+| 11.8.2 | [LiftFamilyWeights](measure/LiftFamilyWeights.lean) |
+| 12.1.1 | [PrintedThresholdUpperChannel](measure/PrintedThresholdUpperChannel.lean) |
+| 12.1.2 | [PrintedInformationInterval](measure/PrintedInformationInterval.lean) |
+| 12.1.3 | [PrintedSharpFiniteRisks](measure/PrintedSharpFiniteRisks.lean) |
+| 12.2.1 | [PrintedIntrinsicMetricClassification](measure/PrintedIntrinsicMetricClassification.lean) |
