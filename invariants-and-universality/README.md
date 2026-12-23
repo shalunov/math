@@ -6,7 +6,7 @@ This research monograph develops a restriction theory for countable Friedman–S
 
 A common finite-head theorem links compact quota repair, entropy-regularized coupling, and common-copy regret for countable junction trees under a finite-head approximation condition. The canonical entropy result also applies without a tail condition. Applications include bounded-degree planar host graphs, a counterexample to complete mixability from scalar projections, and an observable criterion for interval censoring.
 
-The 423-page manuscript has 126 indexed entries. The conservative ledger counts 88 full distinct answers and separates prior-only deductions, absorbed claims, and scoped results. This is not a claim of publication priority or a count of independent proof methods.
+The 424-page manuscript has 126 indexed entries. The conservative ledger counts 88 full distinct answers and separates prior-only deductions, absorbed claims, and scoped results. This is not a claim of publication priority or a count of independent proof methods.
 
 [Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Browse the TeX source](Source) · [Problem and credit ledger](Count-and-scope.md)
 
