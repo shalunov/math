@@ -97,3 +97,26 @@ Use `bash verified/replay.sh transport` with the same Lean and Mathlib pins. Thi
 | 14.6.4 | [PrintedLocalCrossingMass](verified/PrintedLocalCrossingMass.lean) |
 | 14.6.5 | [PrintedLocallyFiniteModels](verified/PrintedLocallyFiniteModels.lean) |
 | 17.3.7 | [PackedEventualGCH](verified/PackedEventualGCH.lean) |
+
+## Algebraic and relational universality
+
+Use `bash verified/replay.sh universality` with the same Lean and Mathlib pins. This checks the named sources from a fresh project output directory; it does not certify a hosted submission.
+
+| Book result | Endpoint source |
+| --- | --- |
+| 15.2.1 | [PrintedAbelianCyclicExhaustion](verified/PrintedAbelianCyclicExhaustion.lean) |
+| 15.3.1 | [JointGroupsSortedSignatureExact](verified/JointGroupsSortedSignatureExact.lean) |
+| 15.3.2 | [JointGroupsCommonPureInjectiveExact](verified/JointGroupsCommonPureInjectiveExact.lean) |
+| 15.3.3 | [JointGroupsPrescribedCoefficientsExact](verified/JointGroupsPrescribedCoefficientsExact.lean) |
+| 15.3.4 | [JointGroupsSortedPowerPaletteExact](verified/JointGroupsSortedPowerPaletteExact.lean) |
+| 15.3.5 | [JointGroupsReadCoefficientsExact](verified/JointGroupsReadCoefficientsExact.lean) |
+| 15.4.1 | [JointGroupsIntegralAlternationExact](verified/JointGroupsIntegralAlternationExact.lean) |
+| 15.4.2 | [JointGroupsPrintedLiftExact](verified/JointGroupsPrintedLiftExact.lean) |
+| 15.4.3 | [JointGroupsBoundedInternalExact](verified/JointGroupsBoundedInternalExact.lean) |
+| 15.4.4 | [JointGroupsAlternatingUniversalityExact](verified/JointGroupsAlternatingUniversalityExact.lean) |
+| 15.4.5 | [JointGroupsSmallDerivedExact](verified/JointGroupsSmallDerivedExact.lean) |
+| 15.5.1 | [UnrestrictedRelationsExact](verified/UnrestrictedRelationsExact.lean) |
+| 15.5.2 | [UniformArrayPackingExact](verified/UniformArrayPackingExact.lean) |
+| 15.5.3 | [JointGroupsProductTransportExact](verified/JointGroupsProductTransportExact.lean) |
+| 17.8.1 | [JointGroupsSimultaneousExact](verified/JointGroupsSimultaneousExact.lean) |
+| 17.8.2 | [JointGroupsValencyPrueferExact](verified/JointGroupsValencyPrueferExact.lean) |
