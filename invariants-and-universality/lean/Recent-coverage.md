@@ -39,6 +39,9 @@ The source proofs below use the same Lean 4.35.0 and Mathlib locks. Paths in thi
 | 17.3.5 | Eventual SCH | [Eventual SCH](sparse/EventualSCHExact.lean) |
 | 17.3.6 | Attained minimum over tail cardinal products | [Cardinal products](sparse/CardinalProductExact.lean) |
 | 17.4.1 | Weak forest and countable-block unfolding | [Block unfolding](sparse/BlockUnfoldingExact.lean) |
+| 17.4.2 | Exact graph and forest joint universality numbers from tail menu cofinalities, including arbitrary graph hosts and the one-host criteria | [Branch-menu theorem](sparse/Ch17ExactMenuTheorem.lean) |
+| 17.4.3 | Exact forest joint number at ℵω and one valency-preserving isometric host for the componentwise bounded-block class at every non-fixed-point singular strong limit | [Bounded-component theorem](sparse/Ch17BoundedComponentsExact.lean) |
+| 17.4.4 | Exact whole-neighborhood covering budget at every finite-successor limit, for graphs and forests; arbitrary-host lower bound and one-host criterion | [Whole-star theorem](sparse/Ch17WholeStarsExact.lean) |
 | 17.6.1 | Singular aleph fixed points and radius-two tree tests | [Fixed-point valencies](sparse/FixedPointValencyExact.lean) |
 | 17.9.1 | Simultaneous preservation of original left metrics and identities | [Group universality](group/GroupUniversality.lean) |
 | 17.9.2 | Smaller-character group universality | [Group universality](group/GroupUniversality.lean) |
