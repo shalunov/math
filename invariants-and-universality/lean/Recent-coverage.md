@@ -70,3 +70,30 @@ Run `bash replay.sh measure` to check these additional numbered results with the
 | 12.1.2 | [PrintedInformationInterval](measure/PrintedInformationInterval.lean) |
 | 12.1.3 | [PrintedSharpFiniteRisks](measure/PrintedSharpFiniteRisks.lean) |
 | 12.2.1 | [PrintedIntrinsicMetricClassification](measure/PrintedIntrinsicMetricClassification.lean) |
+
+## Junction trees, transport, and eventual GCH
+
+Use `bash verified/replay.sh transport` with the same Lean and Mathlib pins. This checks the named sources from a fresh project output directory; it does not certify a hosted submission.
+
+| Book result | Endpoint source |
+| --- | --- |
+| 7.2.1 | [SharpRepairParametricBorelAccount](verified/SharpRepairParametricBorelAccount.lean) + [SharpRepairPhysicalAccount](verified/SharpRepairPhysicalAccount.lean) |
+| 7.2.2 | [SharpRepairMovingWitness](verified/SharpRepairMovingWitness.lean) |
+| 7.2.3 | [SharpRepairOneControl](verified/SharpRepairOneControl.lean) |
+| 11.10.1 | [PrintedFiniteJunctionDefect](verified/PrintedFiniteJunctionDefect.lean) |
+| 13.5.1 | [PrintedJunctionQuotaEntropy](verified/PrintedJunctionQuotaEntropy.lean) |
+| 13.5.2 | [EntropyEnvelope](verified/EntropyEnvelope.lean) |
+| 13.5.3 | [JaffeInvariantEntropyFinal](verified/JaffeInvariantEntropyFinal.lean) |
+| 14.1.1 | [SharpRepairBound](verified/SharpRepairBound.lean) |
+| 14.1.2 | [PrintedForbiddenEquivalenceExcision](verified/PrintedForbiddenEquivalenceExcision.lean) |
+| 14.2.1 | [SimultaneousLocalTransfer](verified/SimultaneousLocalTransfer.lean) |
+| 14.2.2 | [InvertibleDiffuseSampler](verified/InvertibleDiffuseSampler.lean) |
+| 14.2.3 | [PrintedLocalSpatialCharts](verified/PrintedLocalSpatialCharts.lean) |
+| 14.3.1 | [SlotsExact](verified/SlotsExact.lean) |
+| 14.3.2 | [SharpRepairFrontierSharpScope](verified/SharpRepairFrontierSharpScope.lean) |
+| 14.4.2 | [ComputedObstruction](verified/ComputedObstruction.lean) |
+| 14.6.1 | [AnalyticDiffuseCase](verified/AnalyticDiffuseCase.lean) |
+| 14.6.2 | [OddOrbitFullGroup](verified/OddOrbitFullGroup.lean) |
+| 14.6.4 | [PrintedLocalCrossingMass](verified/PrintedLocalCrossingMass.lean) |
+| 14.6.5 | [PrintedLocallyFiniteModels](verified/PrintedLocallyFiniteModels.lean) |
+| 17.3.7 | [PackedEventualGCH](verified/PackedEventualGCH.lean) |
