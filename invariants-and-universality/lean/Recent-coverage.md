@@ -283,3 +283,12 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-open-j
 | 9.10.2 | [IUPrintedIdealNormDichotomy9102](verified/post-halfway/IUPrintedIdealNormDichotomy9102.lean) | All five arms of the norm dichotomy for the actual analytic P-ideal joining setup, at the printed law and finite p scopes. |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-invariants`.
+
+## Small forcing and finite-flip selection
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 17.7.1 | [IUPrintedSmallForcing1771](verified/post-halfway/IUPrintedSmallForcing1771.lean) | Ordinary universal host number is preserved under the exact printed small-forcing and ground-cardinal arithmetic hypotheses. |
+| 9.5.1 | [IUHyperfiniteFlipsExact951Stock](verified/post-halfway/IUHyperfiniteFlipsExact951Stock.lean) | Every Borel field of positive fair-coin sections over a hyperfinite equivalence relation has a total Borel selector modulo finite flips. |
+
+Replay from the Lean directory with `bash verified/replay.sh post-halfway-small-forcing` and `bash verified/replay.sh post-halfway-invariants`, respectively.
