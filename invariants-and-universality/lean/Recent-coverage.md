@@ -264,3 +264,11 @@ These sources use the existing pinned Lean toolchain. The manuscript is unchange
 | 18.3.1 | [CountableJunctionCanonicalExports-995b6c0f78](verified/halfway/CountableJunctionCanonicalExports-995b6c0f78.lean) |
 
 Replay groups with the existing verified/replay.sh script: halfway-axis, halfway-matching, halfway-placement, halfway-stabilizers, halfway-forest-bounds, halfway-compact-products, halfway-marked-freeze, halfway-smooth, halfway-graphs, halfway-ranks, halfway-graphs-marginals, halfway-relative-measure, halfway-pure-band, halfway-measure-geometry, halfway-graph-alternatives, halfway-prior-cost, halfway-tensor, halfway-host, halfway-fieldcuts, halfway-menu, halfway-junction.
+
+## Open joining follow-up
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 10.4.2 | [IUPrintedOpenJoining1042](verified/post-halfway/IUPrintedOpenJoining1042.lean) | Open-section feasibility and Borel-law uniformization for the fixed family of simultaneously translation-invariant Haar self-couplings. |
+
+Replay from the Lean directory with `bash verified/replay.sh post-halfway-open-joining`.
