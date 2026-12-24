@@ -340,3 +340,12 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-measur
 | 15.11.3 | [IUPrintedGroupActiveMiddle15113](verified/post-halfway/IUPrintedGroupActiveMiddle15113.lean) | The exponent-p class-three group transfer for prime p>3, with the literal middle rank and exact two internal versus one external case. |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-active-middle`.
+
+## Joint-class coloring and placement
+
+| Printed claim | Lean modules | Scope |
+| --- | --- | --- |
+| 18.7.1 | [IUEndJointArrowPlain1871](verified/post-halfway/IUEndJointArrowPlain1871.lean), [IUEndJointArrowNativeEquivalence1871](verified/post-halfway/IUEndJointArrowNativeEquivalence1871.lean), [IUEndJointArrowBank1871](verified/post-halfway/IUEndJointArrowBank1871.lean) | Original all-family Borel coloring versus actual interval-arrow and exact placement; both fixed-solution and one coherent prechosen physical translation-bank equivalences. |
+| 18.7.2 | [IUEndJointColorPrinted1872](verified/post-halfway/IUEndJointColorPrinted1872.lean) | Exactly sharp r(d,b)-color bound on the proper J_b copy in a joint class, with standard Borel targets and the original four fixed-answer contracts. |
+
+Replay from the Lean directory with `bash verified/replay.sh post-halfway-joint-class`.
