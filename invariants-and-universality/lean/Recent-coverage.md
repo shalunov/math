@@ -330,3 +330,13 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-degree
 | 9.7.1 | [IUPrintedCompactChoice9697Fused](verified/post-halfway/IUPrintedCompactChoice9697Fused.lean) | Strict and randomized invariant choice via exact intersection-number thresholds and the full raw-code complexity classification. |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-measure-entropy` and `bash verified/replay.sh post-halfway-compact-choice`.
+
+## Active-middle universality
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 15.9.1 | [IUPrintedCentralDeletionExtension1591](verified/post-halfway/IUPrintedCentralDeletionExtension1591.lean) | The exact central deletion extension universality number, unrestricted-host lower bound and both Borel/Kunen equivalences, with ordinary abstract embeddings. |
+| 15.11.1 | [IUPrintedActiveMiddleUniversalityExactStock](verified/post-halfway/IUPrintedActiveMiddleUniversalityExactStock.lean) | The actual finite-active-middle host numbers for associative and Lie algebras, both internal rank-one and unrestricted class-three targets and arbitrary-host lower bounds. |
+| 15.11.3 | [IUPrintedGroupActiveMiddle15113](verified/post-halfway/IUPrintedGroupActiveMiddle15113.lean) | The exponent-p class-three group transfer for prime p>3, with the literal middle rank and exact two internal versus one external case. |
+
+Replay from the Lean directory with `bash verified/replay.sh post-halfway-active-middle`.
