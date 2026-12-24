@@ -238,7 +238,9 @@ These sources use the existing pinned Lean toolchain. The manuscript is unchange
 | 9.4.10 | [BookLookup](marked/BookLookup.lean) | A single jointly Borel anchored classifier on the entire pullback incidence, from separate smoothness on each full fiber. |
 | 9.4.11 | [UniversalSmoothFiberEnvelope-3e40bc87c0](verified/halfway/UniversalSmoothFiberEnvelope-3e40bc87c0.lean) |
 | 9.4.12 | [SameGraphEnvelope-39ef71e810](verified/halfway/SameGraphEnvelope-39ef71e810.lean) |
+| 9.4.13 | [BookLookup](marked/BookLookup.lean), [BookEThree](marked/BookEThree.lean) | The countable-factor anchored lookup, its hyperfinite specialization, and the concrete E₃ case. |
 | 9.4.14 | [AllFriedmanStanleyRanks-bcc4b2d7e3](verified/halfway/AllFriedmanStanleyRanks-bcc4b2d7e3.lean) |
+| 9.4.15 | [EPiSmooth](marked/EPiSmooth.lean) | The anchored lookup theorem for EΠ. |
 | 10.3.1 | [PrintedIndependentObservations-ea2489dbed](verified/halfway/PrintedIndependentObservations-ea2489dbed.lean) |
 | 10.3.2 | [PrintedBothMarginalGraphDistance-328d65cd3d](verified/halfway/PrintedBothMarginalGraphDistance-328d65cd3d.lean) |
 | 10.3.3 | [PrintedEveryFiniteBudget-49e90deec5](verified/halfway/PrintedEveryFiniteBudget-49e90deec5.lean) |
