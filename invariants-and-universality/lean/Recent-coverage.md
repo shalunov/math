@@ -272,3 +272,14 @@ Replay groups with the existing verified/replay.sh script: halfway-axis, halfway
 | 10.4.2 | [IUPrintedOpenJoining1042](verified/post-halfway/IUPrintedOpenJoining1042.lean) | Open-section feasibility and Borel-law uniformization for the fixed family of simultaneously translation-invariant Haar self-couplings. |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-open-joining`.
+
+## Post-halfway invariants
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 2.1.2 | [IUPrintedRowTwoFieldObstruction212](verified/post-halfway/IUPrintedRowTwoFieldObstruction212.lean) | Actual countable product of finite flips, with both invariant Borel choice obstructions under the prescribed conull and comeager conditions. |
+| 8.6.4 | [IUPrintedGenericRelativeRandomness864](verified/post-halfway/IUPrintedGenericRelativeRandomness864.lean) | Actual relative randomness and genericity on an invariant Borel domain, with the specified translated fair and residual laws, in ZFC. |
+| 8.7.1 | [IUPrintedFiniteSupport871](verified/post-halfway/IUPrintedFiniteSupport871.lean) | Under ordinary AD, dependence on an initial finite segment of the actual Turing degrees for the prescribed arbitrary countable-class quotient; fair product almost everywhere. |
+| 9.10.2 | [IUPrintedIdealNormDichotomy9102](verified/post-halfway/IUPrintedIdealNormDichotomy9102.lean) | All five arms of the norm dichotomy for the actual analytic P-ideal joining setup, at the printed law and finite p scopes. |
+
+Replay from the Lean directory with `bash verified/replay.sh post-halfway-invariants`.
