@@ -337,6 +337,7 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-measur
 | --- | --- | --- |
 | 15.9.1 | [IUPrintedCentralDeletionExtension1591](verified/post-halfway/IUPrintedCentralDeletionExtension1591.lean) | The exact central deletion extension universality number, unrestricted-host lower bound and both Borel/Kunen equivalences, with ordinary abstract embeddings. |
 | 15.11.1 | [IUPrintedActiveMiddleUniversalityExactStock](verified/post-halfway/IUPrintedActiveMiddleUniversalityExactStock.lean) | The actual finite-active-middle host numbers for associative and Lie algebras, both internal rank-one and unrestricted class-three targets and arbitrary-host lower bounds. |
+| 15.11.2 | [IUPrintedActiveMiddleCoreExactStock](verified/post-halfway/IUPrintedActiveMiddleCoreExactStock.lean) | The active-middle core for the associative and Lie cases: the splitting and finite quotient for the induced operations, the bound on the dimension of the cube, and the central-term freedom. |
 | 15.11.3 | [IUPrintedGroupActiveMiddle15113](verified/post-halfway/IUPrintedGroupActiveMiddle15113.lean) | The exponent-p class-three group transfer for prime p>3, with the literal middle rank and exact two internal versus one external case. |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-active-middle`.
