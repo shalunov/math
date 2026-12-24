@@ -349,3 +349,11 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-active
 | 18.7.2 | [IUEndJointColorPrinted1872](verified/post-halfway/IUEndJointColorPrinted1872.lean) | Exactly sharp r(d,b)-color bound on the proper J_b copy in a joint class, with standard Borel targets and the original four fixed-answer contracts. |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-joint-class`.
+
+## Finite-marginal determination
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 8.6.1 | [IUPrintedFiniteMarginals861Exact](verified/post-halfway/IUPrintedFiniteMarginals861Exact.lean) | Under the stated determinacy and marginal-representation hypotheses, the actual countable product induces an ultrafilter on sequences of Turing degrees, with the prescribed ordered finite initial marginals; any ultrafilter with those marginals is equal to it. |
+
+See [the strict replay instructions](verified/post-halfway/FiniteMarginals861-replay.md).
