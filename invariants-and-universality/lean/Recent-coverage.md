@@ -301,3 +301,20 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-small-
 | 10.4.1 | [IUPrintedCoherentSchedules1041](verified/post-halfway/IUPrintedCoherentSchedules1041.lean) | Coherent schedules for invariant Borel narrow coupling laws with the stated fixed marginals, including all countable events on one law. |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-ideal-choice` and `bash verified/replay.sh post-halfway-coherent-schedules`, respectively.
+
+## Degree laws and previously checked results
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 8.1.1 | [IUPrintedDegreeLaws855Fused](verified/post-halfway/IUPrintedDegreeLaws855Fused.lean) | Cone dichotomy with the exact mutually exclusive cone branches, Martin image equality and strict Rudin–Keisler/Borel probability representation. |
+| 8.3.1 | [IUPrintedDegreeLaws855Fused](verified/post-halfway/IUPrintedDegreeLaws855Fused.lean) | Finite-slice control and exclusive single-degree dichotomy, with ordinary AD explicitly bound. |
+| 8.5.3 | [IUPrintedDegreeLaws855Fused](verified/post-halfway/IUPrintedDegreeLaws855Fused.lean) | Translation to the exact translated Lebesgue law and both equivalent arbitrary-degree-map obstruction formulations. |
+| 8.5.4 | [IUPrintedDegreeLaws855Fused](verified/post-halfway/IUPrintedDegreeLaws855Fused.lean) | Diffuse Borel probability for the literal associated ideal and actual random quotient via an order isomorphism. |
+| 8.5.5 | [IUPrintedDegreeLaws855Fused](verified/post-halfway/IUPrintedDegreeLaws855Fused.lean) | No common nonprincipal predecessor with Martin's measure or with an arbitrary Borel-induced law on the actual degree set. |
+| 10.6.1 | [IUIntermediateAttainment1061Stock](verified/post-halfway/IUIntermediateAttainment1061Stock.lean) | Exact equivalence between equality for all marginals, simultaneous attainment, and pointwise observable compatibility plus positive matching. Both measurable and universally measurable relation cases. |
+| 10.6.2 | [IUCompleteComponents1062Stock](verified/post-halfway/IUCompleteComponents1062Stock.lean) | For arbitrary analytic bipartite relations, the all-marginals attained coupling/compatible Borel-pair identity iff the exact three-edge completion rule holds. |
+| 10.A.1 | [IUPrintedPredictionChange10A1Stock](verified/post-halfway/IUPrintedPredictionChange10A1Stock.lean) | Square-summable changes in actual finite-digit conditional predictions under the same label-recovery property and a countable Borel equivalence. |
+| 10.A.2 | [IUSpectralStraightening10A2Stock](verified/post-halfway/IUSpectralStraightening10A2Stock.lean) | For a finite symmetric probability-preserving family with actual scalar spectral gap, almost-sure edgewise ℓ² increments imply deterministic ℓ² straightening. |
+| 10.A.3 | [IUPrintedDyadicHaarSpectralGap10A3Fused](verified/post-halfway/IUPrintedDyadicHaarSpectralGap10A3Fused.lean) | Actual dyadic Haar spectral gap for simultaneous coordinate translations and signed integral shears, with the nonzero mod-two marker and optional transitive finite prefix. |
+
+Replay from the Lean directory with `bash verified/replay.sh post-halfway-degree-laws` and `bash verified/replay.sh post-halfway-named-history`.
