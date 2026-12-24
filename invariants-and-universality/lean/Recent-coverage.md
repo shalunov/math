@@ -193,3 +193,74 @@ These two additional numbered results have been independently checked at their p
 
 From the Lean directory, run `bash verified/replay.sh synthesis` or `bash verified/replay.sh rectangles`. Each lane ends with an import-only axiom check. Shared sources serve as dependencies; these coverage rows count only the two named results.
 
+## Independently checked halfway batch
+
+These sources use the existing pinned Lean toolchain. The manuscript is unchanged.
+
+| Book result | Exact source endpoints |
+| --- | --- |
+| 4.5.1 | [IUPrintedTheorem451Stock-6989bb553e](verified/halfway/IUPrintedTheorem451Stock-6989bb553e.lean) |
+| 4.5.2 | [IUPrintedTheorem452Stock-2cfe958f4e](verified/halfway/IUPrintedTheorem452Stock-2cfe958f4e.lean) |
+| 4.6.1 | [IUPrintedForestCanonization461Stock-76a3151935](verified/halfway/IUPrintedForestCanonization461Stock-76a3151935.lean) |
+| 4.7.2 | [IUFsigmaClosedNullPrinted472-be7754b7da](verified/halfway/IUFsigmaClosedNullPrinted472-be7754b7da.lean) |
+| 18.4.1 | [IUEndNumberPrintedOccurrences-67853a9380](verified/halfway/IUEndNumberPrintedOccurrences-67853a9380.lean) |
+| 18.4.2 | [IUEndBoundingPrinted-1213705ea9](verified/halfway/IUEndBoundingPrinted-1213705ea9.lean), [IUPrintedTFBounding-a53b25864c](verified/halfway/IUPrintedTFBounding-a53b25864c.lean) |
+| 18.4.3 | [IUEndUnequalAxesAndCountableTests-11860ae7df](verified/halfway/IUEndUnequalAxesAndCountableTests-11860ae7df.lean) |
+| 18.4.4 | [IUEndCompactPrinted1844-e4be9636ad](verified/halfway/IUEndCompactPrinted1844-e4be9636ad.lean) |
+
+Replay groups with the existing verified/replay.sh script: halfway-colors, halfway-forest, halfway-rectangles, halfway-counts, halfway-table, halfway-compact.
+
+## Independently checked halfway batch
+
+These sources use the existing pinned Lean toolchain. The manuscript is unchanged.
+
+| Book result | Exact source endpoints |
+| --- | --- |
+| 1.3.1 | [IUPrintedTheorem131Stock-9ea10a2631](verified/halfway/IUPrintedTheorem131Stock-9ea10a2631.lean) |
+| 4.1.1 | [IUPrintedTheorem411Stock](verified/synthesis-rectangles/IUPrintedTheorem411Stock.lean) |
+| 4.3.1 | [IUHeadlineFiberCanonizationClosedStock](verified/synthesis-rectangles/IUHeadlineFiberCanonizationClosedStock.lean) |
+| 4.3.2 | [IUChapter4ClosedOrdinalCorollariesStock-93ecd2612b](verified/halfway/IUChapter4ClosedOrdinalCorollariesStock-93ecd2612b.lean) |
+| 4.3.3 | [IUChapter4ClosedOrdinalCorollariesStock-93ecd2612b](verified/halfway/IUChapter4ClosedOrdinalCorollariesStock-93ecd2612b.lean) |
+| 4.4.1 | [IUChapter4ClosedMeagerSpectrumStock-51238bf738](verified/halfway/IUChapter4ClosedMeagerSpectrumStock-51238bf738.lean) |
+| 4.4.2 | [IUChapter4ClosedOrdinalCorollariesStock-93ecd2612b](verified/halfway/IUChapter4ClosedOrdinalCorollariesStock-93ecd2612b.lean) |
+| 4.1.2 | [IUPrintedSingleMatchingDedupStock-6965f8048e](verified/halfway/IUPrintedSingleMatchingDedupStock-6965f8048e.lean), [IUPrintedPairedRawMatchingExactStock-0df2cee7dc](verified/halfway/IUPrintedPairedRawMatchingExactStock-0df2cee7dc.lean), [IUPrintedIndependentBorelDispatch-a0283806b3](verified/halfway/IUPrintedIndependentBorelDispatch-a0283806b3.lean), [IUPrintedIndependentDenseGdeltaStock-483cb06cf9](verified/halfway/IUPrintedIndependentDenseGdeltaStock-483cb06cf9.lean) |
+| 4.2.1 | [PrintedAnchoredPlacementLiteralSource-af64b12f6c](verified/halfway/PrintedAnchoredPlacementLiteralSource-af64b12f6c.lean) |
+| 4.4.3 | [IUCategoryNamedStabilizerQuotientStock-9398a84f23](verified/halfway/IUCategoryNamedStabilizerQuotientStock-9398a84f23.lean), [IUPrintedStabilizerJumpStock-bdc1e582cc](verified/halfway/IUPrintedStabilizerJumpStock-bdc1e582cc.lean) |
+| 4.4.4 | [IUPrintedOrbitObstructionStock-f0ab25fc5d](verified/halfway/IUPrintedOrbitObstructionStock-f0ab25fc5d.lean) |
+| 4.5.6 | [IUPrintedPlacingLevelsStock-72a33ea9a5](verified/halfway/IUPrintedPlacingLevelsStock-72a33ea9a5.lean) |
+| 4.6.7 | [IUPrintedCompactRectangleCriterionStock-25a0beabd5](verified/halfway/IUPrintedCompactRectangleCriterionStock-25a0beabd5.lean) |
+| 4.6.4 | [IUPrintedTFBounding-a53b25864c](verified/halfway/IUPrintedTFBounding-a53b25864c.lean) |
+| 4.6.5 | [IUPrintedFreeCoordinateProductStock-d911244fbc](verified/halfway/IUPrintedFreeCoordinateProductStock-d911244fbc.lean) |
+| 4.6.6 | [IUPrintedCompactProductFusionStock-cc339ba7de](verified/halfway/IUPrintedCompactProductFusionStock-cc339ba7de.lean) |
+| 9.4.5 | [IUMarkedFreezeTheorem945Stock-1e7c87a18c](verified/halfway/IUMarkedFreezeTheorem945Stock-1e7c87a18c.lean) |
+| 9.4.7 | [IUMarkedFreezeTheorem947Stock-c4f8d582cc](verified/halfway/IUMarkedFreezeTheorem947Stock-c4f8d582cc.lean), [IUMarkedFreezeTheorem947SpectrumStock-bc9600c3ee](verified/halfway/IUMarkedFreezeTheorem947SpectrumStock-bc9600c3ee.lean) |
+| 9.4.8 | [IUMarkedFreezeTheorem948Stock-57db3563dd](verified/halfway/IUMarkedFreezeTheorem948Stock-57db3563dd.lean) |
+| 9.4.11 | [UniversalSmoothFiberEnvelope-3e40bc87c0](verified/halfway/UniversalSmoothFiberEnvelope-3e40bc87c0.lean) |
+| 9.4.12 | [SameGraphEnvelope-39ef71e810](verified/halfway/SameGraphEnvelope-39ef71e810.lean) |
+| 9.4.14 | [AllFriedmanStanleyRanks-bcc4b2d7e3](verified/halfway/AllFriedmanStanleyRanks-bcc4b2d7e3.lean) |
+| 10.3.1 | [PrintedIndependentObservations-ea2489dbed](verified/halfway/PrintedIndependentObservations-ea2489dbed.lean) |
+| 10.3.2 | [PrintedBothMarginalGraphDistance-328d65cd3d](verified/halfway/PrintedBothMarginalGraphDistance-328d65cd3d.lean) |
+| 10.3.3 | [PrintedEveryFiniteBudget-49e90deec5](verified/halfway/PrintedEveryFiniteBudget-49e90deec5.lean) |
+| 11.4.2 | [PrintedComparison1142-a74333b86d](verified/halfway/PrintedComparison1142-a74333b86d.lean) |
+| 11.4.4 | [PrintedStandardObservations1144-3cfe967f00](verified/halfway/PrintedStandardObservations1144-3cfe967f00.lean) |
+| 11.4.5 | [PrintedIndependentComplements1145-cc16764c65](verified/halfway/PrintedIndependentComplements1145-cc16764c65.lean) |
+| 11.7.3 | [PrintedUniversalPureBand1173-8b759a20f2](verified/halfway/PrintedUniversalPureBand1173-8b759a20f2.lean), [PrintedPureBandGlobalLiftBridge1173-1b11332a04](verified/halfway/PrintedPureBandGlobalLiftBridge1173-1b11332a04.lean) |
+| 11.9.1 | [PrintedCompactRadonKernel-d6badc640b](verified/halfway/PrintedCompactRadonKernel-d6badc640b.lean) |
+| 11.9.2 | [PrintedSignedAtomTransport-879f97e16e](verified/halfway/PrintedSignedAtomTransport-879f97e16e.lean) |
+| 11.9.3 | [PrintedSignedAtomCompactSingleValuedChart-bcfae1eb0f](verified/halfway/PrintedSignedAtomCompactSingleValuedChart-bcfae1eb0f.lean) |
+| 11.9.4 | [PrintedDalesPlebanekCompactDual-a4ce91a175](verified/halfway/PrintedDalesPlebanekCompactDual-a4ce91a175.lean) |
+| 11.9.5 | [PrintedPositiveCompactCoinTail-66c5022ff4](verified/halfway/PrintedPositiveCompactCoinTail-66c5022ff4.lean) |
+| 11.9.6 | [PrintedCorsonBanachEmbeddingExclusion-c1107775d1](verified/halfway/PrintedCorsonBanachEmbeddingExclusion-c1107775d1.lean) |
+| 11.9.7 | [PrintedAvilesUnitCubeBanachLattice-aedcd8d736](verified/halfway/PrintedAvilesUnitCubeBanachLattice-aedcd8d736.lean) |
+| 11.11.1 | [PrintedGraphAlternativesLiteral-2b73004c29](verified/halfway/PrintedGraphAlternativesLiteral-2b73004c29.lean) |
+| 12.4.2 | [PrintedCostChoosingOnesPrior-cb8f47609b](verified/halfway/PrintedCostChoosingOnesPrior-cb8f47609b.lean) |
+| 12.4.5 | [PrintedSingularPriors-b55e549c82](verified/halfway/PrintedSingularPriors-b55e549c82.lean) |
+| 12.4.7 | [PrintedAllAndDistributedRankRates-f93cb905ce](verified/halfway/PrintedAllAndDistributedRankRates-f93cb905ce.lean), [PrintedSlowRankStability-7fb7c806a8](verified/halfway/PrintedSlowRankStability-7fb7c806a8.lean) |
+| 16.2.1 | [IUPrintedBorelTensorEquivalenceStock-a89396c30e](verified/halfway/IUPrintedBorelTensorEquivalenceStock-a89396c30e.lean), [IUPrintedBorelTensorAlternateWrapStock-186fb78f39](verified/halfway/IUPrintedBorelTensorAlternateWrapStock-186fb78f39.lean), [IUPrintedBorelTensorFamilyWrapStock-93c9caadda](verified/halfway/IUPrintedBorelTensorFamilyWrapStock-93c9caadda.lean) |
+| 16.2.8 | [IUPrintedBorelHostGroupVarietyStock-bab6ee6df2](verified/halfway/IUPrintedBorelHostGroupVarietyStock-bab6ee6df2.lean) |
+| 16.2.9 | [IUPrintedFieldcutFinalExactStock-1bb5cc90db](verified/halfway/IUPrintedFieldcutFinalExactStock-1bb5cc90db.lean) |
+| 18.1.1 | [IUEndExactFullBiconditional-f8601c933b](verified/halfway/IUEndExactFullBiconditional-f8601c933b.lean) |
+| 18.2.1 | [IUEndMenuPrintedCorollary](verified/synthesis-rectangles/IUEndMenuPrintedCorollary.lean) |
+| 18.3.1 | [CountableJunctionCanonicalExports-995b6c0f78](verified/halfway/CountableJunctionCanonicalExports-995b6c0f78.lean) |
+
+Replay groups with the existing verified/replay.sh script: halfway-axis, halfway-matching, halfway-placement, halfway-stabilizers, halfway-forest-bounds, halfway-compact-products, halfway-marked-freeze, halfway-smooth, halfway-graphs, halfway-ranks, halfway-graphs-marginals, halfway-relative-measure, halfway-pure-band, halfway-measure-geometry, halfway-graph-alternatives, halfway-prior-cost, halfway-tensor, halfway-host, halfway-fieldcuts, halfway-menu, halfway-junction.

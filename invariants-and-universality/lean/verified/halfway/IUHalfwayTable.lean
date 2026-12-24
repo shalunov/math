@@ -1,0 +1,5 @@
+import IUEndUnequalAxesAndCountableTests
+#print axioms InvariantsUniversality.Chapter18.endTable_testing_size_iff
+#print axioms InvariantsUniversality.Chapter18.endTable_small_rule_system_collapses
+#print axioms InvariantsUniversality.Chapter18.printed_endTable_collapse_iff_small
+#print axioms InvariantsUniversality.Chapter18.printed_unequal_axes_and_countable_tests_18_4_3

@@ -1,0 +1,2 @@
+import IUPrintedForestCanonization461Stock
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.printed_forest_canonization_4_6_1

@@ -1,0 +1,8 @@
+import IUPrintedTheorem451Stock
+import IUPrintedTheorem452Stock
+#print axioms InvariantsUniversality.Chapter4.Interval.printed_theorem_4_5_1
+#print axioms InvariantsUniversality.Chapter4.Interval.printed_pair_test_4_5_2
+#print axioms InvariantsUniversality.Chapter4.Interval.printed_pair_test_binary_4_5_2
+#print axioms InvariantsUniversality.Chapter4.Interval.printed_finite_pair_test_count
+#print axioms InvariantsUniversality.Chapter4.Interval.printed_finite_pair_test_normalization
+#print axioms InvariantsUniversality.Chapter4.Interval.printed_finite_pair_test_only_normalized

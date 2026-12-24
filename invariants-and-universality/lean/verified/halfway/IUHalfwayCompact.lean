@@ -1,0 +1,4 @@
+import IUEndCompactPrinted1844
+#print axioms InvariantsUniversality.Chapter18.printed_endCompact_arbitrary_bank_upper
+#print axioms InvariantsUniversality.Chapter18.printed_endCompact_one_complete_bank
+#print axioms InvariantsUniversality.Chapter18.printed_compact_families_unconditional_bounds_18_4_4
