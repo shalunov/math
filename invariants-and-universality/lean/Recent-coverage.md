@@ -184,11 +184,12 @@ Run `bash verified/replay.sh algebra-followup` to rebuild this lane from source 
 
 ## Joint test families and splitting rectangles
 
-This additional numbered result has been independently checked at their printed scope under Lean 4.35.0. The manuscript is unchanged.
+These two additional numbered results have been independently checked at their printed scope under Lean 4.35.0. The manuscript is unchanged.
 
 | Book result | Endpoint source | Exact scope |
 | --- | --- | --- |
+| 18.2.2 | [A single family of tests](verified/synthesis-rectangles/IUEndUniversalPrintedCorollary.lean) | One canonical bank for every observation subset and target, exact simultaneous quota thresholds under one physical law, and the critical-jump converse. |
 | 4.7.1 | [Splitting self-rectangles](verified/synthesis-rectangles/IUPrintedEgglestonSplittingSelfRectangleStock.lean) | Both the category and Haar-measure statements, including the full ordered off-diagonal rectangle. |
 
-From the Lean directory, run `bash verified/replay.sh synthesis` or `bash verified/replay.sh rectangles`. Each lane ends with an import-only axiom check. Shared sources serve as dependencies; these coverage row counts only the named result.
+From the Lean directory, run `bash verified/replay.sh synthesis` or `bash verified/replay.sh rectangles`. Each lane ends with an import-only axiom check. Shared sources serve as dependencies; these coverage rows count only the two named results.
 

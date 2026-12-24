@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 root="$PWD"
-case "${1:-}" in transport|universality|measure-followup|algebra-followup|rectangles) lane="$1";; *) echo "Usage: bash verified/replay.sh transport|universality|measure-followup|algebra-followup|rectangles" >&2; exit 2;; esac
+case "${1:-}" in transport|universality|measure-followup|algebra-followup|synthesis|rectangles) lane="$1";; *) echo "Usage: bash verified/replay.sh transport|universality|measure-followup|algebra-followup|synthesis|rectangles" >&2; exit 2;; esac
 order="$root/verified/$lane-order.tsv"
 test -f "$order"
 lean --version | grep -F 'version 4.35.0,'

@@ -1,0 +1,3 @@
+import IUEndUniversalPrintedCorollary
+#print axioms InvariantsUniversality.Chapter18.printed_endUniversal_single_family
+#print axioms InvariantsUniversality.Chapter18.printed_endUniversal_critical_converse
