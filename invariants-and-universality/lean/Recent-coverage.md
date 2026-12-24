@@ -235,6 +235,7 @@ These sources use the existing pinned Lean toolchain. The manuscript is unchange
 | 9.4.5 | [IUMarkedFreezeTheorem945Stock-1e7c87a18c](verified/halfway/IUMarkedFreezeTheorem945Stock-1e7c87a18c.lean) |
 | 9.4.7 | [IUMarkedFreezeTheorem947Stock-c4f8d582cc](verified/halfway/IUMarkedFreezeTheorem947Stock-c4f8d582cc.lean), [IUMarkedFreezeTheorem947SpectrumStock-bc9600c3ee](verified/halfway/IUMarkedFreezeTheorem947SpectrumStock-bc9600c3ee.lean) |
 | 9.4.8 | [IUMarkedFreezeTheorem948Stock-57db3563dd](verified/halfway/IUMarkedFreezeTheorem948Stock-57db3563dd.lean) |
+| 9.4.10 | [BookLookup](marked/BookLookup.lean) | A single jointly Borel anchored classifier on the entire pullback incidence, from separate smoothness on each full fiber. |
 | 9.4.11 | [UniversalSmoothFiberEnvelope-3e40bc87c0](verified/halfway/UniversalSmoothFiberEnvelope-3e40bc87c0.lean) |
 | 9.4.12 | [SameGraphEnvelope-39ef71e810](verified/halfway/SameGraphEnvelope-39ef71e810.lean) |
 | 9.4.14 | [AllFriedmanStanleyRanks-bcc4b2d7e3](verified/halfway/AllFriedmanStanleyRanks-bcc4b2d7e3.lean) |
