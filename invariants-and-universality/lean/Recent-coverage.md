@@ -318,3 +318,15 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-ideal-
 | 10.A.3 | [IUPrintedDyadicHaarSpectralGap10A3Fused](verified/post-halfway/IUPrintedDyadicHaarSpectralGap10A3Fused.lean) | Actual dyadic Haar spectral gap for simultaneous coordinate translations and signed integral shears, with the nonzero mod-two marker and optional transitive finite prefix. |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-degree-laws` and `bash verified/replay.sh post-halfway-named-history`.
+
+## Signed measures, entropy and compact choice
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 11.8.4 | [PrintedSingularMassBoundary1184](verified/post-halfway/PrintedSingularMassBoundary1184.lean) | Signed dual singular mass equality along any nonempty weak-star compact convex body and its exact attainment boundary; equivalence of principal controls and of the generated bands under control. |
+| 11.8.5 | [PrintedBanachLatticePrincipalBands1185](verified/post-halfway/PrintedBanachLatticePrincipalBands1185.lean) | Weak-star closure of every actual principal dual band iff the predual norm is order-continuous, using the full directed-net notion. |
+| 16.5.1 | [IUPrintedEntropyExactStock](verified/post-halfway/IUPrintedEntropyExactStock.lean) | The exact entropy of a measurable set system: word-covering rate, attained convex minimum, the countable and full variational values, reciprocal certificate, uniqueness at finite value, and finite-cover criterion. |
+| 9.6.1 | [IUPrintedCompactChoice9697Fused](verified/post-halfway/IUPrintedCompactChoice9697Fused.lean) | Compact incompatibility, actual continuous obstruction, and the complete fixed-hyperfinite positive code class. |
+| 9.7.1 | [IUPrintedCompactChoice9697Fused](verified/post-halfway/IUPrintedCompactChoice9697Fused.lean) | Strict and randomized invariant choice via exact intersection-number thresholds and the full raw-code complexity classification. |
+
+Replay from the Lean directory with `bash verified/replay.sh post-halfway-measure-entropy` and `bash verified/replay.sh post-halfway-compact-choice`.
