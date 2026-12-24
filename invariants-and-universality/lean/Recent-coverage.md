@@ -292,3 +292,12 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-invari
 | 9.5.1 | [IUHyperfiniteFlipsExact951Stock](verified/post-halfway/IUHyperfiniteFlipsExact951Stock.lean) | Every Borel field of positive fair-coin sections over a hyperfinite equivalence relation has a total Borel selector modulo finite flips. |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-small-forcing` and `bash verified/replay.sh post-halfway-invariants`, respectively.
+
+## Ideal choice and coherent schedules
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 9.10.1 | [IUPrintedIdealChoice9101](verified/post-halfway/IUPrintedIdealChoice9101.lean) | Exact analytic P-ideal classification of EC, M and C by the finite-modulo case, and K by nowhere tallness. |
+| 10.4.1 | [IUPrintedCoherentSchedules1041](verified/post-halfway/IUPrintedCoherentSchedules1041.lean) | Coherent schedules for invariant Borel narrow coupling laws with the stated fixed marginals, including all countable events on one law. |
+
+Replay from the Lean directory with `bash verified/replay.sh post-halfway-ideal-choice` and `bash verified/replay.sh post-halfway-coherent-schedules`, respectively.
