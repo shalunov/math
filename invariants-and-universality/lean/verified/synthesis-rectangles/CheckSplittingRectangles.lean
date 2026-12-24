@@ -1,0 +1,2 @@
+import IUPrintedEgglestonSplittingSelfRectangleStock
+#print axioms InvariantsUniversality.Chapter4.Eggleston.printed_splitting_self_rectangles_4_7_1

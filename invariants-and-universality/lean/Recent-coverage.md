@@ -182,3 +182,13 @@ Run `bash verified/replay.sh algebra-followup` to rebuild this lane from source 
 | 17.12.1 | [DarjiMatheronCommonHostsExact](verified/followup/DarjiMatheronCommonHostsExact.lean) |
 | 17.12.2 | [DarjiMatheronAnalyticExact](verified/followup/DarjiMatheronAnalyticExact.lean) |
 
+## Joint test families and splitting rectangles
+
+This additional numbered result has been independently checked at their printed scope under Lean 4.35.0. The manuscript is unchanged.
+
+| Book result | Endpoint source | Exact scope |
+| --- | --- | --- |
+| 4.7.1 | [Splitting self-rectangles](verified/synthesis-rectangles/IUPrintedEgglestonSplittingSelfRectangleStock.lean) | Both the category and Haar-measure statements, including the full ordered off-diagonal rectangle. |
+
+From the Lean directory, run `bash verified/replay.sh synthesis` or `bash verified/replay.sh rectangles`. Each lane ends with an import-only axiom check. Shared sources serve as dependencies; these coverage row counts only the named result.
+
