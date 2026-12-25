@@ -1,0 +1,87 @@
+Fri Dec 25 21:40:39 UTC 2026
+$ lake env lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C .lake/packages/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C .lake/packages/mathlib status --porcelain
+exit 0
+$ sha256sum BinaryRange.lean Check.lean lean-toolchain lakefile.toml lake-manifest.json
+664fcca29a3f3534d45c9c6abd128db0063bcc8bfd4f16e7137d8ddbe82bec58  BinaryRange.lean
+862df3bf25765a9da375dda065be9d3b66dc6ced1faed8ffadf82983381ced2c  Check.lean
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+5e5fcc94fd7c30535f871f3f9ec2b6e017cacbb257323898e1e4f88adb0ceef1  lakefile.toml
+f52b2f8b6fee59279a97f7d838d727d930d77ae0cc2665eac3ee74a5ae30383c  lake-manifest.json
+exit 0
+$ wc -lc BinaryRange.lean Check.lean
+ 1425 62847 BinaryRange.lean
+   60  2368 Check.lean
+ 1485 65215 total
+exit 0
+Changed file (new) BinaryRange.lean
+git diff --no-index --check /dev/null BinaryRange.lean returned 1, no diagnostics
+Changed file (new) Check.lean
+git diff --no-index --check /dev/null Check.lean returned 1, no diagnostics
+Source scan passed
+$ lake env lean -t0 -o .lake/build/lib/lean/BinaryRange.olean BinaryRange.lean
+exit 0
+$ lake env lean -t0 -o .lake/build/lib/lean/Check.olean Check.lean
+BinaryRange.theorem1_3 (A : ℝ) :
+  0 < A →
+    ∃ C,
+      0 < C ∧
+        ∃ N,
+          ∀ (n : ℕ),
+            N ≤ n →
+              ∀ (k : ℤ),
+                |↑k| ≤ Real.exp (↑n / 2 * Real.log (↑n / 4) - C * ↑n / Real.log ↑n ^ A) →
+                  (∃ B, BinaryRange.Binary B ∧ Matrix.det B = k) ∧
+                    ∀ (i j : Fin n), ∃ U, BinaryRange.Binary U ∧ (Matrix.det U = 1 ∨ Matrix.det U = -1) ∧ U⁻¹ i j = k
+IntervalCheck.exact_statement (A : ℝ) :
+  0 < A →
+    ∃ C,
+      0 < C ∧
+        ∃ N,
+          ∀ (n : ℕ),
+            N ≤ n →
+              ∀ (k : ℤ),
+                |↑k| ≤ Real.exp (↑n / 2 * Real.log (↑n / 4) - C * ↑n / (Real.log ↑n).rpow A) →
+                  (∃ B, (∀ (i j : Fin n), B i j = 0 ∨ B i j = 1) ∧ B.det = k) ∧
+                    ∀ (i j : Fin n),
+                      ∃ U, (∀ (r s : Fin n), U r s = 0 ∨ U r s = 1) ∧ (U.det = 1 ∨ U.det = -1) ∧ U⁻¹ i j = k
+IntervalCheck.explicit_inverse (A : ℝ) :
+  0 < A →
+    ∃ C,
+      0 < C ∧
+        ∃ N,
+          ∀ (n : ℕ),
+            N ≤ n →
+              ∀ (k : ℤ),
+                |↑k| ≤ Real.exp (↑n / 2 * Real.log (↑n / 4) - C * ↑n / (Real.log ↑n).rpow A) →
+                  (∃ B, (∀ (i j : Fin n), B i j = 0 ∨ B i j = 1) ∧ B.det = k) ∧
+                    ∀ (i j : Fin n),
+                      ∃ U V,
+                        (∀ (r s : Fin n), U r s = 0 ∨ U r s = 1) ∧
+                          (U.det = 1 ∨ U.det = -1) ∧ U * V = 1 ∧ V * U = 1 ∧ V i j = k
+'BinaryRange.Had.paley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.eventual_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.eventual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.tensor_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.shifted_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.binary_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.binary_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.eliminate_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.output_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.theorem1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalCheck.exact_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalCheck.explicit_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lake env leanchecker -v BinaryRange Check
+replaying Check
+replaying BinaryRange
+exit 0
+All checks passed
+Fri Dec 25 21:41:07 UTC 2026

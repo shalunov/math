@@ -111,6 +111,14 @@ The proof gives an [exact test for every size](binary-determinants-and-positive-
 
 **Verification:** Lean 4.35.0, seven targets: all sizes and leading asymptotics. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000068.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000068&version=1)
 
+### Binary determinant intervals: every integer in a near-Hadamard range
+
+For every sufficiently large order, every signed integer in a range approaching the Hadamard bound on the logarithmic scale is realized as the determinant of a zero-one matrix. The same integer can be placed in any prescribed entry of the inverse of a separate unimodular zero-one matrix.
+
+[Lean proof](binary-determinants-and-positive-discrepancy/determinant-intervals/BinaryRange.lean#L1409) · [Theorem and verification](binary-determinants-and-positive-discrepancy/determinant-intervals/) · [Research note](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf).
+
+**Verification:** Theorem 1.3, both matrix witnesses, Lean 4.35.0 and independent stock-kernel replay. [![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555.svg)](binary-determinants-and-positive-discrepancy/determinant-intervals/records/kernel.log)
+
 ### At broadcast rate two, linear coding works; just above two, it can cost arbitrarily more
 
 A sender has one message for each receiver, and each receiver already knows some of the other messages. The sender broadcasts once, and everyone must recover their own message. If the broadcast needs at most two bits per bit of each message asymptotically, two scalar linear transmissions suffice over every field. But arbitrarily close above two, some problems require arbitrarily many linear transmissions, even when the encoder can choose any finite field and work on long blocks. [Four Lean theorems](index-coding-near-two/Solution.lean) verify both sides of this threshold.
@@ -217,8 +225,6 @@ See each note for its verification status and related work.
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
 
 [Cube-root approximation and learning of monotone submodular functions](submodular-cube-root/): from random examples alone, an efficient learner predicts the values of most sets within a factor proportional to the cube root of the number of items. A lower bound shows that the exponent cannot improve, up to logarithms. This closes the polynomial-exponent gap in a question of Balcan and Harvey about learning functions with diminishing returns.
-
-[Binary determinant intervals](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf): the same construction realizes every integer determinant in a range that approaches the Hadamard bound on a logarithmic scale. This part of the note is not included in the Lean verification.
 
 ## Reproduce
 

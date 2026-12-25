@@ -37,7 +37,7 @@ Here $d$ may be the first positive integer not dividing $n$ or the first not div
 
 [Solution.lean](Solution.lean) proves all seven statements independently of the Challenge module. The proof uses a Walsh block construction for the leading term. It does not need the finer estimates on attainable matrix orders in the note. [DiscrepancyVerifier.lean](DiscrepancyVerifier.lean) proves the finite certificate test; [DiscrepancyTables.lean](DiscrepancyTables.lean) applies it to the small cases. The kernel checks the witnesses directly, without relying on Python.
 
-The stronger error term, prescribed determinants and inverse entries, indecomposable regular hypergraphs, and the examples using the published exclusion of determinant 269 are results of the written note, **not** claims of this Lean package.
+The separate [binary determinant interval proof](determinant-intervals/) now checks Theorem 1.3: the exact interval of prescribed signed determinants and specified inverse entries. It is not part of the seven positive-discrepancy targets or their Palomar entry. The stronger denominator error term, indecomposable regular hypergraphs, and the examples using the published exclusion of determinant 269 remain outside these Lean checks.
 
 The note is AI-developed and has no personal byline. Stanislav Shalunov is responsible for the Lean formalization. [NOTICE](NOTICE) and [formalization.yaml](formalization.yaml) give the credits and AI-use disclosure.
 
