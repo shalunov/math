@@ -425,6 +425,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 13.3.1 | [Continuous tests](preserved-codex/1331/src/IU1331ContinuousTests.lean) | Five equivalent original conditions, with arbitrary compatible product metric, continuous test families and the separate signed dual-value identity. [Verification notes](preserved-codex/1331/README.md) |
 
+| 7.4.2 | [Sharp simultaneous optimization](preserved-codex/742/src/IUPrintedSharpCommonLaw742ArbitraryPresentations.lean) | Exact threshold and cut-vector obstruction for separate and shared observations, including both source and copy transport to arbitrary Borel-bireducible presentations. [Verification notes](preserved-codex/742/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
