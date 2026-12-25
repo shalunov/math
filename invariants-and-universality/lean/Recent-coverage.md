@@ -427,6 +427,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 7.4.2 | [Sharp simultaneous optimization](preserved-codex/742/src/IUPrintedSharpCommonLaw742ArbitraryPresentations.lean) | Exact threshold and cut-vector obstruction for separate and shared observations, including both source and copy transport to arbitrary Borel-bireducible presentations. [Verification notes](preserved-codex/742/README.md) |
 
+| 18.5.2 | [Coanalytic ideals](preserved-codex/1852/src/IU1852PrintedCoanalyticIdeals.lean) | Exact trichotomy for the same minimum cover number, with eventual-domination size precisely in the non-Borel case. [Verification notes](preserved-codex/1852/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
