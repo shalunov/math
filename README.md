@@ -218,8 +218,6 @@ See each note for its verification status and related work.
 
 [Cube-root approximation and learning of monotone submodular functions](submodular-cube-root/): from random examples alone, an efficient learner predicts the values of most sets within a factor proportional to the cube root of the number of items. A lower bound shows that the exponent cannot improve, up to logarithms. This closes the polynomial-exponent gap in a question of Balcan and Harvey about learning functions with diminishing returns.
 
-[The Baire ultrafilter is not below Martin measure](baire-ultrafilter/): two infinite bit strings have the same Turing degree if each can serve as an oracle to compute the other. Under the Axiom of Determinacy, every map on these degrees sends all sufficiently powerful oracles into a topologically negligible set. Thus no map turns the rule “holds for all sufficiently powerful oracles” into “holds for a topologically typical oracle.” This answers the Baire half of [Lutz and Siskind’s Question 5](https://arxiv.org/html/2305.19646v3#S7), also asked by Day and Marks; the fair-coin half remains open. The proof gives a separate rigidity theorem for Borel maps into arbitrary countable Borel equivalence relations.
-
 [Binary determinant intervals](binary-determinants-and-positive-discrepancy/binary-determinants-and-positive-discrepancy.pdf): the same construction realizes every integer determinant in a range that approaches the Hadamard bound on a logarithmic scale. This part of the note is not included in the Lean verification.
 
 ## Reproduce
