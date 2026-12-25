@@ -1,0 +1,48 @@
+# Theorem 3.5.1 · Sharp bound for homogeneous restrictions
+
+[Lean endpoint](src/PinsBound351.lean) · [Printed theorem](printed.tex) · [Compiler receipt](final/logs/PinsBound351.log) · [Module manifest](final/checks.tsv)
+
+**Target.** [Source/homogeneous.tex, lines 238–280](https://github.com/shalunov/math/blob/f2549aad5ede5510f0d96c8c8758406e9701f115/invariants-and-universality/Source/homogeneous.tex#L238-L280) in shalunov/math at `f2549aad5ede5510f0d96c8c8758406e9701f115`. The label is `pins:bound`, lines 268–280. The third chapter inputs homogeneous.tex after three sections in Canonical-Equivalences.tex. The second section in homogeneous.tex is therefore §3.5. The shared theorem counter resets at a section. This is its first result.
+
+The public Gregory sources handle the first jump of equality. The chapter-3 archive includes PinsArrows for §3.5.3. A search of the pinned Lean subtree for the label, title, numbering and virtual-class definitions found no complete cardinal-support theorem for arbitrary Borel F. The new work addresses §3.5.1. The fallback to §3.5.2 did not apply.
+
+## Checked result
+
+Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc) and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. All 18 new source modules exited 0 without warnings. Of 49 explicit axiom queries, 48 printed exactly [propext, Classical.choice, Quot.sound] and comparable_invariant printed no axioms. The combined endpoint took 10.09 seconds and reached 2,561,656 KiB peak RSS. The PinsBound351.lean SHA-256 is `566a30af112151bb2e99ea971a65510fa84e91112a2ed4e53be138a4e07df23d`.
+
+## Printed scope
+
+The combined declaration is **Pins.printed_pins_bound** in [PinsBound351.lean](src/PinsBound351.lean#L59). Its type is printed by Lean in the endpoint receipt. All names in this table are in namespace Pins unless otherwise indicated.
+
+| Printed text | Formal meaning and proof |
+|---|---|
+| Lines 239–243, Borel F and its jump | F is a Setoid on any standard Borel X. Its graph is measurable. [Jump.lean](src/Jump.lean) defines Incl by ∀ i, ∃ j, F (a i) (b j). The jump is mutual inclusion and Comparable is inclusion in either direction. Repetitions are permitted. Measurability, symmetry of the color and invariance under changing representatives are proved. |
+| Lines 245–255, stable virtual classes, identity in product, support ≤ λ | [RestrictedNames.lean](src/RestrictedNames.lean#L17) defines BoundOn. The parameter κ in the code denotes printed λ. The input is any nonempty forcing preorder P, any Gregory Borel coding C and any array V of regular-open Boolean values forced into C.code '' H. HostTest C E V V is stability. The output is an actual nonempty preorder Q of cardinality ≤ κ and a name W forced into the same H. It must satisfy both HostTest C E W W and HostTest C E V W. [PinnedBridge.lean](src/PinnedBridge.lean#L15) uses Gregory's pairedName and actualPosetROIndependentProduct on the literal P × Q. The size estimate is on Q itself. The statement is universe-polymorphic in the ambient forcing universe u and separately in the two point universes x and y. |
+| Lines 269–274, implication 1 → 2 | bound_equivalence applies sharp to every measurable H. The public HomogeneousOn tests only inequivalent pairs. [Homogeneous.lean](src/Homogeneous.lean) gives antichain_bound on the incomparable color and chain_pinned on the comparable color. No countable-structure presentation, smoothness, saturation of H, or choice of a Borel transversal is required. |
+| Lines 269–274, implication 2 → 1 | [Pins.reverse_bound](src/Jump.lean#L104) uses the Borel set of constant sequences. Its inequivalent singleton values are incomparable. Reading coordinate zero of the small name returns an F-name on the same forcing with both stability and product equivalence. |
+| Lines 275–276, pinning in both directions | GroundOn is Gregory's HostBooleanPinnedOn for every nonempty ordinary forcing and coding. It requires a ground point in H. [CountablePin.lean](src/CountablePin.lean) proves countable support iff a ground pin via sections of product dense sets with countable second factor. A ground pin gives a singleton forcing. countable_bound_iff_ground and ground_equivalence transport this to the actual ambient codes and specialize the bound equivalence to ℵ₀. |
+| Lines 276–279, both colors pulled back by every ρ | The last conjunct explicitly accepts the lower reduction F ≤ᴮ E and each measurable ρ reducing E to F⁺. Homogeneity is for the comparison of ρ-images of E-inequivalent pairs. induced_upper proves the upper assertion even without using the lower reduction. reduction_borel derives Borelness of E from ρ. The result concerns the original Borel subset of the E-space. |
+
+## Proof choices
+
+The proof uses two direct arguments in place of the printed appeals to linear-order smoothness and elementary submodels. These changes concern the derivation. All three claims are stated on the original Borel codes.
+
+**Forcing semantics.** [Generic.lean](src/Generic.lean) represents a read by a descending sequence of conditions. An event holds generically when some countable family of dense lower sets suffices for it on every read meeting that family. Such reads exist below every condition. [Borel.lean](src/Borel.lean) requires each Borel test of a name to agree generically with hitting a lower set. [Bridge.lean](src/Bridge.lean) proves equivalence to the Gregory Boolean truth test, including paired names. Name.realize turns the bits of a read into regular opens. The encode and decode lemmas in RestrictedNames.lean give both directions for a measurable restriction, with boundOn_iff and groundOn_iff transferring the full propositions. The final statement contains no generic-read hypothesis.
+
+**Incomparable color.** [Constituents.lean](src/Constituents.lean) refines a product condition to decide a matching coordinate. Two left reads are then compared with one independent right read. This gives a stable constituent on the entire left cone, to which the assumed F bound applies. [Share.lean](src/Share.lean) uses a third read to show this representative occurs in the unrestricted original enumeration. [Trace.lean](src/Trace.lean) retains witnesses for the Borel generators of the source name and for the dense tests of each chosen product comparison. Each comparison needs at most λ witnesses at a given condition because its other forcing has size ≤ λ. [Closure.lean](src/Closure.lean) closes a nonempty suborder under these witnesses by countably many steps. [SmallRead.lean](src/SmallRead.lean) proves that in the product of this small suborder with P, every coordinate of the restricted read occurs in the original enumeration modulo F. Incomparability rules out strict inclusion. Reduction reflects equality, and Eqv.stable proves stability of the small name. Retaining the source name directly keeps its values in the original Borel domain.
+
+**Comparable color.** [ChainLift.lean](src/ChainLift.lean) and [Chain.lean](src/Chain.lean) prove that the whole Borel family uses countably many F-classes. If a coordinate took uncountably many classes, choose one point for each and use the preorder of uncountable sets of indices. A forced match with a fixed coordinate of an independent read would persist on a rectangle. Two disjoint copies of its left side could then match the same right value, contradicting their separation. Countably many coordinates and the swapped product therefore give an incomparable pair. [RosterPin.lean](src/RosterPin.lean) shows that a coherent name decides each of the countably many class-membership tests. A single ground read realizes those decisions and is a pin.
+
+## Reproduction
+
+The [environment](final/environment.txt), [warm module hashes](final/warm.tsv), [pinned source hashes](pinned.tsv), [imports](final/imports.json) and per-module [logs](final/logs/) document the build. The [pin check](pincheck.log) compares the archive commit comment and extracted input bytes. The 446 warm objects correspond to byte-identical sources at this pin. The previous ArHull.lean and its evidence have been left in place. The new build uses the public code-free endpoint as its warm root, with no dependency on the local ArHull wrapper.
+
+One additional public dependency, IUGregoryStrictActualROIndependentProduct, was absent from that closure. Its first compilation used the pinned preserved source and the two warm project imports. Its raw [compiler output](logs/RO.log) ends with the numeric exit status. From the public 341/src directory, with /workspace/S35/env.sh sourced, the command was
+
+```sh
+lean --trust=0 -j1 -o /workspace/S35/obj/IUGregoryStrictActualROIndependentProduct.olean IUGregoryStrictActualROIndependentProduct.lean
+```
+
+The clean build used a new object directory containing only that additional dependency at startup. Its search path excludes the development objects. The receipt parser initially expected a list after every axiom query. Lean instead reported zero axioms for comparable_invariant. The parser now handles both formats. It revalidated the 12 completed logs and continued with the six remaining modules. No theorem was changed for this correction.
+
+For a fresh run of only the new modules in this warm workspace, run `bash /workspace/S35/verify.sh`. This creates a separate output directory. Each log records the exact command with LEAN_PATH, SHA-256, compiler version, output, process exit, elapsed and CPU seconds, and peak RSS in KiB. The source bundle assumes the pinned stock installation, warm objects and public dependency available here. The checks use ordinary Lean compilation with kernel checking at trust level zero.
