@@ -1,0 +1,88 @@
+inductive IU.Ch5.Pass : {L : FirstOrder.Language} → [Countable L.Symbols] → L.Theory → Ordinal.{0} → Prop
+number of parameters: 0
+constructors:
+IU.Ch5.Pass.one : ∀ {L : FirstOrder.Language} [inst : Countable L.Symbols] {T : L.Theory},
+  T.IsComplete → ∀ (n : ℕ), ¬Countable (T.CompleteType (Fin n)) → IU.Ch5.Pass T 1
+IU.Ch5.Pass.successor : ∀ {L : FirstOrder.Language} [inst : Countable L.Symbols] {T : L.Theory},
+  T.IsComplete →
+    ∀ {B : Type} [inst_1 : L.Structure B] [Infinite B] [B ⊨ T] {e : L.Formula Bool} {r : Unit → IU.Ch5.Up B}
+      (C : IU.Ch5.Classes e r),
+      IU.Ch5.Admits T e (r ()) → ∀ {a : Ordinal.{0}}, IU.Ch5.Pass (C.theoryAt ()) a → IU.Ch5.Pass T (a + 1)
+IU.Ch5.Pass.limit : ∀ {L : FirstOrder.Language} [inst : Countable L.Symbols] {T : L.Theory},
+  T.IsComplete →
+    ∀ {B : Type} [inst_1 : L.Structure B] [Infinite B] [B ⊨ T] {e : L.Formula Bool} {r : ℕ → IU.Ch5.Up B}
+      (C : IU.Ch5.Classes e r) {a : Ordinal.{0}},
+      Order.IsSuccLimit a →
+        ∀ (b : ℕ → Ordinal.{0}),
+          (∀ (i : ℕ), 0 < b i) →
+            (∀ (i : ℕ), b i < a) →
+              StrictMono b → (∀ x < a, ∃ i, x ≤ b i) → (∀ (i : ℕ), IU.Ch5.Pass (C.theoryAt i) (b i)) → IU.Ch5.Pass T a
+structure IU.Ch5.Classes {L : FirstOrder.Language} {I B : Type} [L.Structure B] (e : L.Formula Bool)
+  (r : I → IU.Ch5.Up B) : Prop
+number of parameters: 6
+fields:
+  IU.Ch5.Classes.equiv : Equivalence (IU.Ch5.relation e)
+  IU.Ch5.Classes.distinct : ∀ {i j : I}, IU.Ch5.Same L (IU.Ch5.relation e) (r i) (r j) → i = j
+  IU.Ch5.Classes.separated : ∀ (i : I), IU.Ch5.Separated L (IU.Ch5.relation e) (r i)
+constructor:
+  IU.Ch5.Classes.mk {L : FirstOrder.Language} {I B : Type} [L.Structure B] {e : L.Formula Bool} {r : I → IU.Ch5.Up B}
+    (equiv : Equivalence (IU.Ch5.relation e))
+    (distinct : ∀ {i j : I}, IU.Ch5.Same L (IU.Ch5.relation e) (r i) (r j) → i = j)
+    (separated : ∀ (i : I), IU.Ch5.Separated L (IU.Ch5.relation e) (r i)) : IU.Ch5.Classes e r
+@[reducible] def IU.Ch5.Classes.theoryAt : {L : FirstOrder.Language} →
+  [inst : Countable L.Symbols] →
+    {I B : Type} →
+      [inst_1 : L.Structure B] →
+        {e : L.Formula Bool} →
+          {r : I → IU.Ch5.Up B} → (C : IU.Ch5.Classes e r) → I → (IU.Ch5.inducedLang ⋯.signature).Theory :=
+fun {L} [Countable L.Symbols] {I B} [L.Structure B] {e} {r} C i => IU.Ch5.inducedTheory ⋯.signature (r i)
+def IU.Ch5.NatIso : {L : FirstOrder.Language} → {T : L.Theory} → IU.Ch5.NatModel T → IU.Ch5.NatModel T → Prop :=
+fun {L} {T} a b => Nonempty (L.Equiv ℕ ℕ)
+structure IU.Ch5.NatModel {L : FirstOrder.Language} (T : L.Theory) : Type
+number of parameters: 2
+fields:
+  IU.Ch5.NatModel.str : L.Structure ℕ
+  IU.Ch5.NatModel.models : ℕ ⊨ T
+constructor:
+  IU.Ch5.NatModel.mk {L : FirstOrder.Language} {T : L.Theory} (str : L.Structure ℕ) (models : ℕ ⊨ T) : IU.Ch5.NatModel T
+IU.Ch5.Marker.marker {L : FirstOrder.Language} [Countable L.Symbols] (T : L.Theory) (complete : T.IsComplete) (n : ℕ)
+  (hu : ¬Countable (T.CompleteType (Fin n))) :
+  ∃ G, Measurable G ∧ ∀ (s t : ℕ → IU.Ch5.Marker.RealCode), Set.range s = Set.range t ↔ IU.Ch5.NatIso (G s) (G t)
+IU.Ch5.standardModels {L : FirstOrder.Language} (T : L.Theory) [Countable L.Symbols] :
+  StandardBorelSpace (IU.Ch5.NatModel T)
+IU.Ch5.table_sigma {L : FirstOrder.Language} (T : L.Theory) :
+  MeasurableSpace.comap IU.Ch5.NatModel.tables inferInstance = inferInstance
+IU.Ch5.one_realization {L : FirstOrder.Language} [Countable L.Symbols] {T : L.Theory} (complete : T.IsComplete)
+  {B : Type} [L.Structure B] [Infinite B] [B ⊨ T] (e : L.Formula Bool) (he : Equivalence (IU.Ch5.relation e))
+  (N : ℕ → T.ModelType) (x : (i : ℕ) → ↑(N i)) :
+  ∃ r, ∀ (i : ℕ) (φ : L.Formula Unit), (φ.Realize fun x_1 => x i) ↔ φ.Realize fun x => r i
+IU.Ch5.successor_step {L : FirstOrder.Language} [Countable L.Symbols] {B : Type} [L.Structure B] [Infinite B]
+  {e : L.Formula Bool} {T : L.Theory} [B ⊨ T] {r : Unit → IU.Ch5.Up B} (C : IU.Ch5.Chosen L (IU.Ch5.relation e) r)
+  (complete : T.IsComplete) (demand : IU.Ch5.Admits T e (r ())) {R : IU.Ch5.Comparison}
+  (ih : IU.Ch5.Solves R (IU.Ch5.inducedTheory C.theory (r ()))) : IU.Ch5.Solves R.jump T
+IU.Ch5.limit_step {L : FirstOrder.Language} [Countable L.Symbols] {B : Type} [L.Structure B] [Infinite B]
+  {e : L.Formula Bool} {T : L.Theory} [B ⊨ T] {r : ℕ → IU.Ch5.Up B} (C : IU.Ch5.Chosen L (IU.Ch5.relation e) r)
+  {R : ℕ → IU.Ch5.Comparison} (ih : ∀ (i : ℕ), IU.Ch5.Solves (R i) (IU.Ch5.inducedTheory C.theory (r i))) :
+  IU.Ch5.Solves (IU.Ch5.Comparison.product R) T
+IU.Ch5.ind_test {L : FirstOrder.Language} [Countable L.Symbols] {T : L.Theory} {a : Ordinal.{0}}
+  (K : InvariantsUniversality.Chapter4.Interval.LadderSystem) (pass : IU.Ch5.Pass T a) (hc : Countable ↑(Set.Iio a)) :
+  ∃ F,
+    Measurable F ∧
+      ∀ (x y : (InvariantsUniversality.Chapter4.Interval.FS K a).carrier),
+        (InvariantsUniversality.Chapter4.Interval.FS K a).rel x y ↔ IU.Ch5.NatIso (F x) (F y)
+IU.Ch5.ind_test_extension {L : FirstOrder.Language} [Countable L.Symbols] {T T' : L.Theory} {a : Ordinal.{0}}
+  (K : InvariantsUniversality.Chapter4.Interval.LadderSystem) (sub : T ⊆ T') (_extension : T'.IsComplete)
+  (pass : IU.Ch5.Pass T' a) (hc : Countable ↑(Set.Iio a)) :
+  ∃ F,
+    Measurable F ∧
+      ∀ (x y : (InvariantsUniversality.Chapter4.Interval.FS K a).carrier),
+        (InvariantsUniversality.Chapter4.Interval.FS K a).rel x y ↔ IU.Ch5.NatIso (F x) (F y)
+'IU.Ch5.Marker.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Ch5.standardModels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Ch5.table_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Ch5.Pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Ch5.one_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Ch5.successor_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Ch5.limit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Ch5.ind_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Ch5.ind_test_extension' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -429,6 +429,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 18.5.2 | [Coanalytic ideals](preserved-codex/1852/src/IU1852PrintedCoanalyticIdeals.lean) | Exact trichotomy for the same minimum cover number, with eventual-domination size precisely in the non-Borel case. [Verification notes](preserved-codex/1852/README.md) |
 
+| 5.1.2 | [The type test](preserved-codex/512/src/Corollary512.lean) | The original sufficient jump-reduction test at every positive countable height, and the consequence for a passing complete extension. [Verification notes](preserved-codex/512/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
