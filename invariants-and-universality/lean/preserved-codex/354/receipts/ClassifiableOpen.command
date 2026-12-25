@@ -1,0 +1,1 @@
+LEAN_PATH=/workspace/classifiable:/workspace/classifiable/deps:$(cat /workspace/lean-path.txt) /workspace/toolchain/lean-4.35.0-linux/bin/lean -DwarningAsError=true -o ClassifiableOpen.olean ClassifiableOpen.lean

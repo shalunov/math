@@ -1,0 +1,1 @@
+PATH=/workspace/toolchain/lean-4.35.0-linux/bin:$PATH LEAN_PATH=/workspace/classifiable:/workspace/classifiable/deps:$(cat /workspace/lean-path.txt) /workspace/toolchain/lean-4.35.0-linux/bin/lean -DwarningAsError=true --run StrictReplay354.lean replayB.roots replayB.order

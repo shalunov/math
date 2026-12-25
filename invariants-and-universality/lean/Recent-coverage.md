@@ -456,5 +456,6 @@ These are complete proof packages at the original printed scope. Their sources a
 | 3.5.1 | [PinsBound351](preserved-codex/pins351/src/PinsBound351.lean) | Exact support-bound equivalence for both homogeneous colors, the ground-pinning equivalence, and every witnessing Borel reduction. [Scope and verification](preserved-codex/pins351/README.md) |
 | 3.5.2 | [PinsWeak352](preserved-codex/pins352/src/PinsWeak352.lean) | Exact virtual-class count, support and pinned cardinals of the unrestricted jump, and failure of weak compactness including every finite iterate from the second onward. [Scope and verification](preserved-codex/pins352/README.md) |
 | 3.5.3 | [PinsArrows](preserved-pro/chapter-3/src/PinsArrows.lean) | Both jump equivalences, simultaneous homogeneity, and the unrestricted arbitrary-rank negative conclusions. |
+| 3.5.4 | [Classifiable bases](preserved-codex/354/src/Classifiable354.lean) | The literal jump is weakly compact iff the classifiable quotient is countable; both original base and power arrows. [Verification notes](preserved-codex/354/README.md) |
 
 See the [pinned dependencies and verification notes](preserved-pro/chapter-3/README.md).
