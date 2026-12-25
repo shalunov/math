@@ -362,3 +362,11 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-joint-
 | 8.6.1 | [IUPrintedFiniteMarginals861Exact](verified/post-halfway/IUPrintedFiniteMarginals861Exact.lean) | Under the stated determinacy and marginal-representation hypotheses, the actual countable product induces an ultrafilter on sequences of Turing degrees, with the prescribed ordered finite initial marginals; any ultrafilter with those marginals is equal to it. |
 
 See [the strict replay instructions](verified/post-halfway/FiniteMarginals861-replay.md).
+
+## Insertion of one potential
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 10.5.1 | [IUPrintedInsertionOfOnePotential1051](verified/post-halfway/IUPrintedInsertionOfOnePotential1051.lean) | Bounded Borel insertion on any standard Borel space with a Borel extended nonnegative cost, zero diagonal and the triangle inequality. The squeeze and cost inequalities hold pointwise. |
+
+See [the strict replay instructions](verified/post-halfway/Insertion1051-replay.md).
