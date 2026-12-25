@@ -414,6 +414,8 @@ These are complete proof packages at the original printed scope. Their sources a
 | 15.8.1 | [Lean source](preserved-pro/1581/src/IU1581BothArmsExactNumberFinal.lean) | The two last-layer group universality results, for the actual free nilpotent groups and path groups. [Package notes](preserved-pro/1581/README.md) |
 | 15.10.2 | [Block deletion](preserved-pro/15102/src/IU15102Printed.lean) | Exact numerical and Borel block-deletion universality for groups, Lie algebras, and associative algebras, for internal and arbitrary hosts. [Verification notes](preserved-pro/15102/README.md) |
 | 15.10.3 | [Exact width](preserved-pro/15103/src/IU15103Printed.lean) | Exact width at all infinite cardinals: Lie, associative, and exponent-p group witnesses, including arbitrary eligible host lower bounds. [Verification notes](preserved-pro/15103/README.md) |
+| 9.9.1 | [Scalar and structural matches](preserved-codex/991/src/IUPrintedScalarStructural991.lean) | The three criteria are equivalent for the same coupling, and its compact Markov operator implies all three. [Verification notes](preserved-codex/991/README.md) |
+| 16.2.6 | [Borel multilinear operations](preserved-codex/1626/src/CycleTheorem.lean) | Exact Kunen criterion for higher arity and unconditional unary/empty case, with repeated and cyclic sorts. [Verification notes](preserved-codex/1626/README.md) |
 | 16.4.4 | [Regressive operations](preserved-codex/1644/src/RegressiveOperations.lean) | Countable universality for regressive guests without full universality, and the same-operation distinction at the stated regular uncountable cardinals. [Verification notes](preserved-codex/1644/README.md) |
 
 ## Gregory downstream corollaries

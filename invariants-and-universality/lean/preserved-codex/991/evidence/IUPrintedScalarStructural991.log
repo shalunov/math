@@ -1,0 +1,65 @@
+sha256=0a7fd57ecd0e877def49d9ebb94be2f7b26a5ad213e87323bdf3a08e720c1cfc
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean --trust=0 -j2 -o ../build/IUPrintedScalarStructural991.olean IUPrintedScalarStructural991.lean
+def InvariantsUniversality.StructuralCollision.realAtoms.{u_3} : {X : Type u_3} →
+  [inst : MeasurableSpace X] → Measure X → (X → ℝ) → Set ℝ :=
+fun {X} [MeasurableSpace X] μ f => {v | 0 < μ (f ⁻¹' {v})}
+def InvariantsUniversality.StructuralCollision.ScalarCollisionSafe.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → [inst : MeasurableSpace X] → [inst_1 : MeasurableSpace Y] → Measure (X × Y) → Prop :=
+fun {X} {Y} [MeasurableSpace X] [MeasurableSpace Y] π =>
+  ∀ (f : X → ℝ) (g : Y → ℝ),
+    Measurable f → Measurable g → π {p | f p.1 = g p.2 ∧ f p.1 ∉ realAtoms π.fst f ∩ realAtoms π.snd g} = 0
+def InvariantsUniversality.StructuralCollision.ConditionalAtomsSafe.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : MeasurableSpace X] →
+      [inst_1 : MeasurableSpace Y] →
+        (π : Measure (X × Y)) → [IsFiniteMeasure π] → [StandardBorelSpace Y] → [Nonempty Y] → Prop :=
+fun {X} {Y} [MeasurableSpace X] [MeasurableSpace Y] π [IsFiniteMeasure π] [StandardBorelSpace Y] [Nonempty Y] =>
+  ∀ (g : Y → ℝ), Measurable g → ∀ᵐ (x : X) ∂π.fst, ∀ (z : ℝ), 0 < (π.condKernel x) (g ⁻¹' {z}) → z ∈ realAtoms π.snd g
+@[reducible] def InvariantsUniversality.HomogeneousHost.Scott.Word : Type :=
+List ℕ
+@[reducible] def InvariantsUniversality.HomogeneousHost.Scott.Diagram : Type :=
+Word → ℕ → Bool
+def InvariantsUniversality.HomogeneousHost.Scott.Isomorphic : Diagram → Diagram → Prop :=
+fun M N => ∃ e, ∀ (t : Word), M t = N (List.map (⇑e) t)
+def InvariantsUniversality.StructuralCollision.StructuralMatches.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → [inst : MeasurableSpace X] → [inst_1 : MeasurableSpace Y] → Measure (X × Y) → Prop :=
+fun {X} {Y} [MeasurableSpace X] [MeasurableSpace Y] π =>
+  ∀ (A : X → Diagram) (B : Y → Diagram),
+    Measurable A → Measurable B → π (matchSet A B) = ∑' (c : ↑(commonTypes π A B)), π (typeRect A B ↑c)
+def InvariantsUniversality.StructuralCollision.matchSet.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → (X → Diagram) → (Y → Diagram) → Set (X × Y) :=
+fun {X} {Y} A B => {p | Isomorphic (A p.1) (B p.2)}
+def InvariantsUniversality.StructuralCollision.commonTypes.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : MeasurableSpace X] →
+      [inst_1 : MeasurableSpace Y] → Measure (X × Y) → (X → Diagram) → (Y → Diagram) → Set IsoType :=
+fun {X} {Y} [MeasurableSpace X] [MeasurableSpace Y] π A B => {c | 0 < π.fst (typeCell A c) ∧ 0 < π.snd (typeCell B c)}
+def InvariantsUniversality.StructuralCollision.typeCell.{u_1} : {X : Type u_1} → (X → Diagram) → IsoType → Set X :=
+fun {X} A c => {x | typeOfDiagram (A x) = c}
+def InvariantsUniversality.StructuralCollision.typeRect.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → (X → Diagram) → (Y → Diagram) → IsoType → Set (X × Y) :=
+fun {X} {Y} A B c => typeCell A c ×ˢ typeCell B c
+def InvariantsUniversality.StructuralCollision.markovOp.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : MeasurableSpace X] →
+      [inst_1 : MeasurableSpace Y] → (π : Measure (X × Y)) → ↥(Lp ℝ 2 π.snd) →L[ℝ] ↥(Lp ℝ 2 π.fst) :=
+fun {X} {Y} [MeasurableSpace X] [MeasurableSpace Y] π => ContinuousLinearMap.adjoint (fstPull π) ∘SL sndPull π
+InvariantsUniversality.StructuralCollision.printed_theorem_9_9_1.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+  [MeasurableSpace X] [StandardBorelSpace X] [MeasurableSpace Y] [StandardBorelSpace Y] (π : Measure (X × Y))
+  [IsProbabilityMeasure π] :
+  (ScalarCollisionSafe π ↔ ConditionalAtomsSafe π) ∧
+    (ConditionalAtomsSafe π ↔ StructuralMatches π) ∧
+      (StructuralMatches π ↔ ScalarCollisionSafe π) ∧
+        (IsCompactOperator ⇑(markovOp π) → ScalarCollisionSafe π ∧ ConditionalAtomsSafe π ∧ StructuralMatches π)
+'InvariantsUniversality.StructuralCollision.same_type' depends on axioms: [propext, Quot.sound]
+'InvariantsUniversality.StructuralCollision.compact_markov_implies_conditionalAtoms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.StructuralCollision.conditional_atoms_imply_scalar_safe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.StructuralCollision.printed_theorem_9_9_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit=0
