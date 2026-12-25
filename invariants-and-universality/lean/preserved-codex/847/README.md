@@ -1,0 +1,7 @@
+# §8.4.7: Countability is essential for tests on representatives
+
+The [checked Lean theorem](src/PrintedCountabilityEssential847.lean) proves the full [printed remark](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L665-L670). The constant quotient of Cantor space has one uncountable class, and the completed pushforward of the fair Cantor law is the represented Dirac probability. The prefix-agreement test has exactly the prescribed horizontal budgets. Its diagonal vertical section hits the sole class for every tape, so the hit mass is one. No determinacy hypothesis is used.
+
+**Use this as a standalone, isolated source root.** Build only the two modules in [order.tsv](order.tsv), with their isolated object directory and the pinned stock Mathlib packages on the search path. `Remark847Bindings` contains selected verbatim declarations and proof bodies from the four public owners, with the needed stock imports and namespace closures. Do not co-import the standalone bindings with those original modules or with the regular degree-laws build. This package does not change the original definitions, public owners, or existing build order. The alternative direct-import version was not checked and is not included.
+
+[Source hashes](SHA256SUMS) · [Pinned binding windows](bindings.tsv) · [Recorded producer verification](verification.md)

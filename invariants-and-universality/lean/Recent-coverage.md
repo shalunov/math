@@ -455,6 +455,7 @@ These are complete proof packages at the original printed scope. Their sources a
 | 2.4.2 | [Products of orbit relations](preserved-codex/242/src/OrbitMain.lean) | Sufficiency for the actual dependent product, necessity for equality, and factor necessity under the stated class bound. [Scope and verification](preserved-codex/242/README.md) |
 
 | 9.1.1 | [Invariant compact decomposition](preserved-codex/911/src/IU911.lean#L97) | Full classifiable-relation theorem, separating fields and four-way equivalence, including the original asymptotic and c₀ tests. [Scope and verification](preserved-codex/911/README.md) |
+| 8.4.7 | [Countability is essential for tests on representatives](preserved-codex/847/src/PrintedCountabilityEssential847.lean) | The constant quotient has a represented point mass, yet the diagonal test hits its sole class for every tape at the exact open-level budgets. [Isolated proof and verification](preserved-codex/847/README.md) |
 
 | 2.3.1 | [Exact range of resampling](preserved-codex/231/src/IU231ExactRange.lean) | All seven original category, probability, version, realization and ideal-criterion fields at the exact printed scope. [Scope and verification](preserved-codex/231/README.md) |
 
