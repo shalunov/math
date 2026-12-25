@@ -449,6 +449,9 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 2.4.1 | [Countable powers and class complexity](preserved-codex/241/src/PowerMain.lean#L87) | Both directions of the relative primeness theorem for countable powers and the original pointwise class-tail argument. [Scope and verification](preserved-codex/241/README.md) |
 
+| 2.5.3 | [Constant or injective](preserved-codex/253/src/ConstantOrInjective.lean) | The original one-column and countable-column conclusions on the exact range of one continuous injective self-reduction. [Scope and verification](preserved-codex/253/README.md) |
+| 18.5.3 | [Classification of orthogonal pairs](preserved-codex/1853/src/IU1853SampledTerminal.lean) | All three equivalent conditions on the original ideal and its polar, with the finite-arity sampled matrix argument discharging the needed implication. [Scope and verification](preserved-codex/1853/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |

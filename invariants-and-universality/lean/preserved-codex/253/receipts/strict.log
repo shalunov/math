@@ -1,0 +1,167 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Flags --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+Checking JPCube.lean
+PASS JPCube
+Checking Base.lean
+PASS Base
+Checking Cube.lean
+PASS Cube
+Checking Local.lean
+PASS Local
+Checking Relative.lean
+PASS Relative
+Checking Plan.lean
+PASS Plan
+Checking Dichotomy.lean
+PASS Dichotomy
+Checking Flat.lean
+PASS Flat
+Checking Nonflat.lean
+PASS Nonflat
+Checking Series.lean
+PASS Series
+Checking Blocks.lean
+PASS Blocks
+Checking Ledger.lean
+PASS Ledger
+Checking Placement.lean
+PASS Placement
+Checking Protect.lean
+PASS Protect
+Checking Fusion.lean
+PASS Fusion
+Checking ConstantOrInjective.lean
+PASS ConstantOrInjective
+Checking Audit.lean
+@[reducible] def LS.X : Type → Type :=
+fun J => J × ℕ → ℕ → ZMod 2
+def LS.P : {J : Type} → LS.X J → LS.X J → Prop :=
+fun {J} x y => ∀ (j : J), ∀ᶠ (m : ℕ) in Filter.atTop, x (j, m) = y (j, m)
+@[reducible] def LS.OneColumn : Type :=
+↑{0}
+def LS.Conclusion.{u_1} : {J : Type} → {Y : Type u_1} → [TopologicalSpace Y] → (LS.X J → Y) → Prop :=
+fun {J} {Y} [TopologicalSpace Y] f =>
+  ∃ g,
+    Continuous g ∧
+      Function.Injective g ∧
+        (∀ (x y : LS.X J), LS.P (g x) (g y) ↔ LS.P x y) ∧
+          ((∃ y, ∀ z ∈ Set.range g, f z = y) ∨ ContinuousOn f (Set.range g) ∧ Set.InjOn f (Set.range g))
+def LS.L.{u_1} : {J : Type} → {Y : Type u_1} → (LS.X J → Y) → Finset (J × ℕ) → Set (LS.X J) :=
+fun {J} {Y} f D => {x | ∀ᶠ (h : ↥(LS.H D)) in nhds 0, f (x + ↑h) = f x}
+def LS.Flat.{u_1} : {J : Type} → {Y : Type u_1} → (LS.X J → Y) → J → ℕ → Set (LS.X J) → Prop :=
+fun {J} {Y} f j m U => IsOpen U ∧ U.Nonempty ∧ ∀ n > m, IsMeagre (U \ LS.L f (LS.block j m n))
+LS.ls_injective_one.{u_1} {Y : Type u_1} [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [PolishSpace Y]
+  (f : LS.X LS.OneColumn → Y) (hf : Measurable f) :
+  ∃ g,
+    Continuous g ∧
+      Function.Injective g ∧
+        (∀ (x y : LS.X LS.OneColumn), LS.P (g x) (g y) ↔ LS.P x y) ∧
+          ((∃ y, ∀ z ∈ Set.range g, f z = y) ∨ ContinuousOn f (Set.range g) ∧ Set.InjOn f (Set.range g))
+LS.ls_injective_omega.{u_1} {Y : Type u_1} [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [PolishSpace Y]
+  (f : LS.X ℕ → Y) (hf : Measurable f) :
+  ∃ g,
+    Continuous g ∧
+      Function.Injective g ∧
+        (∀ (x y : LS.X ℕ), LS.P (g x) (g y) ↔ LS.P x y) ∧
+          ((∃ y, ∀ z ∈ Set.range g, f z = y) ∨ ContinuousOn f (Set.range g) ∧ Set.InjOn f (Set.range g))
+LS.P_iff {J : Type} (x y : LS.X J) : LS.P x y ↔ ∀ (j : J), {m | x (j, m) ≠ y (j, m)}.Finite
+LS.constant_or_injective.{u_1} {J : Type} [Countable J] [Nonempty J] {Y : Type u_1} [TopologicalSpace Y]
+  [MeasurableSpace Y] [BorelSpace Y] [SecondCountableTopology Y] [T2Space Y] (hJ : Finite J → Subsingleton J)
+  (f : LS.X J → Y) (hf : Measurable f) :
+  ∃ g,
+    Continuous g ∧
+      Function.Injective g ∧
+        (∀ (x y : LS.X J), LS.P (g x) (g y) ↔ LS.P x y) ∧
+          ((∃ y, ∀ z ∈ Set.range g, f z = y) ∨ ContinuousOn f (Set.range g) ∧ Set.InjOn f (Set.range g))
+LS.cube_reduction.{u_1} {J : Type} {Y : Type u_1} [TopologicalSpace Y] [SecondCountableTopology Y] [MeasurableSpace Y]
+  [BorelSpace Y] [Countable J] [Nonempty J] (f : LS.X J → Y) (hf : Measurable f) :
+  ∃ g, Continuous g ∧ (∀ (x y : LS.X J) (c : J × ℕ), g x c = g y c ↔ x c = y c) ∧ Continuous (f ∘ g)
+LS.fusion.{u_1} {J : Type} {Y : Type u_1} {f : LS.X J → Y} {p : Prop} [Countable J] [Nonempty J] [TopologicalSpace Y]
+  [T2Space Y] (hf : Continuous f) (hJ : Finite J → Subsingleton J) (Q : LS.Plan f p) : LS.Conclusion f
+LS.coincidence_closed_empty.{u_1} {J : Type} {Y : Type u_1} {f : LS.X J → Y} {D E : Finset (J × ℕ)} {V : Set (LS.X J)}
+  [TopologicalSpace Y] [T2Space Y] (hf : Continuous f) (hv : IsOpen V) (h : IsMeagre (V ∩ LS.L f E)) (hD : E ⊆ D) :
+  IsClosed (LS.coincidence f V D) ∧ interior (LS.coincidence f V D) = ∅
+LS.series_limit {J : Type} (e : ℕ ≃ (J × ℕ) × ℕ) (B : ℕ → Set (LS.X J)) (F : ℕ → LS.X J → LS.X J) (t : ℕ → LS.X J)
+  (hsmall : ∀ (n : ℕ), ∀ a ∈ B (n + 1), ∀ b ∈ B (n + 1), a (e n).1 (e n).2 = b (e n).1 (e n).2)
+  (hnest : ∀ (n : ℕ), ∀ a ∈ B (n + 1), a ∈ B n ∧ a + t n ∈ B n) (h0 : ∀ (x : LS.X J), F 0 x = 0)
+  (hstep : ∀ (n : ℕ) (x : LS.X J), F (n + 1) x = F n x + if x (e n).1 (e n).2 = 0 then 0 else t n) (g : LS.X J → LS.X J)
+  (hg : ∀ (n : ℕ) (x : LS.X J), g x - F n x ∈ B n) :
+  (∀ (n : ℕ), g 0 ∈ B n) ∧
+    (∀ (i n : ℕ), i < n → t n (e i).1 (e i).2 = 0) ∧
+      (∀ (n : ℕ) (x : LS.X J), F n x = ∑ i ∈ Finset.range n, if x (e i).1 (e i).2 = 0 then 0 else t i) ∧
+        ∀ (x : LS.X J), Filter.Tendsto (fun n => g 0 + F n x) Filter.atTop (nhds (g x))
+'InvariantsUniversality.JPCube.exists_cube_of_nonmeagre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.mem_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.H_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.H_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.bit_ne_eq' depends on axioms: [propext, Quot.sound]
+'LS.cantor_continuity_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.continuous_readBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.infinite_cell_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.fill_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.cube_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.continuousOn_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.borel_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.isOpen_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.isOpen_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.L_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Flat.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.L_eq_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.isClosed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.clopen_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.L_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.isGδ_compl_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.meagre_outside_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.dense_interiors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.flat_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.nonflat_localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.nonflat_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.rectangle_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.coincidence_closed_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.meagre_on_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Flat_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.small_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.flat_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.flat_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.flat_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.flat_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.flat_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Nonflat.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Nonflat.allocCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Nonflat.allocCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Nonflat.avoid_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Nonflat.avoid_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Nonflat.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.nonflat_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.series_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.finite_differing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.finite_owners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.blocks_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.limit_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Ledger.Ext.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Ledger.Ext.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Ledger.used_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Ledger.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Ledger.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Placement.prepare_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Placement.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Placement.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Stage.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Stage.Step.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.Stage.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.continuous_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.constant_or_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.P_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.ls_injective_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.ls_injective_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Audit
+Replaying all imports and the completed proof from an empty environment
+replaying ConstantOrInjective with --fresh
+PASS leanchecker --fresh ConstantOrInjective
