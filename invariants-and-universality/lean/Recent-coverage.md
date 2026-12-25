@@ -370,3 +370,11 @@ See [the strict replay instructions](verified/post-halfway/FiniteMarginals861-re
 | 10.5.1 | [IUPrintedInsertionOfOnePotential1051](verified/post-halfway/IUPrintedInsertionOfOnePotential1051.lean) | Bounded Borel insertion on any standard Borel space with a Borel extended nonnegative cost, zero diagonal and the triangle inequality. The squeeze and cost inequalities hold pointwise. |
 
 See [the strict replay instructions](verified/post-halfway/Insertion1051-replay.md).
+
+## Marked-roster lookup
+
+| Printed claim | Lean module | Scope |
+| --- | --- | --- |
+| 9.4.3 | [IUPrintedMarkedRosterLookup943Exact](marked/IUPrintedMarkedRosterLookup943Exact.lean) | Every invariant Borel field of nonempty countable sets of reals for a relation Borel reducible to EΠ has a nonempty invariant Borel thinning and a Borel enumeration by actual reals. The whole ordered code takes only countably many values on each original class. |
+
+See [the strict replay instructions](marked/MarkedRosterLookup943-replay.md).
