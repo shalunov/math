@@ -456,6 +456,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 9.1.1 | [Invariant compact decomposition](preserved-codex/911/src/IU911.lean#L97) | Full classifiable-relation theorem, separating fields and four-way equivalence, including the original asymptotic and c₀ tests. [Scope and verification](preserved-codex/911/README.md) |
 
+| 2.3.1 | [Exact range of resampling](preserved-codex/231/src/IU231ExactRange.lean) | All seven original category, probability, version, realization and ideal-criterion fields at the exact printed scope. [Scope and verification](preserved-codex/231/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |

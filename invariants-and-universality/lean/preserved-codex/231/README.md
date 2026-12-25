@@ -1,0 +1,5 @@
+# §2.3.1: Exact range of resampling
+
+[`printed_exact_range_of_resampling_2_3_1`](src/IU231ExactRange.lean) proves all seven fields of [the original theorem, lines 514–633](https://github.com/shalunov/math/blob/c3fe73de6e75d6969a735536f65404cdfa5ae9a3/invariants-and-universality/Source/Least-Supports.tex#L514-L633), at the exact proper-ideal and countable-rank scope. No definability assumption is imposed on the ideal. The later binary-probe paragraph is not part of this numbered result. See the [field crosswalk](CROSSWALK.md) and [expanded terminal type](logs/IU231ExactRange-1.log).
+
+The [source order](source-order.tsv) selects 105 exact unchanged public inputs and 22 new proof files. The [Lean 4.35.0 and Mathlib pins](receipt/toolchain.txt) are retained. The [source-bound compiler receipts](receipt/kernel.txt) record trust-zero successful exits for all 22 files, with 80 named axiom reports limited to the ordinary axioms. The terminal uses only `propext`, `Classical.choice`, and `Quot.sound`. All five nonblocking lint diagnostics are retained. This is the producer's stock Lean evidence, not a separate replay or leanchecker run.
