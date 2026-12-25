@@ -423,6 +423,8 @@ These are complete proof packages at the original printed scope. Their sources a
 | 15.6.3 | [Sharp small-class refinements](preserved-codex/15613/src/IU156Small.lean) | Exact class-three group size and exponents in every printed refinement, including the uniquely divisible torsion-free case. [Verification notes](preserved-codex/15613/README.md) |
 | 18.5.1 | [Countable separation](preserved-codex/1851/src/IU1851PrintedCountableSeparation.lean) | Countable Fréchet separation, the exact cover minimum and the improper case; the three analytic finiteness conditions. [Verification notes](preserved-codex/1851/README.md) |
 
+| 13.3.1 | [Continuous tests](preserved-codex/1331/src/IU1331ContinuousTests.lean) | Five equivalent original conditions, with arbitrary compatible product metric, continuous test families and the separate signed dual-value identity. [Verification notes](preserved-codex/1331/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |

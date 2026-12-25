@@ -1,0 +1,5 @@
+# §13.3.1: Continuous tests
+
+The endpoint [`chapter_13_3_1_continuous_tests`](src/IU1331ContinuousTests.lean) proves the five printed conditions equivalent. It preserves the original feasible families of bounded continuous tests, the choice of a compatible product metric, compact mass-one attainment for identical atomless laws, and the ordinary signed dual infimum as an equality of values (not a dual-minimizer assertion). See the [printed scope crosswalk](Scope.md).
+
+The three [source modules in order](order.txt) use the [exact published dependency paths and Git blob IDs](public.tsv), [pinned Lean toolchain](lean-toolchain) and [pinned Mathlib packages](lake-manifest.json). The producer recorded `--trust=0`, warnings-as-errors Lean 4.35.0 success and a separate stock leanchecker success for each of the three new modules. The [terminal log](receipts/IU1331ContinuousTests.log) records only the ordinary axioms `propext`, `Classical.choice` and `Quot.sound`. The [terminal checker receipt](receipts/IU1331ContinuousTests.kernel) is for that module against its pinned imports.
