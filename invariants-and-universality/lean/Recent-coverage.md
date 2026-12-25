@@ -439,6 +439,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 18.7.3 | [Common answers with homogeneous pairs](preserved-codex/1873/src/IUEndModel1873PrintedTests.lean), [model application](preserved-codex/1873/src/IUEndModel1873Models.lean) | Both directions, one ordered-pair copy for all four requirements, and the original application to countable models at the stipulated upper bound. [Scope and verification](preserved-codex/1873/README.md) |
 
+| 7.4.3 | [Two prescribed diffuse marginals](preserved-codex/743/src/IU743TwoPrescribedDiffuseMarginals.lean), [Haar thresholds](preserved-codex/743/src/IUPrintedDiffuse743HaarThreshold.lean) | Both sharp Haar thresholds and the common conull and comeager optimal-law conclusions on the actual recursive prime stage, with a continuous copy in the conull set. [Scope and verification](preserved-codex/743/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
