@@ -460,6 +460,7 @@ These are complete proof packages at the original printed scope. Their sources a
 | 8.4.7 | [Countability is essential for tests on representatives](preserved-codex/847/src/PrintedCountabilityEssential847.lean) | The constant quotient has a represented point mass, yet the diagonal test hits its sole class for every tape at the exact open-level budgets. [Isolated proof and verification](preserved-codex/847/README.md) |
 
 | 2.3.1 | [Exact range of resampling](preserved-codex/231/src/IU231ExactRange.lean) | All seven original category, probability, version, realization and ideal-criterion fields at the exact printed scope. [Scope and verification](preserved-codex/231/README.md) |
+| A.1.2 | [Borel partitions from a hyperfinite exhaustion](preserved-codex/a12/src/GH/Profile.lean#L113) | One Borel profile and jointly Borel four-colour partitions of all sections at each positive radius, using the ambient graph distance. [Verification notes](preserved-codex/a12/README.md) |
 
 ## Gregory downstream corollaries
 
