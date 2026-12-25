@@ -437,6 +437,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 15.12.4 | [Atomic test](preserved-codex/15124/src/IUPrinted15124AtomicTest.lean) | Both complete theories, the abelian stability and common atomic-IP alternatives, and both attained elementary host minima at independent bounds. [Scope and verification](preserved-codex/15124/README.md) |
 
+| 18.7.3 | [Common answers with homogeneous pairs](preserved-codex/1873/src/IUEndModel1873PrintedTests.lean), [model application](preserved-codex/1873/src/IUEndModel1873Models.lean) | Both directions, one ordered-pair copy for all four requirements, and the original application to countable models at the stipulated upper bound. [Scope and verification](preserved-codex/1873/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
