@@ -1,0 +1,28 @@
+# Scope crosswalk for inv:coset
+
+## Printed argument and Lean declarations
+
+The original notation uses B for the field. In the Lean endpoint, P is that field, D n is the graph of Kₙ, B is the coset basis, and e enumerates ℕ × B. The original topology on Y is retained. All source paths below are relative to this package.
+
+| TeX lines | Lean source | Checked step |
+| --- | --- | --- |
+| 1958–1960 | [RightCosets](src/RightCosets.lean#L12) | Choose an open subgroup in each member of a countable identity neighborhood basis. Take every right coset Ha. Prove countability, nonemptiness, openness, refinement of neighborhoods and closure under U ↦ Uh. |
+| 1961–1964 | [IU911Orbit](src/IU911Orbit.lean#L59) | Apply the public ordinary Borel compact decomposition to P itself, including empty sections, over an arbitrary standard Borel Z and Polish target Y. |
+| 1965–1968 | [IU911Pieces](src/IU911Pieces.lean#L19), [IU911Category](src/IU911Category.lean#L15) | Membership in the piece means that the set of g in U with (g • z, y) outside D n is meagre in G. For open U this expresses relative comeagerness. |
+| 1969 | [IU911Category](src/IU911Category.lean#L26) | Take the complement of the nonmeagre-section quantifier on the jointly Borel bad set. A Polish presentation of Z supplies the topology needed by the public lemma. The action stays Borel. |
+| 1969–1972 | [IU911Pieces](src/IU911Pieces.lean#L40) | Intersect witnesses for a countable dense subset of the piece. For residual g in U, closedness of the ordinary compact puts the whole closure in Kₙ(gz). This also proves closedness of the piece. Density of residual sets in G gives one common g in the nonempty open U. A closed subset of its compact is compact. The dense subset may be empty. |
+| 1973–1974 | [IU911Pieces](src/IU911Pieces.lean#L71), [IU911Hits](src/IU911Hits.lean#L18) | Express the open test set as a countable union of closed sets. Each intersection with the compact section is compact. Project the restricted Borel graph by ordinary decomposition and countable union of compact-section projections. A closed miss test and finite open hits prove actual Vietoris measurability, including the empty compact. |
+| 1976–1979 | [IU911Category](src/IU911Category.lean#L44), [IU911Orbit](src/IU911Orbit.lean#L44) | For y in P at z, the Borel membership sets cover G. By Baire one is nonmeagre, so the public complement test gives a basic U on which membership is comeager. In reverse, a witness in U gives membership in P at g • z, hence at z. One surjection onto all pairs preserves the union. |
+| 1980 | [IU911Pieces](src/IU911Pieces.lean#L23), [IU911Orbit](src/IU911Orbit.lean#L22) | Right multiplication by h preserves the residual filter. The action law gives Cₙ,ᵁ(hz) = Cₙ,ᵁʰ(z), with Uh the image of U under g ↦ gh. Reindex by the translated set and use h⁻¹ for the other inclusion. Equality is of ranges, with repetitions allowed. |
+
+## Public scope and dependencies
+
+The [public coverage ledger](https://github.com/shalunov/math/blob/b709683c1a6ce69507a056f21c8aaef7acc2b0cc/invariants-and-universality/lean/Recent-coverage.md) and Lean tree were inspected at `b709683c1a6ce69507a056f21c8aaef7acc2b0cc`. No general inv:coset orbit theorem was located. The target TeX and every imported public source have identical Git blobs there and at the requested original revision.
+
+* [§9.4.1 charts](https://github.com/shalunov/math/blob/b709683c1a6ce69507a056f21c8aaef7acc2b0cc/invariants-and-universality/lean/preserved-codex/941/src/IU941Orbit.lean#L25-L59) use g⁻¹x ∈ N, hence left cosets gN of normal subgroups. This later file is absent at the original revision. The proof here uses the underlying general [countable_open_cosets](https://github.com/shalunov/math/blob/c3fe73de6e75d6969a735536f65404cdfa5ae9a3/invariants-and-universality/lean/verified/post-halfway/IUTSINormalBasisStock.lean#L51-L64). Inversion gives x ∈ Ha iff x⁻¹H = a⁻¹H. The auxiliary compatible metric requires no invariance.
+* The [Vaught test](https://github.com/shalunov/math/blob/b709683c1a6ce69507a056f21c8aaef7acc2b0cc/invariants-and-universality/lean/verified/post-halfway/IUVaughtInvariantCosetStock.lean#L11-L22) tests invariant Π⁰₃ predicates with continuous actions and quotient charts. The [row-flip proof](https://github.com/shalunov/math/blob/b709683c1a6ce69507a056f21c8aaef7acc2b0cc/invariants-and-universality/lean/verified/post-halfway/IUPrintedIdealChoice9101.lean#L4504-L4626) treats a specific XOR action. Neither is used as a general decomposition theorem.
+* The public [ordinary decomposition](https://github.com/shalunov/math/blob/c3fe73de6e75d6969a735536f65404cdfa5ae9a3/invariants-and-universality/lean/verified/post-halfway/IUOrdinaryBorelCompactDecomposition.lean#L111-L116), [category quantifier and complement test](https://github.com/shalunov/math/blob/c3fe73de6e75d6969a735536f65404cdfa5ae9a3/invariants-and-universality/lean/verified/post-halfway/IUBorelCategoryStock.lean#L18-L50), and [compact-section projection](https://github.com/shalunov/math/blob/c3fe73de6e75d6969a735536f65404cdfa5ae9a3/invariants-and-universality/lean/verified/post-halfway/IUCompactFibreOpenHits.lean#L108-L119) supply the descriptive-set-theoretic inputs.
+
+## Remaining scope
+
+Lines 1932–1942 for arbitrary classifiable Borel E require the subsequent reduction and extension argument. Lines 1982–1992 on S∞ saturation, Borel separation, removal of bad sections and selection remain separate. Lines 1944–1955 and 1994–2018 on the equivalences, separating tests and asymptotic examples remain separate as well. This package closes only the orbit argument.
