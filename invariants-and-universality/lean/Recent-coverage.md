@@ -441,6 +441,10 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 7.4.3 | [Two prescribed diffuse marginals](preserved-codex/743/src/IU743TwoPrescribedDiffuseMarginals.lean), [Haar thresholds](preserved-codex/743/src/IUPrintedDiffuse743HaarThreshold.lean) | Both sharp Haar thresholds and the common conull and comeager optimal-law conclusions on the actual recursive prime stage, with a continuous copy in the conull set. [Scope and verification](preserved-codex/743/README.md) |
 
+| 10.5.2 | [Observable cuts](verified/post-halfway/IUObservableCuts1052Stock.lean#L326) | Pointwise reflection iff the exact attained Borel-upset formula holds for every pair of probability marginals; the coupling infimum is attained at finite repair depth. Existing proof; [named dependency order](verified/post-halfway-named-history-order.tsv). |
+
+| 18.6.1 | [Mixed section hypotheses](preserved-codex/1861/src/IU1861MixedSectionHypotheses.lean) | One continuous injective copy for all four local requirements and invariant pieces, with both final pullback cubes on the same composite. [Scope and verification](preserved-codex/1861/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
