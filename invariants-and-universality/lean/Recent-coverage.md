@@ -419,6 +419,10 @@ These are complete proof packages at the original printed scope. Their sources a
 | 16.2.6 | [Borel multilinear operations](preserved-codex/1626/src/CycleTheorem.lean) | Exact Kunen criterion for higher arity and unconditional unary/empty case, with repeated and cyclic sorts. [Verification notes](preserved-codex/1626/README.md) |
 | 16.4.4 | [Regressive operations](preserved-codex/1644/src/RegressiveOperations.lean) | Countable universality for regressive guests without full universality, and the same-operation distinction at the stated regular uncountable cardinals. [Verification notes](preserved-codex/1644/README.md) |
 
+| 15.6.1 | [Boundary at three](preserved-codex/15613/src/IU156Boundary.lean) | The five original equation-class cases, with internal versus arbitrary reduct hosts and exactness under the printed cardinal equality. [Verification notes](preserved-codex/15613/README.md) |
+| 15.6.3 | [Sharp small-class refinements](preserved-codex/15613/src/IU156Small.lean) | Exact class-three group size and exponents in every printed refinement, including the uniquely divisible torsion-free case. [Verification notes](preserved-codex/15613/README.md) |
+| 18.5.1 | [Countable separation](preserved-codex/1851/src/IU1851PrintedCountableSeparation.lean) | Countable Fréchet separation, the exact cover minimum and the improper case; the three analytic finiteness conditions. [Verification notes](preserved-codex/1851/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
