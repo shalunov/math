@@ -402,6 +402,7 @@ These are complete proof packages at the original printed scope. Their sources a
 | 9.4.16 | [Lean source](preserved-pro/9416/src/Printed.lean) | Fixed countable bases: the original smooth whole-fiber counterexample at the stated scope. [Package notes](preserved-pro/9416/README.md) |
 | 11.4.3 | [Lean source](preserved-pro/1143/src/IU1143ChangingTheBasePrintedFullOriginal.lean) | Changing the base: the same nominal law and one readout isometry for all Borel cuts. [Package notes](preserved-pro/1143/README.md) |
 | 15.8.1 | [Lean source](preserved-pro/1581/src/IU1581BothArmsExactNumberFinal.lean) | The two last-layer group universality results, for the actual free nilpotent groups and path groups. [Package notes](preserved-pro/1581/README.md) |
+| 15.10.3 | [Exact width](preserved-pro/15103/src/IU15103Printed.lean) | Exact width at all infinite cardinals: Lie, associative, and exponent-p group witnesses, including arbitrary eligible host lower bounds. [Verification notes](preserved-pro/15103/README.md) |
 
 ## Gregory downstream corollaries
 
