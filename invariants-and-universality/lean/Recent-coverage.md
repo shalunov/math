@@ -400,10 +400,12 @@ These are complete proof packages at the original printed scope. Their sources a
 | Printed claim | Lean endpoint | Scope and verification notes |
 | --- | --- | --- |
 | 3.4.1 | [Lean source](preserved-pro/341/src/GregoryAudit.lean) | Gregory's theorem on the actual marked model, including the two Γ arguments and ordered read. [Package notes](preserved-pro/341/README.md) |
+| 6.3.4 | [Simultaneous thinning](preserved-codex/634/src/IU634SimultaneousThinning.lean) | One continuous rowwise reduction for all prescribed marked or unmarked charts, including the individual reductions. [Verification notes](preserved-codex/634/README.md) |
 | 9.4.16 | [Lean source](preserved-pro/9416/src/Printed.lean) | Fixed countable bases: the original smooth whole-fiber counterexample at the stated scope. [Package notes](preserved-pro/9416/README.md) |
 | 11.4.3 | [Lean source](preserved-pro/1143/src/IU1143ChangingTheBasePrintedFullOriginal.lean) | Changing the base: the same nominal law and one readout isometry for all Borel cuts. [Package notes](preserved-pro/1143/README.md) |
 | 15.8.1 | [Lean source](preserved-pro/1581/src/IU1581BothArmsExactNumberFinal.lean) | The two last-layer group universality results, for the actual free nilpotent groups and path groups. [Package notes](preserved-pro/1581/README.md) |
 | 15.10.3 | [Exact width](preserved-pro/15103/src/IU15103Printed.lean) | Exact width at all infinite cardinals: Lie, associative, and exponent-p group witnesses, including arbitrary eligible host lower bounds. [Verification notes](preserved-pro/15103/README.md) |
+| 16.4.4 | [Regressive operations](preserved-codex/1644/src/RegressiveOperations.lean) | Countable universality for regressive guests without full universality, and the same-operation distinction at the stated regular uncountable cardinals. [Verification notes](preserved-codex/1644/README.md) |
 
 ## Gregory downstream corollaries
 

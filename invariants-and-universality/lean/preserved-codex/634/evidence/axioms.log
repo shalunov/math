@@ -1,0 +1,49 @@
+def InvariantsUniversality.Chapter6.Thinning.E0 : C → C → Prop :=
+fun x y => ∃ N, ∀ i ≥ N, x i = y i
+def InvariantsUniversality.Chapter6.Thinning.RowsE0 : Grid → Grid → Prop :=
+fun x y => ∀ (j : ℕ), E0 (x j) (y j)
+structure InvariantsUniversality.Chapter6.Thinning.Test (D : Rows) : Type
+number of parameters: 1
+fields:
+  InvariantsUniversality.Chapter6.Thinning.Test.use : Set (ℕ × Bool)
+  InvariantsUniversality.Chapter6.Thinning.Test.marker : Option ℕ
+  InvariantsUniversality.Chapter6.Thinning.Test.doubled : ∀ (j : ℕ),
+      (j, false) ∈ self.use → (j, true) ∈ self.use → ∃ k, self.marker = some k ∧ k ∈ D j
+  InvariantsUniversality.Chapter6.Thinning.Test.U : Set (↑self.use → C)
+  InvariantsUniversality.Chapter6.Thinning.Test.ho : IsOpen self.U
+  InvariantsUniversality.Chapter6.Thinning.Test.hd : Dense self.U
+constructor:
+  InvariantsUniversality.Chapter6.Thinning.Test.mk {D : Rows} (use : Set (ℕ × Bool)) (marker : Option ℕ)
+    (doubled : ∀ (j : ℕ), (j, false) ∈ use → (j, true) ∈ use → ∃ k, marker = some k ∧ k ∈ D j) (U : Set (↑use → C))
+    (ho : IsOpen U) (hd : Dense U) : Test D
+def InvariantsUniversality.Chapter6.Thinning.Test.images : {D : Rows} →
+  (t : Test D) → (Grid → Grid) → (Bool → Grid) → ↑t.use → C :=
+fun {D} t F x s => F (x (↑s).2) (↑s).1
+def InvariantsUniversality.Chapter6.Thinning.Test.trigger : {D : Rows} → Test D → (Bool → Grid) → Prop :=
+fun {D} t x => ∀ (k : ℕ), t.marker = some k → ¬E0 (x false k) (x true k)
+InvariantsUniversality.Chapter6.Thinning.simultaneous_thinning.{u_1} (D : Rows) (self : ∀ (j : ℕ), j ∈ D j)
+  {I : Type u_1} [Countable I] (t : I → Test D) :
+  ∃ F,
+    Continuous F ∧
+      (∀ (x y : Grid), RowsE0 (F x) (F y) ↔ RowsE0 x y) ∧
+        (∀ (j : ℕ) (x y : Grid), (∀ r ∈ D j, x r = y r) → F x j = F y j) ∧
+          (∀ (j : ℕ) (x y : Grid), F x j = F y j → x j = y j) ∧
+            (∀ (j : ℕ) (x y : Grid), E0 (F x j) (F y j) → E0 (x j) (y j)) ∧
+              (∀ (j : ℕ) (x y : Grid), (∀ r ∈ D j, E0 (x r) (y r)) → E0 (F x j) (F y j)) ∧
+                ∀ (a : I) (x : Bool → Grid), (t a).trigger x → (t a).images F x ∈ (t a).U
+InvariantsUniversality.Chapter6.Thinning.individual_reductions.{u_1} {I : Type u_1} [Countable I]
+  (t : I → Test fun j => {j}) :
+  ∃ f,
+    (∀ (j : ℕ), Continuous (f j) ∧ Function.Injective (f j) ∧ ∀ (u v : C), E0 (f j u) (f j v) ↔ E0 u v) ∧
+      ∀ (a : I) (x : Bool → Grid), (t a).trigger x → (fun s => f (↑s).1 (x (↑s).2 (↑s).1)) ∈ (t a).U
+'InvariantsUniversality.Chapter6.Thinning.finiteBank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.Chapter6.Thinning.batch_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.Chapter6.Thinning.limit_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.Chapter6.Thinning.limit_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.Chapter6.Thinning.passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.Chapter6.Thinning.simultaneous_thinning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.Chapter6.Thinning.individual_reductions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

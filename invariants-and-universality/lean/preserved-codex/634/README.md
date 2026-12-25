@@ -1,0 +1,7 @@
+# Invariants and Universality, §6.3.4: Simultaneous thinning
+
+[Printed lemma and proof](https://github.com/shalunov/math/blob/6719071f005f8d9ae67db861c070d963ec04c29b/invariants-and-universality/Source/Choice-on-Quotients.tex#L305-L335) · [Lean endpoints](src/IU634SimultaneousThinning.lean) · [Named imports and order](imports.tsv) · [Pins](pins.tsv) · [Kernel log](evidence/kernel.log) · [Axiom report](evidence/axioms.log)
+
+`InvariantsUniversality.Chapter6.Thinning.simultaneous_thinning` constructs one continuous reduction of rowwise `E₀` for an arbitrary countable family of dense open chart tests. Each output row depends only on its specified finite input rows. Every marked test is met when its marker inputs are inequivalent; unmarked tests are met for all inputs. The same source exports `individual_reductions`, using singleton dependencies to give continuous injective row reductions, including the finite-row tests from the last sentence. The raw word construction needs no determinacy premise; this package makes no claim about other results in the section.
+
+The seven modules use only the three Mathlib roots listed in the import table, plus their own earlier files. The original run used Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. All seven modules have recorded stock-kernel success; the named axiom queries report only `propext`, `Classical.choice`, and `Quot.sound`. The release checked the source bytes and existing evidence, without rerunning Lean.
