@@ -402,3 +402,13 @@ These are complete proof packages at the original printed scope. Their sources a
 | 9.4.16 | [Lean source](preserved-pro/9416/src/Printed.lean) | Fixed countable bases: the original smooth whole-fiber counterexample at the stated scope. [Package notes](preserved-pro/9416/README.md) |
 | 11.4.3 | [Lean source](preserved-pro/1143/src/IU1143ChangingTheBasePrintedFullOriginal.lean) | Changing the base: the same nominal law and one readout isometry for all Borel cuts. [Package notes](preserved-pro/1143/README.md) |
 | 15.8.1 | [Lean source](preserved-pro/1581/src/IU1581BothArmsExactNumberFinal.lean) | The two last-layer group universality results, for the actual free nilpotent groups and path groups. [Package notes](preserved-pro/1581/README.md) |
+
+## Gregory downstream corollaries
+
+| Printed claim | Lean endpoint | Scope |
+| --- | --- | --- |
+| 3.4.3 | [GregoryClique](preserved-pro/chapter-3/src/GregoryClique.lean) | The clique case on real infinite-clique enumerations, allowing repetitions. |
+| 3.4.4 | [ChangingHost](preserved-pro/chapter-3/src/ChangingHost.lean) | Both changing-host implications, simultaneous ordered tests, and the single-color pinning obstruction. |
+| 3.5.3 | [PinsArrows](preserved-pro/chapter-3/src/PinsArrows.lean) | Both jump equivalences, simultaneous homogeneity, and the unrestricted arbitrary-rank negative conclusions. |
+
+See the [pinned dependencies and verification notes](preserved-pro/chapter-3/README.md).
