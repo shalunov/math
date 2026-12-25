@@ -400,6 +400,7 @@ These are complete proof packages at the original printed scope. Their sources a
 | Printed claim | Lean endpoint | Scope and verification notes |
 | --- | --- | --- |
 | 3.4.1 | [Lean source](preserved-pro/341/src/GregoryAudit.lean) | Gregory's theorem on the actual marked model, including the two Γ arguments and ordered read. [Package notes](preserved-pro/341/README.md) |
+| 3.4.2 | [Countability hull](preserved-pro/341/src/IUGregoryActualPrintedCountabilityHullCodeFreeEndpoint.lean), [Borel code](preserved-pro/341/src/IUGregoryBorelForceCompiler.lean#L186), [sentence](preserved-pro/341/src/IUGregoryActualBorelHullSentenceGroundValue.lean#L12) | Already checked in the preserved Gregory package: Borel hull, and the single infinitary sentence for an arbitrary Borel set. [Existing verification notes](preserved-pro/341/README.md) |
 | 4.5.7 | [First two jumps](preserved-codex/457/src/IUPrintedTwoJump457.lean) | Binary first-two-jump criterion and the arbitrary classifiable-host countable/simultaneous versions. [Evidence](preserved-codex/457/README.md) |
 | 4.6.2 | [Meager-spectrum products](preserved-codex/4623/src/IUForestProduct462.lean) | Exact product with a nonempty countable family of jumps, including rank zero. [Evidence](preserved-codex/4623/README.md) |
 | 4.6.3 | [Conditional bounds](preserved-codex/4623/src/IUForestBounds463.lean) | Exact supported coordinate bounds and simultaneous Borel attainment at the printed hypotheses. [Evidence](preserved-codex/4623/README.md) |
