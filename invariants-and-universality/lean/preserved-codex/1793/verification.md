@@ -1,0 +1,5 @@
+# Recorded verification for §17.9.3
+
+The [original producer receipt excerpt](receipts/producer.txt) is exact: 1,892 bytes, SHA-256 `4b40708581d7724e8e21ea48e2b46a7993058fb19b092436e4e65e176879e75f`. It records warning-as-error Lean 4.35.0 verification at trust zero, a separate targeted stock `leanchecker` success, and 14 reports with exactly the standard three axioms. The named dependency, both exact source commits, objects' recorded identities, and commands appear in the excerpt. The recovered proof matches the original 34,080-byte checked source and its exact patch (SHA-256 `ae7bd95f7bac2f5dfb86504c9001b186a2e91de3d8fd50682925bf734e9d25b2`).
+
+The producer's larger workspace receipt was reported as 3,306 bytes, SHA-256 `74a5cbec09056ff9babdd193842af9b374f2a230fc41722fa6c4c3a16cff7906`; it is not included here. Only the explicit targeted kernel check is counted. The reported interrupted exploratory checker help command is not evidence of another replay. No public prerequisite was rerun for this release.
