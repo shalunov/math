@@ -1,0 +1,59 @@
+import IUForestProduct462
+import IUForestBounds463
+
+/- Inspect the four endpoint signatures and every public theorem added here. -/
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.Times.equivalence
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.Times.reduces
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.InSpectrum.congr
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.zero_degree
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.InSpectrum.times_empty_jumps
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.assemble
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.Retains.into_dense
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.Retains.times_cantor
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.generic_gdelta
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.generic_polish
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.generic_nonempty
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.onGeneric_equivalence
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.onGeneric_borel
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.empty_product
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.degree_of_each
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.product_reduction
+#print axioms InvariantsUniversality.Chapter4.Interval.forestSource_coordinate
+#print axioms InvariantsUniversality.Chapter4.Interval.forest_countable_sup
+#print axioms InvariantsUniversality.Chapter4.Interval.forest_interval_product_degree
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.prefix_intersection
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.prefix_equiv
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.prefix_measurable
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.space_borel
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.space_polish
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.coordinate_maximum
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.interval_criterion
+#print axioms InvariantsUniversality.Chapter4.Interval.forestAdmissible_iff_scalar
+#print axioms InvariantsUniversality.Chapter4.Interval.forestBound_eq_scalar
+#print axioms InvariantsUniversality.Chapter4.Interval.forest_simultaneous_attainment
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.product_copy
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.prefix_coordinate_upper
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.copy_le_upper
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.class_maximum
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.pullback_intersection
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.rules_on_copy
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.copy_on_common_map
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.prefix_permitted
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.zero_array
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.bound_attained
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.forced_le_bound
+#print axioms InvariantsUniversality.Chapter4.Interval.ForestBounds.simultaneous_borel
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.bounds_from_common_map
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.common_map_of_461
+#check InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.printed_conditional_bounds_4_6_3
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.printed_conditional_bounds_4_6_3
+#check InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.printed_conditional_bounds_4_6_3_at_heights
+#print axioms InvariantsUniversality.Chapter4.Interval.PrintedForestDiagramSpec.printed_conditional_bounds_4_6_3_at_heights
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.Times.analytic
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.forest_borel
+#check InvariantsUniversality.Chapter4.MeagerSpectrum.printed_forest_product_4_6_2
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.printed_forest_product_4_6_2
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.InSpectrum.times_zero
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.InSpectrum.times_positive
+#check InvariantsUniversality.Chapter4.MeagerSpectrum.printed_meager_spectrum_product_4_6_2
+#print axioms InvariantsUniversality.Chapter4.MeagerSpectrum.printed_meager_spectrum_product_4_6_2

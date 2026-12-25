@@ -400,6 +400,13 @@ These are complete proof packages at the original printed scope. Their sources a
 | Printed claim | Lean endpoint | Scope and verification notes |
 | --- | --- | --- |
 | 3.4.1 | [Lean source](preserved-pro/341/src/GregoryAudit.lean) | Gregory's theorem on the actual marked model, including the two Γ arguments and ordered read. [Package notes](preserved-pro/341/README.md) |
+| 4.5.7 | [First two jumps](preserved-codex/457/src/IUPrintedTwoJump457.lean) | Binary first-two-jump criterion and the arbitrary classifiable-host countable/simultaneous versions. [Evidence](preserved-codex/457/README.md) |
+| 4.6.2 | [Meager-spectrum products](preserved-codex/4623/src/IUForestProduct462.lean) | Exact product with a nonempty countable family of jumps, including rank zero. [Evidence](preserved-codex/4623/README.md) |
+| 4.6.3 | [Conditional bounds](preserved-codex/4623/src/IUForestBounds463.lean) | Exact supported coordinate bounds and simultaneous Borel attainment at the printed hypotheses. [Evidence](preserved-codex/4623/README.md) |
+| 5.1.1 | [Replacing classes](preserved-codex/511/src/ReplacingClasses.lean) | Borel class replacement, exact multiset readback, and single and simultaneous jump reductions. [Evidence](preserved-codex/511/README.md) |
+| 9.4.1 | [Marked rosters](preserved-codex/941/src/IU941.lean) | All five marked-ideal classification, product and orbit clauses. [Evidence](preserved-codex/941/README.md) |
+| 9.8.1 | [Simultaneous largeness](preserved-codex/981/src/IUPrintedSimultaneousLargeness981.lean) | Exact Σ¹₂-completeness for strict choice with globally Gδ double-large sections. [Evidence](preserved-codex/981/README.md) |
+| 15.12.7 | [One Horn law](preserved-pro/15127/src/IUPrinted15127ExactOneHornD8AllClausesFromOriginalModelData.lean) | D₈, the order-32 countermodel, and exact attained internal host number ℵ₃ in the indicated model. [Evidence](preserved-pro/15127/README.md) |
 | 6.3.4 | [Simultaneous thinning](preserved-codex/634/src/IU634SimultaneousThinning.lean) | One continuous rowwise reduction for all prescribed marked or unmarked charts, including the individual reductions. [Verification notes](preserved-codex/634/README.md) |
 | 9.4.16 | [Lean source](preserved-pro/9416/src/Printed.lean) | Fixed countable bases: the original smooth whole-fiber counterexample at the stated scope. [Package notes](preserved-pro/9416/README.md) |
 | 11.4.3 | [Lean source](preserved-pro/1143/src/IU1143ChangingTheBasePrintedFullOriginal.lean) | Changing the base: the same nominal law and one readout isometry for all Borel cuts. [Package notes](preserved-pro/1143/README.md) |

@@ -1,0 +1,123 @@
+2026-12-25T16:19:57Z
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+a7022abb7764c430977077b5e48e8a7aab6e700b173e2068ba876fa62f20c3ba  AuditLower.lean
+lean AuditLower.lean
+def InvariantsUniversality.OneHornD8.IntervalMaskPacket.phiFalse.{u} : {G : Type u} →
+  [Group G] → IntervalMaskPacket G → IntervalMaskPacket G → Prop :=
+fun {G} [Group G] a b =>
+  a.refs = b.refs ∧ a.guarded ∧ b.guarded ∧ maskM (a.slots 0) (b.slots 6) = maskE a.refs (a.slots 2)
+def InvariantsUniversality.OneHornD8.IntervalMaskPacket.phiTrue.{u} : {G : Type u} →
+  [Group G] → IntervalMaskPacket G → IntervalMaskPacket G → Prop :=
+fun {G} [Group G] b c =>
+  b.refs = c.refs ∧
+    b.guarded ∧
+      c.guarded ∧
+        maskM (c.slots 1) (b.slots 7) = maskE c.refs (c.slots 3) ∧
+          maskM (b.slots 6) (c.slots 4) = maskM (b.slots 7) (c.slots 4) ∧
+            maskM (b.slots 7) (c.slots 4) = maskM (c.slots 5) (b.slots 8)
+def InvariantsUniversality.OneHornD8.IntervalMaskPacket.psiBody.{u} : {G : Type u} →
+  [Group G] →
+    IntervalMaskPacket G → IntervalMaskPacket G → IntervalMaskPacket G → OriginalMask G → OriginalMask G → Prop :=
+fun {G} [Group G] a c d D D' =>
+  maskGuard a.refs D ∧
+    maskGuard a.refs D' ∧
+      maskM (a.slots 0) (d.slots 5) = maskM (c.slots 1) (d.slots 5) ∧
+        maskM (a.slots 2) (d.slots 4) = maskE a.refs D ∧
+          maskM (c.slots 3) (d.slots 4) = maskE a.refs D' ∧ maskE a.refs D ≠ maskE a.refs D'
+def InvariantsUniversality.OneHornD8.IntervalMaskPacket.psi.{u} : {G : Type u} →
+  [Group G] → IntervalMaskPacket G → IntervalMaskPacket G → IntervalMaskPacket G → Prop :=
+fun {G} [Group G] a c d =>
+  a.refs = c.refs ∧ a.refs = d.refs ∧ a.guarded ∧ c.guarded ∧ d.guarded ∧ ∃ D D', a.psiBody c d D D'
+structure IU.Root.Ch17.JointGroups.IntervalLadderSystem.{u} (c d : Cardinal.{u}) : Type u
+number of parameters: 2
+fields:
+  IU.Root.Ch17.JointGroups.IntervalLadderSystem.ladder : IntervalOrdinal c → IntervalOrdinal d → IntervalOrdinal c
+  IU.Root.Ch17.JointGroups.IntervalLadderSystem.mono : ∀ (i : IntervalOrdinal c), StrictMono (self.ladder i)
+  IU.Root.Ch17.JointGroups.IntervalLadderSystem.limit : ∀ (i : IntervalOrdinal c) (x : IntervalOrdinal d),
+      Order.IsSuccLimit ↑(Ordinal.ToType.toOrd (self.ladder i x))
+  IU.Root.Ch17.JointGroups.IntervalLadderSystem.guesses : ∀ (E : Set (IntervalOrdinal c)),
+      IsClub E → ∃ i, Set.range (self.ladder i) ⊆ E
+constructor:
+  IU.Root.Ch17.JointGroups.IntervalLadderSystem.mk.{u} {c d : Cardinal.{u}}
+    (ladder : IntervalOrdinal c → IntervalOrdinal d → IntervalOrdinal c)
+    (mono : ∀ (i : IntervalOrdinal c), StrictMono (ladder i))
+    (limit : ∀ (i : IntervalOrdinal c) (x : IntervalOrdinal d), Order.IsSuccLimit ↑(Ordinal.ToType.toOrd (ladder i x)))
+    (guesses : ∀ (E : Set (IntervalOrdinal c)), IsClub E → ∃ i, Set.range (ladder i) ⊆ E) : IntervalLadderSystem c d
+def IU.Root.Ch17.JointGroups.IntervalExclusion.{u} : {Y : Type u} → (Bool → Y → Y → Prop) → (Y → Y → Y → Prop) → Prop :=
+fun {Y} phi psi => ∀ (a b c d : Y), phi false a b → phi true b c → phi true b d → psi a c d → False
+def IU.Root.Ch17.JointGroups.IntervalRealizes.{u} : {X Y : Type u} →
+  [LinearOrder X] → (Bool → Y → Y → Prop) → (Y → Y → Y → Prop) → (X → X → Bool) → (X → Y) → Prop :=
+fun {X Y} [LinearOrder X] phi psi f a =>
+  (∀ ⦃i j : X⦄, i < j → phi (f i j) (a i) (a j)) ∧
+    ∀ ⦃i j k : X⦄, i < j → j < k → (∀ t ∈ Set.Icc i j, f t k = false) → psi (a i) (a j) (a k)
+def InvariantsUniversality.OneHornD8.actualD8RunGuestGroup.{u} : {X : Type u} →
+  [inst : LinearOrder X] → (f : X → X → Bool) → Subgroup (ActualZeroRunCoordinates f → ActualD8) :=
+fun {X} [LinearOrder X] f => Subgroup.closure (Set.range (actualD8RunGenerator f))
+def InvariantsUniversality.OneHornD8.actualD8RunGuestRightMask.{u} : {X : Type u} →
+  [inst : LinearOrder X] → (f : X → X → Bool) → X → X → ↥(actualD8RunGuestGroup f) × ↥(actualD8RunGuestGroup f) :=
+fun {X} [LinearOrder X] f j k => (⟨(actualRunRightProductMask f j k).1, ⋯⟩, ⟨(actualRunRightProductMask f j k).2, ⋯⟩)
+InvariantsUniversality.OneHornD8.actualD8RunGuestGroup_card_le.{u} {X : Type u} [LinearOrder X] (f : X → X → Bool)
+  (κ : Cardinal.{u}) (hκ : Cardinal.aleph0 ≤ κ) (hX : Cardinal.mk X ≤ κ) : Cardinal.mk ↥(actualD8RunGuestGroup f) ≤ κ
+InvariantsUniversality.OneHornD8.actualD8RunGuestPackets_realize.{u} {X : Type u} [LinearOrder X] (f : X → X → Bool) :
+  IntervalRealizes IntervalMaskPacket.phi IntervalMaskPacket.psi f (actualD8RunGuestPacket f)
+InvariantsUniversality.OneHornD8.actualD8_single_Horn_one_interval_lower.{u} {κ ν : Cardinal.{u}} (hκ : κ.IsRegular)
+  (huc : Cardinal.aleph0 < κ) (hν : Cardinal.aleph0 ≤ ν) (hνκ : ν < κ) (hlarge : κ < 2 ^ ν)
+  (L : IntervalLadderSystem κ ν) {J : Type u} (H : J → ActualD8HornCarrier) (hCover : ActualD8HornCoverFamily κ H) :
+  2 ^ ν ≤ Cardinal.mk J
+InvariantsUniversality.OneHornD8.actualD8_single_Horn_exact_internal_host_number_in_printed_model.{u}
+  {κ ν : Cardinal.{u}} (hκ : κ.IsRegular) (huc : Cardinal.aleph0 < κ) (hν : Cardinal.aleph0 ≤ ν) (hνκ : ν < κ)
+  (hlarge : κ < 2 ^ ν) (L : IntervalLadderSystem κ ν) (hPower : 2 ^ ν = 2 ^ κ) :
+  IsLeast (ActualD8HornHostCosts κ) (2 ^ κ)
+InvariantsUniversality.OneHornD8.printed_15_12_7_exact_one_Horn_D8_from_original_model_data.{u} {κ ν : Cardinal.{u}}
+  (hκ : κ.IsRegular) (huc : Cardinal.aleph0 < κ) (hν : Cardinal.aleph0 ≤ ν) (hνκ : ν < κ) (hlarge : κ < 2 ^ ν)
+  (L : IntervalLadderSystem κ ν) (hPower : 2 ^ ν = 2 ^ κ) :
+  SatisfiesActualElevenMaskHorn ActualD8 ∧
+    Nat.card ActualD8CentralProduct = 32 ∧
+      (∃ F, F.Antecedent ∧ ¬F.Conclusion) ∧ IsLeast (ActualD8HornHostCosts κ) (2 ^ κ)
+InvariantsUniversality.OneHornD8.printed_15_12_7_exact_aleph_three_from_indicated_model.{u}
+  (_hContinuum : 2 ^ Cardinal.aleph0 = Cardinal.aleph 2) (hPower1 : 2 ^ Cardinal.aleph 1 = Cardinal.aleph 3)
+  (hPower2 : 2 ^ Cardinal.aleph 2 = Cardinal.aleph 3) (L : IntervalLadderSystem (Cardinal.aleph 2) (Cardinal.aleph 1)) :
+  SatisfiesActualElevenMaskHorn ActualD8 ∧
+    Nat.card ActualD8CentralProduct = 32 ∧
+      (∃ F, F.Antecedent ∧ ¬F.Conclusion) ∧ IsLeast (ActualD8HornHostCosts (Cardinal.aleph 2)) (Cardinal.aleph 3)
+'InvariantsUniversality.OneHornD8.IntervalMaskPacket.original_horn_yields_actual_interval_exclusion' depends on axioms: [propext]
+'InvariantsUniversality.OneHornD8.IntervalMaskPacket.intervalPhi_preserved' depends on axioms: [propext]
+'InvariantsUniversality.OneHornD8.IntervalMaskPacket.intervalPsi_preserved' depends on axioms: [propext]
+'InvariantsUniversality.OneHornD8.original_three_tasks_never_coincide' depends on axioms: [propext]
+'InvariantsUniversality.OneHornD8.actualZeroRunCoordinates_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.actualRun_zero_triple_product_masks_separate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.actualD8PowerRunPacket_psiBody_exact_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.actualD8PowerRunPackets_realize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.actualD8RunGuestGroup_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.actualD8RunGuestPackets_realize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.actualD8RunGuest_satisfies_group_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.actualD8RunGuest_satisfies_Horn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.actualD8_single_Horn_one_interval_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.actualD8_single_Horn_exact_internal_host_number_in_printed_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.printed_15_12_7_exact_one_Horn_D8_from_original_model_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OneHornD8.printed_15_12_7_exact_aleph_three_from_indicated_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

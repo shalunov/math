@@ -1,0 +1,22 @@
+import IUPrinted15127ActualD8Order32CentralProductExactHornCountermodel
+
+open InvariantsUniversality.OneHornD8
+#print ActualD8
+#check (DihedralGroup.nat_card : Nat.card ActualD8 = 8)
+#print Mask
+#print OriginalMaskFrame.Guards
+#print OriginalMaskFrame.Antecedent
+#print OriginalMaskFrame.Conclusion
+#print ActualD8CentralProduct
+#print literalCProductFailureFrame
+#check actualD8_satisfies_original_eleven_mask_Horn
+#check actualD8_central_product_order
+#check actualD8_central_product_violates_original_eleven_mask_Horn
+#print axioms d8_commutator_table
+#print axioms actualD8_satisfies_original_eleven_mask_Horn
+#print axioms actualD8_diagonal_subgroup_order
+#print axioms actualD8_central_product_order
+#print axioms centralProduct_agrees_on_central_involutions
+#print axioms centralProduct_central_involution_ne_one
+#print axioms literalCProductFailureFrame_antecedent
+#print axioms actualD8_central_product_violates_original_eleven_mask_Horn

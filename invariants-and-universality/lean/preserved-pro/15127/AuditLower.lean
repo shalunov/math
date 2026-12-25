@@ -1,0 +1,36 @@
+import IUPrinted15127ExactOneHornD8AllClausesFromOriginalModelData
+
+open InvariantsUniversality.OneHornD8
+open IU.Root.Ch17.JointGroups
+
+#print IntervalMaskPacket.phiFalse
+#print IntervalMaskPacket.phiTrue
+#print IntervalMaskPacket.psiBody
+#print IntervalMaskPacket.psi
+#print IntervalLadderSystem
+#print IntervalExclusion
+#print IntervalRealizes
+#print actualD8RunGuestGroup
+#print actualD8RunGuestRightMask
+#check actualD8RunGuestGroup_card_le
+#check actualD8RunGuestPackets_realize
+#check actualD8_single_Horn_one_interval_lower
+#check actualD8_single_Horn_exact_internal_host_number_in_printed_model
+#check printed_15_12_7_exact_one_Horn_D8_from_original_model_data
+#check printed_15_12_7_exact_aleph_three_from_indicated_model
+#print axioms IntervalMaskPacket.original_horn_yields_actual_interval_exclusion
+#print axioms IntervalMaskPacket.intervalPhi_preserved
+#print axioms IntervalMaskPacket.intervalPsi_preserved
+#print axioms original_three_tasks_never_coincide
+#print axioms actualZeroRunCoordinates_card_le
+#print axioms actualRun_zero_triple_product_masks_separate
+#print axioms actualD8PowerRunPacket_psiBody_exact_witnesses
+#print axioms actualD8PowerRunPackets_realize
+#print axioms actualD8RunGuestGroup_card_le
+#print axioms actualD8RunGuestPackets_realize
+#print axioms actualD8RunGuest_satisfies_group_identities
+#print axioms actualD8RunGuest_satisfies_Horn
+#print axioms actualD8_single_Horn_one_interval_lower
+#print axioms actualD8_single_Horn_exact_internal_host_number_in_printed_model
+#print axioms printed_15_12_7_exact_one_Horn_D8_from_original_model_data
+#print axioms printed_15_12_7_exact_aleph_three_from_indicated_model
