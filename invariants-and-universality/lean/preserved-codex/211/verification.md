@@ -1,0 +1,9 @@
+# Recorded verification for §2.1.1
+
+The checked package uses Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, pinned Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and the source identities in [source-order.tsv](source-order.tsv). The public Mathlib product-measure source is Git blob `ee5def80f48870bab69d50c8e9b7ed515c6c66d4`.
+
+- For the 22 new sources, the producer used `lean -DwarningAsError=true --root=marked -o "$out/$m.olean" "marked/$m.lean"` and separately `leanchecker --verbose "$m"`. All 22 compiler streams were empty and both checks exited 0 for every module, as shown in the exact [exit records](receipts/exits.tsv).
+- The original independent [axiom audit source](receipts/audit.lean) imports `IU211Sections`. Its [189 exact output lines](receipts/axioms.log) and [exit 0](receipts/axioms.exit) are preserved. The four main statements and the section results pass the allowlist of `propext`, `Classical.choice` and `Quot.sound`.
+- The separately checked [row-permutation input](src/IURowPermutation211.lean) was retained from the previous proof. The previous producer recorded successful warning-as-error compilation, named kernel replay, and 52 named axiom reports with only the same allowed axioms. Its source is SHA-256 `75ce6078f844a4e4fa0adaa82e19d89c55056c473a954f20d17978dfdc92b776` and the reused object was recorded as `4bc1fd204215945709cb08b8ff15e2c3a779103f62b4469ba6e06b86871deab4`. The retained input did not enter the 22 new replays.
+
+The exact original checked patch was SHA-256 `31537c6175e5ca645a8cf405a0cb7c5bf1483aaf1e25c6f1a7479cee6d640fe0`, 116,860 bytes, and the verification delivery was SHA-256 `d32013282f516fb4caf4234cce2120678b4a4849df3314bdc3583f1e98d293ef`, 47,200 bytes. The release contains normal sources and selected original text receipts, not the patch, archive or compiled objects. It does not claim a new replay or a compile using an unrecorded trust flag.

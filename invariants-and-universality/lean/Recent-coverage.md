@@ -399,6 +399,7 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | Printed claim | Lean endpoint | Scope and verification notes |
 | --- | --- | --- |
+| 2.1.1 | [Least finite supports](preserved-codex/211/src/IU211Rowcore.lean#L118) | Both original row actions under probability and category, common least supports, and simultaneous conditional Borel versions. [Proof and verification](preserved-codex/211/README.md) |
 | 3.4.1 | [Lean source](preserved-pro/341/src/GregoryAudit.lean) | Gregory's theorem on the actual marked model, including the two Γ arguments and ordered read. [Package notes](preserved-pro/341/README.md) |
 | 3.4.2 | [Countability hull](preserved-pro/341/src/IUGregoryActualPrintedCountabilityHullCodeFreeEndpoint.lean), [Borel code](preserved-pro/341/src/IUGregoryBorelForceCompiler.lean#L186), [sentence](preserved-pro/341/src/IUGregoryActualBorelHullSentenceGroundValue.lean#L12) | Already checked in the preserved Gregory package: Borel hull, and the single infinitary sentence for an arbitrary Borel set. [Existing verification notes](preserved-pro/341/README.md) |
 | 3.7.1 | [Failure of the intermediate diagram](preserved-codex/371/src/IUShaniDiagram.lean#L39) | The literal filter relation at every finite height, failure of generic factorization through every lower truncation, and the original two-map downward factorization, including height two. [Verification notes](preserved-codex/371/README.md) |
