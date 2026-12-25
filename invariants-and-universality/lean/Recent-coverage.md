@@ -447,6 +447,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 11.9.8 | [Dales–Plebanek Problem 4.5](preserved-codex/1198/src/IU1198DalesPlebanek.lean) | The printed existential compactum and both exact Maharam multiplicities on one square, under the stated cardinal assumptions. [Scope and verification](preserved-codex/1198/README.md) |
 
+| 2.4.1 | [Countable powers and class complexity](preserved-codex/241/src/PowerMain.lean#L87) | Both directions of the relative primeness theorem for countable powers and the original pointwise class-tail argument. [Scope and verification](preserved-codex/241/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
