@@ -378,3 +378,27 @@ See [the strict replay instructions](verified/post-halfway/Insertion1051-replay.
 | 9.4.3 | [IUPrintedMarkedRosterLookup943Exact](marked/IUPrintedMarkedRosterLookup943Exact.lean) | Every invariant Borel field of nonempty countable sets of reals for a relation Borel reducible to EΠ has a nonempty invariant Borel thinning and a Borel enumeration by actual reals. The whole ordered code takes only countably many values on each original class. |
 
 See [the strict replay instructions](marked/MarkedRosterLookup943-replay.md).
+
+## Earlier complete results now indexed
+
+| Printed claim | Lean endpoint | Scope and verification notes |
+| --- | --- | --- |
+| 11.7.2 | [Lean source](measure/MeasureSigmaJoin.lean) | The three σ-join equivalences, with the block trace and generation conclusions. [Package notes](measure/README.md) |
+| 13.3.2 | [Lean source](transport-endpoints/measurable-tests/BorelTests.lean) | Measurable tests for unrestricted and diffuse Borel relations. [Package notes](transport-endpoints/README.md) |
+| 13.4.1 | [Lean source](transport/Chapter13MomentPricing.lean) | Compact restrictions and modified prices for moment schedules. [Package notes](transport/README.md) |
+| 14.4.1 | [Lean source](transport-endpoints/one-target/OneTargetFairCantor.lean) | One target: fair-Cantor realization, exact worst-shortfall equalities, and the three equivalent conditions. [Package notes](transport-endpoints/README.md) |
+| 17.4.6 | [Lean source](sparse/SparseAligned.lean) | Exact induced and isometric budgets for the aligned sparse class, with the internal and arbitrary-host bounds. [Package notes](sparse/README.md) |
+| 17.5.1 | [Lean source](sparse/StrongReflection.lean) | Strong reflection from a single universal host at a singular cardinal to eventual local universality. [Package notes](sparse/README.md) |
+| 17.5.2 | [Lean source](sparse/TwoPositionExactTheorem.lean) | Two-position equivalence at countable cofinality and under the printed uncountable accumulation condition; exact consecutive-layer reduction. [Package notes](sparse/README.md) |
+| 17.5.3 | [Lean source](sparse/TwoPositionColorAmalgamationJoin.lean) | One colored, labeled host with the printed per-color degree caps. [Package notes](sparse/README.md) |
+
+## Separately replayed source packages
+
+These are complete proof packages at the original printed scope. Their sources are preserved separately from the main replay script; follow each package's verification notes and pins.
+
+| Printed claim | Lean endpoint | Scope and verification notes |
+| --- | --- | --- |
+| 3.4.1 | [Lean source](preserved-pro/341/src/GregoryAudit.lean) | Gregory's theorem on the actual marked model, including the two Γ arguments and ordered read. [Package notes](preserved-pro/341/README.md) |
+| 9.4.16 | [Lean source](preserved-pro/9416/src/Printed.lean) | Fixed countable bases: the original smooth whole-fiber counterexample at the stated scope. [Package notes](preserved-pro/9416/README.md) |
+| 11.4.3 | [Lean source](preserved-pro/1143/src/IU1143ChangingTheBasePrintedFullOriginal.lean) | Changing the base: the same nominal law and one readout isometry for all Borel cuts. [Package notes](preserved-pro/1143/README.md) |
+| 15.8.1 | [Lean source](preserved-pro/1581/src/IU1581BothArmsExactNumberFinal.lean) | The two last-layer group universality results, for the actual free nilpotent groups and path groups. [Package notes](preserved-pro/1581/README.md) |
