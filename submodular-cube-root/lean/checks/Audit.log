@@ -1,0 +1,681 @@
+$ lean -t0 -j2 -o <clean-build-dir>/Audit.olean Audit.lean
+def CubeRoot.theorem1 : Prop :=
+∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (f : X n → ℝ),
+      Target f → ∃ w, (∀ (E : X n), 0 ≤ w E) ∧ ∀ (A : X n), f A ≤ cover w A ∧ cover w A ≤ 9 * root ↑n * f A
+def CubeRoot.Target : {n : ℕ} → (X n → ℝ) → Prop :=
+fun {n} f => f ∅ = 0 ∧ Monotone f ∧ ∀ (A B : X n), f (A ∪ B) + f (A ∩ B) ≤ f A + f B
+def CubeRoot.cover : {n : ℕ} → (X n → ℝ) → X n → ℝ :=
+fun {n} w A => ∑ E, if Disjoint A E then 0 else w E
+def CubeRoot.theorem2 : Prop :=
+SampleOrder ∧ Learn exactReal ∧ Learn rationalBits
+def CubeRoot.Learn : {K : Type} → Model K → Prop :=
+fun {K} M =>
+  ∃ F,
+    PolyFit M F 81 ∧
+      ∀ (n : ℕ),
+        1 ≤ n →
+          ∀ (f : X n → ℝ),
+            Target f →
+              ∀ (D : Law n) (y : X n → K),
+                Labels M D f y →
+                  ∀ (ε η : ℝ),
+                    ε ∈ Set.Ioo 0 1 →
+                      η ∈ Set.Ioo 0 1 →
+                        ∀ (m : ℕ),
+                          samples n ε η ≤ m →
+                            1 - η ≤
+                              iidProb D m fun s =>
+                                have h := evalCover M (F n (labeled y s));
+                                have g := fun A => h A / (99 * ↑(k n));
+                                1 - ε ≤ prob D fun A => g A ≤ f A ∧ f A ≤ 121 * ↑(k n) * g A
+def CubeRoot.PolyFit : {K : Type} → Model K → Fitter K → ℝ → Prop :=
+fun {K} M F a =>
+  ∃ P C d,
+    ∀ (n : ℕ),
+      1 ≤ n →
+        ∀ (f : X n → ℝ),
+          Target f →
+            ∀ (S : Rows K n),
+              (∀ r ∈ S, M.value r.2 = f r.1) →
+                have input := Machine.unary n ++ encode M S;
+                have out := F n S;
+                Machine.Runs M.allowField P input (encode M out) (C * (List.length input + 1) ^ d) ∧
+                  (∀ r ∈ out, 0 ≤ M.value r.2) ∧
+                    ∀ r ∈ S, f r.1 ≤ evalCover M out r.1 ∧ evalCover M out r.1 ≤ a * ↑(k n) * f r.1
+def CubeRoot.Machine.Runs : Bool → Machine.Program → Machine.Word → Machine.Word → ℕ → Prop :=
+fun allowField P input output budget =>
+  ∃ t ≤ budget,
+    have init := (0, fun i => if i = 0 then input else []);
+    have last := (Machine.step allowField P)^[t] init;
+    P[last.1]? = some Machine.Instr.halt ∧ last.2 1 = output
+def CubeRoot.theorem2Indexed : Prop :=
+SampleOrder ∧
+  ((FitsSamples exactReal fitReal ∧ RealTime) ∧ PMAC exactReal fitReal) ∧
+    (FitsSamples rationalBits fitRat ∧ BitTime) ∧ PMAC rationalBits fitRat
+def CubeRoot.FitsSamples : {K : Type} → Model K → Fitter K → Prop :=
+fun {K} M F =>
+  ∀ (n : ℕ),
+    1 ≤ n →
+      ∀ (f : X n → ℝ),
+        Target f →
+          ∀ (S : Rows K n),
+            (∀ r ∈ S, M.value r.2 = f r.1) →
+              have out := F n S;
+              (∀ r ∈ out, 0 ≤ M.value r.2) ∧
+                ∀ r ∈ S, f r.1 ≤ evalCover M out r.1 ∧ evalCover M out r.1 ≤ 81 * ↑(k n) * f r.1
+def CubeRoot.RealTime : Prop :=
+∃ C d,
+  ∀ (n : ℕ) (S : Rows ℝ n),
+    have run := Run.realProgram (Machine.unary n ++ encode exactReal S);
+    have out := fitReal n S;
+    run.1 = encode exactReal out ∧
+      Cube.Fit.Bounded.AllBlocks (List.finRange n) (List.get S) ∧
+        ∀ (A : X n),
+          (Run.predR out A).1 = evalCover exactReal out A / (99 * ↑(k n)) ∧
+            run.2 + (Run.predR out A).2 ≤ C * (n + List.length S + 1) ^ d
+def CubeRoot.BitTime : Prop :=
+∃ C d,
+  ∀ (n : ℕ) (S : Rows ℚ n),
+    have b := List.length (Bits.input S);
+    have run := Run.bitProgram (Bits.input S);
+    have out := fitRat n S;
+    run.1 = Bits.write out ∧
+      Bits.realize run.1 = encode rationalBits out ∧
+        Cube.Fit.Bounded.Rational.Widths b (List.finRange n) (List.get S) ∧
+          ∀ (A : X n),
+            ↑(Run.predQ b (List.length S) out A).1 = evalCover rationalBits out A / (99 * ↑(k n)) ∧
+              run.2 + (Run.predQ b (List.length S) out A).2 ≤ C * (b + 1) ^ d
+def CubeRoot.PMAC : {K : Type} → Model K → Fitter K → Prop :=
+fun {K} M F =>
+  ∀ (n : ℕ),
+    1 ≤ n →
+      ∀ (f : X n → ℝ),
+        Target f →
+          ∀ (D : Law n) (y : X n → K),
+            Labels M D f y →
+              ∀ (ε η : ℝ),
+                ε ∈ Set.Ioo 0 1 →
+                  η ∈ Set.Ioo 0 1 →
+                    ∀ (m : ℕ),
+                      samples n ε η ≤ m →
+                        1 - η ≤
+                          iidProb D m fun s =>
+                            have h := evalCover M (F n (labeled y s));
+                            have g := fun A => h A / (99 * ↑(k n));
+                            1 - ε ≤ prob D fun A => g A ≤ f A ∧ f A ≤ 121 * ↑(k n) * g A
+def CubeRoot.Labels : {K : Type} → {n : ℕ} → Model K → Law n → (X n → ℝ) → (X n → K) → Prop :=
+fun {K} {n} M D f y => ∀ (A : X n), 0 < D.mass A → M.value (y A) = f A
+def CubeRoot.iidMean : {n : ℕ} → Law n → (m : ℕ) → ((Fin m → X n) → ℝ) → ℝ :=
+fun {n} D m v => ∑ s, (∏ i, D.mass (s i)) * v s
+def CubeRoot.iidProb : {n : ℕ} → Law n → (m : ℕ) → ((Fin m → X n) → Prop) → ℝ :=
+fun {n} D m E => iidMean D m fun s => if E s then 1 else 0
+def CubeRoot.prob : {n : ℕ} → Law n → (X n → Prop) → ℝ :=
+fun {n} D E => ∑ A, if E A then D.mass A else 0
+def CubeRoot.samples : ℕ → ℝ → ℝ → ℕ :=
+fun n ε η =>
+  have a := ↑(clocks ε);
+  ⌈20 / ε * (2 * ↑n * a * Real.log (200 * Real.exp 1 * a / ε) + Real.log (2 / η))⌉₊
+def CubeRoot.SampleOrder : Prop :=
+∃ C,
+  0 < C ∧
+    ∀ (n : ℕ),
+      1 ≤ n →
+        ∀ (ε η : ℝ),
+          ε ∈ Set.Ioo 0 1 → η ∈ Set.Ioo 0 1 → ↑(samples n ε η) ≤ C * (↑n * Real.log (2 / ε) ^ 2 + Real.log (1 / η)) / ε
+def CubeRoot.theorem3 : Prop :=
+AtRate HardCoverage ∧
+  (∀ (p : ℕ → ℕ), PolynomialBound p → AtRate fun n => HardSketch n (p n)) ∧
+    ∀ (p : ℕ → ℕ), PolynomialBound p → AtRate fun n => HardLearning n (p n)
+def CubeRoot.AtRate : (ℕ → ℝ → Prop) → Prop :=
+fun hard => ∃ c, 0 < c ∧ ∃ N, 2 ≤ N ∧ ∀ (n : ℕ), N ≤ n → ∀ (a : ℝ), 1 ≤ a → a < c * root (↑n / Real.log ↑n) → hard n a
+def CubeRoot.Rank : {n : ℕ} → (X n → ℝ) → Prop :=
+fun {n} f => Target f ∧ ∀ (A : X n), ∃ r ≤ Finset.card A, f A = ↑r
+def CubeRoot.HardLearning : ℕ → ℕ → ℝ → Prop :=
+fun n b a =>
+  ∃ D,
+    (∀ (A B : X n), 0 < D.mass A → 0 < D.mass B → D.mass A = D.mass B) ∧
+      ∀ m ≤ b,
+        ∀ (L : Learner n m),
+          (∀ (z : Fin m → X n × ℝ), MeasureTheory.IsProbabilityMeasure (L z)) →
+            ∃ f,
+              Rank f ∧ 1 / 8 ≤ iidMean D m fun s => ((L fun i => (s i, f (s i))) {g | 1 / 4 < errorMass D f g a}).toReal
+def CubeRoot.HardCoverage : ℕ → ℝ → Prop :=
+fun n a => ∃ f, Rank f ∧ ∀ (w : X n → ℝ), (∀ (E : X n), 0 ≤ w E) → ¬∀ (A : X n), f A ≤ cover w A ∧ cover w A ≤ a * f A
+def CubeRoot.HardSketch : ℕ → ℕ → ℝ → Prop :=
+fun n b a =>
+  ∀ (decode : List Bool → X n → ℝ),
+    ∃ f, Rank f ∧ ∀ (bits : List Bool), bits.length ≤ b → ¬∀ (A : X n), decode bits A ≤ f A ∧ f A ≤ a * decode bits A
+def CubeRoot.errorMass : {n : ℕ} → Law n → (X n → ℝ) → (X n → ℝ) → ℝ → ℝ :=
+fun {n} D f g a => prob D fun A => ¬(g A ≤ f A ∧ f A ≤ a * g A)
+def CubeRoot.PolynomialBound : (ℕ → ℕ) → Prop :=
+fun p => ∃ C d, ∀ (n : ℕ), p n ≤ C * (n + 1) ^ d
+def CubeRoot.Run.realProgram : Machine.Word → Machine.Word × ℕ :=
+fun xs =>
+  have s := Machine.readInput Machine.readReal xs;
+  have run := Run.executeR (List.finRange s.fst) (List.get s.snd);
+  have out := encode exactReal run.1;
+  (out, run.2 + Run.streams (List.length xs) (List.length out))
+def CubeRoot.Run.bitProgram : Bits.Tape → Bits.Tape × ℕ :=
+fun xs =>
+  have s := Bits.read xs;
+  have run := Run.executeQ (List.finRange s.fst) (List.get s.snd);
+  have out := Bits.write run.1;
+  have w := Cube.Fit.Bounded.Rational.registerWidth (List.length xs) s.fst (List.length s.snd);
+  (out, (run.2 + Run.streams (List.length xs) (List.length out)) * Cube.Fit.Words.cost (2 * w))
+def CubeRoot.Run.executeR : {V : Type} →
+  [Fintype V] → [DecidableEq V] → {m : ℕ} → List V → Cube.Fit.Sample V m → List (Finset V × ℝ) × ℕ :=
+fun {V} [Fintype V] [DecidableEq V] {m} vs s =>
+  have A := fun i => (s i).1;
+  have v := fun i => (s i).2;
+  have N := Cube.Fit.Round.count v;
+  have L := Cube.Fit.Round.key v (List.finRange m) N;
+  have y := Cube.Fit.Round.code v (List.finRange m) N;
+  Run.finish m
+    (Run.drive (fun z q => z * ↑q) (Run.jobR vs A v L y (Cube.Fit.Round.bits N))
+      ((Cube.Fit.keys v L).sort fun x1 x2 => x1 ≤ x2))
+def CubeRoot.Run.executeQ : {V : Type} →
+  [Fintype V] → [DecidableEq V] → {m : ℕ} → List V → Cube.Fit.Bounded.Rational.Sample V m → List (Finset V × ℚ) × ℕ :=
+fun {V} [Fintype V] [DecidableEq V] {m} vs s =>
+  have A := fun i => (s i).1;
+  have v := fun i => (s i).2;
+  have N := Cube.Fit.Round.count v;
+  have L := Cube.Fit.Round.key v (List.finRange m) N;
+  have y := Cube.Fit.Round.code v (List.finRange m) N;
+  Run.finish m
+    (Run.drive (fun z q => z * q) (Run.jobQ vs A v L y (Cube.Fit.Round.bits N))
+      ((Cube.Fit.Bounded.Rational.groups v L).sort fun x1 x2 => x1 ≤ x2))
+def CubeRoot.Run.advance : {I V : Type} →
+  [Fintype I] →
+    [DecidableEq I] →
+      [Fintype V] →
+        [DecidableEq V] →
+          ℕ →
+            ℕ →
+              List V →
+                List I →
+                  (I → Finset V) →
+                    (I → ℚ) → (I → ℚ) → ℚ → Cube.Fit.Project.State V I → Cube.Fit.Project.State V I × ℕ :=
+fun {I V} [Fintype I] [DecidableEq I] [Fintype V] [DecidableEq V] n m vs js A v t k z =>
+  have req := Cube.Fit.Project.request v k z.a z.b;
+  have R := Cube.Fit.Norm.facets vs js A v t req.2;
+  have K := Cube.Fit.Norm.K V t;
+  have point := Run.search R (Cube.Fit.Norm.precision V) K (Cube.Fit.Descent.limit (Cube.Fit.Norm.X V t) K) fun x => 0;
+  have cut :=
+    Cube.Fit.OracleCost.measured (Cube.Fit.Bounded.testWidth n m) vs js A v t req.1 req.2 k
+      (Cube.Fit.Norm.deltaOut point.1) (Cube.Fit.Norm.yOut A point.1);
+  have next := Cube.Fit.Project.step A v k (fun x x_1 => cut.answer) z;
+  (next, Cube.Fit.Norm.matrixCost vs js A v t req.2 + point.2 + cut.ops + Cube.Fit.Project.updateOps n m)
+def CubeRoot.Run.loop : {I V : Type} →
+  [Fintype I] →
+    [DecidableEq I] →
+      [Fintype V] →
+        [DecidableEq V] →
+          ℕ → ℕ → List V → List I → (I → Finset V) → (I → ℚ) → (I → ℚ) → ℚ → ℕ → Cube.Fit.Project.State V I × ℕ :=
+fun {I V} [Fintype I] [DecidableEq I] [Fintype V] [DecidableEq V] n m vs js A v t k x =>
+  Nat.brecOn x (Run.loop._f n m vs js A v t k)
+def CubeRoot.Run.search : {J : Type} →
+  [Fintype J] → List (Cube.Fit.Descent.Facet J) → ℕ → ℕ → ℕ → (J → ℚ) → (J → ℚ) × ℕ :=
+fun {J} [Fintype J] R L K x x_1 => Nat.brecOn (motive := fun x => (J → ℚ) → (J → ℚ) × ℕ) x (Run.search._f R L K) x_1
+def CubeRoot.Run.realLimit : ℕ → ℕ → ℕ → ℕ :=
+fun b n m =>
+  Cube.Fit.Bounded.timeMax n m + Run.streams b (m * Cube.Fit.Bounded.callsMax n m * (n + 1)) +
+    Cube.Fit.Bounded.queryMaxOps n m
+def CubeRoot.Run.bitLimit : ℕ → ℕ → ℕ → ℕ :=
+fun b n m =>
+  have out := m * Cube.Fit.Bounded.callsMax n m * (n + 4 * Cube.Fit.Bounded.Rational.outputWidth b n m + 7);
+  have w := Cube.Fit.Bounded.Rational.registerWidth b n m;
+  (Cube.Fit.Bounded.timeMax n m + Run.streams b out) * Cube.Fit.Coin.tariff (2 * w) +
+    Cube.Fit.Bounded.Rational.queryMaxBits b n m
+def Cube.Fit.Bounded.AllBlocks : {V : Type} →
+  [DecidableEq V] → [Fintype V] → {m : ℕ} → List V → Cube.Fit.Sample V m → Prop :=
+fun {V} [DecidableEq V] [Fintype V] {m} vs s =>
+  have A := fun j => (s j).1;
+  have v := fun j => (s j).2;
+  have N := Cube.Fit.Round.count v;
+  have L := Cube.Fit.Round.key v (List.finRange m) N;
+  have y := Cube.Fit.Round.code v (List.finRange m) N;
+  ∀ z ∈ Cube.Fit.keys v L,
+    Cube.Fit.Bounded.BlockOK (Fintype.card V) m vs (Cube.Fit.Learner.ordered ↥(Cube.Fit.block v L z))
+      (Cube.Fit.dataRows A v L z) (fun i => y ↑i) (Cube.Fit.Round.bits N)
+structure Cube.Fit.Bounded.Rational.Widths {V : Type} [DecidableEq V] [Fintype V] {m : ℕ} (b : ℕ) (vs : List V)
+  (s : Cube.Fit.Bounded.Rational.Sample V m) : Prop
+number of parameters: 7
+fields:
+  Cube.Fit.Bounded.Rational.Widths.raw : ∀ (i : Fin m), Cube.Fit.Coin.Small b (s i).2
+  Cube.Fit.Bounded.Rational.Widths.front : ∀ (i : Fin m),
+      Cube.Fit.Round.processOK (Cube.Fit.Round.bitWidth b m) (fun j => (s j).2) (List.finRange m)
+        (Cube.Fit.Round.count fun j => (s j).2) i
+  Cube.Fit.Bounded.Rational.Widths.loops : Cube.Fit.Bounded.AllBlocks vs (Cube.Fit.Bounded.Rational.liftSample s)
+  Cube.Fit.Bounded.Rational.Widths.emit : ∀ e ∈ Cube.Fit.Bounded.Rational.train vs s,
+      Cube.Fit.Coin.Small (Cube.Fit.Bounded.Rational.outputWidth b (Fintype.card V) m) e.2
+  Cube.Fit.Bounded.Rational.Widths.sums : ∀ (T : Finset V) (r : ℕ),
+      Cube.Fit.Coin.Small (Cube.Fit.Bounded.Rational.amountWidth b (Fintype.card V) m)
+        (Cube.Fit.Bounded.Rational.amount (List.take r (Cube.Fit.Bounded.Rational.train vs s)) T)
+  Cube.Fit.Bounded.Rational.Widths.answer : ∀ (T : Finset V),
+      Cube.Fit.Coin.Small (Cube.Fit.Bounded.Rational.predictionWidth b (Fintype.card V) m)
+        (Cube.Fit.Bounded.Rational.predict (Cube.Fit.Bounded.Rational.train vs s) T)
+constructor:
+  Cube.Fit.Bounded.Rational.Widths.mk {V : Type} [DecidableEq V] [Fintype V] {m b : ℕ} {vs : List V}
+    {s : Cube.Fit.Bounded.Rational.Sample V m} (raw : ∀ (i : Fin m), Cube.Fit.Coin.Small b (s i).2)
+    (front :
+      ∀ (i : Fin m),
+        Cube.Fit.Round.processOK (Cube.Fit.Round.bitWidth b m) (fun j => (s j).2) (List.finRange m)
+          (Cube.Fit.Round.count fun j => (s j).2) i)
+    (loops : Cube.Fit.Bounded.AllBlocks vs (Cube.Fit.Bounded.Rational.liftSample s))
+    (emit :
+      ∀ e ∈ Cube.Fit.Bounded.Rational.train vs s,
+        Cube.Fit.Coin.Small (Cube.Fit.Bounded.Rational.outputWidth b (Fintype.card V) m) e.2)
+    (sums :
+      ∀ (T : Finset V) (r : ℕ),
+        Cube.Fit.Coin.Small (Cube.Fit.Bounded.Rational.amountWidth b (Fintype.card V) m)
+          (Cube.Fit.Bounded.Rational.amount (List.take r (Cube.Fit.Bounded.Rational.train vs s)) T))
+    (answer :
+      ∀ (T : Finset V),
+        Cube.Fit.Coin.Small (Cube.Fit.Bounded.Rational.predictionWidth b (Fintype.card V) m)
+          (Cube.Fit.Bounded.Rational.predict (Cube.Fit.Bounded.Rational.train vs s) T)) :
+    Cube.Fit.Bounded.Rational.Widths b vs s
+def Cube.Fit.Bounded.BlockOK : {I V : Type} →
+  [DecidableEq V] →
+    [Fintype V] → [Fintype I] → [DecidableEq I] → ℕ → ℕ → List V → List I → (I → Finset V) → (I → ℕ) → ℕ → Prop :=
+fun {I V} [DecidableEq V] [Fintype V] [Fintype I] [DecidableEq I] n m vs js A y N =>
+  have v := Cube.Fit.Learner.rationals y;
+  have t := fun j => Cube.Fit.roundedScale N (y j);
+  have k := Cube.Fit.Learner.factor V;
+  have sep := Cube.Fit.Norm.oracle vs js A v t k;
+  have T := Cube.Fit.Project.calls (Fintype.card I) k;
+  T ≤ Cube.Fit.Bounded.callsMax n m ∧
+    ∀ i < T,
+      have s := Cube.Fit.Project.run A v k sep i;
+      have ran := Cube.Fit.Project.measuredUpdate T A v k sep s;
+      have r := Cube.Fit.Project.request v k s.a s.b;
+      have u := Cube.Fit.Bounded.stage n m vs js A v t k i;
+      ran.next = Cube.Fit.Project.run A v k sep (i + 1) ∧
+        ran.localOps ≤ Cube.Fit.Project.updateOps n m ∧
+          ran.queries ≤ 1 ∧
+            (∃ w ≤ Cube.Fit.Project.stepWidth (Cube.Fit.Bounded.dataMax n m) m (Cube.Fit.Bounded.callsMax n m),
+                Cube.Fit.Project.StepRegisters A v k sep s T w ∧ Cube.Fit.Coin.Small w ran.emit.2) ∧
+              (∀ (j : I),
+                  Cube.Fit.Coin.Small (Cube.Fit.Bounded.queryMax n m) (r.1 j) ∧
+                    Cube.Fit.Coin.Small (Cube.Fit.Bounded.queryMax n m) (r.2 j)) ∧
+                Cube.Fit.Bounded.InnerOK n m vs js A v t r.2 ∧
+                  u.answer = sep r.1 r.2 ∧
+                    u.ops ≤ Cube.Fit.Bounded.stageMax n m ∧
+                      u.peak ≤ Cube.Fit.OracleCost.widthBound (Cube.Fit.Bounded.testWidth n m) n m
+def Cube.Fit.Bounded.InnerOK : {I V : Type} →
+  [DecidableEq V] →
+    [Fintype V] →
+      [Fintype I] → [DecidableEq I] → ℕ → ℕ → List V → List I → (I → Finset V) → (I → ℚ) → (I → ℚ) → (I → ℚ) → Prop :=
+fun {I V} [DecidableEq V] [Fintype V] [Fintype I] [DecidableEq I] n m vs js A v t q =>
+  have b := Cube.Fit.Bounded.queryMax n m;
+  have R := Cube.Fit.Norm.facets vs js A v t q;
+  have x := Cube.Fit.Norm.compute vs js A v t q;
+  have N := Cube.Fit.Descent.limit (Cube.Fit.Norm.X V t) (Cube.Fit.Norm.K V t);
+  Cube.Fit.Descent.Bits.Input (Cube.Fit.Norm.W b (Fintype.card V) (Fintype.card I)) R ∧
+    (∃ w ≤ Cube.Fit.Norm.solverWidth b n m,
+        Cube.Fit.Descent.Bits.SafeRun w R (Cube.Fit.Norm.precision V) (Cube.Fit.Norm.K V t) N fun x => 0) ∧
+      (∀ (s : ℚ) (i : V), Cube.Fit.Coin.Small (Cube.Fit.Norm.solverWidth b n m) (Cube.Fit.Norm.deltaOut x s i)) ∧
+        ∀ (j : I) (i : V), Cube.Fit.Coin.Small (Cube.Fit.Norm.solverWidth b n m) (Cube.Fit.Norm.yOut A x j i)
+Cube.Target.greedy {V : Type} [DecidableEq V] {f : Finset V → ℝ} (hf : Cube.Target f) (T A : Finset V) :
+  ∃ y,
+    (∀ (i : V), 0 ≤ y i) ∧
+      (∀ i ∉ A, y i = 0) ∧ (∀ (B : Finset V), ∑ i ∈ B, y i ≤ Cube.gain f T B) ∧ ∑ i ∈ A, y i = Cube.gain f T A
+'Cube.Target.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.hitting_bound {V : Type} [DecidableEq V] [Fintype V] {f p q : Finset V → ℝ} (hf : Cube.Target f)
+  (hn : 0 < Fintype.card V) (hp : ∀ (A : Finset V), 0 ≤ p A) (hq : ∀ (A : Finset V), 0 ≤ q A) (h : Cube.Dom p q) :
+  Cube.cost p f ≤ 9 * ↑(Fintype.card V) ^ (1 / 3) * Cube.cost q f
+'Cube.hitting_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.farkas {V : Type} [DecidableEq V] [Fintype V] (a b : Finset V → ℝ)
+  (h :
+    ∀ (p q : Finset V → ℝ),
+      (∀ (A : Finset V), 0 ≤ p A) → (∀ (A : Finset V), 0 ≤ q A) → Cube.Dom p q → Cube.cost p a ≤ Cube.cost q b) :
+  ∃ w, (∀ (E : Finset V), 0 ≤ w E) ∧ ∀ (A : Finset V), a A ≤ Cube.coverage w A ∧ Cube.coverage w A ≤ b A
+'Cube.farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.all_sets {V : Type} [DecidableEq V] [Fintype V] (f : Finset V → ℝ) (hn : 0 < Fintype.card V) (h0 : f ∅ = 0)
+  (hm : ∀ ⦃A B : Finset V⦄, A ⊆ B → f A ≤ f B) (hs : ∀ (A B : Finset V), f (A ∪ B) + f (A ∩ B) ≤ f A + f B) :
+  ∃ w,
+    (∀ (E : Finset V), 0 ≤ w E) ∧
+      ∀ (A : Finset V), f A ≤ Cube.coverage w A ∧ Cube.coverage w A ≤ 9 * ↑(Fintype.card V) ^ (1 / 3) * f A
+'Cube.all_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Norm.compute_lp {I V : Type} [DecidableEq V] [Fintype V] [Fintype I] [DecidableEq I] {A : I → Finset V}
+  {v t q : I → ℚ} {vs : List V} {js : List I} (hv : ∀ (i : V), i ∈ vs) (hj : ∀ (j : I), j ∈ js)
+  (g : Cube.Fit.Good A (Cube.Fit.realVec v)) (w : Cube.Fit.Scales (Cube.Fit.realVec v) (Cube.Fit.realVec t))
+  (hq : ∀ (j : I), 0 ≤ ↑(q j)) (cq : Cube.Fit.dot (Cube.Fit.realVec q) (Cube.Fit.realVec v) ≤ 1) :
+  have x := Cube.Fit.Norm.compute vs js A v t q;
+  ∃ ext d,
+    (∀ (s : ℚ), ext ↑s = Cube.Fit.realVec (Cube.Fit.Norm.deltaOut x s)) ∧
+      Cube.Fit.LP A (Cube.Fit.realVec v) (Cube.Fit.realVec t) (Cube.Fit.realVec q) ext
+        (fun j => Cube.Fit.realVec (Cube.Fit.Norm.yOut A x j)) d
+'Cube.Fit.Norm.compute_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Norm.oracle_spec {I V : Type} [DecidableEq V] [Fintype V] [Fintype I] [DecidableEq I] {A : I → Finset V}
+  {v t : I → ℚ} {k : ℚ} {vs : List V} {js : List I} (hv : ∀ (i : V), i ∈ vs) (hj : ∀ (j : I), j ∈ js)
+  (g : Cube.Fit.Good A (Cube.Fit.realVec v)) (w : Cube.Fit.Scales (Cube.Fit.realVec v) (Cube.Fit.realVec t))
+  (hk : 0 < ↑k) (n : ↑(Fintype.card V) ≤ ↑k ^ 3) : Cube.Fit.Project.Separates A v k (Cube.Fit.Norm.oracle vs js A v t k)
+'Cube.Fit.Norm.oracle_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Project.recover {V I : Type} [DecidableEq V] [Fintype I] {A : I → Finset V} {v : I → ℚ} {k : ℚ}
+  {sep : (I → ℚ) → (I → ℚ) → Finset V} [Nonempty I] [Fintype V] (hv : ∀ (i : I), 0 < v i) (hk : 1 ≤ k)
+  (sepok : Cube.Fit.Project.Separates A v k sep) :
+  have out := Cube.Fit.Project.atoms A v k sep;
+  have w := Cube.Fit.Project.compact out;
+  out.length = Cube.Fit.Project.calls (Fintype.card I) k ∧
+    (∀ e ∈ out, e.1 ⊆ Finset.univ.biUnion A ∧ 0 ≤ e.2) ∧
+      (∀ (E : Finset V), 0 ≤ w E) ∧
+        ∀ (i : I),
+          ↑(v i) ≤ Cube.coverage (fun E => ↑(w E)) (A i) ∧ Cube.coverage (fun E => ↑(w E)) (A i) ≤ 79 * ↑k * ↑(v i)
+'Cube.Fit.Project.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Bounded.sample_fit {V : Type} [DecidableEq V] [Fintype V] {m : ℕ} {vs : List V} {f : Finset V → ℝ}
+  (nv : vs.Nodup) (hv : ∀ (i : V), i ∈ vs) (hn : 0 < Fintype.card V) (hf : Cube.Target f) (A : Fin m → Finset V) :
+  have s := Cube.Stat.observations f A;
+  have w := (Cube.Fit.Bounded.train vs s).combine s;
+  (∀ (E : Finset V), 0 ≤ w E) ∧
+    (∀ (j : Fin m), f (A j) ≤ Cube.coverage w (A j) ∧ Cube.coverage w (A j) ≤ 81 * Cube.Stat.kappa V * f (A j)) ∧
+      (∀ (T : Finset V), Cube.Fit.Bounded.evalAtoms (Cube.Fit.Bounded.sparse vs s) T = Cube.coverage w T) ∧
+        Cube.Fit.Bounded.work vs s ≤ Cube.Fit.Bounded.timeMax (Fintype.card V) m
+'Cube.Fit.Bounded.sample_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Bounded.Rational.sample_fit {V : Type} [DecidableEq V] [Fintype V] {m : ℕ} {vs : List V} {f : Finset V → ℝ}
+  (nv : vs.Nodup) (hv : ∀ (i : V), i ∈ vs) (hn : 0 < Fintype.card V) (hf : Cube.Target f)
+  (s : Cube.Fit.Bounded.Rational.Sample V m) (lab : ∀ (i : Fin m), ↑(s i).2 = f (s i).1) :
+  have w :=
+    (Cube.Fit.Bounded.train vs (Cube.Fit.Bounded.Rational.liftSample s)).combine
+      (Cube.Fit.Bounded.Rational.liftSample s);
+  Cube.Stat.fits f (Cube.Stat.kappa V) (fun j => (s j).1) w ∧
+    (∀ (T : Finset V),
+        ↑(Cube.Fit.Bounded.Rational.amount (Cube.Fit.Bounded.Rational.train vs s) T) = Cube.coverage w T) ∧
+      Cube.Fit.Bounded.Rational.bitWork (Cube.Fit.Bounded.Rational.sampleBits s) vs s ≤
+        Cube.Fit.Bounded.Rational.bitMax (Cube.Fit.Bounded.Rational.sampleBits s) (Fintype.card V) m
+'Cube.Fit.Bounded.Rational.sample_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Bounded.Rational.train_eq {m : ℕ} {V : Type} [DecidableEq V] [Fintype V] (vs : List V)
+  (s : Cube.Fit.Bounded.Rational.Sample V m) :
+  Cube.Fit.Bounded.Rational.liftList (Cube.Fit.Bounded.Rational.train vs s) =
+    Cube.Fit.Bounded.sparse vs (Cube.Fit.Bounded.Rational.liftSample s)
+'Cube.Fit.Bounded.Rational.train_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Stat.uniform_generalization {V : Type} [Fintype V] [DecidableEq V] {m a : ℕ} {k ε η : ℝ} {f : Finset V → ℝ}
+  (hf : Cube.Target f) (hn : 0 < Fintype.card V) (μ : Cube.Stat.Law (Finset V)) (he : 0 < ε) (he' : ε < 1) (hu : 0 < η)
+  (hu' : η < 1) (ha : Cube.Stat.rounds ε a) (hm : Cube.Stat.samples (↑(Fintype.card V)) ε η a ≤ ↑m) (hk : 0 < k) :
+  ((μ.iid m).mean fun z =>
+      Cube.Stat.bit (∃ w, Cube.Stat.fits f k z w ∧ ε < μ.mass (Cube.Stat.outside f (Cube.Stat.predict w k) k))) ≤
+    η
+'Cube.Stat.uniform_generalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Stat.sample_order {n : ℕ} {ε η : ℝ} (hn : 0 < n) (he : 0 < ε) (he' : ε < 1) (hp : 0 < η) (hp' : η < 1) :
+  ↑(Cube.Stat.enough n ε η) ≤ 3000000000 * (↑n * Real.log (2 / ε) ^ 2 + Real.log (1 / η)) / ε
+'Cube.Stat.sample_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Bounded.all_blocks {V : Type} [DecidableEq V] [Fintype V] {m : ℕ} {vs : List V}
+  (hvs : vs.length ≤ Fintype.card V) (s : Cube.Fit.Sample V m) : Cube.Fit.Bounded.AllBlocks vs s
+'Cube.Fit.Bounded.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Bounded.stage_spec {I V : Type} [DecidableEq V] [Fintype V] [Fintype I] [DecidableEq I] {n m N : ℕ}
+  (vs : List V) (js : List I) (A : I → Finset V) (y : I → ℕ) (hn : Fintype.card V ≤ n) (hm : Fintype.card I ≤ m)
+  (hvs : vs.length ≤ n) (hjs : js.length ≤ m) (hN : N ≤ 10 + m * (11 + m)) (hp : ∀ (i : I), 0 < y i)
+  (hy : ∀ (i : I), y i ≤ 2 ^ N) (i : ℕ) (hi : i ≤ Cube.Fit.Project.calls (Fintype.card I) (Cube.Fit.Learner.factor V)) :
+  have v := Cube.Fit.Learner.rationals y;
+  have t := fun j => Cube.Fit.roundedScale N (y j);
+  have k := Cube.Fit.Learner.factor V;
+  have z := Cube.Fit.Project.run A v k (Cube.Fit.Norm.oracle vs js A v t k) i;
+  have r := Cube.Fit.Project.request v k z.a z.b;
+  have u := Cube.Fit.Bounded.stage n m vs js A v t k i;
+  u.answer = Cube.Fit.Norm.oracle vs js A v t k r.1 r.2 ∧
+    u.ops ≤ Cube.Fit.Bounded.stageMax n m ∧ u.peak ≤ Cube.Fit.OracleCost.widthBound (Cube.Fit.Bounded.testWidth n m) n m
+'Cube.Fit.Bounded.stage_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Words.arithmetic {x y : ℚ} {b : ℕ} (hx : Cube.Fit.Coin.Small b x) (hy : Cube.Fit.Coin.Small b y)
+  (op : Cube.Fit.Words.Op) :
+  have w := 2 * b + 2;
+  have r := Cube.Fit.Words.raw op x y;
+  Cube.Fit.Words.safe w w (Cube.Fit.Words.args r) ∧
+    Cube.Fit.Words.reduce w r = Cube.Fit.Words.code (op.val x y) ∧
+      Cube.Fit.Words.cost (2 * b) ≤ Cube.Fit.Coin.tariff (2 * b)
+'Cube.Fit.Words.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Words.compare {x y : ℚ} {b : ℕ} (hx : Cube.Fit.Coin.Small b x) (hy : Cube.Fit.Coin.Small b y) :
+  (x.num * ↑y.den).natAbs ≤ 2 ^ (2 * b) ∧
+    (y.num * ↑x.den).natAbs ≤ 2 ^ (2 * b) ∧
+      (x ≤ y ↔ x.num * ↑y.den ≤ y.num * ↑x.den) ∧ (x < y ↔ x.num * ↑y.den < y.num * ↑x.den)
+'Cube.Fit.Words.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Bounded.Rational.train_words {V : Type} [DecidableEq V] [Fintype V] {m : ℕ} {vs : List V} (nv : vs.Nodup)
+  (s : Cube.Fit.Bounded.Rational.Sample V m) :
+  have b := Cube.Fit.Bounded.Rational.sampleBits s;
+  have w := Cube.Fit.Bounded.Rational.registerWidth b (Fintype.card V) m;
+  Cube.Fit.Bounded.Rational.Widths b vs s ∧
+    Cube.Fit.Bounded.work vs (Cube.Fit.Bounded.Rational.liftSample s) * Cube.Fit.Words.cost (2 * w) ≤
+      Cube.Fit.Bounded.Rational.bitMax b (Fintype.card V) b
+'Cube.Fit.Bounded.Rational.train_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Labels.exists_expansion {V I : Type} [Fintype V] [DecidableEq V] [Nonempty V] [Fintype I] [DecidableEq I]
+  {d r b L : ℕ} (hr : 0 < r) (he : d = r + b) (hd : d ≤ Fintype.card V) (hl : 4 * d ≤ r * L)
+  (hs : 12 * (L + 1) * d ^ 2 ≤ Fintype.card V * r) (hm : ↑(Fintype.card I) * Real.exp (-↑r / 4) ≤ 1 / 4) :
+  ∃ A, Cube.Labels.Expansion A d r b L
+'Cube.Labels.exists_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Labels.independent_labels {V I : Type} [DecidableEq V] [DecidableEq I] {A : I → Finset V} {d r L b : ℕ}
+  (e : Cube.Labels.Expansion A d r b L) (J : Finset I) [Fintype V] :
+  ∃ M, M.E = Set.univ ∧ ∀ (j : I), M.eRk ↑(A j) = ↑(if j ∈ J then r else d)
+'Cube.Labels.independent_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Labels.matroid_lower {n D : ℕ} (V I : Type) [Fintype V] [DecidableEq V] [Fintype I] [DecidableEq I]
+  (hv : Fintype.card V = n) (hi : Fintype.card I = n ^ D) (hD : 5 ≤ D) (hn : (100000 * D) ^ 2 ≤ n) :
+  ∃ A,
+    (∃ M,
+        M.E = Set.univ ∧
+          Cube.Target (Cube.Labels.rankValue M) ∧
+            ¬∃ w,
+                (∀ (E : Finset V), 0 ≤ w E) ∧
+                  ∀ (S : Finset V),
+                    Cube.Labels.rankValue M S ≤ Cube.coverage w S ∧
+                      Cube.coverage w S ≤ Cube.Labels.obstruction n D * Cube.Labels.rankValue M S) ∧
+      (∀ (C : Type) [inst : Fintype C] (decode : C → I → ℝ),
+          (∀ (M : Matroid V),
+              M.E = Set.univ →
+                ∃ c,
+                  ∀ (i : I),
+                    Cube.Labels.correct (Cube.Labels.obstruction n D) (Cube.Labels.rankLabel A M i) (decode c i)) →
+            2 ^ n ^ D ≤ Fintype.card C) ∧
+        ∀ (m : ℕ),
+          4 * m ≤ n ^ D →
+            ∀ (Y : Type) [inst : Fintype Y] (ν : Cube.Stat.Law Y) (z : Y → Fin m → I) (run : Y → (Fin m → ℕ) → I → ℝ),
+              ∃ M,
+                M.E = Set.univ ∧
+                  1 / 8 ≤
+                    ν.mean fun y =>
+                      Cube.Stat.bit
+                        (↑(n ^ D) / 4 <
+                          Cube.Labels.errors (Cube.Labels.obstruction n D) (Cube.Labels.rankLabel A M)
+                            (run y (Cube.Labels.rankLabel A M ∘ z y)))
+'Cube.Labels.matroid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Labels.training_lower {I : Type} [DecidableEq I] [Fintype I] {d r m : ℕ} {α : ℝ} (ha : 0 ≤ α) (h : α * ↑r < ↑d)
+  (z : Fin m → I) (run : (Fin m → ℕ) → I → ℝ) (hn0 : 0 < Fintype.card I) (hm : 4 * m ≤ Fintype.card I) :
+  ↑(Fintype.card (Finset I)) / 8 ≤
+    ∑ J,
+      Cube.Stat.bit
+        (↑(Fintype.card I) / 4 < Cube.Labels.errors α (Cube.Labels.label d r J) (run (Cube.Labels.label d r J ∘ z)))
+'Cube.Labels.training_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.allSets : theorem1
+'CubeRoot.allSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.real_fit : FitsSamples exactReal fitReal
+'CubeRoot.real_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.rat_fit : FitsSamples rationalBits fitRat
+'CubeRoot.rat_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.generalization {K : Type} {M : Model K} {F : Fitter K} (hF : FitsSamples M F) (n : ℕ) :
+  1 ≤ n →
+    ∀ (f : X n → ℝ),
+      Target f →
+        ∀ (D : Law n) (y : X n → K),
+          Labels M D f y →
+            ∀ (ε η : ℝ),
+              ε ∈ Set.Ioo 0 1 →
+                η ∈ Set.Ioo 0 1 →
+                  ∀ (m : ℕ),
+                    samples n ε η ≤ m →
+                      1 - η ≤
+                        iidProb D m fun s =>
+                          have h := evalCover M (F n (labeled y s));
+                          have g := fun A => h A / (99 * ↑(k n));
+                          1 - ε ≤ prob D fun A => g A ≤ f A ∧ f A ≤ 121 * ↑(k n) * g A
+'CubeRoot.generalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.sampleOrder : SampleOrder
+'CubeRoot.sampleOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.pmac_real : PMAC exactReal fitReal
+'CubeRoot.pmac_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.pmac_rat : PMAC rationalBits fitRat
+'CubeRoot.pmac_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.search_spec {J : Type} [Fintype J] (R : List (Cube.Fit.Descent.Facet J)) (L K t : ℕ) (x : J → ℚ) :
+  Run.search R L K t x = (Cube.Fit.Descent.run R L K t x, Cube.Fit.Descent.Bits.charge R L K t x)
+'CubeRoot.Run.search_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.loop_spec {I V : Type} [Fintype I] [DecidableEq I] [Fintype V] [DecidableEq V] {n m N : ℕ} {vs : List V}
+  {js : List I} {A : I → Finset V} {y : I → ℕ} (ok : Cube.Fit.Bounded.BlockOK n m vs js A y N) (i : ℕ)
+  (hi : i ≤ Cube.Fit.Project.calls (Fintype.card I) (Cube.Fit.Learner.factor V)) :
+  have v := Cube.Fit.Learner.rationals y;
+  have t := fun j => Cube.Fit.roundedScale N (y j);
+  have k := Cube.Fit.Learner.factor V;
+  have sep := Cube.Fit.Norm.oracle vs js A v t k;
+  Run.loop n m vs js A v t k i =
+    (Cube.Fit.Project.run A v k sep i, ∑ j ∈ Finset.range i, (Cube.Fit.Bounded.stage n m vs js A v t k j).ops)
+'CubeRoot.Run.loop_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.blockRun_spec {I V : Type} [Fintype I] [DecidableEq I] [Fintype V] [DecidableEq V] {n m N : ℕ}
+  {vs : List V} {js : List I} {A : I → Finset V} {y : I → ℕ} (ok : Cube.Fit.Bounded.BlockOK n m vs js A y N) :
+  Run.blockRun n m vs js A y N = (Cube.Fit.Bounded.solveBlock vs js A y N, Cube.Fit.Bounded.blockTime n m vs js A y N)
+'CubeRoot.Run.blockRun_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.executeR_spec {V : Type} [Fintype V] [DecidableEq V] {m : ℕ} {vs : List V} (nv : vs.Nodup)
+  (s : Cube.Fit.Sample V m) :
+  (Run.executeR vs s).1 = Cube.Fit.Bounded.sparse vs s ∧
+    (Run.executeR vs s).2 ≤ Cube.Fit.Bounded.timeMax (Fintype.card V) m
+'CubeRoot.Run.executeR_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.executeQ_spec {V : Type} [Fintype V] [DecidableEq V] {m : ℕ} {vs : List V} (nv : vs.Nodup)
+  (s : Cube.Fit.Bounded.Rational.Sample V m) :
+  (Run.executeQ vs s).1 = Cube.Fit.Bounded.Rational.train vs s ∧
+    (Run.executeQ vs s).2 ≤ Cube.Fit.Bounded.timeMax (Fintype.card V) m
+'CubeRoot.Run.executeQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.execute_cast {V : Type} [Fintype V] [DecidableEq V] {m : ℕ} (vs : List V)
+  (s : Cube.Fit.Bounded.Rational.Sample V m) :
+  (Cube.Fit.Bounded.Rational.liftList (Run.executeQ vs s).1, (Run.executeQ vs s).2) =
+    Run.executeR vs (Cube.Fit.Bounded.Rational.liftSample s)
+'CubeRoot.Run.execute_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.predR_value {n : ℕ} (out : Rows ℝ n) (A : X n) :
+  (Run.predR out A).1 = evalCover exactReal out A / (99 * ↑(k n))
+'CubeRoot.Run.predR_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.predQ_value {n : ℕ} (b m : ℕ) (out : Rows ℚ n) (A : X n) :
+  ↑(Run.predQ b m out A).1 = evalCover rationalBits out A / (99 * ↑(k n))
+'CubeRoot.Run.predQ_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.real_spec {n : ℕ} (S : Rows ℝ n) :
+  have input := Machine.unary n ++ encode exactReal S;
+  have run := Run.realProgram input;
+  have out := fitReal n S;
+  run.1 = encode exactReal out ∧
+    Cube.Fit.Bounded.AllBlocks (List.finRange n) (List.get S) ∧
+      ∀ (A : X n), run.2 + (Run.predR out A).2 ≤ Run.realLimit (List.length input) n (List.length S)
+'CubeRoot.Run.real_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.bit_spec {n : ℕ} (S : Rows ℚ n) :
+  have input := Bits.input S;
+  have b := List.length input;
+  have run := Run.bitProgram input;
+  have out := fitRat n S;
+  run.1 = Bits.write out ∧
+    Cube.Fit.Bounded.Rational.Widths b (List.finRange n) (List.get S) ∧
+      ∀ (A : X n), run.2 + (Run.predQ b (List.length S) out A).2 ≤ Run.bitLimit b n (List.length S)
+'CubeRoot.Run.bit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.real_poly : Cube.Fit.Bounded.Poly3 Run.realLimit
+'CubeRoot.Run.real_poly' depends on axioms: [propext]
+CubeRoot.Run.bit_poly : Cube.Fit.Bounded.Poly3 Run.bitLimit
+'CubeRoot.Run.bit_poly' depends on axioms: [propext]
+CubeRoot.Run.real_time :
+  ∃ C d,
+    ∀ (n : ℕ) (S : Rows ℝ n),
+      have run := Run.realProgram (Machine.unary n ++ encode exactReal S);
+      have out := fitReal n S;
+      run.1 = encode exactReal out ∧
+        Cube.Fit.Bounded.AllBlocks (List.finRange n) (List.get S) ∧
+          ∀ (A : X n), run.2 + (Run.predR out A).2 ≤ C * (n + List.length S + 1) ^ d
+'CubeRoot.Run.real_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Run.bit_time :
+  ∃ C d,
+    ∀ (n : ℕ) (S : Rows ℚ n),
+      have b := List.length (Bits.input S);
+      have run := Run.bitProgram (Bits.input S);
+      have out := fitRat n S;
+      run.1 = Bits.write out ∧
+        Cube.Fit.Bounded.Rational.Widths b (List.finRange n) (List.get S) ∧
+          ∀ (A : X n), run.2 + (Run.predQ b (List.length S) out A).2 ≤ C * (b + 1) ^ d
+'CubeRoot.Run.bit_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Bits.read_input {n : ℕ} (s : Rows ℚ n) : Bits.read (Bits.input s) = ⟨n, s⟩
+'CubeRoot.Bits.read_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Bits.write_eq {n : ℕ} (s : Rows ℚ n) : Bits.realize (Bits.write s) = encode rationalBits s
+'CubeRoot.Bits.write_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Bits.input_length {n : ℕ} (s : Rows ℚ n) :
+  List.length (Bits.input s) = List.length (Machine.unary n ++ encode rationalBits s)
+'CubeRoot.Bits.input_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.samples_bits_le {n : ℕ} (S : Rows ℚ n) :
+  Cube.Fit.Bounded.Rational.sampleBits (List.get S) ≤ List.length (Machine.unary n ++ encode rationalBits S)
+'CubeRoot.samples_bits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.input_bits_le {n : ℕ} (S : Rows ℚ n) :
+  List.length (Machine.unary n ++ encode rationalBits S) ≤ n + 1 + 3 * Cube.Fit.Bounded.Rational.sampleBits (List.get S)
+'CubeRoot.input_bits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.output_bits_le {n w : ℕ} (S : Rows ℚ n) (h : ∀ r ∈ S, Cube.Fit.Coin.Small w r.2) :
+  List.length (encode rationalBits S) ≤ List.length S * (n + 4 * w + 7)
+'CubeRoot.output_bits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Machine.readRatInput {n : ℕ} (S : Rows ℚ n) :
+  Machine.readInput Machine.readRat (Machine.unary n ++ encode rationalBits S) = ⟨n, S⟩
+'CubeRoot.Machine.readRatInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.Machine.readRealInput {n : ℕ} (S : Rows ℝ n) :
+  Machine.readInput Machine.readReal (Machine.unary n ++ encode exactReal S) = ⟨n, S⟩
+'CubeRoot.Machine.readRealInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.finite_fitting : (FitsSamples exactReal fitReal ∧ RealTime) ∧ FitsSamples rationalBits fitRat ∧ BitTime
+'CubeRoot.finite_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.learning : theorem2Indexed
+'CubeRoot.learning' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.sketch_finite {n D b : ℕ} {a : ℝ} (hD : 5 ≤ D) (hn : (100000 * D) ^ 2 ≤ n) (hb : 4 * b ≤ n ^ D) (ha : 1 ≤ a)
+  (hlt : a < Cube.Labels.obstruction n D) : HardSketch n b a
+'CubeRoot.sketch_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.rankValue_rank {n : ℕ} (M : Matroid (Fin n)) : Rank (Cube.Labels.rankValue M)
+'CubeRoot.rankValue_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.coverage_rate : AtRate HardCoverage
+'CubeRoot.coverage_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.sketch_rate (p : ℕ → ℕ) (hp : PolynomialBound p) : AtRate fun n => HardSketch n (p n)
+'CubeRoot.sketch_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.measurable_failure {n : ℕ} (D : Law n) (f : X n → ℝ) (a : ℝ) : MeasurableSet {g | 1 / 4 < errorMass D f g a}
+'CubeRoot.measurable_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.hardLearning {n D b : ℕ} {a : ℝ} (hD : 5 ≤ D) (hn : (100000 * D) ^ 2 ≤ n) (hb : 4 * b ≤ n ^ D) (ha : 1 ≤ a)
+  (h : a < Cube.Labels.obstruction n D) : HardLearning n b a
+'CubeRoot.hardLearning' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.learning_rate (p : ℕ → ℕ) (hp : PolynomialBound p) : AtRate fun n => HardLearning n (p n)
+'CubeRoot.learning_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.lowerBounds : theorem3
+'CubeRoot.lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeRoot.indexed_results : theorem1 ∧ theorem2Indexed ∧ theorem3
+'CubeRoot.indexed_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Dom.layers {V : Type} [DecidableEq V] [Fintype V] {p q : Finset V → ℝ} (h : Cube.Dom p q)
+  (hp : ∀ (A : Finset V), 0 ≤ p A) (hq : ∀ (A : Finset V), 0 ≤ q A) (u v : Finset V → ℝ)
+  (hu : ∀ (A : Finset V), 0 ≤ u A) (hv : ∀ (A : Finset V), 0 ≤ v A)
+  (w :
+    ∀ (a : ℝ),
+      0 ≤ a → ∃ E, (∀ (A : Finset V), a < u A → (A ∩ E).Nonempty) ∧ ∀ (A : Finset V), (A ∩ E).Nonempty → a < v A) :
+  Cube.cost p u ≤ Cube.cost q v
+'Cube.Dom.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Dom.soft_test {V : Type} [DecidableEq V] [Fintype V] {p q : Finset V → ℝ} (h : Cube.Dom p q) (w : V → ℝ)
+  (hw : ∀ (i : V), 0 ≤ w i) (J E : Finset V) : Cube.cost p (Cube.soft w J E) ≤ Cube.cost q (Cube.soft w J E)
+'Cube.Dom.soft_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.dual_parameters {V : Type} [DecidableEq V] [Fintype V] {f p q : Finset V → ℝ} {σ α : ℝ} (hf : Cube.Target f)
+  (hp : ∀ (A : Finset V), 0 ≤ p A) (hq : ∀ (A : Finset V), 0 ≤ q A) (h : Cube.Dom p q) {H : ℝ} (hH : Cube.cost q f < H)
+  (hα : 0 < α) (hs : 0 < σ) :
+  1 / 2 * Cube.cost p f ≤ α * H * Cube.cost q f + 1 / α * (↑(Fintype.card V) * σ) + 10 / 3 * (1 / σ * Cube.cost q f)
+'Cube.dual_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.feasible_margin {V I : Type} [DecidableEq V] [Fintype V] [Fintype I] {A : I → Finset V} {v t q : I → ℝ}
+  (g : Cube.Fit.Good A v) (s : Cube.Fit.Scales v t) (hq : ∀ (j : I), 0 ≤ q j) (cq : Cube.Fit.dot q v ≤ 1) :
+  ∃ δ y d,
+    Cube.Fit.LP A v t q δ y d ∧
+      (∀ (j : I), v j / 6 ≤ ∑ i, y j i) ∧
+        (∀ (j b : I), ∑ i ∈ A b, y j i ≤ v b / 2) ∧ ∑ u ∈ Cube.Fit.levels t, u * ∑ b, q b * ∑ c, q c * d u b c ≤ 1
+'Cube.Fit.feasible_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.separate_spec {I V : Type} [DecidableEq V] [Fintype V] [Fintype I] {A : I → Finset V} {p q t v : I → ℚ}
+  {δ : ℚ → V → ℚ} {d : ℝ → I → I → ℝ} {y : I → V → ℚ} {vs : List V} {js : List I} {k : ℚ} {ext : ℝ → V → ℝ}
+  (hv : ∀ (i : V), i ∈ vs) (hi : ∀ (j : I), j ∈ js) (e : ∀ (s : ℚ), ext ↑s = Cube.Fit.realVec (δ s))
+  (w : Cube.Fit.Scales (Cube.Fit.realVec v) (Cube.Fit.realVec t))
+  (h :
+    Cube.Fit.LP A (Cube.Fit.realVec v) (Cube.Fit.realVec t) (Cube.Fit.realVec q) ext (fun j => Cube.Fit.realVec (y j))
+      d)
+  (hp : ∀ (j : I), 0 ≤ ↑(p j)) (hq : ∀ (j : I), 0 ≤ ↑(q j)) (hk : 0 < ↑k) (n : ↑(Fintype.card V) ≤ ↑k ^ 3)
+  (cp : 78 * ↑k ≤ Cube.Fit.dot (Cube.Fit.realVec p) (Cube.Fit.realVec v))
+  (cq : Cube.Fit.dot (Cube.Fit.realVec q) (Cube.Fit.realVec v) ≤ 1) :
+  Cube.Fit.separate vs js A v t p q k δ y ⊆ Finset.univ.biUnion A ∧
+    0 < Cube.Fit.score A (Cube.Fit.realVec p) (Cube.Fit.realVec q) (Cube.Fit.separate vs js A v t p q k δ y)
+'Cube.Fit.separate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Fit.Descent.find_point {X : Type} [Fintype X] {L K : ℕ} {z : X → ℝ} (R : List (Cube.Fit.Descent.Facet X))
+  (hL : 0 < L) (hK : L ≤ K) (box : ∀ (i : X), 0 ≤ z i ∧ z i ≤ 1) (hw : ∀ r ∈ R, ↑L * ∑ i, ↑(r.a i) ^ 2 ≤ ↑K)
+  (hz : ∀ r ∈ R, Cube.Fit.Descent.test r z ≤ ↑r.b) :
+  have x := Cube.Fit.Descent.run R L K (Cube.Fit.Descent.limit X K) fun x => 0;
+  (∀ (i : X), 0 ≤ x i ∧ x i ≤ 1) ∧ Cube.Fit.Descent.approx R L x
+'Cube.Fit.Descent.find_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 2.46s

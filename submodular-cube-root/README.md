@@ -8,4 +8,6 @@ The same work gives a single weighted coverage function that approximates every 
 
 [PDF](cube-root-learning.pdf) · [TeX source](cube-root-learning.tex) · [BibTeX](CITATION.bib)
 
-This is a written proof and has not been verified in Lean.
+[Lean proof](lean/Results.lean#L75) · [Statement crosswalk and verification](lean/) · [Stock kernel replay](lean/checks/fresh.log)
+
+Lean verifies all three numbered results. Theorem 2 uses explicit indexed arithmetic and binary bit costs; this release does not verify a particular stack-machine implementation.

@@ -111,6 +111,14 @@ The proof gives an [exact test for every size](binary-determinants-and-positive-
 
 **Verification:** Lean 4.35.0, seven targets: all sizes and leading asymptotics. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000068.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000068&version=1)
 
+### Cube-root approximation and learning of monotone submodular functions
+
+An efficient learner given only random labeled examples approximates a normalized monotone submodular function on most future draws from any fixed distribution. It achieves a cube-root approximation factor in the number of items. Matroid-rank lower bounds show that the exponent is optimal up to logarithms, answering a question of Balcan and Harvey about diminishing-returns functions. A separate result gives one weighted coverage approximation that works on **every** subset.
+
+[Lean proof](submodular-cube-root/lean/Results.lean#L75) · [Statements and verification](submodular-cube-root/lean/) · [Research note](submodular-cube-root/cube-root-learning.pdf).
+
+**Verification:** Theorems 1–3 in Lean 4.35.0, with Theorem 2’s arithmetic and binary bit costs checked in the explicit indexed model. [![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555.svg)](submodular-cube-root/lean/checks/fresh.log)
+
 ### Binary determinant intervals: every integer in a near-Hadamard range
 
 For every sufficiently large order, every signed integer in a range approaching the Hadamard bound on the logarithmic scale is realized as the determinant of a zero-one matrix. The same integer can be placed in any prescribed entry of the inverse of a separate unimodular zero-one matrix.
@@ -223,8 +231,6 @@ See each note for its verification status and related work.
 [Invariants and Universality](invariants-and-universality/): a monograph on restriction theorems for countable Friedman–Stanley jumps, invariant choice, measure extensions, and universality for embeddings. Its junction-tree theorem links compact quota repair, entropy loss, and common-copy regret. [PDF](invariants-and-universality/Invariants-and-Universality.pdf) · [TeX sources](invariants-and-universality/Source/) · [Problem and credit ledger](invariants-and-universality/Count-and-scope.md). [Lean sources](invariants-and-universality/lean/) (partial formalization). [![Lean partial](https://img.shields.io/badge/Lean-partial%20formalization-blue.svg)](invariants-and-universality/lean/)
 
 [Walsh–Hadamard rigidity and inner product outside communication PH](walsh-hadamard-rigidity/): hard limits on what arbitrary local preprocessing can buy. Inner product is outside the communication polynomial hierarchy. The note dates the independent proof and Lean checks and credits the overlapping work of Cao, Qi and Wang.
-
-[Cube-root approximation and learning of monotone submodular functions](submodular-cube-root/): from random examples alone, an efficient learner predicts the values of most sets within a factor proportional to the cube root of the number of items. A lower bound shows that the exponent cannot improve, up to logarithms. This closes the polynomial-exponent gap in a question of Balcan and Harvey about learning functions with diminishing returns.
 
 ## Reproduce
 
