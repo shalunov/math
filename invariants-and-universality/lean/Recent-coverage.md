@@ -433,6 +433,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 16.3.2 | [Elementary reflection](preserved-codex/1632/names/src/RawNamedExtension.lean) | Original Boolean-valued reflection in the fixed W-name semantics, with actual named graphs and both list bounds. [Scope and verification](preserved-codex/1632/README.md) |
 
+| 15.12.3 | [Mixed profile host numbers](preserved-codex/15123/src/IUPrinted15123ActualMixedProfileOrdinaryAndElementaryHostNumbers.lean) | Both attained ordinary and elementary host minima, via maximal profiles and the actual mixed companion, at the original independent cardinal bounds. [Scope and verification](preserved-codex/15123/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
