@@ -431,6 +431,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 5.1.2 | [The type test](preserved-codex/512/src/Corollary512.lean) | The original sufficient jump-reduction test at every positive countable height, and the consequence for a passing complete extension. [Verification notes](preserved-codex/512/README.md) |
 
+| 16.3.2 | [Elementary reflection](preserved-codex/1632/names/src/RawNamedExtension.lean) | Original Boolean-valued reflection in the fixed W-name semantics, with actual named graphs and both list bounds. [Scope and verification](preserved-codex/1632/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
