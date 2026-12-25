@@ -319,6 +319,7 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-ideal-
 | 10.A.1 | [IUPrintedPredictionChange10A1Stock](verified/post-halfway/IUPrintedPredictionChange10A1Stock.lean) | Square-summable changes in actual finite-digit conditional predictions under the same label-recovery property and a countable Borel equivalence. |
 | 10.A.2 | [IUSpectralStraightening10A2Stock](verified/post-halfway/IUSpectralStraightening10A2Stock.lean) | For a finite symmetric probability-preserving family with actual scalar spectral gap, almost-sure edgewise ℓ² increments imply deterministic ℓ² straightening. |
 | 10.A.3 | [IUPrintedDyadicHaarSpectralGap10A3Fused](verified/post-halfway/IUPrintedDyadicHaarSpectralGap10A3Fused.lean) | Actual dyadic Haar spectral gap for simultaneous coordinate translations and signed integral shears, with the nonzero mod-two marker and optional transitive finite prefix. |
+| 10.A.4 | [Dyadic finite-lift spectral gap](verified/post-halfway/IUPrintedDegreeLaws855Fused.lean#L2373-L2454) | Positive gap on finitely many ergodic components; if `k < 2^d − 2`, one Borel label on `(X,i)` works for all directions on a common conull set. The exact public source through the endpoint passed Lean 4.35.0 with Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` (exit 0; `propext`, `Classical.choice`, `Quot.sound` only). |
 
 Replay from the Lean directory with `bash verified/replay.sh post-halfway-degree-laws` and `bash verified/replay.sh post-halfway-named-history`.
 
