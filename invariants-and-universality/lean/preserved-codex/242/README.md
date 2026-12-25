@@ -1,0 +1,7 @@
+# §2.4.2: Products of orbit relations
+
+The [Lean terminal](src/OrbitMain.lean) proves [the original theorem, lines 955–1017](https://github.com/shalunov/math/blob/c3fe73de6e75d6969a735536f65404cdfa5ae9a3/invariants-and-universality/Source/Least-Supports.tex#L955-L1017). It gives the sufficient condition for the actual dependent product of orbit relations without requiring the factors' classes to be `Σ⁰₃`. It proves the separately stated necessity for the factors under their printed class bound, and combines the two in the conditional equivalence. The original full copy is one Borel self-reduction on the same product. See the [clause-by-clause crosswalk](CROSSWALK.md).
+
+The [source order](source-order.tsv) reuses [PowerDefs](../241/src/PowerDefs.lean) and the [import-narrowed category module](../241/stock/IUBorelCategoryStock.lean) from §2.4.1 at their exact published bytes. Do not replace the latter by the wider public module of that name. The producer reused those two inputs without recompiling or replaying them. Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` were pinned.
+
+The nine new proof files passed [strict trust-zero compilation](receipts/strict.log), [individual stock leanchecker checks](receipts/leanchecker.log), and the separate [Lean.Replay batch](receipts/kernel.log). The batch checked 82 constants, including 67 theorem entries, with zero skips or project axioms. The endpoints use only `propext`, `Classical.choice`, and `Quot.sound`.

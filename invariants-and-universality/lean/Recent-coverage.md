@@ -452,6 +452,8 @@ These are complete proof packages at the original printed scope. Their sources a
 | 2.5.3 | [Constant or injective](preserved-codex/253/src/ConstantOrInjective.lean) | The original one-column and countable-column conclusions on the exact range of one continuous injective self-reduction. [Scope and verification](preserved-codex/253/README.md) |
 | 18.5.3 | [Classification of orthogonal pairs](preserved-codex/1853/src/IU1853SampledTerminal.lean) | All three equivalent conditions on the original ideal and its polar, with the finite-arity sampled matrix argument discharging the needed implication. [Scope and verification](preserved-codex/1853/README.md) |
 
+| 2.4.2 | [Products of orbit relations](preserved-codex/242/src/OrbitMain.lean) | Sufficiency for the actual dependent product, necessity for equality, and factor necessity under the stated class bound. [Scope and verification](preserved-codex/242/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |
