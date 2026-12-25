@@ -435,6 +435,8 @@ These are complete proof packages at the original printed scope. Their sources a
 
 | 15.12.3 | [Mixed profile host numbers](preserved-codex/15123/src/IUPrinted15123ActualMixedProfileOrdinaryAndElementaryHostNumbers.lean) | Both attained ordinary and elementary host minima, via maximal profiles and the actual mixed companion, at the original independent cardinal bounds. [Scope and verification](preserved-codex/15123/README.md) |
 
+| 15.12.4 | [Atomic test](preserved-codex/15124/src/IUPrinted15124AtomicTest.lean) | Both complete theories, the abelian stability and common atomic-IP alternatives, and both attained elementary host minima at independent bounds. [Scope and verification](preserved-codex/15124/README.md) |
+
 ## Gregory downstream corollaries
 
 | Printed claim | Lean endpoint | Scope |

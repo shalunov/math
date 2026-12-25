@@ -1,0 +1,76 @@
+import IU15124Scope
+
+/-! Supplemental axiom receipts for public parent theorems with no inline report. -/
+open InvariantsUniversality.ResidualDetector
+open InvariantsUniversality.ResidualDetector.ActualCompanionCompleteness
+open InvariantsUniversality.ResidualDetector.StonePoint
+open InvariantsUniversality.ResidualDetector.BooleanPower
+open InvariantsUniversality.ResidualDetector.AtomicTest
+
+
+-- IUPrinted15121ActualAbelianOneAtomlessElementaryPowerHost.lean
+#print axioms actual_atomless_nontrivial_boolean_infinite
+
+-- IUPrinted15121ActualAtomlessBooleanUltrapowerGerm.lean
+#print axioms actualGerm_mk_sup
+#print axioms actualGerm_mk_inf
+#print axioms actualGerm_mk_compl
+#print axioms actualGerm_bot_ne_top
+#print axioms actualBooleanGerm_nontrivial
+
+-- IUPrinted15121ActualAtomlessPowerTheoryBothElementaryHostNumbers.lean
+#print axioms actual_booleanCosts_subset_atomlessElementaryCosts
+#print axioms actual_atomlessElementaryCosts_subset_booleanCosts
+
+-- IUPrinted15121ActualBooleanPowerValueLevelsAndFinitePartitions.lean
+#print axioms mem_ext_of_all_actual_points
+#print axioms mem_finset_sup_iff
+#print axioms mem_finset_inf_iff
+#print axioms actualLevel_read
+#print axioms actualLevel_ext
+#print axioms ActualFiniteLevels.existsUnique_at_point
+
+-- IUPrinted15121ActualNativeCompanionBothBoundElementaryHostComparison.lean
+#print axioms printed_native_companion_elementary_host_number_15_12_1
+
+-- IUPrinted15121ActualOriginalNativeCompanionSemanticCompleteness.lean
+#print axioms actualNativeCompanion_same_original_sentences
+#print axioms actual_bundled_companion_models_elementarily_equivalent
+
+-- IUPrinted15121ActualPowerElementaryFactorsThroughPrescribedLevelSubalgebra.lean
+#print axioms actualLevel_of_boolean_pullback
+#print axioms actualPower_factors_of_levels_in_range
+#print axioms actualPowerLevelRoster_card_le
+
+-- IUPrinted15121ActualSameBooleanUltrapowerGermSmallElementaryReceiver.lean
+#print axioms actual_same_boolean_ultrapower_germ_elementary_shrink
+#print axioms actual_atomless_power_model_small_elementary_enlargement
+
+-- IUPrinted15121ActualSmallAtomlessSubalgebraContainingSpecifiedLevelSets.lean
+#print axioms actualSmallAtomlessBooleanSubalgebraContaining
+
+-- IUPrinted15121ActualUltrapowerBooleanPowerFiniteLevelBijection.lean
+#print axioms actualGerm_finset_sup
+#print axioms actualGerm_finset_inf
+#print axioms actualUltrapowerLevels_partition
+#print axioms actualUltrapowerToBooleanPower_mk
+
+-- IUPrinted15121ActualUltrapowerBooleanPowerNativeOperationEquivalence.lean
+#print axioms actualUltrapower_levels_preserves_all_operations
+
+-- Logical and algebraic definitions at the endpoint.
+#print axioms ArrayAt
+#print axioms FormulaIP
+#print axioms IP
+#print axioms NIP
+#print axioms Stable
+#print axioms Abelian
+#print axioms equation
+#print axioms row
+#print axioms column
+#print axioms AffineOps
+#print axioms Coded
+#print axioms Canonical
+#print axioms ActualElementaryModelHostCosts
+#print axioms actualAtomlessPowerTheory
+#print axioms printedOrdinaryHostNumber15121
