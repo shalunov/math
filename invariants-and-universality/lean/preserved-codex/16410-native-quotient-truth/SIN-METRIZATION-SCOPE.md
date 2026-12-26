@@ -1,0 +1,3 @@
+# Original internal SIN metrization ingredient
+
+[SINMetrization16410.lean](SINMetrization16410.lean) constructs the literal `MetricInputs.metrize` on the same internal coded group and topology. The checked metric satisfies all twelve original `BiMetric` fields under exactly `MetrizableSIN`. [Source order](sin-metrization-source-order.tsv) and [receipt pins](SIN-METRIZATION-RECEIPT-PINS.tsv) identify the eleven exact native sources with original strict and separately named kernel successes. GCH preparation, the host and central omission are separate obligations of §16.4.10; this is not a whole numbered theorem.

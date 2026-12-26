@@ -1,0 +1,5 @@
+# §6.2.2 · Ordinary internal AD and the moving-tag criterion
+
+[Joint moving-tag omission](src/IU622RecipientDomains.lean) uses the original same-model \(P,K\), genuine ordered-union closure and the two original omission predicates, including zero-length or repeated tuples. [Ordinary omission and joint omission](src/IU622OrdinalOmission.lean) are derived from internal ordinary AD. Under the exact fifth §6.2.1 condition, [the product omission theorem](src/IU622ProductOmission.lean) proves the stated cardinal conclusions with actual shared label graphs. The other four hypotheses require the missing genuine upstream AD⁺ equivalence. No numbered §6.2.2 credit or arbitrary cardinal preservation under bare AD is asserted.
+
+[Source pins](source-pins.tsv) select the 14 exact new source modules and 101 already public unchanged imports. Original [strict compilation](receipts/compiler.json), [separate named stock kernel checks](receipts/kernel.json), and [83 standard-only axiom records](receipts/axioms.json) bind the original [manifest](receipts/manifest.json). Lean 4.35.0. Nothing was rerun for publication.
