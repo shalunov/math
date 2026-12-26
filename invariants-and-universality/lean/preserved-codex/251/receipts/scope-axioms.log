@@ -1,0 +1,86 @@
+a2ad26591d5d1e915dd409ac2be8db906b760516221969d52936542fd5a8bc4c  src/IU251IdealPrime.lean
+5cde9ad09a44a1d4f0541ff3d4a6bfb7dcacc20b590a30cc5dbaf4dee92e79ad  out/IU251IdealPrime.olean
+3ae426f4762158a182891a698f136f1438d78701dce8678f015812cc7f543d8b  Audit.lean
+lean --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false --stdin
+@[reducible] def LS.X : Type → Type :=
+fun J => J × ℕ → ℕ → ZMod 2
+def LS.P : {J : Type} → X J → X J → Prop :=
+fun {J} x y => ∀ (j : J), ∀ᶠ (m : ℕ) in Filter.atTop, x (j, m) = y (j, m)
+@[reducible] def LS.OneColumn : Type :=
+↑{0}
+structure LS.IdealPrime.SmallIdeal.{u_1} (Y : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  LS.IdealPrime.SmallIdeal.small : Set Y → Prop
+  LS.IdealPrime.SmallIdeal.empty : self.small ∅
+  LS.IdealPrime.SmallIdeal.mono : ∀ {a b : Set Y}, a ⊆ b → self.small b → self.small a
+  LS.IdealPrime.SmallIdeal.union : ∀ (a : ℕ → Set Y), (∀ (n : ℕ), self.small (a n)) → self.small (⋃ n, a n)
+  LS.IdealPrime.SmallIdeal.proper : ¬self.small univ
+constructor:
+  LS.IdealPrime.SmallIdeal.mk.{u_1} {Y : Type u_1} (small : Set Y → Prop) (empty : small ∅)
+    (mono : ∀ {a b : Set Y}, a ⊆ b → small b → small a)
+    (union : ∀ (a : ℕ → Set Y), (∀ (n : ℕ), small (a n)) → small (⋃ n, a n)) (proper : ¬small univ) : SmallIdeal Y
+structure LS.IdealPrime.Assignment.{u_1} {Y : Type u_1} (F : Setoid Y) : Type u_1
+number of parameters: 2
+fields:
+  LS.IdealPrime.Assignment.ideal : (C : Set Y) → C ∈ range (cls F) → SmallIdeal ↑C
+constructor:
+  LS.IdealPrime.Assignment.mk.{u_1} {Y : Type u_1} {F : Setoid Y}
+    (ideal : (C : Set Y) → C ∈ range (cls F) → SmallIdeal ↑C) : Assignment F
+def LS.IdealPrime.ClassTest.{u_1} : {Y : Type u_1} → {F : Setoid Y} → [MeasurableSpace Y] → Assignment F → Prop :=
+fun {Y} {F} [MeasurableSpace Y] I =>
+  ∀ (B : Set (Y × Y)), MeasurableSet B → MeasurableSet {y | (I.relative y).small {z | (y, ↑z) ∈ B}}
+def LS.IdealPrime.DisjointCCC.{u_1} : {Y : Type u_1} → [MeasurableSpace Y] → SmallIdeal Y → Prop :=
+fun {Y} [MeasurableSpace Y] I =>
+  ∀ (S : Set (Set Y)), (∀ a ∈ S, MeasurableSet a ∧ ¬I.small a) → (S.Pairwise fun a b => Disjoint a b) → S.Countable
+structure LS.IdealPrime.Idealistic.{u_1} {Y : Type u_1} [MeasurableSpace Y] [TopologicalSpace Y] (F : Setoid Y) :
+  Type u_1
+number of parameters: 4
+parents:
+  LS.IdealPrime.Idealistic.toAssignment : Assignment F
+fields:
+  LS.IdealPrime.Assignment.ideal : (C : Set Y) → C ∈ range (cls F) → SmallIdeal ↑C
+  LS.IdealPrime.Idealistic.analytic : MeasureTheory.AnalyticSet {p | F p.1 p.2}
+  LS.IdealPrime.Idealistic.chain : ∀ (y : Y), DisjointCCC (self.relative y)
+  LS.IdealPrime.Idealistic.test : ClassTest self.toAssignment
+constructor:
+  LS.IdealPrime.Idealistic.mk.{u_1} {Y : Type u_1} [MeasurableSpace Y] [TopologicalSpace Y] {F : Setoid Y}
+    (toAssignment : Assignment F) (analytic : MeasureTheory.AnalyticSet {p | F p.1 p.2})
+    (chain : ∀ (y : Y), DisjointCCC (toAssignment.relative y)) (test : ClassTest toAssignment) : Idealistic F
+field notation resolution order:
+  LS.IdealPrime.Idealistic, LS.IdealPrime.Assignment
+def LS.IdealPrime.Transport251.EventualEquality : {Y : Type} → [MeasurableSpace Y] → Setoid Y → Prop :=
+fun {Y} [MeasurableSpace Y] F =>
+  (∀ (f : X OneColumn → Y), Measurable f → Hom F f → SingleClass F f) ∧
+    (∀ (f : X ℕ → Y), Measurable f → Hom F f → SingleClass F f) ∧ DirectedPrime OneColumn F ∧ DirectedPrime ℕ F
+theorem LS.IdealPrime.Transport251.sigma254 : ∀ {L Y : Type} {I : CellBase L → Set (Set Y)},
+  (∀ (x : CellBase L), ProperSigma (I x)) → InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I :=
+fun {L Y} {I} h =>
+  { empty := fun x => (h x).left, down := fun x x_1 x_2 hab => (h x).right.left hab,
+    unions := fun x => (h x).right.right.left }
+theorem LS.IdealPrime.Transport251.ccc254 : ∀ {L Y : Type} {I : CellBase L → Set (Set Y)} [inst : MeasurableSpace Y],
+  (∀ (x : CellBase L), ProperSigma (I x)) →
+    (∀ (x : CellBase L), BorelCCC (I x)) →
+      ∀ (x : CellBase L), InvariantsUniversality.LeastSupports.IdealField.BorelCCC I x :=
+fun {L Y} {I} [MeasurableSpace Y] h hc x S hs hd =>
+  hc x S hs fun ⦃a⦄ ha ⦃b⦄ hb hne =>
+    have hab := hd ha hb hne;
+    Eq.mpr (id (congrArg (fun _a => I x _a) (disjoint_iff_inter_eq_empty.mp hab))) (h x).left
+theorem LS.IdealPrime.Transport251.printed_251 : ∀ {Y : Type} [inst : TopologicalSpace Y] [PolishSpace Y]
+  [inst_2 : MeasurableSpace Y] [BorelSpace Y] {F : Setoid Y} (h : Idealistic F), EventualEquality F :=
+fun {Y} [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y] {F} h =>
+  eventual_equality_of_254
+    (fun {Z} [TopologicalSpace Z] [PolishSpace Z] [MeasurableSpace Z] [BorelSpace Z] K hi hp hc hb R hr hs =>
+      InvariantsUniversality.LeastSupports.IdealField.printed_254_oneColumn K (sigma254 hi) hp (ccc254 hi hc) hb R hr
+        hs)
+    (fun {Z} [TopologicalSpace Z] [PolishSpace Z] [MeasurableSpace Z] [BorelSpace Z] K hi hp hc hb R hr hs =>
+      InvariantsUniversality.LeastSupports.IdealField.printed_254_nat K (sigma254 hi) hp (ccc254 hi hc) hb R hr hs)
+    h
+'LS.IdealPrime.Transport251.sigma254' does not depend on any axioms
+'LS.IdealPrime.Transport251.ccc254' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LS.IdealPrime.Transport251.printed_251' depends on axioms: [propext, Classical.choice, Quot.sound]
+@printed_251 : ∀ {Y : Type} [inst : TopologicalSpace Y] [PolishSpace Y] [inst_2 : MeasurableSpace Y] [BorelSpace Y]
+  {F : Setoid Y} (h : Idealistic F), EventualEquality F
+EXIT 0
+src/IU251IdealPrime.lean: OK
+out/IU251IdealPrime.olean: OK
