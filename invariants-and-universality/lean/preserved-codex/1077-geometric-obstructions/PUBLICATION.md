@@ -1,0 +1,5 @@
+# Exact §10.7.7 geometric proof delta, scoped
+
+The 35 mathematical sources, initial head inspection, source order, immutable 79-provider public manifest and named kernel receipts are the original versions. The new scopes use the original group and quotient constructions. The endpoints include `graded_alternatives` and `missing_kazhdan`, not `MonsterExists`, `KazhdanExists`, or the complete numbered theorem.
+
+The original 36 strict and 36 named stock checks are recorded, with 732 audited new declarations and 58 additional standard-only named axiom reports. The [original archive manifest](SHA256SUMS.original) records all original member hashes. Only the temporary local directory prefix in 36 compiler receipts is replaced by `<CHECK-BUILD>`; [both hashes](receipts/path-normalization.tsv) are recorded and the original source and object digests are unchanged. The [published file manifest](SHA256SUMS) verifies the regular files as released. No objects, external articles or independent replay were added. Run the original verifier in a separate copy if needed.

@@ -1,0 +1,1106 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o <CHECK-BUILD>/Audit1077Geometry.olean Audit1077Geometry.lean
+def IU1077.MonsterExists : Prop :=
+∃ J x p, IU1077.Monster J p ∧ Nonempty (IU1077.Cover.Multiplier J ≃* IU1077.FreeCentre)
+def IU1077.KazhdanExists : Prop :=
+∃ D x, Infinite D ∧ IsSimpleGroup D ∧ IU1077.QuasiFinite D ∧ IU1077.Kazhdan D
+def IU1077.Graded.Parameters.sphere_failure : IU1077.Graded.Parameters → Prop :=
+fun P =>
+  ∃ u,
+    u ≠ [] ∧
+      IU1077.Presentation.boundary P.relator u = 1 ∧
+        IU1077.Presentation.counts u ≠ 0 ∧ ¬IU1077.Presentation.GradedPair P.relator P.rank u
+def IU1077.Graded.Parameters.disk_failure : IU1077.Graded.Parameters → Prop :=
+fun P =>
+  ∃ k d,
+    IU1077.Presentation.boundary P.relator d =
+        IU1077.Graded.spell (IU1077.Graded.repeatWord (IU1077.Graded.tape (20 * k + 1)) ↑P.p) ∧
+      (∀ j ∈ IU1077.Presentation.complexity P.rank d, j ≤ k) ∧
+        ∀ (n : ℕ) (A : IU1077.Graded.Word),
+          0 < List.length A →
+            List.length A ≤ k →
+              ¬IU1077.Graded.repeatWord A 20 <:+: IU1077.Graded.repeatWord (IU1077.Graded.tape (20 * k + 1)) n
+def IU1077.Graded.Parameters.compression_failure : IU1077.Graded.Parameters → Prop :=
+fun P =>
+  ∃ H k,
+    ∃ A ∈ IU1077.Graded.periods (P.q k) (k + 1),
+      H ≠ ⊤ ∧
+        have a := IU1077.Graded.value P.limitMap A;
+        a ≠ 1 ∧
+          a ∈ H ∧
+            (∃ w, IU1077.Graded.value P.limitMap w ∈ H ∧ IU1077.Graded.value P.limitMap w ∉ Subgroup.zpowers a) ∧
+              (∀ (w : IU1077.Graded.Word),
+                  IU1077.Graded.value P.limitMap w ∈ H →
+                    IU1077.Graded.value P.limitMap w ∉ Subgroup.zpowers a → P.d * (k + 1) < List.length w) ∧
+                ∃ i,
+                  have g := P.limitMap (FreeGroup.of i);
+                  g * a * g⁻¹ ∉ H
+def IU1077.Choices.missed_power : IU1077.Choices IU1077.Cap.seedWords → Prop :=
+fun c =>
+  ∃ n,
+    ¬IsOfFinOrder ((c.round n).π (c.element n)) ∧
+      ∀ (k : ℕ), 0 < k → (c.round n).π (c.element n) ^ k ∉ Subgroup.zpowers ((c.round n).π (c.root n))
+def IU1077.Choices.missed_list : IU1077.Choices IU1077.Cap.seedWords → Prop :=
+fun c => ∃ n, c.force n = none ∧ ∀ (g : ↥(Subgroup.map (c.intermediate n).π (c.H n))), ¬(Subgroup.zpowers g).FiniteIndex
+def IU1077.Choices.stage_failure : IU1077.Choices IU1077.Cap.seedWords → Prop :=
+fun c =>
+  ∃ n,
+    Finite (c.tower.Stage n) ∨
+      ¬IU1077.icc (c.tower.Stage n) ∨ ∀ (δ : ℕ), ¬(c.tower.alphabet IU1077.Cap.seedWords n).FourPoint δ
+def IU1077.Choices.ShortRelation : {G : Type} → [inst : Group G] → {W : IU1077.Alphabet G} → IU1077.Choices W → Prop :=
+fun {G} [Group G] {W} c =>
+  (∃ n,
+      ∃ g ∈ W.ball (2 * c.tower.radius W c.element (2 * n)),
+        (c.round n).π g ≠ 1 ∧
+          (c.round n).π g ∈ Subgroup.normalClosure ((c.round n).powerWords (c.element n) (c.root n) (c.m n))) ∨
+    ∃ n,
+      ∃ g ∈ W.ball (2 * c.tower.radius W c.element (2 * n + 1)),
+        (c.intermediate n).π g ≠ 1 ∧
+          ∃ f,
+            c.force n = some f ∧
+              (c.intermediate n).π g ∈ Subgroup.normalClosure ((c.intermediate n).forceWords W (c.H n) f)
+def IU1077.Choices.composite_growth : IU1077.Choices IU1077.Cap.seedWords → Prop :=
+fun c => ∃ d, 1 < d ∧ ∀ (k b : ℕ), ∃ n ≥ k, ∃ K, c.tower.NewComposite n K ∧ b < Nat.card ↥K ∧ d ∣ Nat.card ↥K
+IU1077.Graded.Parameters.graded_alternatives : ∀ (P : IU1077.Graded.Parameters),
+  3 ≤ P.d →
+    2 ≤ P.gaps →
+      P.gaps < ↑P.p →
+        P.sphere_failure ∨
+          Infinite P.GroupAtInfinity ∧
+            IsSimpleGroup P.GroupAtInfinity ∧
+              (P.disk_failure ∨
+                P.compression_failure ∨
+                  IU1077.Monster P.GroupAtInfinity P.p ∧
+                    Nonempty (IU1077.Cover.Multiplier P.GroupAtInfinity ≃* IU1077.FreeCentre))
+'IU1077.Graded.Parameters.graded_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.missing_monster : ∀ (P : IU1077.Graded.Parameters),
+  ¬IU1077.MonsterExists →
+    3 ≤ P.d → 2 ≤ P.gaps → P.gaps < ↑P.p → P.sphere_failure ∨ P.disk_failure ∨ P.compression_failure
+'IU1077.Graded.Parameters.missing_monster' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.separated : ∀ (P : IU1077.Graded.Parameters),
+  Function.Injective ⇑(IU1077.Presentation.read P.relator) →
+    ∀ {k l : ℕ} {A B : IU1077.Graded.Word},
+      A ∈ IU1077.Graded.periods (P.q k) (k + 1) →
+        B ∈ IU1077.Graded.periods (P.q l) (l + 1) →
+          ∀ (m : ℤ),
+            IsConj (IU1077.Graded.value P.limitMap A) (IU1077.Graded.value P.limitMap B ^ m) → A = B ∧ ↑↑P.p ∣ 1 - m
+'IU1077.Graded.Parameters.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.survives : ∀ (P : IU1077.Graded.Parameters),
+  Function.Injective ⇑(IU1077.Presentation.read P.relator) →
+    ∀ {k : ℕ} {A : IU1077.Graded.Word}, A ∈ IU1077.Graded.periods (P.q k) (k + 1) → IU1077.Graded.value P.limitMap A ≠ 1
+'IU1077.Graded.Parameters.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.infinite_of_independent : ∀ (P : IU1077.Graded.Parameters),
+  2 ≤ P.d →
+    0 < P.gaps → P.gaps < ↑P.p → Function.Injective ⇑(IU1077.Presentation.read P.relator) → Infinite P.GroupAtInfinity
+'IU1077.Graded.Parameters.infinite_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.generator_independent : ∀ (P : IU1077.Graded.Parameters),
+  Function.Injective ⇑(IU1077.Presentation.read P.relator) →
+    ∀ {k : ℕ} {A : IU1077.Graded.Word},
+      A ∈ IU1077.Graded.periods (P.q k) (k + 1) →
+        0 < k → ∀ (i : Fin 2), P.limitMap (FreeGroup.of i) ∉ Subgroup.zpowers (IU1077.Graded.value P.limitMap A)
+'IU1077.Graded.Parameters.generator_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.crossing_multiple : ∀ (P : IU1077.Graded.Parameters),
+  2 ≤ P.d →
+    0 < P.gaps →
+      P.gaps < ↑P.p →
+        Function.Injective ⇑(IU1077.Presentation.read P.relator) →
+          ∀ {k : ℕ} {A : IU1077.Graded.Word},
+            A ∈ IU1077.Graded.periods (P.q k) (k + 1) →
+              ∀ (i : Fin 2),
+                P.crossing k A i →
+                  ∃ m,
+                    ↑↑P.p ∣ m ∧
+                      IU1077.Graded.value (P.q k) A ^ m ≠ 1 ∧
+                        ((P.q k) (FreeGroup.of i))⁻¹ * IU1077.Graded.value (P.q k) A ^ m * (P.q k) (FreeGroup.of i) ∈
+                          Subgroup.zpowers (IU1077.Graded.value (P.q k) A)
+'IU1077.Graded.Parameters.crossing_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.collapsed_sphere : ∀ (P : IU1077.Graded.Parameters) {k : ℕ} {A : IU1077.Graded.Word},
+  A ∈ IU1077.Graded.periods (P.q k) (k + 1) → IU1077.Graded.value P.limitMap A = 1 → P.sphere_failure
+'IU1077.Graded.Parameters.collapsed_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.perfect : ∀ (P : IU1077.Graded.Parameters),
+  2 ≤ P.d → 0 < P.gaps → P.gaps < ↑P.p → Group.IsPerfect P.GroupAtInfinity
+'IU1077.Graded.Parameters.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.no_finite_quotient : ∀ (P : IU1077.Graded.Parameters),
+  2 ≤ P.d →
+    0 < P.gaps →
+      P.gaps < ↑P.p →
+        ∀ {V : Type} [inst : Group V] [Finite V] (f : P.GroupAtInfinity →* V), Function.Surjective ⇑f → Subsingleton V
+'IU1077.Graded.Parameters.no_finite_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.short_displaces : ∀ (P : IU1077.Graded.Parameters) [Infinite P.GroupAtInfinity] {k : ℕ}
+  {A w : IU1077.Graded.Word},
+  A ∈ IU1077.Graded.periods (P.q k) (k + 1) →
+    List.length w ≤ P.d * List.length A →
+      IU1077.Graded.value P.limitMap w ∉ Subgroup.zpowers (IU1077.Graded.value P.limitMap A) →
+        ∀ {z : P.GroupAtInfinity},
+          z ∈ Subgroup.zpowers (IU1077.Graded.value P.limitMap A) →
+            z ≠ 1 →
+              IU1077.Graded.value P.limitMap w * z * (IU1077.Graded.value P.limitMap w)⁻¹ ∉
+                Subgroup.zpowers (IU1077.Graded.value P.limitMap A)
+'IU1077.Graded.Parameters.short_displaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.simple : ∀ (P : IU1077.Graded.Parameters) [Infinite P.GroupAtInfinity],
+  3 ≤ P.d → IsSimpleGroup P.GroupAtInfinity
+'IU1077.Graded.Parameters.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.one_step : ∀ (P : IU1077.Graded.Parameters) [Infinite P.GroupAtInfinity] {k : ℕ}
+  {A : IU1077.Graded.Word},
+  3 ≤ P.d →
+    A ∈ IU1077.Graded.periods (P.q k) (k + 1) →
+      IU1077.Graded.value P.limitMap A ≠ 1 →
+        ∀ (H : Subgroup P.GroupAtInfinity),
+          IU1077.Graded.value P.limitMap A ∈ H →
+            H ≠ ⊤ →
+              ∃ i,
+                have g := P.limitMap (FreeGroup.of i);
+                g * IU1077.Graded.value P.limitMap A * g⁻¹ ∉ H
+'IU1077.Graded.Parameters.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.subgroup_gap : ∀ (P : IU1077.Graded.Parameters) (H : Subgroup P.GroupAtInfinity),
+  H ≠ ⊥ →
+    H ≠ ⊤ →
+      Nat.card ↥H ≠ ↑P.p →
+        ∃ u k,
+          ∃ A ∈ IU1077.Graded.periods (P.q k) (k + 1),
+            have a := IU1077.Graded.value P.limitMap A;
+            have L := P.relocate H u;
+            a ≠ 1 ∧
+              a ∈ L ∧
+                (∃ w, IU1077.Graded.value P.limitMap w ∈ L ∧ IU1077.Graded.value P.limitMap w ∉ Subgroup.zpowers a) ∧
+                  ∀ (w : IU1077.Graded.Word),
+                    IU1077.Graded.value P.limitMap w ∈ L →
+                      IU1077.Graded.value P.limitMap w ∉ Subgroup.zpowers a → P.d * (k + 1) < List.length w
+'IU1077.Graded.Parameters.subgroup_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.short_generates : ∀ (P : IU1077.Graded.Parameters) {k : ℕ} {A : IU1077.Graded.Word}
+  {H : Subgroup P.GroupAtInfinity},
+  A ∈ IU1077.Graded.periods (P.q k) (k + 1) →
+    IU1077.Graded.value P.limitMap A ∈ H →
+      ∀ {w : IU1077.Graded.Word},
+        List.length w ≤ P.d * List.length A →
+          IU1077.Graded.value P.limitMap w ∈ H →
+            IU1077.Graded.value P.limitMap w ∉ Subgroup.zpowers (IU1077.Graded.value P.limitMap A) → H = ⊤
+'IU1077.Graded.Parameters.short_generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Parameters.letter_ratio : ∀ {Q : Type} [inst : CommGroup Q] (P : IU1077.Graded.Parameters),
+  2 ≤ P.d → ∀ (f : P.GroupAtInfinity →* Q) (i : Fin 2), f (P.limitMap (FreeGroup.of i)) ^ P.gaps = 1
+'IU1077.Graded.Parameters.letter_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.negs_transversal : ∀ (P : IU1077.Graded.Parameters) {i : Fin 2} {A : IU1077.Graded.Word},
+  (IU1077.Graded.proj i) (IU1077.Graded.spell A) = 1 →
+    ∀ {m r : ℕ},
+      0 < m → m ≤ r → IU1077.Graded.negs i m ∈ IU1077.Graded.transversal (P.q 0) (IU1077.Graded.value (P.q 0) A) r
+'IU1077.Graded.Parameters.negs_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.pure_contact : ∀ (P : IU1077.Graded.Parameters) {k : ℕ} {i j : P.Label},
+  P.rank i = k + 1 →
+    P.rank j = k + 1 →
+      (↑i).2 = none →
+        (↑j).2 = none →
+          ∀ {s : Bool} {u v : IU1077.F₂} {a b w : IU1077.Presentation.Disk P.Label} {m n : ℤ},
+            (∀ c ∈ w, P.rank c.idx ≤ k) →
+              (P.q k) u * IU1077.Graded.value (P.q k) (↑i).1 ^ m = (P.q k) v * IU1077.Graded.value (P.q k) (↑j).1 ^ n →
+                (P.q k) u * IU1077.Graded.value (P.q k) (↑i).1 ^ (m + 1) =
+                    (P.q k) v * IU1077.Graded.value (P.q k) (↑j).1 ^ (n + 1) →
+                  IU1077.Presentation.GradedPair P.relator P.rank
+                    (a ++ { idx := i, pos := s, path := u } :: (w ++ { idx := j, pos := !s, path := v } :: b))
+'IU1077.Graded.Parameters.pure_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.second_contact : ∀ (P : IU1077.Graded.Parameters) {k : ℕ} {l m : P.Label},
+  P.rank l = k + 1 →
+    P.rank m = k + 1 →
+      ∀ {A B T U : IU1077.Graded.Word} {i j : Fin 2},
+        ↑l = (A, some (i, T)) →
+          ↑m = (B, some (j, U)) →
+            ∀ {s : Bool} {u v : IU1077.F₂} {a b w : IU1077.Presentation.Disk P.Label},
+              (∀ c ∈ w, P.rank c.idx ≤ k) →
+                2 ≤ P.gaps →
+                  P.contact k A B i j T U u v →
+                    IU1077.Presentation.GradedPair P.relator P.rank
+                        (a ++ { idx := l, pos := s, path := u } :: (w ++ { idx := m, pos := !s, path := v } :: b)) ∨
+                      P.crossing k A i
+'IU1077.Graded.Parameters.second_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.no_initial_cross : ∀ (P : IU1077.Graded.Parameters) {A : IU1077.Graded.Word},
+  List.length A = 1 → ∀ (i : Fin 2), ¬P.crossing 0 A i
+'IU1077.Graded.Parameters.no_initial_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.connector_match : ∀ (P : IU1077.Graded.Parameters) {k : ℕ} {A T U : IU1077.Graded.Word}
+  {i j : Fin 2},
+  2 ≤ P.gaps →
+    P.allowed (P.catalog k) A i T →
+      P.allowed (P.catalog k) A j U →
+        ∀ {σ : P.Position ≃ P.Position},
+          (∀ (r : P.Position),
+              IU1077.Graded.DC (IU1077.Graded.value (P.q k) A) (P.connector (P.q k) i T r)
+                (P.connector (P.q k) j U (σ r))) →
+            σ 0 = 0 ∧ i = j ∧ T = U
+'IU1077.Graded.Parameters.connector_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.across : ∀ (P : IU1077.Graded.Parameters) {k : ℕ} {i : P.Label} {s : Bool} {u v z : IU1077.F₂}
+  {a b w : IU1077.Presentation.Disk P.Label},
+  P.rank i = k + 1 →
+    Commute z (P.relator i) →
+      (P.q k) (u * z) = (P.q k) (IU1077.Presentation.boundary P.relator w * v) →
+        IU1077.Presentation.GradedPair P.relator P.rank
+          (a ++ { idx := i, pos := s, path := u } :: (w ++ { idx := i, pos := !s, path := v } :: b))
+'IU1077.Graded.Parameters.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.finite_disk : ∀ (P : IU1077.Graded.Parameters), Finite P.Label → P.disk_failure
+'IU1077.Graded.Parameters.finite_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.periodic_obstruction : ∀ (P : IU1077.Graded.Parameters),
+  Finite P.GroupAtInfinity ∨ Finite P.Label →
+    ∃ k,
+      IU1077.Graded.value (P.q k) (IU1077.Graded.tape (20 * k + 1)) ^ ↑P.p = 1 ∧
+        ∀ (m : ℕ), 0 < m → m ≤ k → ¬IU1077.Graded.cyclicTwenty (IU1077.Graded.tape (20 * k + 1)) m
+'IU1077.Graded.Parameters.periodic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.exponent : ∀ (P : IU1077.Graded.Parameters) (g : P.GroupAtInfinity), g ^ ↑P.p = 1
+'IU1077.Graded.Parameters.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.represent : ∀ (P : IU1077.Graded.Parameters) (g : P.GroupAtInfinity), P.Represented g
+'IU1077.Graded.Parameters.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.power_disks : ∀ (P : IU1077.Graded.Parameters) (w : IU1077.Graded.Word),
+  ∃ d, IU1077.Presentation.boundary P.relator d = IU1077.Graded.spell w ^ ↑P.p
+'IU1077.Graded.Parameters.power_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.stage_closure : ∀ (P : IU1077.Graded.Parameters) (k : ℕ),
+  P.kernel (P.catalog k) = IU1077.Presentation.through P.relator P.rank k
+'IU1077.Graded.Parameters.stage_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.before : ∀ (P : IU1077.Graded.Parameters) (k : ℕ),
+  P.kernel (P.catalog k) = IU1077.Presentation.below P.relator P.rank (k + 1)
+'IU1077.Graded.Parameters.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.kernel_union : ∀ (P : IU1077.Graded.Parameters) (g : IU1077.F₂),
+  g ∈ IU1077.Presentation.N P.relator ↔ ∃ k, g ∈ P.kernel (P.catalog k)
+'IU1077.Graded.Parameters.kernel_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.move_across : ∀ {I : Type} (r : I → IU1077.F₂) (w : IU1077.Presentation.Disk I)
+  (c : IU1077.Presentation.Cell I) (b : IU1077.Presentation.Disk I),
+  IU1077.Presentation.Slides r (w ++ c :: b)
+    ({ idx := c.idx, pos := c.pos, path := IU1077.Presentation.boundary r w * c.path } :: (w ++ b))
+'IU1077.Graded.move_across' depends on axioms: [propext, Quot.sound]
+IU1077.Graded.no_periodic_infix : ∀ (k n : ℕ) (A : IU1077.Graded.Word),
+  0 < List.length A →
+    List.length A ≤ k → ¬IU1077.Graded.repeatWord A 20 <:+: IU1077.Graded.repeatWord (IU1077.Graded.tape (20 * k + 1)) n
+'IU1077.Graded.no_periodic_infix' depends on axioms: [propext, Quot.sound]
+IU1077.Cap.Development.exact_seed : IU1077.Cap.Seed = (IU1077.Cap.Development.δ.prod IU1077.Cap.Development.η).ker
+'IU1077.Cap.Development.exact_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.exact_index : IU1077.Cap.Seed.index = 50078
+'IU1077.Cap.Development.exact_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.onto_model : Function.Surjective ⇑(IU1077.Cap.Development.δ.prod IU1077.Cap.Development.η)
+'IU1077.Cap.Development.onto_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.link_bounds : IU1077.Cap.Development.LinkBound IU1077.Cap.Development.A 6 ∧
+  IU1077.Cap.Development.LinkBound IU1077.Cap.Development.B 4 ∧
+    ∀ (i : IU1077.Cap.Development.Slot), IU1077.Cap.Development.LinkBound (IU1077.Cap.Development.C i) 2
+'IU1077.Cap.Development.link_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.local_girth : IU1077.Cap.Development.Girth IU1077.Cap.Development.A 12 ∧
+  IU1077.Cap.Development.Girth IU1077.Cap.Development.B 8 ∧
+    ∀ (i : IU1077.Cap.Development.Slot), IU1077.Cap.Development.Girth (IU1077.Cap.Development.C i) 8
+'IU1077.Cap.Development.local_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.relative : ∀ {I : Type} {P : I → Subgroup IU1077.Cap.E} {u v : IU1077.Cap.E}
+  {L : IU1077.Cap.Development.Line P} {n : ℕ},
+  IU1077.Cap.Development.Walk P u L n v → IU1077.Cap.Development.Segment P L.tag n (u⁻¹ * v)
+'IU1077.Cap.Development.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.realize : ∀ {I : Type} {P : I → Subgroup IU1077.Cap.E} {i : I} {n : ℕ} {g : IU1077.Cap.E},
+  IU1077.Cap.Development.Segment P i n g →
+    ∀ (u : IU1077.Cap.E), IU1077.Cap.Development.Walk P u (IU1077.Cap.Development.through P i u) n (u * g)
+'IU1077.Cap.Development.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.disjoint : ∀ (i : IU1077.Cap.Development.Slot),
+  IU1077.Cap.Development.A i ⊓ IU1077.Cap.Development.B i = ⊥
+'IU1077.Cap.Development.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.c_subdivision : ∀ (i : IU1077.Cap.Development.Slot),
+  IU1077.Cap.Development.LinkBound (IU1077.Cap.Development.C i) 4
+'IU1077.Cap.Development.c_subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.free_on_space : ∀ g ∈ IU1077.Cap.Seed, ∀ (p : IU1077.Cap.Development.Space), g • p = p → g = 1
+'IU1077.Cap.Development.free_on_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.stabilizer_local : ∀ (p : IU1077.Cap.Development.Space),
+  ∃ u H, IU1077.Cap.Local H ∧ ∀ (g : IU1077.Cap.E), g • p = p → u⁻¹ * g * u ∈ H
+'IU1077.Cap.Development.stabilizer_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.finite_into_vertex : ∀ [inst : MetricSpace IU1077.Cap.Development.Space]
+  [ProperSpace IU1077.Cap.Development.Space],
+  IU1077.Cap.Development.distanceInvariant →
+    IU1077.Cap.Development.midpointInequality →
+      ∀ (K : Subgroup IU1077.Cap.E) [Finite ↥K], ∃ u H, IU1077.Cap.Local H ∧ ∀ g ∈ K, u⁻¹ * g * u ∈ H
+'IU1077.Cap.Development.finite_into_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.remove_torsion : ∀ [inst : MetricSpace IU1077.Cap.Development.Space]
+  [ProperSpace IU1077.Cap.Development.Space],
+  IU1077.Cap.Development.distanceInvariant →
+    IU1077.Cap.Development.midpointInequality → ∀ g ∈ IU1077.Cap.Seed, IsOfFinOrder g → g = 1
+'IU1077.Cap.Development.remove_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.fixed : ∀ [inst : MetricSpace IU1077.Cap.Development.Space]
+  [ProperSpace IU1077.Cap.Development.Space],
+  IU1077.Cap.Development.distanceInvariant →
+    IU1077.Cap.Development.midpointInequality → ∀ (K : Subgroup IU1077.Cap.E) [Finite ↥K], ∃ p, ∀ g ∈ K, g • p = p
+'IU1077.Cap.Development.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.project_ball : ∀ {G H : Type} [inst : Group G] [inst_1 : Group H] (W : IU1077.Alphabet G) (f : G →* H)
+  (h : Function.Surjective ⇑f) (n : ℕ), (W.project f h).ball n = ⇑f '' W.ball n
+'IU1077.Alphabet.project_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.geodesic : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) (u v : G) (i j : ℕ),
+  W.d u v = i + j → ∃ x, W.d u x = i ∧ W.d x v = j
+'IU1077.Alphabet.geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.midpoint : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) (u v : G),
+  ∃ x, W.d x u ≤ (W.d u v + 1) / 2 ∧ W.d x v ≤ (W.d u v + 1) / 2
+'IU1077.Alphabet.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.center_diameter : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ →
+    ∀ {S : Set G} {p q : G} {r : ℕ},
+      W.encloses S p r →
+        (∀ (x : G) (t : ℕ), W.encloses S x t → r ≤ t) → W.encloses S q r → S.Nonempty → W.d p q ≤ 4 * δ + 1
+'IU1077.Alphabet.center_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.conjugate_finite : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ → ∀ (K : Subgroup G) [Finite ↥K], ∃ p, ∀ g ∈ K, p⁻¹ * g * p ∈ W.ball (4 * δ + 1)
+'IU1077.Alphabet.conjugate_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.finite_bound : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ → ∀ (K : Subgroup G) [Finite ↥K], Nat.card ↥K ≤ Nat.card ↑(W.ball (4 * δ + 1))
+'IU1077.Alphabet.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.finite_catalog : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ →
+    ∃ T, T.Finite ∧ ∀ (K : Subgroup G), Finite ↥K → ∃ p, Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj p)) K ∈ T
+'IU1077.Alphabet.finite_catalog' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Tower.first_large : ∀ {G : Type} [inst : Group G] (A : IU1077.Tower G) {d k b : ℕ},
+  1 < d →
+    d ≤ b →
+      (∀ (T : Subgroup (A.Stage k)), Finite ↥T → Nat.card ↥T ≤ b) →
+        (∃ m ≥ k, ∃ T, Finite ↥T ∧ b < Nat.card ↥T ∧ d ∣ Nat.card ↥T) →
+          ∃ n ≥ k, ∃ K, A.NewComposite n K ∧ b < Nat.card ↥K ∧ d ∣ Nat.card ↥K
+'IU1077.Tower.first_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Tower.large_births : ∀ {G : Type} [inst : Group G] (A : IU1077.Tower G),
+  (∀ (K : Subgroup A.Limit), K.FG → K ≠ ⊤ → Finite ↥K) →
+    ¬IU1077.QuasiFinite A.Limit →
+      ∃ d,
+        1 < d ∧
+          ∀ (W : IU1077.Alphabet G) (k δ b : ℕ),
+            (A.alphabet W k).FourPoint δ → ∃ n ≥ k, ∃ K, A.NewComposite n K ∧ b < Nat.card ↥K ∧ d ∣ Nat.card ↥K
+'IU1077.Tower.large_births' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Tower.short_relation : ∀ {G : Type} [inst : Group G] (A : IU1077.Tower G) (W : IU1077.Alphabet G) (e : ℕ → G),
+  ¬A.Protected e W.ball → ∃ i, ∃ g ∈ W.ball (2 * A.radius W e i), g ∉ A.N i ∧ g ∈ A.N (i + 1)
+'IU1077.Tower.short_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Choices.explicit_loss : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} (c : IU1077.Choices W),
+  ¬c.tower.Protected c.element W.ball → c.ShortRelation
+'IU1077.Choices.explicit_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Choices.missing_kazhdan : ∀ (c : IU1077.Choices IU1077.Cap.seedWords),
+  ¬IU1077.KazhdanExists →
+    Function.Surjective c.element →
+      Function.Surjective c.list →
+        c.missed_power ∨ c.missed_list ∨ c.stage_failure ∨ c.ShortRelation ∨ c.composite_growth
+'IU1077.Choices.missing_kazhdan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard axiom audit passed on 732 declarations across 35 modules.
+AXIOMS IU1077Representatives IU1077.Graded.value #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.noConfusionType #[]
+AXIOMS IU1077Morse IU1077.Graded.odd._proof_1_4 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.trD #[propext, Quot.sound]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.crossing_multiple #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.rec #[propext]
+AXIOMS IU1077GradedPerfect IU1077.Graded.Parameters.letter_ratio #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.segment_pos._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077KazhdanObstruction IU1077.Choices.missed_list #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageStability IU1077.Graded.Parameters.common #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed _private.IU1077ExactSeed.0.IU1077.Cap.Development.liftD.match_1.eq_2 #[]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.prefix_bound #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.a_coords #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.negs_allowed #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onD.match_1 #[propext]
+AXIOMS IU1077Morse IU1077.Graded.tape.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel _private.IU1077HeisenbergModel.0.IU1077.Cap.Development.onH.match_1.eq_1 #[propext]
+AXIOMS IU1077LetterWeight IU1077.Graded.Parameters.rank_one._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077PowerContact IU1077.Graded.Parameters.pure_contact #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.casesOn #[]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.skew_central #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.wt_zpow #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.η_retract #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.Word #[]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.natural #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.ctorIdx #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vc.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.mk.congr_simp #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.relative #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.prime7 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftD #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordObstruction IU1077.Graded.repeated_at #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.drels #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ac #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077GradedAlternatives IU1077.Graded.Parameters.collapsed_sphere #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vc.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.leading_unique #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.small_local #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.double._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.Xh.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.fix_iff #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.vertical.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.energy_invariant #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.inv_ray #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.gaps #[propext]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.ext_iff #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.text #[propext]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.small #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onH.eq_2 #[propext, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.local_girth #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.kernel_union #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.normalize_subgroup #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onD #[propext, Quot.sound]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.normalize_subgroup._simp_1_6 #[propext]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.first_large._proof_1_7 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.trD.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.catalog._unsafe_rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SecondContact IU1077.Graded.Parameters.contact._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.A #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077GradedAlternatives IU1077.Graded.Parameters.compression_failure #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt_bound._proof_1_5 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.double #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.bc.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077KazhdanObstruction IU1077.Choices.missed_list._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ctorElimType #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.disjoint #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.mk.injEq #[propext]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftD_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.δ_ker._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.power_recovers #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.mk #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SecondContact IU1077.Graded.Parameters.crossing #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.out #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.next #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.bridge_dc #[propext]
+AXIOMS IU1077Morse IU1077.Graded.odd #[propext, Quot.sound]
+AXIOMS IU1077SecondKind IU1077.Graded.Parameters.recover #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.ray.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.coordinates._proof_1 #[]
+AXIOMS IU1077ShortDisplacement IU1077.Graded.Parameters.outside #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.halve._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.exact_seed #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onH._sparseCasesOn_1.else_eq #[propext]
+AXIOMS IU1077Morse IU1077.Graded.morse._unsafe_rec #[]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.relation #[propext]
+AXIOMS IU1077SecondContact IU1077.Graded.align_dc #[propext]
+AXIOMS IU1077WordMetric IU1077.Alphabet.letters.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077KazhdanObstruction IU1077.Choices.composite_growth._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.twins_equiv #[propext]
+AXIOMS IU1077StageWords IU1077.Graded.blocks._unsafe_rec #[]
+AXIOMS IU1077WordObstruction IU1077.Graded.periodic_infix._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077StageWords _private.IU1077StageWords.0.IU1077.Graded.repeatWord.match_1.eq_2 #[]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.two_nonzero #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.single #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.η_gen #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.mk._flat_ctor #[]
+AXIOMS IU1077Energy IU1077.Cap.Development.midpointInequality._proof_1 #[propext]
+AXIOMS IU1077StageWords IU1077.Graded.Key #[]
+AXIOMS IU1077Morse IU1077.Graded.halve._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.blocks.eq_1 #[]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.tail_a #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.NewComposite._proof_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.rot #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.noConfusionType #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.generator_independent._proof_1_4 #[propext, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.below #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.square #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.below.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.odd._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.spell_append #[propext, Quot.sound]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.represent #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftH._proof_1 #[propext]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.face.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onD.eq_3 #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt_nil #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.cyclicTwenty #[propext]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onH #[propext, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.η_ker._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.first_word #[propext, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.brecOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SecondContact IU1077.Graded.Parameters.contact #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters._sizeOf_1 #[propext]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.same._simp_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.tail_a._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.negs_allowed._proof_1_4 #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_11 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters._sizeOf_inst #[propext]
+AXIOMS IU1077Energy IU1077.Cap.Development.midpointInequality #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.FourPoint #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.revDiff #[propext]
+AXIOMS IU1077FiniteConjugacy IU1077.Alphabet.finite_catalog #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt_negs._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.conjugate_coordinates #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.before._simp_1_1 #[propext]
+AXIOMS IU1077StageWords IU1077.Graded.blocks_mem #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vc.elim #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077MoveAcross IU1077.Graded.Parameters.across #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.Position #[propext]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.relocate_card #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.offset #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_4 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.face.elim #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.finite_into_vertex #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onD.eq_2 #[propext, Quot.sound]
+AXIOMS IU1077SecondKind IU1077.Graded.Parameters.short_generates #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077GradedAlternatives IU1077.Graded.Parameters.graded_alternatives #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.pure._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.fix._sparseCasesOn_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SecondKind IU1077.Graded.Parameters.transverse_generates #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.mul_coords #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.recOn #[propext]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.u #[]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty._proof_1_8 #[propext, Quot.sound]
+AXIOMS IU1077KazhdanObstruction IU1077.Choices.missed_power #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.recOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.η._proof_1 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.repeatWord #[]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.normalize_subgroup._simp_1_4 #[]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.subgroup_gap #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SecondContact IU1077.Graded.align #[]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.c_bound._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H._sizeOf_inst #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instDecidableEqH #[]
+AXIOMS IU1077GradedAlternatives IU1077.Graded.Parameters.graded_alternatives._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.Parameters.rank_one._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.catalog_iff #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordObstruction IU1077.Graded.periodic_infix._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.project_ball._simp_1_3 #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.below.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageStability IU1077.Graded.Parameters.finite_breakdown #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077MoveAcross IU1077.Graded.Parameters.transparent #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.δ #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteConjugacy IU1077.Alphabet.center_diameter._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.a_nonzero._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077FiniteConjugacy IU1077.Alphabet.encloses #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteConjugacy IU1077.Alphabet.center_diameter #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.atPoint #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.ext.match_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.explicit_loss._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077StageStability IU1077.Graded.Parameters.nonempty_high_rank._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.segment_pos #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.p #[propext]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.connector._proof_1 #[propext]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.Represented._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.offsets #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.start #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.mk.inj #[propext]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.catalog._sunfold #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H._sizeOf_1 #[]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape._sizeOf_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.girth_of._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.C #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.allowed._proof_1 #[propext]
+AXIOMS IU1077LetterWeight IU1077.Graded.proj_of #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.chamber_inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.Zh.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.ctorIdx #[propext]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.first_large._proof_1_5 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftD.eq_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.vec_ne._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.ShortRelation #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.period_cover #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.closed #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.energy.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.one_ray #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.mk.injEq #[propext]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.HM #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.morse.eq_def #[propext, Quot.sound]
+AXIOMS IU1077PowerContact IU1077.Graded.Parameters.common_period #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vb.elim #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instDecidableEqH.decEq.match_1 #[]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.bc #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.a_bound._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.one_coords #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.through #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.below.cons #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.Zh #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.morse._proof_2 #[propext, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.distanceInvariant #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.mk.noConfusion #[propext]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_6 #[propext, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.negs.eq_1 #[]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.anchor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.four #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed _private.IU1077ExactSeed.0.IU1077.Cap.Development.liftD.match_1.splitter #[]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.text.match_1 #[]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.into_limit #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.negs_transversal._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.finite_size #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line._sizeOf_inst #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.project.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.allowed #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vertex #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.invert_conj #[propext]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.kill #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ab.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.transversal_unique #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageStability IU1077.Graded.Parameters.periodic_obstruction._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.mk.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.first_large._proof_1_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.finite_bound #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.girth_of #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.generator_independent._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onH._sparseCasesOn_1 #[propext]
+AXIOMS IU1077KazhdanObstruction IU1077.Choices.stage_failure._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.scale.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_9 #[propext, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.revDiff._proof_1 #[propext]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftD.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.refl_ne #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.project._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt_bound._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.b_bound._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.F #[]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.onto_model #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.descend #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.below #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.dir_ray #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.below.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.mk #[propext]
+AXIOMS IU1077PeriodDescent IU1077.Graded.spell.eq_1 #[]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.normalize_subgroup._simp_1_3 #[propext]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.va #[]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Slot #[]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.catalog._f #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ac.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.segment_pos._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.d_triangle #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.negs_allowed._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onD.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077StageStability IU1077.Graded.Parameters.stable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.mk.sizeOf_spec #[]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.generator_independent._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel _private.IU1077HeisenbergModel.0.IU1077.Cap.Development.onD.match_1.eq_2 #[propext]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.below.single #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.tape._proof_1 #[propext]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty._proof_1_9 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.same #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.noConfusionType #[propext]
+AXIOMS IU1077WordObstruction IU1077.Graded.repeated_at._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.powers #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.fix #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.round.eq_def #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.vec_ne #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.mk #[]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.bc.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FirstRank IU1077.Graded.letter_powers #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.reps #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.repeatWord.eq_1 #[]
+AXIOMS IU1077SecondContact IU1077.Graded.Parameters.prefixAt.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.d_symm #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.a_nonzero #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.HI #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty._proof_1_7 #[propext, Quot.sound]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.Represented #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077KazhdanObstruction IU1077.Choices.missed_power._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.finite_labels #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.discrepancy #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onH.match_1 #[propext]
+AXIOMS IU1077KazhdanObstruction IU1077.Choices.stage_failure #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.B #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077GradedPerfect IU1077.Graded.Parameters.perfect #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortDisplacement IU1077.Graded.Parameters.conjugate_zpowers #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.blocks._sunfold #[]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.two_nonzero._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.period_unique #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.midpoint #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt_cons #[propext, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Presentation.x.eq_1 #[propext]
+AXIOMS IU1077WordObstruction IU1077.Graded.periodic_infix._proof_1_4 #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty._proof_1_6 #[propext, Quot.sound]
+AXIOMS IU1077GradedAlternatives IU1077.Graded.Parameters.graded_alternatives._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077StageStability IU1077.Graded.Parameters.nonempty_high_rank #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.Represented._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.crossing_multiple._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.separate._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.project #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.rot.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.catalog.eq_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.halve._proof_1_5 #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.transverse #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.tape_length #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line._sizeOf_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations _private.IU1077ShortRelations.0.IU1077.Choices.round.match_1.eq_1 #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onH.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.C.match_1 #[]
+AXIOMS IU1077HeisenbergModel _private.IU1077HeisenbergModel.0.IU1077.Cap.Development.onD.match_1.eq_3 #[propext]
+AXIOMS IU1077Morse IU1077.Graded.double._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Space #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.paired._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.area.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape._sizeOf_inst #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.instMulActionESpace._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.proj #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.face #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords _private.IU1077StageWords.0.IU1077.Graded.repeatWord.match_1.eq_1 #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.Zh._proof_1 #[propext]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.kill_pow #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftH_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SecondContact IU1077.Graded.align_period #[propext]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.vertical #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.rep_unique #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077GradedPerfect IU1077.Graded.Parameters.no_finite_quotient #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instDecidableEqH.decEq._proof_1 #[]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.separated #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.recOn #[]
+AXIOMS IU1077HeisenbergModel _private.IU1077HeisenbergModel.0.IU1077.Cap.Development.onD.match_1.eq_1 #[propext]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.prefixAt #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.below.next #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.noConfusion #[]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.dir #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.even_diff #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.isCoset #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.relocate_proper #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077KazhdanObstruction IU1077.Choices.composite_growth #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.skew #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel _private.IU1077HeisenbergModel.0.IU1077.Cap.Development.onH.match_1.eq_2 #[propext]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instDecidableEqH.decEq._proof_4 #[]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt_negs #[propext, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.LinkBound #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077GradedAlternatives IU1077.Graded.Parameters.missing_monster #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.c_bound #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.instMulActionESpace._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.period_seven #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.noConfusion #[propext]
+AXIOMS IU1077FirstRank IU1077.Graded.Parameters.initial_inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.value.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.face.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.cons #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.d_zero #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ctorIdx #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.DC #[]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_8 #[propext, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.d_le #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.skew_central._proof_1_4 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.mk.inj #[]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.OpenFace #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteConjugacy IU1077.Alphabet.finite_bound #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.D #[]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ctorElim #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.alphabet #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.value_factor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.morse #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_3 #[propext, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.d #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instDecidableEqH.decEq._proof_3 #[]
+AXIOMS IU1077SecondContact IU1077.Graded.Parameters.second_contact #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_5 #[propext, Quot.sound]
+AXIOMS IU1077StageWords _private.IU1077StageWords.0.IU1077.Graded.repeatWord.match_1.splitter #[]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.alphabet._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.mk.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.geodesic._proof_1_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.normalize_subgroup._simp_1_5 #[propext]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.mk.noConfusion #[]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.relocate #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.bc.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.chart #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.free_on_space #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.first_large._proof_1_8 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.connector.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077GradedAlternatives IU1077.Graded.Parameters.compression_failure._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.double._proof_1_4 #[propext, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.below.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.repeatWord.eq_def #[]
+AXIOMS IU1077Morse IU1077.Graded.no_four #[propext, Quot.sound]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.represent_word #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.ShortRelation._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.mapAt #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ac.elim #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.project_ball #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteConjugacy IU1077.Alphabet.conjugate_finite #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.cyclic_size #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vc.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077KazhdanObstruction IU1077.Choices.missing_kazhdan #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.addition_finite #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.Label #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.b_dir #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.kill_period #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftH #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.repeatWord.eq_2 #[]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.vec #[]
+AXIOMS IU1077StageWords IU1077.Graded.repeatWord.match_1 #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.Xh #[propext, Quot.sound]
+AXIOMS IU1077SecondContact IU1077.Graded.align_intersection #[propext]
+AXIOMS IU1077HeisenbergModel _private.IU1077HeisenbergModel.0.IU1077.Cap.Development.onD.match_1.splitter #[propext]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.b_coords #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_12 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.face.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.ctorIdx #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftD.match_1 #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.coordinates #[]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_14 #[propext, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.prime7._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.energy_unique #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.limitMap #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordObstruction IU1077.Graded.no_periodic_infix._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.kernel_union.match_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.blocks._f #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instFintypeH._proof_1 #[propext]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.pure_pow #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.c #[]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_13 #[propext, Quot.sound]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.normalize_subgroup._simp_1_7 #[propext]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.va.elim #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.morse.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.minimizer #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.two_skew #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.first_rank #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Level.mk.congr_simp #[propext]
+AXIOMS IU1077WordMetric IU1077.Alphabet.d_left #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.recOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordObstruction IU1077.Graded.repeated_length #[propext]
+AXIOMS IU1077ShortRelations IU1077.Tower.radius_covers #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel _private.IU1077HeisenbergModel.0.IU1077.Cap.Development.onH.match_1.splitter #[propext]
+AXIOMS IU1077Representatives IU1077.Graded.pull #[]
+AXIOMS IU1077Morse IU1077.Graded.halve #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.recOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.Parameters.rank_one._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.spell #[]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.normal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.energy #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.realize #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.normalize_subgroup._simp_1_2 #[]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.G #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.first_large #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.round.eq_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.occurs #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.remove_torsion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.rank #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_8 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.second_word #[propext, Quot.sound]
+AXIOMS IU1077ShortRelations _private.IU1077ShortRelations.0.IU1077.Choices.round.match_1.splitter #[]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.relocate._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.pure._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.midpoint._proof_1_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.NewComposite._proof_2 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.face.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordObstruction IU1077.Graded.Parameters.disk_failure #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077MoveAcross IU1077.Graded.add_left #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.Twins #[propext]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.large_births._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.tape_bit #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.fix.match_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.act #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.geodesic #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.before #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt_bound #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.hrels._proof_1_4 #[propext, Quot.sound]
+AXIOMS IU1077ShortDisplacement IU1077.Graded.Parameters.short_displaces #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.distinguish #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.in_coset #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SecondKind IU1077.Graded.Parameters.both_letters #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Tower.short_relation #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel _private.IU1077HeisenbergModel.0.IU1077.Cap.Development.onH.match_1.eq_3 #[propext]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vb #[]
+AXIOMS IU1077WordMetric IU1077.Alphabet.geodesic._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.generator_independent #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.prefix_finite #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.explicit_loss #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.ShortRelation._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.negs_allowed._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.power_disks #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.fixed #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.bc.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.δ_retract #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.bc.elim #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_5 #[propext, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.rectangle #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.projection_conj #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_10 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.link_bounds #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.c_subdivision #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_7 #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.rep_exists #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.instMulActionESpace._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.stage_closure #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftH_spec._proof_1_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.head_a #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SecondKind IU1077.Graded.Parameters.dc_transfer #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.kernel #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.c_bound._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.below.last #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.catalog.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.factor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.Yh #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ab.elim #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.paired #[propext, Quot.sound]
+AXIOMS IU1077ShortDisplacement IU1077.Graded.Parameters.simple #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.negs_transversal._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.area #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.counted #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.spell_repeat #[propext, Quot.sound]
+AXIOMS IU1077ExactSeed _private.IU1077ExactSeed.0.IU1077.Cap.Development.liftD.match_1.eq_1 #[]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.first_large._proof_1_6 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.Parameters.rank_one #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_7 #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.transversal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077GradedAlternatives IU1077.Graded.Parameters.sphere_failure #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.η #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.ext_iff #[]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.n #[propext]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_10 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.catalog #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.Ext._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.periods #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.GroupAtInfinity #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instDecidableEqH.decEq._proof_2 #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.inv_coords #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty._proof_1_4 #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.mk._flat_ctor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.blocks.eq_def #[]
+AXIOMS IU1077SubgroupGap IU1077.Graded.Parameters.normalize_subgroup._simp_1_1 #[]
+AXIOMS IU1077Morse IU1077.Graded.no_cyclic_twenty._proof_1_5 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.δ._proof_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onD._sparseCasesOn_1 #[propext]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.UnitOpen #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.refl #[]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.six #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.δ_gen #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.send #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.ext #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onH.eq_4 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.stage #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.triple #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vc.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageStability IU1077.Graded.Parameters.periodic_obstruction #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.wt_dc #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.ascending #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.brecOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.size_H #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.d #[propext]
+AXIOMS IU1077MoveAcross IU1077.Graded.Parameters.new_key #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.send._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortDisplacement IU1077.Graded.Parameters.one_step #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.even_diff._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077GradedAlternatives IU1077.Graded.Parameters.compression_failure._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.Ext #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.leading_unique._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.negs #[]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.b_bound #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.explicit_loss._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.b_nonzero #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.large_births #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteConjugacy IU1077.Alphabet.center #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.a_bound #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.horizontal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.noConfusionType #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instFintypeH #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.survives #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.instMulActionESpace #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.scale #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.shifted #[propext]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.pure #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.b_ray #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.repeatWord._f #[]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.two_nonzero._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.relator #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H #[]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.exponent #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Energy IU1077.Cap.Development.midpointInequality._proof_2 #[propext]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_2 #[propext, Quot.sound]
+AXIOMS IU1077MoveAcross IU1077.Graded.move_across #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.ext.match_1 #[]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.liftH.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.mk.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.Yh.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.short #[propext, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.first_large._proof_1_4 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.coordinates._proof_2 #[]
+AXIOMS IU1077WordObstruction IU1077.Graded.periodic_infix._proof_1_5 #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.odd._proof_1_2 #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.transverse._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.send_onto #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.ext #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.va.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vb.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.morse._proof_1 #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.recOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.connector #[propext, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.d_ball #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077GradedPerfect IU1077.Graded.Parameters.letter_ratio._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.no_four._proof_1_4 #[propext, Quot.sound]
+AXIOMS IU1077FirstRank IU1077.Graded.Parameters.no_initial_cross #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.stabilizer_local #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt_bound._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.hrels #[propext, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.explicit_loss._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.casesOn #[propext]
+AXIOMS IU1077FiniteConjugacy IU1077.Alphabet.center_diameter._proof_1_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.dir._proof_1 #[propext]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ab #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.mk._flat_ctor #[propext]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.δ_ker #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodCoordinates IU1077.Graded.Parameters.coordinate_constraint #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ac.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortDisplacement IU1077.Graded.Parameters.one_step._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077WordObstruction IU1077.Graded.periodic_infix #[propext, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.primitiveAt #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.blocks.eq_2 #[]
+AXIOMS IU1077CanonicalLimit IU1077.Graded.Parameters.send._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordObstruction IU1077.Graded.periodic_infix._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Choices.round.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.last #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.pts #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt_bound._proof_1_4 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onD._sparseCasesOn_1.else_eq #[propext]
+AXIOMS IU1077SecondKind IU1077.Graded.Parameters.obtain_letter #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.exact_index #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.v #[]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.repeatWord._unsafe_rec #[]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters #[propext]
+AXIOMS IU1077StageWords IU1077.Graded.repeatWord._sunfold #[]
+AXIOMS IU1077WordMetric IU1077.Alphabet.project._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.wt.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077LocalGirth IU1077.Cap.Development.c_subdivision._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.vc #[]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.first_large._proof_1_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Representatives IU1077.Graded.dc_equiv #[propext]
+AXIOMS IU1077LinkSegments IU1077.Cap.Development.Segment.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.catalog.eq_def #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.separate #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.tape #[propext, Quot.sound]
+AXIOMS IU1077WordObstruction IU1077.Graded.Parameters.finite_disk #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ab.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ConnectorMatch IU1077.Graded.Parameters.connector_match #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077LetterWeight IU1077.Graded.wt #[propext, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Walk.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FirstRank IU1077.Graded.Parameters.kernel.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.crossing_multiple._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.midpoint._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ExactSeed IU1077.Cap.Development.η_ker #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Tower.radius._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Line.tag #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.halve._proof_1_4 #[propext, Quot.sound]
+AXIOMS IU1077PeriodSeparation IU1077.Graded.Parameters.infinite_of_independent #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.ray #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077PeriodDescent IU1077.Graded.Parameters.finite_order #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.negs_transversal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.mk.sizeOf_spec #[propext]
+AXIOMS IU1077HeisenbergLink IU1077.Cap.Development.dir_ray._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.blocks #[]
+AXIOMS IU1077Energy IU1077.Cap.Development.lower #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077GradedPerfect IU1077.Graded.block_ratio #[propext, Quot.sound]
+AXIOMS IU1077ShortRelations _private.IU1077ShortRelations.0.IU1077.Choices.round.match_1.eq_2 #[]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H.rec #[]
+AXIOMS IU1077FirstRank IU1077.Graded.letter_powers._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.onH.eq_3 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_6 #[propext, Quot.sound]
+AXIOMS IU1077WordMetric IU1077.Alphabet.d._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077WordObstruction IU1077.Graded.no_periodic_infix #[propext, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ac.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Morse IU1077.Graded.halve._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instDecidableEqH.decEq #[]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.Girth #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ab.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.newAt #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.instGroupH._proof_9 #[propext, Quot.sound]
+AXIOMS IU1077GradedPerfect IU1077.Graded.Parameters.collapse_or_infinite #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ab.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.first_large._proof_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077TriangleSpace IU1077.Cap.Development.Shape.ac.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SecondContact IU1077.Graded.Parameters.align_labels #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HeisenbergModel _private.IU1077HeisenbergModel.0.IU1077.Cap.Development.onH.match_1.eq_4 #[propext]
+AXIOMS IU1077HeisenbergModel IU1077.Cap.Development.H1 #[propext, Quot.sound]
+AXIOMS IU1077QuotientObstruction IU1077.Tower.NewComposite #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077NegativeConnectors IU1077.Graded.Parameters.negs_transversal._proof_1_3 #[propext, Quot.sound]
+AXIOMS IU1077StageWords IU1077.Graded.Parameters.q #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DihedralLink IU1077.Cap.Development.offsets._proof_1_1 #[propext, Quot.sound]
+AXIOMS IU1077ShortRelations IU1077.Tower.radius #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077CosetGirth IU1077.Cap.Development.through._proof_1 #[propext, Classical.choice, Quot.sound]
++ sha256sum Audit1077Geometry.lean <CHECK-BUILD>/Audit1077Geometry.olean
+e7610735ef770a0e8cbc4eaacebdd2ac66e5ecafb999dd1fef96bf5a0120d381  Audit1077Geometry.lean
+90c853913f73342f68af311686523bab4b85516c0cbbf2c4a257384cc7829734  <CHECK-BUILD>/Audit1077Geometry.olean
++ echo 'lean exit=0'
+lean exit=0
