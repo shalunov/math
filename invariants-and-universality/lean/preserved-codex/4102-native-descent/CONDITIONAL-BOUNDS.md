@@ -1,0 +1,7 @@
+# Section 4.10.2: conditional restriction bounds from actual geometry
+
+[Printed bounds](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/transfinite.tex#L2218-L2256). [`rawQuotient`](src/IU4102RawQuotient.lean#L13) constructs the actual internal set of raw quotient classes from the supplied rank-label bank. [`boundsFromActualGeometry`](src/IU4102Bounds.lean#L63-L68) constructs the genuine least admissible cost and derives the universal lower bound, a legal family attaining the pointwise upper bound, and the sharp iff for every internal target.
+
+The proof retains the same-modeled tower, ladder and original legality and observer inputs. In addition it consumes a genuine addressed `Presentation`, full `PrefixGeometry`, forward interval `Attained`, and a Borel common `Simultaneous` canonizer. These are not produced by this module, so this checked receiver is not the complete numbered theorem.
+
+Import the earlier [limit/prefix stack](LIMIT-AND-PREFIX-ADDENDA.md) and the actual `IU4101Interval` (Git `4ea5a708d772c66a48430c9327fd27d8825a918b`, already in [the native public pins](PUBLIC-PINS.tsv)). Add `IU4102RawQuotient`, `IU4102Cost`, `IU4102ClassTransfer`, `IU4102Bounds`, `IU4102BoundsAudit` in that order. [Original source/object and result bindings](BOUNDS-RESULTS.tsv) and [exact native checksums](SHA256SUMS.bounds) record trust-zero strict and independent named kernel 0 on all five files. The separate audit records thirteen named standard-only declarations.

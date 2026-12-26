@@ -1,0 +1,7 @@
+# Section 3.1.1: simultaneous ordered-window and ordinary ordinal readout
+
+[`same_bank_colors`](src/IU311OrderedWindows.lean#L227-L241) constructs one actual three-column bank for countably many row-range-invariant chart colors with countable range and Baire-measurable fibers. It works on actual occupied later meet columns with the specified finite reserved prefixes.
+
+[`simultaneous_ordinary_ordinal_tests`](src/IU311OrdinalReadout.lean#L245-L254) builds a single shape-preserving injection from countable sets to countably infinite sets, with one measurable padded code lift. Every test in a countable family of readable finitary tests with countable ranges is constant on each finite-meet shape of injective input tuples. Countably ranged readable ordinal tests are a specialization. Arbitrary list-answer canonicalization, its support/free-block claims, and internal AD are not proved.
+
+First build the exact [public source stack](PUBLIC-ORDER.tsv), `IU311FiniteSymbols`, and the already-checked `IU311MarkedBank` (Git `7a0795ec6a1f8b05deb482b396c5a9c753181105`). Build `IU311OrderedWindows` then `IU311OrdinalReadout`. The [original receipts and object-edge bindings](receipts/ordered-ordinal-bindings.tsv) fix the actual OrderedWindows object used as OrdinalReadout's direct input. The native strict compiler, separate named stock `leanchecker -v`, and fresh readbacks each exited 0. Seven and six named theorem audits respectively report only the standard trio. No build objects are shipped.
