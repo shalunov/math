@@ -1,0 +1,284 @@
+lean -j1 -t0 -DwarningAsError=true audit/Endpoint.lean
+def IU1082.Conventional.parts1082 : List (List Membership.Formula) :=
+[baseSentences, matrixSentences, graphSentences, recursiveSentences, moveSentences, syntaxSentences, hartogsSentences,
+  decisionSentences, nameSentences, powerSentences, tableSentences, sliceSentences, prefixSentences, edgeSentences,
+  certificateSentences, densitySentences, markedSentences, Raw.extra]
+def IU1082.Conventional.fixedZFC1082 : List Membership.Formula :=
+parts1082.flatten
+[14, 4, 6, 14, 2, 2, 4, 2, 2, 2, 10, 1, 3, 1, 3, 3, 2, 6]
+81
+def IUActualGroundForcing.Membership.Formula.Realize.{u} : ZFSet.{u} → List ZFSet.{u} → Membership.Formula → Prop :=
+fun M v x => Membership.Formula.brecOn (motive := fun x => List ZFSet.{u} → Prop) x (Membership.Formula.Realize._f M) v
+def IU1082.Conventional.ModelsFixed : ZFSet.{0} → Prop :=
+fun M => Countable ↥M ∧ M.IsTransitive ∧ ∀ σ ∈ fixedZFC1082, Membership.Formula.Realize M [] σ
+def IU1082.RandomRaw.carrier : ZFSet.{0} → ZFSet.{0} :=
+fun M => ZFSet.sep (fun p => ∃ c, c.raw = p ∧ fairHaar c.denote ≠ 0) M
+def IU1082.RandomRaw.order : ZFSet.{0} → ZFSet.{0} :=
+fun M =>
+  ZFSet.pairSep (fun p q => ∃ c d, c.raw = p ∧ d.raw = q ∧ fairHaar (c.denote \ d.denote) = 0) (RandomRaw.carrier M)
+    (RandomRaw.carrier M)
+def IU1082.RandomRaw.Labels : ZFSet.{0} → ZFSet.{0} → Prop :=
+fun M L =>
+  ∀ (p : ↥(RandomRaw.carrier M)) (n : ℕ) (z : ZFSet.{0}),
+    ((↑p).pair (nat n)).pair z ∈ L ↔ ∃ k, z = nat (Nat.pair n k) ∧ Dyadic.majority (RandomRaw.code p).denote k
+def IU1082.RandomFragment.forcing : {M : ZFSet.{0}} → RandomFragment M → InternalForcing M :=
+fun {M} h =>
+  { down := ⋯, carrier := RandomRaw.carrier M, orderCode := RandomRaw.order M, carrier_mem := ⋯, order_mem := ⋯,
+    order_sub := ⋯, refl := ⋯, trans := ⋯ }
+def IU1082.RandomFragment.stage : {M : ZFSet.{0}} → RandomFragment M → RandomModel M :=
+fun {M} h =>
+  { P := h.forcing, count := ⋯, base := ⋯, rep := RandomRaw.code, ground := ⋯, raw := ⋯, pos := ⋯, all := ⋯, order := ⋯,
+    nat_mem := ⋯, check_mem := ⋯, id_mem := ⋯, restrict_mem := ⋯, meet_mem := ⋯, tag_mem := ⋯, choose := ⋯ }
+@[reducible] def IU1082.CTM.random : {M : ZFSet.{0}} → CTM M → RandomStage M :=
+fun {M} h => ⋯.stage
+def IU1082.R : ZFSet.{0} → Set Cantor :=
+fun M => {x | ∀ (a : Code), a.raw ∈ M → fairHaar a.denote = 0 → x ∉ a.denote}
+structure IU1082.Weak {M N : ZFSet.{0}} (B : RandomModel N) (A : RandomModel M) (f : ↑(R N) → ↑(R M)) : Prop
+number of parameters: 5
+fields:
+  IU1082.Weak.measurable : Measurable f
+  IU1082.Weak.fibres : ∀ (y : ↑(R M)), {x | f x = y}.Countable
+  IU1082.Weak.hom : ∀ (x y : ↑(R N)), B.E ↑x ↑y → A.E ↑(f x) ↑(f y)
+constructor:
+  IU1082.Weak.mk {M N : ZFSet.{0}} {B : RandomModel N} {A : RandomModel M} {f : ↑(R N) → ↑(R M)}
+    (measurable : Measurable f) (fibres : ∀ (y : ↑(R M)), {x | f x = y}.Countable)
+    (hom : ∀ (x y : ↑(R N)), B.E ↑x ↑y → A.E ↑(f x) ↑(f y)) : Weak B A f
+def IU1082.RandomModel.G : {M : ZFSet.{0}} → (A : RandomModel M) → Cantor → Set A.P.Conditions :=
+fun {M} A x => {p | x ∈ (A.rep p).denote}
+def IU1082.RandomModel.E : {M : ZFSet.{0}} → RandomModel M → Cantor → Cantor → Prop :=
+fun {M} A x y => x ∈ R M ∧ y ∈ R M ∧ A.ext x = A.ext y
+def IU1082.RandomModel.ext : {M : ZFSet.{0}} → RandomModel M → Cantor → ZFSet.{0} :=
+fun {M} A x => extension A.P (A.G x)
+def IU1082.RandomModel.InExt : {M : ZFSet.{0}} → RandomModel M → Cantor → Cantor → Prop :=
+fun {M} A x b => real b ∈ A.ext x
+def IU1082.SourceInclusion : {M N : ZFSet.{0}} → RandomModel M → (↑(R N) → ↑(R M)) → Prop :=
+fun {M N} A f => ∀ᵐ (z : Cantor) ∂fairHaar, ∀ (hz : z ∈ R N) (b : Cantor), real b ∈ N → A.InExt (↑(f ⟨z, hz⟩)) b
+structure IU1082.FirstUncountable (M a : ZFSet.{0}) : Prop
+number of parameters: 2
+fields:
+  IU1082.FirstUncountable.ground : a ∈ M
+  IU1082.FirstUncountable.ord : a.IsOrdinal
+  IU1082.FirstUncountable.large : ¬Counted M a
+  IU1082.FirstUncountable.small : ∀ x ∈ a, Counted M x
+constructor:
+  IU1082.FirstUncountable.mk {M a : ZFSet.{0}} (ground : a ∈ M) (ord : a.IsOrdinal) (large : ¬Counted M a)
+    (small : ∀ x ∈ a, Counted M x) : FirstUncountable M a
+def IU1082.Counted : ZFSet.{0} → ZFSet.{0} → Prop :=
+fun M a => ∃ g ∈ M, Enumerates a g
+def IU1082.Printed : {M N : ZFSet.{0}} → RandomModel N → RandomModel M → Prop :=
+fun {M N} B A =>
+  (∀ (f : ↑(R N) → ↑(R M)), Weak B A f → SourceInclusion A f) ∧
+    (∀ (b : Cantor), real b ∈ N → (∀ x ∈ R M, ¬A.InExt x b) → ¬∃ f, Weak B A f) ∧
+      ((∃ f, Weak B A f) →
+        (∃ a b, FirstUncountable M a ∧ FirstUncountable N b) ∧
+          ∀ (a b : ZFSet.{0}), FirstUncountable M a → FirstUncountable N b → b ⊆ a ∧ b.rank ≤ a.rank)
+fixedZFC1082_closed : ∀ s ∈ fixedZFC1082, s.Scoped 0 = true
+theorem IU1082.Conventional.fixedZFC1082_closed : ∀ s ∈ fixedZFC1082, s.Scoped 0 = true :=
+fun s hs =>
+  Exists.casesOn (List.mem_flatten.mp hs) fun l h =>
+    And.casesOn h fun hl hm =>
+      Or.casesOn
+        (Eq.mp
+          (Eq.trans fixedZFC1082_closed._simp_1_2
+            (congrArg (Or (l = baseSentences))
+              (Eq.trans fixedZFC1082_closed._simp_1_2
+                (congrArg (Or (l = matrixSentences))
+                  (Eq.trans fixedZFC1082_closed._simp_1_2
+                    (congrArg (Or (l = graphSentences))
+                      (Eq.trans fixedZFC1082_closed._simp_1_2
+                        (congrArg (Or (l = recursiveSentences))
+                          (Eq.trans fixedZFC1082_closed._simp_1_2
+                            (congrArg (Or (l = moveSentences))
+                              (Eq.trans fixedZFC1082_closed._simp_1_2
+                                (congrArg (Or (l = syntaxSentences))
+                                  (Eq.trans fixedZFC1082_closed._simp_1_2
+                                    (congrArg (Or (l = hartogsSentences))
+                                      (Eq.trans fixedZFC1082_closed._simp_1_2
+                                        (congrArg (Or (l = decisionSentences))
+                                          (Eq.trans fixedZFC1082_closed._simp_1_2
+                                            (congrArg (Or (l = nameSentences))
+                                              (Eq.trans fixedZFC1082_closed._simp_1_2
+                                                (congrArg (Or (l = powerSentences))
+                                                  (Eq.trans fixedZFC1082_closed._simp_1_2
+                                                    (congrArg (Or (l = tableSentences))
+                                                      (Eq.trans fixedZFC1082_closed._simp_1_2
+                                                        (congrArg (Or (l = sliceSentences))
+                                                          (Eq.trans fixedZFC1082_closed._simp_1_2
+                                                            (congrArg (Or (l = prefixSentences))
+                                                              (Eq.trans fixedZFC1082_closed._simp_1_2
+                                                                (congrArg (Or (l = edgeSentences))
+                                                                  (Eq.trans fixedZFC1082_closed._simp_1_2
+                                                                    (congrArg (Or (l = certificateSentences))
+                                                                      (Eq.trans fixedZFC1082_closed._simp_1_2
+                                                                        (congrArg (Or (l = densitySentences))
+                                                                          (Eq.trans fixedZFC1082_closed._simp_1_2
+                                                                            (congrArg (Or (l = markedSentences))
+                                                                              (Eq.trans fixedZFC1082_closed._simp_1_2
+                                                                                (Eq.trans
+                                                                                  (congrArg (Or (l = Raw.extra))
+                                                                                    fixedZFC1082_closed._simp_1_3)
+                                                                                  (or_false
+                                                                                    (l =
+                                                                                      Raw.extra))))))))))))))))))))))))))))))))))))))
+          hl)
+        (fun h => Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => baseClosed s hm) (Eq.symm h) hm)
+        fun h =>
+        Or.casesOn h
+          (fun h =>
+            Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => matrixClosed s hm) (Eq.symm h) hm)
+          fun h =>
+          Or.casesOn h
+            (fun h =>
+              Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => graphClosed s hm) (Eq.symm h) hm)
+            fun h =>
+            Or.casesOn h
+              (fun h =>
+                Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => recursiveClosed s hm) (Eq.symm h) hm)
+              fun h =>
+              Or.casesOn h
+                (fun h =>
+                  Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => moveClosed s hm) (Eq.symm h) hm)
+                fun h =>
+                Or.casesOn h
+                  (fun h =>
+                    Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => syntaxClosed s hm) (Eq.symm h)
+                      hm)
+                  fun h =>
+                  Or.casesOn h
+                    (fun h =>
+                      Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => hartogsClosed s hm) (Eq.symm h)
+                        hm)
+                    fun h =>
+                    Or.casesOn h
+                      (fun h =>
+                        Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => decisionClosed s hm)
+                          (Eq.symm h) hm)
+                      fun h =>
+                      Or.casesOn h
+                        (fun h =>
+                          Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => nameClosed s hm)
+                            (Eq.symm h) hm)
+                        fun h =>
+                        Or.casesOn h
+                          (fun h =>
+                            Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => powerClosed s hm)
+                              (Eq.symm h) hm)
+                          fun h =>
+                          Or.casesOn h
+                            (fun h =>
+                              Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => tableClosed s hm)
+                                (Eq.symm h) hm)
+                            fun h =>
+                            Or.casesOn h
+                              (fun h =>
+                                Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => sliceClosed s hm)
+                                  (Eq.symm h) hm)
+                              fun h =>
+                              Or.casesOn h
+                                (fun h =>
+                                  Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => prefixClosed s hm)
+                                    (Eq.symm h) hm)
+                                fun h =>
+                                Or.casesOn h
+                                  (fun h =>
+                                    Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true) (fun hm => edgeClosed s hm)
+                                      (Eq.symm h) hm)
+                                  fun h =>
+                                  Or.casesOn h
+                                    (fun h =>
+                                      Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true)
+                                        (fun hm => certificateClosed s hm) (Eq.symm h) hm)
+                                    fun h =>
+                                    Or.casesOn h
+                                      (fun h =>
+                                        Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true)
+                                          (fun hm => densityClosed s hm) (Eq.symm h) hm)
+                                      fun h =>
+                                      Or.casesOn h
+                                        (fun h =>
+                                          Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true)
+                                            (fun hm => markedClosed s hm) (Eq.symm h) hm)
+                                        fun h =>
+                                        Eq.ndrec (motive := fun l => s ∈ l → s.Scoped 0 = true)
+                                          (fun hm => rawClosed s (List.mem_append.mpr (Or.inr hm))) (Eq.symm h) hm
+@ctm_of_modelsFixed : ∀ {M : ZFSet.{0}}, ModelsFixed M → CTM M
+theorem IU1082.Conventional.ctm_of_modelsFixed : ∀ {M : ZFSet.{0}}, ModelsFixed M → CTM M :=
+⋯
+@new_rand_reals : ∀ {N M : ZFSet.{0}} (hN : ModelsFixed N) (hM : ModelsFixed M),
+  Printed (ctm_of_modelsFixed hN).random (ctm_of_modelsFixed hM).random
+theorem IU1082.Conventional.new_rand_reals : ∀ {N M : ZFSet.{0}} (hN : ModelsFixed N) (hM : ModelsFixed M),
+  Printed (ctm_of_modelsFixed hN).random (ctm_of_modelsFixed hM).random :=
+fun {N M} hN hM => section_10_8_2 (ctm_of_modelsFixed hN) (ctm_of_modelsFixed hM)
+@source_reals_fixed : ∀ {N M : ZFSet.{0}} (hN : ModelsFixed N) (hM : ModelsFixed M) (f : ↑(R N) → ↑(R M)),
+  Weak (ctm_of_modelsFixed hN).random (ctm_of_modelsFixed hM).random f →
+    ∀ᵐ (z : Cantor) ∂fairHaar,
+      ∀ (hz : z ∈ R N) (b : Cantor),
+        real b ∈ N →
+          real b ∈
+            extension (ctm_of_modelsFixed hM).random.P (RandomModel.G (ctm_of_modelsFixed hM).random ↑(f ⟨z, hz⟩))
+theorem IU1082.Conventional.source_reals_fixed : ∀ {N M : ZFSet.{0}} (hN : ModelsFixed N) (hM : ModelsFixed M)
+  (f : ↑(R N) → ↑(R M)),
+  Weak (ctm_of_modelsFixed hN).random (ctm_of_modelsFixed hM).random f →
+    ∀ᵐ (z : Cantor) ∂fairHaar,
+      ∀ (hz : z ∈ R N) (b : Cantor),
+        real b ∈ N →
+          real b ∈
+            extension (ctm_of_modelsFixed hM).random.P (RandomModel.G (ctm_of_modelsFixed hM).random ↑(f ⟨z, hz⟩)) :=
+fun {N M} hN hM f hf => source_reals (ctm_of_modelsFixed hN) (ctm_of_modelsFixed hM) f hf
+@no_weak_reduction_fixed : ∀ {N M : ZFSet.{0}} (hN : ModelsFixed N) (hM : ModelsFixed M) (b : Cantor),
+  real b ∈ N →
+    (∀ x ∈ R M, real b ∉ RandomModel.ext (ctm_of_modelsFixed hM).random x) →
+      ¬∃ f, Weak (ctm_of_modelsFixed hN).random (ctm_of_modelsFixed hM).random f
+theorem IU1082.Conventional.no_weak_reduction_fixed : ∀ {N M : ZFSet.{0}} (hN : ModelsFixed N) (hM : ModelsFixed M)
+  (b : Cantor),
+  real b ∈ N →
+    (∀ x ∈ R M, real b ∉ RandomModel.ext (ctm_of_modelsFixed hM).random x) →
+      ¬∃ f, Weak (ctm_of_modelsFixed hN).random (ctm_of_modelsFixed hM).random f :=
+fun {N M} hN hM b hb ho => no_weak_reduction (ctm_of_modelsFixed hN) (ctm_of_modelsFixed hM) b hb ho
+@omega_one_inequality_fixed : ∀ {N M : ZFSet.{0}} (hN : ModelsFixed N) (hM : ModelsFixed M) (f : ↑(R N) → ↑(R M)),
+  Weak (ctm_of_modelsFixed hN).random (ctm_of_modelsFixed hM).random f →
+    ∀ {a b : ZFSet.{0}}, FirstUncountable M a → FirstUncountable N b → b ⊆ a ∧ b.rank ≤ a.rank
+theorem IU1082.Conventional.omega_one_inequality_fixed : ∀ {N M : ZFSet.{0}} (hN : ModelsFixed N) (hM : ModelsFixed M)
+  (f : ↑(R N) → ↑(R M)),
+  Weak (ctm_of_modelsFixed hN).random (ctm_of_modelsFixed hM).random f →
+    ∀ {a b : ZFSet.{0}}, FirstUncountable M a → FirstUncountable N b → b ⊆ a ∧ b.rank ≤ a.rank :=
+fun {N M} hN hM f hf {a b} ha hb => omega_one_inequality (ctm_of_modelsFixed hN) (ctm_of_modelsFixed hM) f hf ha hb
+id
+  @new_rand_reals : ∀ (N M : ZFSet.{0})
+  (hN : Countable ↥N ∧ N.IsTransitive ∧ ∀ σ ∈ fixedZFC1082, Membership.Formula.Realize N [] σ)
+  (hM : Countable ↥M ∧ M.IsTransitive ∧ ∀ σ ∈ fixedZFC1082, Membership.Formula.Realize M [] σ),
+  let B := (ctm_of_modelsFixed hN).random;
+  let A := (ctm_of_modelsFixed hM).random;
+  (∀ (f : ↑(R N) → ↑(R M)),
+      Weak B A f →
+        ∀ᵐ (z : Cantor) ∂fairHaar,
+          ∀ (hz : z ∈ R N) (b : Cantor), real b ∈ N → real b ∈ extension A.P (RandomModel.G A ↑(f ⟨z, hz⟩))) ∧
+    (∀ (b : Cantor), real b ∈ N → (∀ x ∈ R M, real b ∉ RandomModel.ext A x) → ¬∃ f, Weak B A f) ∧
+      ((∃ f, Weak B A f) →
+        (∃ a b, FirstUncountable M a ∧ FirstUncountable N b) ∧
+          ∀ (a b : ZFSet.{0}), FirstUncountable M a → FirstUncountable N b → b ⊆ a ∧ b.rank ≤ a.rank)
+'IU1082.Conventional.fixedZFC1082_closed' depends on axioms: [propext, Quot.sound]
+'IU1082.Conventional.ctm_of_modelsFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.new_rand_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.source_reals_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.no_weak_reduction_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.omega_one_inequality_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.analytic_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.raw_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.bounded_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.Calculus.Setup.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.Mass.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.omega_one_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.recursive_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.relative_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.move_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.decision_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.entry_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.extension_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.finite_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.collapse_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.section_10_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.source_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.no_weak_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.omega_one_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit exit 0

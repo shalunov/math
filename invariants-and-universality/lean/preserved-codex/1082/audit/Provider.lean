@@ -1,0 +1,13 @@
+import IU1082Client
+open IU1082
+#print IU1082.RandomFragment.stage
+#print IU1082.CTM.random
+#print IU1082.CTM
+#print IU1082.Printed
+#print IU1082.Weak
+#print IU1082.SourceInclusion
+#print IU1082.FirstUncountable
+#check @IU1082.source_reals
+#check @IU1082.no_weak_reduction
+#check @IU1082.omega_one_inequality
+#check @IU1082.section_10_8_2
