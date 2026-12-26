@@ -528,6 +528,12 @@ These are complete proof packages at the original printed scope. Their sources a
 
 See the [pinned dependencies and verification notes](preserved-pro/chapter-3/README.md).
 
+## Eventual membership in ideals in arbitrary membership models
+
+| Printed claim | Lean theorem | Scope |
+| --- | --- | --- |
+| 8.2.3 | [Eventual membership in ideals](preserved-codex/823/src/IU823Scope.lean#L12-L35) | Arbitrary internal Turing-ideal assignments with no invariance, in all membership models of the stated ZF axioms and internal AD, including nonstandard models. [Verification](preserved-codex/823/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
@@ -539,7 +545,7 @@ These modules are published separately from the complete numbered results. They 
 | §8.2.1 | [Both local selections in transitive membership models](preserved-codex/821-transitive/src/L821Final.lean#L36-L46) · [Standalone measure result](preserved-codex/821-transitive/src/L821Measure.lean#L31-L55) · [Ordinary Borel-game component](verified/components/IUPrintedLocalSelectionBorelGames821.lean) | Internal Borel selectors and exact conull and comeager domain certificates for every internally typed total real relation, in each supplied transitive model of the stated ZF fragment plus internal AD. No interpretation for arbitrary models is claimed. [Original verification](preserved-codex/821-transitive/README.md) |
 | §13.B.1 | [IU13BTwoWadgeFinish](verified/components/IU13BTwoWadgeFinish.lean) | Same-stage Borel conclusion from two supplied winning strategies and the stated nonreduction conditions. |
 | §A.1.1 | [IUGHClosedDominationA11](verified/components/IUGHClosedDominationA11.lean) | Borel eventual-domination sections for closed families and restriction of the profile coloring. |
-| §8.2.3 | [Eventual membership in ideals in transitive models](preserved-codex/823-transitive/src/IU823Final.lean#L12-L36) | The printed cone conclusion for every internally coded assignment in each supplied transitive set model of the stated ZF fragment plus internal AD. No ambient determinacy or interpretation for arbitrary models is asserted. [Verification](preserved-codex/823-transitive/README.md) |
+| §8.2.3 | [Eventual membership in ideals in transitive models](preserved-codex/823-transitive/src/IU823Final.lean#L12-L36) | The printed cone conclusion for every internally coded assignment in each supplied transitive set model of the stated ZF fragment plus internal AD. No ambient determinacy or interpretation for arbitrary models is asserted. This independent transitive result is separate from the [complete arbitrary-model proof](preserved-codex/823/src/IU823Scope.lean#L12-L35). [Verification](preserved-codex/823-transitive/README.md) |
 | §8.4.3 | [Ordinary full-class bounding](preserved-codex/843-scoped/src/IU843.lean#L91-L100) | Checked on arbitrary subspaces and all representatives of each countable fiber, plus the separate local-game transport. The chapter’s internal arbitrary-set ZF+AD interpretation is not supplied. [Verification](preserved-codex/843-scoped/README.md) |
 | §9.2.1 | [Effective basis](preserved-codex/921-scoped/src/IU921Basis.lean#L69) · [Typical constant selection from compact labels](preserved-codex/921-scoped/src/IU921TypicalConstantSelection.lean#L52-L67) | An arbitrary nonempty lightface Δ¹₁ σ-compact set of Baire space has a hyperarithmetic point. The simultaneous selector and separate Haar/category conclusions are checked from the common compact-label interface; the Borel-field-to-label producer is not supplied. [Verification](preserved-codex/921-scoped/README.md) |
 | §8.4.1 | [IUPrintedMeasuredTestCapacity841](verified/components/IUPrintedMeasuredTestCapacity841.lean) | Localized common measured capacity; no claim about all printed extrema. |
