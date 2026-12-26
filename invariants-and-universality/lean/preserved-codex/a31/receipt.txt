@@ -1,0 +1,146 @@
+Audit.lean: OK
+Base.lean: OK
+Chain.lean: OK
+Chords.lean: OK
+Components.lean: OK
+Composition.lean: OK
+Family.lean: OK
+Forward.lean: OK
+Ideal.lean: OK
+Minor.lean: OK
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lean commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679
+lean -t 0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false
+PASS Minor.lean
+PASS Base.lean
+PASS Composition.lean
+PASS Forward.lean
+PASS Chords.lean
+PASS Components.lean
+PASS Family.lean
+PASS Ideal.lean
+PASS Chain.lean
+CofiniteChain.corollary_A_3_1.{v} :
+  ∃ C,
+    (∀ (n : ℕ), CofiniteChain.IsCofinite.{0, v} (C n).graph ∧ CofiniteChain.DegreeAtMost.{0} (C n).graph 3) ∧
+      StrictMono.{0, 1} fun n => CofiniteChain.twinClass (C n)
+CofiniteChain.corollary_A_3_1_explicit.{v} :
+  ∃ C,
+    (∀ (n : ℕ),
+        (Infinite (C n).Vertex ∧
+            Countable (C n).Vertex ∧
+              ∃ L,
+                ∀ {W : Type v} [Countable W] (H : SimpleGraph W),
+                  CofiniteChain.Minor H (C n).graph ↔ ∀ F ∈ L, ¬CofiniteChain.Minor F.snd H) ∧
+          ∃ h, ∀ (x : (C n).Vertex), (C n).graph.degree x ≤ 3) ∧
+      StrictMono fun n => toAntisymmetrization (fun x1 x2 => x1 ≤ x2) (C n)
+CofiniteChain.twinClass_eq_iff (G H : CofiniteChain.CountableGraph) :
+  CofiniteChain.twinClass G = CofiniteChain.twinClass H ↔ CofiniteChain.MinorTwins G.graph H.graph
+CofiniteChain.twinClass_lt_iff (G H : CofiniteChain.CountableGraph) :
+  CofiniteChain.twinClass G < CofiniteChain.twinClass H ↔
+    CofiniteChain.Minor G.graph H.graph ∧ ¬CofiniteChain.Minor H.graph G.graph
+CofiniteChain.U_minor_iff {m n : ℕ} : CofiniteChain.Minor (CofiniteChain.U m) (CofiniteChain.U n) ↔ m ≤ n
+CofiniteChain.chain_not_twins {m n : ℕ} (h : m ≠ n) : ¬CofiniteChain.MinorTwins (CofiniteChain.U m) (CofiniteChain.U n)
+CofiniteChain.minor_iff_avoids.{u_1} {V : Type u_1} {H : SimpleGraph V} {n : ℕ} [Countable V] :
+  CofiniteChain.Minor H (CofiniteChain.U n) ↔ CofiniteChain.Avoids H (CofiniteChain.obstructions n)
+CofiniteChain.minor_iff_paths.{u_1} {V : Type u_1} {H : SimpleGraph V} {n : ℕ} [Countable V] :
+  CofiniteChain.Minor H (CofiniteChain.U n) ↔ CofiniteChain.BoundedPaths H n
+CofiniteChain.degree_U (n : ℕ) : CofiniteChain.DegreeAtMost (CofiniteChain.U n) 2
+def CofiniteChain.Minor.{u, v} : {V : Type u} → {W : Type v} → SimpleGraph V → SimpleGraph W → Prop :=
+fun {V} {W} H G =>
+  ∃ S,
+    (∀ (v : V), (SimpleGraph.induce (S v) G).Connected) ∧
+      (∀ ⦃x y : V⦄, x ≠ y → Disjoint (S x) (S y)) ∧ ∀ ⦃x y : V⦄, H.Adj x y → ∃ a ∈ S x, ∃ b ∈ S y, G.Adj a b
+def CofiniteChain.MinorTwins.{u_1, u_2} : {V : Type u_1} → {W : Type u_2} → SimpleGraph V → SimpleGraph W → Prop :=
+fun {V} {W} G H => CofiniteChain.Minor G H ∧ CofiniteChain.Minor H G
+def CofiniteChain.U : (n : ℕ) → SimpleGraph (ℕ × Fin (n + 1)) :=
+fun n => { Adj := fun x y => x.1 = y.1 ∧ (SimpleGraph.pathGraph (n + 1)).Adj x.2 y.2, symm := ⋯, loopless := ⋯ }
+def CofiniteChain.BoundedPaths.{u} : {V : Type u} → SimpleGraph V → ℕ → Prop :=
+fun {V} G n =>
+  ∀ (v : V),
+    ∃ k ≤ n,
+      ∃ f,
+        Function.Injective f ∧
+          Set.range f = {w | G.Reachable v w} ∧
+            ∀ (i j : Fin (k + 1)), G.Adj (f i) (f j) ↔ (SimpleGraph.pathGraph (k + 1)).Adj i j
+def CofiniteChain.obstructions : ℕ → List CofiniteChain.FiniteGraph :=
+fun n => [⟨3, CofiniteChain.triangle⟩, ⟨4, CofiniteChain.claw⟩, ⟨n + 2, SimpleGraph.pathGraph (n + 2)⟩]
+def CofiniteChain.Avoids.{u_1} : {V : Type u_1} → SimpleGraph V → List CofiniteChain.FiniteGraph → Prop :=
+fun {V} H L => ∀ F ∈ L, ¬CofiniteChain.Minor F.snd H
+def CofiniteChain.IsCofinite.{u, v} : {V : Type u} → SimpleGraph V → Prop :=
+fun {V} G =>
+  Infinite V ∧
+    Countable V ∧
+      ∃ L, ∀ {W : Type v} [Countable W] (H : SimpleGraph W), CofiniteChain.Minor H G ↔ CofiniteChain.Avoids H L
+def CofiniteChain.DegreeAtMost.{u_1} : {V : Type u_1} → SimpleGraph V → ℕ → Prop :=
+fun {V} G d => ∃ h, ∀ (x : V), G.degree x ≤ d
+def CofiniteChain.twinClass : CofiniteChain.CountableGraph → CofiniteChain.MinorOrder :=
+fun G => toAntisymmetrization (fun x1 x2 => x1 ≤ x2) G
+'CofiniteChain.Minor.of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.Minor.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.Minor.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.same_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.same_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.ordered_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.no_claw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.claw_of_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.triangle_of_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.component_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.component_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.minor_of_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.degree_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.path_minor_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.U_minor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.avoids_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.avoids_of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.paths_of_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.minor_iff_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.minor_iff_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.cofinite_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.twinClass_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.twinClass_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.chain_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.chain_not_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.corollary_A_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CofiniteChain.corollary_A_3_1_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Audit.lean
+PASS axiom reports for all 29 named theorems
+leanexport Chain -- CofiniteChain.Minor.of_injective CofiniteChain.Minor.refl CofiniteChain.Minor.trans CofiniteChain.same_copy CofiniteChain.same_side CofiniteChain.ordered_marks CofiniteChain.no_triangle CofiniteChain.no_claw CofiniteChain.path_bound CofiniteChain.claw_of_neighbors CofiniteChain.triangle_of_chord CofiniteChain.component_ordering CofiniteChain.component_path CofiniteChain.minor_of_components CofiniteChain.degree_U CofiniteChain.path_minor_U CofiniteChain.U_minor_iff CofiniteChain.avoids_iff CofiniteChain.avoids_of_minor CofiniteChain.paths_of_avoids CofiniteChain.minor_iff_paths CofiniteChain.minor_iff_avoids CofiniteChain.cofinite_U CofiniteChain.twinClass_eq_iff CofiniteChain.twinClass_lt_iff CofiniteChain.chain_strict CofiniteChain.chain_not_twins CofiniteChain.corollary_A_3_1 CofiniteChain.corollary_A_3_1_explicit
+48c1ce51d1a5d716e69f97c0b3cd0b7c594a6ef651c3ea50850e613b338b28a4  proofs.ndjson
+31621583 proofs.ndjson
+leanchecker --from-export proofs.ndjson
+Lean default kernel accepts the solution
+Replayed theorem CofiniteChain.Minor.of_injective
+Replayed theorem CofiniteChain.Minor.refl
+Replayed theorem CofiniteChain.Minor.trans
+Replayed theorem CofiniteChain.U_minor_iff
+Replayed theorem CofiniteChain.avoids_iff
+Replayed theorem CofiniteChain.avoids_of_minor
+Replayed theorem CofiniteChain.chain_not_twins
+Replayed theorem CofiniteChain.chain_strict
+Replayed theorem CofiniteChain.claw_of_neighbors
+Replayed theorem CofiniteChain.cofinite_U
+Replayed theorem CofiniteChain.component_ordering
+Replayed theorem CofiniteChain.component_path
+Replayed theorem CofiniteChain.corollary_A_3_1
+Replayed theorem CofiniteChain.corollary_A_3_1_explicit
+Replayed theorem CofiniteChain.degree_U
+Replayed theorem CofiniteChain.minor_iff_avoids
+Replayed theorem CofiniteChain.minor_iff_paths
+Replayed theorem CofiniteChain.minor_of_components
+Replayed theorem CofiniteChain.no_claw
+Replayed theorem CofiniteChain.no_triangle
+Replayed theorem CofiniteChain.ordered_marks
+Replayed theorem CofiniteChain.path_bound
+Replayed theorem CofiniteChain.path_minor_U
+Replayed theorem CofiniteChain.paths_of_avoids
+Replayed theorem CofiniteChain.same_copy
+Replayed theorem CofiniteChain.same_side
+Replayed theorem CofiniteChain.triangle_of_chord
+Replayed theorem CofiniteChain.twinClass_eq_iff
+Replayed theorem CofiniteChain.twinClass_lt_iff
+Axioms in export ['Classical.choice', 'Quot.sound', 'propext']
+PASS strict compilation, named kernel replay and axiom checks

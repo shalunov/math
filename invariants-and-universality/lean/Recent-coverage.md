@@ -479,6 +479,7 @@ These are complete proof packages at the original printed scope. Their sources a
 | 2.3.1 | [Exact range of resampling](preserved-codex/231/src/IU231ExactRange.lean) | All seven original category, probability, version, realization and ideal-criterion fields at the exact printed scope. [Scope and verification](preserved-codex/231/README.md) |
 | 2.3.2 (`ls:thm:singlerows`) | [A test by single rows](preserved-codex/232/src/IU232ActualBorelMasks.lean#L114), [exact ideal](preserved-codex/232/src/IU232ActualBorelMasks.lean#L134) | For a Borel classifiable observation, every resampling mask is invisible exactly when each of its rows is individually invisible, in both the Haar and category readings and for either printed symmetry. [Sources and verification](preserved-codex/232/README.md) |
 | A.1.2 | [Borel partitions from a hyperfinite exhaustion](preserved-codex/a12/src/GH/Profile.lean#L113) | One Borel profile and jointly Borel four-colour partitions of all sections at each positive radius, using the ambient graph distance. [Verification notes](preserved-codex/a12/README.md) |
+| A.3.1 (`new:app:cofinite`) | [Cofinite minor chain](preserved-codex/a31/Chain.lean#L54-L72) | Strictly increasing modulo minor twins, with infinite countable cofinite graphs of maximum degree at most three. [Verification notes](preserved-codex/a31/README.md) |
 
 ## Gregory downstream corollaries
 
