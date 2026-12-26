@@ -1,0 +1,935 @@
++ lean -t0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o checked/Audit1077.olean Audit1077.lean
+def IU1077.Printed : Prop :=
+∃ G x,
+  Countable G ∧
+    Group.FG G ∧
+      (∀ (X : Type) [inst : MeasurableSpace X] [StandardBorelSpace X] [inst_2 : MulAction G X]
+          [MeasurableConstSMul G X],
+          ¬∀ (Y : Type) [inst_4 : MeasurableSpace Y] [StandardBorelSpace Y] (E : Setoid Y),
+              InvariantsUniversality.RankCut.BorelRel E →
+                (∀ (y : Y), {z | E y z}.Countable) →
+                  ∃ f,
+                    Measurable f ∧
+                      (∀ (x : X), {y | f y = x}.Countable) ∧
+                        ∀ (y z : Y), E y z → (MulAction.orbitRel G X) (f y) (f z)) ∧
+        ∀ (K : Type) [inst : Group K] [Countable K] (X : Type) [inst_2 : MeasurableSpace X] [StandardBorelSpace X]
+          [inst_4 : MulAction K X] [MeasurableConstSMul K X] [IsCancelSMul K X],
+          ¬∃ f,
+              InvariantsUniversality.RankCut.BorelReduction (MulAction.orbitRel (ConjAct G) (Subgroup G))
+                (MulAction.orbitRel K X) f
+def IU1077.MonsterExists : Prop :=
+∃ J x p, IU1077.Monster J p ∧ Nonempty (IU1077.Cover.Multiplier J ≃* IU1077.FreeCentre)
+def IU1077.KazhdanExists : Prop :=
+∃ D x, Infinite D ∧ IsSimpleGroup D ∧ IU1077.QuasiFinite D ∧ IU1077.Kazhdan D
+structure IU1077.Monster (J : Type) [Group J] (p : Nat.Primes) : Prop
+number of parameters: 3
+fields:
+  IU1077.Monster.infinite : Infinite J
+  IU1077.Monster.exponent : ∀ (x : J), x ^ ↑p = 1
+  IU1077.Monster.proper : ∀ (H : Subgroup J), H ≠ ⊥ → H ≠ ⊤ → Nat.card ↥H = ↑p
+constructor:
+  IU1077.Monster.mk {J : Type} [Group J] {p : Nat.Primes} (infinite : Infinite J) (exponent : ∀ (x : J), x ^ ↑p = 1)
+    (proper : ∀ (H : Subgroup J), H ≠ ⊥ → H ≠ ⊤ → Nat.card ↥H = ↑p) : IU1077.Monster J p
+def IU1077.Kazhdan : (D : Type) → [Group D] → Prop :=
+fun D [Group D] =>
+  ∃ S ε,
+    0 < ε ∧
+      ∀ (V : Type) [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℂ V] [CompleteSpace V]
+        (ρ : D →* V ≃ₗᵢ[ℂ] V) (v : V), v ≠ 0 → (∀ d ∈ S, ‖(ρ d) v - v‖ < ε * ‖v‖) → ∃ w, w ≠ 0 ∧ ∀ (d : D), (ρ d) w = w
+@[reducible] def IU1077.Witness : (J : Type) → Type → [Group J] → Type :=
+fun J D [Group J] => IU1077.Wr (IU1077.Cover.U J × D)
+@[reducible] def IU1077.FreeCentre : Type :=
+Multiplicative (ℕ →₀ ℤ)
+@[reducible] def IU1077.Cover.Multiplier : (J : Type) → [Group J] → Type :=
+fun J [Group J] => ↥(IU1077.Cover.numerator J) ⧸ IU1077.Cover.denominator J
+def IU1077.admissible : (J D : Type) →
+  [inst : Group J] →
+    [inst_1 : Group D] →
+      {Y : Type} → [MeasurableSpace Y] → [MulAction (IU1077.Witness J D) Y] → ((IU1077.Probe D → Bool) → Y) → Prop :=
+fun J D [Group J] [Group D] {Y} [MeasurableSpace Y] [MulAction (IU1077.Witness J D) Y] f =>
+  Measurable f ∧
+    (∀ (y : Y), {x | f x = y}.Countable) ∧
+      ∀ (g : IU1077.Probe D) (x : IU1077.Probe D → Bool), ∃ w, w • f x = f (IU1077.shift g x)
+def IU1077.Untwists : {G K : Type} →
+  [inst : Group G] → [inst_1 : Group K] → IU1077.Cocycle G K → (G →* K) → ((G → Bool) → K) → Prop :=
+fun {G K} [Group G] [Group K] c ρ t =>
+  (∀ (k : K), MeasurableSet {x | t x = k}) ∧
+    ∀ (g : G), ∀ᵐ (x : G → Bool) ∂IU1077.fair G, c.c g x = t (IU1077.shift g x) * ρ g * (t x)⁻¹
+@InvariantsUniversality.RankCut.BorelRel : {X : Type u_1} → [MeasurableSpace X] → Setoid X → Prop
+'InvariantsUniversality.RankCut.BorelRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.RankCut.BorelReduction : {X : Type u_1} →
+  {Y : Type u_2} → [MeasurableSpace X] → [MeasurableSpace Y] → Setoid X → Setoid Y → (X → Y) → Prop
+'InvariantsUniversality.RankCut.BorelReduction' does not depend on any axioms
+IU1077FiniteKernelCountability.no_common_countable_host : ∀ (L : Set Nat.Primes → Type u_1)
+  [inst : (P : Set Nat.Primes) → Group (L P)],
+  (∀ (P : Set Nat.Primes), Group.FG (L P)) →
+    (∀ (P : Set Nat.Primes) (N : Subgroup (L P)), N.Normal → Finite ↥N → N = ⊥) →
+      (∀ (P Q : Set Nat.Primes), Nonempty (L P ≃* L Q) → P = Q) →
+        ∀ (K : Type u_2) [inst_1 : Group K] [Countable K], ¬∀ (P : Set Nat.Primes), ∃ f, Finite ↥f.ker
+'IU1077FiniteKernelCountability.no_common_countable_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LusinNovikov.exists_total_borel_enumerator : ∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X]
+  [StandardBorelSpace X] [inst_2 : MeasurableSpace Y] [StandardBorelSpace Y] {P : Set (X × Y)},
+  MeasurableSet P →
+    (∀ (x : X), {y | (x, y) ∈ P}.Countable) →
+      (∀ (x : X), ∃ y, (x, y) ∈ P) → ∃ e, (∀ (n : ℕ), Measurable (e n)) ∧ ∀ (x : X) (y : Y), (x, y) ∈ P ↔ ∃ n, e n x = y
+'LusinNovikov.exists_total_borel_enumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cover.universal : ∀ {B J : Type} [inst : Group B] [inst_1 : Group J] [Group.IsPerfect J] (p : B →* J),
+  Function.Surjective ⇑p → p.ker ≤ Subgroup.center B → ∃! f, p.comp f = IU1077.Cover.π J
+'IU1077.Cover.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cover.perfect : ∀ {J : Type} [inst : Group J] [Group.IsPerfect J], Group.IsPerfect (IU1077.Cover.U J)
+'IU1077.Cover.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cover.fg : ∀ {J : Type} [inst : Group J] [Group.IsPerfect J] [Group.FG J], Group.FG (IU1077.Cover.U J)
+'IU1077.Cover.fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cover.hopf : (J : Type) → [inst : Group J] → IU1077.Cover.Multiplier J ≃* ↥(IU1077.Cover.π J).ker
+'IU1077.Cover.hopf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Monster.simple : ∀ {J : Type} [inst : Group J] {p : Nat.Primes}, IU1077.Monster J p → IsSimpleGroup J
+'IU1077.Monster.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Monster.fg : ∀ {J : Type} [inst : Group J] {p : Nat.Primes}, IU1077.Monster J p → Group.FG J
+'IU1077.Monster.fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.kazhdan_fg : ∀ {D : Type} [inst : Group D] [Infinite D], IU1077.QuasiFinite D → IU1077.Kazhdan D → Group.FG D
+'IU1077.kazhdan_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.witness_fg : ∀ {J D : Type} [inst : Group J] [inst_1 : Group D] [Infinite J] [IsSimpleGroup J] [Group.FG J]
+  [Group.FG D], Group.FG (IU1077.Witness J D)
+'IU1077.witness_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.witness_countable : ∀ {J D : Type} [inst : Group J] [inst_1 : Group D] [Infinite J] [IsSimpleGroup J]
+  [Group.FG J] [Group.FG D], Countable (IU1077.Witness J D)
+'IU1077.witness_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.witness_base : ∀ {J D : Type} [inst : Group J] [inst_1 : Group D] [Infinite J] [IsSimpleGroup J] [Group.FG J]
+  [Group.FG D],
+  IU1077.QuasiFinite J →
+    IU1077.QuasiFinite D →
+      Function.Surjective ⇑(IU1077.witnessMap J D) ∧
+        Countable (Subgroup (J × D)) ∧
+          ⁅⁅(IU1077.witnessMap J D).ker, (IU1077.witnessMap J D).ker⁆,
+              ⁅(IU1077.witnessMap J D).ker, (IU1077.witnessMap J D).ker⁆⁆ =
+            ⊥
+'IU1077.witness_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.fullCenter : {U J D : Type} →
+  [inst : Group U] →
+    [inst_1 : Group J] →
+      [inst_2 : Group D] →
+        (e : ↥(Subgroup.center U) ≃* IU1077.FreeCentre) →
+          (P : IU1077.Pr) →
+            (π : U →* J) →
+              π.ker = Subgroup.center U →
+                Function.Surjective ⇑π →
+                  Subgroup.center J = ⊥ →
+                    Subgroup.center D = ⊥ → ↥(Subgroup.center (IU1077.L e P D)) ≃* IU1077.CentreLaw P
+'IU1077.fullCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.layer_noFiniteNormal : ∀ {U J : Type} [inst : Group U] [inst_1 : Group J]
+  (e : ↥(Subgroup.center U) ≃* IU1077.FreeCentre) (P : IU1077.Pr) (π : U →* J),
+  π.ker = Subgroup.center U →
+    Function.Surjective ⇑π → Subgroup.center J = ⊥ → IU1077.NoFiniteNormal J → IU1077.NoFiniteNormal (IU1077.Layer e P)
+'IU1077.layer_noFiniteNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.separate : ∀ {U J D : Type} [inst : Group U] [inst_1 : Group J] [inst_2 : Group D]
+  (e : ↥(Subgroup.center U) ≃* IU1077.FreeCentre) (P : IU1077.Pr) (π : U →* J),
+  π.ker = Subgroup.center U →
+    Function.Surjective ⇑π →
+      Subgroup.center J = ⊥ →
+        Subgroup.center D = ⊥ → ∀ (Q : IU1077.Pr), Nonempty (IU1077.L e P D ≃* IU1077.L e Q D) → P = Q
+'IU1077.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Wr.shift_reduction : ∀ {D E : Type} [inst : Group D] [inst_1 : Group E] [Countable E] (π : D →* E),
+  Function.Surjective ⇑π →
+    InvariantsUniversality.RankCut.BorelReduction (IU1077.bernoulli E) (IU1077.sigmaRel (IU1077.Wr D)) fun b =>
+      Subgroup.comap (IU1077.Wr.push π) (IU1077.Wr.lampsOn b)
+'IU1077.Wr.shift_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.subgroup_standard : ∀ {G : Type} [inst : Group G] [Countable G], StandardBorelSpace (Subgroup G)
+'IU1077.subgroup_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.sigma_cber : ∀ {G : Type} [inst : Group G] [Countable G],
+  InvariantsUniversality.RankCut.BorelRel (IU1077.sigmaRel G) ∧
+    ∀ (H : Subgroup G), {K | (IU1077.sigmaRel G) H K}.Countable
+'IU1077.sigma_cber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.ergodic_shift : ∀ {G : Type} [inst : Group G] (H : Subgroup G) [Infinite ↥H] (A : Set (G → Bool)),
+  MeasurableSet A →
+    (∀ g ∈ H, ∀ᵐ (x : G → Bool) ∂IU1077.fair G, x ∈ A ↔ IU1077.shift g x ∈ A) →
+      (IU1077.fair G) A = 0 ∨ (IU1077.fair G) Aᶜ = 0
+'IU1077.ergodic_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.countable_factor : ∀ {G D K : Type} [inst : Group G] [inst_1 : Group D] [inst_2 : Group K] [Infinite D]
+  [Countable K] (i : D →* G),
+  Function.Injective ⇑i →
+    ∀ (a b : D →* K) (f : (G → Bool) → K),
+      (∀ (k : K), MeasurableSet {x | f x = k}) →
+        (∀ (d : D), ∀ᵐ (x : G → Bool) ∂IU1077.fair G, f (IU1077.shift (i d) x) = a d * f x * (b d)⁻¹) →
+          ∃ k, ∀ᵐ (x : G → Bool) ∂IU1077.fair G, f x = k
+'IU1077.countable_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.extend_untwisting : ∀ {G D K : Type} [inst : Group G] [inst_1 : Group D] [inst_2 : Group K] [Infinite D]
+  [Countable K] (i : D →* G),
+  Function.Injective ⇑i →
+    (∀ (g : G), ∃ α, ∀ (d : D), g * i d = i (α d) * g) →
+      ∀ (c : IU1077.Cocycle G K) (ρ : D →* K) (t : (G → Bool) → K),
+        IU1077.UntwistsOn i c ρ t → ∃ π, π.comp i = ρ ∧ IU1077.Untwists c π t
+'IU1077.extend_untwisting' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.bridge_untwists : ∀ {G D K : Type} [inst : Group G] [inst_1 : Group D] [inst_2 : Group K] [Infinite D]
+  [Countable K] (i : D →* G),
+  Function.Injective ⇑i →
+    (∀ (g : G), ∃ α, ∀ (d : D), g * i d = i (α d) * g) →
+      ∀ (c : IU1077.Cocycle G K) (φ : IU1077.Pair G → K), IU1077.Bridge i c φ → ∃ π t, IU1077.Untwists c π t
+'IU1077.bridge_untwists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.close_pair : ∀ {G D K : Type} [inst : Group G] [inst_1 : Group D] [inst_2 : Group K] [Infinite G] [Countable K]
+  (i : D →* G) (c : IU1077.Cocycle G K),
+  (∀ (φ : IU1077.Pair G → K), ¬IU1077.Bridge i c φ) →
+    ∀ (S : Finset D) (ε : ℝ),
+      0 < ε →
+        ∃ A B,
+          MeasurableSet A ∧
+            MeasurableSet B ∧
+              (∀ d ∈ S, (IU1077.pairs G).real {p | c.c (i d) (IU1077.mix A p) ≠ c.c (i d) (IU1077.mix B p)} < ε) ∧
+                ¬IU1077.Joins i c (IU1077.mix A) (IU1077.mix B)
+'IU1077.close_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.close_invariant : ∀ {D : Type} [inst : Group D],
+  IU1077.Kazhdan D →
+    ∀ (δ : ℝ),
+      0 < δ →
+        ∃ S ε,
+          0 < ε ∧
+            ∀ (W : Type) [inst_1 : NormedAddCommGroup W] [inst_2 : InnerProductSpace ℂ W] [CompleteSpace W]
+              (ρ : D →* W ≃ₗᵢ[ℂ] W) (v : W), (∀ d ∈ S, ‖(ρ d) v - v‖ < ε) → ∃ w, ‖v - w‖ < δ ∧ ∀ (d : D), (ρ d) w = w
+'IU1077.close_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.displacement : ∀ {G D K : Type} [inst : Group G] [inst_1 : Group D] [inst_2 : Group K] [inst_3 : Countable K]
+  [inst_4 : MeasurableSpace K] [inst_5 : MeasurableSingletonClass K] (i : D →* G) (c : IU1077.Cocycle G K)
+  {A B : Set (IU1077.Shots G)} (ma : MeasurableSet A) (mb : MeasurableSet B) (d : D),
+  ‖((IU1077.skew i c ma mb).koopman d) (IU1077.start G K) - IU1077.start G K‖ ^ 2 ≤
+    2 * (IU1077.pairs G).real {p | c.c (i d⁻¹) (IU1077.mix A p) ≠ c.c (i d⁻¹) (IU1077.mix B p)}
+'IU1077.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.invariant_graph : ∀ {G D K : Type} [inst : Group G] [inst_1 : Group D] [inst_2 : Group K] [inst_3 : Countable K]
+  [inst_4 : MeasurableSpace K] [inst_5 : MeasurableSingletonClass K] [Infinite D] (i : D →* G),
+  Function.Injective ⇑i →
+    ∀ (c : IU1077.Cocycle G K) {A B : Set (IU1077.Shots G)} (ma : MeasurableSet A) (mb : MeasurableSet B)
+      (w : ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure G K))),
+      ‖IU1077.start G K - w‖ < 1 / 2 →
+        (∀ (d : D), ((IU1077.skew i c ma mb).koopman d) w = w) → IU1077.Joins i c (IU1077.mix A) (IU1077.mix B)
+'IU1077.invariant_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.kazhdan_bridge : ∀ {G D K : Type} [inst : Group G] [inst_1 : Group D] [inst_2 : Group K] [Infinite D]
+  [Countable K] (i : D →* G),
+  Function.Injective ⇑i → IU1077.Kazhdan D → ∀ (c : IU1077.Cocycle G K), ∃ φ, IU1077.Bridge i c φ
+'IU1077.kazhdan_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.bernoulli_rigidity : ∀ {G D K : Type} [inst : Group G] [inst_1 : Group D] [inst_2 : Group K] [Infinite D]
+  [Countable K] (i : D →* G),
+  Function.Injective ⇑i →
+    IU1077.Kazhdan D →
+      (∀ (g : G), ∃ α, ∀ (d : D), g * i d = i (α d) * g) → ∀ (c : IU1077.Cocycle G K), ∃ π t, IU1077.Untwists c π t
+'IU1077.bernoulli_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.finite_kernel : ∀ {G D K : Type} [inst : Group G] [inst_1 : Group D] [inst_2 : Group K] [Infinite D]
+  [Countable K] [Countable G] (i : D →* G),
+  Function.Injective ⇑i →
+    IU1077.Kazhdan D →
+      (∀ (g : G), ∃ α, ∀ (d : D), g * i d = i (α d) * g) →
+        ∀ {X : Type} [inst_6 : MeasurableSpace X] [StandardBorelSpace X] [inst_8 : MulAction K X]
+          [MeasurableConstSMul K X] [IsCancelSMul K X] (f : IU1077.Shots G → X),
+          InvariantsUniversality.RankCut.BorelReduction (IU1077.bernoulli G) (MulAction.orbitRel K X) f →
+            ∃ π, Finite ↥π.ker
+'IU1077.finite_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.kernel_averages : ∀ (J D : Type) [inst : Group J] [inst_1 : Group D],
+  IU1077.Averages ↥(IU1077.witnessMap J D).ker
+'IU1077.kernel_averages' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.no_averaged_target : ∀ {A : Type} [inst : Group A] [Countable A] {D X : Type} [inst_2 : Group D] [Countable D]
+  [Infinite D] [inst_5 : MeasurableSpace X] [StandardBorelSpace X] [inst_7 : MulAction A X] [MeasurableConstSMul A X],
+  IU1077.Averages A →
+    ∀ (e : IU1077.F₂ →* IU1077.Probe D),
+      Function.Injective ⇑e →
+        (∀ (w : IU1077.F₂), (e w).1 = 1) →
+          ∀ (u : IU1077.Tape D → X),
+            Measurable u →
+              (∀ (y : X), {x | u x = y}.Countable) →
+                (∀ (w : IU1077.F₂),
+                    ∀ᵐ (x : IU1077.Tape D) ∂IU1077.fair (IU1077.Probe D), ∃ a, a • u x = u (IU1077.shift (e w) x)) →
+                  False
+'IU1077.no_averaged_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.action_obstruction : ∀ {J D : Type} [inst : Group J] [inst_1 : Group D] [Infinite J] [IsSimpleGroup J]
+  [Group.FG J] [Group.FG D] [Infinite D] [IsSimpleGroup D] {X : Type} [inst_8 : MeasurableSpace X]
+  [StandardBorelSpace X] [inst_10 : MulAction (IU1077.Witness J D) X] [MeasurableConstSMul (IU1077.Witness J D) X],
+  IU1077.QuasiFinite J →
+    IU1077.QuasiFinite D →
+      ∀ (f : IU1077.Tape D → X),
+        IU1077.admissible J D f →
+          ∃ F c, ∀ (ρ : IU1077.Probe D →* IU1077.Q F) (t : IU1077.Tape D → IU1077.Q F), ¬IU1077.Untwists c ρ t
+'IU1077.action_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.no_probe : ∀ {J D : Type} [inst : Group J] [inst_1 : Group D] [Infinite J] [IsSimpleGroup J] [Group.FG J]
+  [Infinite D] [IsSimpleGroup D],
+  IU1077.QuasiFinite J →
+    IU1077.QuasiFinite D →
+      IU1077.Kazhdan D →
+        ∀ {X : Type} [inst_7 : MeasurableSpace X] [StandardBorelSpace X] [inst_9 : MulAction (IU1077.Witness J D) X]
+          [MeasurableConstSMul (IU1077.Witness J D) X] (f : IU1077.Shots (IU1077.Probe D) → X), ¬IU1077.admissible J D f
+'IU1077.no_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.missed_layer : ∀ {J : Type} [inst : Group J] [Infinite J] [IsSimpleGroup J] [Group.FG J]
+  (e : ↥(Subgroup.center (IU1077.Cover.U J)) ≃* IU1077.FreeCentre) (D K : Type) [inst_4 : Group D] [Group.FG D]
+  [Infinite D] [IsSimpleGroup D] [inst_8 : Group K] [Countable K], ∃ P, ∀ (ρ : IU1077.L e P D →* K), ¬Finite ↥ρ.ker
+'IU1077.missed_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.layer_embedding : ∀ {J D K : Type} [inst : Group J] [inst_1 : Group D] [inst_2 : Group K] [Infinite J]
+  [IsSimpleGroup J] [Group.FG J] [Infinite D] [IsSimpleGroup D] [Countable K] {X : Type} [inst_9 : MeasurableSpace X]
+  [StandardBorelSpace X] [inst_11 : MulAction K X] [MeasurableConstSMul K X] [IsCancelSMul K X],
+  IU1077.QuasiFinite D →
+    IU1077.Kazhdan D →
+      ∀ (e : ↥(Subgroup.center (IU1077.Cover.U J)) ≃* IU1077.FreeCentre) (f : Subgroup (IU1077.Witness J D) → X),
+        InvariantsUniversality.RankCut.BorelReduction (IU1077.sigmaRel (IU1077.Witness J D)) (MulAction.orbitRel K X)
+            f →
+          ∀ (P : IU1077.Pr), ∃ π, Function.Injective ⇑π
+'IU1077.layer_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.no_free_target : ∀ {J D K : Type} [inst : Group J] [inst_1 : Group D] [inst_2 : Group K] [Infinite J]
+  [IsSimpleGroup J] [Group.FG J] [Infinite D] [IsSimpleGroup D] [Countable K] {X : Type} [inst_9 : MeasurableSpace X]
+  [StandardBorelSpace X] [inst_11 : MulAction K X] [MeasurableConstSMul K X] [IsCancelSMul K X],
+  IU1077.QuasiFinite D →
+    IU1077.Kazhdan D →
+      ∀ (e : ↥(Subgroup.center (IU1077.Cover.U J)) ≃* IU1077.FreeCentre) (f : Subgroup (IU1077.Witness J D) → X),
+        ¬InvariantsUniversality.RankCut.BorelReduction (IU1077.sigmaRel (IU1077.Witness J D)) (MulAction.orbitRel K X) f
+'IU1077.no_free_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.properties : ∀ (J D : Type) [inst : Group J] [inst_1 : Group D] [Infinite J] [IsSimpleGroup J] [Group.FG J]
+  [Infinite D] [IsSimpleGroup D],
+  IU1077.QuasiFinite J →
+    IU1077.QuasiFinite D →
+      IU1077.Kazhdan D →
+        ∀ (m : IU1077.Cover.Multiplier J ≃* IU1077.FreeCentre),
+          let G := IU1077.Witness J D;
+          Countable G ∧
+            Group.FG G ∧
+              (∀ (X : Type) [inst_7 : MeasurableSpace X] [StandardBorelSpace X] [inst_9 : MulAction G X]
+                  [MeasurableConstSMul G X],
+                  ¬∀ (Y : Type) [inst_11 : MeasurableSpace Y] [StandardBorelSpace Y] (E : Setoid Y),
+                      InvariantsUniversality.RankCut.BorelRel E →
+                        (∀ (y : Y), {z | E y z}.Countable) →
+                          ∃ f,
+                            Measurable f ∧
+                              (∀ (x : X), {y | f y = x}.Countable) ∧
+                                ∀ (y z : Y), E y z → (MulAction.orbitRel G X) (f y) (f z)) ∧
+                ∀ (K : Type) [inst_7 : Group K] [Countable K] (X : Type) [inst_9 : MeasurableSpace X]
+                  [StandardBorelSpace X] [inst_11 : MulAction K X] [MeasurableConstSMul K X] [IsCancelSMul K X],
+                  ¬∃ f,
+                      InvariantsUniversality.RankCut.BorelReduction (MulAction.orbitRel (ConjAct G) (Subgroup G))
+                        (MulAction.orbitRel K X) f
+'IU1077.properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard axiom audit passed on 629 declarations across 46 modules.
+AXIOMS IU1077Gap IU1077.onOrth._proof_20 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Chain IU1077.Joins #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.exists_injective_cantor_in_fiber #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Peak IU1077.peak._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Witness IU1077.Witness #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_5 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.CentreLaw #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.c #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Algebra IU1077.all_fg #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Lamps #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.L #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Probe IU1077.projected_event._simp_1_1 #[propext, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.separate #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mix_shift #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_5 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kernel IU1077.kernel_averages #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_6 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.noConfusionType #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_28 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_17 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Algebra IU1077.perfect_lifts #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.localized._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.right #[propext, Classical.choice, Quot.sound]
+AXIOMS RankCut InvariantsUniversality.RankCut.HomCopyDichotomy #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.inI_univ_of_countable_fibers #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.sheet_measurable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.scalar_onto #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.exponent #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.exists_next_level #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.mk._flat_ctor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Algebra IU1077.countable_subgroups #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lampsOn_measurable._simp_1_2 #[propext]
+AXIOMS IU1077Mean IU1077.point._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_4 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.block #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.simultaneous.eq_1 #[propext]
+AXIOMS IU1077Gap IU1077.onOrth._proof_12 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNGraphs _private.LNGraphs.0.LusinNovikov.exists_disjoint_injOn_fst_iUnion_eq_of_countable_sections._simp_1_2 #[propext]
+AXIOMS IU1077Rectangle IU1077.collision #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.translate_one #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.two_preserves #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.rel_le #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.four.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.kazhdan_fg #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.xor_coin #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Witness IU1077.witness_fg #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.block._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartB.exists_injOn_cover_of_continuous #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.reg._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_4 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lampsOn._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.interchange #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Chain IU1077.Joins._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.extract_cocycle #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Free IU1077.free_probe #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lampsOn_injective #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.exists_split_cover #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.Quad #[]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.IsNullFam.of_split #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.mk.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.mk.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.fixed_closed #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.light #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_10 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_15 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Chain IU1077.close_pair #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.top._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_13 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Probe IU1077.admissible #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.same_bracket #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.snoc_false_ne_snoc_true #[propext]
+AXIOMS IU1077Chain IU1077.joins_trans #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Equivariance IU1077.invariant_graph #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.move._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_14 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.ext #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.shift_reduction #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.cut_le #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.point._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.op._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.membership_measurable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.denominator_le #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Rectangle IU1077.rectangular #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lamp_conjugacy #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.sheet.eq_1 #[propext]
+AXIOMS RankCut InvariantsUniversality.RankCut.full_proper_tails_iff_omega_power #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lamp_transport #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.hopf #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_8 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.quotientMove #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.blend #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.inI_univ_of_countable_fibers #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.kernel_central #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lampsOn._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.eval.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_22 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.fixedVectors._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.numerator #[propext, Classical.choice, Quot.sound]
+AXIOMS RankCut InvariantsUniversality.RankCut.BorelRel #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Approx IU1077.step_discrete #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_17 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.recOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Peak IU1077.bad_row #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.inI_of_isBorelSection #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.op_ae #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Untwists._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mix_all #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.start_ae #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteKernelCountability IU1077FiniteKernelCountability.prime_sets_cardinal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.membership #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.mono #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.maximal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.push._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS RankCut InvariantsUniversality.RankCut.borel_hull_avoids_bad_square #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.free_in_kernel._proof_1_1 #[propext, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.InI.iUnion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.ergodic_shift #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.op #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_18 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.push._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Witness IU1077.obstruction #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.sum #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.conjugate_light #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.factor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteKernelCountability IU1077FiniteKernelCountability.countable_fg_subgroups #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.IsNullFam #[]
+AXIOMS IU1077Monster IU1077.Monster.generators #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.top #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.start._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.shift_preserving #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Paradox IU1077.restricted_sum #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Selector IU1077.enumerate_orbit #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_9 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.projection #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_11 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Paradox IU1077.mass_budget #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.proper #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.point._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Borel IU1077.sigma_cber._simp_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Normalizer IU1077.Q #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.invariant_fibre #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Action IU1077.action_obstruction #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.xor #[]
+AXIOMS IU1077Wreath IU1077.Wr #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.InI #[]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.isNullFam_unique_iff #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_21 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.finite_cyclic #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle._sizeOf_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mix_step._simp_1_5 #[propext]
+AXIOMS IU1077Mix IU1077.delta_preserves #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_7 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Approx IU1077.Step #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_6 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.rootPerm._proof_1 #[propext, Quot.sound]
+AXIOMS IU1077Skew IU1077.skew._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.orbit_fibres #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Equivariance IU1077.translate #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.mk._flat_ctor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.quasi #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.quads #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lampsOn._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Borel IU1077.subgroup_standard #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Discrete IU1077.countable_factor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Skew IU1077.skew._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.projection_onto #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.fg #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.denominator #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteKernelCountability IU1077FiniteKernelCountability.countable_finite_kernel_indices #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.shift.eq_1 #[propext]
+AXIOMS IU1077Cocycle IU1077.kernel_finite #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.op._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Peak IU1077.peaks_positive #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.Layer #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lampsOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Rectangle IU1077.rectangle #[propext]
+AXIOMS IU1077Multiplier IU1077.Cover.fromMultiplier #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.support #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Algebra IU1077.baseMap_onto #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.mk._flat_ctor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_33 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Probe IU1077.bernoulli_cber #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.ontoKernel._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS RankCut InvariantsUniversality.RankCut.leading_cut_isLeast #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartB.exists_injOn_cover_of_countable_fibers #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mix_step #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.sheet #[propext]
+AXIOMS IU1077Mean IU1077.Average.const #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.shear #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.fullCenter._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.pullback #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.ontoKernel._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.act #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Skew IU1077.skewMeasure #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Chain IU1077.fragments #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.F₂ #[]
+AXIOMS IU1077Centre IU1077.finite_normal_ker #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Rigidity IU1077.kazhdan_bridge #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bridge IU1077.normal_right #[propext, Quot.sound]
+AXIOMS IU1077Algebra IU1077.product_all_fg #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.derived_image #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.sigmaRel #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.recOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.cMap._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mix_all._simp_1_5 #[propext]
+AXIOMS IU1077Wreath IU1077.Wr.left #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.separate_coordinates #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics._sizeOf_inst #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.centerIso._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.fromMultiplier._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Consequences IU1077.no_probe #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.cylinder_independent #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_9 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.isBorelSection_empty #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Algebra IU1077.baseMap #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.ctorIdx #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Rigidity IU1077.bernoulli_rigidity #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Free IU1077.Tape #[]
+AXIOMS IU1077Mean IU1077.Average.ctorIdx #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.allowed_one #[propext]
+AXIOMS IU1077Algebra IU1077.baseMap_metabelian #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Skew IU1077.twist #[propext, Classical.choice, Quot.sound]
+AXIOMS LNEnumerate LusinNovikov.exists_borel_class_enumerator_and_reanchor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_11 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.reg_one #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.instIsProbabilityMeasureBoolCoin #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Normalizer IU1077.cls #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Paradox IU1077.starts #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Extension IU1077.UntwistsOn._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.delta #[]
+AXIOMS IU1077Boundary IU1077.MonsterExists #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.ind_norm #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Probe IU1077.projected_event #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_18 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.instNullSingletonClassForallBoolFairOfInfiniteOfCountable._simp_2 #[propext]
+AXIOMS RankCut InvariantsUniversality.RankCut.proper_split_of_not_omega_power #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Untwists #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.ext_iff #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.cMap_onto #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.graph_measure #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Borel IU1077.membership_inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.light_add #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mask.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Algebra IU1077.QuasiFinite #[propext]
+AXIOMS LNInjectiveCover _private.LNInjectiveCover.0.CFWPlan.Route.PartA.IsNullFam.of_comp._simp_1_1 #[propext]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_14 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover LusinNovikov.exists_injOn_cover_of_countable_fibers #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.start #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.simple #[propext, Classical.choice, Quot.sound]
+AXIOMS LNGraphs LusinNovikov.exists_disjoint_injOn_fst_iUnion_eq_of_countable_sections #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bridge IU1077.bridge_on #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.xor_preserving #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Witness IU1077.missed_layer #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.fullCenter #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.mk.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.bernoulli._proof_1 #[propext, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.ext.match_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.conjugate_comap #[propext, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.instNullSingletonClassForallBoolFairOfInfiniteOfCountable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.abelian_averages #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.prod_noFiniteNormal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.NoFiniteNormal #[propext, Quot.sound]
+AXIOMS IU1077Primes IU1077.Pr #[propext]
+AXIOMS IU1077Paradox IU1077.no_averaged_target #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mix_preserves #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.ontoKernel #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.close_cylinder #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.mk #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.HSpace #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.mk.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.powers #[propext, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_25 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.intoU._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.half._proof_1 #[propext]
+AXIOMS IU1077Mean IU1077.Average.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.translate_mul #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_8 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.Shots #[]
+AXIOMS IU1077Monster IU1077.Monster.infinite #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.InI.mono #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_24 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNEnumerate _private.LNEnumerate.0.LusinNovikov.measurable_nat_lookup #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.power_trivial #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Borel IU1077.membership_closed._simp_1_2 #[propext]
+AXIOMS LNInjectiveCover CFWPlan.Route.IsBorelSection #[]
+AXIOMS IU1077Rectangle IU1077.rectangular._simp_1_2 #[propext]
+AXIOMS IU1077Koopman IU1077.Dynamics.mk.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.simple_noFiniteNormal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.mk #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.op_one #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.delta.eq_1 #[]
+AXIOMS IU1077Graph IU1077.sheet_mass #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.pos_two #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.recOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Paradox IU1077.two_letters #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.mk.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.relations #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average._sizeOf_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.perfect #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.four_shift #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.qf_torsion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.bernoulli #[propext, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.shift_measurable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_7 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_4 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNEnumerate LusinNovikov.exists_total_borel_enumerator #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_29 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.blend._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Peak IU1077.measurable_peak #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.mk._flat_ctor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.fair #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Equivariance IU1077.peaks_equivariant #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Skew IU1077.twist_preserves #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Approx #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_8 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Extension IU1077.adjusted #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_10 #[propext, Classical.choice, Quot.sound]
+AXIOMS RankCut InvariantsUniversality.RankCut.UniformlyPrime #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.sigma_iff #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.localized #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.simultaneous4.eq_1 #[propext]
+AXIOMS IU1077Primes IU1077.localized_surj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bridge IU1077.normal_left #[propext, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.central #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.toBase_onto #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.sigma_iff.match_1_3 #[propext, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.localized._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.projection._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.isNullFam_of_eq_empty #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_15 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.instNormalFreeGroupRelations #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.ergodic_four #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteKernelCountability IU1077FiniteKernelCountability.no_common_countable_host #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Rectangle IU1077.collision._simp_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.test_single #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.membership.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Normalizer IU1077.NQ #[propext, Quot.sound]
+AXIOMS IU1077Paradox IU1077.mass_cut #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lampsOn_measurable._simp_1_3 #[propext]
+AXIOMS IU1077Cover IU1077.simple_perfect #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.op._proof_1 #[propext]
+AXIOMS IU1077Wreath IU1077.Wr.mk.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_15 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.reg #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.exists_split_level #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Algebra IU1077.simple_center #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.E #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Extension IU1077.adjusted._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_23 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.preserves_orth #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.move._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.ontoKernel_surjective #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.mk.inj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.invariant_fibre._simp_1_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.compare #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.centerIso._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle._sizeOf_inst #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.hopf._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.push_surjective #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average._sizeOf_inst #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Normalizer IU1077.cls._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.ctorIdx #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.close_invariant #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.noConfusionType #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Skew IU1077.skew._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.block._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.cut #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.toBase #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_17 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_7 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Selector IU1077.read_words #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Displacement IU1077.displacement #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.fair.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.free_in_kernel #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_6 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_27 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Witness IU1077.witnessMap #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.two.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Rigidity IU1077.finite_kernel #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_8 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Consequences IU1077.no_free_target #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.coin.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_13 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.mk._flat_ctor #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.graphOver.eq_1 #[]
+AXIOMS IU1077Borel IU1077.membership_closed._simp_1_1 #[propext]
+AXIOMS IU1077Lamps IU1077.shift #[propext]
+AXIOMS IU1077Mix IU1077.mix #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.intoU._proof_1 #[propext, Quot.sound]
+AXIOMS IU1077Rectangle IU1077.factor_bridge #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.extension_averages #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.top._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.block._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Approx IU1077.stepSize._proof_1 #[propext]
+AXIOMS IU1077Mean IU1077.Average.get #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.simultaneous_preserves #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Equivariance IU1077.unique_equiv #[Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.eval #[propext, Quot.sound]
+AXIOMS IU1077Adjustment IU1077.after_adjustment #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.fixed_ae #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.scalar._proof_1 #[propext]
+AXIOMS IU1077Monster IU1077.Monster #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Chain IU1077.joins_self #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.mul #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Boundary IU1077.Printed #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.shift_one #[propext, Quot.sound]
+AXIOMS IU1077Lamps IU1077.Wr.lampsOn_measurable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.translate_apply #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.rootPerm #[propext, Quot.sound]
+AXIOMS IU1077Mean IU1077.blend._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.fixedVectors #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Peak IU1077.uniquePeaks #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Probe IU1077.select_borel #[propext, Classical.choice, Quot.sound]
+AXIOMS RankCut InvariantsUniversality.RankCut.BorelReduction #[]
+AXIOMS IU1077Mean IU1077.Average.mk.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.intoU #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.shift_mul #[propext, Quot.sound]
+AXIOMS IU1077Probe IU1077.probe_test #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Consequences IU1077.layer_embedding #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.mk #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.xor_measurable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.scalar #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_35 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.equal_coin #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.allowed_mul #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Approx IU1077.stepSize.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.two #[propext, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.exists_small_closed_cover #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_10 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Probe IU1077.projected #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.subgroupSpace #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.quotient_torsion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.graphOver #[]
+AXIOMS IU1077Centre IU1077.cMap._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Boundary IU1077.properties #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.translate #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.prime_rigidity #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.IsNullFam.of_cover #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Boundary IU1077.KazhdanExists #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bridge IU1077.bridge_untwists #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.intoU._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_12 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.quotientMove_onto #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Approx IU1077.step_event #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.simultaneous4 #[propext]
+AXIOMS IU1077Probe IU1077.Probe #[]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_5 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.translate_single #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.root_iter #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Borel IU1077.membership_closed #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.mk #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.power_surj #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.rootPerm.eq_1 #[propext, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_31 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.U #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.onto #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mask #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Peak IU1077.start.congr_simp #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Extension IU1077.UntwistsOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Algebra IU1077.countable_fg #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_32 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.Kazhdan #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Action IU1077.universal_action_cocycle #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.graph_measurable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.allowed #[propext]
+AXIOMS LNEnumerate LusinNovikov.ReanchorDomain #[]
+AXIOMS IU1077Borel IU1077.sigma_cber #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.mp #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_19 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.Pair #[]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNGraphs _private.LNGraphs.0.LusinNovikov.exists_disjoint_injOn_fst_iUnion_eq_of_countable_sections._simp_1_3 #[propext, Quot.sound]
+AXIOMS IU1077Four IU1077.Bit #[]
+AXIOMS IU1077Centre IU1077.cMap #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.instGroup._proof_9 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Graph IU1077.start._proof_1 #[propext]
+AXIOMS IU1077Lamps IU1077.Wr.lampsOn_reduction #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.fixedVectors._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Rectangle IU1077.Bridge._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Normalizer IU1077.to_normalizer #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.rootPerm._proof_2 #[propext, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.π._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_12 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.mk.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.reg_mul #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.mk.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.push #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_9 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover _private.LNInjectiveCover.0.CFWPlan.Route.PartA.IsNullFam.of_comp._simp_1_2 #[propext]
+AXIOMS IU1077Rectangle IU1077.Bridge #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr._sizeOf_inst #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular_fixed #[propext, Classical.choice, Quot.sound]
+AXIOMS LNGraphs _private.LNGraphs.0.LusinNovikov.exists_disjoint_injOn_fst_iUnion_eq_of_countable_sections._simp_1_1 #[propext]
+AXIOMS RankCut InvariantsUniversality.RankCut.leading_cut_iff #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Witness IU1077.witness_countable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Paradox IU1077.Letter #[]
+AXIOMS IU1077Monster IU1077.Monster.recOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_6 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Normalizer IU1077.adjust_one #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.bounds #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.inI_empty #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.universal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Paradox IU1077.starts.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.toBase_central #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.instIsProbabilityMeasureForallBoolFair #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Paradox IU1077.starts_meas #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.localized._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.snoc_ne_snoc_of_ne #[propext, Quot.sound]
+AXIOMS IU1077Gap IU1077.fixedVectors._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_5 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Probe IU1077.normalizes #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.recOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.kernel #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.ker_ontoKernel #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Extension IU1077.extend_untwisting #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.fg #[propext, Classical.choice, Quot.sound]
+AXIOMS RankCut InvariantsUniversality.RankCut.tail_lt_iff #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Peak IU1077.peak #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.one #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.half._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Extension IU1077.adjusted._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.measurable #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.simultaneous #[propext]
+AXIOMS IU1077Witness IU1077.witness_base #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Normalizer IU1077.cls_same #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Powers IU1077.powers_injective #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Skew IU1077.skew #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_10 #[propext, Classical.choice, Quot.sound]
+AXIOMS RankCut InvariantsUniversality.RankCut.uniformlyPrime_iff_homCopyDichotomy #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.Multiplier #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.four #[propext, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr._sizeOf_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Monster IU1077.Monster.fg #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Peak IU1077.measurable_unique #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.centerIso #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Rectangle IU1077.corners #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Skew IU1077.left_right_count #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.layer_noFiniteNormal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Normalizer IU1077.cls_mul #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.half #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.pairs #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Four IU1077.four_preserves #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_13 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.HSpace._proof_1 #[propext]
+AXIOMS IU1077Multiplier IU1077.Cover.hopf._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_7 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_18 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cover IU1077.Cover.π #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Averages #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.noConfusionType #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.op_mul #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.xor.eq_1 #[]
+AXIOMS IU1077Mean IU1077.Average.add #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.move #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.cMap_ker #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Bernoulli IU1077.coin #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mix_empty #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.InI.union #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Approx IU1077.stepSize #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.centerIso._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_30 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Centre IU1077.cut_normal #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_34 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Lamps IU1077.sigma_iff.match_1_1 #[propext, Quot.sound]
+AXIOMS IU1077Skew IU1077.twist.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.Average.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Probe IU1077.normalize #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Peak IU1077.peak._proof_2 #[propext]
+AXIOMS IU1077Cocycle IU1077.Cocycle.mk.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_16 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Kazhdan IU1077.regular._proof_14 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.noConfusionType #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Equivariance IU1077.ergodic_two #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.FreeCentre #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.point #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.law #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Cocycle IU1077.Cocycle.ctorIdx #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.IsNullFam.of_comp #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mean IU1077.blend._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Wreath IU1077.Wr.mk #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_16 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics._sizeOf_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.not_countable_nat_bool #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Primes IU1077.exists_present #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Koopman IU1077.Dynamics.koopman._proof_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Rectangle IU1077.rectangle.eq_1 #[propext]
+AXIOMS IU1077Centre IU1077.scalar._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_26 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_11 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Multiplier IU1077.Cover.hopf._proof_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Borel IU1077.measurable_conjugation #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_4 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Boundary IU1077.MonsterExists._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS LNInjectiveCover CFWPlan.Route.PartA.exists_cantorScheme #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Gap IU1077.onOrth._proof_16 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Mix IU1077.mix.eq_1 #[propext, Classical.choice, Quot.sound]
++ sha256sum Audit1077.lean checked/Audit1077.olean
+bf1fa373aa4c8e1c499ecf0147192e97bee99c68cfaa927112d2df54a703862c  Audit1077.lean
+33f36608d4810e13e0e6b95790de38fc95fe5750bb7acad98ec77fdcc1ec86df  checked/Audit1077.olean
++ echo 'lean exit=0'
+lean exit=0

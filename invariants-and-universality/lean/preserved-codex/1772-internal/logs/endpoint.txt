@@ -1,0 +1,577 @@
+MixedBV.uni_val_mixed_internal.{u} {κ : Cardinal.{u}}
+  (gch : ∀ (a : Cardinal.{u}), Cardinal.aleph0 ≤ a → 2 ^ a = Order.succ a) (hκ : κ.IsSingular)
+  (ν : SparseSpectrum.Index κ → Cardinal.{u}) (reg : ∀ (i : SparseSpectrum.Index κ), (ν i).IsRegular)
+  (below : ∀ (i : SparseSpectrum.Index κ), ν i < κ) (cof : ∀ b < κ, ∃ i, b < ν i)
+  (first : ∀ (i : SparseSpectrum.Index κ), (∀ (j : SparseSpectrum.Index κ), i ≤ j) → κ.ord.cof < ν i)
+  (space : SparseSpectrum.Spacing ν) (S : Set (SparseSpectrum.Index κ)) :
+  ∃ A,
+    A.ν = ν ∧
+      ∃ d,
+        MixedBV.OnSites A S gch d ∧
+          MixedBV.PrintedDisplays A S d ∧
+            MixedBV.Details A S d ∧
+              MixedBV.GateConclusions A S gch d ∧
+                MixedBV.Simultaneous A S gch d ∧ MixedBV.OriginalSources A S gch d ∧ MixedBV.InternalDisplays A S d
+structure MixedBV.InternalDisplays.{u} {κ : Cardinal.{u}} (A : SparseSpectrum.GroundScale κ 0)
+  (S : Set (SparseSpectrum.Index κ)) (d : (i : SparseSpectrum.Index κ) → MixedBV.Factor (A.ν i)) : Prop
+number of parameters: 4
+fields:
+  MixedBV.InternalDisplays.point : ∃ W, W.Prime
+  MixedBV.InternalDisplays.preservation : MixedBV.Preserved (MixedBV.ProductOrder d)
+  MixedBV.InternalDisplays.cofinalities : MixedBV.Cofinalities (MixedBV.ProductOrder d)
+  MixedBV.InternalDisplays.infinite : ∀ (r : Cardinal.{u}),
+      Cardinal.aleph0 ≤ r →
+        MixedBV.ExactPower (MixedBV.ProductOrder d) r
+            (if r ∈ Set.range A.ν then Order.succ (Order.succ r) else Order.succ r) ∧
+          MixedBV.Internal.Answer (MixedBV.ProductOrder d) MixedBV.Internal.Mode.unrestricted
+            (if r ∈ (fun i => Order.succ (A.ν i)) '' S then Order.succ r else 1)
+  MixedBV.InternalDisplays.singular : ∀ (ρ : Cardinal.{u}),
+      ρ.IsSingular →
+        (∀ r < ρ, ∃ t < ρ, MixedBV.ExactPower (MixedBV.ProductOrder d) r t) ∧
+          MixedBV.ExactPower (MixedBV.ProductOrder d) ρ (Order.succ ρ) ∧
+            Nonempty (MixedBV.Levels ρ) ∧
+              ∀ (l : MixedBV.Levels ρ),
+                let t :=
+                  if Cardinal.aleph ρ.ord = ρ ∨ sSup ((fun i => Order.succ (A.ν i)) '' S ∩ Set.Iio ρ) = ρ then
+                    Order.succ ρ
+                  else 1;
+                MixedBV.Internal.Answer (MixedBV.ProductOrder d) (MixedBV.Internal.Mode.ordinary l) 1 ∧
+                  MixedBV.Internal.Answer (MixedBV.ProductOrder d) (MixedBV.Internal.Mode.bipartite l) t ∧
+                    MixedBV.Internal.Answer (MixedBV.ProductOrder d) (MixedBV.Internal.Mode.valency l) t ∧
+                      MixedBV.Internal.Answer (MixedBV.ProductOrder d) (MixedBV.Internal.Mode.forest l)
+                        (if Cardinal.aleph ρ.ord = ρ then Order.succ ρ else 1)
+constructor:
+  MixedBV.InternalDisplays.mk.{u} {κ : Cardinal.{u}} {A : SparseSpectrum.GroundScale κ 0}
+    {S : Set (SparseSpectrum.Index κ)} {d : (i : SparseSpectrum.Index κ) → MixedBV.Factor (A.ν i)}
+    (point : ∃ W, W.Prime) (preservation : MixedBV.Preserved (MixedBV.ProductOrder d))
+    (cofinalities : MixedBV.Cofinalities (MixedBV.ProductOrder d))
+    (infinite :
+      ∀ (r : Cardinal.{u}),
+        Cardinal.aleph0 ≤ r →
+          MixedBV.ExactPower (MixedBV.ProductOrder d) r
+              (if r ∈ Set.range A.ν then Order.succ (Order.succ r) else Order.succ r) ∧
+            MixedBV.Internal.Answer (MixedBV.ProductOrder d) MixedBV.Internal.Mode.unrestricted
+              (if r ∈ (fun i => Order.succ (A.ν i)) '' S then Order.succ r else 1))
+    (singular :
+      ∀ (ρ : Cardinal.{u}),
+        ρ.IsSingular →
+          (∀ r < ρ, ∃ t < ρ, MixedBV.ExactPower (MixedBV.ProductOrder d) r t) ∧
+            MixedBV.ExactPower (MixedBV.ProductOrder d) ρ (Order.succ ρ) ∧
+              Nonempty (MixedBV.Levels ρ) ∧
+                ∀ (l : MixedBV.Levels ρ),
+                  let t :=
+                    if Cardinal.aleph ρ.ord = ρ ∨ sSup ((fun i => Order.succ (A.ν i)) '' S ∩ Set.Iio ρ) = ρ then
+                      Order.succ ρ
+                    else 1;
+                  MixedBV.Internal.Answer (MixedBV.ProductOrder d) (MixedBV.Internal.Mode.ordinary l) 1 ∧
+                    MixedBV.Internal.Answer (MixedBV.ProductOrder d) (MixedBV.Internal.Mode.bipartite l) t ∧
+                      MixedBV.Internal.Answer (MixedBV.ProductOrder d) (MixedBV.Internal.Mode.valency l) t ∧
+                        MixedBV.Internal.Answer (MixedBV.ProductOrder d) (MixedBV.Internal.Mode.forest l)
+                          (if Cardinal.aleph ρ.ord = ρ then Order.succ ρ else 1)) :
+    MixedBV.InternalDisplays A S d
+structure MixedBV.PrintedDisplays.{u} {κ : Cardinal.{u}} (A : SparseSpectrum.GroundScale κ 0)
+  (S : Set (SparseSpectrum.Index κ)) (d : (i : SparseSpectrum.Index κ) → MixedBV.Factor (A.ν i)) : Prop
+number of parameters: 4
+fields:
+  MixedBV.PrintedDisplays.inhabited : Nonempty (MixedBV.ProductOrder d)
+  MixedBV.PrintedDisplays.preservation : MixedBV.Preserved (MixedBV.ProductOrder d)
+  MixedBV.PrintedDisplays.infinite : ∀ (r : Cardinal.{u}),
+      Cardinal.aleph0 ≤ r →
+        MixedBV.ExactPower (MixedBV.ProductOrder d) r
+            (if r ∈ Set.range A.ν then Order.succ (Order.succ r) else Order.succ r) ∧
+          MixedBV.ExactHosts (MixedBV.ProductOrder d) r
+            (if r ∈ (fun i => Order.succ (A.ν i)) '' S then Order.succ r else 1)
+  MixedBV.PrintedDisplays.singular : ∀ (ρ : Cardinal.{u}),
+      ρ.IsSingular →
+        (∀ r < ρ, ∃ t < ρ, MixedBV.ExactPower (MixedBV.ProductOrder d) r t) ∧
+          MixedBV.ExactPower (MixedBV.ProductOrder d) ρ (Order.succ ρ) ∧
+            MixedBV.UniversalCapped (MixedBV.ProductOrder d) ρ ∧
+              ∀ (l : MixedBV.Levels ρ) (c : EastonGround.PosetRO (MixedBV.ProductOrder d)),
+                c ≠ ⊥ →
+                  MixedBV.namedOrdNumber l c = 1 ∧
+                    MixedBV.Bip.number l c = MixedBV.namedValNumber l c ∧
+                      (MixedBV.namedValNumber l c =
+                          if Cardinal.aleph ρ.ord = ρ ∨ sSup ((fun i => Order.succ (A.ν i)) '' S ∩ Set.Iio ρ) = ρ then
+                            Order.succ ρ
+                          else 1) ∧
+                        MixedBV.Wood.number l c = if Cardinal.aleph ρ.ord = ρ then Order.succ ρ else 1
+constructor:
+  MixedBV.PrintedDisplays.mk.{u} {κ : Cardinal.{u}} {A : SparseSpectrum.GroundScale κ 0}
+    {S : Set (SparseSpectrum.Index κ)} {d : (i : SparseSpectrum.Index κ) → MixedBV.Factor (A.ν i)}
+    (inhabited : Nonempty (MixedBV.ProductOrder d)) (preservation : MixedBV.Preserved (MixedBV.ProductOrder d))
+    (infinite :
+      ∀ (r : Cardinal.{u}),
+        Cardinal.aleph0 ≤ r →
+          MixedBV.ExactPower (MixedBV.ProductOrder d) r
+              (if r ∈ Set.range A.ν then Order.succ (Order.succ r) else Order.succ r) ∧
+            MixedBV.ExactHosts (MixedBV.ProductOrder d) r
+              (if r ∈ (fun i => Order.succ (A.ν i)) '' S then Order.succ r else 1))
+    (singular :
+      ∀ (ρ : Cardinal.{u}),
+        ρ.IsSingular →
+          (∀ r < ρ, ∃ t < ρ, MixedBV.ExactPower (MixedBV.ProductOrder d) r t) ∧
+            MixedBV.ExactPower (MixedBV.ProductOrder d) ρ (Order.succ ρ) ∧
+              MixedBV.UniversalCapped (MixedBV.ProductOrder d) ρ ∧
+                ∀ (l : MixedBV.Levels ρ) (c : EastonGround.PosetRO (MixedBV.ProductOrder d)),
+                  c ≠ ⊥ →
+                    MixedBV.namedOrdNumber l c = 1 ∧
+                      MixedBV.Bip.number l c = MixedBV.namedValNumber l c ∧
+                        (MixedBV.namedValNumber l c =
+                            if Cardinal.aleph ρ.ord = ρ ∨ sSup ((fun i => Order.succ (A.ν i)) '' S ∩ Set.Iio ρ) = ρ then
+                              Order.succ ρ
+                            else 1) ∧
+                          MixedBV.Wood.number l c = if Cardinal.aleph ρ.ord = ρ then Order.succ ρ else 1) :
+    MixedBV.PrintedDisplays A S d
+def MixedBV.OriginalSources.{u} : {κ : Cardinal.{u}} →
+  (A : SparseSpectrum.GroundScale κ 0) →
+    Set (SparseSpectrum.Index κ) →
+      (∀ (a : Cardinal.{u}), Cardinal.aleph0 ≤ a → 2 ^ a = Order.succ a) →
+        ((i : SparseSpectrum.Index κ) → MixedBV.Factor (A.ν i)) → Prop :=
+fun {κ} A S gch d =>
+  ∃ r,
+    (∀ (i : ↑Sᶜ),
+        have o := IU1635.chosen ⋯;
+        (r i).g = o.order ∧ (r i).F ≍ o.signed.real ∧ MixedSupport.Gate.Captures (r i).F) ∧
+      ∀ (I : (i : ↑Sᶜ) → Set (DeltaCount.Stage (Order.succ (Order.succ (A.ν ↑i))))) (hI : ∀ (i : ↑Sᶜ), IsLowerSet (I i))
+        (p : MixedBV.ProductOrder d),
+        ∃ q ≤ p,
+          (∀ i ∈ S, q i = p i) ∧
+            ∀ (i : ↑Sᶜ),
+              have π := (r i).project;
+              MixedSupport.Gate.Witnesses (r i).F (MixedSupport.Gate.read (r i).g ⋯ (π.read q)) ∧
+                ∀ t ∈ upperBounds (I i),
+                  MixedSupport.Gate.slice t (↑(π.read q)).2 = MixedSupport.Gate.slice t (↑(π.read p)).2
+def MixedBV.Cofinalities.{u} : (P : Type u) → [Preorder P] → Prop :=
+fun P [Preorder P] =>
+  let R := EastonGround.PosetRO P;
+  (∀ (a : Ordinal.{u}), EastonBV.weakCofinalityDropTruth a = ⊥) ∧
+    ∀ (a : Ordinal.{u}),
+      have U := EastonBV.Name.check (EastonBV.ordPreset a);
+      have J := EastonBV.Name.check (EastonBV.ordPreset a.cof.ord);
+      ∃ G,
+        EastonBV.SetFormula.bankFunctionTruth U J G = ⊤ ∧
+          EastonBV.totalGraphTruth U J G = ⊤ ∧ EastonBV.weakCofinalGraphTruth U J G = ⊤
+@[reducible] def MixedBV.ProductOrder.{u} : {κ θ : Cardinal.{u}} →
+  {A : SparseSpectrum.GroundScale κ θ} → ((i : SparseSpectrum.Index κ) → MixedBV.Factor (A.ν i)) → Type u :=
+fun {κ θ} {A} D => (i : SparseSpectrum.Index κ) → (D i).carrier
+def MixedBV.Internal.Answer.{u} : {r : Cardinal.{u}} →
+  (P : Type u) → [Preorder P] → MixedBV.Internal.Mode r → Cardinal.{u} → Prop :=
+fun {r} P [Preorder P] m t =>
+  MixedBV.Internal.SpectrumAt P m t ∧ ∀ (W : MixedBV.Internal.Point P), MixedBV.Internal.NamedMinimum W m t
+def MixedBV.Internal.SpectrumAt.{u} : {r : Cardinal.{u}} →
+  (P : Type u) → [Preorder P] → MixedBV.Internal.Mode r → Cardinal.{u} → Prop :=
+fun {r} P [Preorder P] m t =>
+  MixedBV.Internal.Result P m t ∧
+    (∀ (W : MixedBV.Internal.Point P), W.Prime → ∀ (A : MixedBV.Internal.Model W), A.Least m t) ∧
+      ∀ (ground : Set (Set P)) (g : MixedBV.Internal.Generic P ground),
+        (∀ (a : EastonGround.PosetRO P), MixedBV.Internal.decisions a ∈ ground) → g.point.model.Least m t
+def MixedBV.Internal.NamedMinimum.{u} : {P : Type u} →
+  [inst : Preorder P] → {r : Cardinal.{u}} → MixedBV.Internal.Point P → MixedBV.Internal.Mode r → Cardinal.{u} → Prop :=
+fun {P} [Preorder P] {r} W m t =>
+  (∃ J F, Cardinal.mk J = t ∧ (∀ (j : J), ⊤ ≤ F.idx.live j) ∧ MixedBV.Internal.Relational W m F) ∧
+    ∀ (J : Type u) (a : EastonGround.PosetRO P) (F : MixedBV.Internal.Family r J a),
+      MixedBV.Internal.Relational W m F → t ≤ Cardinal.mk J
+def MixedBV.Internal.Relational.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {J : Type u} →
+      {r : Cardinal.{u}} →
+        {d : EastonGround.PosetRO P} →
+          MixedBV.Internal.Point P → MixedBV.Internal.Mode r → MixedBV.Internal.Family r J d → Prop :=
+fun {P} [Preorder P] {J} {r} {d} W m F =>
+  W.sees d ∧
+    (∀ (i : J), m.accepts true (F.values i).mat (F.idx.live i)) ∧
+      ∀ (u : MixedBV.Internal.Patch P m), W.sees u.extent → MixedBV.Internal.Served W m F.domain F.relation u.name
+def MixedBV.Internal.Served.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {r : Cardinal.{u}} →
+      MixedBV.Internal.Point P →
+        MixedBV.Internal.Mode r →
+          EastonBV.Name (EastonGround.PosetRO P) →
+            EastonBV.Name (EastonGround.PosetRO P) → EastonBV.Name (EastonGround.PosetRO P) → Prop :=
+fun {P} [Preorder P] {r} W m domain family guest =>
+  ∃ z U D T H E b,
+    W.sees b ∧
+      b ≤ z.mem domain ∧
+        b ≤ guest.beq (U.pair D) ∧ b ≤ (z.pair (T.pair H)).mem family ∧ MixedBV.Internal.Raw m b U D T H E
+structure MixedBV.Internal.Raw.{u} {P : Type u} [Preorder P] {r : Cardinal.{u}} (m : MixedBV.Internal.Mode r)
+  (a : EastonGround.PosetRO P) (U D T H E : EastonBV.Name (EastonGround.PosetRO P)) : Prop
+number of parameters: 10
+fields:
+  MixedBV.Internal.Raw.total : ∀ (x : EastonBV.Name (EastonGround.PosetRO P)),
+      a ⊓ x.mem U ≤ ⨆ y, y.mem T ⊓ (x.pair y).mem E
+  MixedBV.Internal.Raw.one : MixedBV.Internal.OneOne a E
+  MixedBV.Internal.Raw.signs : ∀ b ≤ a,
+      ∀ (x y z w : EastonBV.Name (EastonGround.PosetRO P)),
+        b ≤ (x.pair y).mem E → b ≤ (z.pair w).mem E → (b ≤ (x.pair z).mem D ↔ b ≤ (y.pair w).mem H)
+  MixedBV.Internal.Raw.reverse : m.val →
+      ∀ b ≤ a,
+        ∀ (x y : EastonBV.Name (EastonGround.PosetRO P)),
+          b ≤ (x.pair y).mem E → ∃ R, MixedBV.Internal.Back b U D x T H y R
+  MixedBV.Internal.Raw.dist : m.iso →
+      ∀ b ≤ a,
+        ∀ (x y z w : EastonBV.Name (EastonGround.PosetRO P)),
+          b ≤ (x.pair y).mem E →
+            b ≤ (z.pair w).mem E → ∀ (n : ℕ), b ≤ MixedBV.Internal.walk U D n x z ↔ b ≤ MixedBV.Internal.walk T H n y w
+constructor:
+  MixedBV.Internal.Raw.mk.{u} {P : Type u} [Preorder P] {r : Cardinal.{u}} {m : MixedBV.Internal.Mode r}
+    {a : EastonGround.PosetRO P} {U D T H E : EastonBV.Name (EastonGround.PosetRO P)}
+    (total : ∀ (x : EastonBV.Name (EastonGround.PosetRO P)), a ⊓ x.mem U ≤ ⨆ y, y.mem T ⊓ (x.pair y).mem E)
+    (one : MixedBV.Internal.OneOne a E)
+    (signs :
+      ∀ b ≤ a,
+        ∀ (x y z w : EastonBV.Name (EastonGround.PosetRO P)),
+          b ≤ (x.pair y).mem E → b ≤ (z.pair w).mem E → (b ≤ (x.pair z).mem D ↔ b ≤ (y.pair w).mem H))
+    (reverse :
+      m.val →
+        ∀ b ≤ a,
+          ∀ (x y : EastonBV.Name (EastonGround.PosetRO P)),
+            b ≤ (x.pair y).mem E → ∃ R, MixedBV.Internal.Back b U D x T H y R)
+    (dist :
+      m.iso →
+        ∀ b ≤ a,
+          ∀ (x y z w : EastonBV.Name (EastonGround.PosetRO P)),
+            b ≤ (x.pair y).mem E →
+              b ≤ (z.pair w).mem E →
+                ∀ (n : ℕ), b ≤ MixedBV.Internal.walk U D n x z ↔ b ≤ MixedBV.Internal.walk T H n y w) :
+    MixedBV.Internal.Raw m a U D T H E
+def MixedBV.Internal.Back.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    EastonGround.PosetRO P →
+      EastonBV.Name (EastonGround.PosetRO P) →
+        EastonBV.Name (EastonGround.PosetRO P) →
+          EastonBV.Name (EastonGround.PosetRO P) →
+            EastonBV.Name (EastonGround.PosetRO P) →
+              EastonBV.Name (EastonGround.PosetRO P) →
+                EastonBV.Name (EastonGround.PosetRO P) → EastonBV.Name (EastonGround.PosetRO P) → Prop :=
+fun {P} [Preorder P] a U D x T H y R =>
+  MixedBV.Internal.OneOne a R ∧
+    ∀ (z : EastonBV.Name (EastonGround.PosetRO P)),
+      a ⊓ MixedBV.Internal.adjacent T H y z ≤ ⨆ w, MixedBV.Internal.adjacent U D x w ⊓ (z.pair w).mem R
+structure MixedBV.Internal.Model.{u} {P : Type u} [Preorder P] (W : MixedBV.Internal.Point P) : Type (u + 2)
+number of parameters: 3
+fields:
+  MixedBV.Internal.Model.Obj : Type (u + 1)
+  MixedBV.Internal.Model.eval : EastonBV.Name (EastonGround.PosetRO P) → self.Obj
+  MixedBV.Internal.Model.onto : Function.Surjective self.eval
+  MixedBV.Internal.Model.eq : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)),
+      self.eval s = self.eval t ↔ W.sees (s.beq t)
+  MixedBV.Internal.Model.belongs : self.Obj → self.Obj → Prop
+  MixedBV.Internal.Model.member : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)),
+      self.belongs (self.eval s) (self.eval t) ↔ W.sees (s.mem t)
+  MixedBV.Internal.Model.ordered : self.Obj → self.Obj → self.Obj
+  MixedBV.Internal.Model.pairEq : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)),
+      self.ordered (self.eval s) (self.eval t) = self.eval (s.pair t)
+constructor:
+  MixedBV.Internal.Model.mk.{u} {P : Type u} [Preorder P] {W : MixedBV.Internal.Point P} (Obj : Type (u + 1))
+    (eval : EastonBV.Name (EastonGround.PosetRO P) → Obj) (onto : Function.Surjective eval)
+    (eq : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)), eval s = eval t ↔ W.sees (s.beq t))
+    (belongs : Obj → Obj → Prop)
+    (member : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)), belongs (eval s) (eval t) ↔ W.sees (s.mem t))
+    (ordered : Obj → Obj → Obj)
+    (pairEq : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)), ordered (eval s) (eval t) = eval (s.pair t)) :
+    MixedBV.Internal.Model W
+def MixedBV.Internal.Model.Copy.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {r : Cardinal.{u}} →
+      {W : MixedBV.Internal.Point P} →
+        (A : MixedBV.Internal.Model W) → MixedBV.Internal.Mode r → A.Obj → A.Obj → A.Obj → A.Obj → A.Obj → Prop :=
+fun {P} [Preorder P] {r} {W} A m U D T H E =>
+  A.Matches E ∧
+    ∃ f,
+      Function.Injective f ∧
+        (∀ (x : A.carrier U), A.link E ↑x ↑(f x)) ∧
+          (∀ (x z : A.carrier U), A.link D ↑x ↑z ↔ A.link H ↑(f x) ↑(f z)) ∧
+            (m.val → ∀ (x : A.carrier U), A.Reverse U D (↑x) T H ↑(f x)) ∧
+              (m.iso → ∀ (x z : A.carrier U) (n : ℕ), A.close U D n ↑x ↑z ↔ A.close T H n ↑(f x) ↑(f z))
+def MixedBV.Internal.Model.Least.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {r : Cardinal.{u}} →
+      {W : MixedBV.Internal.Point P} → MixedBV.Internal.Model W → MixedBV.Internal.Mode r → Cardinal.{u} → Prop :=
+fun {P} [Preorder P] {r} {W} A m t =>
+  (∃ J F, Cardinal.mk J = t ∧ (∀ (i : J), ⊤ ≤ F.idx.live i) ∧ A.Covers m F) ∧
+    ∀ (J : Type u) (a : EastonGround.PosetRO P) (F : MixedBV.Internal.Family r J a), A.Covers m F → t ≤ Cardinal.mk J
+def MixedBV.Internal.Model.Covers.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {J : Type u} →
+      {r : Cardinal.{u}} →
+        {d : EastonGround.PosetRO P} →
+          {W : MixedBV.Internal.Point P} →
+            MixedBV.Internal.Model W → MixedBV.Internal.Mode r → MixedBV.Internal.Family r J d → Prop :=
+fun {P} [Preorder P] {J} {r} {d} {W} A m F =>
+  W.sees d ∧
+    (∀ (i : J), m.accepts true (F.values i).mat (F.idx.live i)) ∧
+      ∀ (u : MixedBV.Internal.Patch P m),
+        W.sees u.extent →
+          ∃ i e U D T H,
+            A.Inside u F i e ∧
+              A.belongs i (A.eval F.domain) ∧
+                A.eval u.name = A.ordered U D ∧ A.link (A.eval F.relation) i (A.ordered T H) ∧ A.Copy m U D T H e
+def MixedBV.Internal.Model.Inside.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {J : Type u} →
+      {r : Cardinal.{u}} →
+        {d : EastonGround.PosetRO P} →
+          {m : MixedBV.Internal.Mode r} →
+            {W : MixedBV.Internal.Point P} →
+              (A : MixedBV.Internal.Model W) →
+                MixedBV.Internal.Patch P m → MixedBV.Internal.Family r J d → A.Obj → A.Obj → Prop :=
+fun {P} [Preorder P] {J} {r} {d} {m} {W} A u F i e => ∃ z E, A.eval z = i ∧ A.eval E = e ∧ W.sees (u.result F z E)
+structure MixedBV.Internal.Generic.{u} (P : Type u) [Preorder P] (ground : Set (Set P)) : Type u
+number of parameters: 3
+fields:
+  MixedBV.Internal.Generic.G : Set P
+  MixedBV.Internal.Generic.inhabited : self.G.Nonempty
+  MixedBV.Internal.Generic.up : ∀ {p q : P}, p ≤ q → p ∈ self.G → q ∈ self.G
+  MixedBV.Internal.Generic.directed : ∀ {p q : P}, p ∈ self.G → q ∈ self.G → ∃ t ∈ self.G, t ≤ p ∧ t ≤ q
+  MixedBV.Internal.Generic.meets : ∀ D ∈ ground, (SparseNames.DenseBelow fun p => p ∈ D) → (self.G ∩ D).Nonempty
+constructor:
+  MixedBV.Internal.Generic.mk.{u} {P : Type u} [Preorder P] {ground : Set (Set P)} (G : Set P) (inhabited : G.Nonempty)
+    (up : ∀ {p q : P}, p ≤ q → p ∈ G → q ∈ G) (directed : ∀ {p q : P}, p ∈ G → q ∈ G → ∃ t ∈ G, t ≤ p ∧ t ≤ q)
+    (meets : ∀ D ∈ ground, (SparseNames.DenseBelow fun p => p ∈ D) → (G ∩ D).Nonempty) :
+    MixedBV.Internal.Generic P ground
+def MixedBV.Internal.Point.Prime.{u} : {P : Type u} → [inst : Preorder P] → MixedBV.Internal.Point P → Prop :=
+fun {P} [Preorder P] W => ∀ (a b : EastonGround.PosetRO P), W.sees (a ⊔ b) → W.sees a ∨ W.sees b
+def MixedBV.Internal.Guest.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {r : Cardinal.{u}} → MixedBV.Internal.Mode r → MixedBV.Internal.Graph P r → EastonGround.PosetRO P → Prop :=
+fun {P} [Preorder P] {r} m X c =>
+  c ≤ X.zone ∧ m.accepts false X.mat c ∧ (m.exactSize → ∀ (x : DeltaCount.Stage r), c ≤ X.pts.live x)
+def MixedBV.Internal.Mode.accepts.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {r : Cardinal.{u}} →
+      MixedBV.Internal.Mode r →
+        Bool →
+          EastonGround.BooleanSimpleGraph (EastonGround.PosetRO P) (DeltaCount.Stage r) →
+            EastonGround.PosetRO P → Prop :=
+fun {P} [Preorder P] {r} m host G a =>
+  match m with
+  | MixedBV.Internal.Mode.unrestricted => True
+  | MixedBV.Internal.Mode.ordinary l => MixedBV.Capped l G
+  | MixedBV.Internal.Mode.valency l => MixedBV.Capped l G
+  | MixedBV.Internal.Mode.bipartite l => if host = true then True else MixedBV.Capped l G ∧ MixedBV.Bip.Test G a
+  | MixedBV.Internal.Mode.forest l => MixedBV.Capped l G ∧ MixedBV.Wood.Acyclic G ⊤
+def MixedBV.Internal.Exact.{u} : {P : Type u} →
+  [inst : Preorder P] → {r : Cardinal.{u}} → MixedBV.Internal.Mode r → EastonGround.PosetRO P → Cardinal.{u} → Prop :=
+fun {P} [Preorder P] {r} m d t =>
+  MixedBV.Internal.number m d = t ∧
+    (∃ J F, Cardinal.mk J = t ∧ (∀ (j : J), d ≤ F.idx.live j) ∧ MixedBV.Internal.Receives m F) ∧
+      ∀ (J : Type u) (U T : EastonBV.Name (EastonGround.PosetRO P)),
+        MixedBV.Internal.Satisfies m d U T J → t ≤ Cardinal.mk J
+def MixedBV.Internal.Satisfies.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {r : Cardinal.{u}} →
+      MixedBV.Internal.Mode r →
+        EastonGround.PosetRO P →
+          EastonBV.Name (EastonGround.PosetRO P) → EastonBV.Name (EastonGround.PosetRO P) → Type u → Prop :=
+fun {P} [Preorder P] {r} m d U T J => ∃ F, F.domain = U ∧ F.relation = T ∧ MixedBV.Internal.Receives m F
+structure MixedBV.Internal.ListOn.{u} {P : Type u} [Preorder P] (J : Type u) (d : EastonGround.PosetRO P)
+  (U : EastonBV.Name (EastonGround.PosetRO P)) : Type (u + 1)
+number of parameters: 5
+fields:
+  MixedBV.Internal.ListOn.val : J → EastonBV.Name (EastonGround.PosetRO P)
+  MixedBV.Internal.ListOn.live : J → EastonGround.PosetRO P
+  MixedBV.Internal.ListOn.bound : ∀ (j : J), self.live j ≤ d
+  MixedBV.Internal.ListOn.exactMem : ∀ (x : EastonBV.Name (EastonGround.PosetRO P)),
+      d ⊓ x.mem U = ⨆ j, self.live j ⊓ x.beq (self.val j)
+  MixedBV.Internal.ListOn.sep : ∀ (i j : J), i ≠ j → self.live i ⊓ self.live j ⊓ (self.val i).beq (self.val j) ≤ ⊥
+constructor:
+  MixedBV.Internal.ListOn.mk.{u} {P : Type u} [Preorder P] {J : Type u} {d : EastonGround.PosetRO P}
+    {U : EastonBV.Name (EastonGround.PosetRO P)} (val : J → EastonBV.Name (EastonGround.PosetRO P))
+    (live : J → EastonGround.PosetRO P) (bound : ∀ (j : J), live j ≤ d)
+    (exactMem : ∀ (x : EastonBV.Name (EastonGround.PosetRO P)), d ⊓ x.mem U = ⨆ j, live j ⊓ x.beq (val j))
+    (sep : ∀ (i j : J), i ≠ j → live i ⊓ live j ⊓ (val i).beq (val j) ≤ ⊥) : MixedBV.Internal.ListOn J d U
+structure MixedBV.Internal.Graph.{u} (P : Type u) [Preorder P] (r : Cardinal.{u}) : Type (u + 1)
+number of parameters: 3
+fields:
+  MixedBV.Internal.Graph.zone : EastonGround.PosetRO P
+  MixedBV.Internal.Graph.vertices : EastonBV.Name (EastonGround.PosetRO P)
+  MixedBV.Internal.Graph.edges : EastonBV.Name (EastonGround.PosetRO P)
+  MixedBV.Internal.Graph.pts : MixedBV.Internal.ListOn (DeltaCount.Stage r) self.zone self.vertices
+  MixedBV.Internal.Graph.mat : EastonGround.BooleanSimpleGraph (EastonGround.PosetRO P) (DeltaCount.Stage r)
+  MixedBV.Internal.Graph.read : ∀ (i j : DeltaCount.Stage r),
+      self.mat.bit i j = self.pts.live i ⊓ self.pts.live j ⊓ ((self.pts.val i).pair (self.pts.val j)).mem self.edges
+constructor:
+  MixedBV.Internal.Graph.mk.{u} {P : Type u} [Preorder P] {r : Cardinal.{u}} (zone : EastonGround.PosetRO P)
+    (vertices edges : EastonBV.Name (EastonGround.PosetRO P))
+    (pts : MixedBV.Internal.ListOn (DeltaCount.Stage r) zone vertices)
+    (mat : EastonGround.BooleanSimpleGraph (EastonGround.PosetRO P) (DeltaCount.Stage r))
+    (read :
+      ∀ (i j : DeltaCount.Stage r), mat.bit i j = pts.live i ⊓ pts.live j ⊓ ((pts.val i).pair (pts.val j)).mem edges) :
+    MixedBV.Internal.Graph P r
+structure MixedBV.Internal.Family.{u} {P : Type u} [Preorder P] (r : Cardinal.{u}) (J : Type u)
+  (d : EastonGround.PosetRO P) : Type (u + 1)
+number of parameters: 5
+fields:
+  MixedBV.Internal.Family.domain : EastonBV.Name (EastonGround.PosetRO P)
+  MixedBV.Internal.Family.relation : EastonBV.Name (EastonGround.PosetRO P)
+  MixedBV.Internal.Family.idx : MixedBV.Internal.ListOn J d self.domain
+  MixedBV.Internal.Family.values : J → MixedBV.Internal.Graph P r
+  MixedBV.Internal.Family.atValue : ∀ (j : J), self.idx.live j ≤ (self.values j).zone
+  MixedBV.Internal.Family.law : MixedBV.Internal.FunctionOn d self.domain self.relation
+  MixedBV.Internal.Family.read : ∀ (j : J),
+      self.idx.live j ≤ ((self.idx.val j).pair ((self.values j).vertices.pair (self.values j).edges)).mem self.relation
+constructor:
+  MixedBV.Internal.Family.mk.{u} {P : Type u} [Preorder P] {r : Cardinal.{u}} {J : Type u} {d : EastonGround.PosetRO P}
+    (domain relation : EastonBV.Name (EastonGround.PosetRO P)) (idx : MixedBV.Internal.ListOn J d domain)
+    (values : J → MixedBV.Internal.Graph P r) (atValue : ∀ (j : J), idx.live j ≤ (values j).zone)
+    (law : MixedBV.Internal.FunctionOn d domain relation)
+    (read : ∀ (j : J), idx.live j ≤ ((idx.val j).pair ((values j).vertices.pair (values j).edges)).mem relation) :
+    MixedBV.Internal.Family r J d
+structure MixedBV.Internal.FunctionOn.{u} {P : Type u} [Preorder P] (d : EastonGround.PosetRO P)
+  (U T : EastonBV.Name (EastonGround.PosetRO P)) : Prop
+number of parameters: 5
+fields:
+  MixedBV.Internal.FunctionOn.total : ∀ (x : EastonBV.Name (EastonGround.PosetRO P)),
+      d ⊓ x.mem U ≤ ⨆ v, ⨆ g, (x.pair (v.pair g)).mem T
+  MixedBV.Internal.FunctionOn.single : ∀ (x z w : EastonBV.Name (EastonGround.PosetRO P)),
+      d ⊓ x.mem U ⊓ (x.pair z).mem T ⊓ (x.pair w).mem T ≤ z.beq w
+constructor:
+  MixedBV.Internal.FunctionOn.mk.{u} {P : Type u} [Preorder P] {d : EastonGround.PosetRO P}
+    {U T : EastonBV.Name (EastonGround.PosetRO P)}
+    (total : ∀ (x : EastonBV.Name (EastonGround.PosetRO P)), d ⊓ x.mem U ≤ ⨆ v, ⨆ g, (x.pair (v.pair g)).mem T)
+    (single :
+      ∀ (x z w : EastonBV.Name (EastonGround.PosetRO P)), d ⊓ x.mem U ⊓ (x.pair z).mem T ⊓ (x.pair w).mem T ≤ z.beq w) :
+    MixedBV.Internal.FunctionOn d U T
+structure MixedBV.Internal.Injection.{u} {P : Type u} [Preorder P] {J : Type u} (d : EastonGround.PosetRO P)
+  (U T : EastonBV.Name (EastonGround.PosetRO P)) (lab : J → PSet.{u}) : Prop
+number of parameters: 7
+fields:
+  MixedBV.Internal.Injection.total : ∀ (x : EastonBV.Name (EastonGround.PosetRO P)),
+      d ⊓ x.mem U ≤ ⨆ j, (x.pair (EastonBV.Name.check (lab j))).mem T
+  MixedBV.Internal.Injection.single : ∀ (x : EastonBV.Name (EastonGround.PosetRO P)) (i j : J),
+      i ≠ j →
+        d ⊓ x.mem U ⊓ (x.pair (EastonBV.Name.check (lab i))).mem T ⊓ (x.pair (EastonBV.Name.check (lab j))).mem T ≤ ⊥
+  MixedBV.Internal.Injection.mono : ∀ (i : J) (x y : EastonBV.Name (EastonGround.PosetRO P)),
+      d ⊓ x.mem U ⊓ (x.pair (EastonBV.Name.check (lab i))).mem T ⊓
+          (d ⊓ y.mem U ⊓ (y.pair (EastonBV.Name.check (lab i))).mem T) ≤
+        x.beq y
+constructor:
+  MixedBV.Internal.Injection.mk.{u} {P : Type u} [Preorder P] {J : Type u} {d : EastonGround.PosetRO P}
+    {U T : EastonBV.Name (EastonGround.PosetRO P)} {lab : J → PSet.{u}}
+    (total :
+      ∀ (x : EastonBV.Name (EastonGround.PosetRO P)), d ⊓ x.mem U ≤ ⨆ j, (x.pair (EastonBV.Name.check (lab j))).mem T)
+    (single :
+      ∀ (x : EastonBV.Name (EastonGround.PosetRO P)) (i j : J),
+        i ≠ j →
+          d ⊓ x.mem U ⊓ (x.pair (EastonBV.Name.check (lab i))).mem T ⊓ (x.pair (EastonBV.Name.check (lab j))).mem T ≤ ⊥)
+    (mono :
+      ∀ (i : J) (x y : EastonBV.Name (EastonGround.PosetRO P)),
+        d ⊓ x.mem U ⊓ (x.pair (EastonBV.Name.check (lab i))).mem T ⊓
+            (d ⊓ y.mem U ⊓ (y.pair (EastonBV.Name.check (lab i))).mem T) ≤
+          x.beq y) :
+    MixedBV.Internal.Injection d U T lab
+'IU1635.uni_locked_block_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.uni_val_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.selectTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.ListOn.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Injection.list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.ListOn.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.ListOn.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.size_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.ListOn.functionOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.FunctionOn.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Graph.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Graph.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Graph.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.family_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Family.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.agrees.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.agrees.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.accepts.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.host_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.sends.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.map_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.from_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.to_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.reverse_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Mode.Preserves.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.rows_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.relation_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Embeds.fullSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Embeds.fullTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.internalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.names_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.can_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.valency_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.bipartite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.forest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.unrestricted_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.unrestricted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.exact_of_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.unrestricted_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Embeds.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.answers_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.answers_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.area_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Receives.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Patch.name_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Patch.result_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Patch.chooseResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Patch.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.refine_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Receives.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Realizes.local_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.result_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.flipEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.casesOnJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.walk_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Graph.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Graph.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Piece.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.piece_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Graph.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Graph.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.in_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.piece_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.piece_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Patch.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Evidence.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.truth_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.truth_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.truth_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.selectOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Back.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Back.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.truth_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.selectImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Back.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Generic.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.link_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.walk_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.readsMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.prime_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.prime_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.interpret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.spectrumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.ListOn.pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.index_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.vertex_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.raw_of_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.row_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Back.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.context_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Raw.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.served_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.relational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.Model.relational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Internal.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.internal_displays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.uni_val_mixed_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
