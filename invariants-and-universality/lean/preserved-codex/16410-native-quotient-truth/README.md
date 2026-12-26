@@ -1,0 +1,9 @@
+# §16.4.10 native Cohen name-quotient bridge (scoped only)
+
+Print: Boundary-of-Universality.tex L3779–3784 at 6fcbf322f7427c66d562949b1380a8b2cf5c36c9 (blob 3405598aa5649ec089a6998847d2ebdaf4b58f4c).
+Exact unchanged project sources: shalunov/math 605648919bcbb450787b42a0b6dbea69db6ad4f1. Dependency table source-order.tsv is topological and gives a Git blob and byte/SHA readback for each native module. Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679; dependencies use the pinned Mathlib manifest. Only the table's exact stock tactic Mathlib.Tactic.DeriveCountable needed compilation from its pinned source. Other Mathlib objects load from the existing pinned stock installation. Lean 4.35.0 x86_64 Linux eb6cafb7290e8bd5f2937522d8d804f58f02bafc.
+
+The new file imports exactly CohenGeneric and IU11121Truth. It gives the actual Add(ω,K) stage on the original internal finite graphs, one generic through every specified condition whose filter is the printed GenericFilter, full formula satisfaction in the same checked name quotient, literal entry membership, and equivalence of density below p to validity in every enriched actual Cohen quotient through p.
+
+Strict target: lean -j1 --trust=0 -DwarningAsError=true -o CohenQuotientTruth16410.olean CohenQuotientTruth16410.lean. Independent replay: leanchecker -v CohenQuotientTruth16410. Run both with the table's native compiled objects, the pinned Mathlib installation, and the Lean bin on the paths. Both exited 0. Original logs are adjacent. Five source-bound axiom reports use only propext, Classical.choice, Quot.sound (or none). Full quotient ZFC, faithful ground inclusion and actual internal valuation are not proved. This is not yet ExtensionRealization, an internal SIN host, or a whole numbered result.
+The native checksum receipt records the verified compiled object by digest; that object is not published. `SHA256SUMS` covers all shipped files.

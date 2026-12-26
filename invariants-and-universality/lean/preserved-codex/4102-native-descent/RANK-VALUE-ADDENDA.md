@@ -1,0 +1,9 @@
+# Section 4.10.2: internal value presentations for height one and positive successors
+
+[`oneDiagramPresentation`](src/IU4102HeightOne.lean#L99-L107) uses the supplied actual tower and ladder at height one to identify the row with literal range sets of the raw internal binary-real rosters. The presentation allows repeated entries; it needs no selected representatives.
+
+[`positiveSuccessorValues`](src/IU4102SuccessorValues.lean#L85-L92) uses the same typed tower and ladder at a supplied positive successor `i = j + 1 ≤ a`, with `j > 0`. Evaluation maps actual raw predecessor-row entries to `Q_j`. Equality of their literal range sets is exactly the tower equivalence; one internal bijection identifies `Q_i` with attainable such ranges. This is not a claim about arbitrary externally countable subsets of the model, limit stages, Borel addressed-diagram geometry, or a construction of the AD canonizer. Neither addendum proves the full printed theorem.
+
+Use the [existing pinned public closure and native settings](README.md). The new dependencies are `IU4102HeightOne → IU4102CommonDescent` and `IU4102SuccessorValues → IU4102HeightOne`; each audit imports only its associated proof module. Suggested build order: `IU4102HeightOne`, `IU4102HeightOneAudit`, `IU4102SuccessorValues`, `IU4102SuccessorValuesAudit`. No new public donor is required.
+
+The original [height-one](HEIGHT-ONE-RESULTS.tsv) and [positive successor](SUCCESSOR-RESULTS.tsv) source/object/receipt manifests record strict trust-zero/Werror compilation and separate named stock `leanchecker -v` exits of 0 for all four modules. The audits covered respectively five and four named declarations (the standard axioms or none). Recheck source and receipt hashes using [height one](SHA256SUMS.height-one) and [successor](SHA256SUMS.successor). Compiled objects are recorded by digest only. The existing native snapshot is unchanged.

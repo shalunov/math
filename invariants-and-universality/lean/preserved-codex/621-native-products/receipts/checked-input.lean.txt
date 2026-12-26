@@ -1,0 +1,426 @@
+import Lean
+import CohenModel
+import IU622Union
+import IU622Prefix
+import IU622Cardinal
+
+section
+
+/-! First-order semantics for §6.1. All quantifiers over sets, ordinals,
+strategies, plays and codes range over the same membership structure.
+In particular, internal well-foundedness tests internal subsets only. -/
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+
+open IU16410
+namespace IU611
+universe u
+variable (M : Sets.{u})
+
+/-- ZF in the pure membership language. The last two clauses specify how
+the neutral language reads function application and the object ω₁.
+Neither K nor the constant for ω₂ is used. -/
+class ZF : Prop where
+  ext : ∀ a b, (∀ x, M.mem x a ↔ M.mem x b) → a = b
+  empty_spec : ∀ x, ¬ M.mem x M.empty
+  pair_spec : ∀ a b x, M.mem x (M.pair a b) ↔ x = a ∨ x = b
+  union_spec : ∀ a x, M.mem x (M.sUnion a) ↔ ∃ b, M.mem b a ∧ M.mem x b
+  power_spec : ∀ a x, M.mem x (M.power a) ↔ M.sub x a
+  infinity : M.inductiveSet M.omega ∧ ∀ a, M.inductiveSet a → M.sub M.omega a
+  foundation : ∀ a, a ≠ M.empty → ∃ b, M.mem b a ∧ ∀ x, M.mem x b → ¬ M.mem x a
+  separation : ∀ (p : Formula) (s : Nat → M.obj) a,
+    ∃ b, ∀ x, M.mem x b ↔ M.mem x a ∧ p.holds M.mem (push x s)
+  replacement : ∀ (p : Formula) (s : Nat → M.obj) a,
+    (∀ x, M.mem x a → ∃ y, p.holds M.mem (push y (push x s)) ∧
+      ∀ z, p.holds M.mem (push z (push x s)) → z = y) →
+    ∃ b, ∀ y, M.mem y b ↔ ∃ x, M.mem x a ∧ p.holds M.mem (push y (push x s))
+  application : ∀ f x y, M.atPair f x y → (∀ z, M.atPair f x z → z = y) → M.app f x = y
+  omegaOne_spec : ∀ a, M.mem a M.omegaOne ↔ M.Ordinal a ∧ M.AtMost a M.omega
+
+def GraphOn (f a : M.obj) : Prop :=
+  (∀ t, M.mem t f → ∃ x, M.mem x a ∧ t = M.ordered x (M.app f x)) ∧
+  ∀ x, M.mem x a → M.atPair f x (M.app f x)
+
+def Square (r a : M.obj) : Prop :=
+  ∀ t, M.mem t r → ∃ x y, M.mem x a ∧ M.mem y a ∧ t = M.ordered x y
+
+def WellOrder (r a : M.obj) : Prop :=
+  Square M r a ∧
+  (∀ x, M.mem x a → ¬ M.atPair r x x) ∧
+  (∀ x y z, M.mem x a → M.mem y a → M.mem z a →
+    M.atPair r x y → M.atPair r y z → M.atPair r x z) ∧
+  (∀ x y, M.mem x a → M.mem y a → x = y ∨ M.atPair r x y ∨ M.atPair r y x) ∧
+  ∀ b, M.sub b a → b ≠ M.empty →
+    ∃ x, M.mem x b ∧ ∀ y, M.mem y b → ¬ M.atPair r y x
+
+def TC (a t : M.obj) : Prop :=
+  M.mem a t ∧ M.isTrans t ∧ ∀ b, M.mem a b → M.isTrans b → M.sub t b
+
+def HC (a : M.obj) : Prop := ∃ t, TC M a t ∧ M.AtMost t M.omega
+
+def SubHC (s : M.obj) : Prop := ∀ a, M.mem a s → HC M a
+
+def Simultaneous (s : M.obj) : Prop :=
+  ∃ f, GraphOn M f s ∧ ∀ a, M.mem a s → ∃ t, TC M a t ∧ WellOrder M (M.app f a) t
+
+def IsW (w : M.obj) : Prop :=
+  ∀ a, M.mem a w ↔ M.sub a M.omegaOne ∧ M.AtMost a M.omega
+
+def Cantor (c : M.obj) : Prop := ∀ x, M.mem x c ↔ M.Map x M.omega M.two
+
+def E0 (x y : M.obj) : Prop :=
+  ∃ n, M.mem n M.omega ∧ ∀ i, M.mem i M.omega → ¬ M.mem i n → M.app x i = M.app y i
+
+def Orbit (c x a : M.obj) : Prop := ∀ y, M.mem y a ↔ M.mem y c ∧ E0 M x y
+
+def Quotient (c q : M.obj) : Prop :=
+  ∀ a, M.mem a q ↔ ∃ x, M.mem x c ∧ Orbit M c x a
+
+def Baire (x : M.obj) : Prop := M.Map x M.omega M.omega
+
+def Word (d s : M.obj) : Prop := ∃ n, M.mem n M.omega ∧ M.Map s n d
+
+def Through (d n x y : M.obj) : Prop :=
+  ∀ i, M.mem i n → M.mem (M.app x i) d ∧ M.app x i = M.app y i
+
+/-- Turn 0 is I. Alternation is witnessed on n+1, so no standardness
+assumption on the model's natural numbers enters the definition. -/
+def Turn (n b : M.obj) : Prop :=
+  ∃ g, M.Map g (M.succ n) M.two ∧ M.app g M.empty = M.empty ∧
+    (∀ i, M.mem i n → M.app g i ≠ M.app g (M.succ i)) ∧ M.app g n = b
+
+def Positions (d b a : M.obj) : Prop :=
+  ∀ s, M.mem s a ↔ ∃ n, M.mem n M.omega ∧ Turn M n b ∧ M.Map s n d
+
+def Follows (d b f x : M.obj) : Prop :=
+  ∀ n, M.mem n M.omega → Turn M n b →
+    ∀ s, M.Map s n d → M.sub s x → M.app x n = M.app f s
+
+def Wins (d b : M.obj) (P : M.obj → Prop) : Prop :=
+  ∃ a f, Positions M d b a ∧ M.Map f a d ∧
+    ∀ x, M.Map x M.omega d → Follows M d b f x → P x
+
+def Determined (d : M.obj) (P : M.obj → Prop) : Prop :=
+  Wins M d M.empty P ∨ Wins M d M.one (fun x => ¬ P x)
+
+/-- Gale–Stewart on ω, with a play coded by its two columns. A strategy is
+its response graph on full opponent streams. I's output through move n
+depends on the first n opponent moves. II can also see the move at n. -/
+def Space (B : M.obj) : Prop := ∀ x, M.mem x B ↔ Baire M x
+
+def Causal (B f : M.obj) (first : Bool) : Prop :=
+  ∀ n, M.mem n M.omega → ∀ x y, M.mem x B → M.mem y B →
+    (∀ i, M.mem i (if first then n else M.succ n) → M.app x i = M.app y i) →
+      M.app (M.app f x) n = M.app (M.app f y) n
+
+def AD : Prop := ∀ B, Space M B → ∀ a, Square M a B →
+  (∃ f, M.Map f B B ∧ Causal M B f true ∧ ∀ y, M.mem y B → M.atPair a (M.app f y) y) ∨
+  (∃ g, M.Map g B B ∧ Causal M B g false ∧ ∀ x, M.mem x B → ¬ M.atPair a x (M.app g x))
+
+def DCR : Prop := ∀ a r, (∀ x, M.mem x a → Baire M x) → Square M r a →
+  (∀ x, M.mem x a → ∃ y, M.mem y a ∧ M.atPair r x y) →
+  ∀ x, M.mem x a → ∃ f, M.Map f M.omega a ∧ M.app f M.empty = x ∧
+    ∀ n, M.mem n M.omega → M.atPair r (M.app f n) (M.app f (M.succ n))
+
+def IsTheta (c θ : M.obj) : Prop :=
+  M.Ordinal θ ∧ θ ≠ M.empty ∧
+  (¬ ∃ f, M.Map f c θ ∧ M.Onto f c θ) ∧
+  ∀ d, M.mem d θ → d ≠ M.empty → ∃ f, M.Map f c d ∧ M.Onto f c d
+
+def ContinuousReadout (d f : M.obj) : Prop :=
+  ∀ x, M.Map x M.omega d → ∀ n, M.mem n M.omega →
+    ∃ k, M.mem k M.omega ∧ ∀ y, M.Map y M.omega d → Through M d k x y →
+      Through M M.omega n (M.app f x) (M.app f y)
+
+def OrdinalAD : Prop :=
+  ∃ c θ, Cantor M c ∧ IsTheta M c θ ∧
+    ∀ d, M.mem d θ → ∀ p, (∀ x, M.mem x p ↔ M.Map x M.omega d) →
+      ∀ f, GraphOn M f p → (∀ x, M.mem x p → Baire M (M.app f x)) →
+        ContinuousReadout M d f → ∀ a, (∀ y, M.mem y a → Baire M y) →
+          Determined M d (fun x => M.mem (M.app f x) a)
+
+def Child (d s t : M.obj) : Prop :=
+  M.sub s t ∧ ∃ n, M.mem n M.omega ∧ M.Map s n d ∧ M.Map t (M.succ n) d
+
+/-- Internal well-founded tree on an ordinal. Leaf labels are basic open
+cylinders. Unary nodes in neg are complements. Other nodes are unions
+over their immediate successors, with the empty union allowed. -/
+def SyntaxTree (d tree leaf labels neg : M.obj) : Prop :=
+  M.Ordinal d ∧ M.mem M.empty tree ∧
+  (∀ t, M.mem t tree → Word M d t) ∧
+  (∀ t, M.mem t tree → ∀ s, Word M d s → M.sub s t → M.mem s tree) ∧
+  (∀ a, M.sub a tree → a ≠ M.empty →
+    ∃ s, M.mem s a ∧ ∀ t, M.mem t a → ¬ Child M d s t) ∧
+  M.sub leaf tree ∧ M.sub neg tree ∧ GraphOn M labels leaf ∧
+  (∀ s, M.mem s leaf → Word M M.omega (M.app labels s) ∧
+    ∀ t, M.mem t tree → ¬ Child M d s t) ∧
+  ∀ s, M.mem s neg → ¬ M.mem s leaf ∧ ∃ t, M.mem t tree ∧ Child M d s t ∧
+    ∀ u, M.mem u tree → Child M d s u → u = t
+
+def Evaluation (d tree leaf labels neg x v : M.obj) : Prop :=
+  M.sub v tree ∧ ∀ s, M.mem s tree → (M.mem s v ↔
+    (M.mem s leaf ∧ M.sub (M.app labels s) x) ∨
+    (M.mem s neg ∧ ∃ t, M.mem t tree ∧ Child M d s t ∧ ¬ M.mem t v) ∨
+    (¬ M.mem s leaf ∧ ¬ M.mem s neg ∧ ∃ t, M.mem t tree ∧ Child M d s t ∧ M.mem t v))
+
+def InfinityBorel (a : M.obj) : Prop :=
+  ∃ d tree leaf labels neg, SyntaxTree M d tree leaf labels neg ∧
+    ∀ x, Baire M x → ∃ v, Evaluation M d tree leaf labels neg x v ∧
+      (M.mem M.empty v ↔ M.mem x a)
+
+structure ADPlus : Prop where
+  ad : AD M
+  dc : DCR M
+  ordinal : OrdinalAD M
+  borel : ∀ a, (∀ x, M.mem x a → Baire M x) → InfinityBorel M a
+
+/-- The claim to prove. The model is required to supply the sets.
+No map into the reals or uniform countable enumeration occurs. -/
+def QHC : Prop := ∃ c q w, Cantor M c ∧ Quotient M c q ∧ IsW M w ∧
+  SubHC M w ∧ ¬ M.AtMost q w ∧ Simultaneous M w ∧ M.AtMost w w ∧
+  ∀ s, SubHC M s →
+    ((¬ M.AtMost q s) ↔ Simultaneous M s) ∧ (Simultaneous M s ↔ M.AtMost s w)
+
+end IU611
+
+end
+section
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 1200000
+
+open IU16410
+
+universe u
+namespace IU621.Native
+open IU622
+variable {M : Sets.{u}} {mode : IU622.Mode}
+
+private theorem pureZF (z : IU611.ZF M) : IU622.ZF M :=
+  { ext := z.ext
+    empty := z.empty_spec
+    pair := z.pair_spec
+    union := z.union_spec
+    power := z.power_spec
+    infinity := z.infinity
+    foundation := z.foundation
+    separation := z.separation
+    replacement := z.replacement
+    application := z.application }
+
+/-- Actual untagged quotient family. The same class appearing in many rows
+is one element of S. -/
+def Untagged (L : IU622.Data M mode) (S : M.obj) : Prop :=
+  ∀ a, M.mem a S ↔ ∃ i x, M.mem i L.κ ∧ M.mem x L.C ∧
+    IU622.ClassOf M L.E L.C i x a
+
+theorem untagged_from_D (Z : IU622.ZF M) (L : IU622.Data M mode) :
+    ∃ S, Untagged L S := by
+  let s : Nat → M.obj := fun _ => L.D
+  let e : Env M M.obj := ⟨fun a => push a s⟩
+  have d : D e (fun a => ∃ i, M.atPair L.D i a) := by
+    apply D.ex
+    exact V.atPair Z ⟨2,fun _ => rfl⟩ (last e) ⟨1,fun _ => rfl⟩
+  obtain ⟨S,hS⟩ := separate Z s (M.sUnion (M.sUnion L.D)) _ d
+  refine ⟨S,fun a => ⟨?_,?_⟩⟩
+  · intro ha
+    obtain ⟨_,i,hi⟩ := (hS a).mp ha
+    obtain ⟨j,x,b,hj,hx,hb,eq⟩ := (L.tagged _).mp hi
+    obtain ⟨rfl,rfl⟩ := ord_inj Z eq
+    exact ⟨i,x,hj,hx,hb⟩
+  · rintro ⟨i,x,hi,hx,hclass⟩
+    have entry : M.mem (M.ordered i a) L.D := (L.tagged _).mpr ⟨i,x,a,hi,hx,hclass,rfl⟩
+    have pair : M.mem (M.pair i a) (M.ordered i a) := (Z.pair _ _ _).mpr (.inr rfl)
+    have mempair : M.mem a (M.pair i a) := (Z.pair _ _ _).mpr (.inr rfl)
+    apply (hS a).mpr
+    exact ⟨(Z.union _ _).mpr ⟨_,(Z.union _ _).mpr ⟨_,entry,pair⟩,mempair⟩,i,entry⟩
+
+private theorem class_members (Z : IU622.ZF M) (L : IU622.Data M mode)
+    {S a : M.obj} (hS : Untagged L S) (ha : M.mem a S) :
+    M.sub a L.C ∧ ∃ x, M.mem x a := by
+  obtain ⟨i,x,hi,hx,e,he,h⟩ := (hS _).mp ha
+  have eq := (value Z L.relations he).2
+  exact ⟨fun y hy => ((h y).mp hy).1,
+    ⟨x,(h x).mpr ⟨hx,eq.symm ▸ (L.equivalences i hi).1 x hx⟩⟩⟩
+
+def LeastMember (M : Sets.{u}) (f a y : M.obj) : Prop :=
+  M.mem y a ∧ ∃ W, M.atPair f a W ∧ ∀ x, M.mem x a → ¬ M.atPair W x y
+
+private theorem least_member_def (Z : IU622.ZF M) {A : Type u} {e : Env M A}
+    {f a y : A → M.obj} (hf : V e f) (ha : V e a) (hy : V e y) :
+    D e (fun q => LeastMember M (f q) (a q) (y q)) := by
+  unfold LeastMember
+  apply D.and (hy.mem ha)
+  apply D.ex
+  apply D.and (V.atPair Z hf.up ha.up (last e))
+  apply D.all
+  exact ((last e.up).mem ha.up.up).imp
+    (V.atPair Z (last e).up (last e.up) hy.up.up).neg
+
+private theorem graph_eval (Z : IU622.ZF M) {f S a W : M.obj}
+    (g : IU611.GraphOn M f S) (h : M.atPair f a W) : W = M.app f a := by
+  obtain ⟨_,_,eq⟩ := g.1 _ h
+  obtain ⟨rfl,e⟩ := ord_inj Z eq
+  exact e
+
+/-- The least-member choice is an actual graph on the untagged domain
+of the original row classes; no tag, enumeration, or well-order of S is
+used. -/
+theorem selector_from_class_orders [z : IU611.ZF M] (L : IU622.Data M mode)
+    {S : M.obj} (hS : Untagged L S) (orders : IU611.Simultaneous M S) :
+    ∃ s, M.Map s S L.C ∧ ∀ a, M.mem a S → M.mem (M.app s a) a := by
+  let Z := pureZF z
+  obtain ⟨f,hf,words⟩ := orders
+  let s := push f (fun _ => S)
+  let e : Env M (M.obj × M.obj × M.obj) :=
+    ⟨fun v => push v.2.2 (push v.2.1 (push v.1 s))⟩
+  let p := fun a y => M.mem a S ∧ LeastMember M f a y
+  have dd : D e (fun v => p v.2.1 v.2.2) := by
+    exact (V.mem ⟨1,fun _ => rfl⟩ ⟨4,fun _ => rfl⟩).and
+      (least_member_def Z ⟨3,fun _ => rfl⟩ ⟨1,fun _ => rfl⟩ ⟨0,fun _ => rfl⟩)
+  have bound (a y : M.obj) (h : p a y) : M.mem a S ∧ M.mem y L.C :=
+    ⟨h.1,(class_members Z L hS h.1).1 _ h.2.1⟩
+  obtain ⟨g,mg,ev⟩ := graph_of Z S L.C s p dd bound (by
+    intro a ha
+    obtain ⟨T,t,W⟩ := words a ha
+    obtain ⟨_,x,hx⟩ := class_members Z L hS ha
+    have sub : M.sub a T := t.2.1 _ t.1
+    have ne : a ≠ M.empty := fun eq => z.empty_spec x (eq ▸ hx)
+    obtain ⟨y,hy,least⟩ := W.2.2.2.2 a sub ne
+    refine ⟨y,⟨ha,hy,_,hf.2 a ha,least⟩,?_⟩
+    rintro u ⟨_,hu,V,edge,low⟩
+    have eq := graph_eval Z hf edge
+    subst V
+    rcases W.2.2.2.1 u y (sub _ hu) (sub _ hy) with e|uy|yu
+    · exact e
+    · exact (least u hu uy).elim
+    · exact (low y hy yu).elim)
+  exact ⟨g,mg,fun a ha => (ev a ha).2.1⟩
+
+/-- The output is exactly the formula in Recipient.GraphSelector. -/
+theorem graph_selector_from_original_orders [z : IU611.ZF M] (L : IU622.Data M mode)
+    {S : M.obj} (hS : Untagged L S) (orders : IU611.Simultaneous M S) :
+    ∃ S' s, (∀ a, M.mem a S' ↔ ∃ i x, M.mem i L.κ ∧ M.mem x L.C ∧
+      IU622.ClassOf M L.E L.C i x a) ∧ M.Map s S' L.C ∧
+      ∀ a, M.mem a S' → M.mem (M.app s a) a := by
+  obtain ⟨s,hm,hmem⟩ := selector_from_class_orders L hS orders
+  exact ⟨S,s,hS,hm,hmem⟩
+
+#print axioms untagged_from_D
+#print axioms selector_from_class_orders
+#print axioms graph_selector_from_original_orders
+#check graph_selector_from_original_orders
+
+end IU621.Native
+
+end
+section
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+
+open IU16410 IU823FO IU622F
+
+universe u
+namespace IU621.Native
+
+/-- The three restrictions have tag-preserving maps to one and the same
+internally constructed product. Keep each graph, not just its cardinality. -/
+def CommonProduct (M : Model.{u}) (κ C D₀ Dₚ Dₖ : M.obj) : Prop :=
+  ∃ U f₀ fₚ fₖ,
+    (∀ z, M.mem z U ↔ ∃ i x, M.mem i κ ∧ M.mem x C ∧ z = M.ordered i x) ∧
+    TagMap M f₀ D₀ U ∧ TagMap M fₚ Dₚ U ∧ TagMap M fₖ Dₖ U
+
+theorem common_product {M : Model.{u}} {κ C D₀ Dₚ Dₖ : M.obj}
+    (d₀ : ToProduct M κ C D₀) (dₚ : ToProduct M κ C Dₚ) (dₖ : ToProduct M κ C Dₖ) :
+    CommonProduct M κ C D₀ Dₚ Dₖ := by
+  obtain ⟨U,f₀,hu,hf₀⟩ := d₀
+  obtain ⟨V,fₚ,hv,hfₚ⟩ := dₚ
+  obtain ⟨W,fₖ,hw,hfₖ⟩ := dₖ
+  have ev : V = U := M.ext V U (fun x => (hv x).trans (hu x).symm)
+  have ew : W = U := M.ext W U (fun x => (hw x).trans (hu x).symm)
+  subst V W
+  exact ⟨U,f₀,fₚ,fₖ,hu,hf₀,hfₚ,hfₖ⟩
+
+/-- In addition to both tagged restrictions, preserve the concrete
+transport between them. The tag-preserving cancellation is the
+already checked §6.2.2 module, not a new Cantor–Bernstein proof. -/
+theorem transports_of_common_product {M : Model.{u}} {mode : IU622.Mode}
+    (L : IU622.Data (native M) mode) {P K A B : M.obj}
+    (hp : IU622.Restriction (native M) L.E L.C L.κ P A)
+    (hk : IU622.Restriction (native M) L.E L.C L.κ K B)
+    (same : CommonProduct M L.κ L.C L.D A B) :
+    ∃ ap bk pk kp, TagMap M ap A L.D ∧ TagMap M bk B L.D ∧ TagMap M pk A B ∧ TagMap M kp B A := by
+  obtain ⟨_,_,_,_,_,f₀,fₚ,fₖ⟩ := same
+  have paired {R S : M.obj} (h : IU622.Restriction (native M) L.E L.C L.κ R S) :
+      ∀ z, M.mem z S → ∃ i x, z = M.ordered i x := by
+    intro z hz
+    obtain ⟨i,_,a,_,_,_,e⟩ := (h z).mp hz
+    exact ⟨i,a,e⟩
+  obtain ⟨ap,ap'⟩ := cancel_graphs fₚ f₀ (paired L.tagged)
+  obtain ⟨bk,bk'⟩ := cancel_graphs fₖ f₀ (paired L.tagged)
+  obtain ⟨pk,pk'⟩ := cancel_graphs fₚ fₖ (paired hk)
+  obtain ⟨kp,kp'⟩ := cancel_graphs fₖ fₚ (paired hp)
+  exact ⟨ap,bk,pk,kp,ap',bk',pk',kp'⟩
+
+/-- Same-model join for the two perfect restrictions. To execute it,
+apply the original Recipient.toProduct to three actual restrictions
+using one proved class selector; the output records the common-product graphs and four transports. -/
+theorem product_and_restriction_transport {M : Model.{u}} {mode : IU622.Mode}
+    (L : IU622.Data (native M) mode) {P K A B : M.obj}
+    (hp : IU622.Restriction (native M) L.E L.C L.κ P A)
+    (hk : IU622.Restriction (native M) L.E L.C L.κ K B)
+    (d₀ : ToProduct M L.κ L.C L.D) (dₚ : ToProduct M L.κ L.C A)
+    (dₖ : ToProduct M L.κ L.C B) :
+    CommonProduct M L.κ L.C L.D A B ∧
+      ∃ ap bk pk kp, TagMap M ap A L.D ∧ TagMap M bk B L.D ∧ TagMap M pk A B ∧ TagMap M kp B A := by
+  have common := common_product d₀ dₚ dₖ
+  exact ⟨common,transports_of_common_product L hp hk common⟩
+
+#print axioms common_product
+#print axioms transports_of_common_product
+#print axioms product_and_restriction_transport
+#check product_and_restriction_transport
+
+end IU621.Native
+
+end
+section
+open IU16410
+namespace IU621.Recipient
+universe u
+variable {M : Sets.{u}} {mode : IU622.Mode}
+
+def GraphSelector (L : IU622.Data M mode) : Prop :=
+  ∃ S s, (∀ a, M.mem a S ↔ ∃ i x, M.mem i L.κ ∧ M.mem x L.C ∧
+    IU622.ClassOf M L.E L.C i x a) ∧ M.Map s S L.C ∧
+      ∀ a, M.mem a S → M.mem (M.app s a) a
+
+example [z : IU611.ZF M] (L : IU622.Data M mode) {S : M.obj}
+    (hS : IU621.Native.Untagged L S) (orders : IU611.Simultaneous M S) :
+    GraphSelector L :=
+  IU621.Native.graph_selector_from_original_orders L hS orders
+
+end IU621.Recipient
+end
+
+open Lean Lean.Elab.Command in
+run_cmd do
+  let env ← getEnv
+  let opts ← getOptions
+  let names := [`IU621.Native.untagged_from_D, `IU621.Native.selector_from_class_orders,
+    `IU621.Native.graph_selector_from_original_orders, `IU621.Native.common_product,
+    `IU621.Native.transports_of_common_product, `IU621.Native.product_and_restriction_transport]
+  for n in names do
+    let some (.thmInfo v) := env.find? n
+      | throwError "named audit expected a theorem: {n}"
+    if v.value.hasSorry || v.type.hasSorry then
+      throwError "named audit found sorry in {n}"
+    let replay := { v with name := n ++ `kernelReplay }
+    match env.toKernelEnv.addDecl opts (.thmDecl replay) with
+    | .error _ => throwError "named kernel rejected proof term: {n}"
+    | .ok _ => logInfo m!"named kernel proof-term check PASS: {n}"
