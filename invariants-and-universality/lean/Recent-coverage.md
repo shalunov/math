@@ -498,3 +498,9 @@ These modules are published separately from the complete numbered results. They 
 | §8.2.1 | [IUPrintedLocalSelectionBorelGames821](verified/components/IUPrintedLocalSelectionBorelGames821.lean) | Closed compatible-play graph, analytic projection and positive Borel selection without a blanket tape-determinacy premise. |
 | §13.B.1 | [IU13BTwoWadgeFinish](verified/components/IU13BTwoWadgeFinish.lean) | Same-stage Borel conclusion from two supplied winning strategies and the stated nonreduction conditions. |
 | §A.1.1 | [IUGHClosedDominationA11](verified/components/IUGHClosedDominationA11.lean) | Borel eventual-domination sections for closed families and restriction of the profile coloring. |
+| §8.4.1 | [IUPrintedMeasuredTestCapacity841](verified/components/IUPrintedMeasuredTestCapacity841.lean) | Localized common measured capacity; no claim about all printed extrema. |
+| §13.B.2 | [IU13BBoundedRealBank](verified/components/IU13BBoundedRealBank.lean) | Bounded initial-stage representation for the supplied regular-open name. |
+| §17.10.1 | [LocallyCompactLower](verified/components/LocallyCompactLower.lean) | Separable locally compact lower bound, via a wreath product alternative to the printed proof; no upper bound. |
+| §15.12.1 | [IU15121CanonicalCategoricity](verified/components/IU15121CanonicalCategoricity.lean) | Countable categoricity and nontrivial countably infinite existence for the two original canonical theories; not the host minima assembly. |
+| §A.1.1 | [IUGHForestBandsA11](verified/components/IUGHForestBandsA11.lean) | Printed ambient diameter bound for monochromatic forest components; explicitly corrected whole-ball variants. |
+| §A.1.1 | [IUGHForestBandsA11Countable](verified/components/IUGHForestBandsA11Countable.lean) | Countable standard Borel specialization of the forest bands. |
