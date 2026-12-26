@@ -558,6 +558,7 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | A.1.1 | [IUAppendixA11](preserved-codex/a11/src/IUAppendixA11.lean), [verification](preserved-codex/a11/README.md) | Full Σ¹₂-completeness, fixed degree-three hyperfinite-forest hardness, and reductions using induced copies of an arbitrary fixed locally finite hyperfinite forest of infinite Borel asymptotic dimension |
 | 9.2.2 | [IU922](preserved-codex/922/src/IU922.lean), [verification](preserved-codex/922/README.md) | One fixed nonsmooth lightface Δ¹₁ equivalence and recursively closed invariant nonsmooth set, with an invariant effective selector constant there for each of the three printed alternatives |
 | 6.3.3 | [Rectangles](preserved-codex/633/src/IU633Rectangles.lean), [full interval arm](preserved-codex/633/check/Crosswalk.lean) | Internal arbitrary-model AD proof of countably many full rectangles, a single rectangle at uncountable cofinality, and a common full section in every occupied bounded interval |
+| 8.11.2 | [IU8112ContentOfDegree](preserved-codex/8112/src/IU8112ContentOfDegree.lean), [verification](preserved-codex/8112/README.md) | Exact content dichotomy for every degree at every oracle above the zero jump; in the positive case ordinary random representatives exist and all of them are relative Schnorr random |
 
 ## Checked proof components (not complete numbered results)
 
