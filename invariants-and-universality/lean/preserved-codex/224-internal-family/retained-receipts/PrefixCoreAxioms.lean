@@ -1,0 +1,17 @@
+import PrefixCore
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.Tape
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.Rows
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.splice
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.front
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.back
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.splice_measurable
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.fiber
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.measurable_fiber
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.tail
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.tail_map
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.mass
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.Good
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.measurable_mass
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.measurable_good
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.root_good
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.path_mem

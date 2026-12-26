@@ -1,0 +1,317 @@
+@IU323.fiberSizes : ∀ {M : IU823FO.Model} {T : Type} {G : CE.System T} {e Y : M.obj} {arity : T → ℕ}
+  {ordered : T → Bool} {maps : T → M.obj},
+  IU323.Canonized M G e arity ordered maps Y →
+    ∀ (t : T) (y : M.obj),
+      IU323.Alternatives M (IU323.fiber M (ordered t) (arity t) e (maps t) y) ∧
+        IU323.Alternatives M (IU323.copyFiber M (ordered t) (arity t) e (maps t) y)
+@IU323.Nominal.nominalBinding : ∀ {T : Type} {Y : Type u_1} {arity : T → ℕ} {maps : CE.Family arity Y} [Countable T],
+  CE.ColorCopy →
+    CE.BorelMixed maps →
+      ∃ e,
+        CE.IsCopy e ∧
+          ∃ G,
+            CE.Classifies G maps e ∧
+              ∀ (t u : T) (y : Y),
+                ∀ s ∈ IU323.Nominal.level maps e t y,
+                  ∀ (r : Fin (arity u) → CE.Small),
+                    r ∈ IU323.Nominal.level maps e u y ↔
+                      Function.Injective r ∧
+                        ∃ σ,
+                          G.allow σ ∧
+                            ∀ (v : (G.M (CE.tagged t fun i => ↑(s i))).Q),
+                              IU323.Nominal.measure G (CE.input t s) v = IU323.Nominal.measure G (CE.input u r) (σ.e v)
+structure IU323.Canonized.{u} {T : Type} (M : IU823FO.Model) (G : CE.System T) (e : M.obj) (arity : T → ℕ)
+  (ordered : T → Bool) (maps : T → M.obj) (Y : M.obj) : Prop
+number of parameters: 8
+fields:
+  IU323.Canonized.pos : ∀ (t : T), 0 < arity t
+  IU323.Canonized.copyGraph : IU323.GraphOn M (IU323.Xhat M) (IU823FO.read M e) e
+  IU323.Canonized.copyInto : IU323.Into M (IU323.Xhat M) (IU323.X M) (IU823FO.read M e)
+  IU323.Canonized.preserves : ∀ (t : T) (k : ℕ) (s : Fin k → M.obj),
+      (∀ (i : Fin k), IU323.Small M (s i)) → IU323.shape M t (IU823FO.read M e ∘ s) = IU323.shape M t s
+  IU323.Canonized.mapGraph : ∀ (t : T),
+      IU323.GraphOn M (IU323.tuples M (ordered t) (arity t) (IU323.X M)) (IU823FO.read M (maps t)) (maps t)
+  IU323.Canonized.target : ∀ (t : T) (z : M.obj),
+      M.mem z (IU323.tuples M (ordered t) (arity t) (IU323.X M)) → M.mem (IU823FO.read M (maps t) z) Y
+  IU323.Canonized.classifies : ∀ (t u : T) (s : Fin (arity t) → M.obj) (r : Fin (arity u) → M.obj),
+      IU323.Point M s →
+        IU323.Point M r →
+          (IU323.ans M (ordered t) e (maps t) s = IU323.ans M (ordered u) e (maps u) r ↔ IU323.matchReal M G t u s r)
+constructor:
+  IU323.Canonized.mk.{u} {T : Type} {M : IU823FO.Model} {G : CE.System T} {e : M.obj} {arity : T → ℕ}
+    {ordered : T → Bool} {maps : T → M.obj} {Y : M.obj} (pos : ∀ (t : T), 0 < arity t)
+    (copyGraph : IU323.GraphOn M (IU323.Xhat M) (IU823FO.read M e) e)
+    (copyInto : IU323.Into M (IU323.Xhat M) (IU323.X M) (IU823FO.read M e))
+    (preserves :
+      ∀ (t : T) (k : ℕ) (s : Fin k → M.obj),
+        (∀ (i : Fin k), IU323.Small M (s i)) → IU323.shape M t (IU823FO.read M e ∘ s) = IU323.shape M t s)
+    (mapGraph :
+      ∀ (t : T), IU323.GraphOn M (IU323.tuples M (ordered t) (arity t) (IU323.X M)) (IU823FO.read M (maps t)) (maps t))
+    (target :
+      ∀ (t : T) (z : M.obj),
+        M.mem z (IU323.tuples M (ordered t) (arity t) (IU323.X M)) → M.mem (IU823FO.read M (maps t) z) Y)
+    (classifies :
+      ∀ (t u : T) (s : Fin (arity t) → M.obj) (r : Fin (arity u) → M.obj),
+        IU323.Point M s →
+          IU323.Point M r →
+            (IU323.ans M (ordered t) e (maps t) s = IU323.ans M (ordered u) e (maps u) r ↔
+              IU323.matchReal M G t u s r)) :
+    IU323.Canonized M G e arity ordered maps Y
+def IU323.Alternatives.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M a =>
+  (IU323.FiniteIn M a ∨ IU323.Size M a (IU323.C M) ∨ IU323.Size M a (IU323.X M)) ∧
+    ¬(IU323.Count M a ∧ ¬IU323.FiniteIn M a)
+def IU323.Size.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M a b =>
+  ∃ s,
+    IU323.GraphOn M a (IU823FO.read M s) s ∧
+      IU323.Into M a b (IU823FO.read M s) ∧ ∀ (y : M.obj), M.mem y b → ∃ x, M.mem x a ∧ IU823FO.read M s x = y
+def IU323.FiniteIn.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M a => ∃ n s, ∀ (x : M.obj), M.mem x a → ∃ i < n, IU823FO.read M s i.v = x
+def IU323.matchReal.{u} : {n : ℕ} →
+  {T : Type} → (M : IU823FO.Model) → CE.System T → {m : ℕ} → T → T → (Fin n → M.obj) → (Fin m → M.obj) → Prop :=
+fun {n} {T} M G {m} t u s r =>
+  ∃ σ,
+    G.allow σ ∧
+      ∀ (x : IU823FO.Real M),
+        (G.M (IU323.shape M u r)).q (IU323.col M u r x.v) = σ.e ((G.M (IU323.shape M t s)).q (IU323.col M t s x.v))
+'IU323.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.cut_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.GraphOn' does not depend on any axioms
+'IU323.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.GraphOn.rd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Into' does not depend on any axioms
+'IU323.Emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Emb.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.FiniteIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.C' does not depend on any axioms
+'IU323.Small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.memX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Count.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.countPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.un' does not depend on any axioms
+'IU323.memUn' depends on axioms: [propext]
+'IU323.Count.un' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.noStream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.infiniteOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.First' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vjump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.realExt' does not depend on any axioms
+'IU323.numC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.zip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vzip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.zipC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.zipL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.zipR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.zip_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.uncountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Count.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.pushSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vpush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.memPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.pushed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.push_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.pushLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.countΩ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vpad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Small.un' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.padX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.pad_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vpattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.patternC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.pattern_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.memRect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.rectSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.pairSm' does not depend on any axioms
+'IU323.pairSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vtests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.testSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.dfits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vtraces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.memTraces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.traceSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.consTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.sign_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.stepTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.testHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.replicateTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.sameUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Rows' does not depend on any axioms
+'IU323.trace_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.unorderedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fixedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Few.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fewOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fewOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Few.or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Few.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Few.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.bernstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.continuumX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.concludeC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.concludeX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.allList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.allMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.dAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fewUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.gather' does not depend on any axioms
+'IU323.ran' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.memRan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vran' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fewRan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.inSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.smSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.idx' does not depend on any axioms
+'IU323.idxInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.tag' does not depend on any axioms
+'IU323.tagInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.elem' does not depend on any axioms
+'IU323.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fewPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.readPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.packEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.readTags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vtags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.tagsPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.tagsSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.tagsInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.upperX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.upperC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.column' does not depend on any axioms
+'IU323.support_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.shape' does not depend on any axioms
+'IU323.col' does not depend on any axioms
+'IU323.shapeEq' depends on axioms: [propext, Quot.sound]
+'IU323.Relation' depends on axioms: [Quot.sound]
+'IU323.replaceCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.column_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.small_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Reserve' does not depend on any axioms
+'IU323.cross_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.change_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.change_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.reserve_sub' does not depend on any axioms
+'IU323.change_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.zeroCol' does not depend on any axioms
+'IU323.Collapse' depends on axioms: [Quot.sound]
+'IU323.bottomLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.memCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.cellSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vsel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.memSel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.switchLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.botIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Ambig' depends on axioms: [Quot.sound]
+'IU323.exc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.excMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.excFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.sameOff' does not depend on any axioms
+'IU323.fewOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Mark' depends on axioms: [Quot.sound]
+'IU323.marked' depends on axioms: [Quot.sound]
+'IU323.markExists' depends on axioms: [Quot.sound]
+'IU323.sameValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.markFew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.levelSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Xhat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.memHat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.unpack_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Allowed' does not depend on any axioms
+'IU323.dAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.container' does not depend on any axioms
+'IU323.inContainer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.memTuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.ans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fiberLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.mapPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vlift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.lift_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.copyFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.pointImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.copyFiber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.imageSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.matchReal' depends on axioms: [Quot.sound]
+'IU323.offC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.realCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Canonized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fiberSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Nominal.level' does not depend on any axioms
+'IU323.Nominal.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Nominal.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Nominal.measure_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Nominal.matchTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Nominal.levelTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Nominal.nominalBinding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU323.fiber_sizes_3_2_3 : ∀ {M : IU823FO.Model} {T : Type} {G : CE.System T} {e Y : M.obj} {arity : T → ℕ}
+  {ordered : T → Bool} {maps : T → M.obj},
+  IU323.Canonized M G e arity ordered maps Y →
+    ∀ (t : T) (y : M.obj),
+      IU323.Printed M (IU323.fiber M (ordered t) (arity t) e (maps t) y) ∧
+        IU323.Printed M (IU323.copyFiber M (ordered t) (arity t) e (maps t) y)
+def IU323.Printed.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M a =>
+  ((∃ m, IU323.Size M a m.v) ∨ IU323.Size M a (IU323.C M) ∨ IU323.Size M a (IU323.X M)) ∧ ¬IU323.Size M a M.omega
+IU323.printedFormula : ∀ (M : IU823FO.Model),
+  ∃ φ s, ∀ (a : M.obj), IU16410.Formula.holds M.mem (IU16410.push a s) φ ↔ IU323.Printed M a
+@IU323.levelGraphs : ∀ {M : IU823FO.Model} (Y e map : M.obj) (n : ℕ) (o : Bool),
+  (∃ s, IU323.GraphOn M Y (IU323.fiber M o n e map) s) ∧ ∃ s, IU323.GraphOn M Y (IU323.copyFiber M o n e map) s
+'IU323.vSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.sizeOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.appendSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.ordinalSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.noOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.Printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.toPrinted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.dPrinted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.printedFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.vCopyFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.fiber_sizes_3_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU323.levelGraphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

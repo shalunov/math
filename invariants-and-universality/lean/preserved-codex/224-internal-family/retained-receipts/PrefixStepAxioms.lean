@@ -1,0 +1,10 @@
+import PrefixStep
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.cons
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.cons_measurable
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.split
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.splice_cons
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.split_tail
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.next_mass
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.measurable_next_mass
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.tonelli
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.good_next

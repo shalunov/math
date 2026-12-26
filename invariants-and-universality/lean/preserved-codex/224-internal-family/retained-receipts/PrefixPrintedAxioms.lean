@@ -1,0 +1,15 @@
+import PrefixPrinted
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.bits
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.degrees
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.degree
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.degree_eq
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.fair
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.interleave
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.interleave_measurable
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.laws
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.laws_prob
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.representative_product
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.project
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.Receiver
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.receive
+#print axioms InvariantsUniversality.LeastSupports.GoodPrefix.printed

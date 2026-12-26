@@ -1,0 +1,19 @@
+import Law224
+#print axioms IU224.sample
+#print axioms IU224.pull
+#print axioms IU224.dist
+#print axioms IU224.slice
+#print axioms IU224.large
+#print axioms IU224.tensor
+#print axioms IU224.push
+#print axioms IU224.Exact
+#print axioms IU224.pullV
+#print axioms IU224.pull_read
+#print axioms IU224.sliceV
+#print axioms IU224.slice_mem
+#print axioms IU224.large_mem
+#print axioms IU224.tensor_mem
+#print axioms IU224.push_mem
+#print axioms IU224.dist_mem
+#print axioms IU224.product_read
+#print axioms IU224.all_events
