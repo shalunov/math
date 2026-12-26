@@ -1,0 +1,3 @@
+# Actual keyed marking tests on one ordinary bank
+
+`IU311MarkingCoordinates.finite_marked_tuple_crossing` checks two charts with any prescribed finite shared-slot identification, using the actual §2.1.1 conditioned lists and the shared-section zero–one input; the returned marks are restricted to the common slots. `IU311CrossBank.one_bank_all_cross_tests` installs the countable family of these exact marked crossing tests on one actual ordinal/omission/finite-capture bank. Existing NativeCross, CategoryDock and SameBankWitness are unchanged. This does not prove the raw least-support or internal AD clauses. Original strict, independently named stock replay and fresh receipts for both modules are under `receipts/`.
