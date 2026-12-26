@@ -1,0 +1,173 @@
+    (tail :
+      ∀ (n j : IU823FO.N M),
+        j < n →
+          ∀ (x y : M.obj),
+            M.mem x (IU641.FO.grid M) →
+              M.mem y (IU641.FO.grid M) →
+                (∀ (r : IU823FO.N M), r ≤ j → (IU641.FO.digit M x r n ↔ IU641.FO.digit M y r n)) →
+                  ∀ (d : IU823FO.N M),
+                    IU823FO.val M m n ≤ d →
+                      d < IU823FO.val M m (IU823FO.S n) →
+                        (IU641.FO.digit M (IU641.FO.center M P (IU823FO.S n) x) j d ↔
+                          IU641.FO.digit M (IU641.FO.center M P (IU823FO.S n) y) j d))
+    (record :
+      ∀ (n j : IU823FO.N M),
+        j ≤ n →
+          ∃ d,
+            IU823FO.val M m n ≤ d ∧
+              d < IU823FO.val M m (IU823FO.S n) ∧
+                ∀ (x : M.obj),
+                  M.mem x (IU641.FO.grid M) →
+                    (IU641.FO.digit M (IU641.FO.center M P (IU823FO.S n) x) j d ↔ IU641.FO.digit M x j n))
+    (secure :
+      ∀ (n k t : IU823FO.N M),
+        IU823FO.cp k t ≤ n →
+          ∀ (x y : M.obj),
+            M.mem x (IU641.FO.grid M) →
+              M.mem y (IU641.FO.grid M) →
+                ¬(IU641.FO.digit M x k n ↔ IU641.FO.digit M y k n) →
+                  ∀ (u v : M.obj),
+                    M.mem u (IU641.FO.grid M) →
+                      M.mem v (IU641.FO.grid M) →
+                        IU641.FO.Square M (IU641.FO.center M P (IU823FO.S n) x) u (IU823FO.val M m (IU823FO.S n)) →
+                          IU641.FO.Square M (IU641.FO.center M P (IU823FO.S n) y) v (IU823FO.val M m (IU823FO.S n)) →
+                            M.mem (M.ordered u (IU641.FO.splice M u v k)) (IU641.FO.chartOpen M R k t)) :
+    IU641.FO.Batches M R P m
+def IU641.FO.Triangle.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M U F =>
+  IU641.FO.GraphOn M F (IU641.FO.grid M) (IU641.FO.grid M) ∧
+    ∀ (x y : M.obj),
+      M.mem x (IU641.FO.grid M) →
+        M.mem y (IU641.FO.grid M) →
+          (IU641.FO.E3 M (IU823FO.read M F x) (IU823FO.read M F y) ↔ IU641.FO.E3 M x y) ∧
+            (∀ (j : IU823FO.N M),
+                (∀ (r : IU823FO.N M), r ≤ j → IU641.FO.E0 M (IU823FO.read M x r.v) (IU823FO.read M y r.v)) →
+                  IU641.FO.E0 M (IU823FO.read M (IU823FO.read M F x) j.v) (IU823FO.read M (IU823FO.read M F y) j.v)) ∧
+              ∀ (k : IU823FO.N M),
+                IU641.FO.Splits M x y k →
+                  IU641.FO.Pass M U k (IU823FO.read M F x)
+                    (IU641.FO.splice M (IU823FO.read M F x) (IU823FO.read M F y) k)
+def IU641.FO.MarkedReader.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (R : M.obj),
+    M.mem R (IU641.FO.grid M) →
+      (∀ (k : IU823FO.N M), IU641.FO.DenseCode M (IU641.FO.arr M R k)) → ∃ F, IU641.FO.Triangle M (IU641.FO.tests M R) F
+def IU641.FO.chartOpen.{u} : (M : IU823FO.Model) → M.obj → IU823FO.N M → IU823FO.N M → M.obj :=
+fun M R k n =>
+  IU823FO.pick M.empty fun U =>
+    ∀ (t : M.obj),
+      M.mem t U ↔ ∃ x, IU641.FO.BasicTest M R k n x ∧ t = M.ordered (IU641.FO.arm M k 0 x) (IU641.FO.arm M k 1 x)
+def IU641.FO.slot.{u} : {M : IU823FO.Model} → IU823FO.N M → IU823FO.N M → IU823FO.N M → IU823FO.N M :=
+fun {M} k t i => if t = 0 ∨ i < k then IU823FO.ev i else IU823FO.S (IU823FO.ev (IU823FO.cut i k))
+def IU641.FO.DenseCode.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M r => ∀ (n w : IU823FO.N M), ∃ t, IU823FO.Pre w t ∧ M.mem (IU823FO.cp n t).v r
+def IU641.FO.Through.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M r y =>
+  ∀ (n : IU823FO.N M),
+    ∃ t, M.mem (IU823FO.cp n t).v r ∧ ∀ (i : IU823FO.N M), i < IU823FO.lo t → (M.mem i.v y ↔ IU823FO.look t i ≠ 0)
+def IU641.FO.TailInvariant.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M U =>
+  ∀ (x y : M.obj),
+    M.mem x (IU641.FO.cantor M) → M.mem y (IU641.FO.cantor M) → IU641.FO.E0 M x y → (M.mem x U ↔ M.mem y U)
+def IU641.FO.AtLabel.{u} : (M : IU823FO.Model) → M.obj → IU823FO.N M → M.obj → M.obj → Prop :=
+fun M f k q x =>
+  IU641.FO.cls3 M (IU641.FO.arm M k 0 x) ≠ IU641.FO.cls3 M (IU641.FO.arm M k 1 x) ∧
+    IU823FO.read M f (IU641.FO.t2 M (IU641.FO.cls3 M (IU641.FO.arm M k 0 x)) (IU641.FO.cls3 M (IU641.FO.arm M k 1 x))) =
+      q
+def IU641.FO.BlockWord.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → Prop :=
+fun M X B L =>
+  (∀ (i : IU823FO.N M), i ≤ IU823FO.val M B i ∧ IU823FO.val M B i < IU823FO.val M B (IU823FO.S i)) ∧
+    (∀ (i : IU823FO.N M), IU641.FO.arr M L i ≠ IU641.FO.arr M L (IU823FO.S i)) ∧
+      (∀ (i : IU823FO.N M), ∃ r d, i ≤ r ∧ IU641.FO.Band M B i d ∧ IU641.FO.Stamp M X r d (IU641.FO.arr M L i)) ∧
+        ∀ (i r d : IU823FO.N M) (q : M.obj), IU641.FO.Band M B i d → IU641.FO.Stamp M X r d q → q = IU641.FO.arr M L i
+def IU641.FO.Encoded.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M T x =>
+  ∃ X B L,
+    IU641.FO.ListOf M X T ∧
+      IU641.FO.BlockWord M X B L ∧
+        ∀ (i : IU823FO.N M), IU641.FO.pulse M x i ↔ IU641.FO.arr M L i ≠ IU641.FO.arr M L (IU823FO.S (IU823FO.S i))
+def IU641.FO.Record.{u} : (M : IU823FO.Model) → M.obj → IU823FO.N M → IU823FO.N M → IU823FO.N M → Prop :=
+fun M X i r d =>
+  i < IU641.FO.threeN M ∧
+    ∀ (j : IU823FO.N M),
+      j < IU641.FO.threeN M →
+        j ≠ i →
+          (∀ (m : IU823FO.N M),
+              m < d → (IU641.FO.digit M (IU641.FO.arr M X i) r m ↔ IU641.FO.digit M (IU641.FO.arr M X j) r m)) ∧
+            ¬(IU641.FO.digit M (IU641.FO.arr M X i) r d ↔ IU641.FO.digit M (IU641.FO.arr M X j) r d)
+def IU641.FO.ListOf.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M X T =>
+  (∀ (i : IU823FO.N M), i < IU641.FO.threeN M → M.mem (IU641.FO.arr M X i) (IU641.FO.grid M)) ∧
+    (∀ (i j : IU823FO.N M),
+        i < IU641.FO.threeN M → j < IU641.FO.threeN M → IU641.FO.tag M X i = IU641.FO.tag M X j → i = j) ∧
+      ∀ (q : M.obj), M.mem q T ↔ ∃ i, i < IU641.FO.threeN M ∧ q = IU641.FO.tag M X i
+structure IU641.FO.Chart.{u} (M : IU823FO.Model) (F s A : M.obj) : Prop
+number of parameters: 4
+fields:
+  IU641.FO.Chart.graph : IU641.FO.GraphOn M F (IU641.FO.grid M) (IU641.FO.grid M)
+  IU641.FO.Chart.target : ∀ (x : M.obj), M.mem x (IU641.FO.grid M) → M.mem (IU641.FO.cls1 M (IU823FO.read M F x)) A
+  IU641.FO.Chart.cont : IU641.FO.ContinuousOnGrid M F
+  IU641.FO.Chart.inc : ∀ (i j : IU823FO.N M), i < j → IU823FO.val M s i < IU823FO.val M s j
+  IU641.FO.Chart.tail : ∀ (x y : M.obj),
+      M.mem x (IU641.FO.grid M) →
+        M.mem y (IU641.FO.grid M) →
+          ∀ (n : IU823FO.N M),
+            (∀ (r : IU823FO.N M), n < r → IU823FO.read M x r.v = IU823FO.read M y r.v) →
+              ∀ (r : IU823FO.N M),
+                IU823FO.val M s n < r →
+                  IU823FO.read M (IU823FO.read M F x) r.v = IU823FO.read M (IU823FO.read M F y) r.v
+  IU641.FO.Chart.keep : ∀ (x y : M.obj),
+      M.mem x (IU641.FO.grid M) →
+        M.mem y (IU641.FO.grid M) →
+          ∀ (n : IU823FO.N M),
+            (∀ (r : IU823FO.N M), r ≠ n → IU823FO.read M x r.v = IU823FO.read M y r.v) →
+              IU823FO.read M x n.v ≠ IU823FO.read M y n.v →
+                IU823FO.read M (IU823FO.read M F x) (IU823FO.val M s n).v ≠
+                  IU823FO.read M (IU823FO.read M F y) (IU823FO.val M s n).v
+  IU641.FO.Chart.reflects : ∀ (x y : M.obj),
+      M.mem x (IU641.FO.grid M) →
+        M.mem y (IU641.FO.grid M) → IU641.FO.E1 M (IU823FO.read M F x) (IU823FO.read M F y) → IU641.FO.E1 M x y
+constructor:
+  IU641.FO.Chart.mk.{u} {M : IU823FO.Model} {F s A : M.obj}
+    (graph : IU641.FO.GraphOn M F (IU641.FO.grid M) (IU641.FO.grid M))
+    (target : ∀ (x : M.obj), M.mem x (IU641.FO.grid M) → M.mem (IU641.FO.cls1 M (IU823FO.read M F x)) A)
+    (cont : IU641.FO.ContinuousOnGrid M F) (inc : ∀ (i j : IU823FO.N M), i < j → IU823FO.val M s i < IU823FO.val M s j)
+    (tail :
+      ∀ (x y : M.obj),
+        M.mem x (IU641.FO.grid M) →
+          M.mem y (IU641.FO.grid M) →
+            ∀ (n : IU823FO.N M),
+              (∀ (r : IU823FO.N M), n < r → IU823FO.read M x r.v = IU823FO.read M y r.v) →
+                ∀ (r : IU823FO.N M),
+                  IU823FO.val M s n < r →
+                    IU823FO.read M (IU823FO.read M F x) r.v = IU823FO.read M (IU823FO.read M F y) r.v)
+    (keep :
+      ∀ (x y : M.obj),
+        M.mem x (IU641.FO.grid M) →
+          M.mem y (IU641.FO.grid M) →
+            ∀ (n : IU823FO.N M),
+              (∀ (r : IU823FO.N M), r ≠ n → IU823FO.read M x r.v = IU823FO.read M y r.v) →
+                IU823FO.read M x n.v ≠ IU823FO.read M y n.v →
+                  IU823FO.read M (IU823FO.read M F x) (IU823FO.val M s n).v ≠
+                    IU823FO.read M (IU823FO.read M F y) (IU823FO.val M s n).v)
+    (reflects :
+      ∀ (x y : M.obj),
+        M.mem x (IU641.FO.grid M) →
+          M.mem y (IU641.FO.grid M) → IU641.FO.E1 M (IU823FO.read M F x) (IU823FO.read M F y) → IU641.FO.E1 M x y) :
+    IU641.FO.Chart M F s A
+def IU823FO.AD.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (W : M.obj),
+    (∀ (z : M.obj), M.mem z W → ∃ p q, IU823FO.pairPlay p q z) → IU823FO.Wins M W True ∨ IU823FO.Wins M W False
+def IU823FO.Wins.{u} : (M : IU823FO.Model) → M.obj → Prop → Prop :=
+fun M W first =>
+  ∃ s,
+    IU823FO.Inside s ∧
+      ∀ (p q : IU823FO.N M → IU823FO.N M),
+        IU823FO.Inside p →
+          IU823FO.Inside q →
+            (∀ (n : IU823FO.N M),
+                if first then p n = s (IU823FO.cp n (IU823FO.history p q n))
+                else q n = s (IU823FO.cp (IU823FO.cp n (IU823FO.history p q n)) (p n))) →
+              ((∃ z, IU823FO.pairPlay p q z ∧ M.mem z W) ↔ first)
+strict compiler exit 0

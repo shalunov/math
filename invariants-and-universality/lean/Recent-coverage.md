@@ -580,6 +580,9 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 2.2.1 | [IU221Whole](preserved-codex/221-arbitrary-whole/IU221Whole.lean) | A finite head and total retained-degree map in both the fair and category readings, on the original arbitrary ZF+AD model and actual internal countable arrays (including empty and nonstandard). [Exact original verification](preserved-codex/221-arbitrary-whole/README.md). |
 
+| 3.1.1 | [Ordinary ZFC](preserved-codex/311-native-finite-symbols/src/IU311LiteralOrdinary.lean), [internal ZF+AD](preserved-codex/311-whole/src/IU311Whole.lean) | One actual Borel copy for the ordinal/list families, common Cantor omission, least finite supports and locality, and unary/Boolean-cell clauses in both printed interpretations. [Exact verification](preserved-codex/311-whole/README.md). |
+| 6.4.1 | [IU641Whole](preserved-codex/641-whole/fresh/src/IU641Whole.lean) | Original arbitrary-model internal AD: fixed unordered ternary witnesses on both quotients, unary and binary Jónsson assertions and least arity three on the original combined quotient, and the ordered companion. [Exact verification](preserved-codex/641-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
