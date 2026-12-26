@@ -1,0 +1,81 @@
+def IU823FO.AD.{u} : Model → Prop :=
+fun M => ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → Wins M W True ∨ Wins M W False
+def IU823FO.CM642.Harm.{u} : {M : Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} a b => ∃ K, ∀ (n : N M), num a b n ≤ mul K (fac n)
+def IU823FO.CM642.num.{u} : {M : Model} → IU823FO.Real M → IU823FO.Real M → N M → N M :=
+fun {M} a b n => iter 0 (fun i z => plus (mul z (S i)) (delta a b i)) n
+def IU823FO.CM642.delta.{u} : {M : Model} → IU823FO.Real M → IU823FO.Real M → N M → N M :=
+fun {M} a b i => if bit a i = bit b i then 0 else fac i
+def IU823FO.CM642.cls.{u} : {M : Model} → IU823FO.Real M → M.obj :=
+fun {M} a => pick M.empty (Members a)
+def IU823FO.CM642.Full.{u} : (M : Model) → M.obj → Prop :=
+fun M B => ∃ J, Bijection M B J
+structure IU823FO.CM642.Bijection.{u} (M : Model) (B J : M.obj) : Prop
+number of parameters: 3
+fields:
+  IU823FO.CM642.Bijection.subset : ∀ (b : M.obj), M.mem b B → ∃ y, b = cls y
+  IU823FO.CM642.Bijection.total : ∀ (x : IU823FO.Real M), ∃ b, M.mem b B ∧ M.atPair J (cls x) b
+  IU823FO.CM642.Bijection.graph : ∀ (z : M.obj), M.mem z J → ∃ x b, M.mem b B ∧ z = M.ordered (cls x) b
+  IU823FO.CM642.Bijection.single : ∀ (a b c : M.obj), M.atPair J a b → M.atPair J a c → b = c
+  IU823FO.CM642.Bijection.inject : ∀ (a b c : M.obj), M.atPair J a c → M.atPair J b c → a = b
+  IU823FO.CM642.Bijection.onto : ∀ (b : M.obj), M.mem b B → ∃ x, M.atPair J (cls x) b
+constructor:
+  IU823FO.CM642.Bijection.mk.{u} {M : Model} {B J : M.obj} (subset : ∀ (b : M.obj), M.mem b B → ∃ y, b = cls y)
+    (total : ∀ (x : IU823FO.Real M), ∃ b, M.mem b B ∧ M.atPair J (cls x) b)
+    (graph : ∀ (z : M.obj), M.mem z J → ∃ x b, M.mem b B ∧ z = M.ordered (cls x) b)
+    (single : ∀ (a b c : M.obj), M.atPair J a b → M.atPair J a c → b = c)
+    (inject : ∀ (a b c : M.obj), M.atPair J a c → M.atPair J b c → a = b)
+    (onto : ∀ (b : M.obj), M.mem b B → ∃ x, M.atPair J (cls x) b) : Bijection M B J
+def IU823FO.CM642.X2.{u} : (M : Model) → M.obj → Prop :=
+fun M Q => ∀ (z : M.obj), M.mem z Q ↔ ∃ x, z = cls x
+def IU823FO.CM642.Triples.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M Q U => M.sub U Q ∧ ∃ a b c, Three M U a b c
+def IU823FO.CM642.Three.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M U a b c => a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ ∀ (d : M.obj), M.mem d U ↔ d = a ∨ d = b ∨ d = c
+def IU823FO.CM642.InternalMap.{u} : (M : Model) → (M.obj → Prop) → M.obj → M.obj → Prop :=
+fun M P Q F =>
+  (∀ (e : M.obj), M.mem e F → ∃ x y, P x ∧ M.mem y Q ∧ e = M.ordered x y) ∧
+    (∀ (x : M.obj), P x → ∃ y, M.atPair F x y) ∧ ∀ (x y z : M.obj), M.atPair F x y → M.atPair F x z → y = z
+def IU823FO.CM642.Witness.{u} : (M : Model) → (M.obj → M.obj → Prop) → M.obj → M.obj → Prop :=
+fun M D₀ Q F =>
+  InternalMap M (D₀ Q) Q F ∧ ∀ (B : M.obj), Full M B → ∀ (d : M.obj), M.mem d Q → ∃ t, D₀ B t ∧ M.atPair F t d
+def IU823FO.CM642.UnorderedWitness.{u} : (M : Model) → M.obj → Prop :=
+fun M Q => ∃ F, Witness M (Triples M) Q F
+def IU823FO.CM642.Tuple.{u} : (M : Model) → M.obj → N M → M.obj → Prop :=
+fun M Q n t =>
+  (∀ i < n, M.mem (IU823FO.read M t i.v) Q) ∧
+    (∀ (i j : N M), i < n → j < n → IU823FO.read M t i.v = IU823FO.read M t j.v → i = j) ∧
+      ∀ (z : M.obj), M.mem z t ↔ ∃ i < n, z = M.ordered i.v (IU823FO.read M t i.v)
+def IU823FO.CM642.Ordered3.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M Q => Tuple M Q (threeN M)
+def IU823FO.CM642.FiniteTuples.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M Q t => ∃ n, Tuple M Q n t
+def IU823FO.CM642.Jonsson.{u} : (M : Model) → (M.obj → M.obj → Prop) → M.obj → Prop :=
+fun M D₀ Q =>
+  ∀ (F : M.obj), InternalMap M (D₀ Q) Q F → ∃ B, Full M B ∧ ∃ d, M.mem d Q ∧ ∀ (t : M.obj), D₀ B t → ¬M.atPair F t d
+def IU823FO.CM642.ThreeJonsson.{u} : (M : Model) → M.obj → Prop :=
+fun M Q => Jonsson M (Ordered3 M) Q
+def IU823FO.CM642.FullJonsson.{u} : (M : Model) → M.obj → Prop :=
+fun M Q => Jonsson M (FiniteTuples M) Q
+IU823FO.CM642.full_blocks.{u} {M : Model} (ad : AD M) {B : M.obj} (h : Full M B) :
+  ∃ m t,
+    CM642.Tree m t ∧
+      Reduces t ∧
+        (∀ (x : IU823FO.Real M), M.mem (cls (tableMap t x)) B) ∧
+          ∀ (n : N M) (x y : IU823FO.Real M), Accuracy m n x y (tableMap t x) (tableMap t y)
+IU823FO.CM642.fixed_readout.{u} {M : Model} (ad : AD M) {Q : M.obj} (q : X2 M Q) :
+  (∃ F, Witness M (Triples M) Q F ∧ ∀ (U : M.obj), Triples M Q U → M.atPair F U (readout M U)) ∧
+    (∃ F, Witness M (Ordered3 M) Q F) ∧ ∃ F, Witness M (FiniteTuples M) Q F
+IU823FO.CM642.printed_CM202_ternary_6_4_2.{u} (M : Model) (ad : AD M) :
+  ∃ Q, X2 M Q ∧ UnorderedWitness M Q ∧ ¬ThreeJonsson M Q ∧ ¬FullJonsson M Q
+theorem IU823FO.CM642.printed_CM202_ternary_6_4_2.{u} : ∀ (M : Model),
+  AD M → ∃ Q, X2 M Q ∧ UnorderedWitness M Q ∧ ¬ThreeJonsson M Q ∧ ¬FullJonsson M Q :=
+fun M ad =>
+  Exists.casesOn (quotient_exists M) fun Q q =>
+    And.casesOn (fixed_readout ad q) fun left right =>
+      Exists.casesOn left fun F h =>
+        And.casesOn h fun w right_1 =>
+          And.casesOn right fun left right =>
+            Exists.casesOn left fun w_1 a =>
+              Exists.casesOn right fun w_2 b => Exists.intro Q ⟨q, ⟨Exists.intro F w, ⟨Witness.neg a, Witness.neg b⟩⟩⟩
+'IU823FO.CM642.printed_CM202_ternary_6_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]

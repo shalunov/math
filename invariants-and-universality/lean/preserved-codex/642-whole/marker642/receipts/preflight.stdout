@@ -1,0 +1,102 @@
+IU823FO.CM642.full_coded_lift.{u} {M : Model} (ad : AD M) {B : M.obj} (h : Full M B) :
+  ∃ J W s r D₀ F,
+    Bijection M B J ∧
+      Payoff M J W ∧
+        Wins M W False ∧
+          Strategy J s ∧
+            Codes s r ∧
+              (∀ (z : M.obj), M.mem z D₀ ↔ ∃ a, z = a.v ∧ Gdelta r a) ∧
+                (∀ (z : M.obj), M.mem z F ↔ ∃ a, Gdelta r a ∧ z = M.ordered a.v (lift s a).v) ∧
+                  (∀ (j : N M) (a : IU823FO.Real M),
+                      TestAt r j a → ∃ l, ∀ (b : IU823FO.Real M), Agree a b l → TestAt r j b) ∧
+                    (∀ (v : N M), ∃ a, Fits a v ∧ Gdelta r a) ∧
+                      (∀ (a : IU823FO.Real M), Gdelta r a → ∀ (b : IU823FO.Real M), Decodes r a b ↔ lift s a = b) ∧
+                        (∀ (a : IU823FO.Real M),
+                            Gdelta r a →
+                              ∀ (n : N M), ∃ l, ∀ (b : IU823FO.Real M), Agree a b l → Agree (lift s a) (lift s b) n) ∧
+                          (∀ (a : IU823FO.Real M), Gdelta r a → CM642.Rel J a (lift s a) ∧ M.mem (cls (lift s a)) B) ∧
+                            Sound r ∧ ∀ (rev : Bool) (K : N M), ∃ R, Ranked (Failure r rev K) R
+IU823FO.CM642.localized_lift.{u, v} {M : Model} (ad : AD M) {B : M.obj} (h : Full M B) :
+  ∃ J s r,
+    Bijection M B J ∧
+      Strategy J s ∧
+        Codes s r ∧
+          Sound r ∧
+            (∀ (x : IU823FO.Real M), Gdelta r x → CM642.Rel J x (lift s x) ∧ M.mem (cls (lift s x)) B) ∧
+              ∀ (I : Model) (e : Layer I M) (p : IU823FO.Real I),
+                e.real p = r →
+                  LocalLift p ∧
+                    (∀ (x : IU823FO.Real I), Gdelta p x → e.real (fromCode p x) = lift s (e.real x)) ∧
+                      (∀ (a f m t : N I → N I),
+                          Inside a →
+                            Inside f →
+                              Inside m →
+                                Inside t →
+                                  (CompactData r (e.fn a) (e.fn f) (e.fn m) (e.fn t) ↔ CompactData p a f m t)) ∧
+                        ∀ (a f m t : Fn I),
+                          CompactData p a f m t →
+                            (∀ (x : IU823FO.Real M), ∃ y, lift s (tableMap (e.fn f) y) = tableMap (e.fn t) x) ∧
+                              (∀ (x : IU823FO.Real M), M.mem (cls (tableMap (e.fn t) x)) B) ∧
+                                ∀ (n : N M) (x y : IU823FO.Real M),
+                                  Accuracy (e.fn m) n x y (tableMap (e.fn t) x) (tableMap (e.fn t) y)
+IU823FO.CM642.Layer.compact_iff.{u, v} {I : Model} {M : Model} (e : Layer I M) {r : IU823FO.Real I} {s : Fn M}
+  (ds : Inside s) (c : Codes s (e.real r)) (good : Sound (e.real r)) {a p m t : Fn I} (da : Inside a) (dp : Inside p)
+  (dm : Inside m) (dt : Inside t) : CompactData (e.real r) (e.fn a) (e.fn p) (e.fn m) (e.fn t) ↔ CompactData r a p m t
+IU823FO.CM642.Layer.family_up.{u, v} {I : Model} {M : Model} (e : Layer I M) {r : IU823FO.Real I} {s : Fn M}
+  {B J : M.obj} (bij : Bijection M B J) (ds : Strategy J s) (c : Codes s (e.real r)) {a p m t : Fn I}
+  (hp : CM642.Tree a p) (ht : CM642.Tree m t) (rp : Reduces p) (rt : Reduces t)
+  (meet : ∀ (x : IU823FO.Real I), Gdelta r (tableMap p x))
+  (hit : ∀ (x : IU823FO.Real I), ∃ y, Decodes r (tableMap p y) (tableMap t x))
+  (acc : ∀ (n : N I) (x y : IU823FO.Real I), Accuracy m n x y (tableMap t x) (tableMap t y)) :
+  CM642.Tree (e.fn a) (e.fn p) ∧
+    CM642.Tree (e.fn m) (e.fn t) ∧
+      Reduces (e.fn p) ∧
+        Reduces (e.fn t) ∧
+          (∀ (x : IU823FO.Real M), Domain s (tableMap (e.fn p) x)) ∧
+            (∀ (x : IU823FO.Real M), ∃ y, lift s (tableMap (e.fn p) y) = tableMap (e.fn t) x) ∧
+              (∀ (x : IU823FO.Real M), M.mem (cls (tableMap (e.fn t) x)) B) ∧
+                ∀ (n : N M) (x y : IU823FO.Real M), Accuracy (e.fn m) n x y (tableMap (e.fn t) x) (tableMap (e.fn t) y)
+def IU823FO.CM642.Tree.{u} : {M : Model} → Fn M → Fn M → Prop :=
+fun {M} m t =>
+  Inside m ∧
+    Inside t ∧
+      m 0 = 0 ∧
+        (∀ (n : N M), m n < m (S n)) ∧
+          ∀ (a : IU823FO.Real M) (n : N M), lo (t (initial a n)) = m n ∧ Fits (tableMap t a) (t (initial a n))
+def IU823FO.CM642.Reduces.{v} : {M : Model} → Fn M → Prop :=
+fun {M} t => ∀ (a b : IU823FO.Real M), Harm a b ↔ Harm (tableMap t a) (tableMap t b)
+def IU823FO.CM642.CompactData.{v} : {M : Model} → IU823FO.Real M → Fn M → Fn M → Fn M → Fn M → Prop :=
+fun {M} r a p m t =>
+  CM642.Tree a p ∧
+    CM642.Tree m t ∧
+      Reduces p ∧
+        Reduces t ∧
+          (∀ (x : IU823FO.Real M), Gdelta r (tableMap p x)) ∧
+            (∀ (x : IU823FO.Real M), ∃ y, Decodes r (tableMap p y) (tableMap t x)) ∧
+              ∀ (n : N M) (x y : IU823FO.Real M), Accuracy m n x y (tableMap t x) (tableMap t y)
+def IU823FO.CM642.Accuracy.{u} : {M : Model} →
+  Fn M → N M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} m n x y a b =>
+  have r := m (S n);
+  have v := mul (mul (band a b (m n) r) (S n)) (pow2 (S (S n)));
+  have t := if bit x n = bit y n then 0 else mul (fac r) (pow2 (S (S n)));
+  have e := mul (fac r) (S n);
+  v < plus t e ∧ t < plus v e
+IU823FO.CM642.accuracy_exact.{v} {M : Model} {m : Fn M} (n l r : ℕ) (h : l ≤ r) (hl : m (std M n) = std M l)
+  (hr : m (std M (n + 1)) = std M r) (x y a b : IU823FO.Real M) :
+  Accuracy m (std M n) x y a b ↔
+    |InvariantsUniversality.Chapter6.CM202.band (ordinary a) (ordinary b) l r -
+          InvariantsUniversality.Chapter6.CM202.toll (ordinary x) (ordinary y) n| <
+      InvariantsUniversality.Chapter6.CM202.err n
+IU823FO.CM642.Layer.omega.{u, v} {I : Model} {M : Model} (e : Layer I M) : e.obj I.omega = M.omega
+InvariantsUniversality.Chapter6.CM202.realize {A : Set InvariantsUniversality.Chapter6.CM202.X₂}
+  {g : InvariantsUniversality.Chapter6.CM202.C → InvariantsUniversality.Chapter6.CM202.C}
+  (hg : ∀ (x : InvariantsUniversality.Chapter6.CM202.C), InvariantsUniversality.Chapter6.CM202.cls (g x) ∈ A) {t : ℝ}
+  (ht : t ∈ Set.Icc (1 / 2) (3 / 4))
+  (lim :
+    InvariantsUniversality.Chapter6.CM202.Frequencies (InvariantsUniversality.Chapter6.CM202.output g t)
+      (InvariantsUniversality.Chapter6.CM202.proportions t)) :
+  ∃ B ⊆ A,
+    ∃ (n : B.ncard = 3) (h : B.Finite),
+      InvariantsUniversality.Chapter6.CM202.ternaryColor ⟨B, n⟩ = InvariantsUniversality.Chapter6.CM202.decode t ∧
+        InvariantsUniversality.Chapter6.CM202.finiteColor ⟨B, h⟩ = InvariantsUniversality.Chapter6.CM202.decode t

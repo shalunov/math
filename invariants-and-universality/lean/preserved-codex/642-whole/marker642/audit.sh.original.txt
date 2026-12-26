@@ -1,0 +1,60 @@
+source ORIGINAL_WORKSPACE/marker642/env.sh
+python3 - <<'PY'
+import pathlib,re
+R=pathlib.Path('../receipts')
+start = "import IU642Printed\n\n"
+(R/'resolution.stdin').write_text(start+"""open Lean in
+run_cmd do
+  for n in (← getEnv).allImportedModuleNames do
+    let file ← Lean.findOLean n
+    IO.println s!"{n}\t{file}"
+""")
+names=[]
+lines=[start,"set_option pp.universes true"]
+for name in (R/'order.txt').read_text().splitlines():
+    f=pathlib.Path(name+'.lean')
+    for line in f.read_text().splitlines():
+        match=re.match(r'^(def|theorem|structure|abbrev|scoped instance) ([^ (:{]+)',line)
+        if not match:continue
+        n='IU823FO.CM642.'+match[2]
+        names.append((f.stem,match[1],n))
+        lines.append('#check '+n)
+        if match[1]=='def':lines.append('#print '+n)
+        lines.append('#print axioms '+n)
+assert len(names)==len(set(x[-1] for x in names))
+(R/'declarations.tsv').write_text('module\tkind\tname\n'+''.join('\t'.join(row)+'\n' for row in names))
+(R/'fresh.stdin').write_text('\n'.join(lines)+'\n')
+(R/'endpoint.stdin').write_text(start+"""open IU823FO IU823FO.CM642
+#print IU823FO.AD
+#print IU823FO.CM642.Harm
+#print IU823FO.CM642.num
+#print IU823FO.CM642.delta
+#print IU823FO.CM642.cls
+#print IU823FO.CM642.Full
+#print IU823FO.CM642.Bijection
+#print IU823FO.CM642.X2
+#print IU823FO.CM642.Triples
+#print IU823FO.CM642.Three
+#print IU823FO.CM642.InternalMap
+#print IU823FO.CM642.Witness
+#print IU823FO.CM642.UnorderedWitness
+#print IU823FO.CM642.Tuple
+#print IU823FO.CM642.Ordered3
+#print IU823FO.CM642.FiniteTuples
+#print IU823FO.CM642.Jonsson
+#print IU823FO.CM642.ThreeJonsson
+#print IU823FO.CM642.FullJonsson
+#check IU823FO.CM642.full_blocks
+#check IU823FO.CM642.fixed_readout
+#check IU823FO.CM642.printed_CM202_ternary_6_4_2
+#print IU823FO.CM642.printed_CM202_ternary_6_4_2
+#print axioms IU823FO.CM642.printed_CM202_ternary_6_4_2
+""")
+PY
+for n in endpoint resolution fresh; do
+  rc=0
+  lean "${flags[@]}" --stdin < ../receipts/$n.stdin > ../receipts/$n.stdout 2> ../receipts/$n.stderr || rc=$?
+  echo "$rc" > "../receipts/$n.status"
+  echo "$n $rc"
+  test "$rc" -eq 0 || { grep -A2 'error:' ../receipts/$n.stdout | head -40; cat ../receipts/$n.stderr; exit "$rc"; }
+done

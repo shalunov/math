@@ -583,6 +583,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | 3.1.1 | [Ordinary ZFC](preserved-codex/311-native-finite-symbols/src/IU311LiteralOrdinary.lean), [internal ZF+AD](preserved-codex/311-whole/src/IU311Whole.lean) | One actual Borel copy for the ordinal/list families, common Cantor omission, least finite supports and locality, and unary/Boolean-cell clauses in both printed interpretations. [Exact verification](preserved-codex/311-whole/README.md). |
 | 6.4.1 | [IU641Whole](preserved-codex/641-whole/fresh/src/IU641Whole.lean) | Original arbitrary-model internal AD: fixed unordered ternary witnesses on both quotients, unary and binary Jónsson assertions and least arity three on the original combined quotient, and the ordered companion. [Exact verification](preserved-codex/641-whole/README.md). |
 
+| 6.4.2 | [IU642Printed](preserved-codex/642-whole/marker642/src/IU642Printed.lean) | Actual harmonic quotient in the original arbitrary internal AD model: one unordered ternary witness on each full subset, and failures of both the three-argument and full Jónsson properties. [Exact verification](preserved-codex/642-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).

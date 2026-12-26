@@ -1,0 +1,40 @@
+source ORIGINAL_WORKSPACE/internal642/final/env.sh
+python3 - <<'PY'
+import pathlib,re
+R=pathlib.Path('../receipts')
+start = "import IU642Local\n\n"
+(R/'resolution.stdin').write_text(start + """open Lean in
+run_cmd do
+  for n in (← getEnv).allImportedModuleNames do
+    let file ← Lean.findOLean n
+    IO.println s!"{n}\t{file}"
+""")
+names=[]
+lines=[start,"set_option pp.universes true"]
+for f in sorted(pathlib.Path('.').glob('*.lean')):
+    sub=''
+    for line in f.read_text().splitlines():
+        if line=='namespace Layer': sub='Layer.'
+        if line=='end Layer': sub=''
+        match=re.match(r'^(def|theorem|structure|abbrev) ([^ (:{]+)',line)
+        if not match: continue
+        n='IU823FO.CM642.'+sub+match[2]
+        names.append((f.stem,match[1],n))
+        lines.append('#check '+n)
+        if match[1] != 'theorem': lines.append('#print '+n)
+        lines.append('#print axioms '+n)
+lines.extend(["""open InvariantsUniversality.Chapter6.CM202 in
+#check (∀ {m : ℕ → ℕ} {g : C → C}, Blocks m g → ∀ t ∈ Set.Icc (1/2 : ℝ) (3/4), Frequencies (output g t) (proportions t))
+#check InvariantsUniversality.Chapter6.CM202.realize
+"""])
+assert len(set(x[-1] for x in names))==len(names)
+(R/'declarations.tsv').write_text('module\tkind\tname\n'+''.join('\t'.join(row)+'\n' for row in names))
+(R/'fresh.stdin').write_text('\n'.join(lines))
+PY
+for n in resolution fresh; do
+  rc=0
+  lean "${flags[@]}" --stdin < ../receipts/$n.stdin > ../receipts/$n.stdout 2> ../receipts/$n.stderr || rc=$?
+  echo "$rc" > "../receipts/$n.status"
+  echo "$n $rc"
+  test "$rc" -eq 0 || { grep -A3 'error:' ../receipts/$n.stdout | head -40; cat ../receipts/$n.stderr; exit "$rc"; }
+done

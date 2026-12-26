@@ -1,0 +1,17 @@
+source ORIGINAL_WORKSPACE/internal642/final/env.sh
+for name in "$@"; do
+  sha256sum "$name.lean" > "../receipts/$name.source.before"
+  rc=0
+  lean "${flags[@]}" -o ../obj/$name.olean $name.lean > ../receipts/$name.compile.stdout 2> ../receipts/$name.compile.stderr || rc=$?
+  echo "$rc" > ../receipts/$name.compile.status
+  echo "$name compile $rc"
+  test "$rc" -eq 0 || { head -60 ../receipts/$name.compile.std{out,err}; exit "$rc"; }
+  sha256sum "../obj/$name.olean" > "../receipts/$name.object.before"
+  rc=0
+  leanchecker -v "$name" > ../receipts/$name.replay.stdout 2> ../receipts/$name.replay.stderr || rc=$?
+  echo "$rc" > ../receipts/$name.replay.status
+  echo "$name replay $rc"
+  test "$rc" -eq 0 || { head -60 ../receipts/$name.replay.std{out,err}; exit "$rc"; }
+  sha256sum -c "../receipts/$name.source.before"
+  sha256sum -c "../receipts/$name.object.before"
+done

@@ -1,0 +1,10 @@
+source ORIGINAL_WORKSPACE/internal642/env.sh
+cd "$T/deps"
+for n in $(sed -n '2,21p' ../source-order.tsv | cut -f1); do
+  test -e ../depobj/"$n".olean && continue
+  echo "$n"
+  status=0
+  lean "${flags[@]}" -o ../depobj/$n.olean $n.lean > ../log/$n.compile.stdout 2> ../log/$n.compile.stderr || status=$?
+  echo "$status" > ../log/$n.compile.status
+  if ((status)); then cat ../log/$n.compile.std{out,err}; exit "$status"; fi
+done
