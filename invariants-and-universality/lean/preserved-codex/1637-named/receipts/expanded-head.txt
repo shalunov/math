@@ -1,0 +1,220 @@
+$ lean -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true HeadNamed1637.lean
+structure IU1637Cohen.Radii.{u} (ρ lam κ θ : Cardinal.{u}) : Prop
+number of parameters: 4
+fields:
+  IU1637Cohen.Radii.repeats : succ ρ ≤ lam
+  IU1637Cohen.Radii.guest : lam ≤ κ
+  IU1637Cohen.Radii.host : κ ≤ θ
+constructor:
+  IU1637Cohen.Radii.mk.{u} {ρ lam κ θ : Cardinal.{u}} (repeats : succ ρ ≤ lam) (guest : lam ≤ κ) (host : κ ≤ θ) :
+    Radii ρ lam κ θ
+@[reducible] def IU1637.Words.{u} : (P : Type u) → [Preorder P] → Cardinal.{u} → Cardinal.{u} → Type u :=
+fun P [Preorder P] ρ θ => Carrier θ → Carrier (succ ρ) → Carrier ρ → PosetRO P
+def IU1637.Preserves.{u} : (P : Type u) → [Preorder P] → Prop :=
+fun P [Preorder P] => ∀ (c : Cardinal.{u}), ℵ₀ ≤ c → cardinalCollapseTruth c = ⊥
+structure IU1637.Complete.{u} {P : Type u} [Preorder P] (Q : Set P) : Prop
+number of parameters: 3
+fields:
+  IU1637.Complete.reflectCompat : ∀ (q r : ↑Q), SparseNames.Compatible ↑q ↑r → SparseNames.Compatible q r
+  IU1637.Complete.reduction : ∀ (p : P), ∃ q, Reduces Q q p
+constructor:
+  IU1637.Complete.mk.{u} {P : Type u} [Preorder P] {Q : Set P}
+    (reflectCompat : ∀ (q r : ↑Q), SparseNames.Compatible ↑q ↑r → SparseNames.Compatible q r)
+    (reduction : ∀ (p : P), ∃ q, Reduces Q q p) : Complete Q
+def IU1637.Reduces.{u} : {P : Type u} → [Preorder P] → (Q : Set P) → ↑Q → P → Prop :=
+fun {P} [Preorder P] Q q p => ∀ r ≤ q, SparseNames.Compatible (↑r) p
+def IU1637.Split.{u} : {P : Type u} →
+  [inst : Preorder P] → {ρ θ : Cardinal.{u}} → Words P ρ θ → Set (Word ρ θ) → Set P → Prop :=
+fun {P} [Preorder P] {ρ θ} W S Q =>
+  ∀ (y : Carrier θ) (j : Carrier (succ ρ)),
+    (y, j) ∉ S →
+      ∀ (p : P),
+        ∃ r p₀ p₁,
+          p₀ ≤ p ∧ p₁ ≤ p ∧ condition p₀ ≤ (W y j r)ᶜ ∧ condition p₁ ≤ W y j r ∧ ∃ q, Reduces Q q p₀ ∧ Reduces Q q p₁
+def IU1637.interpret.{u} : {P : Type u} → [inst : Preorder P] → (Q : Set P) → PosetRO ↑Q → PosetRO P :=
+fun {P} [Preorder P] Q a => ⨆ q, condition ↑↑q
+def IU1637.Normal.NamedSupports.{u} : {P : Type u} →
+  [inst : Preorder P] → {ρ θ : Cardinal.{u}} → Cardinal.{u} → PosetRO P → Words P ρ θ → Name (PosetRO P) → Prop :=
+fun {P} [Preorder P] {ρ θ} κ b W M => ∀ (X : Name (PosetRO P)), valid κ X = ⊤ → b ≤ X.mem M → ∃ S, HostOn κ b W X S
+structure IU1637.Normal.HostOn.{u} {P : Type u} [Preorder P] {ρ θ : Cardinal.{u}} (κ : Cardinal.{u}) (b : PosetRO P)
+  (W : Words P ρ θ) (X : Name (PosetRO P)) (S : Set (Word ρ θ)) : Prop
+number of parameters: 9
+fields:
+  IU1637.Normal.HostOn.small : #↑S ≤ κ
+  IU1637.Normal.HostOn.host : ∃ Q,
+      Complete Q ∧
+        (∃ Xq, valid κ Xq = ⊤ ∧ ∀ (k l : Carrier κ), b ⊓ interpret Q (matrix κ Xq k l) = b ⊓ matrix κ X k l) ∧
+          Split W S Q ∧
+            ∀ (F : Name (PosetRO P)),
+              IU1631.typed (Carrier ρ) κ F = ⊤ →
+                ∃ U,
+                  #↑U ≤ ρ ∧
+                    ∃ D,
+                      Q ⊆ D ∧
+                        Complete D ∧
+                          (∃ Fd,
+                              IU1631.typed (Carrier ρ) κ Fd = ⊤ ∧
+                                ∀ (r : Carrier ρ) (l : Carrier κ), interpret D (labelCell Fd r l) = labelCell F r l) ∧
+                            Split W (S ∪ U) D
+constructor:
+  IU1637.Normal.HostOn.mk.{u} {P : Type u} [Preorder P] {ρ θ κ : Cardinal.{u}} {b : PosetRO P} {W : Words P ρ θ}
+    {X : Name (PosetRO P)} {S : Set (Word ρ θ)} (small : #↑S ≤ κ)
+    (host :
+      ∃ Q,
+        Complete Q ∧
+          (∃ Xq, valid κ Xq = ⊤ ∧ ∀ (k l : Carrier κ), b ⊓ interpret Q (matrix κ Xq k l) = b ⊓ matrix κ X k l) ∧
+            Split W S Q ∧
+              ∀ (F : Name (PosetRO P)),
+                IU1631.typed (Carrier ρ) κ F = ⊤ →
+                  ∃ U,
+                    #↑U ≤ ρ ∧
+                      ∃ D,
+                        Q ⊆ D ∧
+                          Complete D ∧
+                            (∃ Fd,
+                                IU1631.typed (Carrier ρ) κ Fd = ⊤ ∧
+                                  ∀ (r : Carrier ρ) (l : Carrier κ), interpret D (labelCell Fd r l) = labelCell F r l) ∧
+                              Split W (S ∪ U) D) :
+    HostOn κ b W X S
+structure IU1637.Normal.NamedRetention.{u} {P : Type u} [Preorder P] {ρ θ : Cardinal.{u}} (κ : Cardinal.{u})
+  (W : Words P ρ θ) (X : Name (PosetRO P)) (S : Set (Word ρ θ)) : Prop
+number of parameters: 8
+fields:
+  IU1637.Normal.NamedRetention.small : #↑S ≤ κ
+  IU1637.Normal.NamedRetention.host : ∃ Q,
+      Complete Q ∧
+        (∃ Xq, valid κ Xq = ⊤ ∧ ∀ (k l : Carrier κ), interpret Q (matrix κ Xq k l) = matrix κ X k l) ∧
+          Split W S Q ∧
+            ∀ (F : Name (PosetRO P)),
+              IU1631.typed (Carrier ρ) κ F = ⊤ →
+                ∃ U,
+                  #↑U ≤ ρ ∧
+                    ∃ D,
+                      Q ⊆ D ∧
+                        Complete D ∧
+                          (∃ Xd, valid κ Xd = ⊤ ∧ ∀ (k l : Carrier κ), interpret D (matrix κ Xd k l) = matrix κ X k l) ∧
+                            (∃ Fd,
+                                IU1631.typed (Carrier ρ) κ Fd = ⊤ ∧
+                                  ∀ (r : Carrier ρ) (l : Carrier κ), interpret D (labelCell Fd r l) = labelCell F r l) ∧
+                              Split W (S ∪ U) D
+constructor:
+  IU1637.Normal.NamedRetention.mk.{u} {P : Type u} [Preorder P] {ρ θ κ : Cardinal.{u}} {W : Words P ρ θ}
+    {X : Name (PosetRO P)} {S : Set (Word ρ θ)} (small : #↑S ≤ κ)
+    (host :
+      ∃ Q,
+        Complete Q ∧
+          (∃ Xq, valid κ Xq = ⊤ ∧ ∀ (k l : Carrier κ), interpret Q (matrix κ Xq k l) = matrix κ X k l) ∧
+            Split W S Q ∧
+              ∀ (F : Name (PosetRO P)),
+                IU1631.typed (Carrier ρ) κ F = ⊤ →
+                  ∃ U,
+                    #↑U ≤ ρ ∧
+                      ∃ D,
+                        Q ⊆ D ∧
+                          Complete D ∧
+                            (∃ Xd,
+                                valid κ Xd = ⊤ ∧ ∀ (k l : Carrier κ), interpret D (matrix κ Xd k l) = matrix κ X k l) ∧
+                              (∃ Fd,
+                                  IU1631.typed (Carrier ρ) κ Fd = ⊤ ∧
+                                    ∀ (r : Carrier ρ) (l : Carrier κ),
+                                      interpret D (labelCell Fd r l) = labelCell F r l) ∧
+                                Split W (S ∪ U) D) :
+    NamedRetention κ W X S
+def IU1637.Normal.point.{u} : (P : Type u) →
+  [inst : Preorder P] → {c : Cardinal.{u}} → Carrier c → Carrier c → Name (PosetRO P) :=
+fun P [Preorder P] {c} i j => (Name.check (ordLabel c.ord i)).pair (Name.check (ordLabel c.ord j))
+def IU1637.Normal.matrix.{u} : {P : Type u} → [inst : Preorder P] → (c : Cardinal.{u}) → Name (PosetRO P) → Table P c :=
+fun {P} [Preorder P] c H i j => (point P i j).mem H
+def IU1637.Normal.valid.{u} : {P : Type u} → [inst : Preorder P] → Cardinal.{u} → Name (PosetRO P) → PosetRO P :=
+fun {P} [Preorder P] c H => ⨅ z, z.mem H ⇨ ⨆ i, ⨆ j, z.beq (point P i j)
+def IU1637.Normal.labelCell.{u} : {P : Type u} →
+  [inst : Preorder P] → {a b : Cardinal.{u}} → Name (PosetRO P) → Carrier a → Carrier b → PosetRO P :=
+fun {P} [Preorder P] {a b} F i k => (IU1632.Raw.read F i).beq (Name.check (ordLabel b.ord k))
+def IU1631.typed.{u} : {B : Type u} → [inst : CompleteBooleanAlgebra B] → Type u → Cardinal.{u} → Name B → B :=
+fun {B} [CompleteBooleanAlgebra B] I κ A =>
+  IU1632.Raw.reads I A ⊓ ⨅ i, (IU1632.Raw.read A i).mem (Name.check (ordPreset κ.ord))
+def IU1632.Raw.reads.{u} : {B : Type u} → [inst : CompleteBooleanAlgebra B] → Type u → Name B → B :=
+fun {B} [CompleteBooleanAlgebra B] I S =>
+  (⨅ i, ⨆ y, IU1632.Raw.atKey S i y) ⊓ ⨅ i, ⨅ x, ⨅ y, IU1632.Raw.atKey S i x ⊓ IU1632.Raw.atKey S i y ⇨ x.beq y
+def IU1637.Normal.namedRun.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    Cardinal.{u} →
+      Cardinal.{u} → Name (PosetRO P) → Name (PosetRO P) → Name (PosetRO P) → Name (PosetRO P) → PosetRO P :=
+fun {P} [Preorder P] lam κ A H F G =>
+  IU1631.typed (Carrier lam) κ F ⊓ IU1631.typed (Carrier lam) κ G ⊓
+    ⨅ i, ⨅ j, LockedRows.biimp ((point P i j).mem A) (((IU1632.Raw.read F i).pair (IU1632.Raw.read G j)).mem H)
+def IU1637.Normal.represented.{u} : {P : Type u} →
+  [inst : Preorder P] → Cardinal.{u} → Cardinal.{u} → Name (PosetRO P) → Name (PosetRO P) → PosetRO P :=
+fun {P} [Preorder P] lam κ A H => ⨆ F, ⨆ G, namedRun lam κ A H F G
+def IU1637.Normal.hit.{u} : {P : Type u} →
+  [inst : Preorder P] → Cardinal.{u} → Cardinal.{u} → Name (PosetRO P) → Name (PosetRO P) → PosetRO P :=
+fun {P} [Preorder P] lam κ M A => ⨆ H, H.mem M ⊓ represented lam κ A H
+def IU1637.Normal.boundedCover.{u} : {P : Type u} →
+  [inst : Preorder P] → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Name (PosetRO P) → PosetRO P :=
+fun {P} [Preorder P] lam κ μ M =>
+  ((⨆ G,
+        SetFormula.bankFunctionTruth M (Name.check (ordPreset μ.ord)) G ⊓
+          SetFormula.bankCoverageTruth M (Name.check (ordPreset μ.ord)) G) ⊓
+      ⨅ H, H.mem M ⇨ valid κ H) ⊓
+    ⨅ A, valid lam A ⇨ hit lam κ M A
+def IU1637.Normal.namedCovers.{u} : {P : Type u} →
+  [inst : Preorder P] → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Name (PosetRO P) → PosetRO P :=
+fun {P} [Preorder P] lam κ μ M => family κ μ M ⊓ ⨅ A, valid lam A ⇨ hit lam κ M A
+def IU1637.Normal.family.{u} : {P : Type u} →
+  [inst : Preorder P] → Cardinal.{u} → Cardinal.{u} → Name (PosetRO P) → PosetRO P :=
+fun {P} [Preorder P] c μ M => IU1632.Raw.smallValue M μ ⊓ ⨅ X, X.mem M ⇨ valid c X
+def IU1632.Raw.smallValue.{u} : {B : Type u} → [inst : CompleteBooleanAlgebra B] → Name B → Cardinal.{u} → B :=
+fun {B} [CompleteBooleanAlgebra B] A κ =>
+  (⨆ x, x.mem A) ⊓
+    ⨆ G,
+      SetFormula.bankFunctionTruth A (Name.check (ordPreset κ.ord)) G ⊓
+        SetFormula.bankCoverageTruth A (Name.check (ordPreset κ.ord)) G
+structure IU1637.Normal.Indexing.{u} {P : Type u} [Preorder P] (μ : Cardinal.{u}) (p : PosetRO P)
+  (M L : Name (PosetRO P)) : Prop
+number of parameters: 6
+fields:
+  IU1637.Normal.Indexing.reads : p ≤ IU1632.Raw.reads (Carrier μ) L
+  IU1637.Normal.Indexing.member : ∀ (i : Carrier μ), p ≤ (IU1632.Raw.read L i).mem M
+  IU1637.Normal.Indexing.full : ∀ (x : Name (PosetRO P)), p ⊓ x.mem M ≤ ⨆ i, x.beq (IU1632.Raw.read L i)
+constructor:
+  IU1637.Normal.Indexing.mk.{u} {P : Type u} [Preorder P] {μ : Cardinal.{u}} {p : PosetRO P} {M L : Name (PosetRO P)}
+    (reads : p ≤ IU1632.Raw.reads (Carrier μ) L) (member : ∀ (i : Carrier μ), p ≤ (IU1632.Raw.read L i).mem M)
+    (full : ∀ (x : Name (PosetRO P)), p ⊓ x.mem M ≤ ⨆ i, x.beq (IU1632.Raw.read L i)) : Indexing μ p M L
+def IU1637.Normal.tables.{u} : {P : Type u} →
+  [inst : Preorder P] → (κ μ : Cardinal.{u}) → Name (PosetRO P) → Carrier μ → Table P κ :=
+fun {P} [Preorder P] κ μ L i => matrix κ (IU1632.Raw.read L i)
+def IU1637.matchesTable.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {lam κ : Cardinal.{u}} → Table P lam → Table P κ → Labels P lam κ → Labels P lam κ → PosetRO P :=
+fun {P} [Preorder P] {lam κ} A H F G => ⨅ i, ⨅ j, ⨅ k, ⨅ l, F.cell i k ⊓ G.cell j l ⇨ LockedRows.biimp (A i j) (H k l)
+def IU1637.Covers.{u} : {P : Type u} →
+  [inst : Preorder P] → {κ : Cardinal.{u}} → {M : Type u} → Cardinal.{u} → P → (M → Table P κ) → Prop :=
+fun {P} [Preorder P] {κ} {M} lam p H => ∀ (A : Table P lam), condition p ≤ ⨆ m, ⨆ F, ⨆ G, matchesTable A (H m) F G
+def IU1637.GroundWordCover.{u} : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Type u → Prop :=
+fun θ κ lam M => ∃ S, (∀ (m : M), #↑(S m) ≤ κ) ∧ ∀ (T : Set (Carrier θ)), #↑T ≤ lam → ∃ m, T ⊆ S m
+def IU1637.cover.{u} : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} :=
+fun θ κ lam => sInf {c | ∃ M, #M = c ∧ GroundWordCover θ κ lam M}
+def IU1637.Normal.NamedLower.{u} : (P : Type u) →
+  [Preorder P] → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Prop :=
+fun P [Preorder P] θ κ lam μ =>
+  GroundWordCover θ κ lam (Carrier μ) ∧ cover θ κ lam ≤ μ ∧ cardinalCollapseTruth (cover θ κ lam) = ⊥
+IU1637.Normal.named_iff_covers.{u} {P : Type u} [Preorder P] {lam κ μ : Cardinal.{u}} {M L : Name (PosetRO P)} {p : P}
+  (hκ : ℵ₀ ≤ κ) (hf : condition p ≤ family κ μ M) (h : Indexing μ (condition p) M L) :
+  condition p ≤ namedCovers lam κ μ M ↔ Covers lam p (tables κ μ L)
+IU1637.Normal.family_eq_matrix.{u} {P : Type u} [Preorder P] {lam κ μ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) :
+  familyTruth P lam κ μ = matrixTruth P lam κ μ
+IU1637.Normal.named_omitted_coordinate_and_add.{u} (ρ lam κ θ : Cardinal.{u}) (hρ : ρ.IsRegular) (h : Radii ρ lam κ θ) :
+  (∀ (P : Type u) [inst : Preorder P],
+      Preserves P →
+        ∀ (W : Words P ρ θ) (μ : Cardinal.{u}) (b : PosetRO P) (M : Name (PosetRO P)),
+          ⊥ < b → NamedSupports κ b W M → b ≤ namedCovers lam κ μ M → NamedLower P θ κ lam μ) ∧
+    (ρ ^< ρ = ρ →
+      ∀ (μ : Cardinal.{u}) (b : PosetRO (AddPoset ρ θ)) (M : Name (PosetRO (AddPoset ρ θ))),
+        ⊥ < b → b ≤ namedCovers lam κ μ M → NamedLower (AddPoset ρ θ) θ κ lam μ)
+IU1637.Normal.named_below.{u} {P : Type u} [Preorder P] {ρ lam κ θ μ : Cardinal.{u}} (hρ : ρ.IsRegular)
+  (h : Radii ρ lam κ θ) (hp : Preserves P) (W : Words P ρ θ)
+  (hs : ∀ (X : Name (PosetRO P)), valid κ X = ⊤ → ∃ S, NamedRetention κ W X S) (hlt : μ < cover θ κ lam) :
+  familyTruth P lam κ μ = ⊥
+IU1637.Normal.add_named_below.{u} {ρ lam κ θ μ : Cardinal.{u}} (hρ : ρ.IsRegular) (h : Radii ρ lam κ θ)
+  (hpow : ρ ^< ρ = ρ) (hlt : μ < cover θ κ lam) : familyTruth (AddPoset ρ θ) lam κ μ = ⊥
+exit=0
