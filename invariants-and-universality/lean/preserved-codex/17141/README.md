@@ -1,0 +1,13 @@
+# §17.14.1: bounded-degree planar hosts
+
+[`PlanarHost.boundedDegreePlanarHostsTopological`](KoebeWork/Theorem17141.lean#L12) proves both [printed conclusions](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/planar-bounded-hosts.tex#L17-L26). For each finite degree bound, the host is one connected countable graph of uniformly finite degree for every countable planar guest, with induced embeddings. Every ordinary host, including an uncountable one, converts to an induced host with cubic degree growth and quadratic growth for guests of degree at most three. Planarity is expressed by simple continuous arc drawings; no straight-line, local-finiteness-of-drawing or prescribed-outer-face assumption is imposed on the guests.
+
+The previously conditional [finite-map result](../17141-scoped/PlanarBoundedHosts.lean#L36) is applied to [the checked `PlanarHost.koebe`](KoebeWork/Koebe.lean#L8). The [drawing-to-plane-map theorem](KoebeWork/Topological.lean#L71) and [direct conversion of ordinary hosts for the same drawing class](KoebeWork/DrawConversion.lean#L38) close the other model boundary. The finite-map endpoint is also available as [`PlanarHost.uni_val_planar_bounded`](KoebeWork/Endpoint.lean#L8).
+
+The [original strict compile and fresh stock kernel transcript](NewReceipts/FullAudit-redacted.log), [new declaration inventory](NewReceipts/inventory-redacted.log), [source bindings](NewReceipts/bindings-redacted.log) and [source hashes](NewReceipts/sources.tsv) cover all 43 new modules; 697 new constants were replay-eligible, no new constants were skipped, and no axioms were introduced. The 32 original axiom reports use only the standard axioms. Select the [exact 23 earlier and 43 new modules](public-replay-order.tsv) without adding second copies of the earlier files. The [preservation receipt](NewReceipts/preservation.log) matches those original earlier bytes. Lean 4.35.0 / Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+Original archive SHA-256 `c05ceea34c7f1afe628f88364f77d975c768038d86637897d470ba4f47008dc8`. Only original machine paths in the transcripts and nominal import log are redacted. Their respective unredacted SHA-256:
+- `NewReceipts/FullAudit.log`: `0699346a44892bccb1fc7592972688f5fb7f158a2d380b6435acd455a87de293`
+- `NewReceipts/bindings.log`: `bcc1fbd55148ecb47a9b0f5973829963c7d57bed367c688465abd907323884a5`
+- `NewReceipts/inventory.log`: `c4ef51f4cc51b3a9a7f2fedbdb83d93b52c1fe175781488a927a2c57879745ef`
+- `NewReceipts/imports.tsv`: `2f6b2959c54a0bf325b48b124c91fa0216c10b20955b81188f538ea8847e8f17`
