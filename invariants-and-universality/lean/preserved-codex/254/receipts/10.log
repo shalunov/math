@@ -1,0 +1,477 @@
+@InvariantsUniversality.LeastSupports.IdealField.cell_limit : ∀ {L : Type} (e : ℕ ≃ (L × ℕ) × ℕ)
+  (v :
+    ℕ →
+      InvariantsUniversality.LeastSupports.IdealField.CellBase L →
+        InvariantsUniversality.LeastSupports.IdealField.CellBase L)
+  (s : ℕ → InvariantsUniversality.LeastSupports.IdealField.SlotIndex L) (m : ℕ → ℕ)
+  (d : InvariantsUniversality.LeastSupports.IdealField.Parameters L),
+  (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), v 0 x = d.1) →
+    (∀ (n : ℕ) (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L) (i : L × ℕ) (k : ℕ),
+        v (n + 1) x i k =
+          (v n x i k ^^
+            if x (e n).1 (e n).2 = true then InvariantsUniversality.LeastSupports.IdealField.slotShift (s n) d.2 i k
+            else false)) →
+      (∀ (n : ℕ), (s n).1 = (e n).1) →
+        (∀ (n : ℕ), n ≤ (s n).2.1) →
+          (∀ (n : ℕ), InvariantsUniversality.LeastSupports.IdealField.slotShift (s n) d.2 (s n).1 (m n) = true) →
+            (∀ (n k : ℕ), n < k → m n < (s k).2.1) →
+              ∃ r,
+                Continuous r ∧
+                  Function.Injective r ∧
+                    (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L) (i : L × ℕ),
+                        r x i = r y i ↔ x i = y i) ∧
+                      ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+                        Filter.Tendsto (fun n => v n x) Filter.atTop (nhds (r x))
+'InvariantsUniversality.LeastSupports.IdealField.cell_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.common_limit : ∀ {X D Y : Type} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace D] [BaireSpace D] [inst_3 : MetricSpace Y] [CompleteSpace Y]
+  {W : Set ((X × Y) × InvariantsUniversality.LeastSupports.IdealField.Witness)},
+  IsClosed W →
+    ∀ {R : Set (X × Y)},
+      InvariantsUniversality.LeastSupports.IdealField.projectionAt W
+            InvariantsUniversality.LeastSupports.IdealField.emptyWord =
+          R →
+        ∀ (r : X → X) (v : ℕ → X → D → X) (d : D) (p : ℕ → X → InvariantsUniversality.LeastSupports.IdealField.Word)
+          (A : ℕ → Set D) (U : ℕ → Set Y),
+          (∀ (n : ℕ), IsOpen (A n)) →
+            (∀ (n : ℕ), d ∈ A n) →
+              (∀ (n : ℕ) (x : X), Continuous (v n x)) →
+                (∀ (x : X), Filter.Tendsto (fun n => v n x d) Filter.atTop (nhds (r x))) →
+                  (∀ (x : X), p 0 x = InvariantsUniversality.LeastSupports.IdealField.emptyWord) →
+                    (∀ (n : ℕ) (x : X),
+                        ∃ i, p (n + 1) x = InvariantsUniversality.LeastSupports.IdealField.child (p n x) i) →
+                      (∀ (n : ℕ), U (n + 1) ⊆ U n) →
+                        (∀ (n : ℕ), ∀ y ∈ U (n + 1), ∀ z ∈ U (n + 1), dist y z < 1 / (↑n + 1)) →
+                          (∀ (n : ℕ),
+                              ∀ᶠ (b : D) in residual D,
+                                b ∈ A n →
+                                  ∃ y ∈ U n,
+                                    ∀ (x : X),
+                                      (v n x b, y) ∈
+                                        InvariantsUniversality.LeastSupports.IdealField.stage W 0 (p n x)) →
+                            ∃ y, ∀ (x : X), (r x, y) ∈ R
+'InvariantsUniversality.LeastSupports.IdealField.common_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.clopen_prefix_box : ∀ {I : Type} (F : Finset I)
+  (V : I → Set InvariantsUniversality.LeastSupports.IdealField.Shift),
+  (∀ i ∈ F, ∃ x n, V i = PiNat.cylinder x n) → IsClopen ((↑F).pi V)
+'InvariantsUniversality.LeastSupports.IdealField.clopen_prefix_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.fresh_box : ∀ {L : Type} (i : L × ℕ) (N : ℕ)
+  (used : Finset (InvariantsUniversality.LeastSupports.IdealField.SlotIndex L))
+  {B : Set (InvariantsUniversality.LeastSupports.IdealField.Parameters L)},
+  IsOpen B →
+    B.Nonempty →
+      ∃ s,
+        s.1 = i ∧
+          N ≤ s.2.1 ∧
+            s ∉ used ∧
+              ∃ A,
+                IsClopen A ∧
+                  A.Nonempty ∧
+                    InvariantsUniversality.LeastSupports.IdealField.redact s ⁻¹' A ⊆ B ∧
+                      ∀ d ∈ A,
+                        ∀ (t : InvariantsUniversality.LeastSupports.IdealField.Shift),
+                          InvariantsUniversality.LeastSupports.IdealField.tailAction s d t ∈ A
+'InvariantsUniversality.LeastSupports.IdealField.fresh_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.move_eq_tailAction : ∀ {J : Set ℕ}
+  (s : InvariantsUniversality.LeastSupports.IdealField.SlotIndex ↑J)
+  (d : InvariantsUniversality.LeastSupports.IdealField.Reduced s)
+  (t : IdealCategory.Tail (InvariantsUniversality.LeastSupports.IdealField.offsetIndex s)),
+  IdealCategory.move s.1 d t =
+    InvariantsUniversality.LeastSupports.IdealField.tailAction s d
+      ((InvariantsUniversality.LeastSupports.IdealField.tailChart s) t)
+'InvariantsUniversality.LeastSupports.IdealField.move_eq_tailAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.actual_add : ∀ {J : Set ℕ}
+  (s : InvariantsUniversality.LeastSupports.IdealField.SlotIndex ↑J) (hJ : J = {0} ∨ J = Set.univ)
+  (A : Set (InvariantsUniversality.LeastSupports.IdealField.Reduced s))
+  (hst :
+    ∀ d ∈ A,
+      ∀ (t : InvariantsUniversality.LeastSupports.IdealField.Shift),
+        InvariantsUniversality.LeastSupports.IdealField.tailAction s d t ∈ A)
+  (d : (InvariantsUniversality.LeastSupports.IdealField.actualStage s hJ A hst).D)
+  (t : (InvariantsUniversality.LeastSupports.IdealField.actualStage s hJ A hst).V),
+  ↑(d + t) =
+    InvariantsUniversality.LeastSupports.IdealField.tailAction s (↑d)
+      ((InvariantsUniversality.LeastSupports.IdealField.actualStage s hJ A hst).chart t)
+'InvariantsUniversality.LeastSupports.IdealField.actual_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.actual_add_continuous : ∀ {J : Set ℕ}
+  (s : InvariantsUniversality.LeastSupports.IdealField.SlotIndex ↑J) (hJ : J = {0} ∨ J = Set.univ)
+  (A : Set (InvariantsUniversality.LeastSupports.IdealField.Reduced s))
+  (hst :
+    ∀ d ∈ A,
+      ∀ (t : InvariantsUniversality.LeastSupports.IdealField.Shift),
+        InvariantsUniversality.LeastSupports.IdealField.tailAction s d t ∈ A),
+  Continuous fun q => q.1 + q.2
+'InvariantsUniversality.LeastSupports.IdealField.actual_add_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.chart_sub : ∀ {J : Set ℕ}
+  (s : InvariantsUniversality.LeastSupports.IdealField.SlotIndex ↑J) (hJ : J = {0} ∨ J = Set.univ)
+  (A : Set (InvariantsUniversality.LeastSupports.IdealField.Reduced s))
+  (hst :
+    ∀ d ∈ A,
+      ∀ (t : InvariantsUniversality.LeastSupports.IdealField.Shift),
+        InvariantsUniversality.LeastSupports.IdealField.tailAction s d t ∈ A)
+  (t u : (InvariantsUniversality.LeastSupports.IdealField.actualStage s hJ A hst).V),
+  (InvariantsUniversality.LeastSupports.IdealField.actualStage s hJ A hst).chart (u - t) =
+    InvariantsUniversality.LeastSupports.IdealField.shiftXor
+      ((InvariantsUniversality.LeastSupports.IdealField.actualStage s hJ A hst).chart t)
+      ((InvariantsUniversality.LeastSupports.IdealField.actualStage s hJ A hst).chart u)
+'InvariantsUniversality.LeastSupports.IdealField.chart_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.actual_change : ∀ {J : Set ℕ}
+  (s : InvariantsUniversality.LeastSupports.IdealField.SlotIndex ↑J) (hJ : J = {0} ∨ J = Set.univ)
+  (A : Set (InvariantsUniversality.LeastSupports.IdealField.Reduced s))
+  (hst :
+    ∀ d ∈ A,
+      ∀ (t : InvariantsUniversality.LeastSupports.IdealField.Shift),
+        InvariantsUniversality.LeastSupports.IdealField.tailAction s d t ∈ A)
+  {Y : Type} {n : ℕ}
+  (B : IdealCategory.Bank (InvariantsUniversality.LeastSupports.IdealField.actualStage s hJ A hst) Y n)
+  (ξ : IdealCategory.Rank),
+  (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+      InvariantsUniversality.LeastSupports.IdealField.sameP x y → B.I x = B.I y) →
+    Nonempty (B.Change ξ)
+'InvariantsUniversality.LeastSupports.IdealField.actual_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantsUniversality.LeastSupports.IdealField.rank_card_iff : ∀ (a : Ordinal.{0}),
+  (Set.Iio a).Countable ↔ a.card ≤ Cardinal.aleph0
+'InvariantsUniversality.LeastSupports.IdealField.rank_card_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.positive_graph : ∀ {Z D Y : Type} [inst : MeasurableSpace Z]
+  [inst_1 : MeasurableSpace Y] [inst_2 : MeasurableSpace D] [StandardBorelSpace D] {I : Z → Set (Set Y)},
+  InvariantsUniversality.LeastSupports.IdealField.BorelPositivity I →
+    ∀ {x : D → Z}, Measurable x → ∀ {A : D → Set Y}, MeasurableSet {q | q.2 ∈ A q.1} → MeasurableSet {d | A d ∉ I (x d)}
+'InvariantsUniversality.LeastSupports.IdealField.positive_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.bank_split : ∀ {J : Set ℕ}
+  (s : InvariantsUniversality.LeastSupports.IdealField.SlotIndex ↑J),
+  J = {0} ∨ J = Set.univ →
+    ∀ {Y ι : Type} [inst : TopologicalSpace Y] [SecondCountableTopology Y] [inst_2 : MeasurableSpace Y] [BorelSpace Y]
+      {n : ℕ} {I : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J → Set (Set Y)},
+      InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I →
+        InvariantsUniversality.LeastSupports.IdealField.BorelPositivity I →
+          (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+              InvariantsUniversality.LeastSupports.IdealField.BorelCCC I x) →
+            (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+                InvariantsUniversality.LeastSupports.IdealField.sameP x y → I x = I y) →
+              ∀
+                {W :
+                  Set
+                    ((InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J × Y) ×
+                      InvariantsUniversality.LeastSupports.IdealField.Witness)}
+                {cols :
+                  InvariantsUniversality.LeastSupports.IdealField.Reduced s →
+                    ι → InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J},
+                (∀ (i : ι), Continuous fun d => cols d i) →
+                  ∀ {S : Fin n → Finset ι} {U : Fin n → Set Y},
+                    (∀ (j : Fin n), IsOpen (U j)) →
+                      ∀ {p : Fin n → ι → InvariantsUniversality.LeastSupports.IdealField.Word}
+                        {A : Set (InvariantsUniversality.LeastSupports.IdealField.Reduced s)},
+                        IsClopen A →
+                          A.Nonempty →
+                            (∀ d ∈ A,
+                                ∀ (t : InvariantsUniversality.LeastSupports.IdealField.Shift),
+                                  InvariantsUniversality.LeastSupports.IdealField.tailAction s d t ∈ A) →
+                              ∀ {a : Ordinal.{0}},
+                                (Set.Iio a).Countable →
+                                  (∀ᶠ (d : InvariantsUniversality.LeastSupports.IdealField.Reduced s) in
+                                      residual (InvariantsUniversality.LeastSupports.IdealField.Reduced s),
+                                      d ∈ A →
+                                        d ∈
+                                          InvariantsUniversality.LeastSupports.IdealField.patchTest I Prod.fst W cols S
+                                            U p a) →
+                                    ¬IsMeagre
+                                        (InvariantsUniversality.LeastSupports.IdealField.redact s ⁻¹' A ∩
+                                          {d |
+                                            ∀ (j : Fin n),
+                                              InvariantsUniversality.LeastSupports.IdealField.patch W
+                                                    (cols ∘ InvariantsUniversality.LeastSupports.IdealField.redact s) S
+                                                    U p a j d ∩
+                                                  InvariantsUniversality.LeastSupports.IdealField.patch W
+                                                    (cols ∘ InvariantsUniversality.LeastSupports.IdealField.redact s) S
+                                                    U p a j
+                                                    (InvariantsUniversality.LeastSupports.IdealField.slotTranslate s
+                                                      d) ∉
+                                                I d.1})
+'InvariantsUniversality.LeastSupports.IdealField.bank_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.next_level : ∀ {J : Set ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ {Y : Type} [inst : MetricSpace Y] [SecondCountableTopology Y] [inst_2 : MeasurableSpace Y] [BorelSpace Y]
+      {I : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J → Set (Set Y)},
+      InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I →
+        InvariantsUniversality.LeastSupports.IdealField.BorelPositivity I →
+          (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+              InvariantsUniversality.LeastSupports.IdealField.BorelCCC I x) →
+            (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+                InvariantsUniversality.LeastSupports.IdealField.sameP x y → I x = I y) →
+              ∀
+                {W :
+                  Set
+                    ((InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J × Y) ×
+                      InvariantsUniversality.LeastSupports.IdealField.Witness)}
+                (e : ℕ ≃ (↑J × ℕ) × ℕ) (n : ℕ) (l : InvariantsUniversality.LeastSupports.IdealField.Level I W),
+                ∃ l' s k,
+                  s.1 = (e n).1 ∧
+                    max n l.cap ≤ s.2.1 ∧
+                      s.2.1 ≤ k ∧
+                        l'.cap = k + 1 ∧
+                          l'.base ⊆ l.base ∧
+                            l'.target ⊆ l.target ∧
+                              (∀ y ∈ l'.target, ∀ z ∈ l'.target, dist y z < 1 / (↑n + 1)) ∧
+                                (∀ d ∈ l'.base,
+                                    InvariantsUniversality.LeastSupports.IdealField.slotShift s d.2 s.1 k = true) ∧
+                                  (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+                                      ∃ i,
+                                        l'.word (l'.idx x) =
+                                          InvariantsUniversality.LeastSupports.IdealField.child (l.word (l.idx x)) i) ∧
+                                    ∀ (d : InvariantsUniversality.LeastSupports.IdealField.Parameters ↑J)
+                                      (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J) (i : ↑J × ℕ)
+                                      (j : ℕ),
+                                      l'.cols d (l'.idx x) i j =
+                                        (l.cols d (l.idx x) i j ^^
+                                          if x (e n).1 (e n).2 = true then
+                                            InvariantsUniversality.LeastSupports.IdealField.slotShift s d.2 i j
+                                          else false)
+'InvariantsUniversality.LeastSupports.IdealField.next_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.initial_level : ∀ {L Y : Type} [inst : MetricSpace Y]
+  {I : InvariantsUniversality.LeastSupports.IdealField.CellBase L → Set (Set Y)}
+  {W :
+    Set
+      ((InvariantsUniversality.LeastSupports.IdealField.CellBase L × Y) ×
+        InvariantsUniversality.LeastSupports.IdealField.Witness)},
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I →
+    ∀ {R : Set (InvariantsUniversality.LeastSupports.IdealField.CellBase L × Y)},
+      InvariantsUniversality.LeastSupports.IdealField.projectionAt W
+            InvariantsUniversality.LeastSupports.IdealField.emptyWord =
+          R →
+        (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), {y | (x, y) ∈ R} ∉ I x) →
+          ∃ l,
+            (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+                l.word (l.idx x) = InvariantsUniversality.LeastSupports.IdealField.emptyWord) ∧
+              ∀ (d : InvariantsUniversality.LeastSupports.IdealField.Parameters L)
+                (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), l.cols d (l.idx x) = d.1
+'InvariantsUniversality.LeastSupports.IdealField.initial_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.advance_level : ∀ {L Y : Type} [inst : MetricSpace Y]
+  {I : InvariantsUniversality.LeastSupports.IdealField.CellBase L → Set (Set Y)}
+  {W :
+    Set
+      ((InvariantsUniversality.LeastSupports.IdealField.CellBase L × Y) ×
+        InvariantsUniversality.LeastSupports.IdealField.Witness)}
+  (l : InvariantsUniversality.LeastSupports.IdealField.Level I W) (e : ℕ ≃ (L × ℕ) × ℕ) (n : ℕ)
+  (s : InvariantsUniversality.LeastSupports.IdealField.SlotIndex L),
+  s.1 = (e n).1 →
+    max n l.cap ≤ s.2.1 →
+      s ∉ l.used →
+        ∀ (C : Set (InvariantsUniversality.LeastSupports.IdealField.Parameters L)),
+          IsClopen C →
+            C.Nonempty →
+              C ⊆ l.base →
+                ∀ (k : ℕ),
+                  s.2.1 ≤ k →
+                    (∀ d ∈ C, InvariantsUniversality.LeastSupports.IdealField.slotShift s d.2 s.1 k = true) →
+                      ∀ (T : Set Y),
+                        IsOpen T →
+                          closure T ⊆ l.target →
+                            (∀ y ∈ T, ∀ z ∈ T, dist y z < 1 / (↑n + 1)) →
+                              ∀ (f : l.ι × Bool → ℕ),
+                                (∀ (a : Ordinal.{0}),
+                                    (Set.Iio a).Countable →
+                                      ∀ᶠ (d : InvariantsUniversality.LeastSupports.IdealField.Parameters L) in
+                                        residual (InvariantsUniversality.LeastSupports.IdealField.Parameters L),
+                                        d ∈ C →
+                                          {y |
+                                              y ∈ T ∧
+                                                ∀ (i : l.ι × Bool),
+                                                  (InvariantsUniversality.LeastSupports.IdealField.doubleColumns s
+                                                        l.cols d i,
+                                                      y) ∈
+                                                    InvariantsUniversality.LeastSupports.IdealField.stage W a
+                                                      (InvariantsUniversality.LeastSupports.IdealField.child
+                                                        (l.word i.1) (f i))} ∉
+                                            I d.1) →
+                                  ∃ l',
+                                    l'.base = C ∧
+                                      l'.target = T ∧
+                                        l'.cap = k + 1 ∧
+                                          (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+                                              ∃ i,
+                                                l'.word (l'.idx x) =
+                                                  InvariantsUniversality.LeastSupports.IdealField.child
+                                                    (l.word (l.idx x)) i) ∧
+                                            ∀ (d : InvariantsUniversality.LeastSupports.IdealField.Parameters L)
+                                              (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L)
+                                              (i : L × ℕ) (j : ℕ),
+                                              l'.cols d (l'.idx x) i j =
+                                                (l.cols d (l.idx x) i j ^^
+                                                  if x (e n).1 (e n).2 = true then
+                                                    InvariantsUniversality.LeastSupports.IdealField.slotShift s d.2 i j
+                                                  else false)
+'InvariantsUniversality.LeastSupports.IdealField.advance_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.fuse_levels : ∀ {L Y : Type} [inst : MetricSpace Y] [CompleteSpace Y]
+  {I : InvariantsUniversality.LeastSupports.IdealField.CellBase L → Set (Set Y)}
+  {W :
+    Set
+      ((InvariantsUniversality.LeastSupports.IdealField.CellBase L × Y) ×
+        InvariantsUniversality.LeastSupports.IdealField.Witness)},
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I →
+    IsClosed W →
+      ∀ {R : Set (InvariantsUniversality.LeastSupports.IdealField.CellBase L × Y)},
+        InvariantsUniversality.LeastSupports.IdealField.projectionAt W
+              InvariantsUniversality.LeastSupports.IdealField.emptyWord =
+            R →
+          (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), {y | (x, y) ∈ R} ∉ I x) →
+            ∀ (e : ℕ ≃ (L × ℕ) × ℕ),
+              (∀ (n : ℕ) (l : InvariantsUniversality.LeastSupports.IdealField.Level I W),
+                  ∃ l' s k,
+                    s.1 = (e n).1 ∧
+                      max n l.cap ≤ s.2.1 ∧
+                        s.2.1 ≤ k ∧
+                          l'.cap = k + 1 ∧
+                            l'.base ⊆ l.base ∧
+                              l'.target ⊆ l.target ∧
+                                (∀ y ∈ l'.target, ∀ z ∈ l'.target, dist y z < 1 / (↑n + 1)) ∧
+                                  (∀ d ∈ l'.base,
+                                      InvariantsUniversality.LeastSupports.IdealField.slotShift s d.2 s.1 k = true) ∧
+                                    (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+                                        ∃ i,
+                                          l'.word (l'.idx x) =
+                                            InvariantsUniversality.LeastSupports.IdealField.child (l.word (l.idx x))
+                                              i) ∧
+                                      ∀ (d : InvariantsUniversality.LeastSupports.IdealField.Parameters L)
+                                        (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L) (i : L × ℕ)
+                                        (j : ℕ),
+                                        l'.cols d (l'.idx x) i j =
+                                          (l.cols d (l.idx x) i j ^^
+                                            if x (e n).1 (e n).2 = true then
+                                              InvariantsUniversality.LeastSupports.IdealField.slotShift s d.2 i j
+                                            else false)) →
+                ∃ r,
+                  Continuous r ∧
+                    Function.Injective r ∧
+                      (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L) (i : L × ℕ),
+                          r x i = r y i ↔ x i = y i) ∧
+                        ∃ y, ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), (r x, y) ∈ R
+'InvariantsUniversality.LeastSupports.IdealField.fuse_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.printed_254 : ∀ {Y : Type} [inst : TopologicalSpace Y] [PolishSpace Y]
+  [inst_2 : MeasurableSpace Y] [BorelSpace Y] {J : Set ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ (I : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J → Set (Set Y)),
+      InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I →
+        (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+            InvariantsUniversality.LeastSupports.IdealField.sameP x y → I x = I y) →
+          (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+              InvariantsUniversality.LeastSupports.IdealField.BorelCCC I x) →
+            InvariantsUniversality.LeastSupports.IdealField.BorelPositivity I →
+              ∀ (R : Set (InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J × Y)),
+                MeasureTheory.AnalyticSet R →
+                  (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J), {y | (x, y) ∈ R} ∉ I x) →
+                    ∃ r,
+                      Continuous r ∧
+                        Function.Injective r ∧
+                          (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J) (i : ↑J × ℕ),
+                              r x i = r y i ↔ x i = y i) ∧
+                            ∃ y, ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J), (r x, y) ∈ R
+'InvariantsUniversality.LeastSupports.IdealField.printed_254' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.printed_254_oneColumn : ∀ {Y : Type} [inst : TopologicalSpace Y]
+  [PolishSpace Y] [inst_2 : MeasurableSpace Y] [BorelSpace Y]
+  (I :
+    InvariantsUniversality.LeastSupports.IdealField.CellBase InvariantsUniversality.LeastSupports.IdealField.OneColumn →
+      Set (Set Y)),
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I →
+    (∀
+        (x y :
+          InvariantsUniversality.LeastSupports.IdealField.CellBase
+            InvariantsUniversality.LeastSupports.IdealField.OneColumn),
+        InvariantsUniversality.LeastSupports.IdealField.sameP x y → I x = I y) →
+      (∀
+          (x :
+            InvariantsUniversality.LeastSupports.IdealField.CellBase
+              InvariantsUniversality.LeastSupports.IdealField.OneColumn),
+          InvariantsUniversality.LeastSupports.IdealField.BorelCCC I x) →
+        InvariantsUniversality.LeastSupports.IdealField.BorelPositivity I →
+          ∀
+            (R :
+              Set
+                (InvariantsUniversality.LeastSupports.IdealField.CellBase
+                    InvariantsUniversality.LeastSupports.IdealField.OneColumn ×
+                  Y)),
+            MeasureTheory.AnalyticSet R →
+              (∀
+                  (x :
+                    InvariantsUniversality.LeastSupports.IdealField.CellBase
+                      InvariantsUniversality.LeastSupports.IdealField.OneColumn),
+                  {y | (x, y) ∈ R} ∉ I x) →
+                ∃ r,
+                  Continuous r ∧
+                    Function.Injective r ∧
+                      (∀
+                          (x y :
+                            InvariantsUniversality.LeastSupports.IdealField.CellBase
+                              InvariantsUniversality.LeastSupports.IdealField.OneColumn)
+                          (i : InvariantsUniversality.LeastSupports.IdealField.OneColumn × ℕ),
+                          r x i = r y i ↔ x i = y i) ∧
+                        ∃ y,
+                          ∀
+                            (x :
+                              InvariantsUniversality.LeastSupports.IdealField.CellBase
+                                InvariantsUniversality.LeastSupports.IdealField.OneColumn),
+                            (r x, y) ∈ R
+'InvariantsUniversality.LeastSupports.IdealField.printed_254_oneColumn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.printed_254_relabel : ∀ {Y : Type} [inst : TopologicalSpace Y]
+  [PolishSpace Y] [inst_2 : MeasurableSpace Y] [BorelSpace Y] {J : Set ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ {L : Type} [Countable L] (e : ↑J ≃ L)
+      (I : InvariantsUniversality.LeastSupports.IdealField.CellBase L → Set (Set Y)),
+      InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I →
+        (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+            InvariantsUniversality.LeastSupports.IdealField.sameP x y → I x = I y) →
+          (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+              InvariantsUniversality.LeastSupports.IdealField.BorelCCC I x) →
+            InvariantsUniversality.LeastSupports.IdealField.BorelPositivity I →
+              ∀ (R : Set (InvariantsUniversality.LeastSupports.IdealField.CellBase L × Y)),
+                MeasureTheory.AnalyticSet R →
+                  (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), {y | (x, y) ∈ R} ∉ I x) →
+                    ∃ r,
+                      Continuous r ∧
+                        Function.Injective r ∧
+                          (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L) (i : L × ℕ),
+                              r x i = r y i ↔ x i = y i) ∧
+                            ∃ y, ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), (r x, y) ∈ R
+'InvariantsUniversality.LeastSupports.IdealField.printed_254_relabel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealField.printed_254_nat : ∀ {Y : Type} [inst : TopologicalSpace Y]
+  [PolishSpace Y] [inst_2 : MeasurableSpace Y] [BorelSpace Y]
+  (I : InvariantsUniversality.LeastSupports.IdealField.CellBase ℕ → Set (Set Y)),
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I →
+    (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase ℕ),
+        InvariantsUniversality.LeastSupports.IdealField.sameP x y → I x = I y) →
+      (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ℕ),
+          InvariantsUniversality.LeastSupports.IdealField.BorelCCC I x) →
+        InvariantsUniversality.LeastSupports.IdealField.BorelPositivity I →
+          ∀ (R : Set (InvariantsUniversality.LeastSupports.IdealField.CellBase ℕ × Y)),
+            MeasureTheory.AnalyticSet R →
+              (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ℕ), {y | (x, y) ∈ R} ∉ I x) →
+                ∃ r,
+                  Continuous r ∧
+                    Function.Injective r ∧
+                      (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase ℕ) (i : ℕ × ℕ),
+                          r x i = r y i ↔ x i = y i) ∧
+                        ∃ y, ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ℕ), (r x, y) ∈ R
+'InvariantsUniversality.LeastSupports.IdealField.printed_254_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
