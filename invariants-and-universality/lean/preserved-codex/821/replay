@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source env.sh
+for m in "$@"; do
+ [[ $m == J821* ]] || exit 1
+ test out/$m.olean -nt src/$m.lean
+ leanchecker --verbose "$m" >logs/$m.kernel.log 2>&1 || { cat logs/$m.kernel.log;exit 1; }
+ grep -q "replaying $m" logs/$m.kernel.log
+ sha256sum src/$m.lean out/$m.olean logs/$m.log logs/$m.kernel.log >> new.sha256
+ echo "$m" >> order.txt
+ echo "kernel $m ok"
+done

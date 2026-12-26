@@ -544,6 +544,7 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | Printed claim | Lean theorem | Scope |
 | --- | --- | --- |
+| 8.2.1 | [J821Final](preserved-codex/821/src/J821Final.lean), [verification](preserved-codex/821/README.md) | In arbitrary internal ZF+AD models, both conull and comeager Borel selection for each total internal relation on reals, with actual internal selector graphs and coded null and dense-open witnesses |
 | 8.2.2 | [Diagonal evaluation](preserved-codex/822/IU822FairWhole.lean#L13-L30) | In arbitrary membership models of ZF and internal AD, the actual internal fair law, every prescribed internal Borel probability, and category give the three conclusions on one exact cone test H. [Verification](preserved-codex/822/README.md). |
 
 ### Further complete results
