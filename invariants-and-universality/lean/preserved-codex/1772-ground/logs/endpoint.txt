@@ -1,0 +1,349 @@
+MixedBV.Ground.uni_val_mixed_ground.{u} {κ : Cardinal.{u}}
+  (gch : ∀ (a : Cardinal.{u}), Cardinal.aleph0 ≤ a → 2 ^ a = Order.succ a) (hκ : κ.IsSingular)
+  (ν : SparseSpectrum.Index κ → Cardinal.{u}) (reg : ∀ (i : SparseSpectrum.Index κ), (ν i).IsRegular)
+  (below : ∀ (i : SparseSpectrum.Index κ), ν i < κ) (cof : ∀ b < κ, ∃ i, b < ν i)
+  (first : ∀ (i : SparseSpectrum.Index κ), (∀ (j : SparseSpectrum.Index κ), i ≤ j) → κ.ord.cof < ν i)
+  (space : SparseSpectrum.Spacing ν) (S : Set (SparseSpectrum.Index κ)) :
+  ∃ A,
+    A.ν = ν ∧
+      ∃ d,
+        MixedBV.OnSites A S gch d ∧
+          MixedBV.PrintedDisplays A S d ∧
+            MixedBV.Details A S d ∧
+              MixedBV.GateConclusions A S gch d ∧
+                MixedBV.Simultaneous A S gch d ∧
+                  MixedBV.OriginalSources A S gch d ∧
+                    MixedBV.InternalDisplays A S d ∧
+                      ∀ (M : ZFSet.{u}) (h : MixedBV.Ground.Contains (MixedBV.ProductOrder d) M),
+                        IUActualGroundForcing.ModelsGround M →
+                          ∀ (G : Set (MixedBV.Ground.stage h).forcing.Conditions)
+                            (hG : IUActualGroundForcing.Generic (MixedBV.Ground.stage h).forcing G),
+                            MixedBV.Ground.Actual (MixedBV.Ground.stage h) hG ∧
+                              MixedBV.Ground.NamedAt A S (MixedBV.Ground.stage h) hG ∧
+                                ∀ (i : SparseSpectrum.Index κ),
+                                  MixedBV.Ground.Gap (MixedBV.ProductOrder d) (MixedBV.Ground.stage h) hG (A.ν i)
+structure MixedBV.Ground.Coding.{u} (P : Type u) : Type (u + 1)
+number of parameters: 1
+fields:
+  MixedBV.Ground.Coding.tag : P → ZFSet.{u}
+  MixedBV.Ground.Coding.inj : Function.Injective self.tag
+constructor:
+  MixedBV.Ground.Coding.mk.{u} {P : Type u} (tag : P → ZFSet.{u}) (inj : Function.Injective tag) :
+    MixedBV.Ground.Coding P
+structure MixedBV.Ground.Stage.{u} (P : Type u) [Preorder P] : Type (u + 1)
+number of parameters: 2
+fields:
+  MixedBV.Ground.Stage.code : MixedBV.Ground.Coding P
+  MixedBV.Ground.Stage.M : ZFSet.{u}
+  MixedBV.Ground.Stage.down : ∀ {x y : ZFSet.{u}}, y ∈ self.M → x ∈ y → x ∈ self.M
+  MixedBV.Ground.Stage.carrier_mem : self.code.carrier ∈ self.M
+  MixedBV.Ground.Stage.order_mem : self.code.orderCode ∈ self.M
+constructor:
+  MixedBV.Ground.Stage.mk.{u} {P : Type u} [Preorder P] (code : MixedBV.Ground.Coding P) (M : ZFSet.{u})
+    (down : ∀ {x y : ZFSet.{u}}, y ∈ M → x ∈ y → x ∈ M) (carrier_mem : code.carrier ∈ M)
+    (order_mem : code.orderCode ∈ M) : MixedBV.Ground.Stage P
+structure MixedBV.Ground.Contains.{u} (P : Type u) [Preorder P] (M : ZFSet.{u}) : Prop
+number of parameters: 3
+fields:
+  MixedBV.Ground.Contains.down : ∀ {x y : ZFSet.{u}}, y ∈ M → x ∈ y → x ∈ M
+  MixedBV.Ground.Contains.carrier : (MixedBV.Ground.standard P).carrier ∈ M
+  MixedBV.Ground.Contains.order : (MixedBV.Ground.standard P).orderCode ∈ M
+constructor:
+  MixedBV.Ground.Contains.mk.{u} {P : Type u} [Preorder P] {M : ZFSet.{u}}
+    (down : ∀ {x y : ZFSet.{u}}, y ∈ M → x ∈ y → x ∈ M) (carrier : (MixedBV.Ground.standard P).carrier ∈ M)
+    (order : (MixedBV.Ground.standard P).orderCode ∈ M) : MixedBV.Ground.Contains P M
+structure MixedBV.Ground.Actual.{u} {P : Type u} [Preorder P] (S : MixedBV.Ground.Stage P)
+  {G : Set S.forcing.Conditions} (hG : IUActualGroundForcing.Generic S.forcing G) : Prop
+number of parameters: 5
+fields:
+  MixedBV.Ground.Actual.exactOrder : ∀ (p q : P), S.forcing.le (S.iso p) (S.iso q) ↔ p ≤ q
+  MixedBV.Ground.Actual.transitive : ∀ {x y : ZFSet.{u}},
+      y ∈ IUActualGroundForcing.extension S.forcing G → x ∈ y → x ∈ IUActualGroundForcing.extension S.forcing G
+  MixedBV.Ground.Actual.ground : S.M ⊆ IUActualGroundForcing.extension S.forcing G
+  MixedBV.Ground.Actual.filter : IUActualGroundForcing.filterSet S.forcing G ∈
+      IUActualGroundForcing.extension S.forcing G
+  MixedBV.Ground.Actual.domain : ∀ (X : ZFSet.{u}),
+      X ∈ IUActualGroundForcing.extension S.forcing G ↔ ∃ x, MixedBV.Ground.Stage.Represents hG x X
+  MixedBV.Ground.Actual.formulas : ∀ (v : List (MixedBV.Ground.Stage.Domain hG))
+      (φ : IUActualGroundForcing.Membership.Formula),
+      MixedBV.Ground.Stage.sat hG v φ ↔
+        IUActualGroundForcing.Membership.Formula.Realize (IUActualGroundForcing.extension S.forcing G)
+          (List.map (MixedBV.Ground.Stage.read hG) v) φ
+  MixedBV.Ground.Actual.edges : ∀ (x y E : EastonBV.Name (EastonGround.PosetRO P)) (X Y R : ZFSet.{u}),
+      MixedBV.Ground.Stage.Represents hG x X →
+        MixedBV.Ground.Stage.Represents hG y Y →
+          MixedBV.Ground.Stage.Represents hG E R → (X.pair Y ∈ R ↔ (S.generic hG).point.sees ((x.pair y).mem E))
+  MixedBV.Ground.Actual.power : ∀ (x : EastonBV.Name (EastonGround.PosetRO P)) (X : ZFSet.{u}) (a : Ordinal.{u}),
+      MixedBV.Ground.Stage.Represents hG x X →
+        MixedBV.Ground.ord a ∈ S.M →
+          (X ⊆ MixedBV.Ground.ord a ↔
+            ∀ (y : EastonBV.Name (EastonGround.PosetRO P)),
+              MixedBV.Ground.Stage.LocalName hG y →
+                (S.generic hG).point.sees (y.mem x) →
+                  (S.generic hG).point.sees (y.mem (EastonBV.Name.check (EastonBV.ordPreset a))))
+  MixedBV.Ground.Actual.noInjection : ∀ (κ μ : Cardinal.{u}),
+      μ < κ →
+        ∀ F ∈ IUActualGroundForcing.extension S.forcing G,
+          ¬MixedBV.Ground.Injects (MixedBV.Ground.ord κ.ord) (MixedBV.Ground.ord μ.ord) F
+  MixedBV.Ground.Actual.noShorter : ∀ (a : Ordinal.{u}),
+      ∀ μ < a.cof,
+        ∀ F ∈ IUActualGroundForcing.extension S.forcing G,
+          ¬MixedBV.Ground.Cofinal (MixedBV.Ground.ord μ.ord) (MixedBV.Ground.ord a) F
+  MixedBV.Ground.Actual.noAmbient : ∀ (A : MixedBV.Internal.Model (S.generic hG).point),
+      ¬Nonempty (A.Obj ≃ ↥(IUActualGroundForcing.extension S.forcing G))
+constructor:
+  MixedBV.Ground.Actual.mk.{u} {P : Type u} [Preorder P] {S : MixedBV.Ground.Stage P} {G : Set S.forcing.Conditions}
+    {hG : IUActualGroundForcing.Generic S.forcing G}
+    (exactOrder : ∀ (p q : P), S.forcing.le (S.iso p) (S.iso q) ↔ p ≤ q)
+    (transitive :
+      ∀ {x y : ZFSet.{u}},
+        y ∈ IUActualGroundForcing.extension S.forcing G → x ∈ y → x ∈ IUActualGroundForcing.extension S.forcing G)
+    (ground : S.M ⊆ IUActualGroundForcing.extension S.forcing G)
+    (filter : IUActualGroundForcing.filterSet S.forcing G ∈ IUActualGroundForcing.extension S.forcing G)
+    (domain :
+      ∀ (X : ZFSet.{u}), X ∈ IUActualGroundForcing.extension S.forcing G ↔ ∃ x, MixedBV.Ground.Stage.Represents hG x X)
+    (formulas :
+      ∀ (v : List (MixedBV.Ground.Stage.Domain hG)) (φ : IUActualGroundForcing.Membership.Formula),
+        MixedBV.Ground.Stage.sat hG v φ ↔
+          IUActualGroundForcing.Membership.Formula.Realize (IUActualGroundForcing.extension S.forcing G)
+            (List.map (MixedBV.Ground.Stage.read hG) v) φ)
+    (edges :
+      ∀ (x y E : EastonBV.Name (EastonGround.PosetRO P)) (X Y R : ZFSet.{u}),
+        MixedBV.Ground.Stage.Represents hG x X →
+          MixedBV.Ground.Stage.Represents hG y Y →
+            MixedBV.Ground.Stage.Represents hG E R → (X.pair Y ∈ R ↔ (S.generic hG).point.sees ((x.pair y).mem E)))
+    (power :
+      ∀ (x : EastonBV.Name (EastonGround.PosetRO P)) (X : ZFSet.{u}) (a : Ordinal.{u}),
+        MixedBV.Ground.Stage.Represents hG x X →
+          MixedBV.Ground.ord a ∈ S.M →
+            (X ⊆ MixedBV.Ground.ord a ↔
+              ∀ (y : EastonBV.Name (EastonGround.PosetRO P)),
+                MixedBV.Ground.Stage.LocalName hG y →
+                  (S.generic hG).point.sees (y.mem x) →
+                    (S.generic hG).point.sees (y.mem (EastonBV.Name.check (EastonBV.ordPreset a)))))
+    (noInjection :
+      ∀ (κ μ : Cardinal.{u}),
+        μ < κ →
+          ∀ F ∈ IUActualGroundForcing.extension S.forcing G,
+            ¬MixedBV.Ground.Injects (MixedBV.Ground.ord κ.ord) (MixedBV.Ground.ord μ.ord) F)
+    (noShorter :
+      ∀ (a : Ordinal.{u}),
+        ∀ μ < a.cof,
+          ∀ F ∈ IUActualGroundForcing.extension S.forcing G,
+            ¬MixedBV.Ground.Cofinal (MixedBV.Ground.ord μ.ord) (MixedBV.Ground.ord a) F)
+    (noAmbient :
+      ∀ (A : MixedBV.Internal.Model (S.generic hG).point),
+        ¬Nonempty (A.Obj ≃ ↥(IUActualGroundForcing.extension S.forcing G))) :
+    MixedBV.Ground.Actual S hG
+structure MixedBV.Ground.NamedAt.{u} {P : Type u} [Preorder P] {κ : Cardinal.{u}} (A : SparseSpectrum.GroundScale κ 0)
+  (S : Set (SparseSpectrum.Index κ)) (T : MixedBV.Ground.Stage P) {G : Set T.forcing.Conditions}
+  (hG : IUActualGroundForcing.Generic T.forcing G) : Prop
+number of parameters: 8
+fields:
+  MixedBV.Ground.NamedAt.infinite : ∀ (r : Cardinal.{u}),
+      Cardinal.aleph0 ≤ r →
+        MixedBV.Internal.NamedMinimum (T.generic hG).point MixedBV.Internal.Mode.unrestricted
+          (if r ∈ (fun i => Order.succ (A.ν i)) '' S then Order.succ r else 1)
+  MixedBV.Ground.NamedAt.singular : ∀ (ρ : Cardinal.{u}),
+      ρ.IsSingular →
+        ∀ (l : MixedBV.Levels ρ),
+          let t :=
+            if Cardinal.aleph ρ.ord = ρ ∨ sSup ((fun i => Order.succ (A.ν i)) '' S ∩ Set.Iio ρ) = ρ then Order.succ ρ
+            else 1;
+          MixedBV.Internal.NamedMinimum (T.generic hG).point (MixedBV.Internal.Mode.ordinary l) 1 ∧
+            MixedBV.Internal.NamedMinimum (T.generic hG).point (MixedBV.Internal.Mode.bipartite l) t ∧
+              MixedBV.Internal.NamedMinimum (T.generic hG).point (MixedBV.Internal.Mode.valency l) t ∧
+                MixedBV.Internal.NamedMinimum (T.generic hG).point (MixedBV.Internal.Mode.forest l)
+                  (if Cardinal.aleph ρ.ord = ρ then Order.succ ρ else 1)
+constructor:
+  MixedBV.Ground.NamedAt.mk.{u} {P : Type u} [Preorder P] {κ : Cardinal.{u}} {A : SparseSpectrum.GroundScale κ 0}
+    {S : Set (SparseSpectrum.Index κ)} {T : MixedBV.Ground.Stage P} {G : Set T.forcing.Conditions}
+    {hG : IUActualGroundForcing.Generic T.forcing G}
+    (infinite :
+      ∀ (r : Cardinal.{u}),
+        Cardinal.aleph0 ≤ r →
+          MixedBV.Internal.NamedMinimum (T.generic hG).point MixedBV.Internal.Mode.unrestricted
+            (if r ∈ (fun i => Order.succ (A.ν i)) '' S then Order.succ r else 1))
+    (singular :
+      ∀ (ρ : Cardinal.{u}),
+        ρ.IsSingular →
+          ∀ (l : MixedBV.Levels ρ),
+            let t :=
+              if Cardinal.aleph ρ.ord = ρ ∨ sSup ((fun i => Order.succ (A.ν i)) '' S ∩ Set.Iio ρ) = ρ then Order.succ ρ
+              else 1;
+            MixedBV.Internal.NamedMinimum (T.generic hG).point (MixedBV.Internal.Mode.ordinary l) 1 ∧
+              MixedBV.Internal.NamedMinimum (T.generic hG).point (MixedBV.Internal.Mode.bipartite l) t ∧
+                MixedBV.Internal.NamedMinimum (T.generic hG).point (MixedBV.Internal.Mode.valency l) t ∧
+                  MixedBV.Internal.NamedMinimum (T.generic hG).point (MixedBV.Internal.Mode.forest l)
+                    (if Cardinal.aleph ρ.ord = ρ then Order.succ ρ else 1)) :
+    MixedBV.Ground.NamedAt A S T hG
+def MixedBV.Ground.Gap.{u} : (P : Type u) →
+  [inst : Preorder P] →
+    (S : MixedBV.Ground.Stage P) →
+      {G : Set S.forcing.Conditions} → IUActualGroundForcing.Generic S.forcing G → Cardinal.{u} → Prop :=
+fun P [Preorder P] S {G} hG ν =>
+  MixedBV.Ground.ord ν.ord ∈ S.M ∧
+    (∃ E,
+        (∀ (i : (Order.succ (Order.succ ν)).ord.ToType), (E i).mem (MixedNames.powerName ν.ord) = ⊤) ∧
+          (∀ (i j : (Order.succ (Order.succ ν)).ord.ToType), i ≠ j → (E i).beq (E j) = ⊥) ∧
+            ∃ i, ¬MixedBV.Ground.Stage.LocalName hG (E i) ∧ S.encode (E i) ∉ S.M) ∧
+      ¬MixedBV.Ground.HasPowerLower (IUActualGroundForcing.extension S.forcing G) ν (Order.succ (Order.succ ν))
+def MixedBV.Ground.HasPowerLower.{u} : ZFSet.{u} → Cardinal.{u} → Cardinal.{u} → Prop :=
+fun N ν η =>
+  ∃ Y,
+    MixedBV.Ground.PowerObject N (MixedBV.Ground.ord ν.ord) Y ∧
+      ∃ F ∈ N, MixedBV.Ground.Injects (MixedBV.Ground.ord η.ord) Y F
+def MixedBV.Ground.PowerObject.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N X Y => Y ∈ N ∧ ∀ z ∈ N, z ∈ Y ↔ ∀ t ∈ N, t ∈ z → t ∈ X
+def MixedBV.Ground.Injects.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun X Y F => X.IsFunc Y F ∧ ∀ (x x' y : ZFSet.{u}), x.pair y ∈ F → x'.pair y ∈ F → x = x'
+def MixedBV.Ground.Stage.Represents.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {S : MixedBV.Ground.Stage P} →
+      {G : Set S.forcing.Conditions} →
+        IUActualGroundForcing.Generic S.forcing G → EastonBV.Name (EastonGround.PosetRO P) → ZFSet.{u} → Prop :=
+fun {P} [Preorder P] {S} {G} hG x X =>
+  ∃ τ ∈ S.M,
+    IUActualGroundForcing.HereditaryName S.forcing τ ∧
+      (S.generic hG).point.sees (x.beq (S.decode τ)) ∧ IUActualGroundForcing.val S.forcing G τ = X
+def MixedBV.Ground.Stage.LocalName.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {S : MixedBV.Ground.Stage P} →
+      {G : Set S.forcing.Conditions} →
+        IUActualGroundForcing.Generic S.forcing G → EastonBV.Name (EastonGround.PosetRO P) → Prop :=
+fun {P} [Preorder P] {S} {G} hG x => ∃ X, MixedBV.Ground.Stage.Represents hG x X
+@[reducible] def MixedBV.Ground.Stage.Domain.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {S : MixedBV.Ground.Stage P} →
+      {G : Set S.forcing.Conditions} → IUActualGroundForcing.Generic S.forcing G → Type (max 0 (u + 1)) :=
+fun {P} [Preorder P] {S} {G} hG => { x // MixedBV.Ground.Stage.LocalName hG x }
+def MixedBV.Ground.Stage.sat.{u} : {P : Type u} →
+  [inst : Preorder P] →
+    {S : MixedBV.Ground.Stage P} →
+      {G : Set S.forcing.Conditions} →
+        (hG : IUActualGroundForcing.Generic S.forcing G) →
+          List (MixedBV.Ground.Stage.Domain hG) → IUActualGroundForcing.Membership.Formula → Prop :=
+fun {P} [Preorder P] {S} {G} hG v x =>
+  IUActualGroundForcing.Membership.Formula.brecOn (motive := fun x => List (MixedBV.Ground.Stage.Domain hG) → Prop) x
+    (MixedBV.Ground.Stage.sat._f hG) v
+structure MixedBV.Internal.Model.{u} {P : Type u} [Preorder P] (W : MixedBV.Internal.Point P) : Type (u + 2)
+number of parameters: 3
+fields:
+  MixedBV.Internal.Model.Obj : Type (u + 1)
+  MixedBV.Internal.Model.eval : EastonBV.Name (EastonGround.PosetRO P) → self.Obj
+  MixedBV.Internal.Model.onto : Function.Surjective self.eval
+  MixedBV.Internal.Model.eq : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)),
+      self.eval s = self.eval t ↔ W.sees (s.beq t)
+  MixedBV.Internal.Model.belongs : self.Obj → self.Obj → Prop
+  MixedBV.Internal.Model.member : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)),
+      self.belongs (self.eval s) (self.eval t) ↔ W.sees (s.mem t)
+  MixedBV.Internal.Model.ordered : self.Obj → self.Obj → self.Obj
+  MixedBV.Internal.Model.pairEq : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)),
+      self.ordered (self.eval s) (self.eval t) = self.eval (s.pair t)
+constructor:
+  MixedBV.Internal.Model.mk.{u} {P : Type u} [Preorder P] {W : MixedBV.Internal.Point P} (Obj : Type (u + 1))
+    (eval : EastonBV.Name (EastonGround.PosetRO P) → Obj) (onto : Function.Surjective eval)
+    (eq : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)), eval s = eval t ↔ W.sees (s.beq t))
+    (belongs : Obj → Obj → Prop)
+    (member : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)), belongs (eval s) (eval t) ↔ W.sees (s.mem t))
+    (ordered : Obj → Obj → Obj)
+    (pairEq : ∀ (s t : EastonBV.Name (EastonGround.PosetRO P)), ordered (eval s) (eval t) = eval (s.pair t)) :
+    MixedBV.Internal.Model W
+structure IUActualGroundForcing.Generic.{u} {M : ZFSet.{u}} (P : IUActualGroundForcing.InternalForcing M)
+  (G : Set P.Conditions) : Prop
+number of parameters: 3
+fields:
+  IUActualGroundForcing.Generic.nonempty : G.Nonempty
+  IUActualGroundForcing.Generic.directed : ∀ ⦃p q : P.Conditions⦄, p ∈ G → q ∈ G → ∃ r ∈ G, P.le r p ∧ P.le r q
+  IUActualGroundForcing.Generic.upward : ∀ ⦃p q : P.Conditions⦄, p ∈ G → P.le p q → q ∈ G
+  IUActualGroundForcing.Generic.meets : ∀ {D : ZFSet.{u}},
+      D ∈ M → D ⊆ P.carrier → (∀ (p : P.Conditions), ∃ q, P.le q p ∧ ↑q ∈ D) → ∃ p ∈ G, ↑p ∈ D
+constructor:
+  IUActualGroundForcing.Generic.mk.{u} {M : ZFSet.{u}} {P : IUActualGroundForcing.InternalForcing M}
+    {G : Set P.Conditions} (nonempty : G.Nonempty)
+    (directed : ∀ ⦃p q : P.Conditions⦄, p ∈ G → q ∈ G → ∃ r ∈ G, P.le r p ∧ P.le r q)
+    (upward : ∀ ⦃p q : P.Conditions⦄, p ∈ G → P.le p q → q ∈ G)
+    (meets :
+      ∀ {D : ZFSet.{u}}, D ∈ M → D ⊆ P.carrier → (∀ (p : P.Conditions), ∃ q, P.le q p ∧ ↑q ∈ D) → ∃ p ∈ G, ↑p ∈ D) :
+    IUActualGroundForcing.Generic P G
+def IUActualGroundForcing.extension.{u} : {M : ZFSet.{u}} →
+  (P : IUActualGroundForcing.InternalForcing M) → Set P.Conditions → ZFSet.{u} :=
+fun {M} P G => ZFSet.range fun a => IUActualGroundForcing.val P G ↑↑a
+'MixedBV.uni_val_mixed_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IUActualGroundForcing.ground_atomic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IUActualGroundForcing.ground_atomic_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IUActualGroundForcing.extension_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IUActualGroundForcing.ground_subset_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IUActualGroundForcing.filterSet_mem_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Coding.tag_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Coding.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.mem_groundSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.dense_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.below_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.mem_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.sub_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.mem_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.sub_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.eq_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.mem_step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.true_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.true_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.entry_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.mk_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.encode_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.decode_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.eval_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.rep_of_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.rep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.Represents.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.rep_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.point_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.rep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.rep_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.rep_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.rep_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.power_members' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.power_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.ordinal_elements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.bits_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.separated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.missing_at_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.no_small_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.no_extension_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.read_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.read_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.read_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.read_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.read_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.read_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.read_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.read_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.twins_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.twins_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.twins_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.twins_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.rep_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.rep_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Stage.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.listed_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.listed_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.list_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.cardinal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.cof_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.no_checked_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.standard_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Contains.ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.product_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.site_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.product_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.namedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.uni_val_mixed_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
