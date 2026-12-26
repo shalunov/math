@@ -1,0 +1,215 @@
+@uni_fsigma : ∀ {E I : Type u_1} [Finite I] [inst : Nonempty I] {X : I → Type u_1} (π : (i : I) → E → X i)
+  {κ : Cardinal.{u_1}},
+  ℵ₀ ≤ κ →
+    κ ^ ℵ₀ = κ →
+      ((pattern π).v κ = ↑1 ↔
+          ∃ B x,
+            ∃ (_ : Nontrivial B),
+              CCC B ∧
+                DensityLE B κ ∧
+                  NamedContinuum B κ ∧ ∃ D, D.sub (space B I) = ⊤ ∧ NamedFSigma I D ∧ universalTruth π D = ⊤) ∧
+        ∀ (B : Type u_1) [inst_1 : CompleteBooleanAlgebra B] [Nontrivial B],
+          CCC B →
+            DensityLE B κ →
+              NamedContinuum B κ → ∀ (D : Name B), D.sub (space B I) = ⊤ → universalTruth π D = ⊤ → (pattern π).v κ = ↑1
+@fsigma : ∀ {I E : Type u_1} {X : I → Type u_1} {κ : Cardinal.{u_1}} [Finite I] [inst : Nonempty I]
+  (π : (i : I) → E → X i),
+  ℵ₀ ≤ κ → κ ^ ℵ₀ = κ → ((pattern π).v κ = ↑1 ↔ WithFSigma π κ) ∧ (WithBinary π κ → (pattern π).v κ = ↑1)
+@descent : ∀ {B E I : Type u_1} {κ : Cardinal.{u_1}} {X : I → Type u_1} {π : (i : I) → E → X i} {T : Test B I}
+  [inst : CompleteBooleanAlgebra B] [inst_1 : Nonempty I] [Nontrivial B],
+  ℵ₀ ≤ κ → κ ^ ℵ₀ = κ → CCC B → DensityLE B κ → Lower B κ → Universal π T → (pattern π).ground κ (ord 1)
+@forward : ∀ {E I : Type u_1} {X : I → Type u_1} {π : (i : I) → E → X i} {κ : Cardinal.{u_1}}
+  {F : (I → Color κ) → Color κ} [Finite I], ℵ₀ ≤ κ → κ ^ ℵ₀ = κ → Ground π F → WithFSigma π κ
+@Cond.trace : ∀ {I : Type u_1} {κ : Cardinal.{u_1}} (F : (I → Color κ) → Color κ) (e : Color κ → Option (Record I κ))
+  (n : ℕ) (t : I → Color κ), (Cond.test F e n fun i => Cond.real F e (t i)) = Cond.value F e n (F t)
+@Cond.universal : ∀ {E I : Type u_1} {X : I → Type u_1} {π : (i : I) → E → X i} {κ : Cardinal.{u_1}}
+  {F : (I → Color κ) → Color κ} {e : Color κ → Option (Record I κ)} [Finite I],
+  Ground π F → Function.Surjective e → Universal π (combined (Cond.test F e))
+def IU1633.pattern.{u} : {E I : Type u} → {X : I → Type u} → [Nonempty I] → ((i : I) → E → X i) → System :=
+fun {E I} {X} [Nonempty I] π =>
+  { decoder := PUnit.{u + 1}, label := I, site := fun x => E, domain := X, slot := fun x => I, used := ⋯,
+    owner := fun x i => i, project := fun x => π }
+def IU1633.Names.NamedContinuum.{u} : (B : Type u) → [CompleteBooleanAlgebra B] → Cardinal.{u} → Prop :=
+fun B [CompleteBooleanAlgebra B] κ =>
+  cardinalCollapseTruth κ = ⊥ ∧ ∃ R, AllReals R ∧ IU1632.Raw.smallValue R κ = ⊤ ∧ Onto (check (ordPreset κ.ord)) R
+def IU1633.Names.AllReals.{u} : {B : Type u} → [inst : CompleteBooleanAlgebra B] → Name B → Prop :=
+fun {B} [CompleteBooleanAlgebra B] R => ∀ (x : Name B), x.mem R = x.sub (check (roster NatKey))
+def IU1633.Names.Onto.{u} : {B : Type u} → [inst : CompleteBooleanAlgebra B] → Name B → Name B → Prop :=
+fun {B} [CompleteBooleanAlgebra B] A J =>
+  ∃ G, SetFormula.bankFunctionTruth A J G = ⊤ ∧ SetFormula.bankCoverageTruth A J G = ⊤
+def IU1633.Names.NamedFSigma.{u} : {B : Type u} → [inst : CompleteBooleanAlgebra B] → Type u → Name B → Prop :=
+fun {B} [CompleteBooleanAlgebra B] I D =>
+  ∃ W,
+    W.sub (check (roster (ℕ × Cylinder I))) = ⊤ ∧
+      ∀ (x : I → RealName B), (tuple x).mem D = ⨆ m, (openValue (fun c => bits W (m, c)) x)ᶜ
+def IU1633.Names.universalTruth.{u} : {B E I : Type u} →
+  [inst : CompleteBooleanAlgebra B] → {X : I → Type u} → ((i : I) → E → X i) → Name B → B :=
+fun {B E I} [CompleteBooleanAlgebra B] {X} π D => ⨅ A, A.sub (check (roster E)) ⇨ ⨆ L, witness π D A L
+def IU1633.Names.witness.{u} : {B E I : Type u} →
+  [inst : CompleteBooleanAlgebra B] → {X : I → Type u} → ((i : I) → E → X i) → Name B → Name B → Name B → B :=
+fun {B E I} [CompleteBooleanAlgebra B] {X} π D A L =>
+  typedLabels X L ⊓ ⨅ x, (bits A x ⇨ evaluate π D L x) ⊓ (evaluate π D L x ⇨ bits A x)
+def IU1633.Names.evaluate.{u} : {B E I : Type u} →
+  [inst : CompleteBooleanAlgebra B] → {X : I → Type u} → ((i : I) → E → X i) → Name B → Name B → E → B :=
+fun {B E I} [CompleteBooleanAlgebra B] {X} π D L x => (graph fun i => IU1632.Raw.read L ⟨i, π i x⟩).mem D
+'IU1631.exactTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KunenBorel.cantorRow_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1637Cohen.chainCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.pattern' does not depend on any axioms
+'IU1633.Ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealName' does not depend on any axioms
+'IU1633.Test' does not depend on any axioms
+'IU1633.row' does not depend on any axioms
+'IU1633.bundle' does not depend on any axioms
+'IU1633.Agree' does not depend on any axioms
+'IU1633.Lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Extensional' does not depend on any axioms
+'IU1633.Universal' does not depend on any axioms
+'IU1633.Cylinder' depends on axioms: [propext, Quot.sound]
+'IU1633.lit' does not depend on any axioms
+'IU1633.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.openValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.FSigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.row_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.WithFSigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.WithBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Pos' depends on axioms: [propext, Quot.sound]
+'IU1633.Neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Record.Before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Record.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Record.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Record.roster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Contains.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Avoid.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.splitBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.Meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Record.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Record.cut_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Record.le_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Record.cut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.contains_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.lift_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.finite_ccc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.enumerateNice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.exists_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.dense_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.refine_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.event_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.event_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.Algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.test_fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.val_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.meets_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.avoid_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.openValue_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.fsigma_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.onRow' does not depend on any axioms
+'IU1633.rowCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.hit_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.rowWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.openValue_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.combined' does not depend on any axioms
+'IU1633.combined_fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.combined_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.realNameBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealCount.coincide' does not depend on any axioms
+'IU1633.RealCount.restrictAgree' depends on axioms: [propext]
+'IU1633.RealCount.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealCount.changeLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealCount.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealCount.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealCount.firstTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealCount.firstDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealCount.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealCount.firstMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.RealCount.codeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.upperOfSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.roster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.bits_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.subset_typed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.NatKey' does not depend on any axioms
+'IU1633.Names.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.normalize_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.real_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.tuple_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.testName' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.testName_typed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.normalize_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.test_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.typedLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.NamedUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.paste_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.universalTruth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.truth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.NamedFSigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.fsigma_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.extension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.AllReals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.Onto' does not depend on any axioms
+'IU1633.Names.NamedContinuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.full_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.small_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.onto_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.lower_of_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Names.continuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.readRows' does not depend on any axioms
+'IU1633.readRows_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.realOfColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.realOfColor_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.realOfColor_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.decodePartitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.namedSingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.ccc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.readNice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.Cond.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.ground_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.v_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.binary_of_fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1633.uni_fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
