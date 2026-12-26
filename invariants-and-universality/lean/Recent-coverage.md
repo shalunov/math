@@ -379,7 +379,7 @@ Replay from the Lean directory with `bash verified/replay.sh post-halfway-joint-
 
 | Printed claim | Lean module | Scope |
 | --- | --- | --- |
-| 8.6.1 | [IUPrintedFiniteMarginals861Exact](verified/post-halfway/IUPrintedFiniteMarginals861Exact.lean) | Under the stated determinacy and marginal-representation hypotheses, the actual countable product induces an ultrafilter on sequences of Turing degrees, with the prescribed ordered finite initial marginals; any ultrafilter with those marginals is equal to it. |
+| 8.6.1 | [IUPrintedFiniteMarginals861Exact](verified/post-halfway/IUPrintedFiniteMarginals861Exact.lean) · [IU861NativePrinted, arbitrary membership models](preserved-codex/862-native-absorption/FINITE-MARGINALS-INTERNAL-WHOLE.md) | Under the stated determinacy and marginal-representation hypotheses, the actual countable product induces an ultrafilter on sequences of Turing degrees, with the prescribed ordered finite initial marginals; any ultrafilter with those marginals is equal to it. The internal proof constructs the actual representative-product law and finite tensor roster on the same model, including models with nonstandard natural numbers. |
 
 See [the strict replay instructions](verified/post-halfway/FiniteMarginals861-replay.md).
 
