@@ -1,0 +1,67 @@
+lean -DwarningAsError=true Audit.lean
+IU.Root.Ch17.JointGroups.Boundary.Olive.interval_identity_test.{u} :
+  (∀ (E : Set (GroupWord × GroupWord)),
+      Classification (GroupLaw E) (FirstOrder.Language.LHom.id groupLang) (groups E) allGroups) ∧
+    (∀ (K : Type u) [inst : Field K] (E : Set (AdditiveWord K × AdditiveWord K)),
+        Classification (LieLaw E) (lieRed K) (lies K E) allLies) ∧
+      (∀ (E : Set (RingWord × RingWord)), Classification (RingLaw E) (mulRed PEmpty.{u + 1}) (rings E) allSemis) ∧
+        (∀ (K : Type u) [inst : Field K] (E : Set (AdditiveWord K × AdditiveWord K)),
+            Classification (AlgebraLaw E) (mulRed K) (algebras K E) allSemis) ∧
+          ∀ (E : Set (Word × Word)), Classification (TripleLaw E) zeroRed (semis E) allSemis
+structure IU.Root.Ch17.JointGroups.Boundary.Olive.Classification.{u} {L L' : FirstOrder.Language} (law : Prop)
+  (ρ : L →ᴸ L') (C : Class L') (A : Class L) : Prop
+number of parameters: 6
+fields:
+  IU.Root.Ch17.JointGroups.Boundary.Olive.Classification.failure_iff_external : ¬law ↔ External ρ C A
+  IU.Root.Ch17.JointGroups.Boundary.Olive.Classification.external_iff_internal : External ρ C A ↔ WeakQF C
+  IU.Root.Ch17.JointGroups.Boundary.Olive.Classification.internal_iff_failure : WeakQF C ↔ ¬law
+  IU.Root.Ch17.JointGroups.Boundary.Olive.Classification.strong_internal : ¬law → StrongQF C
+  IU.Root.Ch17.JointGroups.Boundary.Olive.Classification.intermediate : ∀ (H : Class L),
+      Included (reducts ρ C) H →
+        Included H A →
+          (¬law ↔ External ρ C H) ∧
+            (External ρ C H ↔ WeakRelative ρ C H) ∧ (WeakRelative ρ C H ↔ WeakQF C) ∧ (WeakQF C ↔ ¬law)
+constructor:
+  IU.Root.Ch17.JointGroups.Boundary.Olive.Classification.mk.{u} {L L' : FirstOrder.Language} {law : Prop} {ρ : L →ᴸ L'}
+    {C : Class L'} {A : Class L} (failure_iff_external : ¬law ↔ External ρ C A)
+    (external_iff_internal : External ρ C A ↔ WeakQF C) (internal_iff_failure : WeakQF C ↔ ¬law)
+    (strong_internal : ¬law → StrongQF C)
+    (intermediate :
+      ∀ (H : Class L),
+        Included (reducts ρ C) H →
+          Included H A →
+            (¬law ↔ External ρ C H) ∧
+              (External ρ C H ↔ WeakRelative ρ C H) ∧ (WeakRelative ρ C H ↔ WeakQF C) ∧ (WeakQF C ↔ ¬law)) :
+    Classification law ρ C A
+def IU.Root.Ch17.JointGroups.Boundary.Olive.Tests.FiniteDiagrams.{u} : {L : FirstOrder.Language} →
+  {n : ℕ} → Tests L n → Class L → Prop :=
+fun {L} {n} p C =>
+  ∀ (k : ℕ) (f : ULift.{u, 0} (Fin k) → ULift.{u, 0} (Fin k) → Bool),
+    ∃ M s, C M s ∧ ∃ a, IU.Root.Ch17.JointGroups.IntervalRealizes (p.pair M) (p.triple M) f a
+def IU.Root.Ch17.JointGroups.Boundary.Olive.Tests.Strong.{u} : {L : FirstOrder.Language} →
+  {n : ℕ} → Tests L n → Class L → Prop :=
+fun {L} {n} p C =>
+  ∀ (M : Type u) [s : L.Structure M], C M s → IU.Root.Ch17.JointGroups.IntervalExclusion (p.pair M) (p.triple M)
+def IU.Root.Ch17.JointGroups.Boundary.Olive.Tests.Weak.{u} : {L : FirstOrder.Language} →
+  {n : ℕ} → Tests L n → Class L → Prop :=
+fun {L} {n} p C =>
+  ∀ (M : Type u) [s : L.Structure M],
+    C M s →
+      ∀ (a b c d : Fin n → M),
+        p.pair M false a b →
+          p.pair M true b c →
+            p.pair M true b d → p.triple M a c d → p.pair M false a c → p.pair M false a d → p.pair M false c d → False
+def IU.Root.Ch17.JointGroups.Boundary.Olive.External.{u} : {L L' : FirstOrder.Language} →
+  (L →ᴸ L') → Class L' → Class L → Prop :=
+fun {L L'} ρ C H => ∃ n p, p.QF ∧ p.FiniteDiagrams (reducts ρ C) ∧ p.Strong H
+def IU.Root.Ch17.JointGroups.Boundary.Olive.WeakQF.{u} : {L : FirstOrder.Language} → Class L → Prop :=
+fun {L} C => ∃ n p, p.QF ∧ p.FiniteDiagrams C ∧ p.Weak C
+'IU.Root.Ch17.JointGroups.Boundary.Olive.interval_identity_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.Root.Ch17.JointGroups.Boundary.Olive.no_weak_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Root.Ch17.JointGroups.Boundary.Olive.External.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Root.Ch17.JointGroups.Boundary.weak_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Root.Ch17.JointGroups.Boundary.boundary_at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Root.Ch17.JointGroups.one_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
