@@ -1,0 +1,12 @@
+# §16.3.4(b): checked conditional model comparisons and Fσ realization
+
+The [printed part (b)](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Boundary-of-Universality.tex) remains conditional. The separately completed [part (a)](../1634-part-a/README.md) is unchanged.
+
+* [`IU1634.linkedComparisons`](model/src/ModelLink1634.lean) checks both Cohen comparisons and the exact shared graph iteration under GCH and the owner's nominal `IU1635.LockedBlock`. With the same displayed powers, one branch realizes abstract square universality while excluding the Borel decoders; the other excludes even a binary decoder on the intermediate rectangle.
+* [`IU1634.positiveReceiver`](model/src/PositiveReceiver1634.lean) verifies one nontrivial complete Boolean algebra with the actual real-valued decoder and named Fσ bit-one tests, assuming the ordinary two-valued `IU.Model1636.Intermediate Prop L` input. The ordinary positive receiver uses `IU.Model1636.FinalData Prop L` for the final host implication.
+
+Neither the exact [§16.3.5 producer](../1635-scoped/gate/IU1635Locked.lean#L69) (still requiring `CleanPairLemma`) nor the [§16.3.6 interpretation across the successive universes](../1636-receiver/README.md) is supplied by this package. No unconditional part (b) or whole-numbered release.
+
+The [original inner checks](comparison/receipts/checks.tsv), [strict/kernel bindings on the seven outer sources](model/receipts/checks.tsv), [provider digest ledger](model/provider.tsv), and [integration transcript](model/receipts/integrated-redacted.log) establish the preserved checks. The [selected source order](local-source-order.tsv) combines these exact originals with the unchanged part (a) files. For dependencies select the existing [§16.3.6 closure and exact §16.3.5 owner API](../1636-receiver/public-replay-order.tsv); the original direct source/object bindings are recorded in the provider ledger. No duplicates of either source package are added.
+
+Lean 4.35.0 / Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; original outer archive SHA-256 `49e5440a196ee214f32f47a2a166fd416c6b9b53587cc6bc914fa2680b521dfd` and nested comparison SHA-256 `03d75e1eca7d94f060fa6e3d4cc12b28f8c68aa57ead952753a0dc0c5b3c27b0`. Original integration transcript SHA-256 `74920498870a3a6f4a092158978c80df2964aac41bb9b8de634d780939dd709c` before local path redaction. No publication-time build.

@@ -1,0 +1,65 @@
+IU1634.lmsw56_a.{u} (hGCH : ∀ (a : Cardinal.{u}), ℵ₀ ≤ a → 2 ^ a = succ a) : PartA
+IU1634.fourProjections.{u} (x : Fin 4 → C K3) :
+  (dropAt 0 x 0, dropAt 0 x 1, dropAt 0 x 2) = (x 1, x 2, x 3) ∧
+    (dropAt 1 x 0, dropAt 1 x 1, dropAt 1 x 2) = (x 0, x 2, x 3) ∧
+      (dropAt 2 x 0, dropAt 2 x 1, dropAt 2 x 2) = (x 0, x 1, x 3) ∧
+        (dropAt 3 x 0, dropAt 3 x 1, dropAt 3 x 2) = (x 0, x 1, x 2)
+IU1634.linkedComparisons (hGCH : ∀ (a : Cardinal.{0}), ℵ₀ ≤ a → 2 ^ a = succ a) (block : IU1635.LockedBlock K2 K3 K1) :
+  Receiver ∧
+    ∃ g L,
+      Intermediate (PosetRO g.Full) L ∧
+        CohenFacts g.Full ∧ Nontrivial (Ending g.Full) ∧ (∃ F, realUniversal F = ⊤) ∧ allBorel (Ending g.Full) = ⊥
+IU1634.groundSeparation (hGCH : ∀ (a : Cardinal.{0}), ℵ₀ ≤ a → 2 ^ a = succ a) (L : IntervalLadderSystem lam nu) :
+  ¬Intermediate Prop L
+IU1634.positiveReceiver {L : IntervalLadderSystem lam nu} (hi : Intermediate Prop L) :
+  ∃ B x, ∃ (_ : Nontrivial B), ∃ W, PositiveCase B W ∧ GuessTruth B L
+IU1634.ordinaryPositiveReceiver {L : IntervalLadderSystem lam nu} (hf : FinalData Prop L) :
+  𝔠 = ℵ_ 2 ∧
+    2 ^ ℵ_ 1 = ℵ_ 3 ∧
+      2 ^ ℵ_ 2 = ℵ_ 3 ∧
+        ∃ D,
+          (∀ (n : ℕ), ∃ C, (∀ (m : ℕ), IsClosed (C m)) ∧ {z | D z n = true} = ⋃ m, C m) ∧
+            ∀ (a : (ℕ → Bool) × (ℕ → Bool) → ℕ → Bool), ∃ f g, ∀ (x y : ℕ → Bool), D (f x, g y) = a (x, y)
+structure IU1634.PositiveCase (B : Type) [CompleteBooleanAlgebra B] (W : Name B) : Prop
+number of parameters: 3
+fields:
+  IU1634.PositiveCase.realized : Realized W
+  IU1634.PositiveCase.continuum : Power B ℵ₀ (ℵ_ 2)
+  IU1634.PositiveCase.subsets : Power B (ℵ_ 1) (ℵ_ 3)
+  IU1634.PositiveCase.higher : Power B (ℵ_ 2) (ℵ_ 3)
+  IU1634.PositiveCase.tests : namedBits (realizedDecoder W)
+  IU1634.PositiveCase.indexed : universal (ℵ_ 2) (realizedDecoder W) = ⊤
+  IU1634.PositiveCase.real : realUniversal (realizedDecoder W) = ⊤
+constructor:
+  IU1634.PositiveCase.mk {B : Type} [CompleteBooleanAlgebra B] {W : Name B} (realized : Realized W)
+    (continuum : Power B ℵ₀ (ℵ_ 2)) (subsets : Power B (ℵ_ 1) (ℵ_ 3)) (higher : Power B (ℵ_ 2) (ℵ_ 3))
+    (tests : namedBits (realizedDecoder W)) (indexed : universal (ℵ_ 2) (realizedDecoder W) = ⊤)
+    (real : realUniversal (realizedDecoder W) = ⊤) : PositiveCase B W
+def IU1634.realizedDecoder : {B : Type} → [inst : CompleteBooleanAlgebra B] → Name B → Decoder B :=
+fun {B} [CompleteBooleanAlgebra B] W x y => IU1633.readRows (IU1633.Names.test W) ![x, y]
+def IU1634.Borel.namedBits : {B : Type} → [CompleteBooleanAlgebra B] → Decoder B → Prop :=
+fun {B} [CompleteBooleanAlgebra B] F =>
+  ∀ (n : ℕ),
+    ∃ W,
+      W.sub (IU1633.Names.space B (Fin 2)) = ⊤ ∧
+        IU1633.Names.NamedFSigma (Fin 2) W ∧ ∀ (x y : RealName B), IU1633.Names.test W ![x, y] = F x y n
+def IU.Model1636.Intermediate : (B : Type) → [CompleteBooleanAlgebra B] → IntervalLadderSystem lam nu → Prop :=
+fun B [CompleteBooleanAlgebra B] L =>
+  FinalPower B ℵ₀ nu ∧
+    FinalPower B nu theta ∧ FinalPower B lam theta ∧ CountablePower B ∧ GuessTruth B L ∧ NamedOne B lam
+def IU.Model1636.FinalData : (B : Type) → [CompleteBooleanAlgebra B] → IntervalLadderSystem lam nu → Prop :=
+fun B [CompleteBooleanAlgebra B] L => ∃ W, Realized W ∧ NamedSequences B ∧ GuessTruth B L
+def IU1633.Names.NamedFSigma.{u} : {B : Type u} → [inst : CompleteBooleanAlgebra B] → Type u → Name B → Prop :=
+fun {B} [CompleteBooleanAlgebra B] I D =>
+  ∃ W,
+    W.sub (Name.check (IU1633.Names.roster (ℕ × IU1633.Cylinder I))) = ⊤ ∧
+      ∀ (x : I → IU1633.RealName B),
+        (IU1633.Names.tuple x).mem D = ⨆ m, (IU1633.openValue (fun c => IU1633.Names.bits W (m, c)) x)ᶜ
+'IU1634.lmsw56_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1634.linkedComparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1634.groundSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1634.positiveReceiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1634.ordinaryPositiveReceiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.receive_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.from_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.receive_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
