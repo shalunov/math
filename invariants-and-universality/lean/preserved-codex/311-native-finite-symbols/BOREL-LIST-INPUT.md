@@ -1,0 +1,5 @@
+# Section 3.1.1: ordinary Borel flat-list input for category rowcore
+
+[`flatList_category_donor_input`](src/IU311NativeList.lean#L242-L248) builds the exact Borel validity predicate, a safe padded lift and the corresponding total Borel tag enumeration on an arbitrary infinite part partition. With the stated valid-tuple predicates it gives the original list answer, remains invariant under every part-preserving permutation, and reads exactly that countable range with the padding marker. It builds inputs for an eventual nominal §2.1.1 bridge, not the §2.1.1 object or a category capture theorem. No least-support, free-block, internal AD, or whole §3.1.1 conclusion.
+
+Sole direct project import: previously checked `IU311Omit`, Git `a53196728fa37baee78a0169311a70c61f8d7127`, with the immutable [ordinary omission stack](ORDINARY-CANTOR-OMISSION.md). [Original exit and object-edge bindings](receipts/native-list-bindings.tsv) fix strict trust-zero, separate named stock `leanchecker` and fresh import statuses, all exit 0. Eight named axiom reports use the standard trio or fewer axioms. The raw transcripts are adjacent; compiled objects are not published.
