@@ -549,6 +549,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | 8.4.2 | [IURawComparisons842](preserved-codex/842-internal/IURawComparisons842.lean), [verification](preserved-codex/842-internal/README.md) | Both raw-comparison clauses, with greatest represented law and singular compact avoidance inside arbitrary first-order membership models of ZF+AD |
 | 9.3.1 | [IU931Printed](preserved-codex/931/project/IU931Printed.lean), [verification](preserved-codex/931/README.md) | Both printed product and Borel orbit arms: K, all five equivalent conditions in each arm, and the hyperfinite bireduction |
 
+| 2.5.5 | [JumpConclusion](preserved-codex/255/src/JumpConclusion.lean), [verification](preserved-codex/255/README.md) | Sharp finite hit bounds, recurrent hits and common invariant choices, and primeness against products of countable sets of idealistic classes, for one column and countably many columns |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).

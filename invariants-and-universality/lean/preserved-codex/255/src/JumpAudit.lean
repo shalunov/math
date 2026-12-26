@@ -1,0 +1,134 @@
+import JumpConclusion
+
+#print InvariantsUniversality.LeastSupports.IdealField.OneColumn
+#print InvariantsUniversality.LeastSupports.IdealField.CellBase
+#print InvariantsUniversality.LeastSupports.IdealField.sameP
+#print InvariantsUniversality.LeastSupports.IdealField.BorelCCC
+#print InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField
+#print InvariantsUniversality.LeastSupports.IdealField.BorelPositivity
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Field
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Hits
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Occurs
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.BoundedChoice
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.RecurrentChoice
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Invariant
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Common
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Target
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.represented
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.traces
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Lists
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.ProductJump
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Prime
+#print InvariantsUniversality.LeastSupports.IdealJumpPortable.Conclusions
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy.same
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy.same
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.countable_ccc
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.countable_ccc
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.total_ideal
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.total_ideal
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.total_inv
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.total_inv
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.total_ccc
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.total_ccc
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.total_test
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.total_test
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.total_analytic
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.total_analytic
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.tag_positive
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.tag_positive
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.total_read
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.total_read
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame.roster_iff
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame.roster_iff
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame.current
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame.current
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.simultaneous
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.simultaneous
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.refine_all
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.refine_all
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.step_exists
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.step_exists
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.restrict_zero
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.restrict_zero
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.patch_limit
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.patch_limit
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.fuse
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.fuse
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.force_read
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.force_read
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.force_self
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.force_self
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.force_same
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.force_same
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.live_finite
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.live_finite
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.scheduling
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.scheduling
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.tagged_limits
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.tagged_limits
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.recurrent_subtype
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.recurrent_subtype
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.arrayPolish
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.arrayPolish
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.recurrent
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.recurrent
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.invariant_common
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.invariant_common
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.distinguishes
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.distinguishes
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.necessary
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.necessary
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.analytic_pullback
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.analytic_pullback
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_ideal
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_ideal
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_mono
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_mono
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_ccc
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_ccc
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_test
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_test
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.prime
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.prime
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.conclusions_of_columns
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.conclusions_of_columns
+
+#check @InvariantsUniversality.LeastSupports.IdealJumpPortable.printed_2_5_5
+#print axioms InvariantsUniversality.LeastSupports.IdealJumpPortable.printed_2_5_5

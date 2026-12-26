@@ -1,0 +1,571 @@
+@[reducible] def InvariantsUniversality.LeastSupports.IdealField.OneColumn : Type :=
+↑{0}
+@[reducible] def InvariantsUniversality.LeastSupports.IdealField.CellBase.{u_1} : Type u_1 → Type (max 0 u_1) :=
+fun J => J × ℕ → ℕ → Bool
+def InvariantsUniversality.LeastSupports.IdealField.sameP.{u_1} : {L : Type u_1} →
+  InvariantsUniversality.LeastSupports.IdealField.CellBase L →
+    InvariantsUniversality.LeastSupports.IdealField.CellBase L → Prop :=
+fun {L} x y => ∀ (j : L), {m | x (j, m) ≠ y (j, m)}.Finite
+def InvariantsUniversality.LeastSupports.IdealField.BorelCCC.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → [MeasurableSpace Y] → (X → Set (Set Y)) → X → Prop :=
+fun {X} {Y} [MeasurableSpace Y] J x =>
+  ∀ (A : Set (Set Y)), (∀ U ∈ A, MeasurableSet U ∧ U ∉ J x) → A.PairwiseDisjoint id → A.Countable
+structure InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+  (J : X → Set (Set Y)) : Prop
+number of parameters: 3
+fields:
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField.empty : ∀ (x : X), ∅ ∈ J x
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField.down : ∀ (x : X) {A B : Set Y},
+      A ⊆ B → B ∈ J x → A ∈ J x
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField.unions : ∀ (x : X) (A : ℕ → Set Y),
+      (∀ (n : ℕ), A n ∈ J x) → ⋃ n, A n ∈ J x
+constructor:
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField.mk.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+    {J : X → Set (Set Y)} (empty : ∀ (x : X), ∅ ∈ J x) (down : ∀ (x : X) {A B : Set Y}, A ⊆ B → B ∈ J x → A ∈ J x)
+    (unions : ∀ (x : X) (A : ℕ → Set Y), (∀ (n : ℕ), A n ∈ J x) → ⋃ n, A n ∈ J x) :
+    InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField J
+def InvariantsUniversality.LeastSupports.IdealField.BorelPositivity.{v, u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → [MeasurableSpace X] → [MeasurableSpace Y] → (X → Set (Set Y)) → Prop :=
+fun {X} {Y} [MeasurableSpace X] [MeasurableSpace Y] J =>
+  ∀ (D : Type v) [inst_2 : MeasurableSpace D] [StandardBorelSpace D] (A : Set (X × D × Y)),
+    MeasurableSet A → MeasurableSet {q | {y | (q.1, q.2, y) ∈ A} ∉ J q.1}
+structure InvariantsUniversality.LeastSupports.IdealJumpPortable.Field (L : Type) [Countable L] : Type 1
+number of parameters: 2
+fields:
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.Y : Type
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.top : TopologicalSpace self.Y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.pol : PolishSpace self.Y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.meas : MeasurableSpace self.Y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.borelY : BorelSpace self.Y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.I : InvariantsUniversality.LeastSupports.IdealField.CellBase
+        L →
+      Set (Set self.Y)
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.ideal : InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField
+      self.I
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.inv : ∀
+      (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+      InvariantsUniversality.LeastSupports.IdealField.sameP x y → self.I x = self.I y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.ccc : ∀
+      (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+      InvariantsUniversality.LeastSupports.IdealField.BorelCCC self.I x
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.test : InvariantsUniversality.LeastSupports.IdealField.BorelPositivity
+      self.I
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.R : Set
+      (InvariantsUniversality.LeastSupports.IdealField.CellBase L × self.Y)
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.analytic : MeasureTheory.AnalyticSet self.R
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.positive : ∀
+      (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), {y | (x, y) ∈ self.R} ∉ self.I x
+constructor:
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Field.mk {L : Type} [Countable L] (Y : Type)
+    [top : TopologicalSpace Y] [pol : PolishSpace Y] [meas : MeasurableSpace Y] [borelY : BorelSpace Y]
+    (I : InvariantsUniversality.LeastSupports.IdealField.CellBase L → Set (Set Y))
+    (ideal : InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField I)
+    (inv :
+      ∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+        InvariantsUniversality.LeastSupports.IdealField.sameP x y → I x = I y)
+    (ccc :
+      ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+        InvariantsUniversality.LeastSupports.IdealField.BorelCCC I x)
+    (test : InvariantsUniversality.LeastSupports.IdealField.BorelPositivity I)
+    (R : Set (InvariantsUniversality.LeastSupports.IdealField.CellBase L × Y)) (analytic : MeasureTheory.AnalyticSet R)
+    (positive : ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), {y | (x, y) ∈ R} ∉ I x) :
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy : {L : Type} →
+  (InvariantsUniversality.LeastSupports.IdealField.CellBase L →
+      InvariantsUniversality.LeastSupports.IdealField.CellBase L) →
+    Prop :=
+fun {L} r =>
+  Continuous r ∧
+    Function.Injective r ∧
+      ∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L) (i : L × ℕ), r x i = r y i ↔ x i = y i
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.Hits : {L : Type} →
+  [inst : Countable L] →
+    (ℕ → ℕ) →
+      (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L) →
+        (InvariantsUniversality.LeastSupports.IdealField.CellBase L →
+            InvariantsUniversality.LeastSupports.IdealField.CellBase L) →
+          ((n : ℕ) → Finset (F n).Y) → Prop :=
+fun {L} [Countable L] m F r D =>
+  ∀ (n : ℕ),
+    (D n).card ≤ m n ∧ ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), ∃ y ∈ D n, (r x, y) ∈ (F n).R
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.Occurs : {L : Type} →
+  [inst : Countable L] →
+    (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L) →
+      (InvariantsUniversality.LeastSupports.IdealField.CellBase L →
+          InvariantsUniversality.LeastSupports.IdealField.CellBase L) →
+        ((n : ℕ) → Finset (F n).Y) → Prop :=
+fun {L} [Countable L] F r D =>
+  ∀ (n : ℕ),
+    ∀ y ∈ D n,
+      ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+        ∃ x', InvariantsUniversality.LeastSupports.IdealField.sameP x' x ∧ (r x', y) ∈ (F n).R
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.BoundedChoice : (L : Type) →
+  [Countable L] → (ℕ → ℕ) → Prop :=
+fun L [Countable L] m =>
+  ∀ (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L),
+    ∃ r,
+      InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy r ∧
+        ∃ D, InvariantsUniversality.LeastSupports.IdealJumpPortable.Hits m F r D
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.RecurrentChoice : (L : Type) →
+  [Countable L] → (ℕ → ℕ) → Prop :=
+fun L [Countable L] m =>
+  ∀ (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L),
+    ∃ r,
+      InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy r ∧
+        ∃ D,
+          InvariantsUniversality.LeastSupports.IdealJumpPortable.Hits m F r D ∧
+            InvariantsUniversality.LeastSupports.IdealJumpPortable.Occurs F r D
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.Invariant : {L : Type} →
+  [inst : Countable L] → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L → Prop :=
+fun {L} [Countable L] F =>
+  ∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+    InvariantsUniversality.LeastSupports.IdealField.sameP x y → ∀ (z : F.Y), (x, z) ∈ F.R ↔ (y, z) ∈ F.R
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.Common : (L : Type) → [Countable L] → Prop :=
+fun L [Countable L] =>
+  ∀ (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L),
+    (∀ (n : ℕ), InvariantsUniversality.LeastSupports.IdealJumpPortable.Invariant (F n)) →
+      ∃ r,
+        InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy r ∧
+          ∃ y, ∀ (n : ℕ) (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L), (r x, y n) ∈ (F n).R
+structure InvariantsUniversality.LeastSupports.IdealJumpPortable.Target : Type 1
+number of parameters: 0
+fields:
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.Y : Type
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.top : TopologicalSpace self.Y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.pol : PolishSpace self.Y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.meas : MeasurableSpace self.Y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.borelY : BorelSpace self.Y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.E : Setoid self.Y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.analytic : MeasureTheory.AnalyticSet
+      {p | self.E p.1 p.2}
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.small : (y : self.Y) → Set (Set { z // self.E y z })
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.ideal : ∀ (y : self.Y),
+      InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField fun x => self.small y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.proper : ∀ (y : self.Y), Set.univ ∉ self.small y
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.compat : ∀ (y z : self.Y),
+      self.E y z → ∀ (A : Set self.Y), Subtype.val ⁻¹' A ∈ self.small y ↔ Subtype.val ⁻¹' A ∈ self.small z
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.ccc : ∀ (y : self.Y),
+      InvariantsUniversality.LeastSupports.IdealField.BorelCCC (fun x => self.small y) ()
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.strong : ∀ (D : Type) [inst : MeasurableSpace D]
+      [StandardBorelSpace D] (B : Set (self.Y × D × self.Y)),
+      MeasurableSet B → MeasurableSet {p | {z | (p.1, p.2, ↑z) ∈ B} ∈ self.small p.1}
+constructor:
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.mk (Y : Type) [top : TopologicalSpace Y]
+    [pol : PolishSpace Y] [meas : MeasurableSpace Y] [borelY : BorelSpace Y] (E : Setoid Y)
+    (analytic : MeasureTheory.AnalyticSet {p | E p.1 p.2}) (small : (y : Y) → Set (Set { z // E y z }))
+    (ideal : ∀ (y : Y), InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField fun x => small y)
+    (proper : ∀ (y : Y), Set.univ ∉ small y)
+    (compat : ∀ (y z : Y), E y z → ∀ (A : Set Y), Subtype.val ⁻¹' A ∈ small y ↔ Subtype.val ⁻¹' A ∈ small z)
+    (ccc : ∀ (y : Y), InvariantsUniversality.LeastSupports.IdealField.BorelCCC (fun x => small y) ())
+    (strong :
+      ∀ (D : Type) [inst : MeasurableSpace D] [StandardBorelSpace D] (B : Set (Y × D × Y)),
+        MeasurableSet B → MeasurableSet {p | {z | (p.1, p.2, ↑z) ∈ B} ∈ small p.1}) :
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.Target
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.represented : (T :
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.Target) →
+  (ℕ → T.Y) → Set (Quotient T.E) :=
+fun T w => Set.range fun i => ⟦w i⟧
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.traces : (T :
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.Target) →
+  {L : Type} →
+    (InvariantsUniversality.LeastSupports.IdealField.CellBase L → ℕ → T.Y) →
+      InvariantsUniversality.LeastSupports.IdealField.CellBase L → Set (Set T.Y) :=
+fun T {L} f x => {A | ∀ (i : ℕ), Subtype.val ⁻¹' A ∈ T.small (f x i)}
+@[reducible] def InvariantsUniversality.LeastSupports.IdealJumpPortable.Lists : (ℕ →
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.Target) →
+  Type :=
+fun T => (n : ℕ) → ℕ → (T n).Y
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.ProductJump : (T :
+    ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Target) →
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Lists T →
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.Lists T → Prop :=
+fun T u v => ∀ (n : ℕ), (T n).represented (u n) = (T n).represented (v n)
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.Prime : (L : Type) → [Countable L] → Prop :=
+fun L [Countable L] =>
+  ∀ (T : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Target)
+    (f :
+      InvariantsUniversality.LeastSupports.IdealField.CellBase L →
+        InvariantsUniversality.LeastSupports.IdealJumpPortable.Lists T),
+    Measurable f →
+      (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+          InvariantsUniversality.LeastSupports.IdealField.sameP x y →
+            InvariantsUniversality.LeastSupports.IdealJumpPortable.ProductJump T (f x) (f y)) →
+        ∃ r,
+          InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy r ∧
+            Measurable r ∧
+              (∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+                  InvariantsUniversality.LeastSupports.IdealField.sameP (r x) (r y) ↔
+                    InvariantsUniversality.LeastSupports.IdealField.sameP x y) ∧
+                ∀ (n : ℕ),
+                  ∃ C,
+                    C.Countable ∧
+                      ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+                        (T n).represented (f (r x) n) = C
+def InvariantsUniversality.LeastSupports.IdealJumpPortable.Conclusions : (L : Type) → [Countable L] → Prop :=
+fun L [Countable L] =>
+  (∀ (m : ℕ → ℕ),
+      (∀ (n : ℕ), 1 ≤ m n) →
+        (Filter.Tendsto m Filter.atTop Filter.atTop ↔
+            InvariantsUniversality.LeastSupports.IdealJumpPortable.BoundedChoice L m) ∧
+          (Filter.Tendsto m Filter.atTop Filter.atTop →
+            InvariantsUniversality.LeastSupports.IdealJumpPortable.RecurrentChoice L m)) ∧
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.Common L ∧
+      InvariantsUniversality.LeastSupports.IdealJumpPortable.Prime L
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy.same : ∀ {L : Type}
+  {r :
+    InvariantsUniversality.LeastSupports.IdealField.CellBase L →
+      InvariantsUniversality.LeastSupports.IdealField.CellBase L},
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy r →
+    ∀ (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+      InvariantsUniversality.LeastSupports.IdealField.sameP (r x) (r y) ↔
+        InvariantsUniversality.LeastSupports.IdealField.sameP x y
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy.same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.countable_ccc : ∀ {X Z : Type} [inst : MeasurableSpace Z]
+  (J : X → Set (Set Z)) (x : X) (A : ℕ → Type) [inst_1 : (n : ℕ) → MeasurableSpace (A n)]
+  (I : (n : ℕ) → Set (Set (A n))) (f : (n : ℕ) → A n → Z),
+  (∀ (n : ℕ), Measurable (f n)) →
+    (∀ (U : Set Z), U ∈ J x ↔ ∀ (n : ℕ), f n ⁻¹' U ∈ I n) →
+      (∀ (n : ℕ), ∅ ∈ I n) →
+        (∀ (n : ℕ), InvariantsUniversality.LeastSupports.IdealField.BorelCCC (fun x => I n) ()) →
+          InvariantsUniversality.LeastSupports.IdealField.BorelCCC J x
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.countable_ccc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.total_ideal : ∀ {L : Type} [inst : Countable L]
+  (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L),
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField
+    (InvariantsUniversality.LeastSupports.IdealJumpPortable.totalIdeal F)
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.total_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.total_inv : ∀ {L : Type} [inst : Countable L]
+  (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L)
+  (x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+  InvariantsUniversality.LeastSupports.IdealField.sameP x y →
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.totalIdeal F x =
+      InvariantsUniversality.LeastSupports.IdealJumpPortable.totalIdeal F y
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.total_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.total_ccc : ∀ {L : Type} [inst : Countable L]
+  (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L)
+  (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+  InvariantsUniversality.LeastSupports.IdealField.BorelCCC
+    (InvariantsUniversality.LeastSupports.IdealJumpPortable.totalIdeal F) x
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.total_ccc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.total_test : ∀ {L : Type} [inst : Countable L]
+  (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L),
+  InvariantsUniversality.LeastSupports.IdealField.BorelPositivity
+    (InvariantsUniversality.LeastSupports.IdealJumpPortable.totalIdeal F)
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.total_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.total_analytic : ∀ {L : Type} [inst : Countable L]
+  (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L),
+  MeasureTheory.AnalyticSet (InvariantsUniversality.LeastSupports.IdealJumpPortable.totalRel F)
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.total_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.tag_positive : ∀ {L : Type} [inst : Countable L]
+  (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L) (n : ℕ)
+  (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+  {y |
+      y ∈ InvariantsUniversality.LeastSupports.IdealJumpPortable.tag F n ∧
+        (x, y) ∈ InvariantsUniversality.LeastSupports.IdealJumpPortable.totalRel F} ∉
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.totalIdeal F x
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.tag_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.total_read : ∀ {L : Type} [inst : Countable L]
+  (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field L)
+  (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L) (n : ℕ) (y : (F n).Y),
+  (x, ⟨n, y⟩) ∈ InvariantsUniversality.LeastSupports.IdealJumpPortable.totalRel F → (x, y) ∈ (F n).R
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.total_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame.roster_iff : ∀ {L Y P : Type} [inst : Countable L]
+  [inst_1 : MetricSpace Y] [inst_2 : MeasurableSpace Y] {e : ℕ ≃ (L × ℕ) × ℕ}
+  {a : InvariantsUniversality.LeastSupports.IdealJumpPortable.Plan e Y P} {n : ℕ}
+  (l : InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame a n) (j : P) (i : l.ι),
+  i ∈ l.roster j ↔ ∃ x, l.idx (a.route j x) = i
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame.roster_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame.current : ∀ {L Y P : Type} [inst : Countable L]
+  [inst_1 : MetricSpace Y] [inst_2 : MeasurableSpace Y] {e : ℕ ≃ (L × ℕ) × ℕ}
+  {a : InvariantsUniversality.LeastSupports.IdealJumpPortable.Plan e Y P} {n : ℕ}
+  (l : InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame a n) (j : P),
+  a.start j ≤ n →
+    ∀ (α : Ordinal.{0}),
+      (Set.Iio α).Countable →
+        ∀ᶠ (d : InvariantsUniversality.LeastSupports.IdealField.Parameters L) in
+          residual (InvariantsUniversality.LeastSupports.IdealField.Parameters L),
+          d ∈ l.base → InvariantsUniversality.LeastSupports.IdealField.patch a.W l.cols l.roster l.U l.p α j d ∉ a.I d.1
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame.current' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.simultaneous : ∀ {J : Set ℕ} {Y P : Type} [inst : MetricSpace Y]
+  [SecondCountableTopology Y] [inst_2 : MeasurableSpace Y] [BorelSpace Y] {e : ℕ ≃ (↑J × ℕ) × ℕ}
+  {a : InvariantsUniversality.LeastSupports.IdealJumpPortable.Plan e Y P} {n : ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ (l : InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame a n),
+      ∀ s ∉ l.used,
+        ∀ (A : Set (InvariantsUniversality.LeastSupports.IdealField.Reduced s)),
+          IsClopen A →
+            A.Nonempty →
+              InvariantsUniversality.LeastSupports.IdealField.redact s ⁻¹' A ⊆ l.base →
+                (∀ d ∈ A,
+                    ∀ (t : InvariantsUniversality.LeastSupports.IdealField.Shift),
+                      InvariantsUniversality.LeastSupports.IdealField.tailAction s d t ∈ A) →
+                  ∀ (α : Ordinal.{0}),
+                    (Set.Iio α).Countable →
+                      ¬IsMeagre
+                          (InvariantsUniversality.LeastSupports.IdealField.redact s ⁻¹' A ∩
+                            {d |
+                              ∀ (j : InvariantsUniversality.LeastSupports.IdealJumpPortable.Live a n),
+                                InvariantsUniversality.LeastSupports.IdealField.patch a.W l.cols l.roster l.U l.p α (↑j)
+                                      d ∩
+                                    InvariantsUniversality.LeastSupports.IdealField.patch a.W l.cols l.roster l.U l.p α
+                                      (↑j) (InvariantsUniversality.LeastSupports.IdealField.slotTranslate s d) ∉
+                                  a.I d.1})
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.simultaneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.refine_all : ∀ {J : Set ℕ} {Y P : Type} [inst : MetricSpace Y]
+  [SecondCountableTopology Y] [inst_2 : MeasurableSpace Y] [BorelSpace Y] {e : ℕ ≃ (↑J × ℕ) × ℕ}
+  {a : InvariantsUniversality.LeastSupports.IdealJumpPortable.Plan e Y P} {n : ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ (l : InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame a n),
+      ∃ s k C T f,
+        s.1 = (e n).1 ∧
+          max n l.cap ≤ s.2.1 ∧
+            s ∉ l.used ∧
+              s.2.1 ≤ k ∧
+                IsClopen C ∧
+                  C.Nonempty ∧
+                    C ⊆ l.base ∧
+                      (∀ d ∈ C, InvariantsUniversality.LeastSupports.IdealField.slotShift s d.2 s.1 k = true) ∧
+                        (∀ (j : InvariantsUniversality.LeastSupports.IdealJumpPortable.Live a n),
+                            IsOpen (T j) ∧ closure (T j) ⊆ l.U ↑j ∧ ∀ y ∈ T j, ∀ z ∈ T j, dist y z < 1 / (↑n + 1)) ∧
+                          ∀ (α : Ordinal.{0}),
+                            (Set.Iio α).Countable →
+                              ∀ᶠ (d : InvariantsUniversality.LeastSupports.IdealField.Parameters ↑J) in
+                                residual (InvariantsUniversality.LeastSupports.IdealField.Parameters ↑J),
+                                d ∈ C →
+                                  ∀ (j : InvariantsUniversality.LeastSupports.IdealJumpPortable.Live a n),
+                                    InvariantsUniversality.LeastSupports.IdealField.patch a.W
+                                        (InvariantsUniversality.LeastSupports.IdealField.doubleColumns s l.cols)
+                                        (InvariantsUniversality.LeastSupports.IdealField.doubleRoster l.roster)
+                                        (fun x => T j)
+                                        (fun x i =>
+                                          InvariantsUniversality.LeastSupports.IdealField.child (l.p (↑j) i.1) (f j i))
+                                        α (↑j) d ∉
+                                      a.I d.1
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.refine_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.step_exists : ∀ {Y P : Type} [inst : MetricSpace Y]
+  [inst_1 : MeasurableSpace Y] {n : ℕ} {J : Set ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ [SecondCountableTopology Y] [BorelSpace Y] {u : ℕ ≃ (↑J × ℕ) × ℕ}
+      {b : InvariantsUniversality.LeastSupports.IdealJumpPortable.Plan u Y P}
+      (l : InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame b n),
+      Nonempty (InvariantsUniversality.LeastSupports.IdealJumpPortable.Step l)
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.step_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.restrict_zero : ∀ {L Y P : Type} [inst : Countable L]
+  [inst_1 : MetricSpace Y] [inst_2 : MeasurableSpace Y] {e : ℕ ≃ (L × ℕ) × ℕ}
+  {a : InvariantsUniversality.LeastSupports.IdealJumpPortable.Plan e Y P} (j : P)
+  {x : InvariantsUniversality.LeastSupports.IdealField.CellBase L} {y : Y}
+  {p : InvariantsUniversality.LeastSupports.IdealField.Word},
+  y ∈ a.tag j →
+    (x, y) ∈ InvariantsUniversality.LeastSupports.IdealField.stage a.W 0 p →
+      (x, y) ∈
+        InvariantsUniversality.LeastSupports.IdealField.stage
+          (InvariantsUniversality.LeastSupports.IdealJumpPortable.inTag a j) 0 p
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.restrict_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.patch_limit : ∀ {L Y P : Type} [inst : Countable L]
+  [inst_1 : MetricSpace Y] [inst_2 : MeasurableSpace Y] {e : ℕ ≃ (L × ℕ) × ℕ}
+  {a : InvariantsUniversality.LeastSupports.IdealJumpPortable.Plan e Y P} [CompleteSpace Y]
+  (adv :
+    (n : ℕ) →
+      (l : InvariantsUniversality.LeastSupports.IdealJumpPortable.Frame a n) →
+        InvariantsUniversality.LeastSupports.IdealJumpPortable.Step l)
+  (r :
+    InvariantsUniversality.LeastSupports.IdealField.CellBase L →
+      InvariantsUniversality.LeastSupports.IdealField.CellBase L)
+  (d : InvariantsUniversality.LeastSupports.IdealField.Parameters L),
+  (∀ (n : ℕ), d ∈ (InvariantsUniversality.LeastSupports.IdealJumpPortable.run a adv n).base) →
+    (∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+        Filter.Tendsto
+          (fun n =>
+            (InvariantsUniversality.LeastSupports.IdealJumpPortable.run a adv n).cols d
+              ((InvariantsUniversality.LeastSupports.IdealJumpPortable.run a adv n).idx x))
+          Filter.atTop (nhds (r x))) →
+      ∀ (j : P),
+        ∃ y ∈ a.tag j,
+          ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+            (r (a.route j x), y) ∈
+              InvariantsUniversality.LeastSupports.IdealField.projectionAt a.W
+                InvariantsUniversality.LeastSupports.IdealField.emptyWord
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.patch_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.fuse : ∀ {J : Set ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ {Y P : Type} [inst : MetricSpace Y] [CompleteSpace Y] [SecondCountableTopology Y] [inst_3 : MeasurableSpace Y]
+      [BorelSpace Y] {e : ℕ ≃ (↑J × ℕ) × ℕ} (a : InvariantsUniversality.LeastSupports.IdealJumpPortable.Plan e Y P),
+      ∃ r,
+        InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy r ∧
+          ∀ (j : P),
+            ∃ y ∈ a.tag j,
+              ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+                (r (a.route j x), y) ∈
+                  InvariantsUniversality.LeastSupports.IdealField.projectionAt a.W
+                    InvariantsUniversality.LeastSupports.IdealField.emptyWord
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.fuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.force_read : ∀ {L : Type} (e : ℕ ≃ (L × ℕ) × ℕ) {k : ℕ}
+  (w : Fin k → Bool) (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L) (i : ℕ) (hi : i < k),
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.forceBits e w x (e i).1 (e i).2 = w ⟨i, hi⟩
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.force_read' depends on axioms: [propext, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.force_self : ∀ {L : Type} (e : ℕ ≃ (L × ℕ) × ℕ) (k : ℕ)
+  (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.forceBits e
+      (InvariantsUniversality.LeastSupports.IdealJumpPortable.bits e k x) x =
+    x
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.force_self' depends on axioms: [propext, Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.force_same : ∀ {L : Type} (e : ℕ ≃ (L × ℕ) × ℕ) {k : ℕ}
+  (w : Fin k → Bool) (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+  InvariantsUniversality.LeastSupports.IdealField.sameP
+    (InvariantsUniversality.LeastSupports.IdealJumpPortable.forceBits e w x) x
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.force_same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.live_finite : ∀ {k : ℕ → ℕ},
+  Filter.Tendsto k Filter.atTop Filter.atTop → ∀ (n : ℕ), Finite { j // k j.fst ≤ n }
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.live_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.scheduling : ∀ {m : ℕ → ℕ},
+  Filter.Tendsto m Filter.atTop Filter.atTop → Filter.Tendsto (fun i => Nat.log 2 (m i)) Filter.atTop Filter.atTop
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.scheduling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.tagged_limits : ∀ {J : Set ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ (u : ℕ ≃ (↑J × ℕ) × ℕ) (F : ℕ → InvariantsUniversality.LeastSupports.IdealJumpPortable.Field ↑J) {k : ℕ → ℕ},
+      Filter.Tendsto k Filter.atTop Filter.atTop →
+        ∃ r,
+          InvariantsUniversality.LeastSupports.IdealJumpPortable.Copy r ∧
+            ∀ (i : ℕ) (w : Fin (k i) → Bool),
+              ∃ y,
+                ∀ (x : InvariantsUniversality.LeastSupports.IdealField.CellBase ↑J),
+                  (r (InvariantsUniversality.LeastSupports.IdealJumpPortable.forceBits u w x), y) ∈ (F i).R
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.tagged_limits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.recurrent_subtype : ∀ {J : Set ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ {m : ℕ → ℕ},
+      (∀ (n : ℕ), 1 ≤ m n) →
+        Filter.Tendsto m Filter.atTop Filter.atTop →
+          InvariantsUniversality.LeastSupports.IdealJumpPortable.RecurrentChoice (↑J) m
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.recurrent_subtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantsUniversality.LeastSupports.IdealJumpPortable.arrayPolish : ∀ (A : Type) [Countable A],
+  PolishSpace (InvariantsUniversality.LeastSupports.IdealField.CellBase A)
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.arrayPolish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.recurrent : ∀ {L : Type} [inst : Countable L] {J : Set ℕ},
+  J = {0} ∨ J = Set.univ →
+    ∀ (e : ↑J ≃ L) {m : ℕ → ℕ},
+      (∀ (n : ℕ), 1 ≤ m n) →
+        Filter.Tendsto m Filter.atTop Filter.atTop →
+          InvariantsUniversality.LeastSupports.IdealJumpPortable.RecurrentChoice L m
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.recurrent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.invariant_common : ∀ {L : Type} [inst : Countable L],
+  (InvariantsUniversality.LeastSupports.IdealJumpPortable.RecurrentChoice L fun n => n + 1) →
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.Common L
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.invariant_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.distinguishes : ∀ {L : Type} (e : ℕ ≃ (L × ℕ) × ℕ) {k : ℕ}
+  (v : Fin k → InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+  Function.Injective v →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      Function.Injective fun i => InvariantsUniversality.LeastSupports.IdealJumpPortable.bits e n (v i)
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.distinguishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.necessary : ∀ {L : Type} [inst : Countable L] [Nonempty L]
+  {m : ℕ → ℕ},
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.BoundedChoice L m → Filter.Tendsto m Filter.atTop Filter.atTop
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.analytic_pullback : ∀ {X Y : Type} [inst : TopologicalSpace X]
+  [PolishSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : TopologicalSpace Y] [PolishSpace Y]
+  [inst_6 : MeasurableSpace Y] [BorelSpace Y] {A : Set Y},
+  MeasureTheory.AnalyticSet A → ∀ {g : X → Y}, Measurable g → MeasureTheory.AnalyticSet (g ⁻¹' A)
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.analytic_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_ideal : ∀
+  (T : InvariantsUniversality.LeastSupports.IdealJumpPortable.Target) {L : Type}
+  (f : InvariantsUniversality.LeastSupports.IdealField.CellBase L → ℕ → T.Y),
+  InvariantsUniversality.LeastSupports.IdealField.SigmaIdealField (T.traces f)
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_mono : ∀
+  (T : InvariantsUniversality.LeastSupports.IdealJumpPortable.Target) {L : Type}
+  (f : InvariantsUniversality.LeastSupports.IdealField.CellBase L → ℕ → T.Y)
+  {x y : InvariantsUniversality.LeastSupports.IdealField.CellBase L},
+  T.represented (f x) ⊆ T.represented (f y) → T.traces f y ⊆ T.traces f x
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_ccc : ∀
+  (T : InvariantsUniversality.LeastSupports.IdealJumpPortable.Target) {L : Type}
+  (f : InvariantsUniversality.LeastSupports.IdealField.CellBase L → ℕ → T.Y)
+  (x : InvariantsUniversality.LeastSupports.IdealField.CellBase L),
+  InvariantsUniversality.LeastSupports.IdealField.BorelCCC (T.traces f) x
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_ccc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_test : ∀
+  (T : InvariantsUniversality.LeastSupports.IdealJumpPortable.Target) {L : Type} [Countable L]
+  (f : InvariantsUniversality.LeastSupports.IdealField.CellBase L → ℕ → T.Y),
+  Measurable f → InvariantsUniversality.LeastSupports.IdealField.BorelPositivity (T.traces f)
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.Target.trace_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.prime : ∀ {L : Type} [inst : Countable L],
+  (InvariantsUniversality.LeastSupports.IdealJumpPortable.RecurrentChoice L fun i => i + 1) →
+    InvariantsUniversality.LeastSupports.IdealJumpPortable.Prime L
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantsUniversality.LeastSupports.IdealJumpPortable.conclusions_of_columns : ∀ {L : Type} [inst : Countable L]
+  [Nonempty L] {J : Set ℕ},
+  J = {0} ∨ J = Set.univ → ∀ (e : ↑J ≃ L), InvariantsUniversality.LeastSupports.IdealJumpPortable.Conclusions L
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.conclusions_of_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantsUniversality.LeastSupports.IdealJumpPortable.printed_2_5_5 : InvariantsUniversality.LeastSupports.IdealJumpPortable.Conclusions
+    InvariantsUniversality.LeastSupports.IdealField.OneColumn ∧
+  InvariantsUniversality.LeastSupports.IdealJumpPortable.Conclusions ℕ
+'InvariantsUniversality.LeastSupports.IdealJumpPortable.printed_2_5_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
