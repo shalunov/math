@@ -1,0 +1,7 @@
+# §16.3.4(a): the (M₃) face decoder
+
+[`IU1634.lmsw56_a`](src/M3Branch1634.lean#L71) checks part (a) in the actual regular-open Boolean-name presentation of the two forcings. It includes the initial countably closed construction, all four separately checked delete-one projections, cardinal preservation, the named continuum, and one actual W-name decoder for the four inputs. The stronger `m3FromCH` needs only CH.
+
+This directory publishes only the original part (a) closure. It contains no part (b) receiver dependent on the owner's §16.3.5 `LockedBlock` producer and the §16.3.6 intermediate-to-realization interpretation. The whole numbered corollary is not counted, and no external generic-model semantics are claimed.
+
+[Printed corollary `uni:lmsw56`](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Boundary-of-Universality.tex). [Exact repository source order](public-replay-order.tsv) selects 23 unchanged public modules and the 11 original proof modules; the [endpoint receipt](receipts/M3Branch1634.log) records strict compile and named kernel replay exit zero with the standard axioms. All 11 original receipt files are retained. The original verified comparison archive SHA-256 is `03d75e1eca7d94f060fa6e3d4cc12b28f8c68aa57ead952753a0dc0c5b3c27b0`; the enclosing verified handoff SHA-256 is `49e5440a196ee214f32f47a2a166fd416c6b9b53587cc6bc914fa2680b521dfd`. Lean 4.35.0 / Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. No publication-time replay.
