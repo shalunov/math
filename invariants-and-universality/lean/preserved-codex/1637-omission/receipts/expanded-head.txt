@@ -1,0 +1,144 @@
+$ lean -t0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false IU1637Head.lean
+structure IU1637Cohen.Radii.{u} (ρ lam κ θ : Cardinal.{u}) : Prop
+number of parameters: 4
+fields:
+  IU1637Cohen.Radii.repeats : succ ρ ≤ lam
+  IU1637Cohen.Radii.guest : lam ≤ κ
+  IU1637Cohen.Radii.host : κ ≤ θ
+constructor:
+  IU1637Cohen.Radii.mk.{u} {ρ lam κ θ : Cardinal.{u}} (repeats : succ ρ ≤ lam) (guest : lam ≤ κ) (host : κ ≤ θ) :
+    Radii ρ lam κ θ
+structure IU1637.Complete.{u} {P : Type u} [Preorder P] (Q : Set P) : Prop
+number of parameters: 3
+fields:
+  IU1637.Complete.reflectCompat : ∀ (q r : ↑Q), SparseNames.Compatible ↑q ↑r → SparseNames.Compatible q r
+  IU1637.Complete.reduction : ∀ (p : P), ∃ q, Reduces Q q p
+constructor:
+  IU1637.Complete.mk.{u} {P : Type u} [Preorder P] {Q : Set P}
+    (reflectCompat : ∀ (q r : ↑Q), SparseNames.Compatible ↑q ↑r → SparseNames.Compatible q r)
+    (reduction : ∀ (p : P), ∃ q, Reduces Q q p) : Complete Q
+def IU1637.Reduces.{u} : {P : Type u} → [Preorder P] → (Q : Set P) → ↑Q → P → Prop :=
+fun {P} [Preorder P] Q q p => ∀ r ≤ q, SparseNames.Compatible (↑r) p
+def IU1637.interpret.{u} : {P : Type u} → [inst : Preorder P] → (Q : Set P) → PosetRO ↑Q → PosetRO P :=
+fun {P} [Preorder P] Q a => ⨆ q, condition ↑↑q
+def IU1637.quotientPossible.{u} : {P : Type u} → [inst : Preorder P] → (Q : Set P) → PosetRO P → PosetRO ↑Q :=
+fun {P} [Preorder P] Q b => ⨆ p, ⨆ q, condition ↑q
+def IU1637.Readable.{u} : {P : Type u} → [inst : Preorder P] → Set P → PosetRO P → Prop :=
+fun {P} [Preorder P] Q b => ∃ a, interpret Q a = b
+structure IU1637.Labels.{u} (P : Type u) [Preorder P] (a b : Cardinal.{u}) : Type u
+number of parameters: 4
+fields:
+  IU1637.Labels.cell : Carrier a → Carrier b → PosetRO P
+  IU1637.Labels.total : ∀ (i : Carrier a), ⨆ k, self.cell i k = ⊤
+  IU1637.Labels.unique : ∀ (i : Carrier a) (k l : Carrier b), k ≠ l → Disjoint (self.cell i k) (self.cell i l)
+constructor:
+  IU1637.Labels.mk.{u} {P : Type u} [Preorder P] {a b : Cardinal.{u}} (cell : Carrier a → Carrier b → PosetRO P)
+    (total : ∀ (i : Carrier a), ⨆ k, cell i k = ⊤)
+    (unique : ∀ (i : Carrier a) (k l : Carrier b), k ≠ l → Disjoint (cell i k) (cell i l)) : Labels P a b
+structure IU1637.Retention.{u} {P : Type u} [Preorder P] {ρ κ θ : Cardinal.{u}} (W : Words P ρ θ) (H : Table P κ)
+  (S : Set (Word ρ θ)) : Prop
+number of parameters: 8
+fields:
+  IU1637.Retention.small : #↑S ≤ κ
+  IU1637.Retention.host : ∃ Q,
+      Complete Q ∧
+        (∀ (k l : Carrier κ), Readable Q (H k l)) ∧
+          Split W S Q ∧
+            ∀ (G : Labels P ρ κ),
+              ∃ U,
+                #↑U ≤ ρ ∧
+                  ∃ D,
+                    Q ⊆ D ∧
+                      Complete D ∧
+                        (∀ (k l : Carrier κ), Readable D (H k l)) ∧
+                          (∀ (r : Carrier ρ) (l : Carrier κ), Readable D (G.cell r l)) ∧ Split W (S ∪ U) D
+constructor:
+  IU1637.Retention.mk.{u} {P : Type u} [Preorder P] {ρ κ θ : Cardinal.{u}} {W : Words P ρ θ} {H : Table P κ}
+    {S : Set (Word ρ θ)} (small : #↑S ≤ κ)
+    (host :
+      ∃ Q,
+        Complete Q ∧
+          (∀ (k l : Carrier κ), Readable Q (H k l)) ∧
+            Split W S Q ∧
+              ∀ (G : Labels P ρ κ),
+                ∃ U,
+                  #↑U ≤ ρ ∧
+                    ∃ D,
+                      Q ⊆ D ∧
+                        Complete D ∧
+                          (∀ (k l : Carrier κ), Readable D (H k l)) ∧
+                            (∀ (r : Carrier ρ) (l : Carrier κ), Readable D (G.cell r l)) ∧ Split W (S ∪ U) D) :
+    Retention W H S
+def IU1637.Split.{u} : {P : Type u} →
+  [inst : Preorder P] → {ρ θ : Cardinal.{u}} → Words P ρ θ → Set (Word ρ θ) → Set P → Prop :=
+fun {P} [Preorder P] {ρ θ} W S Q =>
+  ∀ (y : Carrier θ) (j : Carrier (succ ρ)),
+    (y, j) ∉ S →
+      ∀ (p : P),
+        ∃ r p₀ p₁,
+          p₀ ≤ p ∧ p₁ ≤ p ∧ condition p₀ ≤ (W y j r)ᶜ ∧ condition p₁ ≤ W y j r ∧ ∃ q, Reduces Q q p₀ ∧ Reduces Q q p₁
+def IU1637.Covers.{u} : {P : Type u} →
+  [inst : Preorder P] → {κ : Cardinal.{u}} → {M : Type u} → Cardinal.{u} → P → (M → Table P κ) → Prop :=
+fun {P} [Preorder P] {κ} {M} lam p H => ∀ (A : Table P lam), condition p ≤ ⨆ m, ⨆ F, ⨆ G, matchesTable A (H m) F G
+def IU1637.GroundWordCover.{u} : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Type u → Prop :=
+fun θ κ lam M => ∃ S, (∀ (m : M), #↑(S m) ≤ κ) ∧ ∀ (T : Set (Carrier θ)), #↑T ≤ lam → ∃ m, T ⊆ S m
+def IU1637.cover.{u} : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} :=
+fun θ κ lam => sInf {c | ∃ M, #M = c ∧ GroundWordCover θ κ lam M}
+def IU1637.Lower.{u} : (P : Type u) → [Preorder P] → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Type u → Prop :=
+fun P [Preorder P] θ κ lam M =>
+  GroundWordCover θ κ lam M ∧ cover θ κ lam ≤ #M ∧ EastonBV.cardinalCollapseTruth (cover θ κ lam) = ⊥
+def IU1637.Preserves.{u} : (P : Type u) → [Preorder P] → Prop :=
+fun P [Preorder P] => ∀ (c : Cardinal.{u}), ℵ₀ ≤ c → EastonBV.cardinalCollapseTruth c = ⊥
+def IU1637.OmittedCoordinate.{u} : (P : Type u) →
+  [Preorder P] → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Prop :=
+fun P [Preorder P] ρ lam κ θ =>
+  ρ.IsRegular →
+    Radii ρ lam κ θ →
+      Preserves P →
+        ∀ (W : Words P ρ θ) (M : Type u) (H : M → Table P κ),
+          Supports W H → ∀ (p : P), Covers lam p H → Lower P θ κ lam M
+def IU1637.AddLower.{u} : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Cardinal.{u} → Prop :=
+fun ρ lam κ θ =>
+  ρ.IsRegular →
+    Radii ρ lam κ θ →
+      ρ ^< ρ = ρ →
+        ∀ (M : Type u) (H : M → Table (AddPoset ρ θ) κ) (p : AddPoset ρ θ),
+          Covers lam p H → Lower (AddPoset ρ θ) θ κ lam M
+IU1637.quotient_adjunction.{u} {P : Type u} [Preorder P] {Q : Set P} (hQ : Complete Q) (b : PosetRO P)
+  (a : PosetRO ↑Q) : quotientPossible Q b ≤ a ↔ b ≤ interpret Q a
+IU1637.quotient_condition.{u} {P : Type u} [Preorder P] {Q : Set P} (hQ : Complete Q) (q : ↑Q) (p : P) :
+  condition q ≤ quotientPossible Q (condition p) ↔ Reduces Q q p
+IU1637.retained_names.{u} {P : Type u} [Preorder P] {ρ θ κ : Cardinal.{u}} {W : Words P ρ θ} {H : Table P κ}
+  {S : Set (Word ρ θ)} (h : Retention W H S) (G : Labels P ρ κ) :
+  ∃ U,
+    #↑U ≤ ρ ∧
+      ∃ D,
+        Complete D ∧
+          ∃ A g,
+            (∀ (k l : Carrier κ), interpret D (A k l) = H k l) ∧
+              (∀ (r : Carrier ρ) (l : Carrier κ), interpret D (g.cell r l) = G.cell r l) ∧
+                (∀ (k : Carrier κ) (r : Carrier ρ), interpret D (trace A g k r) = trace H G k r) ∧
+                  ∀ (y : Carrier θ) (j : Carrier (succ ρ)),
+                    (y, j) ∉ S ∪ U →
+                      Eludes D (W y j) H G ∧
+                        ∀ (p : P),
+                          ∃ q r p₀ p₁,
+                            p₀ ≤ p ∧
+                              p₁ ≤ p ∧
+                                condition p₀ ≤ (W y j r)ᶜ ∧
+                                  condition p₁ ≤ W y j r ∧
+                                    condition q ≤ quotientPossible D (condition p₀) ∧
+                                      condition q ≤ quotientPossible D (condition p₁) ∧
+                                        condition q ≤ (quotientPossible D (appears (W y j) H G))ᶜ
+IU1637.omitted_coordinate.{u} (P : Type u) [Preorder P] (ρ lam κ θ : Cardinal.{u}) : OmittedCoordinate P ρ lam κ θ
+IU1637.add_fixed_ground_cover.{u} {ρ lam κ θ : Cardinal.{u}} {M : Type u} (hρ : ρ.IsRegular) (h : Radii ρ lam κ θ)
+  (hpow : ρ ^< ρ ≤ ρ) (H : M → Table (AddPoset ρ θ) κ) :
+  ∃ S,
+    (∀ (m : M), #↑(S m) ≤ κ) ∧
+      (∀ (m : M) (k l : Carrier κ), Supported (addCoords (columns ⋯ h) (S m)) (H m k l)) ∧
+        (∀ (m : M), Retention (addWords (columns ⋯ h)) (H m) (S m)) ∧
+          ∀ (p : AddPoset ρ θ), Covers lam p H → ∀ (T : Set (Carrier θ)), #↑T ≤ lam → ∃ m, T ⊆ Prod.fst '' S m
+IU1637.add_lower.{u} (ρ lam κ θ : Cardinal.{u}) : AddLower ρ lam κ θ
+IU1637.omitted_coordinate_and_add.{u} (ρ lam κ θ : Cardinal.{u}) :
+  (∀ (P : Type u) [inst : Preorder P], OmittedCoordinate P ρ lam κ θ) ∧ AddLower ρ lam κ θ
+exit=0
