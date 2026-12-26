@@ -1,0 +1,10 @@
+# §16.4.10: fixed-cardinal contrast and Cohen-spectrum adapter
+
+This preserves the original checked scoped development for [the printed fixed-cardinal contrast](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Boundary-of-Universality.tex#L3779-L3784), not a closed formalization of the numbered corollary.
+
+* [`IU16410.fixed_cardinal_consistency_contrast`](FixedCardinalConsistency.lean#L51) proves the contrast under the explicit `GCHPreparation`, `ForcingConstruction`, `MetricSources`, and `NegativeSources` hypotheses. The separate native source proves the fixed-`K` positive/negative comparisons, the omission, and the Cohen ccc, cardinality and cofinality results at their stated native hypotheses.
+* [`toSpectrum`](handoff/SpectrumAdapter.lean#L57) checks the adapter into the actual [§16.4.12 spectrum receiver](../16412-scoped/src/CohenNames.lean) from the supplied trace realization and ordinary subset names. It does not construct those data in an actual generic extension or prove an unconditional relative-consistency theorem.
+
+The original bundle (SHA-256 `5dc5cc7e4cfeb2c3d9991c483b5fa1f8bebaef4131bb4dd9554734154863a140`) records [18 strict compiles, 18 named kernel replays, the fresh-model check and 22 standard axiom checks](receipts/summary.txt), and [the consumer replay](receipts/handoff.log) on Lean 4.35.0 / Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. No new build is represented here.
+
+The original [main source order](Modules.txt) and [88 upstream pins](Upstream.sha256) use paths relative to the book's Lean tree at `c8d7e682408dd48e43a24a49ef3981f61e7d7392`. The adapter has its separate [stock pin order](handoff/stock.tsv), [local source manifest](handoff/Files.sha256) and [receiver pin list](handoff/Receiver.sha256). Select the already-public receiver files under [`16412-scoped`](../16412-scoped/) under their original module names, not a second copy of `CohenNames`. The retained source manifest's `receiver/CohenNames.lean` entry names that exact external file.
