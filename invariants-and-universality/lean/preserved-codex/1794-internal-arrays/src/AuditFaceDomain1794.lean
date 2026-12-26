@@ -1,0 +1,55 @@
+import IUFaceDomain1794
+
+open IU1794.Extension.Internal.Full
+#print axioms IU1794.Extension.Internal.Full.reflect
+#print axioms IU1794.Extension.Internal.Full.someN
+#print axioms IU1794.Extension.Internal.Full.allN
+#print axioms IU1794.Extension.Internal.Full.exT
+#print axioms IU1794.Extension.Internal.Full.allT
+#print axioms IU1794.Extension.Internal.Full.Ref
+#print axioms IU1794.Extension.Internal.Full.ref
+#print axioms IU1794.Extension.Internal.Full.edge
+#print axioms IU1794.Extension.Internal.Full.member
+#print axioms IU1794.Extension.Internal.Full.represented
+#print axioms IU1794.Extension.Internal.Full.inside
+#print axioms IU1794.Extension.Internal.Full.exR
+#print axioms IU1794.Extension.Internal.Full.allR
+#print axioms IU1794.Extension.Internal.Full.graphs
+#print axioms IU1794.Extension.Internal.Full.run
+#print axioms IU1794.Extension.Internal.Full.runN
+#print axioms IU1794.Extension.Internal.Full.runT
+#print axioms IU1794.Extension.Internal.Full.row
+#print axioms IU1794.Extension.Internal.Full.arrays
+#print axioms IU1794.Extension.Internal.Full.arraysN
+#print axioms IU1794.Extension.Internal.Full.arraysT
+#print axioms IU1794.Extension.Internal.Full.families
+#print axioms IU1794.Extension.Internal.Full.familiesN
+#print axioms IU1794.Extension.Internal.Full.familiesT
+#print axioms IU1794.Extension.Internal.Full.runR
+#print axioms IU1794.Extension.Internal.Full.arraysR
+#print axioms IU1794.Extension.Internal.Full.familiesR
+#print axioms IU1794.Extension.Internal.Full.linkRows
+#print axioms IU1794.Extension.Internal.Full.linkN
+#print axioms IU1794.Extension.Internal.Full.linkT
+#print axioms IU1794.Extension.Internal.Full.bankMaximum
+#print axioms IU1794.Extension.Internal.Full.realizeName
+#print axioms IU1794.Extension.Internal.Full.continuum
+#print axioms IU1794.Extension.Internal.Full.continuumT
+#print axioms IU1794.Extension.Internal.Full.continuumTop
+#print axioms IU1794.Extension.Internal.Full.minimum
+#print axioms IU1794.Extension.Internal.Full.support
+#print axioms IU1794.Extension.Internal.Full.rowN
+#print axioms IU1794.Extension.Internal.Full.rowT
+#print axioms IU1794.Extension.Internal.Full.moveRow
+#print axioms IU1794.Extension.Internal.Full.attain
+#print axioms IU1794.Extension.Internal.Full.omitted
+#print axioms IU1794.Extension.Internal.Full.continuum_iff
+#print axioms IU1794.Extension.Internal.Full.sameValue
+#print axioms IU1794.Extension.Internal.Full.sameBelow
+#print axioms IU1794.Extension.Internal.Full.OnAxes
+#print axioms IU1794.Extension.Internal.Full.AllNames
+#print axioms IU1794.Extension.Internal.Full.transfer
+#print axioms IU1794.Extension.Internal.Full.CohenNames
+#print axioms IU1794.Extension.Internal.Full.cohenNames
+#print axioms IU1794.Extension.Internal.Full.face_domain_17_9_4
+#check face_domain_17_9_4
