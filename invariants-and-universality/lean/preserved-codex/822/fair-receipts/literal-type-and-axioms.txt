@@ -1,0 +1,174 @@
+$ lean -t0 -j2 -DwarningAsError=true --stdin < CheckFair.lean
+theorem IU822Internal.zf_ad_fairCoin_exists.{u} : ∀ {M : Type u} [Nonempty M] [inst : L.Structure M],
+  M ⊨ zf → internalAD M → ∃ μ, fairCoin μ :=
+fun {M} [Nonempty M] [L.Structure M] h had =>
+  have hc := Fair.finite_content h;
+  Exists.casesOn (Fair.coin_graph h) fun μ h_1 =>
+    Exists.casesOn h_1 fun D h_2 =>
+      Exists.casesOn h_2 fun C h_3 =>
+        And.casesOn h_3 fun hD right =>
+          And.casesOn right fun hg he =>
+            have hzero := fun o ho => (he o o (zf_borel_empty h ho)).mpr (Fair.FiniteContent.zero_value hc ho);
+            have hseries :=
+              Fair.graph_series h hD hg he
+                (fun X Y U hx hy hu hd =>
+                  Fair.FiniteContent.split hc (Fair.regular_borel h had hc hx) (Fair.regular_borel h had hc hy) hu hd)
+                (fun F U hf hu =>
+                  Fair.FiniteContent.limit hc had hf
+                    (Exists.casesOn (motive := fun x => ∀ (i X : M), nat i → app F i X → borel X) hf fun w h =>
+                      And.casesOn (motive := fun x => ∀ (i X : M), nat i → app F i X → borel X) h
+                        fun left gf x X x_1 ha => (hD.right X).mp (app_typed gf ha).right)
+                    hu)
+                hzero;
+            have hnorm :=
+              Exists.casesOn (zf_binaryCarrier h) fun B hB =>
+                have hb := zf_borel_full h hB;
+                Exists.casesOn (Fair.coin_exists h B) fun v h_4 =>
+                  And.casesOn h_4 fun hv right =>
+                    Exists.intro B
+                      (Exists.intro v
+                        (Exists.intro (Budget.Num.val 0)
+                          (Exists.intro (Budget.Num.val 1)
+                            ⟨hB,
+                              ⟨(he B v hb).mpr hv,
+                                ⟨Budget.Num.is_zero h,
+                                  ⟨Budget.Num.is_next 0,
+                                    ⟨Fair.coinValue.rat hv hb.left 1
+                                        (Fair.FiniteContent.wt_below hc (Fair.wt_full h hB)),
+                                      hzero (Budget.Num.val 0) (Budget.Num.is_zero h)⟩⟩⟩⟩⟩)));
+            Exists.intro μ
+              ⟨Exists.intro D
+                  (Exists.intro C
+                    ⟨hD,
+                      ⟨hg,
+                        ⟨fun X v hx hv =>
+                          have hb := (hD.right X).mp hx;
+                          Fair.coinValue.unit h ((he X v hb).mp hv) hb.left,
+                          ⟨hnorm, hseries⟩⟩⟩⟩),
+                fun r n hr hn =>
+                Exists.casesOn (zf_cylinder_clopen h hr hn) fun A h_4 =>
+                  And.casesOn h_4 fun hA right =>
+                    And.casesOn right fun left right =>
+                      And.casesOn right fun hb right =>
+                        And.casesOn right fun left right =>
+                          Exists.casesOn (Fair.twoPower_exists h hn) fun d hd =>
+                            Exists.casesOn (Fair.coin_exists h A) fun v h_5 =>
+                              And.casesOn h_5 fun hv right =>
+                                have hm := Fair.mass_cylinder h hr hn hA hd;
+                                let q := Fair.ratOf h (Fair.mass.typed h hm).left;
+                                Exists.intro A
+                                  (Exists.intro v
+                                    (Exists.intro (Budget.Num.val 0)
+                                      (Exists.intro (Budget.Num.val 1)
+                                        (Exists.intro d
+                                          ⟨hA,
+                                            ⟨(he A v hb).mpr hv,
+                                              ⟨Budget.Num.is_zero h,
+                                                ⟨Budget.Num.is_next 0,
+                                                  ⟨hd,
+                                                    Fair.coinValue.rat hv hb.left q
+                                                      (Fair.FiniteContent.wt_below hc
+                                                        (have this := hm;
+                                                        this))⟩⟩⟩⟩⟩))))⟩
+theorem IU822Internal.printed_diagonal_evaluation_8_2_2_internal_with_fair_coin.{u} : ∀ (M : Type u) [Nonempty M]
+  [inst : L.Structure M],
+  M ⊨ zf →
+    internalAD M →
+      ∃ μ,
+        fairCoin μ ∧
+          ∀ (A : M),
+            (∀ (p : M), mem p A → ∃ r d, binary r ∧ degree d ∧ orderedPair p r d) →
+              ∃ H,
+                coneTest A H ∧
+                  (∃ c E,
+                      binary c ∧
+                        conull μ E ∧ ∀ (r d : M), mem r E → degree d → aboveJoin d c r → (row A r d ↔ mem r H)) ∧
+                    (∀ (ν : M),
+                        borelProbability ν →
+                          ∃ c E,
+                            binary c ∧
+                              conull ν E ∧ ∀ (r d : M), mem r E → degree d → aboveJoin d c r → (row A r d ↔ mem r H)) ∧
+                      ∃ c E,
+                        binary c ∧
+                          comeager E ∧ ∀ (r d : M), mem r E → degree d → aboveJoin d c r → (row A r d ↔ mem r H) :=
+fun M [Nonempty M] [L.Structure M] h had =>
+  Exists.casesOn (zf_ad_fairCoin_exists h had) fun μ hm =>
+    Exists.intro μ
+      ⟨hm, fun A ha =>
+        Exists.casesOn (printed_diagonal_evaluation_8_2_2_internal M h had A ha) fun H h =>
+          And.casesOn h fun ht right =>
+            And.casesOn right fun hprob hcat => Exists.intro H ⟨ht, ⟨hprob μ hm.left, ⟨hprob, hcat⟩⟩⟩⟩
+theorem IU822Internal.printed_diagonal_evaluation_8_2_2_sentence_with_fair_coin.{u} : ∀ (M : Type u) [Nonempty M]
+  [inst : L.Structure M], M ⊨ zf → M ⊨ Form.f_ad → M ⊨ Form.f_with_law :=
+Form.with_law_scope.mp printed_diagonal_evaluation_8_2_2_internal_with_fair_coin
+def IU822Internal.Form.f_with_law : L.Sentence :=
+SyntaxZF.someOne
+  (Form.fand (Form.f_fairCoin SyntaxZF.v0)
+    (SyntaxZF.every
+      (Form.fimp (Form.f_relation_domain SyntaxZF.v0)
+        (SyntaxZF.someOne
+          (Form.fand (Form.f_coneTest SyntaxZF.v1 SyntaxZF.v0)
+            (Form.fand (Form.f_law_clause SyntaxZF.v1 SyntaxZF.v0 SyntaxZF.v2)
+              (Form.fand
+                (SyntaxZF.every
+                  (Form.fimp (Form.f_borelProbability SyntaxZF.v0)
+                    (Form.f_law_clause SyntaxZF.v2 SyntaxZF.v1 SyntaxZF.v0)))
+                (Form.f_category_clause SyntaxZF.v1 SyntaxZF.v0))))))))
+IU822Internal.Form.realize_with_law.{u} {M : Type u} [L.Structure M] (valuation : Empty → M) :
+  Formula.Realize Form.f_with_law valuation ↔
+    ∃ μ,
+      fairCoin μ ∧
+        ∀ (A : M),
+          (∀ (p : M), mem p A → ∃ r d, binary r ∧ degree d ∧ orderedPair p r d) →
+            ∃ H,
+              coneTest A H ∧
+                (∃ c E,
+                    binary c ∧ conull μ E ∧ ∀ (r d : M), mem r E → degree d → aboveJoin d c r → (row A r d ↔ mem r H)) ∧
+                  (∀ (ν : M),
+                      borelProbability ν →
+                        ∃ c E,
+                          binary c ∧
+                            conull ν E ∧ ∀ (r d : M), mem r E → degree d → aboveJoin d c r → (row A r d ↔ mem r H)) ∧
+                    ∃ c E,
+                      binary c ∧ comeager E ∧ ∀ (r d : M), mem r E → degree d → aboveJoin d c r → (row A r d ↔ mem r H)
+IU822Internal.Form.with_law_scope.{u} :
+  (∀ (M : Type u) [Nonempty M] [inst : L.Structure M],
+      M ⊨ zf →
+        internalAD M →
+          ∃ μ,
+            fairCoin μ ∧
+              ∀ (A : M),
+                (∀ (p : M), mem p A → ∃ r d, binary r ∧ degree d ∧ orderedPair p r d) →
+                  ∃ H,
+                    coneTest A H ∧
+                      (∃ c E,
+                          binary c ∧
+                            conull μ E ∧ ∀ (r d : M), mem r E → degree d → aboveJoin d c r → (row A r d ↔ mem r H)) ∧
+                        (∀ (ν : M),
+                            borelProbability ν →
+                              ∃ c E,
+                                binary c ∧
+                                  conull ν E ∧
+                                    ∀ (r d : M), mem r E → degree d → aboveJoin d c r → (row A r d ↔ mem r H)) ∧
+                          ∃ c E,
+                            binary c ∧
+                              comeager E ∧ ∀ (r d : M), mem r E → degree d → aboveJoin d c r → (row A r d ↔ mem r H)) ↔
+    ∀ (N : Type u) [Nonempty N] [inst : L.Structure N], N ⊨ zf → N ⊨ Form.f_ad → N ⊨ Form.f_with_law
+'IU822Internal.zf_ad_fairCoin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU822Internal.printed_diagonal_evaluation_8_2_2_internal_with_fair_coin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU822Internal.printed_diagonal_evaluation_8_2_2_sentence_with_fair_coin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU822Internal.Form.realize_with_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU822Internal.Form.with_law_scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU822Internal.Fair.mass_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU822Internal.Fair.mass.add_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU822Internal.Fair.regular_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU822Internal.Fair.FiniteContent.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU822Internal.Fair.FiniteContent.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU822Internal.Fair.coin_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU822Internal.Fair.graph_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 elapsed_seconds=1.960

@@ -540,6 +540,12 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | --- | --- | --- |
 | 16.4.3 | [Fixed and moving outputs](preserved-codex/1643/src/IU1643Result.lean#L60-L78) | Singular radius obstruction, exact strong-limit ℵω decoder criterion and list size, both ZFC nonimplications on infinite carriers, and the transfer under κ^ω=κ. Full ZFC satisfaction and decoder interpretation of the separate Hechler extension are not asserted. [Verification](preserved-codex/1643/README.md). |
 
+## Diagonal evaluation in arbitrary membership models
+
+| Printed claim | Lean theorem | Scope |
+| --- | --- | --- |
+| 8.2.2 | [Diagonal evaluation](preserved-codex/822/IU822FairWhole.lean#L13-L30) | In arbitrary membership models of ZF and internal AD, the actual internal fair law, every prescribed internal Borel probability, and category give the three conclusions on one exact cone test H. [Verification](preserved-codex/822/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
