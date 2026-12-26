@@ -1,0 +1,335 @@
+MixedBV.Ground.Relative.uni_val_mixed_interpretation.{u} {κ : Cardinal.{u}}
+  (gch : ∀ (a : Cardinal.{u}), ℵ₀ ≤ a → 2 ^ a = succ a) (hκ : κ.IsSingular) (ν : Index κ → Cardinal.{u})
+  (reg : ∀ (i : Index κ), (ν i).IsRegular) (below : ∀ (i : Index κ), ν i < κ) (cof : ∀ b < κ, ∃ i, b < ν i)
+  (first : ∀ (i : Index κ), (∀ (j : Index κ), i ≤ j) → κ.ord.cof < ν i) (space : Spacing ν) (S : Set (Index κ)) :
+  ∃ A,
+    A.ν = ν ∧
+      ∃ d,
+        OnSites A S gch d ∧
+          PrintedDisplays A S d ∧
+            Details A S d ∧
+              GateConclusions A S gch d ∧
+                Simultaneous A S gch d ∧
+                  OriginalSources A S gch d ∧
+                    InternalDisplays A S d ∧
+                      ∀ (M : ZFSet.{u}) (h : Contains (ProductOrder d) M) (b : GroundZF M),
+                        (∀ (D L : ZFSet.{u}) (a : Hyp M D L), Program (stage h) b D L a) ∧
+                          ∀ (G : Set (stage h).forcing.Conditions) (g : Generic (stage h).forcing G),
+                            Actual (stage h) g ∧
+                              NamedAt A S (stage h) g ∧
+                                (∀ (i : Index κ), Gap (ProductOrder d) (stage h) g (A.ν i)) ∧
+                                  Semantics (stage h) b g ∧
+                                    ∀ (i : Index κ),
+                                      ¬PowerSize (extension (stage h).forcing G) (ord (A.ν i).ord)
+                                          (ord (succ (succ (A.ν i))).ord)
+structure MixedBV.Ground.Relative.GroundZF.{u} (M : ZFSet.{u}) : Prop
+number of parameters: 1
+fields:
+  MixedBV.Ground.Relative.GroundZF.basic : ModelsGround M
+  MixedBV.Ground.Relative.GroundZF.sep : Separation M
+constructor:
+  MixedBV.Ground.Relative.GroundZF.mk.{u} {M : ZFSet.{u}} (basic : ModelsGround M) (sep : Separation M) : GroundZF M
+def MixedBV.Ground.Relative.Separation.{u} : ZFSet.{u} → Prop :=
+fun M =>
+  ∀ {X : ZFSet.{u}}, X ∈ M → ∀ {f : ZFSet.{u} → Prop}, Defin M (Param M) f → ∃ Y ∈ M, ∀ z ∈ M, z ∈ Y ↔ z ∈ X ∧ f z
+structure MixedBV.Ground.Relative.Hyp.{u} (N D L : ZFSet.{u}) : Prop
+number of parameters: 3
+fields:
+  MixedBV.Ground.Relative.Hyp.gch : ∀ r ∈ N, Infinite N r → GCHAt N r
+  MixedBV.Ground.Relative.Hyp.index : D ∈ N
+  MixedBV.Ground.Relative.Hyp.bound : L ∈ N
+  MixedBV.Ground.Relative.Hyp.singular : Singular N L
+  MixedBV.Ground.Relative.Hyp.cf : Cof N L D
+constructor:
+  MixedBV.Ground.Relative.Hyp.mk.{u} {N D L : ZFSet.{u}} (gch : ∀ r ∈ N, Infinite N r → GCHAt N r) (index : D ∈ N)
+    (bound : L ∈ N) (singular : Singular N L) (cf : Cof N L D) : Hyp N D L
+def MixedBV.Ground.Relative.Program.{u} : {Q : Type u} →
+  [inst : Preorder Q] → (T : Stage Q) → GroundZF T.M → (D L : ZFSet.{u}) → Hyp T.M D L → Prop :=
+fun {Q} [Preorder Q] T B D L h =>
+  ∃ R A,
+    Roster T.M D L R A ∧
+      ∀ V ∈ R,
+        ∀ S ∈ A,
+          ∃ τ η J,
+            Table T.M D L V S τ η J ∧
+              ∃ (hv : V ∈ T.M) (hj : J ∈ T.M),
+                ∀ {G : Set T.forcing.Conditions} (hG : Generic T.forcing G), Match hG B ⋯ hv hj
+def MixedBV.Ground.Relative.Match.{u} : {D V J : ZFSet.{u}} →
+  {Q : Type u} →
+    [inst : Preorder Q] →
+      {T : Stage Q} →
+        {G : Set T.forcing.Conditions} → Generic T.forcing G → GroundZF T.M → D ∈ T.M → V ∈ T.M → J ∈ T.M → Prop :=
+fun {D V J} {Q} [Preorder Q] {T} {G} hG B hd hv hj =>
+  have d := Code.old B T.forcing hd;
+  have v := Code.old B T.forcing hv;
+  have j := Code.old B T.forcing hj;
+  have φ := displayCode ⋯;
+  (Local hG (atNames hG B (readCodes d v j)) φ ↔ Display (extension T.forcing G) D V J) ∧
+    (Display (extension T.forcing G) D V J ↔ ∃ p ∈ G, Force T.forcing p (triple d v j) φ)
+structure MixedBV.Ground.Relative.Semantics.{u} {Q : Type u} [Preorder Q] (T : Stage Q) (b : GroundZF T.M)
+  {H : Set T.forcing.Conditions} (g : Generic T.forcing H) : Prop
+number of parameters: 6
+fields:
+  MixedBV.Ground.Relative.Semantics.ground : Space T.M
+  MixedBV.Ground.Relative.Semantics.generic : Space (extension T.forcing H)
+  MixedBV.Ground.Relative.Semantics.ordinals : Height T.M → ∀ r ∈ extension T.forcing H, OrdinalSet r → r ∈ T.M
+  MixedBV.Ground.Relative.Semantics.preservation : Preserves T.M (extension T.forcing H) ↔ ¬Forbidden b T.forcing H
+  MixedBV.Ground.Relative.Semantics.target : ∀ {D L V S R E J : ZFSet.{u}} (hd : D ∈ T.M),
+      L ∈ T.M →
+        ∀ (hv : V ∈ T.M),
+          Scale T.M D L V →
+            ∀ (t : Table T.M D L V S R E J),
+              Preserves T.M (extension T.forcing H) ∧
+                  Scale (extension T.forcing H) D L V ∧
+                    Table (extension T.forcing H) D L V S R E J ∧ Display (extension T.forcing H) D V J ↔
+                ¬Forbidden b T.forcing H ∧
+                  ∃ p ∈ H,
+                    Force T.forcing p
+                      (triple (Code.old b T.forcing hd) (Code.old b T.forcing hv) (Code.old b T.forcing ⋯))
+                      (displayCode ⋯)
+  MixedBV.Ground.Relative.Semantics.powers : ∀ (x : Code T.forcing),
+      Pow (extension T.forcing H) (x.get H) ((Code.power b x).get H)
+  MixedBV.Ground.Relative.Semantics.count : ∀ X ∈ T.M,
+      ∃ A,
+        Pow T.M (X.prod T.forcing.carrier) A ∧
+          ∃ Y, Pow (extension T.forcing H) X Y ∧ ∃ R ∈ extension T.forcing H, Onto A Y R
+  MixedBV.Ground.Relative.Semantics.sequences : ∀ (x y : Code T.forcing),
+      Sequences (extension T.forcing H) (x.get H) (y.get H) ((Code.seq b x y).get H)
+  MixedBV.Ground.Relative.Semantics.cofinal : ∀ D ∈ T.M,
+      ∀ R ∈ T.M,
+        Nonvoid R → ∀ F ∈ extension T.forcing H, Cofinal D R F → ∃ L ∈ T.M, Cofinal (D.prod T.forcing.carrier) R L
+  MixedBV.Ground.Relative.Semantics.cardinals : ∀ D ∈ T.M,
+      ∀ R ∈ T.M, Nonvoid R → ∀ F ∈ extension T.forcing H, Injects R D F → ∃ L ∈ T.M, Onto (D.prod T.forcing.carrier) R L
+  MixedBV.Ground.Relative.Semantics.families : ∀ (k : Kind) (r I A : Code T.forcing) (F : ZFSet.{u}),
+      F ∈ (Code.hosted b k r I A).get H ↔
+        F ∈ extension T.forcing H ∧
+          Hosts (extension T.forcing H) k (r.get H) (I.get H) F ∧ Bound (extension T.forcing H) (I.get H) F (A.get H)
+  MixedBV.Ground.Relative.Semantics.minima : ∀ (k : Kind) (r t : Code T.forcing),
+      let m := Minimum (extension T.forcing H) k (r.get H) (t.get H);
+      let φ := minCode ⋯ k;
+      (m ↔ CodedMinimum b H k r t) ∧
+        (Local g (atNames g b (readCodes r t t)) φ ↔ m) ∧ (m ↔ ∃ p ∈ H, Force T.forcing p (r.args t) φ)
+constructor:
+  MixedBV.Ground.Relative.Semantics.mk.{u} {Q : Type u} [Preorder Q] {T : Stage Q} {b : GroundZF T.M}
+    {H : Set T.forcing.Conditions} {g : Generic T.forcing H} (ground : Space T.M)
+    (generic : Space (extension T.forcing H))
+    (ordinals : Height T.M → ∀ r ∈ extension T.forcing H, OrdinalSet r → r ∈ T.M)
+    (preservation : Preserves T.M (extension T.forcing H) ↔ ¬Forbidden b T.forcing H)
+    (target :
+      ∀ {D L V S R E J : ZFSet.{u}} (hd : D ∈ T.M),
+        L ∈ T.M →
+          ∀ (hv : V ∈ T.M),
+            Scale T.M D L V →
+              ∀ (t : Table T.M D L V S R E J),
+                Preserves T.M (extension T.forcing H) ∧
+                    Scale (extension T.forcing H) D L V ∧
+                      Table (extension T.forcing H) D L V S R E J ∧ Display (extension T.forcing H) D V J ↔
+                  ¬Forbidden b T.forcing H ∧
+                    ∃ p ∈ H,
+                      Force T.forcing p
+                        (triple (Code.old b T.forcing hd) (Code.old b T.forcing hv) (Code.old b T.forcing ⋯))
+                        (displayCode ⋯))
+    (powers : ∀ (x : Code T.forcing), Pow (extension T.forcing H) (x.get H) ((Code.power b x).get H))
+    (count :
+      ∀ X ∈ T.M,
+        ∃ A,
+          Pow T.M (X.prod T.forcing.carrier) A ∧
+            ∃ Y, Pow (extension T.forcing H) X Y ∧ ∃ R ∈ extension T.forcing H, Onto A Y R)
+    (sequences :
+      ∀ (x y : Code T.forcing), Sequences (extension T.forcing H) (x.get H) (y.get H) ((Code.seq b x y).get H))
+    (cofinal :
+      ∀ D ∈ T.M,
+        ∀ R ∈ T.M,
+          Nonvoid R → ∀ F ∈ extension T.forcing H, Cofinal D R F → ∃ L ∈ T.M, Cofinal (D.prod T.forcing.carrier) R L)
+    (cardinals :
+      ∀ D ∈ T.M,
+        ∀ R ∈ T.M,
+          Nonvoid R → ∀ F ∈ extension T.forcing H, Injects R D F → ∃ L ∈ T.M, Onto (D.prod T.forcing.carrier) R L)
+    (families :
+      ∀ (k : Kind) (r I A : Code T.forcing) (F : ZFSet.{u}),
+        F ∈ (Code.hosted b k r I A).get H ↔
+          F ∈ extension T.forcing H ∧
+            Hosts (extension T.forcing H) k (r.get H) (I.get H) F ∧ Bound (extension T.forcing H) (I.get H) F (A.get H))
+    (minima :
+      ∀ (k : Kind) (r t : Code T.forcing),
+        let m := Minimum (extension T.forcing H) k (r.get H) (t.get H);
+        let φ := minCode ⋯ k;
+        (m ↔ CodedMinimum b H k r t) ∧
+          (Local g (atNames g b (readCodes r t t)) φ ↔ m) ∧ (m ↔ ∃ p ∈ H, Force T.forcing p (r.args t) φ)) :
+    Semantics T b g
+def MixedBV.Ground.Relative.Display.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N D V J =>
+  ∃ o ∈ N, One o ∧ ∀ r ∈ N, (Infinite N r → InfinitePart N D V J r o) ∧ (Singular N r → SingularPart N J r o)
+def MixedBV.Ground.Relative.InfinitePart.{u} : ZFSet.{u} →
+  ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N D V J r o =>
+  ∃ s ∈ N,
+    Next N r s ∧
+      (RangeAt D V r → ∃ t ∈ N, Next N s t ∧ PowerSize N r t) ∧
+        (¬RangeAt D V r → PowerSize N r s) ∧
+          (r ∈ J → Minimum N Kind.unrestricted r s) ∧ (r ∉ J → Minimum N Kind.unrestricted r o)
+def MixedBV.Ground.Relative.SingularPart.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N J r o =>
+  ∃ s ∈ N,
+    Next N r s ∧
+      StrongLimit N r ∧
+        PowerSize N r s ∧
+          Minimum N Kind.ordinary r o ∧
+            (Fixed N r ∨ CofSelected J r → Minimum N Kind.bipartite r s ∧ Minimum N Kind.valency r s) ∧
+              (¬(Fixed N r ∨ CofSelected J r) → Minimum N Kind.bipartite r o ∧ Minimum N Kind.valency r o) ∧
+                (Fixed N r → Minimum N Kind.forest r s) ∧ (¬Fixed N r → Minimum N Kind.forest r o)
+def MixedBV.Ground.Relative.CodedMinimum.{u} : {M : ZFSet.{u}} →
+  {P : InternalForcing M} → GroundZF M → Set P.Conditions → Kind → Code P → Code P → Prop :=
+fun {M} {P} B G k r t =>
+  (∃ I A F, EqualSize (extension P G) (I.get G) (t.get G) ∧ F.get G ∈ (Code.winning B k r I A).get G) ∧
+    ∀ (I A F : Code P), F.get G ∈ (Code.winning B k r I A).get G → Below (extension P G) (t.get G) (I.get G)
+def MixedBV.Ground.Relative.Minimum.{u} : ZFSet.{u} → Kind → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N k r t => (∃ I ∈ N, ∃ F ∈ N, EqualSize N I t ∧ Covers N k r I F) ∧ ∀ I ∈ N, ∀ F ∈ N, Covers N k r I F → Below N t I
+def MixedBV.Ground.Relative.Covers.{u} : ZFSet.{u} → Kind → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N k r I F => Hosts N k r I F ∧ ∀ X ∈ N, ∀ D ∈ N, Guest N k r X D → Answered N k I F X D
+def MixedBV.Ground.Relative.Hosts.{u} : ZFSet.{u} → Kind → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N k r I F => (∃ C ∈ N, I.IsFunc C F) ∧ ∀ i ∈ I, ∃ X ∈ N, ∃ D ∈ N, At N F i X D ∧ Host N k r X D
+def MixedBV.Ground.Relative.Answered.{u} : ZFSet.{u} → Kind → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N k I F X D => ∃ i ∈ I, ∃ Y ∈ N, ∃ H ∈ N, ∃ E ∈ N, At N F i Y H ∧ Embedding N k X D Y H E
+def MixedBV.Ground.Relative.Guest.{u} : ZFSet.{u} → Kind → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N k r X D =>
+  match k with
+  | Kind.unrestricted => BoundedGraph N r X D
+  | Kind.ordinary => LowGraph N r X D
+  | Kind.bipartite => BipGuest N r X D
+  | Kind.valency => LowGraph N r X D
+  | Kind.forest => ForestGraph N r X D
+def MixedBV.Ground.Relative.Host.{u} : ZFSet.{u} → Kind → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N k r X D =>
+  match k with
+  | Kind.unrestricted => BoundedGraph N r X D
+  | Kind.ordinary => LowGraph N r X D
+  | Kind.bipartite => BoundedGraph N r X D
+  | Kind.valency => LowGraph N r X D
+  | Kind.forest => ForestGraph N r X D
+def MixedBV.Ground.Relative.Embedding.{u} : ZFSet.{u} →
+  Kind → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N k X D Y H E =>
+  match k with
+  | Kind.unrestricted => Induced N X D Y H E
+  | Kind.ordinary => Induced N X D Y H E
+  | Kind.bipartite => SameDegree N X D Y H E
+  | Kind.valency => SameDegree N X D Y H E
+  | Kind.forest => Isometric N X D Y H E
+def MixedBV.Ground.Relative.Initial.{u} : ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N r => OrdinalSet r ∧ ∀ s ∈ r, ¬∃ f ∈ N, Injects r s f
+def MixedBV.Ground.Relative.Cof.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N r d => OrdinalSet d ∧ (∃ f ∈ N, Cofinal d r f) ∧ ∀ s ∈ d, ¬∃ f ∈ N, Cofinal s r f
+def MixedBV.Ground.Relative.PowerSize.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N r t => ∃ B ∈ N, (∀ z ∈ N, z ∈ B ↔ Sub z r) ∧ EqualSize N B t
+def MixedBV.Ground.Relative.Scale.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N D L V => RegularRow N D L V ∧ Gapped N D L V
+def MixedBV.Ground.Relative.Gapped.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun N D L V =>
+  ∀ i ∈ D,
+    ∀ r ∈ L,
+      i.pair r ∈ V →
+        (∀ j ∈ i, ∀ t ∈ L, j.pair t ∈ V → ∃ s ∈ r, ∃ e ∈ r, Next N t s ∧ Next N s e) ∧
+          (Limit i →
+            ∃ b ∈ r,
+              ∃ c ∈ r,
+                Initial N b ∧
+                  Next N b c ∧
+                    ∀ j ∈ i, ∀ t ∈ L, j.pair t ∈ V → ∃ s ∈ r, ∃ e ∈ r, Next N t s ∧ Next N s e ∧ (e = b ∨ e ∈ b))
+def MixedBV.Ground.Gap.{u} : (P : Type u) →
+  [inst : Preorder P] → (S : Stage P) → {G : Set S.forcing.Conditions} → Generic S.forcing G → Cardinal.{u} → Prop :=
+fun P [Preorder P] S {G} hG ν =>
+  ord ν.ord ∈ S.M ∧
+    (∃ E,
+        (∀ (i : (succ (succ ν)).ord.ToType), (E i).mem (MixedNames.powerName ν.ord) = ⊤) ∧
+          (∀ (i j : (succ (succ ν)).ord.ToType), i ≠ j → (E i).beq (E j) = ⊥) ∧
+            ∃ i, ¬Stage.LocalName hG (E i) ∧ S.encode (E i) ∉ S.M) ∧
+      ¬HasPowerLower (extension S.forcing G) ν (succ (succ ν))
+MixedBV.Ground.no_checked_jump.{u} {P : Type u} [Preorder P] {ν : Cardinal.{u}} (gch : 2 ^ ν = succ ν) (S : Stage P)
+  (G : Set S.forcing.Conditions) : ¬HasPowerLower (extension S.forcing G) ν (succ (succ ν))
+MixedBV.Ground.product_gap.{u} {κ : Cardinal.{u}} {A : GroundScale κ 0} {S : Set (Index κ)}
+  {d : (i : Index κ) → Factor (A.ν i)} {gch : ∀ (a : Cardinal.{u}), ℵ₀ ≤ a → 2 ^ a = succ a} (hκ : κ.IsSingular)
+  (s : OnSites A S gch d) {M : ZFSet.{u}} (h : Contains (ProductOrder d) M) (hM : ModelsGround M)
+  {G : Set (stage h).forcing.Conditions} (hG : Generic (stage h).forcing G) (i : Index κ) :
+  Gap (ProductOrder d) (stage h) hG (A.ν i)
+MixedBV.Ground.uni_val_mixed_ground.{u} {κ : Cardinal.{u}} (gch : ∀ (a : Cardinal.{u}), ℵ₀ ≤ a → 2 ^ a = succ a)
+  (hκ : κ.IsSingular) (ν : Index κ → Cardinal.{u}) (reg : ∀ (i : Index κ), (ν i).IsRegular)
+  (below : ∀ (i : Index κ), ν i < κ) (cof : ∀ b < κ, ∃ i, b < ν i)
+  (first : ∀ (i : Index κ), (∀ (j : Index κ), i ≤ j) → κ.ord.cof < ν i) (space : Spacing ν) (S : Set (Index κ)) :
+  ∃ A,
+    A.ν = ν ∧
+      ∃ d,
+        OnSites A S gch d ∧
+          PrintedDisplays A S d ∧
+            Details A S d ∧
+              GateConclusions A S gch d ∧
+                Simultaneous A S gch d ∧
+                  OriginalSources A S gch d ∧
+                    InternalDisplays A S d ∧
+                      ∀ (M : ZFSet.{u}) (h : Contains (ProductOrder d) M),
+                        ModelsGround M →
+                          ∀ (G : Set (stage h).forcing.Conditions) (hG : Generic (stage h).forcing G),
+                            Actual (stage h) hG ∧
+                              NamedAt A S (stage h) hG ∧ ∀ (i : Index κ), Gap (ProductOrder d) (stage h) hG (A.ν i)
+MixedBV.Ground.Stage.read_formula.{u} {P : Type u} [Preorder P] {S : Stage P} {G : Set S.forcing.Conditions}
+  (hM : ModelsGround S.M) (hG : Generic S.forcing G) (v : List (Stage.Domain hG)) (φ : Membership.Formula) :
+  Stage.sat hG v φ ↔ Membership.Formula.Realize (extension S.forcing G) (List.map (Stage.read hG) v) φ
+MixedBV.Ground.Relative.forcing_truth.{u} {M : ZFSet.{u}} {P : InternalForcing M} (B : GroundZF M) {w : ℕ → ZFSet.{u}}
+  {G : Set P.Conditions} (hG : Generic P G) (a : Sentence) (hw : Names P w) :
+  Holds (extension P G) (fun i => val P G (w i)) a ↔ ∃ t ∈ G, Force P t w a
+MixedBV.Ground.Relative.separate_name.{u} {M : ZFSet.{u}} {P : InternalForcing M} (B : GroundZF M) {X R : ZFSet.{u}}
+  (h : Pool P X R) (hn : HereditaryName P X) {w : ℕ → ZFSet.{u}} (hw : Names P w) (a : Sentence) :
+  ∃ U ∈ M,
+    U ⊆ R ∧
+      HereditaryName P U ∧
+        ∀ {G : Set P.Conditions},
+          Generic P G →
+            ∀ (z : ZFSet.{u}), z ∈ val P G U ↔ z ∈ val P G X ∧ Holds (extension P G) (push z fun i => val P G (w i)) a
+MixedBV.Ground.Relative.power_names.{u} {M : ZFSet.{u}} (P : InternalForcing M) {X : ZFSet.{u}} (Zf : GroundZF M)
+  (hx : X ∈ M) :
+  ∃ A,
+    Pow M (X.prod P.carrier) A ∧
+      ∃ C,
+        ∀ {G : Set P.Conditions},
+          Generic P G → Pow (extension P G) X (C.get G) ∧ ∃ R ∈ extension P G, Onto A (C.get G) R
+MixedBV.Ground.Relative.generic_space.{u} {M : ZFSet.{u}} {P : InternalForcing M} (B : GroundZF M)
+  {G : Set P.Conditions} (hG : Generic P G) : Space (extension P G)
+MixedBV.Ground.Relative.Code.all_families.{u} {M : ZFSet.{u}} {P : InternalForcing M} (B : GroundZF M)
+  {G : Set P.Conditions} (k : Kind) (r I : Code P) (hG : Generic P G) (F : ZFSet.{u}) :
+  F ∈ extension P G ∧ Covers (extension P G) k (r.get G) (I.get G) F ↔ ∃ A, F ∈ (Code.winning B k r I A).get G
+MixedBV.Ground.Relative.initial_preserved.{u} {M : ZFSet.{u}} (P : InternalForcing M) {R : ZFSet.{u}} (B : GroundZF M)
+  {G : Set P.Conditions} (hG : Generic P G) (hr : R ∈ M) (hi : Initial M R)
+  (small : ∀ d ∈ R, ¬∃ H ∈ M, Onto (d.prod P.carrier) R H) : Initial (extension P G) R
+MixedBV.Ground.Relative.cofinality_preserved.{u} {M : ZFSet.{u}} (P : InternalForcing M) {R : ZFSet.{u}}
+  (B : GroundZF M) {G : Set P.Conditions} (hG : Generic P G) {d : ZFSet.{u}} (hr : R ∈ M) (hd : d ∈ M) (hne : Nonvoid R)
+  (h : Cof M R d) (small : ∀ x ∈ d, ¬∃ H ∈ M, Cofinal (x.prod P.carrier) R H) : Cof (extension P G) R d
+def MixedBV.Ground.Relative.Height.{u} : ZFSet.{u} → Prop :=
+fun M => ∀ x ∈ M, ∃ r ∈ M, OrdinalSet r ∧ x.rank < r.rank
+def MixedBV.Ground.Relative.Forbidden.{u} : {M : ZFSet.{u}} →
+  GroundZF M → (P : InternalForcing M) → Set P.Conditions → Prop :=
+fun {M} B P G =>
+  (∃ r, ∃ (hr : r ∈ M), Initial M r ∧ ∃ d, ∃ (hd : d ∈ r), Hit B P G hr ⋯ (injCode ⋯)) ∨
+    ∃ r, ∃ (hr : r ∈ M), OrdinalSet r ∧ ∃ d, ∃ (hd : d ∈ M), Cof M r d ∧ ∃ t, ∃ (ht : t ∈ d), Hit B P G ⋯ hr (cofCode ⋯)
+def MixedBV.Ground.Relative.Preserves.{u} : ZFSet.{u} → ZFSet.{u} → Prop :=
+fun M N => (∀ r ∈ M, Initial M r ↔ Initial N r) ∧ ∀ r ∈ M, OrdinalSet r → ∀ d ∈ M, Cof M r d → Cof N r d
+MixedBV.Ground.Relative.target_iff.{u} {M : ZFSet.{u}} {P : InternalForcing M} {G : Set P.Conditions} (B : GroundZF M)
+  (hG : Generic P G) {D L V S T E J : ZFSet.{u}} (hd : D ∈ M) (hl : L ∈ M) (hv : V ∈ M) (scale : Scale M D L V)
+  (t : Table M D L V S T E J) :
+  Preserves M (extension P G) ∧
+      Scale (extension P G) D L V ∧ Table (extension P G) D L V S T E J ∧ Display (extension P G) D V J ↔
+    ¬Forbidden B P G ∧ ∃ p ∈ G, Force P p (triple (Code.old B P hd) (Code.old B P hv) (Code.old B P ⋯)) (displayCode ⋯)
+MixedBV.Ground.Relative.forced_display.{u} {M : ZFSet.{u}} {P : InternalForcing M} {G : Set P.Conditions}
+  (B : GroundZF M) (hG : Generic P G) (d v j : Code P) :
+  Display (extension P G) (d.get G) (v.get G) (j.get G) ↔ ∃ p ∈ G, Force P p (triple d v j) (displayCode ⋯)
+MixedBV.Ground.Relative.incompatible_power.{u} {Q : Type u} [Preorder Q] {T : Stage Q} {G : Set T.forcing.Conditions}
+  (B : GroundZF T.M) (hG : Generic T.forcing G) {ν : Cardinal.{u}} (gch : 2 ^ ν = succ ν)
+  (hη : ord (succ (succ ν)).ord ∈ extension T.forcing G) :
+  ¬PowerSize (extension T.forcing G) (ord ν.ord) (ord (succ (succ ν)).ord)
+MixedBV.Ground.Relative.display_matches.{u} {D V J : ZFSet.{u}} {Q : Type u} [Preorder Q] {T : Stage Q}
+  {G : Set T.forcing.Conditions} (hG : Generic T.forcing G) (B : GroundZF T.M) (hd : D ∈ T.M) (hv : V ∈ T.M)
+  (hj : J ∈ T.M) : Match hG B hd hv hj
+MixedBV.Ground.Relative.coded_minimum.{u} {M : ZFSet.{u}} {P : InternalForcing M} {G : Set P.Conditions}
+  (B : GroundZF M) (hG : Generic P G) (k : Kind) (r t : Code P) :
+  Minimum (extension P G) k (r.get G) (t.get G) ↔ CodedMinimum B G k r t
+'MixedBV.Ground.Relative.display_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedBV.Ground.Relative.uni_val_mixed_interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]

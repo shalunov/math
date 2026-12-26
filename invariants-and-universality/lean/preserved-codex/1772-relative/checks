@@ -1,0 +1,13 @@
+set -eu
+source flags
+mkdir -p logs
+strictLean Check.lean >logs/endpoint.txt 2>&1 & a=$!
+strictLean --run Replay.lean base order >logs/replay.txt 2>&1 & b=$!
+strictLean Audit.lean >logs/axioms.txt 2>&1 & c=$!
+leanchecker --verbose IU1772Relative >logs/leanchecker.txt 2>&1 & d=$!
+failure=0
+for job in "entrypoint $a" "named-replay $b" "axiom-audit $c" "leanchecker $d"; do
+  read -r name id <<<"$job"
+  if wait "$id"; then echo "$name PASS exit 0"; else echo "$name FAIL exit $?"; failure=1; fi
+done
+exit "$failure"

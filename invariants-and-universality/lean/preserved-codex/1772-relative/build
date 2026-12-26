@@ -1,0 +1,18 @@
+set -euo pipefail
+source flags
+mkdir -p logs
+export LEAN_PATH="$PWD:$LEAN_PATH"
+lean --version >logs/lean-version.txt
+compile() {
+ local m=$1
+ {
+ sha256sum "$m.lean"
+ echo "lean --trust=0 -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o $m.olean $m.lean"
+ strictLean -o "$m.olean" "$m.lean"
+ echo "exit 0"
+ } > "logs/$m.log" 2>&1
+ echo "compiled $m"
+}
+while read -r m; do compile "$m"; done <order
+bash checks >logs/status.txt
+cat logs/status.txt
