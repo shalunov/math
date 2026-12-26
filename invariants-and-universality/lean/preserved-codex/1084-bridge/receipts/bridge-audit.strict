@@ -1,0 +1,769 @@
++ lean --trust=0 -j2 -DwarningAsError=true -DautoImplicit=false -R . IU1084BridgeAudit.lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+7f578ecb5e65ae56542e896ce2d3772b379691349c16d822cc19f3dbb4634faa  IU1084Bridge.lean
+9f6a4cff87216929bb182561bffc3f06d90a4301a0f3d71c57651e76cd767cbc  IU1084BridgeAudit.lean
+8d655803094a854f010228f7375f118bcf6813e68509aba486d83030c1a2ad47  IU1084BridgeReplay.lean
+8c3f37d8659b108c2b05d724aae0d80d354ed3d645ac771fb7baf14a364dd058  providers.tsv
+5c1092ca9978b9322ff414e3c775a19446e11891be02ab8a2e91ddfdeea5621c  check-bridge.sh
+structure IU1084.Ground (M : ZFSet.{0}) : Prop
+number of parameters: 1
+fields:
+  IU1084.Ground.count : Countable ↥M
+  IU1084.Ground.transitive : M.IsTransitive
+  IU1084.Ground.model : ∃ U e, ∀ (x y : U.obj), U.mem x y ↔ ↑(e x) ∈ ↑(e y)
+constructor:
+  IU1084.Ground.mk {M : ZFSet.{0}} (count : Countable ↥M) (transitive : M.IsTransitive)
+    (model : ∃ U e, ∀ (x y : U.obj), U.mem x y ↔ ↑(e x) ∈ ↑(e y)) : IU1084.Ground M
+structure IU16410.Sets.ZFC.{u} (M : IU16410.Sets) : Prop
+number of parameters: 1
+fields:
+  IU16410.Sets.ZFC.ext : ∀ (a b : M.obj), (∀ (x : M.obj), M.mem x a ↔ M.mem x b) → a = b
+  IU16410.Sets.ZFC.empty_spec : ∀ (x : M.obj), ¬M.mem x M.empty
+  IU16410.Sets.ZFC.pair_spec : ∀ (a b x : M.obj), M.mem x (M.pair a b) ↔ x = a ∨ x = b
+  IU16410.Sets.ZFC.union_spec : ∀ (a x : M.obj), M.mem x (M.sUnion a) ↔ ∃ b, M.mem b a ∧ M.mem x b
+  IU16410.Sets.ZFC.power_spec : ∀ (a x : M.obj), M.mem x (M.power a) ↔ M.sub x a
+  IU16410.Sets.ZFC.infinity : M.inductiveSet M.omega ∧ ∀ (a : M.obj), M.inductiveSet a → M.sub M.omega a
+  IU16410.Sets.ZFC.foundation : ∀ (a : M.obj), a ≠ M.empty → ∃ b, M.mem b a ∧ ∀ (x : M.obj), M.mem x b → ¬M.mem x a
+  IU16410.Sets.ZFC.separation : ∀ (p : IU16410.Formula) (s : ℕ → M.obj) (a : M.obj),
+      ∃ b, ∀ (x : M.obj), M.mem x b ↔ M.mem x a ∧ IU16410.Formula.holds M.mem (IU16410.push x s) p
+  IU16410.Sets.ZFC.replacement : ∀ (p : IU16410.Formula) (s : ℕ → M.obj) (a : M.obj),
+      (∀ (x : M.obj),
+          M.mem x a →
+            ∃ y,
+              IU16410.Formula.holds M.mem (IU16410.push y (IU16410.push x s)) p ∧
+                ∀ (z : M.obj), IU16410.Formula.holds M.mem (IU16410.push z (IU16410.push x s)) p → z = y) →
+        ∃ b,
+          ∀ (y : M.obj), M.mem y b ↔ ∃ x, M.mem x a ∧ IU16410.Formula.holds M.mem (IU16410.push y (IU16410.push x s)) p
+  IU16410.Sets.ZFC.application : ∀ (f x y : M.obj),
+      M.atPair f x y → (∀ (z : M.obj), M.atPair f x z → z = y) → M.app f x = y
+  IU16410.Sets.ZFC.choice : ∀ (a : M.obj), ∃ b, M.Ordinal b ∧ M.Equinum a b
+  IU16410.Sets.ZFC.omegaOne_spec : M.Next M.omega M.omegaOne
+  IU16410.Sets.ZFC.omegaTwo_spec : M.Next M.omegaOne M.omegaTwo
+  IU16410.Sets.ZFC.K_spec : M.IsAleph M.omegaOne M.K
+constructor:
+  IU16410.Sets.ZFC.mk.{u} {M : IU16410.Sets} (ext : ∀ (a b : M.obj), (∀ (x : M.obj), M.mem x a ↔ M.mem x b) → a = b)
+    (empty_spec : ∀ (x : M.obj), ¬M.mem x M.empty) (pair_spec : ∀ (a b x : M.obj), M.mem x (M.pair a b) ↔ x = a ∨ x = b)
+    (union_spec : ∀ (a x : M.obj), M.mem x (M.sUnion a) ↔ ∃ b, M.mem b a ∧ M.mem x b)
+    (power_spec : ∀ (a x : M.obj), M.mem x (M.power a) ↔ M.sub x a)
+    (infinity : M.inductiveSet M.omega ∧ ∀ (a : M.obj), M.inductiveSet a → M.sub M.omega a)
+    (foundation : ∀ (a : M.obj), a ≠ M.empty → ∃ b, M.mem b a ∧ ∀ (x : M.obj), M.mem x b → ¬M.mem x a)
+    (separation :
+      ∀ (p : IU16410.Formula) (s : ℕ → M.obj) (a : M.obj),
+        ∃ b, ∀ (x : M.obj), M.mem x b ↔ M.mem x a ∧ IU16410.Formula.holds M.mem (IU16410.push x s) p)
+    (replacement :
+      ∀ (p : IU16410.Formula) (s : ℕ → M.obj) (a : M.obj),
+        (∀ (x : M.obj),
+            M.mem x a →
+              ∃ y,
+                IU16410.Formula.holds M.mem (IU16410.push y (IU16410.push x s)) p ∧
+                  ∀ (z : M.obj), IU16410.Formula.holds M.mem (IU16410.push z (IU16410.push x s)) p → z = y) →
+          ∃ b,
+            ∀ (y : M.obj),
+              M.mem y b ↔ ∃ x, M.mem x a ∧ IU16410.Formula.holds M.mem (IU16410.push y (IU16410.push x s)) p)
+    (application : ∀ (f x y : M.obj), M.atPair f x y → (∀ (z : M.obj), M.atPair f x z → z = y) → M.app f x = y)
+    (choice : ∀ (a : M.obj), ∃ b, M.Ordinal b ∧ M.Equinum a b) (omegaOne_spec : M.Next M.omega M.omegaOne)
+    (omegaTwo_spec : M.Next M.omegaOne M.omegaTwo) (K_spec : M.IsAleph M.omegaOne M.K) : M.ZFC
+structure IU1083.FullZFC (M : IU1083.Z) : Prop
+number of parameters: 1
+fields:
+  IU1083.FullZFC.trans : ZFSet.IsTransitive M
+  IU1083.FullZFC.infinity : ZFSet.omega ∈ M
+  IU1083.FullZFC.pairing : ∀ x ∈ M, ∀ y ∈ M, {x, y} ∈ M
+  IU1083.FullZFC.union : ∀ x ∈ M, x.sUnion ∈ M
+  IU1083.FullZFC.power : ∀ x ∈ M, ∃ y ∈ M, ∀ z ∈ M, z ∈ y ↔ z ⊆ x
+  IU1083.FullZFC.choice : ∀ x ∈ M, ∃ a ∈ M, a.IsOrdinal ∧ ∃ f ∈ M, IU1083.Covers x a f
+  IU1083.FullZFC.sep : ∀ {n : ℕ} (φ : IU1083.Form (n + 1)) (e : Fin n → IU1083.Z),
+      (∀ (i : Fin n), e i ∈ M) → ∀ x ∈ M, ZFSet.sep (fun z => IU1083.sat M φ (Fin.cons z e)) x ∈ M
+  IU1083.FullZFC.collect : ∀ {n : ℕ} (φ : IU1083.Form (n + 2)) (e : Fin n → IU1083.Z),
+      (∀ (i : Fin n), e i ∈ M) →
+        ∀ x ∈ M,
+          ∃ y ∈ M,
+            ∀ z ∈ x,
+              (∃ w ∈ M, IU1083.sat M φ (Fin.cons w (Fin.cons z e))) →
+                ∃ w ∈ y, IU1083.sat M φ (Fin.cons w (Fin.cons z e))
+constructor:
+  IU1083.FullZFC.mk {M : IU1083.Z} (trans : ZFSet.IsTransitive M) (infinity : ZFSet.omega ∈ M)
+    (pairing : ∀ x ∈ M, ∀ y ∈ M, {x, y} ∈ M) (union : ∀ x ∈ M, x.sUnion ∈ M)
+    (power : ∀ x ∈ M, ∃ y ∈ M, ∀ z ∈ M, z ∈ y ↔ z ⊆ x)
+    (choice : ∀ x ∈ M, ∃ a ∈ M, a.IsOrdinal ∧ ∃ f ∈ M, IU1083.Covers x a f)
+    (sep :
+      ∀ {n : ℕ} (φ : IU1083.Form (n + 1)) (e : Fin n → IU1083.Z),
+        (∀ (i : Fin n), e i ∈ M) → ∀ x ∈ M, ZFSet.sep (fun z => IU1083.sat M φ (Fin.cons z e)) x ∈ M)
+    (collect :
+      ∀ {n : ℕ} (φ : IU1083.Form (n + 2)) (e : Fin n → IU1083.Z),
+        (∀ (i : Fin n), e i ∈ M) →
+          ∀ x ∈ M,
+            ∃ y ∈ M,
+              ∀ z ∈ x,
+                (∃ w ∈ M, IU1083.sat M φ (Fin.cons w (Fin.cons z e))) →
+                  ∃ w ∈ y, IU1083.sat M φ (Fin.cons w (Fin.cons z e))) :
+    IU1083.FullZFC M
+def IU1082.Conventional.ModelsFixed : ZFSet.{0} → Prop :=
+fun M =>
+  Countable ↥M ∧
+    M.IsTransitive ∧ ∀ σ ∈ IU1082.Conventional.fixedZFC1082, IUActualGroundForcing.Membership.Formula.Realize M [] σ
+structure IU1084.MeasureTables : Prop
+number of parameters: 0
+fields:
+  IU1084.MeasureTables.positive : ∀ {V : ZFSet.{0}}, IU1084.Ground V → IU1082.RandomRaw.carrier V ∈ V
+  IU1084.MeasureTables.labels : ∀ {V : ZFSet.{0}}, IU1084.Ground V → ∃ L ∈ V, IU1082.RandomRaw.Labels V L
+constructor:
+  IU1084.MeasureTables.mk (positive : ∀ {V : ZFSet.{0}}, IU1084.Ground V → IU1082.RandomRaw.carrier V ∈ V)
+    (labels : ∀ {V : ZFSet.{0}}, IU1084.Ground V → ∃ L ∈ V, IU1082.RandomRaw.Labels V L) : IU1084.MeasureTables
+def IU1084.StageOrdinals : Prop :=
+∀ {M : ZFSet.{0}} (h : IU1084.Ground M) (S : IU1082.RandomModel M) (x : InvariantsUniversality.JPCube.Cantor)
+  (hx : x ∈ IU1082.R M), (IU1084.StageOrdinals._proof_1 h S x hx).OrdinalWitnesses
+def IU1084.Forcing.ZF.OrdinalWitnesses : {N : ZFSet.{0}} → IU1084.Forcing.ZF N → Prop :=
+fun {N} z =>
+  ∃ i j k,
+    have U := z.sets i j k;
+    (∀ (a : U.obj), ∃ b, U.Ordinal b ∧ U.Equinum a b) ∧
+      U.Next U.omega U.omegaOne ∧ U.Next U.omegaOne U.omegaTwo ∧ U.IsAleph U.omegaOne U.K
+def IU1084.Preservation : Prop :=
+∀ {V : ZFSet.{0}},
+  IU1084.Ground V → ∀ (S : IU1082.RandomModel V), ∀ d ∈ IU1082.R V, ∃ U e, ∀ (x y : U.obj), U.mem x y ↔ ↑(e x) ∈ ↑(e y)
+def IU1084.SymmetryInput : Prop :=
+∀ {V : ZFSet.{0}}, IU1084.Ground V → IU1082.Symmetry V
+def IU1084.FiniteInput : Prop :=
+∀ {V : ZFSet.{0}}, IU1084.Ground V → IU1082.FiniteFragment V
+structure IU1084.LawInputs : Prop
+number of parameters: 0
+fields:
+  IU1084.LawInputs.push : ∀ {V : ZFSet.{0}},
+      IU1084.Ground V → ∀ (c : ℕ → IU1082.Code), IU1084.Coded V c → IU1084.Calibration V (IU1084.law c)
+  IU1084.LawInputs.conditional : ∀ {V : ZFSet.{0}},
+      IU1084.Ground V →
+        ∀ (S : IU1082.RandomModel V) (c : ℕ → IU1082.Code),
+          IU1084.Coded V c → ∃ D, ∀ d ∈ IU1082.R V, IU1084.Calibration (S.ext d) (D.K d)
+constructor:
+  IU1084.LawInputs.mk
+    (push :
+      ∀ {V : ZFSet.{0}},
+        IU1084.Ground V → ∀ (c : ℕ → IU1082.Code), IU1084.Coded V c → IU1084.Calibration V (IU1084.law c))
+    (conditional :
+      ∀ {V : ZFSet.{0}},
+        IU1084.Ground V →
+          ∀ (S : IU1082.RandomModel V) (c : ℕ → IU1082.Code),
+            IU1084.Coded V c → ∃ D, ∀ d ∈ IU1082.R V, IU1084.Calibration (S.ext d) (D.K d)) :
+    IU1084.LawInputs
+def IU1084.CylinderTables : Prop :=
+∀ {M : ZFSet.{0}},
+  IU1084.Ground M →
+    ∀ (c : ℕ → IU1082.Code),
+      IU1084.Coded M c →
+        ZFSet.range IU1084.stringCode ∈ M ∧
+          ∃ e C,
+            Function.Surjective e ∧
+              (∀ (s : IU1084.String₂), (C s).denote = IU1084.cone s) ∧
+                ∃ T ∈ M,
+                  ∀ (n i : ℕ) (p : ZFSet.{0}),
+                    ((IU1082.nat n).pair (IU1082.nat i)).pair p ∈ T ↔
+                      ∃ s,
+                        p = (IU1084.stringCode s).pair (C s).raw ∧
+                          IU1084.endExtends (e i) s ∧ (IU1084.law c) (IU1084.cone s) < IU1084.budget n i
+def IU1084.UpdatedNullSections : Prop :=
+∀ {V : ZFSet.{0}},
+  IU1084.Ground V →
+    ∀ (S : IU1082.RandomModel V),
+      ∀ d ∈ IU1082.R V,
+        ∀ (c : IU1082.Code),
+          c.raw ∈ V →
+            InvariantsUniversality.JPCube.fairHaar c.denote = 0 →
+              ∃ a,
+                a.raw ∈ S.ext d ∧
+                  InvariantsUniversality.JPCube.fairHaar a.denote = 0 ∧
+                    ∀ (z : InvariantsUniversality.JPCube.Cantor), IU1084.weave d z ∈ c.denote → z ∈ a.denote
+def IU1084.OldProduct : Prop :=
+∀ {V : ZFSet.{0}},
+  IU1084.Ground V →
+    ∀ (S : IU1082.RandomModel V) (d : InvariantsUniversality.JPCube.Cantor) (hd : d ∈ IU1082.R V),
+      ∃ r ∈ IU1082.R V,
+        IUActualGroundForcing.Generic
+            (IU1084.oldGroundPoset S (IU1082.RandomModel.ground_subset S hd) (IU1084.ext_transitive S d)) (S.G r) ∧
+          IU1084.CohenOver V fun n => d n ^^ r n
+def IU1084.oldGroundPoset : {V N : ZFSet.{0}} →
+  IU1082.RandomModel V → V ⊆ N → N.IsTransitive → IUActualGroundForcing.InternalForcing N :=
+fun {V N} S hsub htrans =>
+  { down := fun {x y} hy hx => ZFSet.IsTransitive.subset_of_mem htrans hy hx, carrier := S.P.carrier,
+    orderCode := S.P.orderCode, carrier_mem := IU1084.oldGroundPoset._proof_1 S hsub,
+    order_mem := IU1084.oldGroundPoset._proof_2 S hsub, order_sub := IU1084.oldGroundPoset._proof_3 S,
+    refl := IU1084.oldGroundPoset._proof_4 S, trans := @IU1084.oldGroundPoset._proof_5 V S }
+def IU1084.CohenOver : ZFSet.{0} → InvariantsUniversality.JPCube.Cantor → Prop :=
+fun V z => ∀ (D : Set IU1084.String₂), IU1084.rosterCode D ∈ V → IU1084.denseOpen D → ∃ n, IU1084.headBits z n ∈ D
+def IU1084.Bridge.One : {M : IU1084.Bridge.Z} → IU1084.Ground M → IU1084.Bridge.Z → Prop :=
+fun {M} h A => A = M ∨ ∃ x ∈ IU1082.R M, A = (IU1084.Bridge.stage h).ext x
+@[reducible] def IU1084.Bridge.stage : {M : IU1084.Bridge.Z} → IU1084.Ground M → IU1082.RandomModel M :=
+fun {M} h => h.stage IU1084.Bridge.tables
+def IU1082.R : ZFSet.{0} → Set InvariantsUniversality.JPCube.Cantor :=
+fun M => {x | ∀ (a : IU1082.Code), a.raw ∈ M → InvariantsUniversality.JPCube.fairHaar a.denote = 0 → x ∉ a.denote}
+def IU1082.RandomModel.ext : {M : ZFSet.{0}} →
+  IU1082.RandomModel M → InvariantsUniversality.JPCube.Cantor → ZFSet.{0} :=
+fun {M} A x => IUActualGroundForcing.extension A.P (A.G x)
+def IU1082.RandomModel.E : {M : ZFSet.{0}} →
+  IU1082.RandomModel M → InvariantsUniversality.JPCube.Cantor → InvariantsUniversality.JPCube.Cantor → Prop :=
+fun {M} A x y => x ∈ IU1082.R M ∧ y ∈ IU1082.R M ∧ A.ext x = A.ext y
+structure IU1082.Weak {M N : ZFSet.{0}} (B : IU1082.RandomModel N) (A : IU1082.RandomModel M)
+  (f : ↑(IU1082.R N) → ↑(IU1082.R M)) : Prop
+number of parameters: 5
+fields:
+  IU1082.Weak.measurable : Measurable f
+  IU1082.Weak.fibres : ∀ (y : ↑(IU1082.R M)), {x | f x = y}.Countable
+  IU1082.Weak.hom : ∀ (x y : ↑(IU1082.R N)), B.E ↑x ↑y → A.E ↑(f x) ↑(f y)
+constructor:
+  IU1082.Weak.mk {M N : ZFSet.{0}} {B : IU1082.RandomModel N} {A : IU1082.RandomModel M}
+    {f : ↑(IU1082.R N) → ↑(IU1082.R M)} (measurable : Measurable f)
+    (fibres : ∀ (y : ↑(IU1082.R M)), {x | f x = y}.Countable)
+    (hom : ∀ (x y : ↑(IU1082.R N)), B.E ↑x ↑y → A.E ↑(f x) ↑(f y)) : IU1082.Weak B A f
+IU1083.FO.Provider.every : ∀ s ∈ IU1082.Conventional.fixedZFC1082, IU1083.FO.Provider.Holds s
+@IU1083.fixedZFC1083_of_full : ∀ {M : IU1083.Z},
+  IU1083.FullZFC M → ∀ s ∈ IU1083.fixedZFC1083, IUActualGroundForcing.Membership.Formula.Realize M [] s
+IU1083.package1083 : ∀ (M : IU1083.Z),
+  Countable ↥M →
+    ZFSet.IsTransitive M →
+      (∀ s ∈ IU1083.fixedZFC1083, IUActualGroundForcing.Membership.Formula.Realize M [] s) →
+        IU1083.Verified M ∧
+          IU1082.Conventional.ModelsFixed M ∧
+            ∀ (c : InvariantsUniversality.JPCube.Cantor) (N : IU1083.Z),
+              IU1083.Adjoins M c N → IU1082.Conventional.ModelsFixed N
+@IU1082.Conventional.ctm_of_modelsFixed : ∀ {M : ZFSet.{0}}, IU1082.Conventional.ModelsFixed M → IU1082.CTM M
+@IU1082.CTM.extension_unique : ∀ {M : ZFSet.{0}} (h : IU1082.CTM M) (A : IU1082.RandomStage M)
+  (x : InvariantsUniversality.JPCube.Cantor),
+  IU1082.RandomModel.ext A x = IUActualGroundForcing.extension h.random.P (IU1082.RandomModel.G h.random x)
+@IU1084.Laws.readout_factorization : ∀ {V : ZFSet.{0}} {x : InvariantsUniversality.JPCube.Cantor},
+  IU1084.MeasureTables →
+    IU1084.SymmetryInput →
+      IU1084.StageOrdinals →
+        IU1084.Ground V →
+          ∀ (S : IU1082.RandomModel V),
+            x ∈ IU1082.R V →
+              ∀ {c : ℕ → IU1082.Code},
+                IU1084.Coded V c →
+                  have y := IU1082.evaluate c x;
+                  ∃ B,
+                    IU1084.Laws.Generated V y B ∧
+                      B ⊆ S.ext x ∧
+                        (B = V ↔ IU1082.real y ∈ V) ∧
+                          (S.ext x = B ↔ IU1082.real x ∈ B) ∧
+                            (B ≠ V → ∃ d ∈ IU1082.R V, B = S.ext d ∧ IU1084.Reads V y d ∧ IU1084.Reads V d y) ∧
+                              (S.ext x ≠ B → ∀ (T : IU1082.RandomModel B), ∃ z ∈ IU1082.R B, S.ext x = T.ext z)
+IU1084.reverse_inclusion_over_one_random_ground_scoped : ∀ (m : IU1084.MeasureTables) (ord : IU1084.StageOrdinals)
+  (sym : IU1084.SymmetryInput),
+  IU1084.FiniteInput →
+    IU1084.LawInputs →
+      IU1084.CylinderTables →
+        IU1084.UpdatedNullSections →
+          IU1084.OldProduct →
+            ∀ {M A B : ZFSet.{0}} (hM : IU1084.Ground M) (hA : IU1084.One (IU1084.measureTables m fun {V} => sym) hM A)
+              (hB : IU1084.One (IU1084.measureTables m fun {V} => sym) hM B),
+              have t := IU1084.measureTables m fun {V} => sym;
+              have pr := fun {V} => IU1084.preservation fun {M} => ord;
+              have S := (IU1084.One.ground hA fun {V} => pr).stage t;
+              have T := (IU1084.One.ground hB fun {V} => pr).stage t;
+              have W := ∃ f, IU1082.Weak S T f;
+              have D := ∃ f, Measurable f ∧ ∀ (x y : ↑(IU1082.R A)), S.E ↑x ↑y ↔ T.E ↑(f x) ↑(f y);
+              (W ↔ D) ∧ (D ↔ B ⊆ A)
+@IU1084.Bridge.agrees_push : ∀ {M : IU1084.Bridge.Z} {n : ℕ} {s : IU1084.Env M} {e : Fin n → IU1084.Bridge.Z},
+  IU1084.Bridge.agrees s e → ∀ (x : ↥M), IU1084.Bridge.agrees (IU16410.push x s) (Fin.cons (↑x) e)
+@IU1084.Bridge.translates : ∀ {M : IU1084.Bridge.Z} {n : ℕ} (p : IU1083.Form n) (s : IU1084.Env M)
+  (e : Fin n → IU1084.Bridge.Z),
+  IU1084.Bridge.agrees s e → (IU16410.Formula.holds IU1084.belongs s (IU1084.Bridge.translate p) ↔ IU1083.sat M p e)
+@IU1084.Bridge.assign : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → ∀ {n : ℕ} (e : Fin n → IU1084.Bridge.Z), (∀ (i : Fin n), e i ∈ M) → ∃ s, IU1084.Bridge.agrees s e
+@IU1084.Bridge.separates : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ {n : ℕ} (p : IU1083.Form (n + 1)) (e : Fin n → IU1084.Bridge.Z),
+      (∀ (i : Fin n), e i ∈ M) → ∀ a ∈ M, ZFSet.sep (fun z => IU1083.sat M p (Fin.cons z e)) a ∈ M
+@IU1084.Bridge.collects : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ {n : ℕ} (p : IU1083.Form (n + 2)) (e : Fin n → IU1084.Bridge.Z),
+      (∀ (i : Fin n), e i ∈ M) →
+        ∀ a ∈ M,
+          ∃ b ∈ M,
+            ∀ x ∈ a,
+              (∃ y ∈ M, IU1083.sat M p (Fin.cons y (Fin.cons x e))) →
+                ∃ y ∈ b, IU1083.sat M p (Fin.cons y (Fin.cons x e))
+@IU1084.Bridge.ordinal_image : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (U : IU16410.ZFCModel) (e : U.obj ≃ ↥M),
+      (∀ (x y : U.obj), U.mem x y ↔ ↑(e x) ∈ ↑(e y)) → ∀ {b : U.obj}, U.Ordinal b → (↑(e b)).IsOrdinal
+@IU1084.Bridge.ground_cover : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → ∀ x ∈ M, ∃ a ∈ M, a.IsOrdinal ∧ ∃ f ∈ M, IU1083.Covers x a f
+@IU1084.Bridge.full : ∀ {M : IU1084.Bridge.Z}, IU1084.Ground M → IU1083.FullZFC M
+@IU1084.Bridge.unitGeneric : ∀ {M : IU1084.Bridge.Z} (h : IU1084.Ground M),
+  IUActualGroundForcing.Generic (IU1084.Bridge.unitOrder h) Set.univ
+@IU1084.Bridge.unitExt : ∀ {M : IU1084.Bridge.Z} (h : IU1084.Ground M),
+  IUActualGroundForcing.extension (IU1084.Bridge.unitOrder h) Set.univ = M
+@IU1084.Bridge.finiteGround : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → IU1082.Conventional.ModelsFixed M → IU1082.FiniteFragment M
+@IU1084.Bridge.stage_eq : ∀ {M : IU1084.Bridge.Z} (k : IU1082.Conventional.ModelsFixed M) (S : IU1082.RandomModel M),
+  S = (IU1082.Conventional.ctm_of_modelsFixed k).random
+@IU1084.Bridge.extension_eq : ∀ {M : IU1084.Bridge.Z} (k : IU1082.Conventional.ModelsFixed M) (S : IU1082.RandomModel M)
+  (x : InvariantsUniversality.JPCube.Cantor),
+  S.ext x =
+    IUActualGroundForcing.extension (IU1082.Conventional.ctm_of_modelsFixed k).random.P
+      (IU1082.RandomModel.G (IU1082.Conventional.ctm_of_modelsFixed k).random x)
+@IU1084.Bridge.randomFinite : ∀ {M : IU1084.Bridge.Z},
+  IU1082.Conventional.ModelsFixed M →
+    ∀ (S : IU1082.RandomModel M) {x : InvariantsUniversality.JPCube.Cantor},
+      x ∈ IU1082.R M → IU1082.FiniteFragment (S.ext x) ∧ IU1082.Counted.Recursion (S.ext x)
+@IU1084.Bridge.sentences : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → ∀ s ∈ IU1083.fixedZFC1083, IUActualGroundForcing.Membership.Formula.Realize M [] s
+@IU1084.Bridge.realizes : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → ∀ s ∈ IU1082.Conventional.fixedZFC1082, IUActualGroundForcing.Membership.Formula.Realize M [] s
+@IU1084.Bridge.fixed : ∀ {M : IU1084.Bridge.Z}, IU1084.Ground M → IU1082.Conventional.ModelsFixed M
+@IU1084.Bridge.ctm : ∀ {M : IU1084.Bridge.Z}, IU1084.Ground M → IU1082.CTM M
+IU1084.Bridge.measures : IU1084.MeasureTables
+@IU1084.Bridge.symmetry : IU1084.SymmetryInput
+@IU1084.Bridge.finite : IU1084.FiniteInput
+@IU1084.Bridge.same_carrier : ∀ {M : IU1084.Bridge.Z} (h : IU1084.Ground M),
+  (h.stage (IU1084.measureTables IU1084.Bridge.measures fun {V} => IU1084.Bridge.symmetry)).P.carrier =
+    IU1082.RandomRaw.carrier M
+@IU1084.Bridge.same_order : ∀ {M : IU1084.Bridge.Z} (h : IU1084.Ground M),
+  (h.stage (IU1084.measureTables IU1084.Bridge.measures fun {V} => IU1084.Bridge.symmetry)).P.orderCode =
+    IU1082.RandomRaw.order M
+@IU1084.Bridge.updatedFinite : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (S : IU1082.RandomModel M) {x : InvariantsUniversality.JPCube.Cantor},
+      x ∈ IU1082.R M → IU1082.FiniteFragment (S.ext x) ∧ IU1082.Counted.Recursion (S.ext x)
+@IU1084.Bridge.addition : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → ∃ t ∈ M, ∀ (i j k : ℕ), ((IU1082.nat i).pair (IU1082.nat j)).pair (IU1082.nat k) ∈ t ↔ i + j = k
+IU1084.Bridge.Words.onto : Function.Surjective IU1084.Bridge.Words.enumerate
+IU1084.Bridge.Words.index : ∀ (i : ℕ) (x : IU1084.Bridge.Z),
+  IU1082.nat i ∈ IU1083.words ∧ x = IU1082.nat i ∨ IU1082.nat i ∉ IU1083.words ∧ x = IU1083.tag [] ↔
+    IU1083.tag (IU1084.Bridge.Words.enumerate i) = x
+@IU1084.Bridge.Words.tags : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → (IU1082.graph fun i => IU1083.tag (IU1084.Bridge.Words.enumerate i)) ∈ M
+@IU1084.Bridge.Words.lengths : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → (IU1082.graph fun i => IU1082.nat (List.length (IU1084.Bridge.Words.enumerate i))) ∈ M
+@IU1084.Bridge.Words.cylinders : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → IU1084.Coded M fun i => IU1083.cylinderCode (IU1084.Bridge.Words.enumerate i)
+@IU1084.Bridge.Words.entry_def : ∀ {n : ℕ} (l w z o x : Fin n),
+  IU1083.FO.Represented fun x_1 e => IU1084.Bridge.Words.Entry (e l) (e w) (e z) (e o) (e x)
+IU1084.Bridge.Words.entry_iff : ∀ (w : IU1083.Word) (x : IU1084.Bridge.Z),
+  IU1084.Bridge.Words.Entry (IU1082.nat (List.length w)) (IU1083.tag w) (IU1082.nat 0) (IU1082.nat 1) x ↔
+    x ∈ IU1084.stringCode w
+@IU1084.Bridge.Words.strings_mem : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → ∀ (w : IU1083.Word), IU1084.stringCode w ∈ M
+@IU1084.Bridge.Words.strings : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → (IU1082.graph fun i => IU1084.stringCode (IU1084.Bridge.Words.enumerate i)) ∈ M
+@IU1084.Bridge.Words.roster : ∀ {M : IU1084.Bridge.Z}, IU1084.Ground M → ZFSet.range IU1084.stringCode ∈ M
+IU1084.Bridge.Words.cone_eq : ∀ (w : IU1083.Word), (IU1083.cylinderCode w).denote = IU1084.cone w
+IU1084.Bridge.Words.weight : ∀ (w : IU1083.Word),
+  InvariantsUniversality.JPCube.fairHaar (IU1084.cone w) = 2⁻¹ ^ List.length w
+@IU1084.Bridge.Words.price : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ {c : ℕ → IU1082.Code},
+      IU1084.Coded M c →
+        IU1084.Laws.Matrix M fun j k =>
+          (IU1084.law c) (IU1084.cone (IU1084.Bridge.Words.enumerate j)) <
+            2⁻¹ ^ List.length (IU1084.Bridge.Words.enumerate k)
+IU1084.Bridge.Words.exact_price : ∀ (c : ℕ → IU1082.Code) (n i j : ℕ),
+  (∃ k,
+      List.length (IU1084.Bridge.Words.enumerate k) = n + 1 + i ∧
+        (IU1084.law c) (IU1084.cone (IU1084.Bridge.Words.enumerate j)) <
+          2⁻¹ ^ List.length (IU1084.Bridge.Words.enumerate k)) ↔
+    (IU1084.law c) (IU1084.cone (IU1084.Bridge.Words.enumerate j)) < IU1084.budget n i
+@IU1084.Bridge.Words.fits_iff : ∀ {A T : IU1084.Bridge.Z} {c : ℕ → IU1082.Code},
+  (∀ (i j k : ℕ), ((IU1082.nat i).pair (IU1082.nat j)).pair (IU1082.nat k) ∈ A ↔ i + j = k) →
+    (∀ (j k : ℕ),
+        (IU1082.nat j).pair (IU1082.nat k) ∈ T ↔
+          (IU1084.law c) (IU1084.cone (IU1084.Bridge.Words.enumerate j)) <
+            2⁻¹ ^ List.length (IU1084.Bridge.Words.enumerate k)) →
+      ∀ (n i j : ℕ),
+        IU1084.Bridge.Words.Fits ZFSet.omega (IU1082.nat 1) A IU1084.Bridge.Words.lengthsGraph T (IU1082.nat n)
+            (IU1082.nat i) (IU1082.nat j) ↔
+          (IU1084.law c) (IU1084.cone (IU1084.Bridge.Words.enumerate j)) < IU1084.budget n i
+@IU1084.Bridge.Words.rowD : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M → IU1084.D fun s => IU1084.Bridge.Words.Row M ↑(s 1) ↑(s 2) ↑(s 3) ↑(s 4) ↑(s 5) ↑(s 6) ↑(s 7) ↑(s 0)
+@IU1084.Bridge.Words.row_iff : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ {A T : IU1084.Bridge.Z} {c : ℕ → IU1082.Code},
+      (∀ (i j k : ℕ), ((IU1082.nat i).pair (IU1082.nat j)).pair (IU1082.nat k) ∈ A ↔ i + j = k) →
+        (∀ (j k : ℕ),
+            (IU1082.nat j).pair (IU1082.nat k) ∈ T ↔
+              (IU1084.law c) (IU1084.cone (IU1084.Bridge.Words.enumerate j)) <
+                2⁻¹ ^ List.length (IU1084.Bridge.Words.enumerate k)) →
+          ∀ (n i : ℕ) (p : IU1084.Bridge.Z),
+            IU1084.Bridge.Words.Row M ZFSet.omega (IU1082.nat 1) A IU1084.Bridge.Words.lengthsGraph T
+                IU1084.Bridge.Words.stringsGraph IU1084.Bridge.Words.codesGraph
+                (((IU1082.nat n).pair (IU1082.nat i)).pair p) ↔
+              ∃ s,
+                p = (IU1084.stringCode s).pair (IU1083.cylinderCode s).raw ∧
+                  IU1084.endExtends (IU1084.Bridge.Words.enumerate i) s ∧
+                    (IU1084.law c) (IU1084.cone s) < IU1084.budget n i
+@IU1084.Bridge.Words.allTables : IU1084.CylinderTables
+@IU1084.Bridge.GenericChoice.up_name : ∀ {M : IU1084.Bridge.Z} (P : IUActualGroundForcing.InternalForcing M)
+  {x y : IU1084.Bridge.Z},
+  IUActualGroundForcing.HereditaryName P x →
+    IUActualGroundForcing.HereditaryName P y → IUActualGroundForcing.HereditaryName P (IU1083.FO.up P.carrier x y)
+@IU1084.Bridge.GenericChoice.pn_name : ∀ {M : IU1084.Bridge.Z} (P : IUActualGroundForcing.InternalForcing M)
+  {x y : IU1084.Bridge.Z},
+  IUActualGroundForcing.HereditaryName P x →
+    IUActualGroundForcing.HereditaryName P y → IUActualGroundForcing.HereditaryName P (IU1083.FO.pn P.carrier x y)
+@IU1084.Bridge.GenericChoice.up_image : ∀ {M : IU1084.Bridge.Z} (P : IUActualGroundForcing.InternalForcing M)
+  {G : Set P.Conditions},
+  IUActualGroundForcing.Generic P G →
+    ∀ (x y : IU1084.Bridge.Z),
+      IUActualGroundForcing.val P G (IU1083.FO.up P.carrier x y) =
+        {IUActualGroundForcing.val P G x, IUActualGroundForcing.val P G y}
+@IU1084.Bridge.GenericChoice.pn_image : ∀ {M : IU1084.Bridge.Z} (P : IUActualGroundForcing.InternalForcing M)
+  {G : Set P.Conditions},
+  IUActualGroundForcing.Generic P G →
+    ∀ (x y : IU1084.Bridge.Z),
+      IUActualGroundForcing.val P G (IU1083.FO.pn P.carrier x y) =
+        (IUActualGroundForcing.val P G x).pair (IUActualGroundForcing.val P G y)
+@IU1084.Bridge.GenericChoice.cover : ∀ {M : IU1084.Bridge.Z} (P : IUActualGroundForcing.InternalForcing M)
+  {G : Set P.Conditions},
+  IUActualGroundForcing.Generic P G →
+    IU1084.Ground M →
+      ∀ x ∈ IUActualGroundForcing.extension P G,
+        ∃ a ∈ IUActualGroundForcing.extension P G,
+          a.IsOrdinal ∧ ∃ f ∈ IUActualGroundForcing.extension P G, IU1083.Covers x a f
+@IU1084.Bridge.extension_collection : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (P : IUActualGroundForcing.InternalForcing M) {G : Set P.Conditions},
+      IUActualGroundForcing.Generic P G → IU1084.Forcing.Collection (IUActualGroundForcing.extension P G)
+@IU1084.Bridge.model_assign : ∀ {N : IU1084.Bridge.Z},
+  IU1084.Forcing.ZF N →
+    ∀ {n : ℕ} (e : Fin n → IU1084.Bridge.Z), (∀ (i : Fin n), e i ∈ N) → ∃ s, IU1084.Bridge.agrees s e
+@IU1084.Bridge.generic_full : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (P : IUActualGroundForcing.InternalForcing M) {G : Set P.Conditions},
+      IUActualGroundForcing.Generic P G → IU1083.FullZFC (IUActualGroundForcing.extension P G)
+@IU1084.Bridge.updated_full : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (S : IU1082.RandomModel M) {x : InvariantsUniversality.JPCube.Cantor}, x ∈ IU1082.R M → IU1083.FullZFC (S.ext x)
+@IU1084.Bridge.updated_fixed : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (S : IU1082.RandomModel M) {x : InvariantsUniversality.JPCube.Cantor},
+      x ∈ IU1082.R M → IU1082.Conventional.ModelsFixed (S.ext x)
+@IU1084.Bridge.updated_ctm : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (S : IU1082.RandomModel M) {x : InvariantsUniversality.JPCube.Cantor}, x ∈ IU1082.R M → IU1082.CTM (S.ext x)
+@IU1084.Bridge.updated_tables : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (S : IU1082.RandomModel M) {x : InvariantsUniversality.JPCube.Cantor},
+      x ∈ IU1082.R M →
+        have N := S.ext x;
+        IU1082.RandomRaw.carrier N ∈ N ∧
+          IU1082.RandomRaw.order N ∈ N ∧
+            (∃ L ∈ N, IU1082.RandomRaw.Labels N L) ∧ IU1082.Symmetry N ∧ IU1082.FiniteFragment N
+@IU1084.Bridge.next_extension : ∀ {M : IU1084.Bridge.Z} (h : IU1084.Ground M) (S : IU1082.RandomModel M)
+  {x : InvariantsUniversality.JPCube.Cantor} (hx : x ∈ IU1082.R M) (T : IU1082.RandomModel (S.ext x))
+  (y : InvariantsUniversality.JPCube.Cantor),
+  T.ext y =
+    IUActualGroundForcing.extension (IU1084.Bridge.updated_ctm h S hx).random.P
+      (IU1082.RandomModel.G (IU1084.Bridge.updated_ctm h S hx).random y)
+@IU1084.Bridge.Series.ordDef : ∀ {n : ℕ} (x : Fin n), IU1083.FO.Represented fun x_1 e => ZFSet.IsOrdinal (e x)
+@IU1084.Bridge.Series.eligibleDef : ∀ {n : ℕ} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Described P →
+    ∀ (a b c f i y : Fin n),
+      IU1083.FO.Represented fun V e => IU1084.Bridge.Series.Eligible P V (e a) (e b) (e c) (e f) (e i) (e y)
+@IU1084.Bridge.Series.atDef : ∀ {n : ℕ} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Described P →
+    ∀ (a b c i y : Fin n), IU1083.FO.Represented fun V e => IU1084.Bridge.Series.At P V (e a) (e b) (e c) (e i) (e y)
+@IU1084.Bridge.Series.Good.info : ∀ {M a b c f i y : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Good P M a b c f → ZFSet.pair i y ∈ f → i ∈ M ∧ y ∈ M ∧ IU1084.Bridge.Series.Step P M a b c f i y
+@IU1084.Bridge.Series.Good.unique : ∀ {M a b c f g i x y : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Good P M a b c f →
+    IU1084.Bridge.Series.Good P M a b c g → ZFSet.pair i x ∈ f → ZFSet.pair i y ∈ g → x = y
+@IU1084.Bridge.Series.At.unique : ∀ {M a b c i x y : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.At P M a b c i x → IU1084.Bridge.Series.At P M a b c i y → x = y
+@IU1084.Bridge.Series.At.info : ∀ {M a b c i y : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.At P M a b c i y → y ∈ M ∧ ZFSet.IsOrdinal y ∧ P M a b c y
+@IU1084.Bridge.Series.At.prior : ∀ {M a b c i j y : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.At P M a b c i y → j ∈ i → ∃ t ∈ y, IU1084.Bridge.Series.At P M a b c j t
+@IU1084.Bridge.Series.At.lt : ∀ {M a b c i j t y : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.At P M a b c i y → j ∈ i → IU1084.Bridge.Series.At P M a b c j t → t ∈ y
+@IU1084.Bridge.Series.At.cofinal : ∀ {M a b c i y z : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  ZFSet.IsOrdinal i →
+    IU1084.Bridge.Series.At P M a b c i y → z ∈ y → P M a b c z → ∃ j ∈ i, IU1084.Bridge.Series.At P M a b c j z
+@IU1084.Bridge.Series.At.dominates : ∀ {M a b c i y : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  ZFSet.IsOrdinal i → IU1084.Bridge.Series.At P M a b c i y → i ⊆ y
+@IU1084.Bridge.Series.At.inj : ∀ {M a b c i j t : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  ZFSet.IsOrdinal i →
+    ZFSet.IsOrdinal j → IU1084.Bridge.Series.At P M a b c i t → IU1084.Bridge.Series.At P M a b c j t → i = j
+@IU1084.Bridge.Series.Step.congr : ∀ {M a b c f g i y : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Step P M a b c f i y →
+    (∀ j ∈ i, ∀ (z : ZFSet.{0}), j.pair z ∈ f ↔ j.pair z ∈ g) → IU1084.Bridge.Series.Step P M a b c g i y
+@IU1084.Bridge.Series.Trace.entry : ∀ {M a b c f i j y : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Trace P M a b c i f → (ZFSet.pair j y ∈ f ↔ j ∈ i ∧ IU1084.Bridge.Series.At P M a b c j y)
+@IU1084.Bridge.Series.Trace.good : ∀ {M a b c f i : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  ZFSet.IsOrdinal i → IU1084.Bridge.Series.Trace P M a b c i f → IU1084.Bridge.Series.Good P M a b c f
+@IU1084.Bridge.Series.Context.bundle : ∀ {M a b c i : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Context P M a b c →
+    i ∈ M → IU1084.Bridge.Series.Ready P M a b c i → ∃ f ∈ M, IU1084.Bridge.Series.Trace P M a b c i f
+@IU1084.Bridge.Series.Context.extend : ∀ {M a b c f i : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Context P M a b c →
+    i ∈ M →
+      ZFSet.IsOrdinal i →
+        f ∈ M →
+          IU1084.Bridge.Series.Trace P M a b c i f →
+            (∃ y ∈ M, IU1084.Bridge.Series.Eligible P M a b c f i y) → ∃ y ∈ M, IU1084.Bridge.Series.At P M a b c i y
+@IU1084.Bridge.Series.pairSep_iff : ∀ {a b x y : IU1084.Bridge.Z} {p : IU1084.Bridge.Z → IU1084.Bridge.Z → Prop},
+  ZFSet.pair x y ∈ ZFSet.pairSep p a b ↔ x ∈ a ∧ y ∈ b ∧ p x y
+@IU1084.Bridge.Series.Context.bounded : ∀ {M a b c u : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Context P M a b c →
+    u ∈ M →
+      ZFSet.IsOrdinal u →
+        (∀ (y : IU1084.Bridge.Z), P M a b c y → y ∈ u) →
+          ∃ i ∈ M,
+            i.IsOrdinal ∧
+              ∃ f ∈ M,
+                IU1084.Bridge.Series.Trace P M a b c i f ∧
+                  IU1084.Bridge.Series.Ready P M a b c i ∧
+                    ∀ (y : IU1084.Bridge.Z),
+                      ZFSet.IsOrdinal y → P M a b c y → ∃ j ∈ i, IU1084.Bridge.Series.At P M a b c j y
+@IU1084.Bridge.Series.Context.unbounded : ∀ {M a b c i : IU1084.Bridge.Z} {P : IU1084.Bridge.Series.Rule},
+  IU1084.Bridge.Series.Context P M a b c →
+    (∀ t ∈ M, t.IsOrdinal → ∃ y ∈ M, y.IsOrdinal ∧ P M a b c y ∧ t ∈ y) →
+      i ∈ M → ZFSet.IsOrdinal i → ∃ y ∈ M, IU1084.Bridge.Series.At P M a b c i y
+@IU1084.Bridge.Series.bijDef : ∀ {n : ℕ} (a b f : Fin n),
+  IU1083.FO.Represented fun x e => IU1084.Bridge.Series.Bij (e a) (e b) (e f)
+@IU1084.Bridge.Series.initialDef : ∀ {n : ℕ} (a : Fin n),
+  IU1083.FO.Represented fun V e => IU1084.Bridge.Series.Initial V (e a)
+@IU1084.Bridge.Series.firstDef : ∀ {n : ℕ} (f x t : Fin n),
+  IU1083.FO.Represented fun x_1 e => IU1084.Bridge.Series.First (e f) (e x) (e t)
+@IU1084.Bridge.Series.keyDef : IU1084.Bridge.Series.Described IU1084.Bridge.Series.Key
+@IU1084.Bridge.Series.firstExists : ∀ {a b f x : IU1084.Bridge.Z},
+  ZFSet.IsOrdinal b → IU1083.Covers a b f → x ∈ a → ∃ t ∈ b, IU1084.Bridge.Series.First f x t
+@IU1084.Bridge.Series.First.unique : ∀ {f t u x : IU1084.Bridge.Z},
+  ZFSet.IsOrdinal t → ZFSet.IsOrdinal u → IU1084.Bridge.Series.First f x t → IU1084.Bridge.Series.First f x u → t = u
+@IU1084.Bridge.Series.wellOrder : ∀ {M a : IU1084.Bridge.Z},
+  IU1083.FullZFC M → a ∈ M → ∃ i ∈ M, i.IsOrdinal ∧ ∃ g ∈ M, IU1084.Bridge.Series.Bij a i g
+@IU1084.Bridge.Series.pullCover : ∀ {M a b c f g : IU1084.Bridge.Z},
+  IU1083.FullZFC M →
+    a ∈ M →
+      b ∈ M →
+        c ∈ M → f ∈ M → g ∈ M → IU1083.Covers a b f → IU1084.Bridge.Series.Bij c b g → ∃ r ∈ M, IU1083.Covers a c r
+@IU1084.Bridge.Series.initialCover : ∀ {M a : IU1084.Bridge.Z},
+  IU1083.FullZFC M → a ∈ M → ∃ b ∈ M, IU1084.Bridge.Series.Initial M b ∧ ∃ f ∈ M, IU1083.Covers a b f
+@IU1084.Bridge.Series.above : ∀ {M t : IU1084.Bridge.Z},
+  IU1083.FullZFC M → t ∈ M → ZFSet.IsOrdinal t → ∃ b ∈ M, IU1084.Bridge.Series.Initial M b ∧ t ∈ b
+IU1084.Bridge.Series.omega_ord : ZFSet.omega.IsOrdinal
+@IU1084.Bridge.Series.infinDef : IU1084.Bridge.Series.Described IU1084.Bridge.Series.Infin
+@IU1084.Bridge.Series.cardContext : ∀ {M : IU1084.Bridge.Z},
+  IU1083.FullZFC M → IU1084.Bridge.Series.Context IU1084.Bridge.Series.Infin M ZFSet.omega ZFSet.omega ZFSet.omega
+@IU1084.Bridge.Series.aleph : ∀ {M i : IU1084.Bridge.Z},
+  IU1083.FullZFC M → i ∈ M → ZFSet.IsOrdinal i → ∃ y ∈ M, IU1084.Bridge.Series.Aleph M i y
+@IU1084.Bridge.Series.next : ∀ {M x : IU1084.Bridge.Z},
+  IU1083.FullZFC M → x ∈ M → ZFSet.IsOrdinal x → ∃ y ∈ M, IU1084.Bridge.Series.Next M x y
+@IU1084.Bridge.Nominal.ordinal : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k a : ↥N),
+  (z.sets i j k).Ordinal a ↔ (↑a).IsOrdinal
+@IU1084.Bridge.Nominal.read : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k : ↥N) {a b f : ↥N},
+  (z.sets i j k).Map f a b → ∀ {x : ↥N}, ↑x ∈ ↑a → ↑(z.app f x) ∈ ↑b ∧ (↑x).pair ↑(z.app f x) ∈ ↑f
+@IU1084.Bridge.Nominal.value : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k : ↥N) {a b f : ↥N},
+  (z.sets i j k).Map f a b → ∀ (x : ↥N) {y : IU1084.Bridge.Z}, (↑x).pair y ∈ ↑f → ↑(z.app f x) = y
+@IU1084.Bridge.Nominal.mapOf : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k : ↥N) {a b f : ↥N},
+  (∀ e ∈ ↑f, ∃ x ∈ ↑a, ∃ y ∈ ↑b, e = x.pair y) →
+    (∀ x ∈ ↑a, ∃ y ∈ ↑b, x.pair y ∈ ↑f) →
+      (∀ x ∈ ↑a, ∀ y ∈ ↑b, ∀ t ∈ ↑b, x.pair y ∈ ↑f → x.pair t ∈ ↑f → y = t) → (z.sets i j k).Map f a b
+@IU1084.Bridge.Nominal.bijOf : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k : ↥N) {a b : ↥N},
+  (z.sets i j k).Equinum a b → ∃ g ∈ N, IU1084.Bridge.Series.Bij (↑a) (↑b) g
+@IU1084.Bridge.Nominal.equinum : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k : ↥N) {a b : ↥N},
+  IU1083.FullZFC N → ∀ {g : IU1084.Bridge.Z}, g ∈ N → IU1084.Bridge.Series.Bij (↑a) (↑b) g → (z.sets i j k).Equinum a b
+@IU1084.Bridge.Nominal.card : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k : ↥N),
+  IU1083.FullZFC N → ∀ (a : ↥N), (z.sets i j k).Card a ↔ IU1084.Bridge.Series.Initial N ↑a
+@IU1084.Bridge.Nominal.infinite : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k : ↥N),
+  IU1083.FullZFC N →
+    ∀ (a : ↥N), (z.sets i j k).InfiniteCard a ↔ IU1084.Bridge.Series.Infin N ZFSet.omega ZFSet.omega ZFSet.omega ↑a
+@IU1084.Bridge.Nominal.nextCard : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k : ↥N) {a b : ↥N},
+  IU1083.FullZFC N → IU1084.Bridge.Series.Next N ↑a ↑b → (z.sets i j k).Next a b
+@IU1084.Bridge.Nominal.alephIndex : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N) (i j k : ↥N) {a b : ↥N},
+  IU1083.FullZFC N → (↑a).IsOrdinal → IU1084.Bridge.Series.Aleph N ↑a ↑b → (z.sets i j k).IsAleph a b
+@IU1084.Bridge.Nominal.witnesses : ∀ {N : IU1084.Bridge.Z} (z : IU1084.Forcing.ZF N),
+  IU1083.FullZFC N → z.OrdinalWitnesses
+@IU1084.Bridge.stageOrdinals : IU1084.StageOrdinals
+@IU1084.Bridge.randomPreservation : IU1084.Preservation
+@IU1084.Bridge.analysis : ∀ {M : IU1084.Bridge.Z}, IU1084.Ground M → IU1083.Analysis M
+@IU1084.Bridge.agreement : ∀ {M : IU1084.Bridge.Z}, IU1084.Ground M → IU1083.Price.Agreement M
+@IU1084.Bridge.stage_order : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (S : IU1082.RandomModel M), S.P.carrier = IU1083.Price.carrier M ∧ S.P.orderCode = IU1083.Price.relation M
+@IU1084.Bridge.joins : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (S : IU1082.RandomModel M) {D : IU1084.Bridge.Z},
+      D ∈ M →
+        ∃ a,
+          a.raw ∈ M ∧
+            (∀ (b : IU1082.Code), b.raw ∈ D → InvariantsUniversality.JPCube.fairHaar (b.denote \ a.denote) = 0) ∧
+              (∀ (U : Set InvariantsUniversality.JPCube.Cantor),
+                  (∀ (b : IU1082.Code), b.raw ∈ D → InvariantsUniversality.JPCube.fairHaar (b.denote \ U) = 0) →
+                    InvariantsUniversality.JPCube.fairHaar (a.denote \ U) = 0) ∧
+                ∀ x ∈ IU1082.R M, x ∈ a.denote ↔ ∃ b, b.raw ∈ D ∧ x ∈ b.denote
+@IU1084.Bridge.updated_readback : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (S : IU1082.RandomModel M) {x : InvariantsUniversality.JPCube.Cantor},
+      x ∈ IU1082.R M →
+        ∀ {a : IU1082.Code},
+          a.raw ∈ M →
+            IU1083.Price.mass M a = IU1083.Price.mass (S.ext x) a ∧
+              ∃ T ∈ S.ext x,
+                ∀ (y : InvariantsUniversality.JPCube.Cantor),
+                  IU1082.real y ∈ S.ext x → (IU1082.real y ∈ T ↔ y ∈ a.denote)
+@IU1084.Bridge.updated_stage : ∀ {M : IU1084.Bridge.Z},
+  IU1084.Ground M →
+    ∀ (S : IU1082.RandomModel M) {x : InvariantsUniversality.JPCube.Cantor},
+      x ∈ IU1082.R M → IU1084.Ground (S.ext x) ∧ IU1083.Analysis (S.ext x) ∧ IU1083.Price.Agreement (S.ext x)
+IU1084.Bridge.tables : IU1084.Tables
+IU1084.Bridge.laws : IU1084.LawInputs
+@IU1084.Bridge.One.ground : ∀ {M A : IU1084.Bridge.Z} {h : IU1084.Ground M}, IU1084.Bridge.One h A → IU1084.Ground A
+@IU1084.Bridge.One.iff_stage : ∀ {M A : IU1084.Bridge.Z} (h : IU1084.Ground M) (S : IU1082.RandomModel M),
+  IU1084.Bridge.One h A ↔ A = M ∨ ∃ x ∈ IU1082.R M, A = S.ext x
+@IU1084.Bridge.intermediate : ∀ {M A B : IU1084.Bridge.Z} {h : IU1084.Ground M} (a : IU1084.Bridge.One h A),
+  IU1084.Bridge.One h B → A ⊆ B → IU1084.Bridge.One (IU1084.Bridge.One.ground a) B
+@IU1084.Bridge.noCohen : ∀ {M A : IU1084.Bridge.Z} {h : IU1084.Ground M},
+  IU1084.Bridge.One h A → ∀ {y : InvariantsUniversality.JPCube.Cantor}, IU1082.real y ∈ A → ¬IU1084.CohenOver M y
+IU1084.Bridge.reverse_inclusion_with_protected_inputs : IU1084.UpdatedNullSections →
+  IU1084.OldProduct →
+    ∀ {M A B : ZFSet.{0}} (hM : IU1084.Ground M) (hA : IU1084.Bridge.One hM A) (hB : IU1084.Bridge.One hM B),
+      have S := IU1084.Bridge.stage (IU1084.Bridge.One.ground hA);
+      have T := IU1084.Bridge.stage (IU1084.Bridge.One.ground hB);
+      have W := ∃ f, IU1082.Weak S T f;
+      have D := ∃ f, Measurable f ∧ ∀ (x y : ↑(IU1082.R A)), S.E ↑x ↑y ↔ T.E ↑(f x) ↑(f y);
+      (W ↔ D) ∧ (D ↔ B ⊆ A)
+IU1084.reverse_inclusion_over_one_random_ground_scoped measures (fun {M} => stageOrdinals) (fun {V} => symmetry)
+  (fun {V} => finite) laws fun {M} =>
+  Words.allTables : IU1084.UpdatedNullSections →
+  IU1084.OldProduct →
+    ∀ {M A B : ZFSet.{0}} (hM : IU1084.Ground M)
+      (hA : IU1084.One (IU1084.measureTables measures fun {V} => symmetry) hM A)
+      (hB : IU1084.One (IU1084.measureTables measures fun {V} => symmetry) hM B),
+      have t := IU1084.measureTables measures fun {V} => symmetry;
+      have pr := fun {V} => IU1084.preservation fun {M} => stageOrdinals;
+      have S := (IU1084.One.ground hA fun {V} => pr).stage t;
+      have T := (IU1084.One.ground hB fun {V} => pr).stage t;
+      have W := ∃ f, IU1082.Weak S T f;
+      have D := ∃ f, Measurable f ∧ ∀ (x y : ↑(IU1082.R A)), S.E ↑x ↑y ↔ T.E ↑(f x) ↑(f y);
+      (W ↔ D) ∧ (D ↔ B ⊆ A)
+theorem IU1084.Bridge.reverse_inclusion_with_protected_inputs : IU1084.UpdatedNullSections →
+  IU1084.OldProduct →
+    ∀ {M A B : ZFSet.{0}} (hM : IU1084.Ground M) (hA : IU1084.Bridge.One hM A) (hB : IU1084.Bridge.One hM B),
+      have S := IU1084.Bridge.stage (IU1084.Bridge.One.ground hA);
+      have T := IU1084.Bridge.stage (IU1084.Bridge.One.ground hB);
+      have W := ∃ f, IU1082.Weak S T f;
+      have D := ∃ f, Measurable f ∧ ∀ (x y : ↑(IU1082.R A)), S.E ↑x ↑y ↔ T.E ↑(f x) ↑(f y);
+      (W ↔ D) ∧ (D ↔ B ⊆ A) :=
+fun cover op {M A B} hM hA hB =>
+  IU1084.reverse_inclusion_over_one_random_ground_scoped IU1084.Bridge.measures (fun {M} => IU1084.Bridge.stageOrdinals)
+    (fun {V} => IU1084.Bridge.symmetry) (fun {V} => IU1084.Bridge.finite) IU1084.Bridge.laws
+    (fun {M} => IU1084.Bridge.Words.allTables) (fun {V} => cover) (fun {V} => op) hM hA hB
+'IU1084.Bridge.agrees_push' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.assign' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.collects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.ordinal_image' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.ground_cover' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.unitGeneric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.unitExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.finiteGround' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.stage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.extension_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.randomFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.ctm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.measures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.same_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.same_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.updatedFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.entry_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.entry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.strings_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.strings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.roster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.cone_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.exact_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.rowD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Words.allTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.GenericChoice.up_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.GenericChoice.pn_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.GenericChoice.up_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.GenericChoice.pn_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.GenericChoice.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.extension_collection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.model_assign' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.generic_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.updated_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.updated_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.updated_ctm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.updated_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.next_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.ordDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.eligibleDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.atDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.Good.info' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.Series.Good.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.At.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.At.info' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.Series.At.prior' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.Series.At.lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.At.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.At.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.At.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.Step.congr' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.Series.Trace.entry' depends on axioms: [propext, Quot.sound]
+'IU1084.Bridge.Series.Trace.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.Context.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.Context.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.pairSep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.Context.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.Context.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.bijDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.initialDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.firstDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.keyDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.firstExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.First.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.wellOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.pullCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.initialCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.omega_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.infinDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.cardContext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.aleph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Series.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.mapOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.bijOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.equinum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.nextCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.alephIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.Nominal.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.stageOrdinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.randomPreservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.analysis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.stage_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.updated_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.updated_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.One.ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.One.iff_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.noCohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Bridge.reverse_inclusion_with_protected_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+0baf69b21400d90d964ca041c224a7a23124bde80e84fefccbab001d1f3baeba  <verification-path>
+exit 0

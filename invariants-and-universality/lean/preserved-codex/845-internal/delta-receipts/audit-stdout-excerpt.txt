@@ -1,0 +1,352 @@
+Original audit SHA-256 16730ba2b58670f52d1af0d86a97da5355fe649cd67997b54ada1e3b6c2cfb17 (369847 bytes); exact original lines follow, with original line numbers.
+1	lean --trust=0 -j1 -DwarningAsError=true -o ../obj/IU845DeltaAudit.olean IU845DeltaAudit.lean
+2	6a670ad2306d929d8405d0c569a6d17147c68b08d95cc409eeffafe46f584f54  IU845DeltaAudit.lean
+3	def IU845.Scope.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → M → Prop :=
+4	fun {M} [L.Structure M] w C coin z o Y q =>
+5	  Omega w ∧ AD w ∧ Power w C ∧ EmptySet z ∧ IU845.One w o ∧ Fair w C o coin ∧ QuotientMap w C Y q
+6	def IU845.FiniteLaw.{u} : {M : Type u} → [L.Structure M] → M → M → (M → Prop) → Prop :=
+7	fun {M} [L.Structure M] w μ D =>
+8	  Graph μ D (UnitCut w) ∧
+9	    (∀ (A v : M), EmptySet A → At μ A v → EmptySet v) ∧
+10	      (∀ (A B T a b t : M), IU845.Disjoint A B → IU845.Union A B T → At μ A a → At μ B b → At μ T t → CutSum w a b t) ∧
+11	        ContinuousAtEmpty w μ D
+12	def IU845.RatioLawGoal.{u} : (M : Type u) → [L.Structure M] → Prop :=
+13	fun M [L.Structure M] =>
+14	  ZF M →
+15	    ∀ (w C coin z o Y q ρ m f : M),
+16	      Scope w C coin z o Y q →
+17	        FiniteLaw w ρ (Borel w C) →
+18	          At ρ C m →
+19	            m ≠ z →
+20	              (Graph f (Borel w C) fun b => IU845.Sub b o) →
+21	                (∀ (A v b : M), At ρ A v → (At f A b ↔ Ratio w o m v b)) → FiniteLaw w f (Borel w C)
+22	def IU845.CountablyAdditive.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → Prop :=
+23	fun {M} [L.Structure M] w C z μ =>
+24	  ∀ (f : M),
+25	    BorelSequence w C f →
+26	      PairwiseDisjoint f →
+27	        ∃ A v h,
+28	          SeqUnion f A ∧
+29	            Borel w C A ∧
+30	              At μ A v ∧
+31	                UnitCut w v ∧
+32	                  PartialGraph w C μ f h ∧
+33	                    At h z z ∧
+34	                      (∀ (i j B x y t : M), Succ i j → At f i B → At μ B y → At h i x → At h j t → CutSum w x y t) ∧
+35	                        ∀ (p : M), p ∈ₘ v ↔ ∃ i t, At h i t ∧ p ∈ₘ t
+36	def IU845.NullSwapGoal.{u} : (M : Type u) → [L.Structure M] → Prop :=
+37	fun M [L.Structure M] =>
+38	  ZF M →
+39	    ∀ (w C coin z o Y q ρ K : M),
+40	      Scope w C coin z o Y q →
+41	        Probability w o C ρ (Borel w C) →
+42	          Relation C C K →
+43	            (∀ (r : M), r ∈ₘ C → Null w C ρ z fun t => At K r t) →
+44	              Null w C ρ z fun t => ¬Null w C coin z fun r => At K r t
+45	def IU845.Strips.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → M → Prop :=
+46	fun {M} [L.Structure M] w C z μ ρ K T =>
+47	  Relation C C K ∧
+48	    ∃ a b bill,
+49	      BorelSequence w C a ∧
+50	        BorelSequence w C b ∧
+51	          PairwiseDisjoint a ∧
+52	            SeqUnion a C ∧
+53	              (∀ (i A B : M), At a i A → At b i B → ∀ (t : M), t ∈ₘ A → ∀ (r : M), r ∈ₘ B ↔ r ∈ₘ C ∧ At K r t) ∧
+54	                Graph bill (fun i => i ∈ₘ w) (UnitCut w) ∧
+55	                  At bill z z ∧
+56	                    (∀ (i v : M), At bill i v → IU845.Sub v T) ∧
+57	                      ∀ (i j A B x y u v : M),
+58	                        Succ i j →
+59	                          At a i A →
+60	                            At b i B →
+61	                              At ρ A x →
+62	                                At μ B y →
+63	                                  At bill i u →
+64	                                    At bill j v → ∃ d, UnitCut w d ∧ CutSum w u d v ∧ ∀ (p : M), p ∈ₘ y → Priced w p x d
+65	def IU845.Window.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → M → Prop :=
+66	fun {M} [L.Structure M] w C z μ ρ g T =>
+67	  (Graph g (fun i => i ∈ₘ w) fun H => Strips w C z μ ρ H T) ∧
+68	    ∀ (i j H L : M), i ∈ₘ j → At g i H → At g j L → ∀ (r t : M), At H r t → At L r t
+69	def IU845.Cover.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → M → Prop :=
+70	fun {M} [L.Structure M] w C z μ ρ K F =>
+71	  (Graph F (fun n => n ∈ₘ w) fun g => ∃ T, UnitCut w T ∧ Window w C z μ ρ g T) ∧
+72	    (∀ (n g : M), At F n g → ∀ (r t : M), r ∈ₘ C → t ∈ₘ C → At K r t → Appears g r t) ∧
+73	      ∀ (p : M),
+74	        Frac w p → (∃ a d, OP a d p ∧ ¬EmptySet a) → ∃ n g T, At F n g ∧ UnitCut w T ∧ Window w C z μ ρ g T ∧ ¬p ∈ₘ T
+75	def IU845.ProductBorel.{u} : {M : Type u} → [L.Structure M] → M → M → M → Prop :=
+76	fun {M} [L.Structure M] w C K =>
+77	  Relation C C K ∧ ∀ (P S : M), Product C C P → IU845.Sigma w P S → ContainsBoxes w C S → K ∈ₘ S
+78	@Cover.completed_product : ∀ {M : Type u_1} [inst : L.Structure M] {w C z o Y q μ ρ K F : M},
+79	  Cover w C z μ ρ K F →
+80	    ZF M →
+81	      Scope w C μ z o Y q →
+82	        FiniteLaw w ρ (Borel w C) →
+83	          Relation C C K →
+84	            ∃ D E,
+85	              ProductBorel w C D ∧
+86	                IU845.Sub K D ∧
+87	                  Cover w C z μ ρ D F ∧
+88	                    Borel w C E ∧ At ρ E z ∧ ∀ (t : M), t ∈ₘ C → ¬t ∈ₘ E → Null w C μ z fun r => At D r t
+89	'IU845.ContainsBoxes' depends on axioms: [propext]
+90	'IU845.ProductBorel' depends on axioms: [propext]
+91	'IU845.ZF.sigmaSome' depends on axioms: [propext, Classical.choice, Quot.sound]
+92	'IU845.Strips.productBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+93	'IU845.InWindow' depends on axioms: [propext]
+94	'IU845.Window.productBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+95	'IU845.Cover.productHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+96	'IU845.Cover.completed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+97	def IU845.ErrorCoverGoal.{u} : (M : Type u) → [L.Structure M] → Prop :=
+98	fun M [L.Structure M] =>
+99	  ZF M →
+100	    ∀ (w C coin z o Y q U τ ρ H K : M),
+101	      Scope w C coin z o Y q →
+102	        UF Y U →
+103	          Indicator z o Y U τ →
+104	            Represents w C Y q ρ τ →
+105	              At ρ C o →
+106	                Relation C Y H →
+107	                  Relation C C K →
+108	                    (∀ (r t y : M), r ∈ₘ C → At q t y → (At K r t ↔ Err Y U H r y)) →
+109	                      (∀ (r : M), r ∈ₘ C → Null w C ρ z fun t => At K r t) → ∃ F, Cover w C z coin ρ K F
+110	def IU845.Receiver844.{u} : (M : Type u) → [L.Structure M] → Prop :=
+111	fun M [L.Structure M] =>
+112	  ZF M →
+113	    ∀ (w C coin z o Y q τ : M),
+114	      Scope w C coin z o Y q →
+115	        (Probability w o Y τ fun A => IU845.Sub A Y) → RawZero w C coin z Y q τ → PositivePart w C z o Y q τ
+116	def IU845.ZeroOne845.{u} : (M : Type u) → [L.Structure M] → Prop :=
+117	fun M [L.Structure M] =>
+118	  ZF M →
+119	    ∀ (w C coin z o Y q U : M),
+120	      Scope w C coin z o Y q →
+121	        UF Y U →
+122	          Complete w Y U ∧
+123	            ∃ τ,
+124	              Indicator z o Y U τ ∧
+125	                (Probability w o Y τ fun A => IU845.Sub A Y) ∧
+126	                  (Represented w C o Y q τ ↔ Commutes w C coin z Y U) ∧
+127	                    (Represented w C o Y q τ ↔ ExpectedZero w C coin z o Y q τ)
+128	ratio_law : ∀ (M : Type u_1) [inst : L.Structure M], RatioLawGoal M
+129	normalized_countable : ∀ (M : Type u_1) [inst : L.Structure M],
+130	  ZF M →
+131	    ∀ (w C coin z o Y q ρ m f : M),
+132	      Scope w C coin z o Y q →
+133	        FiniteLaw w ρ (Borel w C) →
+134	          At ρ C m →
+135	            m ≠ z →
+136	              (Graph f (Borel w C) fun b => IU845.Sub b o) →
+137	                (∀ (A v b : M), At ρ A v → (At f A b ↔ Ratio w o m v b)) →
+138	                  Probability w o C f (Borel w C) ∧ CountablyAdditive w C z f
+139	@normalize_positive_part : ∀ {M : Type u_1} [inst : L.Structure M] {w C coin z o Y q U τ : M},
+140	  ZF M → Scope w C coin z o Y q → UF Y U → Indicator z o Y U τ → PositivePart w C z o Y q τ → Represented w C o Y q τ
+141	@representative_error_rows : ∀ {M : Type u_1} [inst : L.Structure M] {w C z o Y q U τ coin ρ : M},
+142	  ZF M →
+143	    Scope w C coin z o Y q →
+144	      UF Y U →
+145	        Indicator z o Y U τ →
+146	          Represents w C Y q ρ τ →
+147	            ∀ (H : M),
+148	              ∃ K,
+149	                Relation C C K ∧
+150	                  (∀ (r t y : M), r ∈ₘ C → At q t y → (At K r t ↔ Err Y U H r y)) ∧
+151	                    ∀ (r : M), r ∈ₘ C → Null w C ρ z fun t => At K r t
+152	@Strips.bound : ∀ {M : Type u_1} [inst : L.Structure M] {w C z o Y q μ ρ p K T : M},
+153	  Strips w C z μ ρ K T →
+154	    ZF M →
+155	      Scope w C μ z o Y q →
+156	        FiniteLaw w ρ (Borel w C) →
+157	          Frac w p → ∃ D v, At ρ D v ∧ Priced w p v T ∧ ∀ (t : M), t ∈ₘ D ↔ t ∈ₘ C ∧ High C μ K p t
+158	@Window.bound : ∀ {M : Type u_1} [inst : L.Structure M] {w C z o Y q μ ρ p T g : M},
+159	  Window w C z μ ρ g T →
+160	    ZF M →
+161	      Scope w C μ z o Y q →
+162	        FiniteLaw w ρ (Borel w C) →
+163	          Frac w p → ∃ A u, At ρ A u ∧ Priced w p u T ∧ ∀ (t : M), t ∈ₘ A ↔ t ∈ₘ C ∧ Found C μ g p t
+164	@Cover.swap : ∀ {M : Type u_1} [inst : L.Structure M] {w C z o Y q μ ρ K F : M},
+165	  Cover w C z μ ρ K F →
+166	    ZF M → Scope w C μ z o Y q → FiniteLaw w ρ (Borel w C) → Null w C ρ z fun t => ¬Null w C μ z fun r => At K r t
+167	@covered_error : ∀ {M : Type u_1} [inst : L.Structure M] {w C z o Y q μ ρ K F H U τ : M},
+168	  ZF M →
+169	    Scope w C μ z o Y q →
+170	      UF Y U →
+171	        Indicator z o Y U τ →
+172	          Represents w C Y q ρ τ →
+173	            (∀ (r t y : M), r ∈ₘ C → At q t y → (At K r t ↔ Err Y U H r y)) →
+174	              Cover w C z μ ρ K F → ∃ G, G ∈ₘ U ∧ ∀ (y : M), y ∈ₘ G → Null w C μ z fun r => Err Y U H r y
+175	'IU845.ZF.bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+176	'IU845.ZF.eqc' depends on axioms: [propext, Classical.choice, Quot.sound]
+177	'IU845.Equinum.sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+178	'IU845.Equinum.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+179	'IU845.Equinum.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+180	'IU845.ZF.irrefl' depends on axioms: [propext, Quot.sound]
+181	'IU845.Equinum.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+182	'IU845.Equinum.empty' depends on axioms: [propext]
+183	'IU845.ZF.finiteEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+184	'IU845.dAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+185	'IU845.Add.comm' depends on axioms: [propext]
+186	'IU845.Add.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+187	'IU845.ZF.addEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+188	'IU845.Add.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+189	'IU845.ZF.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+190	'IU845.ZF.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+191	'IU845.Mul.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+192	'IU845.ZF.mulEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+193	'IU845.Mul.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+194	'IU845.ZF.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+195	'IU845.Base' depends on axioms: [propext, Quot.sound]
+196	'IU845.N' depends on axioms: [propext, Quot.sound]
+197	'IU845.N.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+198	'IU845.N.suc' depends on axioms: [propext, Classical.choice, Quot.sound]
+199	'IU845.N.succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+200	'IU845.N.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+201	'IU845.N.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+202	'IU845.N.az' depends on axioms: [propext, Classical.choice, Quot.sound]
+203	'IU845.N.ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+204	'IU845.N.asu' depends on axioms: [propext, Classical.choice, Quot.sound]
+205	'IU845.N.mz' depends on axioms: [propext, Classical.choice, Quot.sound]
+206	'IU845.N.msu' depends on axioms: [propext, Classical.choice, Quot.sound]
+207	'IU845.N.sone' depends on axioms: [propext, Classical.choice, Quot.sound]
+208	'IU845.N.si' depends on axioms: [propext, Classical.choice, Quot.sound]
+209	'IU845.N.ns' depends on axioms: [propext, Classical.choice, Quot.sound]
+210	'IU845.N.ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+211	'IU845.N.Eval' depends on axioms: [propext, Quot.sound]
+212	'IU845.N.con' depends on axioms: [propext, Quot.sound]
+213	'IU845.N.var' depends on axioms: [propext, Quot.sound]
+214	'IU845.N.Eval.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+215	'IU845.N.Eval.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+216	'IU845.N.Eval.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+217	'IU845.N.alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+218	'IU845.N.aa' depends on axioms: [propext, Classical.choice, Quot.sound]
+219	'IU845.N.zm' depends on axioms: [propext, Classical.choice, Quot.sound]
+220	'IU845.N.sm' depends on axioms: [propext, Classical.choice, Quot.sound]
+221	'IU845.N.mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+222	'IU845.N.distrib' depends on axioms: [propext, Classical.choice, Quot.sound]
+223	'IU845.N.ma' depends on axioms: [propext, Classical.choice, Quot.sound]
+224	'IU845.N.mo' depends on axioms: [propext, Classical.choice, Quot.sound]
+225	'IU845.N.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+226	'IU845.N.cycle' depends on axioms: [propext, Quot.sound]
+227	'IU845.N.ir' depends on axioms: [propext, Quot.sound]
+228	'IU845.N.mem_lt' depends on axioms: [propext, Quot.sound]
+229	'IU845.N.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+230	'IU845.N.ls' depends on axioms: [propext, Classical.choice, Quot.sound]
+231	'IU845.N.lt_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+232	'IU845.N.sl' depends on axioms: [propext, Classical.choice, Quot.sound]
+233	'IU845.N.pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+234	'IU845.N.existsAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+235	'IU845.N.leAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+236	'IU845.N.ltAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+237	'IU845.N.addLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+238	'IU845.N.posMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+239	'IU845.N.mulLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+240	'IU845.positiveDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+241	'IU845.Den' depends on axioms: [propext, Classical.choice, Quot.sound]
+242	'IU845.Fr' depends on axioms: [propext, Classical.choice, Quot.sound]
+243	'IU845.Fr.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+244	'IU845.Fr.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+245	'IU845.Fr.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+246	'IU845.Fr.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+247	'IU845.Fr.common3' depends on axioms: [propext, Classical.choice, Quot.sound]
+248	'IU845.Fr.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+249	'IU845.Fr.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+250	'IU845.Fr.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+251	'IU845.Fr.lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+252	'IU845.Fr.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+253	'IU845.Fr.mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+254	'IU845.Fr.mulPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+255	'IU845.Fr.mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+256	'IU845.Fr.onePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+257	'IU845.Fr.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+258	'IU845.Fr.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+259	'IU845.Code' depends on axioms: [propext, Classical.choice, Quot.sound]
+260	'IU845.Has' depends on axioms: [propext, Classical.choice, Quot.sound]
+261	'IU845.codeEx' depends on axioms: [propext, Classical.choice, Quot.sound]
+262	'IU845.Fr.toOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+263	'IU845.Code.frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+264	'IU845.codeFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+265	'IU845.Code.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+266	'IU845.Code.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+267	'IU845.Code.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+268	'IU845.Code.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+269	'IU845.Code.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+270	'IU845.Code.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+271	'IU845.Good' depends on axioms: [propext, Quot.sound]
+272	'IU845.Good.lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+273	'IU845.Good.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+274	'IU845.Good.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+275	'IU845.Good.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+276	'IU845.Good.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+277	'IU845.Good.some' depends on axioms: [propext, Classical.choice, Quot.sound]
+278	'IU845.Fr.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+279	'IU845.Fr.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+280	'IU845.Good.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+281	'IU845.Lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+282	'IU845.Scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+283	'IU845.Good.noExpand' depends on axioms: [propext, Classical.choice, Quot.sound]
+284	'IU845.Good.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+285	'IU845.Good.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+286	'IU845.Good.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+287	'IU845.Good.mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+288	'IU845.Good.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+289	'IU845.Good.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+290	'IU845.SumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+291	'IU845.CutSum.sumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+292	'IU845.SumAt.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+293	'IU845.SumAt.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+294	'IU845.Scale.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+295	'IU845.Scale.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+296	'IU845.Scale.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+297	'IU845.Good.scaledZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+298	'IU845.Good.scaledAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+299	'IU845.ratio_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+300	'IU845.normalize_positive_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+301	'IU845.BorelSequence' depends on axioms: [propext]
+302	'IU845.SeqUnion' depends on axioms: [propext]
+303	'IU845.Initial' depends on axioms: [propext]
+304	'IU845.PairwiseDisjoint' depends on axioms: [propext]
+305	'IU845.BorelSequence.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+306	'IU845.BorelSequence.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+307	'IU845.Good.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+308	'IU845.PartialGraph' depends on axioms: [propext]
+309	'IU845.partial_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+310	'IU845.partial_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+311	'IU845.CountablyAdditive' depends on axioms: [propext]
+312	'IU845.FiniteLaw.countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+313	'IU845.normalized_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+314	'IU845.Priced' depends on axioms: [propext]
+315	'IU845.priced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+316	'IU845.CutSum.subs' depends on axioms: [propext]
+317	'IU845.Priced.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+318	'IU845.lawZero' depends on axioms: [propext, Quot.sound]
+319	'IU845.law_zero_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+320	'IU845.increasing_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+321	'IU845.priced_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+322	'IU845.Strips' depends on axioms: [propext]
+323	'IU845.High' depends on axioms: [propext]
+324	'IU845.Strips.sectionSet' depends on axioms: [propext]
+325	'IU845.Strips.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+326	'IU845.Window' depends on axioms: [propext]
+327	'IU845.Appears' depends on axioms: [propext]
+328	'IU845.Found' depends on axioms: [propext]
+329	'IU845.Window.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+330	'IU845.Window.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+331	'IU845.Threshold' depends on axioms: [propext]
+332	'IU845.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+333	'IU845.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+334	'IU845.thresholdPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+335	'IU845.thresholdOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+336	'IU845.thresholdAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+337	'IU845.thresholdSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+338	'IU845.thresholdEx' depends on axioms: [propext, Classical.choice, Quot.sound]
+339	'IU845.Threshold.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+340	'IU845.Threshold.unique' depends on axioms: [propext, Quot.sound]
+341	'IU845.Cover' depends on axioms: [propext]
+342	'IU845.Persistent' depends on axioms: [propext]
+343	'IU845.Event' depends on axioms: [propext]
+344	'IU845.Cover.persistentNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+345	'IU845.Cover.eventNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+346	'IU845.Cover.eventMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+347	'IU845.Cover.sectionInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+348	'IU845.Cover.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+349	'IU845.ErrorCoverGoal' depends on axioms: [propext, Quot.sound]
+350	'IU845.covered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+3048	exit 0

@@ -1,0 +1,637 @@
++ lean --trust=0 -j2 -DwarningAsError=true -DautoImplicit=false -R entry entry/IU1084LawAudit.lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+34d6aea5779135e6233c4adbcb15ff6b7178b1dbaf9868f0ba6eea19e61a246e  ../IU1084/providers.tsv
+59c0c3d56dc270848a898ca2b21563665878a38da003bbe43c6c29b8780111fc  ../IU1084/entry/IU1084Scoped.lean
+3a98f56f5db47eef37ceedece1b72bdf9cca574d63940f60ee3f9bf25818975e  ../IU1084/entryobj/IU1084Scoped.olean
+18b80f8b7a7cda4d143e2e021d05e923d01f770c98afd62b2f336d0b02887d66  entry/IU1084Law.lean
+edc28e058dd91dbad1d76afe2848b258233fde1e7953b4a38621c271282212c3  entry/IU1084LawAudit.lean
+structure IU1084.Ground (M : ZFSet.{0}) : Prop
+number of parameters: 1
+fields:
+  IU1084.Ground.count : Countable ↥M
+  IU1084.Ground.transitive : M.IsTransitive
+  IU1084.Ground.model : ∃ U e, ∀ (x y : U.obj), U.mem x y ↔ ↑(e x) ∈ ↑(e y)
+constructor:
+  IU1084.Ground.mk {M : ZFSet.{0}} (count : Countable ↥M) (transitive : M.IsTransitive)
+    (model : ∃ U e, ∀ (x y : U.obj), U.mem x y ↔ ↑(e x) ∈ ↑(e y)) : IU1084.Ground M
+def IU1084.Coded : ZFSet.{0} → (ℕ → IU1082.Code) → Prop :=
+fun V c => (IU1082.graph fun i => (c i).raw) ∈ V
+def IU1084.Reads : ZFSet.{0} → InvariantsUniversality.JPCube.Cantor → InvariantsUniversality.JPCube.Cantor → Prop :=
+fun V x y => ∃ c, IU1084.Coded V c ∧ IU1082.evaluate c x = y
+def IU1084.One : {M : ZFSet.{0}} → IU1084.Tables → IU1084.Ground M → ZFSet.{0} → Prop :=
+fun {M} t h A => A = M ∨ ∃ x ∈ IU1082.R M, A = (h.stage t).ext x
+structure IU1084.MeasureTables : Prop
+number of parameters: 0
+fields:
+  IU1084.MeasureTables.positive : ∀ {V : ZFSet.{0}}, IU1084.Ground V → IU1082.RandomRaw.carrier V ∈ V
+  IU1084.MeasureTables.labels : ∀ {V : ZFSet.{0}}, IU1084.Ground V → ∃ L ∈ V, IU1082.RandomRaw.Labels V L
+constructor:
+  IU1084.MeasureTables.mk (positive : ∀ {V : ZFSet.{0}}, IU1084.Ground V → IU1082.RandomRaw.carrier V ∈ V)
+    (labels : ∀ {V : ZFSet.{0}}, IU1084.Ground V → ∃ L ∈ V, IU1082.RandomRaw.Labels V L) : IU1084.MeasureTables
+def IU1084.SymmetryInput : Prop :=
+∀ {V : ZFSet.{0}}, IU1084.Ground V → IU1082.Symmetry V
+def IU1084.StageOrdinals : Prop :=
+∀ {M : ZFSet.{0}} (h : IU1084.Ground M) (S : IU1082.RandomModel M) (x : InvariantsUniversality.JPCube.Cantor)
+  (hx : x ∈ IU1082.R M), (IU1084.StageOrdinals._proof_1 h S x hx).OrdinalWitnesses
+def IU1084.Preservation : Prop :=
+∀ {V : ZFSet.{0}},
+  IU1084.Ground V → ∀ (S : IU1082.RandomModel V), ∀ d ∈ IU1082.R V, ∃ U e, ∀ (x y : U.obj), U.mem x y ↔ ↑(e x) ∈ ↑(e y)
+def IU1084.FiniteInput : Prop :=
+∀ {V : ZFSet.{0}}, IU1084.Ground V → IU1082.FiniteFragment V
+def IU1084.CylinderTables : Prop :=
+∀ {M : ZFSet.{0}},
+  IU1084.Ground M →
+    ∀ (c : ℕ → IU1082.Code),
+      IU1084.Coded M c →
+        ZFSet.range IU1084.stringCode ∈ M ∧
+          ∃ e C,
+            Function.Surjective e ∧
+              (∀ (s : IU1084.String₂), (C s).denote = IU1084.cone s) ∧
+                ∃ T ∈ M,
+                  ∀ (n i : ℕ) (p : ZFSet.{0}),
+                    ((IU1082.nat n).pair (IU1082.nat i)).pair p ∈ T ↔
+                      ∃ s,
+                        p = (IU1084.stringCode s).pair (C s).raw ∧
+                          IU1084.endExtends (e i) s ∧ (IU1084.law c) (IU1084.cone s) < IU1084.budget n i
+def IU1084.UpdatedNullSections : Prop :=
+∀ {V : ZFSet.{0}},
+  IU1084.Ground V →
+    ∀ (S : IU1082.RandomModel V),
+      ∀ d ∈ IU1082.R V,
+        ∀ (c : IU1082.Code),
+          c.raw ∈ V →
+            InvariantsUniversality.JPCube.fairHaar c.denote = 0 →
+              ∃ a,
+                a.raw ∈ S.ext d ∧
+                  InvariantsUniversality.JPCube.fairHaar a.denote = 0 ∧
+                    ∀ (z : InvariantsUniversality.JPCube.Cantor), IU1084.weave d z ∈ c.denote → z ∈ a.denote
+def IU1084.OldProduct : Prop :=
+∀ {V : ZFSet.{0}},
+  IU1084.Ground V →
+    ∀ (S : IU1082.RandomModel V) (d : InvariantsUniversality.JPCube.Cantor) (hd : d ∈ IU1082.R V),
+      ∃ r ∈ IU1082.R V,
+        IUActualGroundForcing.Generic
+            (IU1084.oldGroundPoset S (IU1082.RandomModel.ground_subset S hd) (IU1084.ext_transitive S d)) (S.G r) ∧
+          IU1084.CohenOver V fun n => d n ^^ r n
+structure IU1084.LawInputs : Prop
+number of parameters: 0
+fields:
+  IU1084.LawInputs.push : ∀ {V : ZFSet.{0}},
+      IU1084.Ground V → ∀ (c : ℕ → IU1082.Code), IU1084.Coded V c → IU1084.Calibration V (IU1084.law c)
+  IU1084.LawInputs.conditional : ∀ {V : ZFSet.{0}},
+      IU1084.Ground V →
+        ∀ (S : IU1082.RandomModel V) (c : ℕ → IU1082.Code),
+          IU1084.Coded V c → ∃ D, ∀ d ∈ IU1082.R V, IU1084.Calibration (S.ext d) (D.K d)
+constructor:
+  IU1084.LawInputs.mk
+    (push :
+      ∀ {V : ZFSet.{0}},
+        IU1084.Ground V → ∀ (c : ℕ → IU1082.Code), IU1084.Coded V c → IU1084.Calibration V (IU1084.law c))
+    (conditional :
+      ∀ {V : ZFSet.{0}},
+        IU1084.Ground V →
+          ∀ (S : IU1082.RandomModel V) (c : ℕ → IU1082.Code),
+            IU1084.Coded V c → ∃ D, ∀ d ∈ IU1082.R V, IU1084.Calibration (S.ext d) (D.K d)) :
+    IU1084.LawInputs
+structure IU1084.DistributionInputs : Prop
+number of parameters: 0
+fields:
+  IU1084.DistributionInputs.pb : IU1084.pullbacks
+  IU1084.DistributionInputs.push : ∀ {V : ZFSet.{0}},
+      IU1084.Ground V → ∀ (c : ℕ → IU1082.Code), IU1084.Coded V c → IU1084.Calibration V (IU1084.law c)
+  IU1084.DistributionInputs.conditional : ∀ {V : ZFSet.{0}},
+      IU1084.Ground V →
+        ∀ (S : IU1082.RandomModel V) (c : ℕ → IU1082.Code),
+          IU1084.Coded V c → ∃ D, ∀ d ∈ IU1082.R V, IU1084.Calibration (S.ext d) (D.K d)
+constructor:
+  IU1084.DistributionInputs.mk (pb : IU1084.pullbacks)
+    (push :
+      ∀ {V : ZFSet.{0}},
+        IU1084.Ground V → ∀ (c : ℕ → IU1082.Code), IU1084.Coded V c → IU1084.Calibration V (IU1084.law c))
+    (conditional :
+      ∀ {V : ZFSet.{0}},
+        IU1084.Ground V →
+          ∀ (S : IU1082.RandomModel V) (c : ℕ → IU1082.Code),
+            IU1084.Coded V c → ∃ D, ∀ d ∈ IU1082.R V, IU1084.Calibration (S.ext d) (D.K d)) :
+    IU1084.DistributionInputs
+structure IU1084.Calibration (V : ZFSet.{0}) (μ : MeasureTheory.Measure InvariantsUniversality.JPCube.Cantor) : Prop
+number of parameters: 2
+fields:
+  IU1084.Calibration.atoms : ∀ (x : InvariantsUniversality.JPCube.Cantor), μ {x} ≠ 0 → IU1082.real x ∈ V
+  IU1084.Calibration.diffuse : ∃ a,
+      a.raw ∈ V ∧
+        a.denote = {x | μ {x} = 0} ∧
+          ∃ f g,
+            IU1084.Coded V f ∧
+              IU1084.Coded V g ∧
+                (MeasureTheory.Measure.map (IU1082.evaluate f) (μ.restrict a.denote)).AbsolutelyContinuous
+                    InvariantsUniversality.JPCube.fairHaar ∧
+                  ∃ e,
+                    e.raw ∈ V ∧
+                      μ e.denote = 0 ∧ ∀ x ∈ a.denote, x ∉ e.denote → IU1082.evaluate g (IU1082.evaluate f x) = x
+constructor:
+  IU1084.Calibration.mk {V : ZFSet.{0}} {μ : MeasureTheory.Measure InvariantsUniversality.JPCube.Cantor}
+    (atoms : ∀ (x : InvariantsUniversality.JPCube.Cantor), μ {x} ≠ 0 → IU1082.real x ∈ V)
+    (diffuse :
+      ∃ a,
+        a.raw ∈ V ∧
+          a.denote = {x | μ {x} = 0} ∧
+            ∃ f g,
+              IU1084.Coded V f ∧
+                IU1084.Coded V g ∧
+                  (MeasureTheory.Measure.map (IU1082.evaluate f) (μ.restrict a.denote)).AbsolutelyContinuous
+                      InvariantsUniversality.JPCube.fairHaar ∧
+                    ∃ e,
+                      e.raw ∈ V ∧
+                        μ e.denote = 0 ∧ ∀ x ∈ a.denote, x ∉ e.denote → IU1082.evaluate g (IU1082.evaluate f x) = x) :
+    IU1084.Calibration V μ
+structure IU1084.Disintegration (V : ZFSet.{0}) (S : IU1082.RandomModel V) (c : ℕ → IU1082.Code) : Type
+number of parameters: 3
+fields:
+  IU1084.Disintegration.K : InvariantsUniversality.JPCube.Cantor →
+      MeasureTheory.Measure InvariantsUniversality.JPCube.Cantor
+  IU1084.Disintegration.measurable : ∀ (U : Set InvariantsUniversality.JPCube.Cantor),
+      MeasurableSet U → Measurable fun y => (self.K y) U
+  IU1084.Disintegration.integral : ∀ (a b : IU1082.Code),
+      InvariantsUniversality.JPCube.fairHaar (IU1082.evaluate c ⁻¹' a.denote ∩ b.denote) =
+        ∫⁻ (y : InvariantsUniversality.JPCube.Cantor) in a.denote, (self.K y) b.denote ∂IU1084.law c
+  IU1084.Disintegration.zeroTest : ∀ (b : IU1082.Code),
+      b.raw ∈ V → ∃ a, a.raw ∈ V ∧ ∀ (y : InvariantsUniversality.JPCube.Cantor), y ∈ a.denote ↔ (self.K y) b.denote = 0
+  IU1084.Disintegration.fibre : ∀ d ∈ IU1082.R V,
+      ∀ (u : IU1082.Code),
+        u.raw ∈ S.ext d →
+          ∃ b,
+            b.raw ∈ V ∧
+              (self.K d) u.denote = (self.K d) b.denote ∧
+                ∀ (x : InvariantsUniversality.JPCube.Cantor), IU1082.evaluate c x = d → (x ∈ u.denote ↔ x ∈ b.denote)
+constructor:
+  IU1084.Disintegration.mk {V : ZFSet.{0}} {S : IU1082.RandomModel V} {c : ℕ → IU1082.Code}
+    (K : InvariantsUniversality.JPCube.Cantor → MeasureTheory.Measure InvariantsUniversality.JPCube.Cantor)
+    (measurable : ∀ (U : Set InvariantsUniversality.JPCube.Cantor), MeasurableSet U → Measurable fun y => (K y) U)
+    (integral :
+      ∀ (a b : IU1082.Code),
+        InvariantsUniversality.JPCube.fairHaar (IU1082.evaluate c ⁻¹' a.denote ∩ b.denote) =
+          ∫⁻ (y : InvariantsUniversality.JPCube.Cantor) in a.denote, (K y) b.denote ∂IU1084.law c)
+    (zeroTest :
+      ∀ (b : IU1082.Code),
+        b.raw ∈ V → ∃ a, a.raw ∈ V ∧ ∀ (y : InvariantsUniversality.JPCube.Cantor), y ∈ a.denote ↔ (K y) b.denote = 0)
+    (fibre :
+      ∀ d ∈ IU1082.R V,
+        ∀ (u : IU1082.Code),
+          u.raw ∈ S.ext d →
+            ∃ b,
+              b.raw ∈ V ∧
+                (K d) u.denote = (K d) b.denote ∧
+                  ∀ (x : InvariantsUniversality.JPCube.Cantor),
+                    IU1082.evaluate c x = d → (x ∈ u.denote ↔ x ∈ b.denote)) :
+    IU1084.Disintegration V S c
+def IU1084.Laws.Conditional.draw : IU1084.Laws.Cuts →
+  (ℕ → IU1082.Code) →
+    InvariantsUniversality.JPCube.Cantor →
+      InvariantsUniversality.JPCube.Cantor → InvariantsUniversality.JPCube.Cantor :=
+fun C a y z => IU1082.evaluate C.D fun i => decide (∀ (j : ℕ), y ∈ (a (Nat.pair i j)).denote → z ∈ (C.B j).denote)
+def IU1084.Laws.Conditional.kernel : (ℕ → IU1082.Code) →
+  IU1084.Laws.Cuts →
+    (ℕ → IU1082.Code) →
+      InvariantsUniversality.JPCube.Cantor → MeasureTheory.Measure InvariantsUniversality.JPCube.Cantor :=
+fun c C a y =>
+  (MeasureTheory.Measure.map (IU1084.Laws.Conditional.draw C a y) InvariantsUniversality.JPCube.fairHaar).restrict
+    (IU1084.Laws.Conditional.fibre c y)
+IU1084.Laws.law_push : IU1084.MeasureTables →
+  IU1084.SymmetryInput →
+    ∀ {M : ZFSet.{0}}, IU1084.Ground M → ∀ (c : ℕ → IU1082.Code), IU1084.Coded M c → IU1084.Calibration M (IU1084.law c)
+@IU1084.Laws.Conditional.version : ∀ {V : ZFSet.{0}} {c : ℕ → IU1082.Code} {C : IU1084.Laws.Cuts},
+  IU1084.Ground V →
+    ∀ (S : IU1082.RandomModel V),
+      IU1082.Symmetry V →
+        IU1084.MeasureTables →
+          C.Internal V →
+            (∀ (i : ℕ), 0 < C.value i ∧ C.value i < 1) →
+              IU1084.Coded V c →
+                ∃ a,
+                  IU1084.Coded V a ∧
+                    ∀ᵐ (y : InvariantsUniversality.JPCube.Cantor) ∂IU1084.law c, IU1084.Laws.Conditional.Version c C a y
+IU1084.Laws.Conditional.integral : ∀ (c : ℕ → IU1082.Code) (C : IU1084.Laws.Cuts) (a : ℕ → IU1082.Code),
+  (∀ᵐ (y : InvariantsUniversality.JPCube.Cantor) ∂IU1084.law c, IU1084.Laws.Conditional.Version c C a y) →
+    ∀ (b u : IU1082.Code),
+      InvariantsUniversality.JPCube.fairHaar (IU1082.evaluate c ⁻¹' b.denote ∩ u.denote) =
+        ∫⁻ (y : InvariantsUniversality.JPCube.Cantor) in b.denote,
+          (IU1084.Laws.Conditional.kernel c C a y) u.denote ∂IU1084.law c
+@IU1084.Laws.Conditional.zeroTest : ∀ {V : ZFSet.{0}},
+  IU1084.Ground V →
+    ∀ (S : IU1082.RandomModel V),
+      IU1082.Symmetry V →
+        ∀ {C : IU1084.Laws.Cuts} {a c : ℕ → IU1082.Code},
+          IU1084.MeasureTables →
+            C.Internal V →
+              (∀ (i : ℕ), 0 < C.value i ∧ C.value i < 1) →
+                IU1084.Coded V a →
+                  IU1084.Coded V c →
+                    ∀ (u : IU1082.Code),
+                      u.raw ∈ V →
+                        ∃ b,
+                          b.raw ∈ V ∧
+                            ∀ (y : InvariantsUniversality.JPCube.Cantor),
+                              y ∈ b.denote ↔ (IU1084.Laws.Conditional.kernel c C a y) u.denote = 0
+@IU1084.Laws.ProofTable.fibre : ∀ {V : ZFSet.{0}} {c : ℕ → IU1082.Code} {d : InvariantsUniversality.JPCube.Cantor},
+  IU1084.MeasureTables →
+    IU1084.Ground V →
+      ∀ (S : IU1082.RandomModel V),
+        IU1082.PullbackClosure V →
+          d ∈ IU1082.R V →
+            IU1084.Coded V c →
+              IU1084.Ground (S.ext d) →
+                ∀ (C : IU1084.Laws.Cuts) (a : ℕ → IU1082.Code) (u : IU1082.Code),
+                  u.raw ∈ S.ext d →
+                    ∃ b,
+                      b.raw ∈ V ∧
+                        (IU1084.Laws.Conditional.kernel c C a d) u.denote =
+                            (IU1084.Laws.Conditional.kernel c C a d) b.denote ∧
+                          ∀ (x : InvariantsUniversality.JPCube.Cantor),
+                            IU1082.evaluate c x = d → (x ∈ u.denote ↔ x ∈ b.denote)
+@IU1084.Laws.Conditional.calibration : ∀ {V : ZFSet.{0}} {c a : ℕ → IU1082.Code} {C : IU1084.Laws.Cuts}
+  {y : InvariantsUniversality.JPCube.Cantor},
+  IU1084.MeasureTables →
+    IU1084.SymmetryInput →
+      IU1084.Preservation →
+        IU1084.Ground V →
+          ∀ (S : IU1082.RandomModel V),
+            C.Internal V →
+              IU1084.Coded V c →
+                IU1084.Coded V a →
+                  y ∈ IU1082.R V → IU1084.Calibration (S.ext y) (IU1084.Laws.Conditional.kernel c C a y)
+def IU1084.Laws.Conditional.Accurate : IU1084.Laws.Cuts →
+  (ℕ → IU1082.Code) →
+    (InvariantsUniversality.JPCube.Cantor → MeasureTheory.Measure InvariantsUniversality.JPCube.Cantor) →
+      InvariantsUniversality.JPCube.Cantor → Prop :=
+fun C a K y => (K y) Set.univ = 1 ∧ ∀ (i j : ℕ), y ∈ (a (Nat.pair i j)).denote ↔ (K y).real (C.B i).denote < C.value j
+def IU1084.Laws.AtomicReadout : ZFSet.{0} → MeasureTheory.Measure InvariantsUniversality.JPCube.Cantor → Prop :=
+fun V μ =>
+  ∃ q,
+    (IU1082.graph fun i => IU1082.real (q i)) ∈ V ∧
+      ∃ D,
+        IU1084.Coded V D ∧
+          ∃ r,
+            r.raw ∈ V ∧
+              ∀ (x : InvariantsUniversality.JPCube.Cantor),
+                μ {x} ≠ 0 ↔ ∃ i, q i ∈ r.denote ∧ IU1082.evaluate D (q i) = x
+structure IU1084.Laws.Generated (V : ZFSet.{0}) (y : InvariantsUniversality.JPCube.Cantor) (B : ZFSet.{0}) : Prop
+number of parameters: 3
+fields:
+  IU1084.Laws.Generated.ground : IU1084.Ground B
+  IU1084.Laws.Generated.base : V ⊆ B
+  IU1084.Laws.Generated.parameter : IU1082.real y ∈ B
+  IU1084.Laws.Generated.least : ∀ {N : ZFSet.{0}}, IU1084.Ground N → V ⊆ N → IU1082.real y ∈ N → B ⊆ N
+constructor:
+  IU1084.Laws.Generated.mk {V : ZFSet.{0}} {y : InvariantsUniversality.JPCube.Cantor} {B : ZFSet.{0}}
+    (ground : IU1084.Ground B) (base : V ⊆ B) (parameter : IU1082.real y ∈ B)
+    (least : ∀ {N : ZFSet.{0}}, IU1084.Ground N → V ⊆ N → IU1082.real y ∈ N → B ⊆ N) : IU1084.Laws.Generated V y B
+@IU1084.Laws.Conditional.truth : ∀ {V : ZFSet.{0}},
+  IU1084.Ground V →
+    ∀ (S : IU1082.RandomModel V),
+      IU1082.Symmetry V →
+        IU1084.MeasureTables →
+          ∀ {c a : ℕ → IU1082.Code} {C : IU1084.Laws.Cuts},
+            C.Internal V →
+              (∀ (i : ℕ), 0 < C.value i ∧ C.value i < 1) →
+                IU1084.Coded V a →
+                  IU1084.Coded V c →
+                    (∀ᵐ (y : InvariantsUniversality.JPCube.Cantor) ∂IU1084.law c,
+                        IU1084.Laws.Conditional.Version c C a y) →
+                      ∃ e,
+                        e.raw ∈ V ∧
+                          (IU1084.law c) e.denote = 0 ∧
+                            ∀ (y : InvariantsUniversality.JPCube.Cantor),
+                              y ∉ e.denote ↔
+                                IU1084.Laws.Conditional.Accurate C a (IU1084.Laws.Conditional.kernel c C a) y
+@IU1084.Laws.disintegration_with_truth : ∀ {V : ZFSet.{0}},
+  IU1084.MeasureTables →
+    IU1084.SymmetryInput →
+      IU1084.Preservation →
+        IU1084.Ground V →
+          ∀ (S : IU1082.RandomModel V) (c : ℕ → IU1082.Code),
+            IU1084.Coded V c →
+              ∃ D,
+                (∀ d ∈ IU1082.R V, IU1084.Calibration (S.ext d) (D.K d)) ∧
+                  IU1084.Laws.AtomicReadout V (IU1084.law c) ∧
+                    (∀ d ∈ IU1082.R V, IU1084.Laws.AtomicReadout (S.ext d) (D.K d)) ∧
+                      ∃ C,
+                        C.Internal V ∧
+                          (∀ (i : ℕ), 0 < C.value i ∧ C.value i < 1) ∧
+                            ∃ a,
+                              IU1084.Coded V a ∧
+                                D.K = IU1084.Laws.Conditional.kernel c C a ∧
+                                  ∃ e,
+                                    e.raw ∈ V ∧
+                                      (IU1084.law c) e.denote = 0 ∧
+                                        (∀ (y : InvariantsUniversality.JPCube.Cantor),
+                                            y ∉ e.denote ↔ IU1084.Laws.Conditional.Accurate C a D.K y) ∧
+                                          ∀ x ∈ IU1082.R V,
+                                            IU1084.Laws.Conditional.Accurate C a D.K (IU1082.evaluate c x)
+@IU1084.Laws.disintegration : ∀ {V : ZFSet.{0}},
+  IU1084.MeasureTables →
+    IU1084.SymmetryInput →
+      IU1084.Preservation →
+        IU1084.Ground V →
+          ∀ (S : IU1082.RandomModel V) (c : ℕ → IU1082.Code),
+            IU1084.Coded V c → ∃ D, ∀ d ∈ IU1082.R V, IU1084.Calibration (S.ext d) (D.K d)
+@IU1084.Laws.in_one : ∀ {V W : ZFSet.{0}} {y : InvariantsUniversality.JPCube.Cantor} (m : IU1084.MeasureTables)
+  (s : IU1084.SymmetryInput),
+  IU1084.StageOrdinals →
+    ∀ (h : IU1084.Ground V),
+      IU1084.One (IU1084.measureTables m fun {V} => s) h W →
+        IU1082.real y ∈ W →
+          ∃ B,
+            ∃ (G : IU1084.Laws.Generated V y B),
+              B ⊆ W ∧
+                (B = V ↔ IU1082.real y ∈ V) ∧
+                  (B ≠ V →
+                      ∃ d ∈ IU1082.R V,
+                        B = (h.stage (IU1084.measureTables m fun {V} => s)).ext d ∧
+                          IU1084.Reads V y d ∧ IU1084.Reads V d y) ∧
+                    (W ≠ B → ∃ z ∈ IU1082.R B, W = (G.ground.stage (IU1084.measureTables m fun {V} => s)).ext z)
+@IU1084.Laws.readout_factorization : ∀ {V : ZFSet.{0}} {x : InvariantsUniversality.JPCube.Cantor},
+  IU1084.MeasureTables →
+    IU1084.SymmetryInput →
+      IU1084.StageOrdinals →
+        IU1084.Ground V →
+          ∀ (S : IU1082.RandomModel V),
+            x ∈ IU1082.R V →
+              ∀ {c : ℕ → IU1082.Code},
+                IU1084.Coded V c →
+                  have y := IU1082.evaluate c x;
+                  ∃ B,
+                    IU1084.Laws.Generated V y B ∧
+                      B ⊆ S.ext x ∧
+                        (B = V ↔ IU1082.real y ∈ V) ∧
+                          (S.ext x = B ↔ IU1082.real x ∈ B) ∧
+                            (B ≠ V → ∃ d ∈ IU1082.R V, B = S.ext d ∧ IU1084.Reads V y d ∧ IU1084.Reads V d y) ∧
+                              (S.ext x ≠ B → ∀ (T : IU1082.RandomModel B), ∃ z ∈ IU1082.R B, S.ext x = T.ext z)
+IU1084.Laws.lawInputs : IU1084.MeasureTables → IU1084.SymmetryInput → IU1084.Preservation → IU1084.LawInputs
+IU1084.Laws.distributionInputs : IU1084.MeasureTables →
+  IU1084.SymmetryInput → IU1084.StageOrdinals → IU1084.DistributionInputs
+IU1084.reverse_inclusion_over_one_random_ground_scoped : ∀ (m : IU1084.MeasureTables) (ord : IU1084.StageOrdinals)
+  (sym : IU1084.SymmetryInput),
+  IU1084.FiniteInput →
+    IU1084.LawInputs →
+      IU1084.CylinderTables →
+        IU1084.UpdatedNullSections →
+          IU1084.OldProduct →
+            ∀ {M A B : ZFSet.{0}} (hM : IU1084.Ground M) (hA : IU1084.One (IU1084.measureTables m fun {V} => sym) hM A)
+              (hB : IU1084.One (IU1084.measureTables m fun {V} => sym) hM B),
+              have t := IU1084.measureTables m fun {V} => sym;
+              have pr := fun {V} => IU1084.preservation fun {M} => ord;
+              have S := (IU1084.One.ground hA fun {V} => pr).stage t;
+              have T := (IU1084.One.ground hB fun {V} => pr).stage t;
+              have W := ∃ f, IU1082.Weak S T f;
+              have D := ∃ f, Measurable f ∧ ∀ (x y : ↑(IU1082.R A)), S.E ↑x ↑y ↔ T.E ↑(f x) ↑(f y);
+              (W ↔ D) ∧ (D ↔ B ⊆ A)
+lawInputs m (fun {V} => s) fun {V} => preservation fun {M} => ord : LawInputs
+distributionInputs m (fun {V} => s) fun {M} => ord : DistributionInputs
+factor_below
+  (distributionInputs m (fun {V} => s) fun {M} =>
+    ord) : Ground V →
+  ∀ (S : IU1082.RandomModel V),
+    x ∈ IU1082.R V → IU1082.real y ∈ S.ext x → IU1082.real y ∉ V → ∃ d ∈ IU1082.R V, Reads V y d ∧ Reads V d y
+factor_above (distributionInputs m (fun {V} => s) fun {M} => ord) fun {V} =>
+  preservation fun {M} =>
+    ord : Ground V →
+  ∀ (S : IU1082.RandomModel V),
+    x ∈ IU1082.R V →
+      y ∈ IU1082.R V →
+        IU1082.real y ∈ S.ext x →
+          IU1082.real x ∉ S.ext y → ∃ d ∈ IU1082.R (S.ext y), Reads (S.ext y) x d ∧ Reads (S.ext y) d x
+intermediate (distributionInputs m (fun {V} => s) fun {M} => ord) fun {V} =>
+  preservation fun {M} =>
+    ord : ∀ (a : IU1084.One (measureTables m fun {V} => s) hV B),
+  IU1084.One (measureTables m fun {V} => s) hV W →
+    B ⊆ W → IU1084.One (measureTables m fun {V} => s) (One.ground a fun {V} => preservation fun {M} => ord) W
+One.factor (distributionInputs m (fun {V} => s) fun {M} => ord)
+  hV : IU1084.One (measureTables m fun {V} => s) hV W →
+  IU1082.real y ∈ W → IU1082.real y ∉ V → ∃ d ∈ IU1082.R V, Reads V y d ∧ Reads V d y
+reverse_inclusion_over_one_random_ground_scoped m (fun {M} => ord) (fun {V} => s) (fun {V} => fin)
+  (lawInputs m (fun {V} => s) fun {V} =>
+    preservation fun {M} =>
+      ord) : CylinderTables →
+  UpdatedNullSections →
+    OldProduct →
+      ∀ {M A B : ZFSet.{0}} (hM : Ground M) (hA : IU1084.One (measureTables m fun {V} => s) hM A)
+        (hB : IU1084.One (measureTables m fun {V} => s) hM B),
+        have t := measureTables m fun {V} => s;
+        have pr := fun {V} => preservation fun {M} => ord;
+        have S := (One.ground hA fun {V} => pr).stage t;
+        have T := (One.ground hB fun {V} => pr).stage t;
+        have W := ∃ f, IU1082.Weak S T f;
+        have D := ∃ f, Measurable f ∧ ∀ (x y : ↑(IU1082.R A)), S.E ↑x ↑y ↔ T.E ↑(f x) ↑(f y);
+        (W ↔ D) ∧ (D ↔ B ⊆ A)
+'IU1084.factor_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.factor_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.One.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.reverse_inclusion_over_one_random_ground_scoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.sample_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.sample_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.cylinder_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.generate_cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.cylinder_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.sampler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.quant_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.quant_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.sample_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.atom_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.changeLaw_quant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.changeLaw_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.changeLaw_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Syntax.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Syntax.negs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Syntax.joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Syntax.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Syntax.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Syntax.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Syntax.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Syntax.compose_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.atom_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.match_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.diffuse_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.coded_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.head_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.head_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.tail_correct' depends on axioms: [propext, Quot.sound]
+'IU1084.Laws.Compare.mix_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.half_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.mix_coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.unpair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.label_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.swap_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Compare.law_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.reverseNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.alt_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.dig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.LexCuts.below_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.LexCuts.read_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.LexCuts.addr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.LexCuts.local_test' does not depend on any axioms
+'IU1084.Laws.LexCuts.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.LexCuts.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.LexCuts.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.LexCuts.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.LexCuts.exists_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.law_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.positive_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Represents.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.pref_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.cell_pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.ground_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.test_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.cmp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.version' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.measurable_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.draw_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.law_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.fibre_ms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.kernel_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.measurable_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.fibre_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.outside_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.outside_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.restrict_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.read_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.coded_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.fibre_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.assignments_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.decisions_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.book_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.registered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.reverse_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cover.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.mono' depends on axioms: [propext, Quot.sound]
+'IU1084.Laws.ProofTable.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.neg_not_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.join_not_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.join_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.Context.term_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.Context.term_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.Context.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.trans_right' depends on axioms: [propext, Quot.sound]
+'IU1084.Laws.ProofTable.Context.join_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.Context.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.ProofTable.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.box_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.box_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.clopen_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.exhaustion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.union_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.recL' depends on axioms: [propext, Quot.sound]
+'IU1084.Laws.Heights.recR' depends on axioms: [propext, Quot.sound]
+'IU1084.Laws.Heights.recPair' depends on axioms: [propext, Quot.sound]
+'IU1084.Laws.Heights.recEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.recSuc' depends on axioms: [propext, Quot.sound]
+'IU1084.Laws.Heights.Bank.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.excess_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.excess_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.lack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.slice_ms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.initial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.neg_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.join_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Bank.bit_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Programs.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Programs.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Programs.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.row_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.obeys_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.tape_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.as_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.extract_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.mono' depends on axioms: [propext, Quot.sound]
+'IU1084.Laws.Heights.Programs.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Programs.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.Programs.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.comparison_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.zero_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.read_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.read_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.joint_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.zeroTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Heights.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.agreement_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Conditional.truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Cuts.atom_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.AtomicReadout.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.conditional_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.disintegration_with_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.disintegration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.lawInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.distributionInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Generated.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Generated.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.Generated.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.in_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1084.Laws.readout_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+966cafe15dcd11c90e621ba37f624d5b2c9797bcc3bc693e8c2b23c0cf799a51  entryobj/IU1084Law.olean
+exit 0
