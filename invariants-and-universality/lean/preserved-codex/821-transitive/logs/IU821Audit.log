@@ -1,0 +1,430 @@
+∀ (M : Z), ZFModel M → AD M → ∀ R ∈ M, Typed M R → Total M R → LocalSelection M R : Prop
+structure IU821Internal.ZFModel (M : Z) : Prop
+number of parameters: 1
+fields:
+  IU821Internal.ZFModel.down : ∀ {a b : Z}, b ∈ M → a ∈ b → a ∈ M
+  IU821Internal.ZFModel.base : IUActualGroundForcing.BaseFragment M
+  IU821Internal.ZFModel.infinity : numbers ∈ M
+  IU821Internal.ZFModel.separation : ∀ a ∈ M,
+      ∀ (v : List Z),
+        (∀ x ∈ v, x ∈ M) →
+          ∀ (φ : IUActualGroundForcing.Membership.Formula),
+            φ.Scoped (v.length + 1) = true →
+              ∃ b ∈ M, ∀ x ∈ M, x ∈ b ↔ x ∈ a ∧ IUActualGroundForcing.Membership.Formula.Realize M (x :: v) φ
+  IU821Internal.ZFModel.replacement : ∀ a ∈ M,
+      ∀ (v : List Z),
+        (∀ x ∈ v, x ∈ M) →
+          ∀ (φ : IUActualGroundForcing.Membership.Formula),
+            φ.Scoped (v.length + 2) = true →
+              (∀ x ∈ a, ∃! y, y ∈ M ∧ IUActualGroundForcing.Membership.Formula.Realize M (y :: x :: v) φ) →
+                ∃ b ∈ M, ∀ y ∈ M, y ∈ b ↔ ∃ x ∈ a, IUActualGroundForcing.Membership.Formula.Realize M (y :: x :: v) φ
+constructor:
+  IU821Internal.ZFModel.mk {M : Z} (down : ∀ {a b : Z}, b ∈ M → a ∈ b → a ∈ M)
+    (base : IUActualGroundForcing.BaseFragment M) (infinity : numbers ∈ M)
+    (separation :
+      ∀ a ∈ M,
+        ∀ (v : List Z),
+          (∀ x ∈ v, x ∈ M) →
+            ∀ (φ : IUActualGroundForcing.Membership.Formula),
+              φ.Scoped (v.length + 1) = true →
+                ∃ b ∈ M, ∀ x ∈ M, x ∈ b ↔ x ∈ a ∧ IUActualGroundForcing.Membership.Formula.Realize M (x :: v) φ)
+    (replacement :
+      ∀ a ∈ M,
+        ∀ (v : List Z),
+          (∀ x ∈ v, x ∈ M) →
+            ∀ (φ : IUActualGroundForcing.Membership.Formula),
+              φ.Scoped (v.length + 2) = true →
+                (∀ x ∈ a, ∃! y, y ∈ M ∧ IUActualGroundForcing.Membership.Formula.Realize M (y :: x :: v) φ) →
+                  ∃ b ∈ M,
+                    ∀ y ∈ M, y ∈ b ↔ ∃ x ∈ a, IUActualGroundForcing.Membership.Formula.Realize M (y :: x :: v) φ) :
+    ZFModel M
+def IU821Internal.AD : Z → Prop :=
+fun M =>
+  ∀ W ∈ M,
+    (∀ x ∈ W, ∃ p, x = playCode p) →
+      ∃ i s, strategyCode s ∈ M ∧ ∀ (p : ℕ → ℕ), playIn M p → follows s i p → (playCode p ∈ W ↔ i = false)
+def IU821Internal.Typed : Z → Z → Prop :=
+fun M R => ∀ p ∈ R, ∃ x y, realIn M x ∧ realIn M y ∧ p = (IU1082.real x).pair (IU1082.real y)
+def IU821Internal.Total : Z → Z → Prop :=
+fun M R => ∀ (x : InvariantsUniversality.JPCube.Cantor), realIn M x → ∃ y, realIn M y ∧ holds R x y
+def IU821Internal.codedSelector : Z →
+  (InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape) → Prop :=
+fun M f =>
+  Measurable f ∧
+    (∀ (x : InvariantsUniversality.JPCube.Cantor), realIn M x → realIn M (f x)) ∧
+      selectorGraph M f ∈ M ∧ ∃ U, openSequence M U ∧ bitWitness U f
+def IU821Internal.LocalSelection : Z → Z → Prop :=
+fun M R =>
+  (∃ f,
+      codedSelector M f ∧
+        ∃ E,
+          openSequence M E ∧
+            (∀ (n : ℕ), InvariantsUniversality.JPCube.fairHaar (E n) ≤ 2⁻¹ ^ n) ∧
+              ∀ (x : InvariantsUniversality.JPCube.Cantor), realIn M x → x ∉ ⋂ n, E n → holds R x (f x)) ∧
+    ∃ g,
+      codedSelector M g ∧
+        ∃ D,
+          openSequence M D ∧
+            (∀ (n : ℕ), Dense (D n)) ∧
+              ∀ (x : InvariantsUniversality.JPCube.Cantor), realIn M x → x ∈ ⋂ n, D n → holds R x (g x)
+IU821Internal.internalBranch {M : Z} (z : ZFModel M) {X : Z} (hX : X ∈ M) (words : Words X)
+  (closed : ∀ t ∈ X, ∀ (w : List ℕ), listCode w ⊆ t → listCode w ∈ X) {p : ℕ → ℕ}
+  (hp : ∀ (n : ℕ), listCode (before p n) ∈ X) : ∃ q, playIn M q ∧ ∀ (n : ℕ), listCode (before q n) ∈ X
+IU821Internal.AD.real_choice {M : Z} (d : AD M) (z : ZFModel M) {D : Z} (hD : D ∈ M)
+  (inh : ∀ (n : ℕ), ∃ q, playIn M q ∧ (IU1082.nat n).pair (playCode q) ∈ D) :
+  ∃ f, (IU1082.graph fun n => playCode (f n)) ∈ M ∧ ∀ (n : ℕ), playIn M (f n) ∧ (IU1082.nat n).pair (playCode (f n)) ∈ D
+IU821Internal.internal_generic {M : Z} (z : ZFModel M) {D : ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (hd : openSequence M D) (dens : ∀ (n : ℕ), Dense (D n)) (u : InvariantsUniversality.Chapter8.RawBudgetGame.Word) :
+  ∃ y, realIn M y ∧ y ∈ InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder u ∧ ∀ (n : ℕ), y ∈ D n
+IU821Internal.internal_avoids_small_union {M : Z} (z : ZFModel M)
+  {U : ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (hU : openSequence M U)
+  (small : InvariantsUniversality.JPCube.fairHaar (⋃ n, U n) < 1) : ∃ y, realIn M y ∧ ∀ (n : ℕ), y ∉ U n
+IU821Internal.positive_internal_plot {s : InvariantsUniversality.Chapter8.LocalSelection.SelectionMeasureI}
+  {ε : ℕ → ENNReal} {M : Z} (z : ZFModel M) (pos : ∀ (n : ℕ), 0 < ε n) (avoid : FiniteAvoidance s ε)
+  (resident : ∀ (k : ℕ), tableTree s ε (2⁻¹ ^ k) ∈ M) :
+  ∃ p, playIn M p ∧ IsCompact (plot s ε p) ∧ InvariantsUniversality.JPCube.fairHaar (plot s ε p) ≠ 0
+IU821Internal.level_iff (s : InvariantsUniversality.Chapter8.LocalSelection.SelectionMeasureI) (b : ℕ → ℕ) (k : ℕ)
+  (w : List ℕ) : atLevel s b k w ↔ listCode w ∈ tableTree s (scale b) (2⁻¹ ^ k)
+IU821Internal.coded_of_bits {M : Z}
+  {f : InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (z : ZFModel M) {U : ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (u : openSequence M U)
+  (h : bitWitness U f) : codedSelector M f
+IU821Internal.restrict_coded {M : Z} (z : ZFModel M) {U D : ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (u : openSequence M U) (d : openSequence M D) : codedSelector M (restrictBits U D)
+IU821Internal.paste_coded {M : Z} (z : ZFModel M) {U E : ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (u : openSequence M U) (e : openSequence M E) : codedSelector M (pasteBits U E)
+'IU821Internal.Z' does not depend on any axioms
+'IU821Internal.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ZFModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.nat_mem_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ZFModel.nat_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ZFModel.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ZFModel.emptyOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ZFModel.ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ipow' depends on axioms: [propext, Quot.sound]
+'IU821Internal.mem_ipow' depends on axioms: [propext, Quot.sound]
+'IU821Internal.ZFModel.ipow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.realIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.playCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.playIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.listCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.strategyCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.before' does not depend on any axioms
+'IU821Internal.follows' does not depend on any axioms
+'IU821Internal.AD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Typed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.playCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.real_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.subset_is_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.mem_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Elem' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context' does not depend on any axioms
+'IU821Internal.Context.more' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.root' does not depend on any axioms
+'IU821Internal.Context.Reads' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.Expresses' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.read' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.here' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.param' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.Reads.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Context.Reads.opair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Context.Reads.mem' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.Reads.eq' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.Expresses.congr' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.Expresses.neg' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.Expresses.conj' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.Expresses.disj' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.Expresses.imp' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.Expresses.iff' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.existsIn' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Context.allIn' depends on axioms: [propext, Quot.sound]
+'IU821Internal.ZFModel.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ZFModel.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Context.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Context.bex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Context.Reads.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.FunctionOn' depends on axioms: [propext, Quot.sound]
+'IU821Internal.expressesFunctionOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.graphs' depends on axioms: [propext, Quot.sound]
+'IU821Internal.ZFModel.graphs_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.plays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ZFModel.plays_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.playCode_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.mem_plays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.AD.forFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ZFModel.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.System' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Label' depends on axioms: [propext, Quot.sound]
+'IU821Internal.Ranked' depends on axioms: [propext, Quot.sound]
+'IU821Internal.systemFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.labelFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.rankedFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Label.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Label.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Label.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Below' depends on axioms: [propext, Quot.sound]
+'IU821Internal.ZFModel.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.mem_below' depends on axioms: [propext, Quot.sound]
+'IU821Internal.collectLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.TransOn' depends on axioms: [propext, Quot.sound]
+'IU821Internal.rankStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.InternalWF' depends on axioms: [propext, Quot.sound]
+'IU821Internal.allRanked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.internalRanking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.externalDescentImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.extRel' depends on axioms: [propext, Quot.sound]
+'IU821Internal.extRel_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.mem_extRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.transExtRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.digit_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.before_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.before_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.badNodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.LeastAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.WinDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.agreeFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.leastFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.winFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.digitSet_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.nat_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.digit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.initial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.long_of_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.extend_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.best_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.best_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.win_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.internalBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.traceCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.trace_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.trace_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.listCode_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.suc' depends on axioms: [propext, Quot.sound]
+'IU821Internal.suc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.nat_suc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.succFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.in_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.iteration_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.iterationFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.plus_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.times_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.plus_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.times_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.move' does not depend on any axioms
+'IU821Internal.run' does not depend on any axioms
+'IU821Internal.run_eq' depends on axioms: [Quot.sound]
+'IU821Internal.run_follows' depends on axioms: [propext, Quot.sound]
+'IU821Internal.run_against' depends on axioms: [propext, Quot.sound]
+'IU821Internal.list_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.strategy_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.DomainAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.domain_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Respond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Against' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.respond_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.AddEntry' depends on axioms: [propext, Quot.sound]
+'IU821Internal.addEntry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.before_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.advance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.RunDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.runDigit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.respondFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.advanceFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.runDigitFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.run_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.OddPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.oddPart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.oddFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.challenge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.challenge_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.answers' does not depend on any axioms
+'IU821Internal.choice_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.AD.real_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.firstTape' depends on axioms: [propext, Quot.sound]
+'IU821Internal.secondTape' depends on axioms: [propext, Quot.sound]
+'IU821Internal.padBans' depends on axioms: [propext, Quot.sound]
+'IU821Internal.pad_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.pad_reads' depends on axioms: [propext, Quot.sound]
+'IU821Internal.finite_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.FiniteAvoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.positive_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.reader_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Lookup' does not depend on any axioms
+'IU821Internal.Lookup.read' does not depend on any axioms
+'IU821Internal.compact_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.blank_tail_compact_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.unpack' does not depend on any axioms
+'IU821Internal.pack' does not depend on any axioms
+'IU821Internal.readList' does not depend on any axioms
+'IU821Internal.storeList' does not depend on any axioms
+'IU821Internal.read_store' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.readWord' does not depend on any axioms
+'IU821Internal.storeWord' does not depend on any axioms
+'IU821Internal.word_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.readBan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.storeBan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ban_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.loadNode' depends on axioms: [propext]
+'IU821Internal.saveNode' depends on axioms: [propext]
+'IU821Internal.node_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.getTable' depends on axioms: [propext]
+'IU821Internal.saveTable' depends on axioms: [propext]
+'IU821Internal.table_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.recode_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.response' depends on axioms: [propext]
+'IU821Internal.decodedBans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.readsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.approximant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.plot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.mem_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.plot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.response_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.approx_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.plot_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.approx_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.plot_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.approx_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.tableTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.tableTree_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.code_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.tableTree_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.tableTree_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.positive_internal_plot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Basis' does not depend on any axioms
+'IU821Internal.basicOpen' does not depend on any axioms
+'IU821Internal.basis_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.head_prefix' depends on axioms: [propext, Quot.sound]
+'IU821Internal.DenseCode' does not depend on any axioms
+'IU821Internal.denseCode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.cylinder_mass_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.cylinder_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.wordsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.stageOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.stage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.stage_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.BudgetCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.budgetCode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.opensCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.openSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.bitIndex' does not depend on any axioms
+'IU821Internal.bitWitness' does not depend on any axioms
+'IU821Internal.bitWitness.measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.selectorGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.codedSelector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.LocalSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.shellPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.shell_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.shell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.matches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.OpenAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.openAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.BitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.bitAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.openFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.bitFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.value_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.IsOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.output_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.graph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.coded_of_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.histories_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.histories_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.histories_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.list_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.reflect_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.banWidth' depends on axioms: [propext, Quot.sound]
+'IU821Internal.banWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.banLegal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.ban_legal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.testPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.finite_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.finite_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.padWord' does not depend on any axioms
+'IU821Internal.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.approx_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.atLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.level_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.High' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.high_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.highFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.readTape' does not depend on any axioms
+'IU821Internal.readTape_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.CheckOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.check_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.fitsFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.checkFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.fits_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.fits_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.fits_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.meets_requirements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.reflect_open_in_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.internal_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Already' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.safe_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.alreadyFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.safeFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.already_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.read_already' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.reflect_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.internal_avoids_small_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.wordCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.bitWord_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.opens_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.BinaryWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.binary_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.word_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.prefix_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.escapeOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.escape_open_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.escapeFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.Mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.rowFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.mixFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.mixed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.mixed_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.row_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.restrictBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.restrict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.restrict_coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.FirstPiece' does not depend on any axioms
+'IU821Internal.pasteBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.paste_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.paste_coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.firstPiece_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.first_unique' does not depend on any axioms
+'IU821Internal.paste_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.restrict_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.paste_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU821Internal.restrict_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
