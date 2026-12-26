@@ -1,0 +1,43 @@
+import IU1083Client
+set_option pp.fullNames true
+set_option pp.universes true
+#print IU1083.Realization
+#print IU1083.FO.finiteZFC
+#print IU1083.FO.Theory
+#print IU1083.FO.Instance
+#print IU1083.FO.Basic
+#print IU1083.FO.D
+#print IU1083.Arithmetic
+#print IU1083.Analysis
+#print IU1083.Size.Arithmetic
+#print IU1083.Calc
+#print IU1083.Computation
+#print IU1083.Codes
+#print IU1083.Bracket.Regular
+#print IU1083.Bracket.Cert
+#print IU1083.Price.mass
+#print IU1083.Price.carrier
+#print IU1083.Price.relation
+#print IU1083.Price.table
+#print IU1082.RandomRaw.Restrict
+#print IU1082.RandomRaw.MatrixChoice
+#print IU1082.Counted.Coding
+#print IU1082.Symmetry
+#print IU1082.PullbackClosure
+#print IU1082.TraceFragment
+#print IU1082.FiniteFragment
+#print IU1082.Counted.Recursion
+#print IUActualGroundForcing.Membership.Formula
+#print IUActualGroundForcing.Membership.Formula.Scoped
+#print IUActualGroundForcing.Membership.Formula.Realize
+#print IUActualGroundForcing.ModelsGround
+#check IUActualGroundForcing.ground_table
+#check IU1082.CTM.random
+#check IU1083.Data.ctm
+#print IU1083.Printed
+#check IU1083.printed_model_dependence_10_8_3
+#check IU1083.FO.full
+#check IU1083.FO.survive
+#check IU1083.FO.finite_iff
+#check IU1083.family
+#print axioms IU1083.printed_model_dependence_10_8_3
