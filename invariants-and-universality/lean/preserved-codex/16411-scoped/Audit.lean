@@ -1,0 +1,54 @@
+import BeyondMetrizableHostsExact
+
+open InvariantsUniversality.OmittedGroup
+open InvariantsUniversality.OmittedGroup.Metric
+
+#print IU.FixedGroupHosts.WeightAtMost
+#print IU.FixedGroupHosts.WeightExactly
+#print GroupShape
+#check one_central_element_killed_by_separated_receivers
+#print IsSIN
+#print MetricDetector
+#print ResiduallyMetrizable
+#print CommonDiscreteGuest
+#print UniversalMetrizableSINGroupAt
+#print UniversalSINGroupAt
+#print HasUniversalMetrizableSIN
+#print HasUniversalSIN
+#print HasNonmetrizableUniversalSIN
+#print GCH
+#check central_involution_nonseparation
+#check IsSIN.refine
+#check IsSIN.residuallyMetrizable
+#check UniversalMetrizableSINGroupAt.power
+#check HasUniversalMetrizableSIN.toSIN
+#check continuum_aleph_omega_one_SIN_guest
+#check continuum_aleph_omega_one_no_universal_SIN
+#check gch_universal_SIN_of_metrizable
+#check beyond_metrizable_hosts
+
+#print axioms one_central_element_killed_by_separated_receivers
+#print axioms dense_set_of_small_basis
+#print axioms metrizable_card_of_small_basis
+#print axioms discrete_weight_is_cardinal
+#print axioms InvariantsUniversality.OmittedGroup.Metric.metrizable_weight_of_surjective
+#print axioms InvariantsUniversality.OmittedGroup.Metric.range_card_le_of_continuous
+#print axioms InvariantsUniversality.OmittedGroup.Metric.ResiduallyMetrizable.small_family
+#print axioms InvariantsUniversality.OmittedGroup.Metric.isSIN_discrete
+#print axioms InvariantsUniversality.OmittedGroup.Metric.IsSIN.refine
+#print axioms InvariantsUniversality.OmittedGroup.Metric.ResiduallyMetrizable.small_groups
+#print axioms InvariantsUniversality.OmittedGroup.Metric.central_involution_nonseparation
+#print axioms InvariantsUniversality.OmittedGroup.Metric.weightAtMost_of_isInducing
+#print axioms InvariantsUniversality.OmittedGroup.Metric.weightAtMost_power
+#print axioms InvariantsUniversality.OmittedGroup.Metric.IsSIN.pi
+#print axioms InvariantsUniversality.OmittedGroup.Metric.IsSIN.power
+#print axioms InvariantsUniversality.OmittedGroup.Metric.power_not_metrizable
+#print axioms InvariantsUniversality.OmittedGroup.Metric.IsSIN.residuallyMetrizable
+#print axioms InvariantsUniversality.OmittedGroup.Metric.UniversalMetrizableSINGroupAt.coordinate
+#print axioms InvariantsUniversality.OmittedGroup.Metric.UniversalMetrizableSINGroupAt.power
+#print axioms InvariantsUniversality.OmittedGroup.Metric.HasUniversalMetrizableSIN.toSIN
+#print axioms InvariantsUniversality.OmittedGroup.Metric.aleph_omega_one_profile
+#print axioms InvariantsUniversality.OmittedGroup.Metric.continuum_aleph_omega_one_SIN_guest
+#print axioms InvariantsUniversality.OmittedGroup.Metric.continuum_aleph_omega_one_no_universal_SIN
+#print axioms InvariantsUniversality.OmittedGroup.Metric.gch_universal_SIN_of_metrizable
+#print axioms InvariantsUniversality.OmittedGroup.Metric.beyond_metrizable_hosts

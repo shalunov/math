@@ -1,0 +1,83 @@
+import FixedAndMovingOutputs
+import ExtensionCases
+
+/- Imported-object audit. Keep the statements and the dependency reports
+independent of the proof files. -/
+
+open InvariantsUniversality
+
+#print FixedMoving.Sierpinski
+#print FixedMoving.CommonSierpinski
+#print FixedMoving.ModelUniversal
+#print Boundary.RegressiveOperations.Universal
+set_option pp.funBinderTypes true in
+#print Boundary.RegressiveOperations.Embeds
+#print FixedMoving.RadiusObstruction
+#print Chapter18.EndTableUniversal
+#print Chapter1.printedBoundingNumber
+#print Chapter1.printedUnboundedFamily
+#print Chapter1.printedEventuallyDominated
+#print FixedMoving.Komega
+#print FixedMoving.OmegaRows
+#print FixedMoving.OmegaCols
+#print FixedMoving.RectangleSize
+#print FixedMoving.ExactList
+#print FixedMoving.ListCovers
+#print MissingColors.ExactDecoderNumber
+#print FixedMoving.SmallPowerBound
+#check MissingColors.missing_colors_gt
+#check UnequalAxes.unequal_axes_marked
+#check Chapter18.printed_endTable_decoder_iff_small
+#check OmittedGraph.exists_omitted_square_table
+#check FixedMoving.fixed_and_moving_outputs
+#check FixedMoving.beth_omega_witness
+#check FixedMoving.countable_witness
+#check FixedMoving.lmsw_uncountable
+#check FixedMoving.gch_case
+#check FixedMoving.hechler_case
+#check FixedMoving.model_of_sierpinski
+#check FixedMoving.continuum_le_model
+#check FixedMoving.singular_model
+
+#print axioms InvariantsUniversality.MissingColors.missing_colors_gt
+#print axioms InvariantsUniversality.UnequalAxes.unequal_axes_marked
+#print axioms InvariantsUniversality.OmittedGraph.exists_omitted_square_table
+#print axioms InvariantsUniversality.OmittedGraph.exists_unbounded_singular_square_rank
+#print axioms InvariantsUniversality.Chapter18.printed_endTable_decoder_iff_small
+#print axioms InvariantsUniversality.Chapter18.printed_omega_bounding_number_agrees
+#print axioms InvariantsUniversality.FixedMoving.separate_of_common
+#print axioms InvariantsUniversality.FixedMoving.common_iff_separate
+#print axioms InvariantsUniversality.FixedMoving.countable_common_label
+#print axioms InvariantsUniversality.FixedMoving.countable_sierpinski
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.Word.tape_prefix
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.Word.card_lt
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.eval_raise
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.stages_nonempty
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.birth_mem
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.birth_le
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.record_bound
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.agreement
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.history_injective
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.agree_of_term
+#print axioms InvariantsUniversality.FixedMoving.StageAlgebra.history_product
+#print axioms InvariantsUniversality.FixedMoving.singular_model
+#print axioms InvariantsUniversality.FixedMoving.continuum_le_model
+#print axioms InvariantsUniversality.FixedMoving.model_of_sierpinski
+#print axioms InvariantsUniversality.FixedMoving.singular_square
+#print axioms InvariantsUniversality.FixedMoving.beth_omega_witness
+#print axioms InvariantsUniversality.FixedMoving.countable_witness
+#print axioms InvariantsUniversality.FixedMoving.lmsw_uncountable
+#print axioms InvariantsUniversality.FixedMoving.comparisons
+#print axioms InvariantsUniversality.FixedMoving.from_indexed
+#print axioms InvariantsUniversality.FixedMoving.to_indexed
+#print axioms InvariantsUniversality.FixedMoving.literal_list
+#print axioms InvariantsUniversality.FixedMoving.unlift_rows
+#print axioms InvariantsUniversality.FixedMoving.radius_list_lower
+#print axioms InvariantsUniversality.FixedMoving.indexed_pair
+#print axioms InvariantsUniversality.FixedMoving.rectangle_size
+#print axioms InvariantsUniversality.FixedMoving.omega_rectangle
+#print axioms InvariantsUniversality.FixedMoving.strong_limit_of_power_bounds
+#print axioms InvariantsUniversality.FixedMoving.gch_case
+#print axioms InvariantsUniversality.FixedMoving.large_b_of_stages
+#print axioms InvariantsUniversality.FixedMoving.hechler_case
+#print axioms InvariantsUniversality.FixedMoving.fixed_and_moving_outputs

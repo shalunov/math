@@ -1,0 +1,192 @@
+def IU.FixedGroupHosts.WeightAtMost.{u} : (X : Type u) → [TopologicalSpace X] → Cardinal.{u} → Prop :=
+fun X [TopologicalSpace X] κ => ∃ b, TopologicalSpace.IsTopologicalBasis b ∧ Cardinal.mk ↑b ≤ κ
+def IU.FixedGroupHosts.WeightExactly.{u} : (X : Type u) → [TopologicalSpace X] → Cardinal.{u} → Prop :=
+fun X [TopologicalSpace X] κ => IU.FixedGroupHosts.WeightAtMost X κ ∧ ∀ ν < κ, ¬IU.FixedGroupHosts.WeightAtMost X ν
+structure InvariantsUniversality.OmittedGroup.GroupShape.{u} {S : Type u} [Group S] (theta : Cardinal.{u}) (p : ℕ) :
+  Prop
+number of parameters: 4
+fields:
+  InvariantsUniversality.OmittedGroup.GroupShape.card : Cardinal.mk S = theta
+  InvariantsUniversality.OmittedGroup.GroupShape.locallyFinite : GroupLocallyFinite S
+  InvariantsUniversality.OmittedGroup.GroupShape.classTwo : IU.Root.Ch17.JointGroups.ClassTwo S
+  InvariantsUniversality.OmittedGroup.GroupShape.exponent : IU.Root.Ch17.JointGroups.ExponentDivides
+      (if p = 2 then 4 else p) S
+  InvariantsUniversality.OmittedGroup.GroupShape.derivedCard : Cardinal.mk ↥(commutator S) ≤ ↑p
+constructor:
+  InvariantsUniversality.OmittedGroup.GroupShape.mk.{u} {S : Type u} [Group S] {theta : Cardinal.{u}} {p : ℕ}
+    (card : Cardinal.mk S = theta) (locallyFinite : GroupLocallyFinite S)
+    (classTwo : IU.Root.Ch17.JointGroups.ClassTwo S)
+    (exponent : IU.Root.Ch17.JointGroups.ExponentDivides (if p = 2 then 4 else p) S)
+    (derivedCard : Cardinal.mk ↥(commutator S) ≤ ↑p) : GroupShape theta p
+InvariantsUniversality.OmittedGroup.one_central_element_killed_by_separated_receivers.{u} {delta K : Cardinal.{u}}
+  (hdelta : Cardinal.aleph0 ≤ delta) (hK : K = 2 ^ delta) (hsing : K.IsSingular) {p : ℕ} (hp : Nat.Prime p) {I : Type u}
+  (H : I → Type u) [(i : I) → Group (H i)] (hI : Cardinal.mk I ≤ K) (d : (i : I) → SeparatedBySmallGroups (H i) K) :
+  ∃ S inst,
+    GroupShape (Order.succ K.ord.cof) p ∧ ∃ z ∈ Subgroup.center S, orderOf z = p ∧ ∀ (i : I) (f : S →* H i), f z = 1
+def InvariantsUniversality.OmittedGroup.Metric.IsSIN.{u} : (G : Type u) → [Group G] → [TopologicalSpace G] → Prop :=
+fun G [Group G] [TopologicalSpace G] => ∀ U ∈ nhds 1, ∃ V ∈ nhds 1, V ⊆ U ∧ ∀ (g x : G), x ∈ V → g * x * g⁻¹ ∈ V
+structure InvariantsUniversality.OmittedGroup.Metric.MetricDetector.{u} (G : Type u) [Group G] [TopologicalSpace G] :
+  Type (u + 1)
+number of parameters: 3
+fields:
+  InvariantsUniversality.OmittedGroup.Metric.MetricDetector.T : Type u
+  InvariantsUniversality.OmittedGroup.Metric.MetricDetector.grp : Group self.T
+  InvariantsUniversality.OmittedGroup.Metric.MetricDetector.top : TopologicalSpace self.T
+  InvariantsUniversality.OmittedGroup.Metric.MetricDetector.tg : IsTopologicalGroup self.T
+  InvariantsUniversality.OmittedGroup.Metric.MetricDetector.met : TopologicalSpace.MetrizableSpace self.T
+  InvariantsUniversality.OmittedGroup.Metric.MetricDetector.f : G →* self.T
+  InvariantsUniversality.OmittedGroup.Metric.MetricDetector.cont : Continuous ⇑self.f
+constructor:
+  InvariantsUniversality.OmittedGroup.Metric.MetricDetector.mk.{u} {G : Type u} [Group G] [TopologicalSpace G]
+    (T : Type u) [grp : Group T] [top : TopologicalSpace T] [tg : IsTopologicalGroup T]
+    [met : TopologicalSpace.MetrizableSpace T] (f : G →* T) (cont : Continuous ⇑f) : MetricDetector G
+def InvariantsUniversality.OmittedGroup.Metric.ResiduallyMetrizable.{u} : (G : Type u) →
+  [Group G] → [TopologicalSpace G] → Prop :=
+fun G [Group G] [TopologicalSpace G] => ∀ (x : G), x ≠ 1 → ∃ d, d.f x ≠ 1
+def InvariantsUniversality.OmittedGroup.Metric.CommonDiscreteGuest.{u} : {I : Type u} →
+  (H : I → Type u) → [(i : I) → Group (H i)] → Cardinal.{u} → Prop :=
+fun {I} H [(i : I) → Group (H i)] θ =>
+  ∃ S gS topS,
+    GroupShape θ 2 ∧
+      DiscreteTopology S ∧
+        IsTopologicalGroup S ∧
+          TopologicalSpace.MetrizableSpace S ∧
+            IsSIN S ∧
+              IU.FixedGroupHosts.WeightExactly S θ ∧
+                ∃ z ∈ Subgroup.center S, orderOf z = 2 ∧ ∀ (i : I) (f : S →* H i), f z = 1
+def InvariantsUniversality.OmittedGroup.Metric.UniversalMetrizableSINGroupAt.{u} : (H : Type u) →
+  [Group H] → [TopologicalSpace H] → Cardinal.{u} → Prop :=
+fun H [Group H] [TopologicalSpace H] K =>
+  ∀ (G : Type u) [inst_2 : Group G] [inst_3 : TopologicalSpace G] [IsTopologicalGroup G]
+    [TopologicalSpace.MetrizableSpace G], IsSIN G → IU.FixedGroupHosts.WeightAtMost G K → ∃ f, Topology.IsEmbedding ⇑f
+def InvariantsUniversality.OmittedGroup.Metric.UniversalSINGroupAt.{u} : (H : Type u) →
+  [Group H] → [TopologicalSpace H] → Cardinal.{u} → Prop :=
+fun H [Group H] [TopologicalSpace H] K =>
+  ∀ (G : Type u) [inst_2 : Group G] [inst_3 : TopologicalSpace G] [IsTopologicalGroup G] [T2Space G],
+    IsSIN G → IU.FixedGroupHosts.WeightAtMost G K → ∃ f, Topology.IsEmbedding ⇑f
+def InvariantsUniversality.OmittedGroup.Metric.HasUniversalMetrizableSIN.{u} : Cardinal.{u} → Prop :=
+fun K =>
+  ∃ H g t,
+    IsTopologicalGroup H ∧
+      TopologicalSpace.MetrizableSpace H ∧
+        IsSIN H ∧ IU.FixedGroupHosts.WeightExactly H K ∧ UniversalMetrizableSINGroupAt H K
+def InvariantsUniversality.OmittedGroup.Metric.HasUniversalSIN.{u} : Cardinal.{u} → Prop :=
+fun K =>
+  ∃ H g t, IsTopologicalGroup H ∧ T2Space H ∧ IsSIN H ∧ IU.FixedGroupHosts.WeightExactly H K ∧ UniversalSINGroupAt H K
+def InvariantsUniversality.OmittedGroup.Metric.HasNonmetrizableUniversalSIN.{u} : Cardinal.{u} → Prop :=
+fun K =>
+  ∃ H g t,
+    IsTopologicalGroup H ∧
+      T2Space H ∧
+        IsSIN H ∧ IU.FixedGroupHosts.WeightExactly H K ∧ UniversalSINGroupAt H K ∧ ¬TopologicalSpace.MetrizableSpace H
+def InvariantsUniversality.OmittedGroup.Metric.GCH.{u} : Prop :=
+∀ (c : Cardinal.{u}), Cardinal.aleph0 ≤ c → 2 ^ c = Order.succ c
+InvariantsUniversality.OmittedGroup.Metric.central_involution_nonseparation.{u} {δ K : Cardinal.{u}}
+  (hδ : Cardinal.aleph0 ≤ δ) (hK : K = 2 ^ δ) (hsg : K.IsSingular) {I : Type u} (H : I → Type u) [(i : I) → Group (H i)]
+  [(i : I) → TopologicalSpace (H i)] [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)]
+  (hI : Cardinal.mk I ≤ K) (hw : ∀ (i : I), IU.FixedGroupHosts.WeightAtMost (H i) K)
+  (hr : ∀ (i : I), ResiduallyMetrizable (H i)) : CommonDiscreteGuest H (Order.succ K.ord.cof)
+InvariantsUniversality.OmittedGroup.Metric.IsSIN.refine.{u} {G : Type u} [Group G] [TopologicalSpace G]
+  [IsTopologicalGroup G] (h : IsSIN G) (U : Set G) (hU : U ∈ nhds 1) :
+  ∃ d, IsSIN d.T ∧ Function.Surjective ⇑d.f ∧ ∃ V ∈ nhds 1, ⇑d.f ⁻¹' V ⊆ U
+InvariantsUniversality.OmittedGroup.Metric.IsSIN.residuallyMetrizable.{u} {G : Type u} [Group G] [TopologicalSpace G]
+  [IsTopologicalGroup G] [T2Space G] (h : IsSIN G) : ResiduallyMetrizable G
+InvariantsUniversality.OmittedGroup.Metric.UniversalMetrizableSINGroupAt.power.{u} {H : Type u} [Group H]
+  [TopologicalSpace H] {K : Cardinal.{u}} [IsTopologicalGroup H] (univ : UniversalMetrizableSINGroupAt H K)
+  (hK : Cardinal.aleph0 ≤ K) : UniversalSINGroupAt (K.ord.ToType → H) K
+InvariantsUniversality.OmittedGroup.Metric.HasUniversalMetrizableSIN.toSIN.{u} {K : Cardinal.{u}}
+  (h : HasUniversalMetrizableSIN K) (hK : Cardinal.aleph0 < K) : HasUniversalSIN K ∧ HasNonmetrizableUniversalSIN K
+InvariantsUniversality.OmittedGroup.Metric.continuum_aleph_omega_one_SIN_guest.{u}
+  (hc : Cardinal.continuum = Cardinal.aleph (Ordinal.omega 1)) {I : Type u} (H : I → Type u) [(i : I) → Group (H i)]
+  [(i : I) → TopologicalSpace (H i)] [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)]
+  (hI : Cardinal.mk I ≤ Cardinal.aleph (Ordinal.omega 1))
+  (hw : ∀ (i : I), IU.FixedGroupHosts.WeightAtMost (H i) (Cardinal.aleph (Ordinal.omega 1)))
+  (hs : ∀ (i : I), IsSIN (H i)) : CommonDiscreteGuest H (Cardinal.aleph 2)
+InvariantsUniversality.OmittedGroup.Metric.continuum_aleph_omega_one_no_universal_SIN.{u}
+  (hc : Cardinal.continuum = Cardinal.aleph (Ordinal.omega 1)) : ¬HasUniversalSIN (Cardinal.aleph (Ordinal.omega 1))
+InvariantsUniversality.OmittedGroup.Metric.gch_universal_SIN_of_metrizable.{u}
+  (hmetric : GCH → HasUniversalMetrizableSIN (Cardinal.aleph (Ordinal.omega 1))) :
+  GCH →
+    HasUniversalSIN (Cardinal.aleph (Ordinal.omega 1)) ∧ HasNonmetrizableUniversalSIN (Cardinal.aleph (Ordinal.omega 1))
+InvariantsUniversality.OmittedGroup.Metric.beyond_metrizable_hosts.{u} :
+  (∀ {δ K : Cardinal.{u}},
+      Cardinal.aleph0 ≤ δ →
+        K = 2 ^ δ →
+          K.IsSingular →
+            ∀ {I : Type u} (H : I → Type u) [inst : (i : I) → Group (H i)] [inst_1 : (i : I) → TopologicalSpace (H i)]
+              [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)],
+              Cardinal.mk I ≤ K →
+                (∀ (i : I), IU.FixedGroupHosts.WeightAtMost (H i) K) →
+                  (∀ (i : I), ResiduallyMetrizable (H i)) → CommonDiscreteGuest H (Order.succ K.ord.cof)) ∧
+    (Cardinal.continuum = Cardinal.aleph (Ordinal.omega 1) → ¬HasUniversalSIN (Cardinal.aleph (Ordinal.omega 1))) ∧
+      ((GCH → HasUniversalMetrizableSIN (Cardinal.aleph (Ordinal.omega 1))) →
+        GCH →
+          HasUniversalSIN (Cardinal.aleph (Ordinal.omega 1)) ∧
+            HasNonmetrizableUniversalSIN (Cardinal.aleph (Ordinal.omega 1)))
+'InvariantsUniversality.OmittedGroup.one_central_element_killed_by_separated_receivers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.dense_set_of_small_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.metrizable_card_of_small_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.discrete_weight_is_cardinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.metrizable_weight_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.range_card_le_of_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.ResiduallyMetrizable.small_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.isSIN_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.IsSIN.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.ResiduallyMetrizable.small_groups' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.central_involution_nonseparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.weightAtMost_of_isInducing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.weightAtMost_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.IsSIN.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.IsSIN.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.power_not_metrizable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.IsSIN.residuallyMetrizable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.UniversalMetrizableSINGroupAt.coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.UniversalMetrizableSINGroupAt.power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.HasUniversalMetrizableSIN.toSIN' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.aleph_omega_one_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.continuum_aleph_omega_one_SIN_guest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.continuum_aleph_omega_one_no_universal_SIN' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.gch_universal_SIN_of_metrizable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.OmittedGroup.Metric.beyond_metrizable_hosts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
