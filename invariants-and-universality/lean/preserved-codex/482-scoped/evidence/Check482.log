@@ -1,0 +1,101 @@
+InvariantsUniversality.Chapter4.HighTargets.high_targets_assembly.{v, u, w} (hn : ¬Scott.Classifiable.{0} harmonic)
+  (L : LadderSystem.{0}) (ξ : Ordinal.{0}) (hξ : LE.le.{1} 1 ξ) (hc : Countable.{2} ↑(Iio.{1} ξ)) :
+  HighTargetsAt.{v, u, w} L ξ
+def InvariantsUniversality.Chapter4.HighTargets.harmonic : Setoid StreamSpace :=
+{ r := fun x y => (∑' (n : ℕ), if x n ≠ y n then 1 / (↑n + 1) else 0) < ∞, iseqv := harmonic._proof_1 }
+def InvariantsUniversality.Chapter4.HighTargets.HarmonicNonclassifiable : Prop :=
+¬Scott.Classifiable harmonic
+def InvariantsUniversality.Chapter4.HighTargets.RealSummabilityDonor : Prop :=
+∀ (E : Setoid (ℕ → Bool)),
+  (∀ (x y : ℕ → Bool), E x y ↔ Summable fun n => if x n ≠ y n then 1 / (↑n + 1) else 0) → ¬Scott.Classifiable E
+def InvariantsUniversality.Chapter4.HighTargets.ClosedPartialSums.{u_1} : {X : Type u_1} →
+  [TopologicalSpace X] → (ℕ → X → ℝ) → Prop :=
+fun {X} [TopologicalSpace X] f =>
+  (∀ (m N : ℕ), IsClosed {x | ∑ i ∈ Finset.range N, f i x ≤ ↑m}) ∧
+    {x | Summable fun i => f i x} = ⋃ m, ⋂ N, {x | ∑ i ∈ Finset.range N, f i x ≤ ↑m}
+def InvariantsUniversality.Chapter4.HighTargets.StageProducer.{v} : LadderSystem → Prop :=
+fun L => ∀ (a : Ordinal.{0}), 1 ≤ a → Countable ↑(Iio a) → HighAnchor L a
+def InvariantsUniversality.Chapter4.HighTargets.HighTargetsAt.{v, u, w} : LadderSystem → Ordinal.{0} → Prop :=
+fun L ξ =>
+  ∃ η,
+    Countable ↑(Iio η) ∧
+      have J := Interval.FS L η;
+      let X := StreamSpace ⊕ J.carrier;
+      have D := sumRel (⇑harmonic) J.rel;
+      StandardBorelSpace X ∧
+        Equivalence D ∧
+          MeasurableSet {p | D p.1 p.2} ∧
+            Reduces (⇑harmonic) D ∧
+              Reduces J.rel D ∧
+                ¬Reduces (⇑harmonic) J.rel ∧
+                  ¬Reduces J.rel ⇑harmonic ∧ ¬PotentialPolishPi D ξ ∧ ¬EssentiallyHyperfinite D ∧ NoPrimeTarget D
+def InvariantsUniversality.Chapter4.HighTargets.PrintedHighTargets.{v, u, w} : Prop :=
+∀ (ξ : Ordinal.{0}),
+  1 ≤ ξ →
+    Countable ↑(Iio ξ) →
+      ∃ X _m,
+        StandardBorelSpace X ∧
+          Nonempty X ∧
+            ∃ D,
+              Equivalence D ∧
+                MeasurableSet {p | D p.1 p.2} ∧ ¬PotentialPolishPi D ξ ∧ ¬EssentiallyHyperfinite D ∧ NoPrimeTarget D
+def InvariantsUniversality.Chapter4.HighTargets.NoPrimeTarget.{u, w} : {X : Type u} →
+  [MeasurableSpace X] → (X → X → Prop) → Prop :=
+fun {X} [MeasurableSpace X] D =>
+  ∀ (T : Type w) [inst_1 : MeasurableSpace T] (G : T → T → Prop),
+    Equivalence G →
+      ∀ (a b : T),
+        ¬G a b →
+          ∃ f,
+            Measurable f ∧
+              (∀ (x y : X), D x y → G (f x) (f y)) ∧
+                ∀ (z : T), MeasurableSet {x | G (f x) z} ∧ ¬Reduces D (restricted D {x | G (f x) z})
+def InvariantsUniversality.Chapter4.HighTargets.EssentiallyHyperfinite.{s, t} : {X : Type s} →
+  [MeasurableSpace X] → (X → X → Prop) → Prop :=
+fun {X} [MeasurableSpace X] D => ∃ Y _m, StandardBorelSpace Y ∧ ∃ F, DJK.Hyperfinite F ∧ Reduces D ⇑F
+def InvariantsUniversality.Chapter4.HighTargets.restricted.{u} : {X : Type u} →
+  (X → X → Prop) → (s : Set X) → ↑s → ↑s → Prop :=
+fun {X} E s x y => E ↑x ↑y
+def InvariantsUniversality.Chapter4.HighTargets.Reduces.{u, v} : {X : Type u} →
+  {Y : Type v} → [MeasurableSpace X] → [MeasurableSpace Y] → (X → X → Prop) → (Y → Y → Prop) → Prop :=
+fun {X} {Y} [MeasurableSpace X] [MeasurableSpace Y] E F => ∃ f, Measurable f ∧ ∀ (x y : X), E x y ↔ F (f x) (f y)
+def InvariantsUniversality.Chapter4.HighSources.PotentialPolishPi.{u, v} : {X : Type u} →
+  [MeasurableSpace X] → (X → X → Prop) → Ordinal.{0} → Prop :=
+fun {X} [MeasurableSpace X] E ξ =>
+  ∃ Z _t _m,
+    PolishSpace Z ∧
+      BorelSpace Z ∧
+        ∃ R,
+          Equivalence R ∧
+            PrimeExtension.PrimePi ξ {p | R p.1 p.2} ∧ ∃ f, Measurable f ∧ ∀ (x y : X), E x y ↔ R (f x) (f y)
+def InvariantsUniversality.Chapter4.HighSources.HighAnchor.{v} : LadderSystem → Ordinal.{0} → Prop :=
+fun L ξ => ∃ η, Countable ↑(Iio η) ∧ ¬PotentialPolishPi (Interval.FS L η).rel ξ
+InvariantsUniversality.Chapter4.HighSources.highAnchor.{v} (L : LadderSystem) (ξ : Ordinal.{0}) (hξ : 1 ≤ ξ)
+  (hc : Countable ↑(Iio ξ)) : HighAnchor L ξ
+InvariantsUniversality.EndModel.original1873_actual_FS_classifiable.{u} (L : LadderSystem) (a : Ordinal.{u}) :
+  Scott.Classifiable (EndModel.fsRelationAsSetoid (Interval.FS L a))
+InvariantsUniversality.DJK.exists_borel_embedding_eZero_of_hyperfinite.{u_1} {X : Type u_1} [MeasurableSpace X]
+  [StandardBorelSpace X] (E : Setoid X) (h : DJK.Hyperfinite E) :
+  ∃ f, Measurable f ∧ Function.Injective f ∧ ∀ (x y : X), E x y ↔ TauCeti.eZero (f x) (f y)
+InvariantsUniversality.PrimeExtension.PrimePi.allBorel.{u_1} {X : Type u_1} [TopologicalSpace X] [MeasurableSpace X]
+  [BorelSpace X] {S : Set X} (h : MeasurableSet S) : ∃ a, 1 ≤ a ∧ a < Ordinal.omega 1 ∧ PrimeExtension.PrimePi a S
+InvariantsUniversality.PrimeExtension.PrimePi.mono.{u_1} {X : Type u_1} [TopologicalSpace X] {a b : Ordinal.{0}}
+  {S : Set X} (h : PrimeExtension.PrimePi a S) (le : a ≤ b) : PrimeExtension.PrimePi b S
+InvariantsUniversality.Chapter4.HighTargets.harmonic_iff_summable (x y : StreamSpace) :
+  harmonic x y ↔ Summable fun n => if x n ≠ y n then 1 / (↑n + 1) else 0
+InvariantsUniversality.Chapter4.HighTargets.harmonic_fsigma :
+  ∃ C, (∀ (m : ℕ), IsClosed (C m)) ∧ {p | harmonic p.1 p.2} = ⋃ m, C m
+InvariantsUniversality.Chapter4.HighTargets.harmonic_pi_three : PrimeExtension.PrimePi 3 {p | harmonic p.1 p.2}
+InvariantsUniversality.Chapter4.HighTargets.harmonic_borel : MeasurableSet {p | harmonic p.1 p.2}
+InvariantsUniversality.Chapter4.HighTargets.sum_noPrimeTarget.{u, v, w} {X : Type u} {Y : Type v} [MeasurableSpace X]
+  [MeasurableSpace Y] {E : X → X → Prop} {F : Y → Y → Prop} (hEF : ¬Reduces E F) (hFE : ¬Reduces F E) :
+  NoPrimeTarget (sumRel E F)
+InvariantsUniversality.Chapter4.HighTargets.high_targets_of_stage.{v, u, w} (hn : HarmonicNonclassifiable)
+  (L : LadderSystem) (produce : StageProducer L) (ξ : Ordinal.{0}) (hξ : 1 ≤ ξ) (hc : Countable ↑(Iio ξ)) :
+  HighTargetsAt L ξ
+InvariantsUniversality.Chapter4.HighTargets.high_targets_assembly.{v, u, w} (hn : ¬Scott.Classifiable harmonic)
+  (L : LadderSystem) (ξ : Ordinal.{0}) (hξ : 1 ≤ ξ) (hc : Countable ↑(Iio ξ)) : HighTargetsAt L ξ
+InvariantsUniversality.Chapter4.HighTargets.high_targets_conditional.{v, u, w} (hn : ¬Scott.Classifiable harmonic) :
+  PrintedHighTargets
+InvariantsUniversality.Chapter4.HighTargets.high_targets_of_real_donor.{v, u, w} (donor : RealSummabilityDonor) :
+  PrintedHighTargets
