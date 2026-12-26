@@ -1,0 +1,11 @@
+# Finite detection (§8.10.1), complete ordinary formulation
+
+The exact [ordinary Lean endpoint](src/Printed8101.lean), `FD.printed_finite_detection_8_10_1`, treats both category and completed product measure on the same coordinate quotient. In each reading it proves the equivalence between eventual ergodicity and pointwise countable cover by negligible Borel joint-prefix cylinders. For every head containing the exceptions, it proves the Borel head representation modulo such a cover. The measure obstruction uses the independent published §8.10.2 comparison law with one-sided absolute continuity on every finite prefix; the printed tilt is not needed for this ordinary proof.
+
+The [printed setup](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L1515-L1542) expressly also covers ZF + AD. That separate interpretation and its internal real-choice argument are not claimed, so this release is scoped and adds no numbered credit.
+
+The [exact proof order](proof-source-order.tsv) binds four new modules and six unchanged category-obstruction prerequisites. All ten original strict and distinct named kernel receipts are retained without replay. The final expanded audit records 32 checked declarations, eight axiom-free and 24 using only the standard trio. See [exact toolchain pins](final/pins.tsv).
+
+[Original public source identities](final/public.tsv) · [Archive checksums](SHA256SUMS.original) · [Every member's release disposition](archive-member-crosswalk.tsv) · [Exact long receipt reconstruction](ordered-receipt-parts.tsv) · [Receipt root normalization and original hashes](receipt-path-normalization.tsv).
+
+All nonduplicated sources and original verification evidence are represented by regular files. Already-public exact inputs are referenced by immutable revision, path and Git blob rather than copied. Three original temporary checker-directory prefixes are relabeled only in check receipts. Very long text receipts remain lossless in ordered parts. The unmodified [original README](README.original.md) and [scope memo](SCOPE.original.md) describe the original package layout; use the current member crosswalk for this checkout. No compiled objects or archive are published.
