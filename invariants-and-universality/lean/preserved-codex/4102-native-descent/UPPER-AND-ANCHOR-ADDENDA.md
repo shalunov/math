@@ -1,0 +1,5 @@
+# Internal upper comparison and addressed witnesses
+
+[The all-height upper comparison](src/IU4102ActualUpperUniverse.lean) injects the actual raw quotient X/Pₐ into the canonical Qₐ in the same model for all positive internally countable heights. [Unfolded root signals](src/IU4102UnfoldedRootSignals.lean) reconstruct the original E from finite descendants, retaining empty and repeated rows. [Physical child supply](src/IU4102PhysicalChildSupply.lean) supplies each prescribed mask below its literal earlier parent, and [natural tag bank](src/IU4102NaturalTagBank.lean) constructs one model-internal collection of all prefix-free natural tags at every rank. These proofs do not give the general reverse comparison, all anchored intervals or an AD canonizer.
+
+The four native result tables and checksum manifests retain exact source and original strict and named stock kernel receipts. All 30 named checks passed, with only the standard axioms or fewer in the audit sources. No numbered claim or rerun is made here.
