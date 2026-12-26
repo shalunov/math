@@ -1,0 +1,402 @@
+import IUActualGround
+
+#check IUActualGroundForcing.InternalForcing
+#print axioms IUActualGroundForcing.InternalForcing
+#check IUActualGroundForcing.InternalForcing.Conditions
+#print axioms IUActualGroundForcing.InternalForcing.Conditions
+#check IUActualGroundForcing.InternalForcing.le
+#print axioms IUActualGroundForcing.InternalForcing.le
+#check IUActualGroundForcing.Generic
+#print axioms IUActualGroundForcing.Generic
+#check IUActualGroundForcing.GroundBase
+#print axioms IUActualGroundForcing.GroundBase
+#check IUActualGroundForcing.GroundBase.singleton
+#print axioms IUActualGroundForcing.GroundBase.singleton
+#check IUActualGroundForcing.GroundBase.pair
+#print axioms IUActualGroundForcing.GroundBase.pair
+#check IUActualGroundForcing.GroundBase.union
+#print axioms IUActualGroundForcing.GroundBase.union
+#check IUActualGroundForcing.child_bound
+#print axioms IUActualGroundForcing.child_bound
+#check IUActualGroundForcing.child_rank
+#print axioms IUActualGroundForcing.child_rank
+#check IUActualGroundForcing.InternalForcing.child_mem
+#print axioms IUActualGroundForcing.InternalForcing.child_mem
+#check IUActualGroundForcing.HereditaryName
+#print axioms IUActualGroundForcing.HereditaryName
+#check IUActualGroundForcing.Entries
+#print axioms IUActualGroundForcing.Entries
+#check IUActualGroundForcing.val
+#print axioms IUActualGroundForcing.val
+#check IUActualGroundForcing.mem_val
+#print axioms IUActualGroundForcing.mem_val
+#check IUActualGroundForcing.extension
+#print axioms IUActualGroundForcing.extension
+#check IUActualGroundForcing.checkName
+#print axioms IUActualGroundForcing.checkName
+#check IUActualGroundForcing.genericName
+#print axioms IUActualGroundForcing.genericName
+#check IUActualGroundForcing.mem_checkName
+#print axioms IUActualGroundForcing.mem_checkName
+#check IUActualGroundForcing.mem_genericName
+#print axioms IUActualGroundForcing.mem_genericName
+#check IUActualGroundForcing.atomicSide
+#print axioms IUActualGroundForcing.atomicSide
+#check IUActualGroundForcing.AtomicForcesEq
+#print axioms IUActualGroundForcing.AtomicForcesEq
+#check IUActualGroundForcing.AtomicForcesMem
+#print axioms IUActualGroundForcing.AtomicForcesMem
+#check IUActualGroundForcing.atomicForcesMem_iff
+#print axioms IUActualGroundForcing.atomicForcesMem_iff
+#check IUActualGroundForcing.atomicForcesEq_iff
+#print axioms IUActualGroundForcing.atomicForcesEq_iff
+#check IUActualGroundForcing.groundMembershipTable
+#print axioms IUActualGroundForcing.groundMembershipTable
+#check IUActualGroundForcing.hereditaryName_iff
+#print axioms IUActualGroundForcing.hereditaryName_iff
+#check IUActualGroundForcing.hereditary_entry
+#print axioms IUActualGroundForcing.hereditary_entry
+#check IUActualGroundForcing.hereditary_child
+#print axioms IUActualGroundForcing.hereditary_child
+#check IUActualGroundForcing.mem_extension
+#print axioms IUActualGroundForcing.mem_extension
+#check IUActualGroundForcing.extension_transitive
+#print axioms IUActualGroundForcing.extension_transitive
+#check IUActualGroundForcing.hereditary_checkName
+#print axioms IUActualGroundForcing.hereditary_checkName
+#check IUActualGroundForcing.hereditary_genericName
+#print axioms IUActualGroundForcing.hereditary_genericName
+#check IUActualGroundForcing.val_checkName
+#print axioms IUActualGroundForcing.val_checkName
+#check IUActualGroundForcing.filterSet
+#print axioms IUActualGroundForcing.filterSet
+#check IUActualGroundForcing.mem_filterSet
+#print axioms IUActualGroundForcing.mem_filterSet
+#check IUActualGroundForcing.val_genericName
+#print axioms IUActualGroundForcing.val_genericName
+#check IUActualGroundForcing.BaseFormula.Unordered
+#print axioms IUActualGroundForcing.BaseFormula.Unordered
+#check IUActualGroundForcing.BaseFormula.Ordered
+#print axioms IUActualGroundForcing.BaseFormula.Ordered
+#check IUActualGroundForcing.BaseFormula.InProduct
+#print axioms IUActualGroundForcing.BaseFormula.InProduct
+#check IUActualGroundForcing.BaseFragment
+#print axioms IUActualGroundForcing.BaseFragment
+#check IUActualGroundForcing.BaseFormula.unordered_iff
+#print axioms IUActualGroundForcing.BaseFormula.unordered_iff
+#check IUActualGroundForcing.BaseFormula.ordered_iff
+#print axioms IUActualGroundForcing.BaseFormula.ordered_iff
+#check IUActualGroundForcing.BaseFormula.inProduct_iff
+#print axioms IUActualGroundForcing.BaseFormula.inProduct_iff
+#check IUActualGroundForcing.BaseFragment.upair_mem
+#print axioms IUActualGroundForcing.BaseFragment.upair_mem
+#check IUActualGroundForcing.BaseFragment.sUnion_mem
+#print axioms IUActualGroundForcing.BaseFragment.sUnion_mem
+#check IUActualGroundForcing.BaseFragment.internal_power
+#print axioms IUActualGroundForcing.BaseFragment.internal_power
+#check IUActualGroundForcing.BaseFragment.prod_mem
+#print axioms IUActualGroundForcing.BaseFragment.prod_mem
+#check IUActualGroundForcing.groundBase
+#print axioms IUActualGroundForcing.groundBase
+#check IUActualGroundForcing.Membership.Term
+#print axioms IUActualGroundForcing.Membership.Term
+#check IUActualGroundForcing.Membership.Formula
+#print axioms IUActualGroundForcing.Membership.Formula
+#check IUActualGroundForcing.Membership.Term.Scoped
+#print axioms IUActualGroundForcing.Membership.Term.Scoped
+#check IUActualGroundForcing.Membership.Term.Pure
+#print axioms IUActualGroundForcing.Membership.Term.Pure
+#check IUActualGroundForcing.Membership.Formula.Scoped
+#print axioms IUActualGroundForcing.Membership.Formula.Scoped
+#check IUActualGroundForcing.Membership.Formula.Pure
+#print axioms IUActualGroundForcing.Membership.Formula.Pure
+#check IUActualGroundForcing.Membership.Term.eval
+#print axioms IUActualGroundForcing.Membership.Term.eval
+#check IUActualGroundForcing.Membership.Formula.eval
+#print axioms IUActualGroundForcing.Membership.Formula.eval
+#check IUActualGroundForcing.Membership.Term.Denotes
+#print axioms IUActualGroundForcing.Membership.Term.Denotes
+#check IUActualGroundForcing.Membership.Formula.Realize
+#print axioms IUActualGroundForcing.Membership.Formula.Realize
+#check IUActualGroundForcing.Membership.realize_iff
+#print axioms IUActualGroundForcing.Membership.realize_iff
+#check IUActualGroundForcing.Membership.pure_iff
+#print axioms IUActualGroundForcing.Membership.pure_iff
+#check IUActualGroundForcing.CheckFormula.Replace
+#print axioms IUActualGroundForcing.CheckFormula.Replace
+#check IUActualGroundForcing.CheckFormula.Valid
+#print axioms IUActualGroundForcing.CheckFormula.Valid
+#check IUActualGroundForcing.CheckFormula.Covers
+#print axioms IUActualGroundForcing.CheckFormula.Covers
+#check IUActualGroundForcing.CheckFormula.LeastGraph
+#print axioms IUActualGroundForcing.CheckFormula.LeastGraph
+#check IUActualGroundForcing.CheckFormula.Flip
+#print axioms IUActualGroundForcing.CheckFormula.Flip
+#check IUActualGroundForcing.CheckFragment
+#print axioms IUActualGroundForcing.CheckFragment
+#check IUActualGroundForcing.CheckFormula.value_eq
+#print axioms IUActualGroundForcing.CheckFormula.value_eq
+#check IUActualGroundForcing.CheckFormula.Correct
+#print axioms IUActualGroundForcing.CheckFormula.Correct
+#check IUActualGroundForcing.CheckFormula.correct
+#print axioms IUActualGroundForcing.CheckFormula.correct
+#check IUActualGroundForcing.CheckFormula.entry
+#print axioms IUActualGroundForcing.CheckFormula.entry
+#check IUActualGroundForcing.CheckFormula.valid
+#print axioms IUActualGroundForcing.CheckFormula.valid
+#check IUActualGroundForcing.CheckFormula.least_unique
+#print axioms IUActualGroundForcing.CheckFormula.least_unique
+#check IUActualGroundForcing.CheckFormula.next_mem
+#print axioms IUActualGroundForcing.CheckFormula.next_mem
+#check IUActualGroundForcing.CheckFormula.canonical
+#print axioms IUActualGroundForcing.CheckFormula.canonical
+#check IUActualGroundForcing.CheckFormula.exists_least
+#print axioms IUActualGroundForcing.CheckFormula.exists_least
+#check IUActualGroundForcing.checkName_mem
+#print axioms IUActualGroundForcing.checkName_mem
+#check IUActualGroundForcing.checkGraph
+#print axioms IUActualGroundForcing.checkGraph
+#check IUActualGroundForcing.transitiveCover
+#print axioms IUActualGroundForcing.transitiveCover
+#check IUActualGroundForcing.genericName_mem
+#print axioms IUActualGroundForcing.genericName_mem
+#check IUActualGroundForcing.EqFormula.Side
+#print axioms IUActualGroundForcing.EqFormula.Side
+#check IUActualGroundForcing.EqFormula.Post
+#print axioms IUActualGroundForcing.EqFormula.Post
+#check IUActualGroundForcing.EqFormula.Forced
+#print axioms IUActualGroundForcing.EqFormula.Forced
+#check IUActualGroundForcing.EqFormula.Certified
+#print axioms IUActualGroundForcing.EqFormula.Certified
+#check IUActualGroundForcing.EqFormula.Separation
+#print axioms IUActualGroundForcing.EqFormula.Separation
+#check IUActualGroundForcing.EqFragment
+#print axioms IUActualGroundForcing.EqFragment
+#check IUActualGroundForcing.internalEq_iff
+#print axioms IUActualGroundForcing.internalEq_iff
+#check IUActualGroundForcing.entryWitness
+#print axioms IUActualGroundForcing.entryWitness
+#check IUActualGroundForcing.sideFailure
+#print axioms IUActualGroundForcing.sideFailure
+#check IUActualGroundForcing.witnessDecision
+#print axioms IUActualGroundForcing.witnessDecision
+#check IUActualGroundForcing.eqDecision
+#print axioms IUActualGroundForcing.eqDecision
+#check IUActualGroundForcing.CodedSet
+#print axioms IUActualGroundForcing.CodedSet
+#check IUActualGroundForcing.atomicForcesEq_mono
+#print axioms IUActualGroundForcing.atomicForcesEq_mono
+#check IUActualGroundForcing.atomicForcesMem_mono
+#print axioms IUActualGroundForcing.atomicForcesMem_mono
+#check IUActualGroundForcing.eqDecision_dense
+#print axioms IUActualGroundForcing.eqDecision_dense
+#check IUActualGroundForcing.witnessDecision_dense
+#print axioms IUActualGroundForcing.witnessDecision_dense
+#check IUActualGroundForcing.atomic_eq_of_codes
+#print axioms IUActualGroundForcing.atomic_eq_of_codes
+#check IUActualGroundForcing.atomic_mem_of_codes
+#print axioms IUActualGroundForcing.atomic_mem_of_codes
+#check IUActualGroundForcing.DecisionFormula.Witness
+#print axioms IUActualGroundForcing.DecisionFormula.Witness
+#check IUActualGroundForcing.DecisionFormula.Failure
+#print axioms IUActualGroundForcing.DecisionFormula.Failure
+#check IUActualGroundForcing.DecisionFormula.DecideWitness
+#print axioms IUActualGroundForcing.DecisionFormula.DecideWitness
+#check IUActualGroundForcing.DecisionFormula.DecideEq
+#print axioms IUActualGroundForcing.DecisionFormula.DecideEq
+#check IUActualGroundForcing.DecisionFormula.Member
+#print axioms IUActualGroundForcing.DecisionFormula.Member
+#check IUActualGroundForcing.DecisionFormula.Separate
+#print axioms IUActualGroundForcing.DecisionFormula.Separate
+#check IUActualGroundForcing.DecisionFragment
+#print axioms IUActualGroundForcing.DecisionFragment
+#check IUActualGroundForcing.DecisionFormula.witness_iff
+#print axioms IUActualGroundForcing.DecisionFormula.witness_iff
+#check IUActualGroundForcing.DecisionFormula.failure_iff
+#print axioms IUActualGroundForcing.DecisionFormula.failure_iff
+#check IUActualGroundForcing.DecisionFormula.decideWitness_iff
+#print axioms IUActualGroundForcing.DecisionFormula.decideWitness_iff
+#check IUActualGroundForcing.DecisionFormula.decideEq_iff
+#print axioms IUActualGroundForcing.DecisionFormula.decideEq_iff
+#check IUActualGroundForcing.DecisionFormula.member_iff
+#print axioms IUActualGroundForcing.DecisionFormula.member_iff
+#check IUActualGroundForcing.DecisionFormula.coded
+#print axioms IUActualGroundForcing.DecisionFormula.coded
+#check IUActualGroundForcing.witnessDecision_coded
+#print axioms IUActualGroundForcing.witnessDecision_coded
+#check IUActualGroundForcing.eqDecision_coded
+#print axioms IUActualGroundForcing.eqDecision_coded
+#check IUActualGroundForcing.atomic_eq_iff
+#print axioms IUActualGroundForcing.atomic_eq_iff
+#check IUActualGroundForcing.atomic_mem_iff
+#print axioms IUActualGroundForcing.atomic_mem_iff
+#check IUActualGroundForcing.groundMembershipTable_subset
+#print axioms IUActualGroundForcing.groundMembershipTable_subset
+#check IUActualGroundForcing.mem_groundMembershipTable
+#print axioms IUActualGroundForcing.mem_groundMembershipTable
+#check IUActualGroundForcing.TableFormula
+#print axioms IUActualGroundForcing.TableFormula
+#check IUActualGroundForcing.TableFragment
+#print axioms IUActualGroundForcing.TableFragment
+#check IUActualGroundForcing.tableFormula_iff
+#print axioms IUActualGroundForcing.tableFormula_iff
+#check IUActualGroundForcing.groundMembershipTable_mem
+#print axioms IUActualGroundForcing.groundMembershipTable_mem
+#check IUActualGroundForcing.Membership.Tm
+#print axioms IUActualGroundForcing.Membership.Tm
+#check IUActualGroundForcing.Membership.Fm
+#print axioms IUActualGroundForcing.Membership.Fm
+#check IUActualGroundForcing.Membership.bound
+#print axioms IUActualGroundForcing.Membership.bound
+#check IUActualGroundForcing.Membership.pack
+#print axioms IUActualGroundForcing.Membership.pack
+#check IUActualGroundForcing.Membership.equal
+#print axioms IUActualGroundForcing.Membership.equal
+#check IUActualGroundForcing.Membership.member
+#print axioms IUActualGroundForcing.Membership.member
+#check IUActualGroundForcing.Membership.both
+#print axioms IUActualGroundForcing.Membership.both
+#check IUActualGroundForcing.Membership.either
+#print axioms IUActualGroundForcing.Membership.either
+#check IUActualGroundForcing.Membership.implies
+#print axioms IUActualGroundForcing.Membership.implies
+#check IUActualGroundForcing.Membership.equiv
+#print axioms IUActualGroundForcing.Membership.equiv
+#check IUActualGroundForcing.Membership.negation
+#print axioms IUActualGroundForcing.Membership.negation
+#check IUActualGroundForcing.Membership.A
+#print axioms IUActualGroundForcing.Membership.A
+#check IUActualGroundForcing.Membership.E
+#print axioms IUActualGroundForcing.Membership.E
+#check IUActualGroundForcing.Membership.Ab
+#print axioms IUActualGroundForcing.Membership.Ab
+#check IUActualGroundForcing.Membership.Eb
+#print axioms IUActualGroundForcing.Membership.Eb
+#check IUActualGroundForcing.Membership.unordered
+#print axioms IUActualGroundForcing.Membership.unordered
+#check IUActualGroundForcing.Membership.ordered
+#print axioms IUActualGroundForcing.Membership.ordered
+#check IUActualGroundForcing.Membership.inProduct
+#print axioms IUActualGroundForcing.Membership.inProduct
+#check IUActualGroundForcing.Membership.separate
+#print axioms IUActualGroundForcing.Membership.separate
+#check IUActualGroundForcing.Membership.replaceBy
+#print axioms IUActualGroundForcing.Membership.replaceBy
+#check IUActualGroundForcing.Membership.validGraph
+#print axioms IUActualGroundForcing.Membership.validGraph
+#check IUActualGroundForcing.Membership.covers
+#print axioms IUActualGroundForcing.Membership.covers
+#check IUActualGroundForcing.Membership.leastGraph
+#print axioms IUActualGroundForcing.Membership.leastGraph
+#check IUActualGroundForcing.Membership.side
+#print axioms IUActualGroundForcing.Membership.side
+#check IUActualGroundForcing.Membership.post
+#print axioms IUActualGroundForcing.Membership.post
+#check IUActualGroundForcing.Membership.forced
+#print axioms IUActualGroundForcing.Membership.forced
+#check IUActualGroundForcing.Membership.certified
+#print axioms IUActualGroundForcing.Membership.certified
+#check IUActualGroundForcing.Membership.witness
+#print axioms IUActualGroundForcing.Membership.witness
+#check IUActualGroundForcing.Membership.failure
+#print axioms IUActualGroundForcing.Membership.failure
+#check IUActualGroundForcing.Membership.decidesWitness
+#print axioms IUActualGroundForcing.Membership.decidesWitness
+#check IUActualGroundForcing.Membership.decidesEq
+#print axioms IUActualGroundForcing.Membership.decidesEq
+#check IUActualGroundForcing.Membership.forcesMem
+#print axioms IUActualGroundForcing.Membership.forcesMem
+#check IUActualGroundForcing.Membership.table
+#print axioms IUActualGroundForcing.Membership.table
+#check IUActualGroundForcing.Membership.Clause
+#print axioms IUActualGroundForcing.Membership.Clause
+#check IUActualGroundForcing.Membership.Clause.code
+#print axioms IUActualGroundForcing.Membership.Clause.code
+#check IUActualGroundForcing.Membership.Clause.closed
+#print axioms IUActualGroundForcing.Membership.Clause.closed
+#check IUActualGroundForcing.ModelsGround
+#print axioms IUActualGroundForcing.ModelsGround
+#check IUActualGroundForcing.ModelsGround.base
+#print axioms IUActualGroundForcing.ModelsGround.base
+#check IUActualGroundForcing.ModelsGround.eval
+#print axioms IUActualGroundForcing.ModelsGround.eval
+#check IUActualGroundForcing.ModelsGround.checkFragment
+#print axioms IUActualGroundForcing.ModelsGround.checkFragment
+#check IUActualGroundForcing.ModelsGround.eqFragment
+#print axioms IUActualGroundForcing.ModelsGround.eqFragment
+#check IUActualGroundForcing.ModelsGround.decisionFragment
+#print axioms IUActualGroundForcing.ModelsGround.decisionFragment
+#check IUActualGroundForcing.ModelsGround.tableFragment
+#print axioms IUActualGroundForcing.ModelsGround.tableFragment
+#check IUActualGroundForcing.readTable
+#print axioms IUActualGroundForcing.readTable
+#check IUActualGroundForcing.mem_readTable
+#print axioms IUActualGroundForcing.mem_readTable
+#check IUActualGroundForcing.measurable_readTable
+#print axioms IUActualGroundForcing.measurable_readTable
+#check IUActualGroundForcing.tapeSet
+#print axioms IUActualGroundForcing.tapeSet
+#check IUActualGroundForcing.setTape
+#print axioms IUActualGroundForcing.setTape
+#check IUActualGroundForcing.setTape_true
+#print axioms IUActualGroundForcing.setTape_true
+#check IUActualGroundForcing.tapeSet_setTape
+#print axioms IUActualGroundForcing.tapeSet_setTape
+#check IUActualGroundForcing.readTape
+#print axioms IUActualGroundForcing.readTape
+#check IUActualGroundForcing.readTape_setTape
+#print axioms IUActualGroundForcing.readTape_setTape
+#check IUActualGroundForcing.readTape_true
+#print axioms IUActualGroundForcing.readTape_true
+#check IUActualGroundForcing.readTape_cylinders
+#print axioms IUActualGroundForcing.readTape_cylinders
+#check IUActualGroundForcing.measurable_readTape
+#print axioms IUActualGroundForcing.measurable_readTape
+#check IUActualGroundForcing.borel_readTape
+#print axioms IUActualGroundForcing.borel_readTape
+#check IUActualGroundForcing.GroundPower
+#print axioms IUActualGroundForcing.GroundPower
+#check IUActualGroundForcing.GroundTable
+#print axioms IUActualGroundForcing.GroundTable
+#check IUActualGroundForcing.countable_groundTable
+#print axioms IUActualGroundForcing.countable_groundTable
+#check IUActualGroundForcing.countable_groundPower
+#print axioms IUActualGroundForcing.countable_groundPower
+#check IUActualGroundForcing.countable_readTape
+#print axioms IUActualGroundForcing.countable_readTape
+#check IUActualGroundForcing.countable_conditions
+#print axioms IUActualGroundForcing.countable_conditions
+#check IUActualGroundForcing.countable_conditions_of_groundPower
+#print axioms IUActualGroundForcing.countable_conditions_of_groundPower
+#check IUActualGroundForcing.exists_numbering
+#print axioms IUActualGroundForcing.exists_numbering
+#check IUActualGroundForcing.exists_numbering_of_groundPower
+#print axioms IUActualGroundForcing.exists_numbering_of_groundPower
+#check IUActualGroundForcing.ground_subset_extension
+#print axioms IUActualGroundForcing.ground_subset_extension
+#check IUActualGroundForcing.filterSet_mem_extension
+#print axioms IUActualGroundForcing.filterSet_mem_extension
+#check IUActualGroundForcing.filterSet_mem_of_sameExtension
+#print axioms IUActualGroundForcing.filterSet_mem_of_sameExtension
+#check IUActualGroundForcing.groundMembershipTable_iff
+#print axioms IUActualGroundForcing.groundMembershipTable_iff
+#check IUActualGroundForcing.readTable_val
+#print axioms IUActualGroundForcing.readTable_val
+#check IUActualGroundForcing.sameExtension_name
+#print axioms IUActualGroundForcing.sameExtension_name
+#check IUActualGroundForcing.sameExtension_table
+#print axioms IUActualGroundForcing.sameExtension_table
+#check IUActualGroundForcing.sameExtension_readTable
+#print axioms IUActualGroundForcing.sameExtension_readTable
+#check IUActualGroundForcing.sameExtension_readTape
+#print axioms IUActualGroundForcing.sameExtension_readTape
+#check IUActualGroundForcing.ground_atomic_eq
+#print axioms IUActualGroundForcing.ground_atomic_eq
+#check IUActualGroundForcing.ground_atomic_mem
+#print axioms IUActualGroundForcing.ground_atomic_mem
+#check IUActualGroundForcing.ground_table
+#print axioms IUActualGroundForcing.ground_table
+#check IUActualGroundForcing.same_extension_reader
+#print axioms IUActualGroundForcing.same_extension_reader
+#check IUActualGroundForcing.countable_ground_readers
+#print axioms IUActualGroundForcing.countable_ground_readers
