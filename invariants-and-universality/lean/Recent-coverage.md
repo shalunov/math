@@ -573,6 +573,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 9.2.1 | [IU921Printed](preserved-codex/921-whole/src/IU921Printed.lean) | Typical constant selection from the actual Borel invariant nonempty Kσ field: every Borel selector on the fair and residual products, separate common points and lightface hyperarithmetic refinements. [Exact original verification](preserved-codex/921-whole/README.md). |
 
+| 2.3.3 | [IU233](preserved-codex/233-whole/src/IU233.lean) | Under either nondegenerate reading, no proper extension iff collapse or avoidance for arbitrary Borel targets, simultaneously for countably many tests, with only avoidance for reductions. [Exact original verification](preserved-codex/233-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
