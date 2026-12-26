@@ -20,8 +20,10 @@ The [source manifest](verification/EACSurfaceExistence16.sources.sha256) covers 
 After building the headline from this directory, the reproduction command is:
 
 ```sh
-lake env bash verification/replay43/EACIndependentReplay43.sh
+bash verification/replay43/EACIndependentReplay43.sh
 ```
+
+The script reads Lake’s compiled-module search path without invoking `lake env` with a child process. This avoids Linux’s per-variable limit when Lake’s source search path is large.
 
 The recorded run checked the original compiled bodies; it does not certify a fresh source build from this checkout or constitute a Palomar hosted verdict.
 
