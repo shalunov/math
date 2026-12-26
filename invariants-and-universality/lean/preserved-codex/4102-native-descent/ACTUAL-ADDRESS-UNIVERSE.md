@@ -1,0 +1,3 @@
+# Actual internal addressed universe (scoped §4.10.2)
+
+`IU4102ActualAddressUniverse.actualAddressUniverse` builds the full raw universe, positive-multiple-three disjoint spaced omega ladders, actual physical word/parent layouts, the whole rank evaluator with each prefix comparison, and the literal quotient X/P_a. It takes the stated internal ZF, omega, AD, ordinal and countability assumptions, not an offered layout. It does not identify this quotient with the separate tower row Q_a or prove the full interval bounds/attainment or internal AD canonizer. The seven exact original strict and separate named stock-kernel checks returned zero; all ten audited declarations use only the standard or empty axioms. Public provider choices are unchanged (`WORD-PUBLIC-PINS.tsv`).
