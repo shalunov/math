@@ -1,0 +1,273 @@
+import IU322Conditional
+set_option pp.deepTerms true
+set_option pp.fullNames true
+#print IU321.OrdinalCopy
+#print IU321.OrdinalBorel
+#print IU321.BorelLift
+#print IU321.PreservesShapes
+#print IU321.MixedBorel
+#print IU321.equalArrays
+#print IU321.MixedOn
+#print IU322.Pairs
+#print IU322.Rule
+#print IU322.key
+#print IU322.cData
+#print IU322.sData
+#print IU322.cIndex
+#print IU322.sIndex
+#print IU322.separate
+#print sig IU321.common_mixed_from_ordinals
+#print axioms IU321.common_mixed_from_ordinals
+#print sig CE.Invariant.canonical
+#print axioms CE.Invariant.canonical
+#print IU823FO.AD
+#print IU322.Internal.Small
+#print IU322.Internal.Large
+#print IU322.Internal.closed
+#print IU322.Internal.actual
+#print IU322.Internal.injection
+#print IU322.Internal.On
+#print IU322.Internal.supp
+#print IU322.supportOf
+#print IU322.labels
+#print IU311Internal.Printed311AD
+#print IU311Internal.Copy
+#print IU311Internal.Sections
+#print IU311Internal.Family
+#print CE321.OrdinalProjection
+#print CE321.Uniform
+#print CE321.Copy
+#print CE321.Listed
+#print CE321.Endless
+#print CE321.Tuple
+#print CE321.Meets
+#print CE321.joint
+#print CE321.BorelLift
+#print IU311OrdinaryWhole.Core
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[`propext,`Classical.choice,`Quot.sound]
+  let mut names := #["module\tname\tkind\tdependencies\taxioms"]
+  let mut edges := #["module\tname\treference\towner"]
+  let mut checked : Nat := 0
+  let mut thms : Nat := 0
+  let targets := #[`IU322Ordinary,`IU322CarrierBridge,`IU322ShapeBridge,`IU322UnaryTransport,`IU322Tagged,`IU322MixedTransport,`IU322Conditional]
+  for target in targets do
+    let some idx := env.getModuleIdx? target | throwError "missing target"
+    let data := env.header.moduleData[idx.toNat]!
+    unless data.constNames == data.constants.map (·.name) do throwError "inventory mismatch"
+    for ci in data.constants do
+      let n := ci.name
+      unless env.getModuleIdxFor? n == some idx do throwError "incorrect owner {n}"
+      if ci.isUnsafe || ci.isPartial then throwError "disallowed {n}"
+      let kind ← match ci with
+        | .axiomInfo _ => throwError "project axiom {n}"
+        | .defnInfo _ => pure "definition"
+        | .thmInfo _ => pure "theorem"
+        | .ctorInfo _ => pure "constructor"
+        | .inductInfo _ => pure "inductive"
+        | .recInfo _ => pure "recursor"
+        | .opaqueInfo _ => pure "opaque"
+        | .quotInfo _ => pure "quotient"
+      if kind == "theorem" then thms := thms+1
+      let mut deps : Array String := #[]
+      for k in ci.getUsedConstantsAsSet do
+        unless (env.find? k).isSome do throwError "missing reference {k} in {n}"
+        let some owner := env.getModuleIdxFor? k | throwError "unknown {k}"
+        edges := edges.push s!"{target}\t{n}\t{k}\t{env.header.modules[owner.toNat]!.module}"
+        checked := checked+1
+        deps := deps.push k.toString
+      let axs ← Lean.collectAxioms n
+      unless axs.all allowed.contains do throwError "unapproved axiom in {n}"
+      names := names.push s!"{target}\t{n}\t{kind}\t{String.intercalate "," deps.toList}\t{String.intercalate "," (axs.toList.map Name.toString)}"
+  IO.FS.writeFile "receipts/edges.tsv" (String.intercalate "\n" edges.toList ++ "\n")
+  IO.FS.writeFile "receipts/constants.tsv" (String.intercalate "\n" names.toList ++ "\n")
+  let mut rows := #["module\tdirect_imports"]
+  for m in env.header.modules, d in env.header.moduleData do
+    let imports := d.imports.toList.map fun a => a.module.toString
+    rows := rows.push s!"{m.module}\t{String.intercalate "," imports}"
+  IO.FS.writeFile "receipts/import-graph.tsv" (String.intercalate "\n" rows.toList ++ "\n")
+  logInfo m!"Checked {targets.size} targets, {names.size-1} constants, {thms} theorems, {checked} references, missing 0, unapproved axioms 0."
+#print sig IU311OrdinalDock.ordinalCopy
+#print axioms IU311OrdinalDock.ordinalCopy
+#print sig IU311OrdinaryWhole.printed_3_1_1_ordinary
+#print axioms IU311OrdinaryWhole.printed_3_1_1_ordinary
+#print sig IU322.ordinary_on_one_copy
+#print axioms IU322.ordinary_on_one_copy
+#print sig IU322.no_collapse_of_blocks
+#print axioms IU322.no_collapse_of_blocks
+#print sig IU322.Internal.no_collapse
+#print axioms IU322.Internal.no_collapse
+#print sig IU322.Internal.model_on_one_copy
+#print axioms IU322.Internal.model_on_one_copy
+#print sig IU322.Internal.infinite_distinct
+#print axioms IU322.Internal.infinite_distinct
+#print sig IU322.Internal.rule_table
+#print axioms IU322.Internal.rule_table
+#print sig IU322.all_occur
+#print axioms IU322.all_occur
+#print sig IU322.classify_unordered
+#print axioms IU322.classify_unordered
+#print sig CE321.common_copy
+#print axioms CE321.common_copy
+#print sig IU322.observations
+#print axioms IU322.observations
+#print sig IU322.oneArity
+#print axioms IU322.oneArity
+#print sig IU322.actual_core
+#print axioms IU322.actual_core
+#print sig IU322.same_bank
+#print axioms IU322.same_bank
+#print sig IU322.no_merge_countable
+#print axioms IU322.no_merge_countable
+#print sig IU322.no_merge_infinite
+#print axioms IU322.no_merge_infinite
+#print sig IU322.no_merge_parameters
+#print axioms IU322.no_merge_parameters
+#print sig IU322.printed_fifteen_rules_3_2_2_ZFC
+#print axioms IU322.printed_fifteen_rules_3_2_2_ZFC
+#print sig IU322.Internal.inverseAt
+#print axioms IU322.Internal.inverseAt
+#print sig IU322.Internal.inverseV
+#print axioms IU322.Internal.inverseV
+#print sig IU322.Internal.inverse_eq
+#print axioms IU322.Internal.inverse_eq
+#print sig IU322.Internal.roster_small
+#print axioms IU322.Internal.roster_small
+#print sig IU322.Internal.roster_hat
+#print axioms IU322.Internal.roster_hat
+#print sig IU322.Internal.large_from_injections
+#print axioms IU322.Internal.large_from_injections
+#print sig IU322.Internal.roster_large
+#print axioms IU322.Internal.roster_large
+#print sig IU322.Internal.copy_injection
+#print axioms IU322.Internal.copy_injection
+#print sig IU322.Internal.num_iff
+#print axioms IU322.Internal.num_iff
+#print sig IU322.Internal.pos
+#print axioms IU322.Internal.pos
+#print sig IU322.Internal.pos_inj
+#print axioms IU322.Internal.pos_inj
+#print sig IU322.Internal.mem_four
+#print axioms IU322.Internal.mem_four
+#print sig IU322.Internal.finite_graph
+#print axioms IU322.Internal.finite_graph
+#print sig IU322.Internal.internal_finite
+#print axioms IU322.Internal.internal_finite
+#print sig IU322.Internal.table4
+#print axioms IU322.Internal.table4
+#print sig IU322.Internal.table_spec
+#print axioms IU322.Internal.table_spec
+#print sig IU322.Internal.table_vector
+#print axioms IU322.Internal.table_vector
+#print sig IU322.Internal.table_act
+#print axioms IU322.Internal.table_act
+#print sig IU322.Internal.trace4
+#print axioms IU322.Internal.trace4
+#print sig IU322.Internal.trace_code
+#print axioms IU322.Internal.trace_code
+#print sig IU322.Internal.internal_shape
+#print axioms IU322.Internal.internal_shape
+#print sig IU322.Internal.equal_shape
+#print axioms IU322.Internal.equal_shape
+#print sig IU322.Internal.copy_shapes
+#print axioms IU322.Internal.copy_shapes
+#print sig IU322.Internal.oneIndex
+#print axioms IU322.Internal.oneIndex
+#print sig IU322.Internal.mem_one
+#print axioms IU322.Internal.mem_one
+#print sig IU322.Internal.index_ordinal
+#print axioms IU322.Internal.index_ordinal
+#print sig IU322.Internal.unary_spec
+#print axioms IU322.Internal.unary_spec
+#print sig IU322.Internal.unary_input_of
+#print axioms IU322.Internal.unary_input_of
+#print sig IU322.Internal.unaryMap
+#print axioms IU322.Internal.unaryMap
+#print sig IU322.Internal.unaryMap_spec
+#print axioms IU322.Internal.unaryMap_spec
+#print sig IU322.Internal.arOne
+#print axioms IU322.Internal.arOne
+#print sig IU322.Internal.roster
+#print axioms IU322.Internal.roster
+#print sig IU322.Internal.slot
+#print axioms IU322.Internal.slot
+#print sig IU322.Internal.unary_family
+#print axioms IU322.Internal.unary_family
+#print sig IU322.Internal.full_cell
+#print axioms IU322.Internal.full_cell
+#print sig IU322.Internal.hit
+#print axioms IU322.Internal.hit
+#print sig IU322.Internal.hit_iff
+#print axioms IU322.Internal.hit_iff
+#print sig IU322.Internal.piece
+#print axioms IU322.Internal.piece
+#print sig IU322.Internal.unary_comparison
+#print axioms IU322.Internal.unary_comparison
+#print sig IU322.Internal.no_merge_of_printed
+#print axioms IU322.Internal.no_merge_of_printed
+#print sig IU322.Internal.ce_graph
+#print axioms IU322.Internal.ce_graph
+#print sig IU322.Internal.listed_small
+#print axioms IU322.Internal.listed_small
+#print sig IU322.Internal.ce_large
+#print axioms IU322.Internal.ce_large
+#print sig IU322.Internal.ix2
+#print axioms IU322.Internal.ix2
+#print sig IU322.Internal.at2
+#print axioms IU322.Internal.at2
+#print sig IU322.Internal.mem_two
+#print axioms IU322.Internal.mem_two
+#print sig IU322.Internal.at2_inj
+#print axioms IU322.Internal.at2_inj
+#print sig IU322.Internal.table2
+#print axioms IU322.Internal.table2
+#print sig IU322.Internal.table2_spec
+#print axioms IU322.Internal.table2_spec
+#print sig IU322.Internal.tuple2
+#print axioms IU322.Internal.tuple2
+#print sig IU322.Internal.lift_table
+#print axioms IU322.Internal.lift_table
+#print sig IU322.Internal.sideCode
+#print axioms IU322.Internal.sideCode
+#print sig IU322.Internal.pack
+#print axioms IU322.Internal.pack
+#print sig IU322.Internal.pack_inj
+#print axioms IU322.Internal.pack_inj
+#print sig IU322.Internal.side_mem
+#print axioms IU322.Internal.side_mem
+#print sig IU322.Internal.side_bot
+#print axioms IU322.Internal.side_bot
+#print sig IU322.Internal.side_top
+#print axioms IU322.Internal.side_top
+#print sig IU322.Internal.side_cap
+#print axioms IU322.Internal.side_cap
+#print sig IU322.Internal.side_column
+#print axioms IU322.Internal.side_column
+#print sig IU322.Internal.ceJoint
+#print axioms IU322.Internal.ceJoint
+#print sig IU322.Internal.ce_mem
+#print axioms IU322.Internal.ce_mem
+#print sig IU322.Internal.ce_eq
+#print axioms IU322.Internal.ce_eq
+#print sig IU322.Internal.well_one
+#print axioms IU322.Internal.well_one
+#print sig IU322.Internal.ce_uniform
+#print axioms IU322.Internal.ce_uniform
+#print sig IU322.Internal.ce_preserves
+#print axioms IU322.Internal.ce_preserves
+#print sig IU322.Internal.evaluations
+#print axioms IU322.Internal.evaluations
+#print sig IU322.Internal.evaluation_graph
+#print axioms IU322.Internal.evaluation_graph
+#print sig IU322.Internal.mixed_transport
+#print axioms IU322.Internal.mixed_transport
+#print sig IU322.Internal.space_sub
+#print axioms IU322.Internal.space_sub
+#print sig IU322.Internal.pair_monotone
+#print axioms IU322.Internal.pair_monotone
+#print sig IU322.Internal.no_merge_any
+#print axioms IU322.Internal.no_merge_any
+#print sig IU322.Internal.fifteen_of_internal_inputs
+#print axioms IU322.Internal.fifteen_of_internal_inputs
