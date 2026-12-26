@@ -571,6 +571,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | 8.9.2 | [Choosing small tests](preserved-codex/892-choosing-small-tests/src/IU892Printed.lean#L13-L24), [verification](preserved-codex/892-choosing-small-tests/README.md) | In arbitrary internal ZF+AD membership models, both original small-test arms for any ordered internally finite mixed category/measure word: a Borel null target, and a jointly Borel relation with null vertical sections everywhere under the stated countable-set avoidance. |
 | 13.1.2 | [IUAnalyticJumps](transport/IUAnalyticJumps.lean#L104-L130), [verification](preserved-codex/1312/README.md) | A fixed answer for each analytic quota system on a single copy exists exactly when every joint Borel homomorphism has a full-degree fiber; the ordinal jump criterion uses the sharp bad-cut threshold and the printed nonreduction orientation |
 
+| 9.2.1 | [IU921Printed](preserved-codex/921-whole/src/IU921Printed.lean) | Typical constant selection from the actual Borel invariant nonempty Kσ field: every Borel selector on the fair and residual products, separate common points and lightface hyperarithmetic refinements. [Exact original verification](preserved-codex/921-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).

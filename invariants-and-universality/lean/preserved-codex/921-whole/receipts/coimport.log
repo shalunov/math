@@ -1,0 +1,71 @@
+def InvariantsUniversality.OrbitCompact.FieldInvariant.{u, w} : {X : Type u} →
+  {Y : Type w} → (X → X → Prop) → Set (X × Y) → Prop :=
+fun {X} {Y} E P => ∀ (x x' : X), E x x' → Prod.mk x ⁻¹' P = Prod.mk x' ⁻¹' P
+def InvariantsUniversality.OrbitCompact.Classifiable.{u_1} : {X : Type u_1} →
+  [MeasurableSpace X] → (X → X → Prop) → Prop :=
+fun {X} [MeasurableSpace X] E => ∃ arity f, Measurable f ∧ ∀ (x y : X), E x y ↔ OrbitCompact.RelIso arity (f x) (f y)
+def InvariantsUniversality.OrbitCompact.Decomposes.{u, w} : {X : Type u} →
+  [MeasurableSpace X] → {Y : Type w} → [TopologicalSpace Y] → (X → X → Prop) → Set (X × Y) → Prop :=
+fun {X} [MeasurableSpace X] {Y} [TopologicalSpace Y] E P =>
+  ∃ C,
+    (∀ (j : ℕ), Measurable (C j)) ∧
+      (∀ (x : X), ⋃ j, ↑(C j x) = Prod.mk x ⁻¹' P) ∧
+        ∀ (x x' : X), E x x' → (Set.range fun j => C j x) = Set.range fun j => C j x'
+InvariantsUniversality.OrbitCompact.invariant_compact_decomposition.{u, w} {X : Type u} [MeasurableSpace X] {Y : Type w}
+  [TopologicalSpace Y] [StandardBorelSpace X] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y] {E : X → X → Prop}
+  (h : OrbitCompact.Classifiable E) {P : Set (X × Y)} (mP : MeasurableSet P) (inv : OrbitCompact.FieldInvariant E P)
+  (sP : ∀ (x : X), IsSigmaCompact (Prod.mk x ⁻¹' P)) : OrbitCompact.Decomposes E P
+InvariantsUniversality.OrbitCompact.ranges_to_structures.{u_1} {X : Type u_1} [MeasurableSpace X] (E : X → X → Prop)
+  (θ : X → ℕ → ℝ) (hθ : Measurable θ) (red : ∀ (x y : X), E x y ↔ Set.range (θ x) = Set.range (θ y)) :
+  OrbitCompact.Classifiable E
+@[reducible] def InvariantsUniversality.RowPermutation.C : Type :=
+ℕ → Bool
+@[reducible] def InvariantsUniversality.RowPermutation.Ω : Type :=
+ℕ → C
+@[reducible] def InvariantsUniversality.RowPermutation.μ : Measure Ω :=
+Measure.infinitePi fun x => RowPermutation.rowLaw
+StandardBorelSpace.pi_countable
+Encodable.finPi 3 fun a => ℕ
+@[reducible] def InvariantsUniversality.RowCore.Family : Type :=
+Ω → Set C
+structure InvariantsUniversality.RowCore.Listed (L : Filter Ω) (A : RowCore.Family) : Prop
+number of parameters: 2
+fields:
+  InvariantsUniversality.RowCore.Listed.count : ∀ (x : Ω), (A x).Countable
+  InvariantsUniversality.RowCore.Listed.enum : ∃ k,
+      (∀ (n : ℕ), Measurable (k n)) ∧ ∀ᶠ (x : Ω) in L, (Set.range fun n => k n x) = RowCore.padded A x
+constructor:
+  InvariantsUniversality.RowCore.Listed.mk {L : Filter Ω} {A : RowCore.Family} (count : ∀ (x : Ω), (A x).Countable)
+    (enum : ∃ k, (∀ (n : ℕ), Measurable (k n)) ∧ ∀ᶠ (x : Ω) in L, (Set.range fun n => k n x) = RowCore.padded A x) :
+    RowCore.Listed L A
+def InvariantsUniversality.RowCore.BitChanges : RowCore.Family → Prop :=
+fun A => ∀ (x y : Ω), (∀ (i : ℕ), {j | x i j ≠ y i j}.Finite) → A x = A y
+InvariantsUniversality.RowCore.Listed.regular {L : Filter Ω} {A : RowCore.Family} (a : RowCore.Listed L A) :
+  RowCore.Regular L A
+InvariantsUniversality.RowCore.prob_bit_capture {A : RowCore.Family} (a : RowCore.Listed (ae μ) A)
+  (i : RowCore.BitChanges A) : RowCore.Capture (ae μ) A
+InvariantsUniversality.RowCore.cat_bit_capture {A : RowCore.Family} (a : RowCore.Listed (residual Ω) A)
+  (i : RowCore.BitChanges A) : RowCore.Capture (residual Ω) A
+@[reducible] def InvariantsUniversality.TypicalConstantSelection.Baire : Type :=
+ℕ → ℕ
+def InvariantsUniversality.TypicalConstantSelection.F : Ω → Ω → Prop :=
+fun x z => {i | {j | x i j ≠ z i j}.Infinite}.Finite
+def InvariantsUniversality.TypicalConstantSelection.FieldInvariant : (Ω → Ω → Prop) → Set (Ω × Baire) → Prop :=
+fun E P => ∀ (x x' : Ω), E x x' → Prod.mk x ⁻¹' P = Prod.mk x' ⁻¹' P
+def InvariantsUniversality.TypicalConstantSelection.Labels : Set (Ω × Baire) → Prop :=
+fun P =>
+  ∃ A K,
+    ∀ L ∈ {ae μ, residual Ω},
+      RowCore.Regular L A ∧ RowCore.Capture L A ∧ ∀ᶠ (x : Ω) in L, Prod.mk x ⁻¹' P = ⋃ v ∈ A x, K v
+def InvariantsUniversality.TypicalConstantSelection.LightfaceDelta11 : Set (Ω × Baire) → Prop :=
+fun P => Projection fieldRead P ∧ Projection fieldRead Pᶜ
+def InvariantsUniversality.TypicalConstantSelection.Hyperarithmetic : Baire → Prop :=
+fun y => Projection digitRead {p | y p.1 = p.2} ∧ Projection digitRead {p | y p.1 ≠ p.2}
+InvariantsUniversality.TypicalConstantSelection.selection_of_labels (P : Set (Ω × Baire)) (hF : FieldInvariant F P)
+  (hK : ∀ (x : Ω), IsSigmaCompact (Prod.mk x ⁻¹' P)) (hne : ∀ (x : Ω), (Prod.mk x ⁻¹' P).Nonempty) (h : Labels P) :
+  (∀ (s : Ω → Baire),
+      Measurable s →
+        (∀ (z : Ω), (z, s z) ∈ P) →
+          (∀ᵐ (p : Ω × Ω) ∂μ.prod μ, (p.1, s p.2) ∈ P) ∧ ∀ᶠ (p : Ω × Ω) in residual (Ω × Ω), (p.1, s p.2) ∈ P) ∧
+    (∃ y, (∀ᵐ (x : Ω) ∂μ, (x, y) ∈ P) ∧ (LightfaceDelta11 P → Hyperarithmetic y)) ∧
+      ∃ y, (∀ᶠ (x : Ω) in residual Ω, (x, y) ∈ P) ∧ (LightfaceDelta11 P → Hyperarithmetic y)
