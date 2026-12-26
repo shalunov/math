@@ -1,0 +1,1052 @@
+    ∃ S : Set X, MeasurableSet S ∧ (∀ᵐ x ∂μ, x ∈ S) ∧ (∀ g : A, ∀ x ∈ S, g • x ∈ S) ∧
+    ∃ R : ℕ → X → X → Prop,
+      (∀ n, MeasurableSet {p : X × X | R n p.1 p.2}) ∧
+      (∀ n x, R n x x ↔ x ∈ S) ∧
+      (∀ n x y, R n x y → R n y x) ∧
+      (∀ n x y z, R n x y → R n y z → R n x z) ∧
+      (∀ n x, {y | R n x y}.Finite) ∧
+      (∀ n x y, R n x y → R (n+1) x y) ∧
+      ∀ x y, (∃ n, R n x y) ↔ x ∈ S ∧ y ∈ S ∧ y ∈ orbit A x := by
+  obtain ⟨s,hs,ha⟩ := eventual_maps μ amen
+  let S := {x : X | ∀ g : A, ∀ᶠ n in atTop, s n x = s n (g • x)}
+  have mS : MeasurableSet S := by
+    simp only [S, eventually_atTop]
+    exact (Measurable.forall fun g => Measurable.exists fun _ => Measurable.forall fun n =>
+      measurable_const.imp ((hs n).1.eq ((hs n).1.comp (measurable_id.const_smul g)))).setOf
+  let R (n : ℕ) (x y : X) := x ∈ S ∧ y ∈ S ∧ ∀ k ≥ n, s k x = s k y
+  refine ⟨S,mS,ha,?_,R,?_,?_,?_,?_,?_,?_,?_⟩
+  · intro g x hx h
+    filter_upwards [hx g,hx (h*g)] with i e e'
+    rw [mul_smul] at e'
+    exact e.symm.trans e'
+  · intro n
+    exact (mS.preimage measurable_fst).inter ((mS.preimage measurable_snd).inter
+      (Measurable.forall fun k => measurable_const.imp
+        (((hs k).1.comp measurable_fst).eq ((hs k).1.comp measurable_snd))).setOf)
+  · intro n x
+    exact ⟨fun h => h.1,fun h => ⟨h,h,fun _ _ => rfl⟩⟩
+  · exact fun _ _ _ h => ⟨h.2.1,h.1,fun k hk => (h.2.2 k hk).symm⟩
+  · exact fun _ _ _ _ h t => ⟨h.1,t.2.1,fun k hk => (h.2.2 k hk).trans (t.2.2 k hk)⟩
+  · exact fun n x => ((hs n).2.1 (s n x)).subset fun y hy => (hy.2.2 n le_rfl).symm
+  · exact fun _ _ _ h => ⟨h.1,h.2.1,fun k hk => h.2.2 k (by omega)⟩
+  · intro x y
+    constructor
+    · rintro ⟨n,hx,hy,h⟩
+      have ex : (orbitRel A X) (s n x) x := (hs n).2.2 x
+      have ey : (orbitRel A X) (s n y) y := (hs n).2.2 y
+      rw [h n le_rfl] at ex
+      exact ⟨hx,hy,(orbitRel A X).iseqv.trans ((orbitRel A X).iseqv.symm ey) ex⟩
+    · rintro ⟨hx,hy,h⟩
+      obtain ⟨g,rfl⟩ := mem_orbit_iff.mp h
+      obtain ⟨n,hn⟩ := eventually_atTop.mp (hx g)
+      exact ⟨n,hx,hy,hn⟩
+
+end IU1075.CFW
+```
+
+## new/IUTarget1075.lean
+
+3424 bytes · Git 7dca28396aea26af90e563ae45042f779fca8c95 · SHA-256 06381bd8cdc0fe2ec4cad2aab888bf111574b12ab7a965e120172fce5c43b2e1
+
+```lean
+import IUCFW1075
+
+/-! Join the unchanged adjustment receiver to the target exhaustion.
+The source and target conull sets are deliberately kept separate. -/
+namespace IU1075
+open MeasureTheory MulAction IUPostPopa
+open scoped ENNReal
+variable {Γ G Q Ω X : Type} [Group Γ] [Countable Γ] [Group G] [Countable G]
+  [Group Q] [Countable Q] [MeasurableSpace Ω] [MulAction Γ Ω] [MeasurableConstSMul Γ Ω]
+  [MeasurableSpace X] [StandardBorelSpace X] [MulAction G X] [MeasurableConstSMul G X]
+
+theorem adjustment_to_exhaustion
+    (μ : Measure Ω) [IsProbabilityMeasure μ] [SMulInvariantMeasure Γ Ω μ]
+    (π : G →* Q) (hπ : Function.Surjective π) (amen : Amenable π.ker) (F : Subgroup Q)
+    (S : Set Ω) (hS : MeasurableSet S) (hfull : ∀ᵐ u ∂μ, u ∈ S)
+    (hinv : ∀ γ : Γ, ∀ u : S, γ • u.val ∈ S)
+    (f : Ω → X) (hf : Measurable fun u : S => f u.val)
+    (hfib : ∀ y : X, {u ∈ S | f u = y}.Countable)
+    (hstab : ∀ u : S, (stabilizer G (f u.val)).map π = F)
+    (c : Γ → S → D₀ F)
+    (old : ∀ γ : Γ, ∀ u : S, ∃ g : G,
+      g • f u.val = f (γ • u.val) ∧ Above π F g (c γ u))
+    (t : S → D₀ F) (ht : Measurable[inferInstance, ⊤] t) (ρ : Γ →* D₀ F)
+    (popa : ∀ γ : Γ, ∀ u : S, c γ u = t (shift hinv γ u) * ρ γ * (t u)⁻¹) :
+    ∃ f' : Ω → X, (∀ u : S, f' u.val = (lift π F hπ (t u))⁻¹ • f u.val) ∧
+      Measurable (fun u : S => f' u.val) ∧ AEMeasurable f' μ ∧
+      (∀ y : X, {u ∈ S | f' u = y}.Countable) ∧
+      (∀ u : S, (stabilizer G (f' u.val)).map π = F) ∧
+      (∀ u ∈ S, ∀ v ∈ orbit ρ.ker u, v ∈ S ∧ f' v ∈ orbit π.ker (f' u)) ∧
+    ∃ T : Set X, MeasurableSet T ∧ (∀ g : π.ker, ∀ y ∈ T, g • y ∈ T) ∧
+      (∀ᵐ u ∂μ, f' u ∈ T) ∧ (∀ᵐ y ∂μ.map f', y ∈ T) ∧
+      (∀ (a : ℕ → π.ker) (w : ℕ → ℝ≥0∞),
+        ∀ᵐ y ∂Measure.sum (fun i => w i • (μ.map f').map (fun x => a i • x)), y ∈ T) ∧
+    ∃ R : ℕ → X → X → Prop,
+      (∀ n, MeasurableSet {p : X × X | R n p.1 p.2}) ∧
+      (∀ n x, R n x x ↔ x ∈ T) ∧
+      (∀ n x y, R n x y → R n y x) ∧
+      (∀ n x y z, R n x y → R n y z → R n x z) ∧
+      (∀ n x, {y | R n x y}.Finite) ∧
+      (∀ n x y, R n x y → R (n+1) x y) ∧
+      ∀ x y, (∃ n, R n x y) ↔ x ∈ T ∧ y ∈ T ∧ y ∈ orbit π.ker x := by
+  obtain ⟨_,_,w,_,_,_,eq,mf,fib,stab,_,_,orb,_⟩ :=
+    IUPostPopa.receive μ π hπ F S hS hfull hinv f hf hfib hstab c old t ht ρ popa
+  let f' : Ω → X := fun u => (w u)⁻¹ • f u
+  have mae : AEMeasurable f' μ := by
+    obtain ⟨x,_⟩ := hfull.exists
+    have m := (MeasurableEmbedding.subtype_coe hS).measurable_extend mf
+      (measurable_const (a := f' x))
+    exact m.aemeasurable.congr (hfull.mono fun u hu =>
+      Subtype.val_injective.extend_apply _ _ (⟨u,hu⟩ : S))
+  obtain ⟨T,mT,hT,inv,R,hR⟩ := CFW.hyperfinite (μ.map f') amen
+  refine ⟨f',eq,mf,mae,fib,stab,orb,T,mT,inv,(ae_map_iff mae mT).mp hT,hT,?_,R,hR⟩
+  intro a w
+  rw [ae_iff,Measure.sum_apply_eq_zero]
+  intro i
+  have ma : Measurable (fun x : X => a i • x) := measurable_id.const_smul _
+  have ht' : ∀ᵐ y ∂(μ.map f').map (fun x => a i • x), y ∈ T :=
+    (ae_map_iff ma.aemeasurable mT).mpr (hT.mono fun y hy => inv (a i) y hy)
+  rw [Measure.smul_apply,ae_iff.mp ht',smul_zero]
+
+end IU1075
+```
+
+## new/IUBernoulli1075.lean
+
+4497 bytes · Git 58ebf2705012628817dd12f1ac01b5c5c0e4ddb5 · SHA-256 00899f823ec94d4923ebcf7d8e227a8a195ba4c524246b1281bfb093c402cbf8
+
+```lean
+import IUCone1075
+import Mathlib.GroupTheory.CoprodI
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import Mathlib.MeasureTheory.Constructions.UnitInterval
+import Mathlib.Probability.ProductMeasure
+import Mathlib.Probability.Independence.InfinitePi
+
+/-! The source group and the left Bernoulli shift of §10.7.5. -/
+namespace IU1075.Source
+open Monoid MeasureTheory InvariantsUniversality.JPCube
+open scoped Classical
+
+abbrev SL := Matrix.SpecialLinearGroup (Fin 3) ℤ
+
+instance slCount : Countable SL :=
+  Function.Injective.countable (f := fun A : SL => fun i j => A.val i j)
+    fun A B e => Matrix.SpecialLinearGroup.ext A B fun i j => congrFun (congrFun e i) j
+
+instance slInfinite : Infinite SL := by
+  apply Infinite.of_injective (fun n : ℤ =>
+    Matrix.SpecialLinearGroup.transvection (show (0 : Fin 3) ≠ 1 by decide) n)
+  intro n m e
+  have h := congrArg (fun A : SL => A.val 0 1) e
+  simpa [Matrix.SpecialLinearGroup.transvection_coe, Matrix.single_apply] using h
+
+def factor (r : Cantor) : Bool → Type
+  | false => Bank.F₂ ⧸ Bank.bank r
+  | true => Multiplicative ℤ
+
+instance factorGroup (r : Cantor) : ∀ i, Group (factor r i)
+  | false => inferInstanceAs (Group (Bank.F₂ ⧸ Bank.bank r))
+  | true => inferInstanceAs (Group (Multiplicative ℤ))
+
+instance factorCount (r : Cantor) : ∀ i, Countable (factor r i)
+  | false => Bank.quotient_count r
+  | true => inferInstanceAs (Countable ℤ)
+
+abbrev Λ (r : Cantor) := SL × CoprodI (factor r)
+
+variable (r : Cantor)
+
+instance coprodCount : Countable (CoprodI (factor r)) := by
+  apply Function.Injective.countable (f := fun a : CoprodI (factor r) =>
+    (CoprodI.Word.equiv a).toList)
+  exact fun _ _ e => CoprodI.Word.equiv.injective (CoprodI.Word.ext e)
+
+abbrev normalSL : Subgroup (Λ r) := (MonoidHom.snd SL (CoprodI (factor r))).ker
+
+def slEquiv : SL ≃* normalSL r where
+  toFun A := ⟨(A,1),rfl⟩
+  invFun p := p.val.1
+  left_inv _ := rfl
+  right_inv p := Subtype.ext (Prod.ext rfl (show p.val.2 = 1 from p.property).symm)
+  map_mul' _ _ := Subtype.ext (Prod.ext rfl (one_mul _).symm)
+
+instance slNormalInfinite : Infinite (normalSL r) :=
+  Infinite.of_injective (slEquiv r) (slEquiv r).injective
+
+instance lambdaInfinite : Infinite (Λ r) :=
+  Infinite.of_injective (normalSL r).subtype Subtype.val_injective
+
+abbrev Ω := Λ r → unitInterval
+
+noncomputable def law : Measure (Ω r) :=
+  Measure.infinitePi fun _ => volume
+
+instance probability : IsProbabilityMeasure (law r) := by unfold law; infer_instance
+
+scoped instance shift : MulAction (Λ r) (Ω r) where
+  smul g x i := x (g⁻¹ * i)
+  one_smul x := funext fun i => congrArg x (by rw [inv_one, one_mul])
+  mul_smul g h x := funext fun i => congrArg x (by rw [mul_inv_rev, mul_assoc])
+
+theorem shift_eq (g : Λ r) :
+    (fun x : Ω r => g • x) =
+    ⇑(MeasurableEquiv.piCongrLeft (fun _ => unitInterval) (Equiv.mulLeft g)) := by
+  funext x i
+  change x (g⁻¹ * i) = (Equiv.mulLeft g).piCongrLeft (fun _ => unitInterval) x i
+  simp [Equiv.piCongrLeft]
+
+scoped instance measurableShift : MeasurableConstSMul (Λ r) (Ω r) :=
+  ⟨fun g => by rw [shift_eq]; exact MeasurableEquiv.measurable _⟩
+
+scoped instance invariant : SMulInvariantMeasure (Λ r) (Ω r) (law r) where
+  measure_preimage_smul g s hs := by
+    rw [← Measure.map_apply (measurable_const_smul g) hs, shift_eq]
+    exact congrArg (fun m : Measure (Ω r) => m s)
+      (Measure.infinitePi_map_piCongrLeft (X := fun _ : Λ r => unitInterval)
+        (fun _ => volume) (Equiv.mulLeft g))
+
+theorem normal : (normalSL r).Normal := inferInstance
+
+theorem free_ae : ∀ᵐ x ∂law r, ∀ g : Λ r, g • x = x → g = 1 := by
+  refine ae_all_iff.mpr fun g => ?_
+  by_cases hg : g = 1
+  · exact Filter.Eventually.of_forall fun _ _ => hg
+  let p : Ω r → unitInterval × unitInterval := fun x => (x 1, x g)
+  have mp : Measurable p := (measurable_pi_apply _).prodMk (measurable_pi_apply _)
+  have h : (law r).map p (Set.diagonal unitInterval) = 0 := by
+    rw [show (law r).map p = (volume : Measure unitInterval).prod volume from
+      Measure.infinitePi_map_eval_prod (P := fun _ : Λ r => (volume : Measure unitInterval))
+        (Ne.symm hg), Measure.prod_apply measurableSet_diagonal]
+    simp [Set.diagonal, Set.preimage]
+  rw [Measure.map_apply mp measurableSet_diagonal] at h
+  apply (measure_eq_zero_iff_ae_notMem.mp h).mono
+  intro x hx e
+  have : x (g⁻¹ * g) = x g := congrFun e g
+  rw [inv_mul_cancel] at this
+  exact (hx this).elim
+
+end IU1075.Source
+```
+
+## new/IUWords1075.lean
+
+6498 bytes · Git fd71e6195addd8779ff5e5c69d3f1accdea16a24 · SHA-256 c6335cf9e92c2dfd1cb6ca70311446cc413c1ac8eabf5be0c5474ce25599d40f
+
+```lean
+import IUBernoulli1075
+
+/-! Equality of presented source words is locally constant in the bank parameter. -/
+namespace IU1075.Source
+open Monoid Filter InvariantsUniversality.JPCube
+open scoped Classical Topology
+
+def raw : Bool → Type
+  | false => Bank.F₂
+  | true => Multiplicative ℤ
+
+instance rawGroup : ∀ i, Group (raw i)
+  | false => inferInstanceAs (Group Bank.F₂)
+  | true => inferInstanceAs (Group (Multiplicative ℤ))
+
+instance rawCount : ∀ i, Countable (raw i)
+  | false => inferInstanceAs (Countable Bank.F₂)
+  | true => inferInstanceAs (Countable ℤ)
+
+def project (r : Cantor) : ∀ i, raw i →* factor r i
+  | false => QuotientGroup.mk' (Bank.bank r)
+  | true => MonoidHom.id (Multiplicative ℤ)
+
+theorem project_onto (r : Cantor) : ∀ i, Function.Surjective (project r i)
+  | false => QuotientGroup.mk'_surjective (Bank.bank r)
+  | true => Function.surjective_id
+
+abbrev Letter := Σ i, raw i
+abbrev StringRep := List Letter
+
+def castLetter (r : Cantor) (a : Letter) : Σ i, factor r i :=
+  ⟨a.1, project r a.1 a.2⟩
+
+def value (r : Cantor) (w : StringRep) : CoprodI (factor r) :=
+  (w.map fun a : Letter => CoprodI.of (project r a.1 a.2)).prod
+
+theorem letter_read (r : Cantor) (a : Letter) :
+    ∀ᶠ s in 𝓝 r, project s a.1 a.2 = 1 ↔ project r a.1 a.2 = 1 := by
+  rcases a with ⟨_|_,x⟩
+  · change Bank.F₂ at x
+    change ∀ᶠ s in 𝓝 r, QuotientGroup.mk' (Bank.bank s) x = 1 ↔
+      QuotientGroup.mk' (Bank.bank r) x = 1
+    simp only [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
+    by_cases h : x ∈ Bank.bank r
+    · exact ((Bank.bank_clopen x).2.eventually_mem h).mono fun _ hs => iff_of_true hs h
+    · exact ((Bank.bank_clopen x).1.isOpen_compl.eventually_mem h).mono
+        fun _ hs => iff_of_false hs h
+  · exact Eventually.of_forall fun _ => Iff.rfl
+
+def Alternates (w : StringRep) := w.IsChain fun a b => a.1 ≠ b.1
+
+theorem repeat_index {w : StringRep} (h : ¬ Alternates w) :
+    ∃ (u v : StringRep) (i : Bool) (x y : raw i), w = u ++ ⟨i,x⟩ :: ⟨i,y⟩ :: v := by
+  induction w with
+  | nil => exact (h List.isChain_nil).elim
+  | cons a l ih =>
+    cases l with
+    | nil => exact (h (List.isChain_singleton _)).elim
+    | cons b l =>
+      by_cases he : a.1 = b.1
+      · rcases a with ⟨i,x⟩
+        rcases b with ⟨j,y⟩
+        change i = j at he
+        subst j
+        exact ⟨[],l,i,x,y,rfl⟩
+      · obtain ⟨u,v,i,x,y,e⟩ := ih fun m => h (List.isChain_cons_cons.mpr ⟨he,m⟩)
+        exact ⟨a :: u,v,i,x,y,congrArg (List.cons a) e⟩
+
+theorem reduced_test (r : Cantor) (w : StringRep) (h : Alternates w)
+    (hn : ∀ a ∈ w, project r a.1 a.2 ≠ 1) : value r w = 1 ↔ w = [] := by
+  let d : CoprodI.Word (factor r) := ⟨w.map (castLetter r), by
+    rintro a ha
+    obtain ⟨b,hb,rfl⟩ := List.mem_map.mp ha
+    exact hn b hb, (List.isChain_map _).mpr h⟩
+  have hd : d.prod = value r w := by simp [d,CoprodI.Word.prod,value,Function.comp_def,castLetter]; rfl
+  constructor
+  · intro e
+    have ed : d = CoprodI.Word.empty := CoprodI.Word.equiv.symm.injective
+      (hd.trans (e.trans CoprodI.Word.prod_empty.symm))
+    have : w.map (castLetter r) = [] := congrArg CoprodI.Word.toList ed
+    exact List.map_eq_nil_iff.mp this
+  · rintro rfl
+    rfl
+
+theorem value_read (r : Cantor) (w : StringRep) :
+    ∀ᶠ s in 𝓝 r, value s w = 1 ↔ value r w = 1 := by
+  induction w using WellFounded.induction (measure (fun l : StringRep => l.length)).wf with
+  | h w ih =>
+    by_cases alt : Alternates w
+    · by_cases hn : ∀ a ∈ w, project r a.1 a.2 ≠ 1
+      · have ha : ∀ᶠ s in 𝓝 r, ∀ a ∈ w.toFinset, project s a.1 a.2 ≠ 1 :=
+          (eventually_all_finset _).mpr fun a ha => (letter_read r a).mono fun _ e h =>
+            hn a (List.mem_toFinset.mp ha) (e.mp h)
+        exact ha.mono fun s hs => (reduced_test s w alt fun a ha => hs a
+          (List.mem_toFinset.mpr ha)).trans (reduced_test r w alt hn).symm
+      · push Not at hn
+        obtain ⟨a,ha,h⟩ := hn
+        obtain ⟨u,v,rfl⟩ := List.append_of_mem ha
+        have cut (s : Cantor) (e : project s a.1 a.2 = 1) :
+            value s (u ++ a :: v) = value s (u ++ v) := by simp [value,e]
+        have lt : (u ++ v).length < (u ++ a :: v).length := by simp
+        filter_upwards [letter_read r a, ih (u ++ v) lt] with s e hs
+        rw [cut r h, cut s (e.mpr h)]
+        exact hs
+    · obtain ⟨u,v,i,x,y,rfl⟩ := repeat_index alt
+      have reduce (s : Cantor) :
+          value s (u ++ ⟨i,x⟩ :: ⟨i,y⟩ :: v) = value s (u ++ ⟨i,x*y⟩ :: v) := by
+        simp [value,mul_assoc]
+      have lt : (u ++ (⟨i,x*y⟩ : Letter) :: v).length <
+          (u ++ ⟨i,x⟩ :: ⟨i,y⟩ :: v).length := by simp
+      filter_upwards [ih _ lt] with s hs
+      rw [reduce r, reduce s]
+      exact hs
+
+theorem value_append (r : Cantor) (w v : StringRep) :
+    value r (w ++ v) = value r w * value r v := by simp [value]
+
+theorem inverse_word (w : StringRep) : ∃ v, ∀ r, value r v = (value r w)⁻¹ := by
+  induction w with
+  | nil => exact ⟨[],fun _ => inv_one.symm⟩
+  | cons a l ih =>
+    obtain ⟨v,hv⟩ := ih
+    refine ⟨v ++ [⟨a.1,a.2⁻¹⟩],fun r => ?_⟩
+    rw [value_append,hv]
+    simp [value]
+
+theorem value_onto (r : Cantor) : Function.Surjective (value r) := by
+  intro y
+  induction y using CoprodI.induction_on with
+  | one => exact ⟨[],rfl⟩
+  | of i y =>
+    obtain ⟨x,rfl⟩ := project_onto r i y
+    exact ⟨[⟨i,x⟩],by simp [value]⟩
+  | mul a b ha hb =>
+    obtain ⟨u,rfl⟩ := ha
+    obtain ⟨v,rfl⟩ := hb
+    exact ⟨u ++ v,value_append r u v⟩
+
+abbrev Name := SL × StringRep
+
+def readName (r : Cantor) (w : Name) : Λ r := (w.1,value r w.2)
+
+theorem readName_onto (r : Cantor) : Function.Surjective (readName r) := by
+  rintro ⟨A,y⟩
+  obtain ⟨v,rfl⟩ := value_onto r y
+  exact ⟨(A,v),rfl⟩
+
+theorem compare_read (r : Cantor) (u v : Name) :
+    ∀ᶠ s in 𝓝 r, readName s u = readName s v ↔ readName r u = readName r v := by
+  obtain ⟨w,hw⟩ := inverse_word u.2
+  filter_upwards [value_read r (w ++ v.2)] with s h
+  simp only [value_append, hw, inv_mul_eq_one] at h
+  simp only [readName, Prod.mk.injEq, h]
+
+theorem product_read (r : Cantor) (u v w : Name) :
+    ∀ᶠ s in 𝓝 r, readName s u * readName s v = readName s w ↔
+      readName r u * readName r v = readName r w := by
+  simpa only [readName, value_append, Prod.mk_mul_mk] using
+    compare_read r (u.1*v.1,u.2 ++ v.2) w
+
+end IU1075.Source
+```
+
+## new/IUIndex1075.lean
+
+3633 bytes · Git 2e02a9a79585e85cbe228c1a0f761cae7659dac3 · SHA-256 ed5d58823f2150701e1636d15d1229e55cd4cf6bfe1e5369aea1bf0f8db6d2c6
+
+```lean
+import IUWords1075
+import Mathlib.Data.Nat.Nth
+
+/-! Enumerate each varying group without repetitions. -/
+namespace IU1075.Source
+open Filter InvariantsUniversality.JPCube
+open scoped Classical Topology
+noncomputable section
+
+def names : ℕ → Name := (exists_surjective_nat Name).choose
+
+def first (r : Cantor) (i : ℕ) :=
+  ∀ j < i, readName r (names j) ≠ readName r (names i)
+
+theorem hits (r : Cantor) (x : Λ r) : ∃ i, first r i ∧ readName r (names i) = x := by
+  have onto : Function.Surjective names := (exists_surjective_nat Name).choose_spec
+  have h : ∃ i, readName r (names i) = x := (readName_onto r).comp onto x
+  exact ⟨Nat.find h,fun _ lt e => Nat.find_min h lt (e.trans (Nat.find_spec h)), Nat.find_spec h⟩
+
+theorem many (r : Cantor) : (Set.ofPred (first r)).Infinite := by
+  intro fin
+  apply Set.infinite_univ (α := Λ r)
+  refine (fin.image (fun i => readName r (names i))).subset fun x _ => ?_
+  obtain ⟨i,h,e⟩ := hits r x
+  exact ⟨i,h,e⟩
+
+def index (r : Cantor) := Nat.nth (first r)
+
+theorem first_read (r : Cantor) (i : ℕ) : ∀ᶠ s in 𝓝 r, first s i ↔ first r i := by
+  have h : ∀ᶠ s in 𝓝 r, ∀ j ∈ Set.Iio i, readName s (names j) = readName s (names i) ↔
+      readName r (names j) = readName r (names i) :=
+    (eventually_all_finite (Set.finite_Iio _)).mpr fun _ _ => compare_read _ _ _
+  exact h.mono fun _ hs =>
+    ⟨fun h j hj e => h j hj ((hs j hj).mpr e), fun h j hj e => h j hj ((hs j hj).mp e)⟩
+
+theorem index_read (r : Cantor) (n : ℕ) : ∀ᶠ s in 𝓝 r, index s n = index r n := by
+  let k := index r n
+  have h : ∀ᶠ s in 𝓝 r, ∀ j ∈ Finset.range k, first s j ↔ first r j :=
+    (eventually_all_finset _).mpr fun _ _ => first_read _ _
+  filter_upwards [h, first_read r k] with s hs he
+  have ec : Nat.count (first s) k = n := by
+    refine Eq.trans ?_ (Nat.count_nth_of_infinite (many r) n)
+    change _ = Nat.count (first r) k
+    rw [Nat.count_eq_card_filter_range,Nat.count_eq_card_filter_range]
+    exact congrArg Finset.card (Finset.filter_congr hs)
+  have m : first s k := he.mpr (Nat.nth_mem_of_infinite (many r) n)
+  exact (congrArg (Nat.nth (first s)) ec.symm).trans (Nat.nth_count m)
+
+def enum (r : Cantor) : ℕ ≃ Λ r :=
+  Equiv.ofBijective (fun n => readName r (names (index r n))) (by
+    constructor
+    · intro i j e
+      have h := Nat.nth_mem_of_infinite (many r)
+      apply (Nat.nth_strictMono (many r)).injective
+      exact le_antisymm (le_of_not_gt fun lt => h i _ lt e.symm)
+        (le_of_not_gt fun lt => h j _ lt e)
+    · intro x
+      obtain ⟨i,h,e⟩ := hits r x
+      exact ⟨Nat.count (first r) i, by simpa only [index,Nat.nth_count h]⟩)
+
+theorem enum_apply (r : Cantor) (n : ℕ) : enum r n = readName r (names (index r n)) := rfl
+
+theorem graph_read (r : Cantor) (i j k : ℕ) :
+    ∀ᶠ s in 𝓝 r, enum s i * enum s j = enum s k ↔ enum r i * enum r j = enum r k := by
+  filter_upwards [index_read r i, index_read r j, index_read r k,
+    product_read r (names (index r i)) (names (index r j)) (names (index r k))] with s hi hj hk h
+  simpa only [enum_apply,hi,hj,hk] using h
+
+def lookup (r : Cantor) (i k : ℕ) := (enum r).symm ((enum r i)⁻¹ * enum r k)
+
+theorem lookup_spec (r : Cantor) (i j k : ℕ) :
+    lookup r i k = j ↔ enum r i * enum r j = enum r k := by
+  rw [lookup, Equiv.symm_apply_eq, inv_mul_eq_iff_eq_mul, eq_comm]
+
+theorem lookup_read (r : Cantor) (i k : ℕ) :
+    ∀ᶠ s in 𝓝 r, lookup s i k = lookup r i k :=
+  (graph_read r i (lookup r i k) k).mono fun _ h =>
+    (lookup_spec _ _ _ _).mpr (h.mpr ((lookup_spec _ _ _ _).mp rfl))
+
+end
+end IU1075.Source
+```
+
+## new/IUReads1075.lean
+
+6049 bytes · Git 1002b3e10063a62e8a751085cee882a11ab3ff26 · SHA-256 ae7cc92fc2dbb65f575e7b5e41a85790bb587441696e17fd5bb8346cc6a25f68
+
+```lean
+import IUIndex1075
+
+/-! One fixed real codes the source multiplication and the shifts on fair bits. -/
+namespace IU1075.Source
+open Filter MeasureTheory MulAction Set
+open InvariantsUniversality.JPCube (Cantor fairHaar)
+open InvariantsUniversality.InvariantChoice.FiniteSlices
+open InvariantsUniversality.Chapter8.DiagonalEvaluation
+open InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic
+open scoped Classical Topology
+noncomputable section
+
+def graph (r : Cantor) : Cantor := fun n =>
+  decide (enum r n.unpair.1 * enum r n.unpair.2.unpair.1 = enum r n.unpair.2.unpair.2)
+
+theorem graph_cont : Continuous graph := by
+  apply continuous_pi
+  intro n
+  refine continuous_iff_continuousAt.mpr fun r => ?_
+  apply (tendsto_const_nhds (x := graph r n)).congr'
+  filter_upwards [graph_read r n.unpair.1 n.unpair.2.unpair.1 n.unpair.2.unpair.2] with s h
+  simp only [graph,h]
+
+def bits (r : Cantor) (g : Λ r) (u : Cantor) : Cantor :=
+  fun n => u (Nat.pair ((enum r).symm (g⁻¹ * enum r n.unpair.1)) n.unpair.2)
+
+theorem bits_inverse (r : Cantor) (g : Λ r) (u : Cantor) : bits r g⁻¹ (bits r g u) = u := by
+  funext n
+  simp [bits]
+
+def param (z : Cantor) : Cantor := fun n => z (2*n)
+
+def allBits (z : Cantor) : Cantor := fun n =>
+  let j := n.unpair.2.unpair
+  z (2 * Nat.pair (lookup (param z) n.unpair.1 j.1) j.2 + 1)
+
+theorem allBits_cont : Continuous allBits := by
+  have hp : Continuous param := continuous_pi fun i => continuous_apply (2*i)
+  apply continuous_pi
+  intro n
+  refine continuous_iff_continuousAt.mpr fun z => ?_
+  let j := n.unpair.2.unpair
+  let k := 2 * Nat.pair (lookup (param z) n.unpair.1 j.1) j.2 + 1
+  apply ((continuous_apply k : Continuous fun x : Cantor => x k).tendsto z).congr'
+  filter_upwards [(hp.tendsto z).eventually (lookup_read (param z) n.unpair.1 j.1)] with s h
+  change s k = s (2 * Nat.pair (lookup (param s) n.unpair.1 j.1) j.2 + 1)
+  rw [h]
+
+local notation x " ⊕ₜ " y => physicalInterleaveTape x y
+
+theorem bits_row (r u : Cantor) (g : Λ r) :
+    physicalTapeReducesTo (bits r g u) (allBits (r ⊕ₜ u)) := by
+  let z := allBits (r ⊕ₜ u)
+  let O : Set (ℕ →. ℕ) := {physicalTapeOracle z}
+  have hor : ActualTotalRecursiveIn O (fun i => (z i).toNat) :=
+    Nat.RecursiveIn.oracle _ rfl
+  change ActualTotalRecursiveIn O (fun j => (bits r g u j).toNat)
+  open ActualTotalRecursiveIn in
+    have h := comp hor (pair (const ((enum r).symm g)) ActualTotalRecursiveIn.id)
+    convert h using 1
+  have hp : param (r ⊕ₜ u) = r := by
+    funext n
+    simp [param,physicalInterleaveTape]
+  funext i
+  have he (i k : ℕ) : lookup (param (r ⊕ₜ u)) i k = lookup r i k :=
+    congrArg (fun x => lookup x i k) hp
+  simp only [Function.comp_apply,z,allBits,Nat.unpair_pair,he]
+  simp only [lookup,Equiv.apply_symm_apply]
+  have hd (n : ℕ) : (2*n+1)/2 = n := by omega
+  simp [bits,physicalInterleaveTape,hd]
+
+theorem code_of_cont {f : Cantor → Cantor} (h : Continuous f) :
+    ∃ c, ∀ x, physicalTapeReducesTo (f x) (c ⊕ₜ x) := by
+  obtain ⟨c,hc⟩ := prefix_read_single_oracle f (fun _ => univ)
+    (fun _ => hasPrefixReads_of_continuousOn _ _ h.continuousOn)
+  exact ⟨c,fun x => hc x ⟨0,mem_univ _⟩⟩
+
+theorem fixed_code :
+    ∃ code, ∀ b, physicalTapeReducesTo code b → ∀ r,
+      physicalTapeReducesTo (graph r) (b ⊕ₜ r) ∧
+      ∀ (g : Λ r) (u : Cantor),
+        actualTapeDegreeSame (b ⊕ₜ (r ⊕ₜ bits r g u)) (b ⊕ₜ (r ⊕ₜ u)) := by
+  obtain ⟨d,hd⟩ := code_of_cont graph_cont
+  obtain ⟨c,hc⟩ := code_of_cont allBits_cont
+  refine ⟨d ⊕ₜ c,fun b hb r => ⟨physicalTapeReducesTo_trans (hd r)
+    (physicalInterleaveTape_least (physicalTapeReducesTo_trans
+      (physicalTapeReducesTo_trans (physicalInterleaveTape_left_reduces d c) hb)
+        (physicalInterleaveTape_left_reduces b r)) (physicalInterleaveTape_right_reduces b r)),?_⟩⟩
+  have step (g : Λ r) (u : Cantor) :
+      physicalTapeReducesTo (b ⊕ₜ (r ⊕ₜ bits r g u)) (b ⊕ₜ (r ⊕ₜ u)) := by
+    have l := physicalInterleaveTape_left_reduces b (r ⊕ₜ u)
+    have t := physicalInterleaveTape_right_reduces b (r ⊕ₜ u)
+    refine physicalInterleaveTape_least l (physicalInterleaveTape_least
+      (physicalTapeReducesTo_trans (physicalInterleaveTape_left_reduces r u) t)
+      (physicalTapeReducesTo_trans (bits_row r u g) (physicalTapeReducesTo_trans (hc _)
+        (physicalInterleaveTape_least ?_ t))))
+    exact physicalTapeReducesTo_trans
+      (physicalTapeReducesTo_trans (physicalInterleaveTape_right_reduces d c) hb) l
+  intro g u
+  exact ⟨step g u, by simpa only [bits_inverse] using step g⁻¹ (bits r g u)⟩
+
+theorem counterexample_slices {G Q X : Type} [Group G] [Group Q] [Countable G] [Countable Q]
+    [MeasurableSpace X] [StandardBorelSpace X] [MulAction G X] [MeasurableConstSMul G X]
+    (π : G →* Q) {f : Cantor → X} (mf : Measurable f)
+    (hom : ∀ x y, actualTapeDegreeSame x y → f x ∈ orbit G (f y))
+    (hf : ThinOnCone f) (hs : ¬ ThinOnCone (fun x => (stabilizer G (f x)).map π)) :
+    ∃ a, ∀ b, physicalTapeReducesTo a b →
+      let F := projected π (f b)
+      ∃ r, (¬ ∃ φ : (Bank.F₂ ⧸ Bank.bank r) →* IUPostPopa.D₀ F, Function.Injective φ) ∧
+        physicalTapeReducesTo (Bank.table r) (b ⊕ₜ r) ∧
+        physicalTapeReducesTo (graph r) (b ⊕ₜ r) ∧
+        let h := fun u => f (b ⊕ₜ (r ⊕ₜ u))
+        Measurable h ∧ (∀ y, {u | h u = y}.Countable) ∧
+        (∀ᵐ u ∂fairHaar, projected π (h u) ∈ orbit Q F) ∧
+        ∀ (g : Λ r) u, h (bits r g u) ∈ orbit G (h u) := by
+  obtain ⟨c,hc⟩ := fixed_code
+  obtain ⟨a,ha⟩ := choose_parameter π mf hom hf hs
+  refine ⟨c ⊕ₜ a,fun b hb => ?_⟩
+  intro F
+  obtain ⟨r,hr,ht,m,k,p⟩ := ha b
+    (physicalTapeReducesTo_trans (physicalInterleaveTape_right_reduces c a) hb)
+  obtain ⟨hg,he⟩ := hc b (physicalTapeReducesTo_trans (physicalInterleaveTape_left_reduces c a) hb) r
+  exact ⟨r,hr,ht,hg,m,k,p,fun g u => hom _ _ (he g u)⟩
+
+end
+end IU1075.Source
+```
+
+## new/IUMixing1075.lean
+
+7247 bytes · Git 58fccde1390080ba82600cccf6fc6e3a807b156b · SHA-256 f6d6bc32897888fa2264f780e0a5823c76d6e30db5a16dcc82c41314420f7fa7
+
+```lean
+import IUBernoulli1075
+import Mathlib.Analysis.Normed.Group.Tannery
+
+/-! Mixing on cylinders, extended to all Borel tests and to diagonal powers. -/
+namespace IU1075.Mixing
+open Filter MeasureTheory Set ProbabilityTheory
+open scoped Topology Classical Function
+variable {I X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
+  {μ : Measure X} [IsProbabilityMeasure μ] {ν : Measure Y} [IsProbabilityMeasure ν]
+  {A B : I → X → X} {C : Set (Set X)}
+
+def Test (μ : Measure X) (A B : I → X → X) (s t : Set X) :=
+  Tendsto (fun i => μ.real (A i ⁻¹' s ∩ B i ⁻¹' t)) cofinite (𝓝 (μ.real s * μ.real t))
+
+omit [IsProbabilityMeasure μ] in
+theorem swap {s t : Set X} (h : Test μ A B s t) : Test μ B A t s := by
+  simpa only [Test,inter_comm,mul_comm] using h
+
+theorem union_real (μ : Measure X) [IsProbabilityMeasure μ] {f : ℕ → Set X}
+    (hd : Pairwise (Disjoint on f)) (hm : ∀ n, MeasurableSet (f n)) :
+    μ.real (⋃ n, f n) = ∑' n, μ.real (f n) := by
+  simp only [measureReal_def, measure_iUnion hd hm,
+    ENNReal.tsum_toReal_eq (fun _ => measure_ne_top μ _)]
+
+theorem extend (gen : MeasurableSpace.generateFrom C = ‹MeasurableSpace X›) (pi : IsPiSystem C)
+    (ma : ∀ i, MeasurePreserving (A i) μ μ) (mb : ∀ i, MeasurePreserving (B i) μ μ)
+    {s : Set X} (hs : MeasurableSet s) (h : ∀ t ∈ C, Test μ A B s t)
+    (t : Set X) (ht : MeasurableSet t) : Test μ A B s t := by
+  induction t, ht using MeasurableSpace.induction_on_inter gen.symm pi with
+  | empty => simp [Test]; exact tendsto_const_nhds
+  | basic t ht => exact h t ht
+  | compl t mt ih =>
+    have e (i : I) : μ.real (A i ⁻¹' s ∩ B i ⁻¹' tᶜ) =
+        μ.real s - μ.real (A i ⁻¹' s ∩ B i ⁻¹' t) := by
+      rw [show A i ⁻¹' s ∩ B i ⁻¹' tᶜ = A i ⁻¹' s \ (A i ⁻¹' s ∩ B i ⁻¹' t) by
+        ext; simp, measureReal_sdiff inter_subset_left
+          ((hs.preimage (ma i).measurable).inter (mt.preimage (mb i).measurable)),
+        (ma i).measureReal_preimage hs.nullMeasurableSet]
+    simp only [Test,e,measureReal_compl mt,probReal_univ,mul_sub,mul_one]
+    exact tendsto_const_nhds.sub (show Tendsto _ _ _ from ih)
+  | iUnion f hd hm ih =>
+    have sum : Summable fun k => μ.real (f k) :=
+      ENNReal.summable_toReal ((measure_iUnion hd hm).symm ▸ measure_ne_top μ _)
+    have e (i : I) : μ.real (A i ⁻¹' s ∩ B i ⁻¹' (⋃ n, f n)) =
+        ∑' n, μ.real (A i ⁻¹' s ∩ B i ⁻¹' f n) := by
+      rw [preimage_iUnion,inter_iUnion]
+      exact union_real μ (fun _ _ ne => ((hd ne).preimage _).mono
+        inter_subset_right inter_subset_right) fun n =>
+          (hs.preimage (ma i).measurable).inter ((hm n).preimage (mb i).measurable)
+    simp only [Test,e,union_real μ hd hm,← tsum_mul_left]
+    refine tendsto_tsum_of_dominated_convergence sum ih (Eventually.of_forall fun i k => ?_)
+    rw [Real.norm_of_nonneg measureReal_nonneg]
+    exact (measureReal_mono inter_subset_right).trans_eq
+      ((mb i).measureReal_preimage (hm k).nullMeasurableSet)
+
+def Mix (μ : Measure X) (A : I → X → X) :=
+  ∀ s t : Set X, MeasurableSet s → MeasurableSet t → Test μ (fun _ => id) A s t
+
+theorem of_pi (gen : MeasurableSpace.generateFrom C = ‹MeasurableSpace X›) (pi : IsPiSystem C)
+    (ma : ∀ i, MeasurePreserving (A i) μ μ)
+    (h : ∀ s ∈ C, ∀ t ∈ C, Test μ (fun _ => id) A s t) : Mix μ A := by
+  intro s t hs ht
+  have mi : ∀ _ : I, MeasurePreserving id μ μ := fun _ => MeasurePreserving.id μ
+  apply extend gen pi mi ma hs _ t ht
+  intro v hv
+  have mv : MeasurableSet v := gen ▸ MeasurableSpace.measurableSet_generateFrom hv
+  exact swap (extend gen pi ma mi mv (fun _ hu => swap (h _ hu _ hv)) s hs)
+
+theorem product {D : I → Y → Y} (ma : ∀ i, MeasurePreserving (A i) μ μ)
+    (md : ∀ i, MeasurePreserving (D i) ν ν) (ha : Mix μ A) (hd : Mix ν D) :
+    Mix (μ.prod ν) (fun i => Prod.map (A i) (D i)) := by
+  apply of_pi generateFrom_prod isPiSystem_prod (fun i => (ma i).prod (md i))
+  rintro _ ⟨a,ha',b,hb,rfl⟩ _ ⟨c,hc,d,hd',rfl⟩
+  have p := (ha a c ha' hc).mul (hd b d hb hd')
+  unfold Test
+  simp only [preimage_id,preimage_prod_map_prod,prod_inter_prod,measureReal_prod_prod]
+  rw [mul_mul_mul_comm]
+  exact p
+
+theorem zero_one [Infinite I] (mix : Mix μ A) {s : Set X} (ms : MeasurableSet s)
+    (hi : ∀ i, A i ⁻¹' s =ᵐ[μ] s) (pos : μ s ≠ 0) : ∀ᵐ x ∂μ, x ∈ s := by
+  have h : Tendsto (fun _ : I => μ.real s) cofinite (𝓝 (μ.real s * μ.real s)) := by
+    apply (mix s s ms ms).congr'
+    refine Eventually.of_forall fun i => ?_
+    apply congrArg ENNReal.toReal
+    exact measure_congr ((hi i).mono fun x hx => propext (by
+      change (x ∈ s ∧ x ∈ A i ⁻¹' s) ↔ x ∈ s
+      rw [show x ∈ A i ⁻¹' s ↔ x ∈ s from Iff.of_eq hx, and_self]))
+  have e := tendsto_nhds_unique h tendsto_const_nhds
+  have a : μ.real s = 1 := mul_left_cancel₀ (mt (measureReal_eq_zero_iff (measure_ne_top μ s)).mp pos)
+    (e.trans (mul_one _).symm)
+  rw [ae_iff, ← measureReal_eq_zero_iff]
+  change μ.real sᶜ = 0
+  rw [measureReal_compl ms,probReal_univ,a,sub_self]
+
+open IU1075.Source InvariantsUniversality.JPCube
+
+theorem bernoulli (r : Cantor) (φ : I → Λ r) (inj : Function.Injective φ) :
+    Mix (law r) (fun i x => φ i • x) := by
+  apply of_pi (μ := law r) (generateFrom_measurableCylinders
+    (α := fun _ : Λ r => unitInterval)) isPiSystem_measurableCylinders
+    (fun i => measurePreserving_smul (φ i) (law r))
+  intro s hs t ht
+  obtain ⟨U,S,mS,rfl⟩ := (mem_measurableCylinders s).mp hs
+  obtain ⟨V,T,mT,rfl⟩ := (mem_measurableCylinders t).mp ht
+  have avoid : ∀ᶠ i in (cofinite : Filter I), ∀ u ∈ U, ∀ v ∈ V, φ i ≠ v * u⁻¹ := by
+    refine (eventually_all_finset _).mpr fun u _ => (eventually_all_finset _).mpr fun v _ => ?_
+    exact ((finite_singleton (v * u⁻¹)).preimage inj.injOn).eventually_cofinite_notMem
+  apply tendsto_const_nhds.congr'
+  filter_upwards [avoid] with i hi
+  let W := V.image (fun v => (φ i)⁻¹ * v)
+  have dis : Disjoint U W := by
+    refine Finset.disjoint_left.mpr fun u hu hu' => ?_
+    obtain ⟨v,hv,eq⟩ := Finset.mem_image.mp hu'
+    exact hi u hu v hv ((eq_mul_inv_iff_mul_eq).mpr (inv_mul_eq_iff_eq_mul.mp eq).symm)
+  let p : ↥V → ↥W := fun v => ⟨(φ i)⁻¹ * v.val, Finset.mem_image_of_mem _ v.property⟩
+  let d : (↥W → unitInterval) → ↥V → unitInterval := fun z v => z (p v)
+  have md : Measurable d := measurable_pi_iff.mpr fun v => measurable_pi_apply (p v)
+  have ind : iIndepFun (fun j (x : Ω r) => x j) (law r) :=
+    iIndepFun_infinitePi (P := fun _ : Λ r => (volume : Measure unitInterval))
+      (X := fun _ z => z) (fun _ => measurable_id)
+  have hit := (ind.indepFun_finset U W dis measurable_pi_apply).measure_inter_preimage_eq_mul
+    S (d ⁻¹' T) mS (mT.preimage md)
+  change (law r).real (cylinder U S) * (law r).real (cylinder V T) =
+    (law r).real (cylinder U S ∩ (fun x : Ω r => φ i • x) ⁻¹' cylinder V T)
+  unfold Measure.real
+  have m := (measurePreserving_smul (φ i) (law r)).measure_preimage
+    mT.cylinder.nullMeasurableSet
+  rw [← m,← ENNReal.toReal_mul]
+  exact congrArg ENNReal.toReal hit.symm
+
+end IU1075.Mixing
+```
+
+## new/IUSplit1075.lean
+
+3787 bytes · Git 514b551b87460372ae84ce0e50a8f65e9d4321cb · SHA-256 b91d511156572acbbc8068e0d2b920b562dcda664c9fe060b6071092c6d19d24
+
+```lean
+import IUMixing1075
+import Mathlib.Tactic.Group
+
+/-! Split an intertwiner for the two coordinate cocycles using fourth-power mixing. -/
+namespace IU1075.Untwist
+open Filter MeasureTheory Set Mixing
+variable {X I D : Type} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
+
+theorem exchange :
+    MeasurePreserving (fun q : (X × X) × X × X => ((q.1.1,q.2.1),(q.1.2,q.2.2)))
+      ((μ.prod μ).prod (μ.prod μ)) ((μ.prod μ).prod (μ.prod μ)) := by
+  have a := measurePreserving_prodAssoc μ μ (μ.prod μ)
+  have b := measurePreserving_prodAssoc μ μ μ
+  have p : MeasurePreserving Prod.swap (μ.prod μ) (μ.prod μ) := Measure.measurePreserving_swap
+  have s := b.comp ((p.prod (MeasurePreserving.id μ)).comp (b.symm _))
+  exact (a.symm _).comp (((MeasurePreserving.id μ).prod s).comp a)
+
+theorem collision [Countable D] (f : X → D) :
+    (μ.prod μ) {p | f p.1 = f p.2} ≠ 0 := by
+  intro e
+  have h : ∀ᵐ x ∂μ, ∀ᵐ y ∂μ, f x ≠ f y :=
+    Measure.ae_ae_of_ae_prod (measure_eq_zero_iff_ae_notMem.mp e)
+  have hh : ∀ᵐ y ∂μ, ∀ d : D, (∃ x, f x = d ∧ ∀ᵐ z ∂μ, f x ≠ f z) → d ≠ f y := by
+    refine ae_all_iff.mpr fun d => ?_
+    by_cases t : ∃ x, f x = d ∧ ∀ᵐ z ∂μ, f x ≠ f z
+    · obtain ⟨x,rfl,hx⟩ := t
+      exact hx.mono fun _ h _ => h
+    · exact Eventually.of_forall fun _ a => (t a).elim
+  obtain ⟨x,hx,hx'⟩ := (h.and hh).exists
+  exact hx' (f x) ⟨x,rfl,hx⟩ rfl
+
+variable [Group D] [Countable D] [MeasurableSpace D] [MeasurableSingletonClass D]
+
+def square (J : X × X → D) (q : (X × X) × X × X) :=
+  J (q.1.1,q.2.1) * (J (q.1.2,q.2.1))⁻¹ =
+    J (q.1.1,q.2.2) * (J (q.1.2,q.2.2))⁻¹
+
+theorem split_J [Infinite I] (A : I → X → X) (c : I → X → D)
+    (ma : ∀ i, MeasurePreserving (A i) μ μ) (mix : Mix μ A)
+    (J : X × X → D) (mJ : Measurable J)
+    (rel : ∀ i, ∀ᵐ p ∂μ.prod μ,
+      J (A i p.1,A i p.2) = c i p.1 * J p * (c i p.2)⁻¹) :
+    ∃ a b : X → D, Measurable a ∧ Measurable b ∧
+      ∀ᵐ p ∂μ.prod μ, J p = a p.1 * b p.2 := by
+  let L := μ.prod μ
+  let B := fun i => Prod.map (A i) (A i)
+  have mb (i) : MeasurePreserving (B i) L L := (ma i).prod (ma i)
+  have mix2 := product ma ma mix mix
+  have mix4 := product mb mb mix2 mix2
+  have pos : (L.prod L) {q | square J q} ≠ 0 := by
+    intro z
+    obtain ⟨p,hp⟩ := (Measure.ae_ae_of_ae_prod (measure_eq_zero_iff_ae_notMem.mp z)).exists
+    exact collision (μ := μ) (fun y => J (p.1,y) * (J (p.2,y))⁻¹)
+      (measure_eq_zero_iff_ae_notMem.mpr hp)
+  have ms : MeasurableSet {q | square J q} := by
+    unfold square
+    apply measurableSet_eq_fun <;> fun_prop
+  have sq : ∀ᵐ q ∂L.prod L, square J q := by
+    apply zero_one mix4 ms _ pos
+    intro i
+    have f : MeasurePreserving Prod.fst L μ := measurePreserving_fst
+    have s : MeasurePreserving Prod.snd L μ := measurePreserving_snd
+    filter_upwards [(f.prod f).quasiMeasurePreserving.ae (rel i),
+      (s.prod f).quasiMeasurePreserving.ae (rel i),
+      (f.prod s).quasiMeasurePreserving.ae (rel i),
+      (s.prod s).quasiMeasurePreserving.ae (rel i)] with q h₁ h₂ h₃ h₄
+    change square J (B i q.1,B i q.2) = square J q
+    simp only [square,B,Prod.map] at h₁ h₂ h₃ h₄ ⊢
+    rw [h₁,h₂,h₃,h₄]
+    simp [mul_assoc]
+    simp [← mul_assoc]
+  have sq' := exchange.quasiMeasurePreserving.ae sq
+  obtain ⟨p,hp⟩ := (Measure.ae_ae_of_ae_prod sq').exists
+  refine ⟨fun x => J (x,p.2), fun y => (J p)⁻¹ * J (p.1,y), by fun_prop, by fun_prop, ?_⟩
+  filter_upwards [hp] with q h
+  change J p * (J (q.1,p.2))⁻¹ = J (p.1,q.2) * (J q)⁻¹ at h
+  calc
+    J q = (J p * (J (q.1,p.2))⁻¹)⁻¹ * J (p.1,q.2) := by rw [h]; group
+    _ = _ := by group
+
+end IU1075.Untwist
+```
+
+## new/IUUntwist1075.lean
+
+4192 bytes · Git 19483380e6db13f9b11ad4b6f0ae5c2e1d11eb3b · SHA-256 c7bf9368c04f0c933b50cf9006d1db721ffdf5eebb19d2f15c3cd112f71d08d5
+
+```lean
+import IUSplit1075
+
+/-! Untwist on an infinite normal subgroup, then extend by normality.
+The input intertwines only the two coordinate cocycles restricted to the subgroup. -/
+namespace IU1075.Untwist
+open Filter MeasureTheory Set Mixing
+variable {X Γ D : Type} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
+  [Group Γ] [MulAction Γ X] [MeasurableConstSMul Γ X] [SMulInvariantMeasure Γ X μ]
+  [Group D] [Countable D] [MeasurableSpace D] [MeasurableSingletonClass D]
+
+def changeBy (c : Γ → X → D) (a : X → D) (g : Γ) (x : X) :=
+  (a (g • x))⁻¹ * c g x * a x
+
+theorem untwist (H : Subgroup Γ) [hn : H.Normal] [Infinite H]
+    (mix : Mix μ (fun k : H => fun x : X => k.val • x))
+    (c : Γ → X → D) (mc : ∀ g, Measurable (c g))
+    (cc : ∀ g h x, c (g*h) x = c g (h • x) * c h x)
+    (J : X × X → D) (mJ : Measurable J)
+    (rel : ∀ k : H, ∀ᵐ p ∂μ.prod μ,
+      J (k.val • p.1,k.val • p.2) = c k.val p.1 * J p * (c k.val p.2)⁻¹) :
+    ∃ (t : X → D) (ρ : Γ →* D), Measurable t ∧
+      ∀ g, ∀ᵐ x ∂μ, c g x = t (g • x) * ρ g * (t x)⁻¹ := by
+  let A := fun k : H => fun x : X => k.val • x
+  have ma (k : H) : MeasurePreserving (A k) μ μ := measurePreserving_smul k.val μ
+  obtain ⟨a,b,ha,_,split⟩ := split_J A (fun k : H => c k.val) ma mix J mJ rel
+  let d := changeBy c a
+  have md (g : Γ) : Measurable (d g) := by
+    exact ((ha.comp (measurable_const_smul g)).inv.mul (mc g)).mul ha
+  have dc (g h : Γ) (x : X) : d (g*h) x = d g (h • x) * d h x := by
+    simp [d,changeBy,cc,mul_smul,mul_assoc]
+  have onH (k : H) : ∃ v, ∀ᵐ x ∂μ, d k.val x = v := by
+    have e : ∀ᵐ p ∂μ.prod μ,
+        d k.val p.1 = b (k.val • p.2) * c k.val p.2 * (b p.2)⁻¹ := by
+      filter_upwards [rel k, split, ((ma k).prod (ma k)).quasiMeasurePreserving.ae split]
+        with p h h₁ h₂
+      change J (k.val • p.1,k.val • p.2) = a (k.val • p.1) * b (k.val • p.2) at h₂
+      rw [h₁,h₂] at h
+      calc
+        d k.val p.1 = (a (k.val • p.1))⁻¹ *
+            (c k.val p.1 * (a p.1 * b p.2) * (c k.val p.2)⁻¹) * c k.val p.2 * (b p.2)⁻¹ := by
+          unfold d changeBy
+          group
+        _ = _ := by rw [← h]; group
+    obtain ⟨y,hy⟩ := (Measure.ae_ae_of_ae_prod
+      (Measure.measurePreserving_swap.quasiMeasurePreserving.ae e)).exists
+    exact ⟨b (k.val • y) * c k.val y * (b y)⁻¹,hy⟩
+  have mix2 := product ma ma mix mix
+  have const (g : Γ) : ∃ v, ∀ᵐ x ∂μ, d g x = v := by
+    have e : ∀ᵐ p ∂μ.prod μ, d g p.1 = d g p.2 := by
+      apply zero_one mix2 (measurableSet_eq_fun ((md g).comp measurable_fst)
+        ((md g).comp measurable_snd)) _ (collision (d g))
+      intro k
+      let l : H := ⟨g * k.val * g⁻¹, hn.conj_mem k.val k.property g⟩
+      obtain ⟨v,hv⟩ := onH k
+      obtain ⟨w,hw⟩ := onH l
+      have law : ∀ᵐ x ∂μ, d g (k.val • x) = w * d g x * v⁻¹ := by
+        filter_upwards [hv,(measurePreserving_smul g μ).quasiMeasurePreserving.ae hw]
+          with x hx hy
+        have he := dc g k.val x
+        rw [show g * k.val = l.val * g by simp [l],dc,hy,hx] at he
+        exact (eq_mul_inv_iff_mul_eq.mpr he.symm)
+      filter_upwards [(measurePreserving_fst (ν := μ)).quasiMeasurePreserving.ae law,
+        (measurePreserving_snd (μ := μ)).quasiMeasurePreserving.ae law] with p h₁ h₂
+      change (d g (k.val • p.1) = d g (k.val • p.2)) = (d g p.1 = d g p.2)
+      rw [h₁,h₂]
+      simp
+    obtain ⟨x,hx⟩ := (Measure.ae_ae_of_ae_prod e).exists
+    exact ⟨d g x,hx.mono fun _ h => h.symm⟩
+  choose v hv using const
+  have mult (g h : Γ) : v (g*h) = v g * v h := by
+    obtain ⟨x,e,e₁,e₂⟩ := ((hv (g*h)).and
+      (((measurePreserving_smul h μ).quasiMeasurePreserving.ae (hv g)).and (hv h))).exists
+    rw [← e,dc,e₁,e₂]
+  let ρ : Γ →* D := ⟨⟨v, by
+    have h := mult 1 1
+    rw [one_mul] at h
+    exact mul_left_cancel (h.symm.trans (mul_one _).symm)⟩,mult⟩
+  refine ⟨a,ρ,ha,fun g => (hv g).mono fun x h => ?_⟩
+  change c g x = a (g • x) * v g * (a x)⁻¹
+  rw [← h]
+  unfold d changeBy
+  group
+
+end IU1075.Untwist
+```
+
+## new/IUJoin1075.lean
+
+5826 bytes · Git bf8bf041bd2218c90e19eca670715cfdf1dbebbe · SHA-256 b1cbe67673a63013fb9fdd46128032323d0c6c6950d914af9e612777b2d2f877
+
+```lean
+import IUReads1075
+import IUUntwist1075
+import IUTarget1075
+import IUWeak1075
+
+/-! The precise diagonal intertwining problem and its downstream consequence.
+No hypothesis here supplies a homomorphism, transfer or hyperfinite exhaustion. -/
+namespace IU1075.Source
+open MeasureTheory MulAction Set InvariantsUniversality.JPCube
+open IUPostPopa (D₀ Above)
+open scoped ENNReal
+
+variable {Q G X : Type} [Group Q] [Countable Q] [Group G] [Countable G]
+  [MeasurableSpace X] [StandardBorelSpace X] [MulAction G X] [MeasurableConstSMul G X]
+
+/-- Remaining rigidity problem on the literal normal copy of SL₃(ℤ). -/
+def Intertwines (r : Cantor) (F : Subgroup Q) (c : Λ r → Ω r → D₀ F) :=
+  ∃ J : Ω r × Ω r → D₀ F, Measurable[inferInstance, ⊤] J ∧
+    ∀ k : normalSL r, ∀ᵐ p ∂(law r).prod (law r),
+      J (k.val • p.1,k.val • p.2) = c k.val p.1 * J p * (c k.val p.2)⁻¹
+
+theorem common_domain (r : Cantor) (F : Subgroup Q)
+    (c : Λ r → Ω r → D₀ F) (mc : ∀ g, Measurable[inferInstance, ⊤] (c g))
+    (cc : ∀ g h x, c (g*h) x = c g (h • x) * c h x)
+    (U : Set (Ω r)) (mU : MeasurableSet U) (hU : ∀ᵐ x ∂law r, x ∈ U)
+    (invU : ∀ g : Λ r, ∀ x ∈ U, g • x ∈ U)
+    (ij : Intertwines r F c) :
+    ∃ (S : Set (Ω r)) (t : Ω r → D₀ F) (ρ : Λ r →* D₀ F),
+      S ⊆ U ∧ MeasurableSet S ∧ (∀ᵐ x ∂law r, x ∈ S) ∧
+      (∀ g : Λ r, ∀ x : S, g • x.val ∈ S) ∧
+      (∀ x ∈ S, ∀ g : Λ r, g • x = x → g = 1) ∧
+      Measurable[inferInstance, ⊤] t ∧
+      ∀ g, ∀ x ∈ S, c g x = t (g • x) * ρ g * (t x)⁻¹ := by
+  let _ : MeasurableSpace (D₀ F) := ⊤
+  have : Countable (D₀ F) :=
+    (QuotientGroup.mk'_surjective (F.subgroupOf (IUPostPopa.N F))).countable
+  obtain ⟨J,mJ,hJ⟩ := ij
+  obtain ⟨t,ρ,mt,h⟩ := Untwist.untwist (normalSL r)
+    (Mixing.bernoulli r (normalSL r).subtype Subtype.val_injective) c mc cc J mJ hJ
+  let P (x : Ω r) := (∀ g : Λ r, g • x = x → g = 1) ∧
+    ∀ g, c g x = t (g • x) * ρ g * (t x)⁻¹
+  have mp : Measurable P :=
+    (Measurable.forall fun g : Λ r =>
+      ((measurable_id.const_smul g).eq measurable_id).imp measurable_const).and
+        (Measurable.forall fun g => (mc g).eq
+          (((mt.comp (measurable_const_smul g)).mul measurable_const).mul mt.inv))
+  have hp : ∀ᵐ x ∂law r, P x := (free_ae r).and (ae_all_iff.mpr h)
+  let S := {x | x ∈ U ∧ ∀ g : Λ r, P (g • x)}
+  have pS (x) (hx : x ∈ S) : P x := by simpa only [one_smul] using hx.2 1
+  refine ⟨S,t,ρ,fun _ hx => hx.1,mU.inter
+    (Measurable.forall fun g : Λ r => mp.comp (measurable_const_smul g)).setOf,
+    hU.and (ae_all_iff.mpr fun g : Λ r =>
+      (measurePreserving_smul g (law r)).quasiMeasurePreserving.ae hp),
+    ?_,fun x hx => (pS x hx).1,mt,fun g x hx => (pS x hx).2 g⟩
+  intro g x
+  exact ⟨invU g _ x.property.1,fun k => by rw [← mul_smul]; exact x.property.2 _⟩
+
+theorem diagonal_to_exhaustion (r : Cantor)
+    (π : G →* Q) (onto : Function.Surjective π) (amen : Amenable π.ker) (F : Subgroup Q)
+    (U : Set (Ω r)) (mU : MeasurableSet U) (hU : ∀ᵐ x ∂law r, x ∈ U)
+    (invU : ∀ g : Λ r, ∀ x ∈ U, g • x ∈ U)
+    (f : Ω r → X) (mf : Measurable fun x : U => f x.val)
+    (fib : ∀ y, {x ∈ U | f x = y}.Countable)
+    (stab : ∀ x ∈ U, (stabilizer G (f x)).map π = F)
+    (c : Λ r → Ω r → D₀ F) (mc : ∀ g, Measurable[inferInstance, ⊤] (c g))
+    (cc : ∀ g h x, c (g*h) x = c g (h • x) * c h x)
+    (old : ∀ g, ∀ x ∈ U, ∃ a : G, a • f x = f (g • x) ∧ Above π F a (c g x))
+    (ij : Intertwines r F c) :
+    ∃ (S : Set (Ω r)) (t : Ω r → D₀ F) (ρ : Λ r →* D₀ F) (f' : Ω r → X),
+      S ⊆ U ∧ MeasurableSet S ∧ (∀ᵐ x ∂law r, x ∈ S) ∧
+      (∀ g : Λ r, ∀ x : S, g • x.val ∈ S) ∧
+      (∀ x ∈ S, ∀ g : Λ r, g • x = x → g = 1) ∧
+      Measurable[inferInstance, ⊤] t ∧
+      (∀ g, ∀ x ∈ S, c g x = t (g • x) * ρ g * (t x)⁻¹) ∧
+      (∀ x : S, f' x.val = (IUPostPopa.lift π F onto (t x.val))⁻¹ • f x.val) ∧
+      Measurable (fun x : S => f' x.val) ∧ AEMeasurable f' (law r) ∧
+      (∀ y : X, {x ∈ S | f' x = y}.Countable) ∧
+      (∀ x : S, (stabilizer G (f' x.val)).map π = F) ∧
+      (∀ x ∈ S, ∀ y ∈ orbit ρ.ker x, y ∈ S ∧ f' y ∈ orbit π.ker (f' x)) ∧
+    ∃ T : Set X, MeasurableSet T ∧ (∀ g : π.ker, ∀ y ∈ T, g • y ∈ T) ∧
+      (∀ᵐ x ∂law r, f' x ∈ T) ∧ (∀ᵐ y ∂(law r).map f', y ∈ T) ∧
+      (∀ (a : ℕ → π.ker) (w : ℕ → ℝ≥0∞),
+        ∀ᵐ y ∂Measure.sum (fun i => w i • ((law r).map f').map (fun x => a i • x)), y ∈ T) ∧
+    ∃ R : ℕ → X → X → Prop,
+      (∀ n, MeasurableSet {p : X × X | R n p.1 p.2}) ∧
+      (∀ n x, R n x x ↔ x ∈ T) ∧
+      (∀ n x y, R n x y → R n y x) ∧
+      (∀ n x y z, R n x y → R n y z → R n x z) ∧
+      (∀ n x, {y | R n x y}.Finite) ∧
+      (∀ n x y, R n x y → R (n+1) x y) ∧
+      ∀ x y, (∃ n, R n x y) ↔ x ∈ T ∧ y ∈ T ∧ y ∈ orbit π.ker x := by
+  obtain ⟨S,t,ρ,sub,mS,hS,inv,free,mt,h⟩ := common_domain r F c mc cc U mU hU invU ij
+  have m : Measurable fun x : S => f x.val :=
+    mf.comp (measurable_inclusion sub)
+  have cf (y : X) : {x ∈ S | f x = y}.Countable := by
+    apply (fib y).mono
+    intro x hx
+    exact ⟨sub hx.1,hx.2⟩
+  obtain ⟨f',e⟩ := adjustment_to_exhaustion (law r) π onto amen F S mS hS inv f m
+    cf
+    (fun x => stab _ (sub x.property)) (fun g x => c g x.val)
+    (fun g x => old g _ (sub x.property)) (fun x => t x.val)
+    (mt.comp measurable_subtype_coe) ρ (fun g x => h g _ x.property)
+  exact ⟨S,t,ρ,f',sub,mS,hS,inv,free,mt,h,e⟩
+
+end IU1075.Source
+```
+

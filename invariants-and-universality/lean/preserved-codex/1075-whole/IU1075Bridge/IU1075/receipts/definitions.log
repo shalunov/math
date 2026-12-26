@@ -1,0 +1,63 @@
+def IU1075.overlap : {A : Type} → [Group A] → Finset A → A → Finset A :=
+fun {A} [Group A] F g => {a ∈ F | a * g ∈ F}
+def IU1075.Amenable : (A : Type) → [Group A] → Prop :=
+fun A [Group A] =>
+  ∀ (E : Finset A) (ε : ℝ), 0 < ε → ∃ F, F.Nonempty ∧ ∀ g ∈ E, ↑F.card - ↑(IU1075.overlap F g).card < ε * ↑F.card
+def IU1075.WeakActionUniversal : (G : Type) → [Group G] → Prop :=
+fun G [Group G] =>
+  ∃ X x,
+    ∃ (_ : StandardBorelSpace X),
+      ∃ x_2,
+        ∃ (_ : MeasurableConstSMul G X),
+          ∀ (Y : Type) [inst_1 : MeasurableSpace Y] [StandardBorelSpace Y] (E : Y → Y → Prop),
+            Equivalence E →
+              MeasurableSet {p | E p.1 p.2} →
+                (∀ (y : Y), {z | E y z}.Countable) →
+                  ∃ f,
+                    Measurable f ∧
+                      (∀ (x : X), {y | f y = x}.Countable) ∧ ∀ (y z : Y), E y z → f y ∈ MulAction.orbit G (f z)
+def IU1075.projected : {G Q X : Type} →
+  [inst : Group G] → [inst_1 : Group Q] → [MulAction G X] → (G →* Q) → X → Subgroup Q :=
+fun {G Q X} [Group G] [Group Q] [MulAction G X] π x => Subgroup.map π (MulAction.stabilizer G x)
+def IU1075.coords : {Q : Type} → [inst : Group Q] → Subgroup Q → Q → Prop :=
+fun {Q} [Group Q] H q => q ∈ H
+@[instance_reducible] def IU1075.conjugation : {Q : Type} → [inst : Group Q] → MulAction Q (Subgroup Q) :=
+fun {Q} [Group Q] =>
+  { smul := fun q H => Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj q)) H, mul_smul := ⋯, one_smul := ⋯ }
+def IU1075.Bank.bank : InvariantsUniversality.JPCube.Cantor → Subgroup IU1075.Bank.F₂ :=
+fun r => (IU1075.Bank.rep r).ker
+def IU1075.Source.factor : InvariantsUniversality.JPCube.Cantor → Bool → Type :=
+fun r x =>
+  match x with
+  | false => IU1075.Bank.F₂ ⧸ IU1075.Bank.bank r
+  | true => Multiplicative ℤ
+@[reducible] def IU1075.Source.Λ : InvariantsUniversality.JPCube.Cantor → Type :=
+fun r => IU1075.Source.SL × Monoid.CoprodI (IU1075.Source.factor r)
+@[reducible] def IU1075.Source.Ω : InvariantsUniversality.JPCube.Cantor → Type :=
+fun r => IU1075.Source.Λ r → ↑unitInterval
+@[reducible] def IU1075.Source.normalSL : (r : InvariantsUniversality.JPCube.Cantor) → Subgroup (IU1075.Source.Λ r) :=
+fun r => (MonoidHom.snd IU1075.Source.SL (Monoid.CoprodI (IU1075.Source.factor r))).ker
+@[instance_reducible] def IU1075.Source.shift : (r : InvariantsUniversality.JPCube.Cantor) →
+  MulAction (IU1075.Source.Λ r) (IU1075.Source.Ω r) :=
+fun r => { smul := fun g x i => x (g⁻¹ * i), mul_smul := ⋯, one_smul := ⋯ }
+def IU1075.Source.bits : (r : InvariantsUniversality.JPCube.Cantor) →
+  IU1075.Source.Λ r → InvariantsUniversality.JPCube.Cantor → InvariantsUniversality.JPCube.Cantor :=
+fun r g u n =>
+  u (Nat.pair ((IU1075.Source.enum r).symm (g⁻¹ * (IU1075.Source.enum r) (Nat.unpair n).1)) (Nat.unpair n).2)
+def IU1075.Source.graph : InvariantsUniversality.JPCube.Cantor → InvariantsUniversality.JPCube.Cantor :=
+fun r n =>
+  decide
+    ((IU1075.Source.enum r) (Nat.unpair n).1 * (IU1075.Source.enum r) (Nat.unpair (Nat.unpair n).2).1 =
+      (IU1075.Source.enum r) (Nat.unpair (Nat.unpair n).2).2)
+def IU1075.Source.law : (r : InvariantsUniversality.JPCube.Cantor) → MeasureTheory.Measure (IU1075.Source.Ω r) :=
+fun r => MeasureTheory.Measure.infinitePi fun x => MeasureTheory.volume
+def IU1075.Source.Intertwines : {Q : Type} →
+  [inst : Group Q] →
+    (r : InvariantsUniversality.JPCube.Cantor) →
+      (F : Subgroup Q) → (IU1075.Source.Λ r → IU1075.Source.Ω r → IUPostPopa.D₀ F) → Prop :=
+fun {Q} [Group Q] r F c =>
+  ∃ J,
+    Measurable J ∧
+      ∀ (k : ↥(IU1075.Source.normalSL r)),
+        ∀ᵐ (p : IU1075.Source.Ω r × IU1075.Source.Ω r) ∂(IU1075.Source.law r).prod (IU1075.Source.law r),
+          J (↑k • p.1, ↑k • p.2) = c (↑k) p.1 * J p * (c (↑k) p.2)⁻¹

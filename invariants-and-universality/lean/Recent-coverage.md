@@ -575,6 +575,9 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 2.3.3 | [IU233](preserved-codex/233-whole/src/IU233.lean) | Under either nondegenerate reading, no proper extension iff collapse or avoidance for arbitrary Borel targets, simultaneously for countably many tests, with only avoidance for reductions. [Exact original verification](preserved-codex/233-whole/README.md). |
 
+| 10.7.5 | [IU1075Whole](preserved-codex/1075-whole/src/IU1075Whole.lean) | Actual cone countable-fiber equivalence for a Borel homomorphism and its projected stabilizers, and weak action universality in both directions for a countable quotient with amenable kernel. [Exact verification](preserved-codex/1075-whole/README.md). |
+| 10.7.6 | [IU1075Identity](preserved-codex/1075-whole/src/IU1075Identity.lean) | A countable group is weakly action universal exactly when its actual subgroup conjugacy relation is weakly universal. [Exact verification](preserved-codex/1075-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).

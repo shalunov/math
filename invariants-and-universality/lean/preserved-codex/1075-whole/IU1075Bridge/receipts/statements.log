@@ -1,0 +1,741 @@
+IU1077.shift {D : Type} [Group D] (d : D) (b : D → Bool) (a : D) : Bool
+IU1077.shift_mul {D : Type} [Group D] (d e : D) (b : D → Bool) :
+  IU1077.shift (d * e) b = IU1077.shift d (IU1077.shift e b)
+IU1077.shift_one {D : Type} [Group D] (b : D → Bool) : IU1077.shift 1 b = b
+IU1077.half : ↑unitInterval
+IU1077.coin : MeasureTheory.Measure Bool
+IU1077.fair (G : Type) : MeasureTheory.Measure (G → Bool)
+IU1077.equal_coin (a : Bool) : IU1077.coin {a} = ↑(unitInterval.toNNReal IU1077.half)
+IU1077.shift_measurable {G : Type} [Group G] (g : G) : Measurable (IU1077.shift g)
+IU1077.shift_preserving {G : Type} [Group G] (g : G) :
+  MeasureTheory.MeasurePreserving (IU1077.shift g) (IU1077.fair G) (IU1077.fair G)
+IU1077.separate_coordinates {G : Type} [Group G] (H : Subgroup G) [Infinite ↥H] (s : Finset G) :
+  ∃ g ∈ H, Disjoint s (Finset.image (fun x => g⁻¹ * x) s)
+IU1077.cylinder_independent {G : Type} [Group G] (g : G) (s : Finset G)
+  (h : Disjoint s (Finset.image (fun x => g⁻¹ * x) s)) (B : Set (↥s → Bool)) (hB : MeasurableSet B) :
+  have C := MeasureTheory.cylinder s B;
+  (IU1077.fair G) (C ∩ IU1077.shift g ⁻¹' Cᶜ) = (IU1077.fair G) C * (IU1077.fair G) Cᶜ
+IU1077.close_cylinder {G : Type} (A : Set (G → Bool)) (ha : MeasurableSet A) {ε : ℝ} (he : 0 < ε) :
+  ∃ s B, MeasurableSet B ∧ (IU1077.fair G).real (symmDiff (MeasureTheory.cylinder s B) A) < ε
+IU1077.ergodic_shift {G : Type} [Group G] (H : Subgroup G) [Infinite ↥H] (A : Set (G → Bool)) (ha : MeasurableSet A)
+  (hi : ∀ g ∈ H, ∀ᵐ (x : G → Bool) ∂IU1077.fair G, x ∈ A ↔ IU1077.shift g x ∈ A) :
+  (IU1077.fair G) A = 0 ∨ (IU1077.fair G) Aᶜ = 0
+IU1077.Bit : Type
+IU1077.Shots (G : Type) : Type
+IU1077.Pair (G : Type) : Type
+IU1077.Quad (G : Type) : Type
+IU1077.pairs (G : Type) : MeasureTheory.Measure ((G → Bool) × (G → Bool))
+IU1077.quads (G : Type) : MeasureTheory.Measure (((G → Bool) × (G → Bool)) × (G → Bool) × (G → Bool))
+IU1077.two {G : Type} (x : IU1077.Shots (IU1077.Bit × G)) : IU1077.Pair G
+IU1077.two_preserves (G : Type) :
+  MeasureTheory.MeasurePreserving IU1077.two (IU1077.fair (IU1077.Bit × G)) (IU1077.pairs G)
+IU1077.four {G : Type} : IU1077.Shots (IU1077.Bit × IU1077.Bit × G) → IU1077.Quad G
+IU1077.four_preserves (G : Type) :
+  MeasureTheory.MeasurePreserving IU1077.four (IU1077.fair (IU1077.Bit × IU1077.Bit × G)) (IU1077.quads G)
+IU1077.interchange {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] :
+  MeasureTheory.MeasurePreserving (fun q => ((q.1.1, q.2.1), q.1.2, q.2.2)) ((μ.prod μ).prod (μ.prod μ))
+    ((μ.prod μ).prod (μ.prod μ))
+IU1077.simultaneous {G : Type} [Group G] (g : G) : IU1077.Pair G → IU1077.Pair G
+IU1077.simultaneous_preserves {G : Type} [Group G] (g : G) :
+  MeasureTheory.MeasurePreserving (IU1077.simultaneous g) (IU1077.pairs G) (IU1077.pairs G)
+IU1077.simultaneous4 {G : Type} [Group G] (g : G) : IU1077.Quad G → IU1077.Quad G
+IU1077.four_shift {G : Type} [Group G] (g : G) (x : IU1077.Shots (IU1077.Bit × IU1077.Bit × G)) :
+  IU1077.four (IU1077.shift (1, 1, g) x) = IU1077.simultaneous4 g (IU1077.four x)
+IU1077.ergodic_four {G D : Type} [Group G] [Group D] [Infinite D] (i : D →* G) (hi : Function.Injective ⇑i)
+  (A : Set (IU1077.Quad G)) (ma : MeasurableSet A)
+  (ha : ∀ (d : D), ∀ᵐ (x : IU1077.Quad G) ∂IU1077.quads G, x ∈ A ↔ IU1077.simultaneous4 (i d) x ∈ A) :
+  (IU1077.quads G) A = 0 ∨ (IU1077.quads G) Aᶜ = 0
+IU1077.xor {G : Type} (x y : IU1077.Shots G) : IU1077.Shots G
+IU1077.xor_measurable {G : Type} : Measurable fun p => IU1077.xor p.1 p.2
+IU1077.xor_coin (a : Bool) : MeasureTheory.Measure.map (fun x => a ^^ x) IU1077.coin = IU1077.coin
+IU1077.xor_preserving {G : Type} (a : IU1077.Shots G) :
+  MeasureTheory.MeasurePreserving (IU1077.xor a) (IU1077.fair G) (IU1077.fair G)
+IU1077.shear {G : Type} {f : IU1077.Shots G → IU1077.Shots G} (mf : Measurable f) :
+  MeasureTheory.MeasurePreserving (fun p => (p.1, IU1077.xor (f p.1) p.2)) (IU1077.pairs G) (IU1077.pairs G)
+IU1077.delta {G : Type} (p : IU1077.Pair G) : IU1077.Shots G
+IU1077.delta_preserves (G : Type) : MeasureTheory.MeasurePreserving IU1077.delta (IU1077.pairs G) (IU1077.fair G)
+IU1077.stepSize (n : ℕ) : ℝ
+IU1077.Step {G : Type} (n : ℕ) (a b : IU1077.Pair G → IU1077.Shots G) : Prop
+IU1077.step_event {G : Type} (E : Set (IU1077.Shots G)) (m : MeasurableSet E) (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (a b : IU1077.Pair G → IU1077.Shots G), IU1077.Step n a b → (IU1077.pairs G).real {p | a p ∈ E ∧ b p ∉ E} < ε
+IU1077.step_discrete {G K : Type} [Countable K] (f : IU1077.Shots G → K) (m : ∀ (k : K), MeasurableSet {x | f x = k})
+  (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (a b : IU1077.Pair G → IU1077.Shots G), IU1077.Step n a b → (IU1077.pairs G).real {p | f (a p) ≠ f (b p)} < ε
+IU1077.fragments {G : Type} [Infinite G] (n : ℕ) :
+  ∃ s B,
+    (∀ (v : ↥s → Bool), MeasurableSet (B v)) ∧
+      (∀ (v : ↥s → Bool), (IU1077.fair G).real (B v) ≤ IU1077.stepSize n) ∧ ⋃ v, B v = Set.univ
+IU1077.HSpace (D : Type) : AddSubgroup (PreLp fun x => ℂ)
+IU1077.Kazhdan (D : Type) [Group D] : Prop
+IU1077.fixedVectors {D V : Type} [Group D] [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : D →* V ≃ₗᵢ[ℂ] V) :
+  Submodule ℂ V
+IU1077.fixed_closed {D V : Type} [Group D] [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : D →* V ≃ₗᵢ[ℂ] V) :
+  IsClosed ↑(IU1077.fixedVectors ρ)
+IU1077.preserves_orth {D V : Type} [Group D] [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : D →* V ≃ₗᵢ[ℂ] V)
+  (d : D) {v : V} (hv : v ∈ (IU1077.fixedVectors ρ)ᗮ) : (ρ d) v ∈ (IU1077.fixedVectors ρ)ᗮ
+IU1077.onOrth {D V : Type} [Group D] [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : D →* V ≃ₗᵢ[ℂ] V) :
+  D →* ↥(IU1077.fixedVectors ρ)ᗮ ≃ₗᵢ[ℂ] ↥(IU1077.fixedVectors ρ)ᗮ
+IU1077.close_invariant {D : Type} [Group D] (h : IU1077.Kazhdan D) (δ : ℝ) (hd : 0 < δ) :
+  ∃ S ε,
+    0 < ε ∧
+      ∀ (W : Type) [inst : NormedAddCommGroup W] [inst_1 : InnerProductSpace ℂ W] [CompleteSpace W]
+        (ρ : D →* W ≃ₗᵢ[ℂ] W) (v : W), (∀ d ∈ S, ‖(ρ d) v - v‖ < ε) → ∃ w, ‖v - w‖ < δ ∧ ∀ (d : D), (ρ d) w = w
+IU1077.Dynamics (D : Type) [Group D] {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) : Type
+IU1077.Dynamics.op {D Ω : Type} [Group D] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} (A : IU1077.Dynamics D μ)
+  (d : D) : ↥(MeasureTheory.Lp ℂ 2 μ) →ₗᵢ[ℂ] ↥(MeasureTheory.Lp ℂ 2 μ)
+IU1077.Dynamics.op_ae {D Ω : Type} [Group D] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} (A : IU1077.Dynamics D μ)
+  (d : D) (v : ↥(MeasureTheory.Lp ℂ 2 μ)) : ∀ᵐ (x : Ω) ∂μ, ↑↑((A.op d) v) x = ↑↑v (A.act d⁻¹ x)
+IU1077.Dynamics.op_one {D Ω : Type} [Group D] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  (A : IU1077.Dynamics D μ) (v : ↥(MeasureTheory.Lp ℂ 2 μ)) : (A.op 1) v = v
+IU1077.Dynamics.op_mul {D Ω : Type} [Group D] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  (A : IU1077.Dynamics D μ) (d e : D) (v : ↥(MeasureTheory.Lp ℂ 2 μ)) : (A.op (d * e)) v = (A.op d) ((A.op e) v)
+IU1077.Dynamics.koopman {D Ω : Type} [Group D] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  (A : IU1077.Dynamics D μ) : D →* ↥(MeasureTheory.Lp ℂ 2 μ) ≃ₗᵢ[ℂ] ↥(MeasureTheory.Lp ℂ 2 μ)
+IU1077.Dynamics.fixed_ae {D Ω : Type} [Group D] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  (A : IU1077.Dynamics D μ) (v : ↥(MeasureTheory.Lp ℂ 2 μ)) (hv : ∀ (d : D), (A.koopman d) v = v) (d : D) :
+  ∀ᵐ (x : Ω) ∂μ, ↑↑v (A.act d x) = ↑↑v x
+IU1077.left_right_count {K : Type} [Group K] [Countable K] [MeasurableSpace K] [MeasurableSingletonClass K] (a b : K) :
+  MeasureTheory.MeasurePreserving (fun k => a * k * b⁻¹) MeasureTheory.Measure.count MeasureTheory.Measure.count
+IU1077.skewMeasure (G K : Type) [MeasurableSpace K] : MeasureTheory.Measure (((G → Bool) × (G → Bool)) × K)
+IU1077.graphOver {G K : Type} (S : Set (IU1077.Pair G)) (f : IU1077.Pair G → K) : Set (IU1077.Pair G × K)
+IU1077.graph_measurable {G K : Type} [Countable K] [MeasurableSpace K] [MeasurableSingletonClass K]
+  {S : Set (IU1077.Pair G)} (ms : MeasurableSet S) {f : IU1077.Pair G → K} (mf : Measurable f) :
+  MeasurableSet (IU1077.graphOver S f)
+IU1077.graph_measure {G K : Type} [Countable K] [MeasurableSpace K] [MeasurableSingletonClass K]
+  {S : Set (IU1077.Pair G)} (ms : MeasurableSet S) {f : IU1077.Pair G → K} (mf : Measurable f) :
+  (IU1077.skewMeasure G K) (IU1077.graphOver S f) = (IU1077.pairs G) S
+IU1077.sheet (G K : Type) [Group K] : Set (IU1077.Pair G × K)
+IU1077.sheet_measurable (G K : Type) [Group K] [Countable K] [MeasurableSpace K] [MeasurableSingletonClass K] :
+  MeasurableSet (IU1077.sheet G K)
+IU1077.sheet_mass (G K : Type) [Group K] [Countable K] [MeasurableSpace K] [MeasurableSingletonClass K] :
+  (IU1077.skewMeasure G K) (IU1077.sheet G K) = 1
+IU1077.start (G K : Type) [Group K] [Countable K] [MeasurableSpace K] [MeasurableSingletonClass K] :
+  ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure G K))
+IU1077.start_ae {G K : Type} [Group K] [Countable K] [MeasurableSpace K] [MeasurableSingletonClass K] :
+  ∀ᵐ (q : ((G → Bool) × (G → Bool)) × K) ∂IU1077.skewMeasure G K, ↑↑(IU1077.start G K) q = if q.2 = 1 then 1 else 0
+IU1077.ind_norm {Ω : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {S : Set Ω} (ms : MeasurableSet S)
+  (hs : μ S ≠ ⊤) : ‖MeasureTheory.indicatorConstLp 2 ms hs 1‖ ^ 2 = μ.real S
+IU1077.select_borel {W Z : Type} [MeasurableSpace W] [Countable Z] [Nonempty Z] (R : W → Z → Prop)
+  (m : ∀ (z : Z), MeasurableSet {w | R w z}) (h : ∀ (w : W), ∃ z, R w z) :
+  ∃ t, (∀ (z : Z), MeasurableSet {w | t w = z}) ∧ ∀ (w : W), R w (t w)
+IU1077.peak {G K : Type} [MeasurableSpace K] (w : ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure G K))) (p : IU1077.Pair G)
+  (k : K) : Prop
+IU1077.uniquePeaks {G K : Type} [MeasurableSpace K] (w : ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure G K))) :
+  Set (IU1077.Pair G)
+IU1077.measurable_peak {G K : Type} [MeasurableSpace K] (w : ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure G K))) (k : K) :
+  MeasurableSet {p | IU1077.peak w p k}
+IU1077.measurable_unique {G K : Type} [Countable K] [MeasurableSpace K]
+  (w : ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure G K))) : MeasurableSet (IU1077.uniquePeaks w)
+IU1077.bad_row {G K : Type} [Group K] [MeasurableSpace K] (w : ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure G K)))
+  (p : IU1077.Pair G) (hp : p ∉ IU1077.uniquePeaks w) : ∃ k, 1 / 2 ≤ ‖(if k = 1 then 1 else 0) - ↑↑w (p, k)‖
+IU1077.peaks_positive {G K : Type} [Group K] [Countable K] [MeasurableSpace K] [MeasurableSingletonClass K]
+  (w : ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure G K))) (hw : ‖IU1077.start G K - w‖ < 1 / 2) :
+  (IU1077.pairs G) (IU1077.uniquePeaks w) ≠ 0
+IU1077.ergodic_two {G D : Type} [Group G] [Group D] [Infinite D] (i : D →* G) (hi : Function.Injective ⇑i)
+  (R : Set (IU1077.Pair G)) (mr : MeasurableSet R)
+  (hr : ∀ (d : D), ∀ᵐ (x : IU1077.Pair G) ∂IU1077.pairs G, x ∈ R ↔ IU1077.simultaneous (i d) x ∈ R) :
+  (IU1077.pairs G) R = 0 ∨ (IU1077.pairs G) Rᶜ = 0
+IU1077.unique_equiv {K : Type} {P Q : K → Prop} (e : K ≃ K) (h : ∀ (k : K), P k ↔ Q (e k)) : (∃! k, P k) ↔ ∃! k, Q k
+IU1075.Rows.Tape (G : Type) : Type
+IU1075.Rows.Double (G : Type) : Type
+IU1075.Rows.row {G : Type} [Group G] (g : G) (x : IU1075.Rows.Tape G) (a : G × ℕ) : Bool
+IU1075.Rows.both {G : Type} [Group G] (g : G) : IU1075.Rows.Double G → IU1075.Rows.Double G
+IU1075.Rows.row_one {G : Type} [Group G] (x : IU1075.Rows.Tape G) : IU1075.Rows.row 1 x = x
+IU1075.Rows.row_mul {G : Type} [Group G] (g h : G) (x : IU1075.Rows.Tape G) :
+  IU1075.Rows.row (g * h) x = IU1075.Rows.row g (IU1075.Rows.row h x)
+IU1075.Rows.both_mul {G : Type} [Group G] (g h : G) (x : IU1075.Rows.Double G) :
+  IU1075.Rows.both (g * h) x = IU1075.Rows.both g (IU1075.Rows.both h x)
+IU1075.Rows.row_mp {G : Type} [Group G] (g : G) :
+  MeasureTheory.MeasurePreserving (IU1075.Rows.row g) (IU1077.fair (G × ℕ)) (IU1077.fair (G × ℕ))
+IU1075.Rows.both_mp {G : Type} [Group G] (g : G) :
+  MeasureTheory.MeasurePreserving (IU1075.Rows.both g) (IU1077.pairs (G × ℕ)) (IU1077.pairs (G × ℕ))
+IU1075.Rows.separate_rows {G : Type} [Group G] (H : Subgroup G) [Infinite ↥H] (s : Finset (G × ℕ)) :
+  ∃ g ∈ H, Disjoint s (Finset.image (fun a => (g⁻¹ * a.1, a.2)) s)
+IU1075.Rows.ergodic_inl {G D : Type} [Group G] [Group D] {L : Type} [Group L] [Infinite D] (i : D →* G)
+  (hi : Function.Injective ⇑i) (R : Set (IU1077.Pair (G × L))) (m : MeasurableSet R)
+  (h :
+    ∀ (d : D),
+      ∀ᵐ (x : IU1077.Pair (G × L)) ∂IU1077.pairs (G × L),
+        x ∈ R ↔ (fun a => x.1 ((i d)⁻¹ * a.1, a.2), fun a => x.2 ((i d)⁻¹ * a.1, a.2)) ∈ R) :
+  (IU1077.pairs (G × L)) R = 0 ∨ (IU1077.pairs (G × L)) Rᶜ = 0
+IU1075.Rows.ergodic {G D : Type} [Group G] [Group D] [Infinite D] (i : D →* G) (hi : Function.Injective ⇑i)
+  (R : Set (IU1075.Rows.Double G)) (m : MeasurableSet R)
+  (h : ∀ (d : D), ∀ᵐ (x : IU1075.Rows.Double G) ∂IU1077.pairs (G × ℕ), x ∈ R ↔ IU1075.Rows.both (i d) x ∈ R) :
+  (IU1077.pairs (G × ℕ)) R = 0 ∨ (IU1077.pairs (G × ℕ)) Rᶜ = 0
+IU1075.Rows.maskBits {G : Type} [Group G] (A : Set (IU1075.Rows.Tape G)) (z : IU1075.Rows.Tape G) (a : G × ℕ) : Bool
+IU1075.Rows.blend {G : Type} [Group G] (A : Set (IU1075.Rows.Tape G)) (p : IU1075.Rows.Double G) : IU1077.Shots (G × ℕ)
+IU1075.Rows.blend_mp {G : Type} [Group G] {A : Set (IU1075.Rows.Tape G)} (ma : MeasurableSet A) :
+  MeasureTheory.MeasurePreserving (IU1075.Rows.blend A) (IU1077.pairs (G × ℕ)) (IU1077.fair (G × ℕ))
+IU1075.Rows.blend_empty {G : Type} [Group G] : IU1075.Rows.blend ∅ = Prod.fst
+IU1075.Rows.blend_all {G : Type} [Group G] : IU1075.Rows.blend Set.univ = Prod.snd
+IU1075.Rows.blend_row {G : Type} [Group G] (A : Set (IU1075.Rows.Tape G)) (p : IU1075.Rows.Double G) (g : G) :
+  IU1075.Rows.blend A (IU1075.Rows.both g p) = IU1075.Rows.row g (IU1075.Rows.blend A p)
+IU1075.Rows.blend_step {G : Type} [Group G] (A B : Set (IU1075.Rows.Tape G)) (mb : MeasurableSet B) (a : G × ℕ) :
+  (IU1077.pairs (G × ℕ)).real {p | IU1075.Rows.blend (B ∪ A) p a ≠ IU1075.Rows.blend A p a} ≤
+    (IU1077.fair (G × ℕ)).real B
+IU1075.Rows.Restricted {G D : Type} [Group G] [Group D] (i : D →* G) (K : Type) [Group K] [MeasurableSpace K] : Type
+IU1075.Rows.Link {G D K : Type} [Group G] [Group D] [Group K] [MeasurableSpace K] {i : D →* G}
+  (C : IU1075.Rows.Restricted i K) (a b : IU1075.Rows.Double G → IU1075.Rows.Tape G) : Prop
+IU1075.Rows.fiber {G D K : Type} [Group G] [Group D] [Group K] [MeasurableSpace K] {i : D →* G}
+  (C : IU1075.Rows.Restricted i K) (A B : Set (IU1075.Rows.Tape G)) (d : D) (p : IU1075.Rows.Double G) : K ≃ K
+IU1075.Rows.fiber_apply {G D K : Type} [Group G] [Group D] [Group K] [MeasurableSpace K] {i : D →* G}
+  (C : IU1075.Rows.Restricted i K) (A B : Set (IU1075.Rows.Tape G)) (d : D) (p : IU1075.Rows.Double G) (k : K) :
+  (IU1075.Rows.fiber C A B d p) k = C.c d (IU1075.Rows.blend A p) * k * (C.c d (IU1075.Rows.blend B p))⁻¹
+IU1075.Rows.move {G D K : Type} [Group G] [Group D] [Group K] [MeasurableSpace K] {i : D →* G}
+  (C : IU1075.Rows.Restricted i K) (A B : Set (IU1075.Rows.Tape G)) (d : D) (q : IU1075.Rows.Double G × K) :
+  IU1075.Rows.Double G × K
+IU1075.Rows.move_mp {G D K : Type} [Group G] [Group D] [Group K] [Countable K] [MeasurableSpace K]
+  [MeasurableSingletonClass K] {i : D →* G} (C : IU1075.Rows.Restricted i K) {A B : Set (IU1075.Rows.Tape G)}
+  (ma : MeasurableSet A) (mb : MeasurableSet B) (d : D) :
+  MeasureTheory.MeasurePreserving (IU1075.Rows.move C A B d) (IU1077.skewMeasure (G × ℕ) K)
+    (IU1077.skewMeasure (G × ℕ) K)
+IU1075.Rows.system {G D K : Type} [Group G] [Group D] [Group K] [Countable K] [MeasurableSpace K]
+  [MeasurableSingletonClass K] {i : D →* G} (C : IU1075.Rows.Restricted i K) {A B : Set (IU1075.Rows.Tape G)}
+  (ma : MeasurableSet A) (mb : MeasurableSet B) : IU1077.Dynamics D (IU1077.skewMeasure (G × ℕ) K)
+IU1075.Rows.cost {G D K : Type} [Group G] [Group D] [Group K] [Countable K] [MeasurableSpace K]
+  [MeasurableSingletonClass K] {i : D →* G} (C : IU1075.Rows.Restricted i K) {A B : Set (IU1075.Rows.Tape G)}
+  (ma : MeasurableSet A) (mb : MeasurableSet B) (d : D) :
+  ‖((IU1075.Rows.system C ma mb).koopman d) (IU1077.start (G × ℕ) K) - IU1077.start (G × ℕ) K‖ ^ 2 ≤
+    2 * (IU1077.pairs (G × ℕ)).real {p | C.c d⁻¹ (IU1075.Rows.blend A p) ≠ C.c d⁻¹ (IU1075.Rows.blend B p)}
+IU1075.Rows.peak_transport {G D K : Type} [Group G] [Group D] [Group K] [Countable K] [MeasurableSpace K]
+  [MeasurableSingletonClass K] {i : D →* G} (C : IU1075.Rows.Restricted i K) {A B : Set (IU1075.Rows.Tape G)}
+  (ma : MeasurableSet A) (mb : MeasurableSet B) (w : ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure (G × ℕ) K)))
+  (h : ∀ (d : D), ((IU1075.Rows.system C ma mb).koopman d) w = w) (d : D) :
+  ∀ᵐ (p : IU1077.Pair (G × ℕ)) ∂IU1077.pairs (G × ℕ),
+    ∀ (k : K), IU1077.peak w p k ↔ IU1077.peak w (IU1075.Rows.both (i d) p) ((IU1075.Rows.fiber C A B d p) k)
+IU1075.Rows.graph_link {G D K : Type} [Group G] [Group D] [Group K] [Countable K] [MeasurableSpace K]
+  [MeasurableSingletonClass K] {i : D →* G} (C : IU1075.Rows.Restricted i K) [Infinite D] (hi : Function.Injective ⇑i)
+  {A B : Set (IU1075.Rows.Tape G)} (ma : MeasurableSet A) (mb : MeasurableSet B)
+  (w : ↥(MeasureTheory.Lp ℂ 2 (IU1077.skewMeasure (G × ℕ) K))) (hw : ‖IU1077.start (G × ℕ) K - w‖ < 1 / 2)
+  (h : ∀ (d : D), ((IU1075.Rows.system C ma mb).koopman d) w = w) :
+  IU1075.Rows.Link C (IU1075.Rows.blend A) (IU1075.Rows.blend B)
+IU1075.Rows.concat {G D K : Type} [Group G] [Group D] [Group K] [Countable K] [MeasurableSpace K]
+  [MeasurableSingletonClass K] {i : D →* G} (C : IU1075.Rows.Restricted i K)
+  {a b r : IU1075.Rows.Double G → IU1075.Rows.Tape G} (h : IU1075.Rows.Link C a b) (h' : IU1075.Rows.Link C b r) :
+  IU1075.Rows.Link C a r
+IU1075.Rows.chain {G D K : Type} [Group G] [Group D] [Group K] [Countable K] [MeasurableSpace K]
+  [MeasurableSingletonClass K] {i : D →* G} (C : IU1075.Rows.Restricted i K) [Infinite D] (hi : Function.Injective ⇑i)
+  (hk : IU1077.Kazhdan D) : IU1075.Rows.Link C Prod.fst Prod.snd
+IU1075.Lane.bit (x : ↑unitInterval) : Bool
+IU1075.Lane.rest (x : ↑unitInterval) : ↑unitInterval
+IU1075.Lane.digits (x : ↑unitInterval) : ℕ → Bool
+IU1075.Lane.meas : Measurable IU1075.Lane.digits
+IU1075.Lane.inj : Function.Injective IU1075.Lane.digits
+IU1075.Lane.emb : MeasurableEmbedding IU1075.Lane.digits
+IU1075.Lane.step (x : ↑unitInterval) (a : ℕ → Bool) (n : ℕ) :
+  IU1075.Lane.digits x ∈ PiNat.cylinder a (n + 1) ↔
+    IU1075.Lane.bit x = a 0 ∧ IU1075.Lane.digits (IU1075.Lane.rest x) ∈ PiNat.cylinder (fun i => a (i + 1)) n
+IU1075.Lane.cell (n : ℕ) (a : ℕ → Bool) :
+  ∃ l u,
+    ↑u - ↑l = (1 / 2) ^ n ∧
+      ∀ (x : ↑unitInterval), ↑x < 1 → (IU1075.Lane.digits x ∈ PiNat.cylinder a n ↔ x ∈ Set.Ico l u)
+IU1075.Lane.cyl_prob (a : ℕ → Bool) (n : ℕ) :
+  (MeasureTheory.Measure.map IU1075.Lane.digits MeasureTheory.volume) (PiNat.cylinder a n) =
+    (IU1077.fair ℕ) (PiNat.cylinder a n)
+IU1075.Lane.digits_mp : MeasureTheory.MeasurePreserving IU1075.Lane.digits MeasureTheory.volume (IU1077.fair ℕ)
+IU1075.Source.encode (r : InvariantsUniversality.JPCube.Cantor) (x : IU1075.Source.Ω r) :
+  IU1075.Rows.Tape (IU1075.Source.Λ r)
+IU1075.Source.readRows (r : InvariantsUniversality.JPCube.Cantor) (z : IU1075.Rows.Tape (IU1075.Source.Λ r)) :
+  IU1075.Source.Ω r
+IU1075.Source.read_meas (r : InvariantsUniversality.JPCube.Cantor) : Measurable (IU1075.Source.readRows r)
+IU1075.Source.read_encode (r : InvariantsUniversality.JPCube.Cantor) (x : IU1075.Source.Ω r) :
+  IU1075.Source.readRows r (IU1075.Source.encode r x) = x
+IU1075.Source.encode_mp (r : InvariantsUniversality.JPCube.Cantor) :
+  MeasureTheory.MeasurePreserving (IU1075.Source.encode r) (IU1075.Source.law r) (IU1077.fair (IU1075.Source.Λ r × ℕ))
+IU1075.Source.pair_mp (r : InvariantsUniversality.JPCube.Cantor) :
+  MeasureTheory.MeasurePreserving (Prod.map (IU1075.Source.encode r) (IU1075.Source.encode r))
+    ((IU1075.Source.law r).prod (IU1075.Source.law r)) (IU1077.pairs (IU1075.Source.Λ r × ℕ))
+IU1075.Source.intertwines_of_kazhdan (r : InvariantsUniversality.JPCube.Cantor) {Q : Type} [Group Q] [Countable Q]
+  (hk : IU1077.Kazhdan IU1075.Source.SL) (F : Subgroup Q) (c : IU1075.Source.Λ r → IU1075.Source.Ω r → IUPostPopa.D₀ F)
+  (mc : ∀ (g : IU1075.Source.Λ r), Measurable (c g))
+  (cc : ∀ (g h : IU1075.Source.Λ r) (x : IU1075.Source.Ω r), c (g * h) x = c g (h • x) * c h x) :
+  IU1075.Source.Intertwines r F c
+IU1075.Elementary.Idx : Type
+IU1075.Elementary.T {i j : IU1075.Elementary.Idx} (h : i ≠ j) (t : ℤ) : IU1075.Source.SL
+IU1075.Elementary.at_row {i j : IU1075.Elementary.Idx} (h : i ≠ j) (t : ℤ) (A : IU1075.Source.SL)
+  (k : IU1075.Elementary.Idx) : ↑(IU1075.Elementary.T h t * A) i k = ↑A i k + t * ↑A j k
+IU1075.Elementary.off_row {i j : IU1075.Elementary.Idx} (h : i ≠ j) (t : ℤ) (A : IU1075.Source.SL)
+  (k l : IU1075.Elementary.Idx) (hk : k ≠ i) : ↑(IU1075.Elementary.T h t * A) k l = ↑A k l
+IU1075.Elementary.all_coeff {i j : IU1075.Elementary.Idx} (H : Subgroup IU1075.Source.SL)
+  (gen : ∀ (i j : IU1075.Elementary.Idx) (h : i ≠ j), IU1075.Elementary.T h 1 ∈ H) (h : i ≠ j) (n : ℤ) :
+  IU1075.Elementary.T h n ∈ H
+IU1075.Elementary.reversible {i j : IU1075.Elementary.Idx} (H : Subgroup IU1075.Source.SL)
+  (gen : ∀ (i j : IU1075.Elementary.Idx) (h : i ≠ j), IU1075.Elementary.T h 1 ∈ H) (h : i ≠ j) (n : ℤ)
+  (A : IU1075.Source.SL) : IU1075.Elementary.T h n * A ∈ H ↔ A ∈ H
+IU1075.Elementary.clear_pair (H : Subgroup IU1075.Source.SL)
+  (gen : ∀ (i j : IU1075.Elementary.Idx) (h : i ≠ j), IU1075.Elementary.T h 1 ∈ H) {i j : IU1075.Elementary.Idx}
+  (c : IU1075.Elementary.Idx) (A : IU1075.Source.SL) (h : i ≠ j) :
+  ∃ B,
+    (B ∈ H ↔ A ∈ H) ∧
+      0 ≤ ↑B i c ∧
+        ↑B j c = 0 ∧
+          (∀ (k : IU1075.Elementary.Idx), k ≠ i → k ≠ j → ∀ (l : Fin 3), ↑B k l = ↑A k l) ∧
+            ∀ (l : Fin 3), ↑A i l = 0 → ↑A j l = 0 → ↑B i l = 0 ∧ ↑B j l = 0
+IU1075.Elementary.generate (H : Subgroup IU1075.Source.SL)
+  (gen : ∀ (i j : IU1075.Elementary.Idx) (h : i ≠ j), IU1075.Elementary.T h 1 ∈ H) (A : IU1075.Source.SL) : A ∈ H
+IU1075.Spectral.generators : Fin 12 → IU1075.Source.SL
+IU1075.Spectral.opp : Fin 12 → Fin 12
+IU1075.Spectral.invol : Function.Involutive IU1075.Spectral.opp
+IU1075.Spectral.inverse (i : Fin 12) :
+  IU1075.Spectral.generators (IU1075.Spectral.opp i) = (IU1075.Spectral.generators i)⁻¹
+IU1075.Spectral.contains (i j : IU1075.Elementary.Idx) (h : i ≠ j) :
+  ∃ k, IU1075.Spectral.generators k = IU1075.Elementary.T h 1
+IU1075.Spectral.lap {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V) :
+  V →ₗ[ℝ] V
+IU1075.Spectral.lap_apply {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) : (IU1075.Spectral.lap ρ) v = ∑ i, (v - (ρ (IU1075.Spectral.generators i)) v)
+IU1075.Spectral.unitary {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (a : IU1075.Source.SL) (x y : V) : inner ℝ ((ρ a) x) ((ρ a) y) = inner ℝ x y
+IU1075.Spectral.symmetric {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (x y : V) : inner ℝ ((IU1075.Spectral.lap ρ) x) y = inner ℝ x ((IU1075.Spectral.lap ρ) y)
+IU1075.Spectral.energy {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (x : V) : ∑ i, ‖(ρ (IU1075.Spectral.generators i)) x - x‖ ^ 2 = 2 * inner ℝ ((IU1075.Spectral.lap ρ) x) x
+IU1075.Spectral.positive {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (x : V) : 0 ≤ inner ℝ ((IU1075.Spectral.lap ρ) x) x
+IU1075.Spectral.fixed {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (x : V) (hx : inner ℝ ((IU1075.Spectral.lap ρ) x) x = 0) (g : IU1075.Source.SL) : (ρ g) x = x
+IU1075.Spectral.SquareGap : Prop
+IU1075.Spectral.lower {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  [CompleteSpace V] (gap : IU1075.Spectral.SquareGap) (no : ∀ (w : V), (∀ (g : IU1075.Source.SL), (ρ g) w = w) → w = 0)
+  (v : V) : ‖v‖ ^ 2 ≤ 6 * inner ℝ ((IU1075.Spectral.lap ρ) v) v
+IU1075.Spectral.kazhdan (gap : IU1075.Spectral.SquareGap) : IU1077.Kazhdan IU1075.Source.SL
+IU1075.Cert.rootCol (k : ℕ) : ℕ
+IU1075.Cert.nextRow (k : ℕ) : ℕ
+IU1075.Cert.prevRow (k : ℕ) : ℕ
+IU1075.Cert.flowRow (k : ℕ) : ℕ
+IU1075.Cert.matRow (k : ℕ) : ℕ
+IU1075.Cert.invRow (k : ℕ) : ℕ
+IU1075.Cert.budgetNat (k : ℕ) : ℕ
+IU1075.Cert.budget (i : ℕ) : ℤ
+IU1075.Cert.read (w x i : ℕ) : ℕ
+IU1075.Cert.posN (i j : ℕ) : ℕ
+IU1075.Cert.prevN (i j : ℕ) : ℕ
+IU1075.Cert.flow (i j : ℕ) : ℤ
+IU1075.Cert.ent (x r c : ℕ) : ℤ
+IU1075.Cert.entry (i j r c : ℕ) : ℤ
+IU1075.Cert.echeck (i j k l : ℕ) : Bool
+IU1075.Cert.pairOK (i j : ℕ) : Bool
+IU1075.Cert.allOK (i : ℕ) : ℕ → Bool
+IU1075.Cert.acc (x y : ℕ) : ℕ → ℕ
+IU1075.Cert.colsum (x : ℕ) : ℕ → ℕ
+IU1075.Cert.gram (i j : ℕ) : ℤ
+IU1075.Cert.coeff (i : ℕ) : ℤ
+IU1075.Cert.residual (i j : ℕ) : ℤ
+IU1075.Cert.excess (i j : ℕ) : ℤ
+IU1075.Cert.isum (f : ℕ → ℤ) : ℕ → ℤ
+IU1075.Cert.check (i : ℕ) : Bool
+IU1075.Cert.row0 : IU1075.Cert.check 0 = true
+IU1075.Cert.row8 : IU1075.Cert.check 8 = true
+IU1075.Cert.row16 : IU1075.Cert.check 16 = true
+IU1075.Cert.row24 : IU1075.Cert.check 24 = true
+IU1075.Cert.row32 : IU1075.Cert.check 32 = true
+IU1075.Cert.row40 : IU1075.Cert.check 40 = true
+IU1075.Cert.row48 : IU1075.Cert.check 48 = true
+IU1075.Cert.row56 : IU1075.Cert.check 56 = true
+IU1075.Cert.row64 : IU1075.Cert.check 64 = true
+IU1075.Cert.row72 : IU1075.Cert.check 72 = true
+IU1075.Cert.row80 : IU1075.Cert.check 80 = true
+IU1075.Cert.row88 : IU1075.Cert.check 88 = true
+IU1075.Cert.row96 : IU1075.Cert.check 96 = true
+IU1075.Cert.row104 : IU1075.Cert.check 104 = true
+IU1075.Cert.row112 : IU1075.Cert.check 112 = true
+IU1075.Cert.row120 : IU1075.Cert.check 120 = true
+IU1075.Cert.row1 : IU1075.Cert.check 1 = true
+IU1075.Cert.row9 : IU1075.Cert.check 9 = true
+IU1075.Cert.row17 : IU1075.Cert.check 17 = true
+IU1075.Cert.row25 : IU1075.Cert.check 25 = true
+IU1075.Cert.row33 : IU1075.Cert.check 33 = true
+IU1075.Cert.row41 : IU1075.Cert.check 41 = true
+IU1075.Cert.row49 : IU1075.Cert.check 49 = true
+IU1075.Cert.row57 : IU1075.Cert.check 57 = true
+IU1075.Cert.row65 : IU1075.Cert.check 65 = true
+IU1075.Cert.row73 : IU1075.Cert.check 73 = true
+IU1075.Cert.row81 : IU1075.Cert.check 81 = true
+IU1075.Cert.row89 : IU1075.Cert.check 89 = true
+IU1075.Cert.row97 : IU1075.Cert.check 97 = true
+IU1075.Cert.row105 : IU1075.Cert.check 105 = true
+IU1075.Cert.row113 : IU1075.Cert.check 113 = true
+IU1075.Cert.row2 : IU1075.Cert.check 2 = true
+IU1075.Cert.row10 : IU1075.Cert.check 10 = true
+IU1075.Cert.row18 : IU1075.Cert.check 18 = true
+IU1075.Cert.row26 : IU1075.Cert.check 26 = true
+IU1075.Cert.row34 : IU1075.Cert.check 34 = true
+IU1075.Cert.row42 : IU1075.Cert.check 42 = true
+IU1075.Cert.row50 : IU1075.Cert.check 50 = true
+IU1075.Cert.row58 : IU1075.Cert.check 58 = true
+IU1075.Cert.row66 : IU1075.Cert.check 66 = true
+IU1075.Cert.row74 : IU1075.Cert.check 74 = true
+IU1075.Cert.row82 : IU1075.Cert.check 82 = true
+IU1075.Cert.row90 : IU1075.Cert.check 90 = true
+IU1075.Cert.row98 : IU1075.Cert.check 98 = true
+IU1075.Cert.row106 : IU1075.Cert.check 106 = true
+IU1075.Cert.row114 : IU1075.Cert.check 114 = true
+IU1075.Cert.row3 : IU1075.Cert.check 3 = true
+IU1075.Cert.row11 : IU1075.Cert.check 11 = true
+IU1075.Cert.row19 : IU1075.Cert.check 19 = true
+IU1075.Cert.row27 : IU1075.Cert.check 27 = true
+IU1075.Cert.row35 : IU1075.Cert.check 35 = true
+IU1075.Cert.row43 : IU1075.Cert.check 43 = true
+IU1075.Cert.row51 : IU1075.Cert.check 51 = true
+IU1075.Cert.row59 : IU1075.Cert.check 59 = true
+IU1075.Cert.row67 : IU1075.Cert.check 67 = true
+IU1075.Cert.row75 : IU1075.Cert.check 75 = true
+IU1075.Cert.row83 : IU1075.Cert.check 83 = true
+IU1075.Cert.row91 : IU1075.Cert.check 91 = true
+IU1075.Cert.row99 : IU1075.Cert.check 99 = true
+IU1075.Cert.row107 : IU1075.Cert.check 107 = true
+IU1075.Cert.row115 : IU1075.Cert.check 115 = true
+IU1075.Cert.row4 : IU1075.Cert.check 4 = true
+IU1075.Cert.row12 : IU1075.Cert.check 12 = true
+IU1075.Cert.row20 : IU1075.Cert.check 20 = true
+IU1075.Cert.row28 : IU1075.Cert.check 28 = true
+IU1075.Cert.row36 : IU1075.Cert.check 36 = true
+IU1075.Cert.row44 : IU1075.Cert.check 44 = true
+IU1075.Cert.row52 : IU1075.Cert.check 52 = true
+IU1075.Cert.row60 : IU1075.Cert.check 60 = true
+IU1075.Cert.row68 : IU1075.Cert.check 68 = true
+IU1075.Cert.row76 : IU1075.Cert.check 76 = true
+IU1075.Cert.row84 : IU1075.Cert.check 84 = true
+IU1075.Cert.row92 : IU1075.Cert.check 92 = true
+IU1075.Cert.row100 : IU1075.Cert.check 100 = true
+IU1075.Cert.row108 : IU1075.Cert.check 108 = true
+IU1075.Cert.row116 : IU1075.Cert.check 116 = true
+IU1075.Cert.row5 : IU1075.Cert.check 5 = true
+IU1075.Cert.row13 : IU1075.Cert.check 13 = true
+IU1075.Cert.row21 : IU1075.Cert.check 21 = true
+IU1075.Cert.row29 : IU1075.Cert.check 29 = true
+IU1075.Cert.row37 : IU1075.Cert.check 37 = true
+IU1075.Cert.row45 : IU1075.Cert.check 45 = true
+IU1075.Cert.row53 : IU1075.Cert.check 53 = true
+IU1075.Cert.row61 : IU1075.Cert.check 61 = true
+IU1075.Cert.row69 : IU1075.Cert.check 69 = true
+IU1075.Cert.row77 : IU1075.Cert.check 77 = true
+IU1075.Cert.row85 : IU1075.Cert.check 85 = true
+IU1075.Cert.row93 : IU1075.Cert.check 93 = true
+IU1075.Cert.row101 : IU1075.Cert.check 101 = true
+IU1075.Cert.row109 : IU1075.Cert.check 109 = true
+IU1075.Cert.row117 : IU1075.Cert.check 117 = true
+IU1075.Cert.row6 : IU1075.Cert.check 6 = true
+IU1075.Cert.row14 : IU1075.Cert.check 14 = true
+IU1075.Cert.row22 : IU1075.Cert.check 22 = true
+IU1075.Cert.row30 : IU1075.Cert.check 30 = true
+IU1075.Cert.row38 : IU1075.Cert.check 38 = true
+IU1075.Cert.row46 : IU1075.Cert.check 46 = true
+IU1075.Cert.row54 : IU1075.Cert.check 54 = true
+IU1075.Cert.row62 : IU1075.Cert.check 62 = true
+IU1075.Cert.row70 : IU1075.Cert.check 70 = true
+IU1075.Cert.row78 : IU1075.Cert.check 78 = true
+IU1075.Cert.row86 : IU1075.Cert.check 86 = true
+IU1075.Cert.row94 : IU1075.Cert.check 94 = true
+IU1075.Cert.row102 : IU1075.Cert.check 102 = true
+IU1075.Cert.row110 : IU1075.Cert.check 110 = true
+IU1075.Cert.row118 : IU1075.Cert.check 118 = true
+IU1075.Cert.row7 : IU1075.Cert.check 7 = true
+IU1075.Cert.row15 : IU1075.Cert.check 15 = true
+IU1075.Cert.row23 : IU1075.Cert.check 23 = true
+IU1075.Cert.row31 : IU1075.Cert.check 31 = true
+IU1075.Cert.row39 : IU1075.Cert.check 39 = true
+IU1075.Cert.row47 : IU1075.Cert.check 47 = true
+IU1075.Cert.row55 : IU1075.Cert.check 55 = true
+IU1075.Cert.row63 : IU1075.Cert.check 63 = true
+IU1075.Cert.row71 : IU1075.Cert.check 71 = true
+IU1075.Cert.row79 : IU1075.Cert.check 79 = true
+IU1075.Cert.row87 : IU1075.Cert.check 87 = true
+IU1075.Cert.row95 : IU1075.Cert.check 95 = true
+IU1075.Cert.row103 : IU1075.Cert.check 103 = true
+IU1075.Cert.row111 : IU1075.Cert.check 111 = true
+IU1075.Cert.row119 : IU1075.Cert.check 119 = true
+IU1075.Cert.digit (i k : ℕ) : ℤ
+IU1075.Cert.isum_eq (f : ℕ → ℤ) (n : ℕ) : IU1075.Cert.isum f n = ∑ i, f ↑i
+IU1075.Cert.gram_eq (i j : ℕ) : IU1075.Cert.gram i j = ∑ k, IU1075.Cert.digit i ↑k * IU1075.Cert.digit j ↑k
+IU1075.Cert.all_eq (i n : ℕ) (h : IU1075.Cert.allOK i n = true) (j : ℕ) (hj : j < n) : IU1075.Cert.pairOK i j = true
+IU1075.Cert.cap : IU1075.Cert.isum IU1075.Cert.budget 121 = 10052709300
+IU1075.Cert.Index : Type
+IU1075.Cert.code (i : ℕ) : ℕ
+IU1075.Cert.first (i : ℕ) : Fin 12
+IU1075.Cert.last (i : ℕ) : Fin 12
+IU1075.Cert.single (i : ℕ) : Fin 12
+IU1075.Cert.word (i : IU1075.Cert.Index) : IU1075.Source.SL
+IU1075.Cert.back (i : IU1075.Cert.Index) : IU1075.Source.SL
+IU1075.Cert.back_eq (i : IU1075.Cert.Index) : IU1075.Cert.back i = (IU1075.Cert.word i)⁻¹
+IU1075.Cert.col (i : Fin 12) : IU1075.Cert.Index
+IU1075.Cert.col_word (i : Fin 12) : IU1075.Cert.word (IU1075.Cert.col i) = IU1075.Spectral.generators i
+IU1075.Cert.atPos (i : IU1075.Cert.Index) (r c : IU1075.Elementary.Idx) : Bool
+IU1075.Cert.verifyIndex (i : IU1075.Cert.Index) : Bool
+IU1075.Cert.v0 : IU1075.Cert.verifyIndex 0 = true
+IU1075.Cert.v1 : IU1075.Cert.verifyIndex 1 = true
+IU1075.Cert.v2 : IU1075.Cert.verifyIndex 2 = true
+IU1075.Cert.v3 : IU1075.Cert.verifyIndex 3 = true
+IU1075.Cert.v4 : IU1075.Cert.verifyIndex 4 = true
+IU1075.Cert.v5 : IU1075.Cert.verifyIndex 5 = true
+IU1075.Cert.v6 : IU1075.Cert.verifyIndex 6 = true
+IU1075.Cert.v7 : IU1075.Cert.verifyIndex 7 = true
+IU1075.Cert.v8 : IU1075.Cert.verifyIndex 8 = true
+IU1075.Cert.v9 : IU1075.Cert.verifyIndex 9 = true
+IU1075.Cert.v10 : IU1075.Cert.verifyIndex 10 = true
+IU1075.Cert.v11 : IU1075.Cert.verifyIndex 11 = true
+IU1075.Cert.v12 : IU1075.Cert.verifyIndex 12 = true
+IU1075.Cert.v13 : IU1075.Cert.verifyIndex 13 = true
+IU1075.Cert.v14 : IU1075.Cert.verifyIndex 14 = true
+IU1075.Cert.v15 : IU1075.Cert.verifyIndex 15 = true
+IU1075.Cert.v16 : IU1075.Cert.verifyIndex 16 = true
+IU1075.Cert.v17 : IU1075.Cert.verifyIndex 17 = true
+IU1075.Cert.v18 : IU1075.Cert.verifyIndex 18 = true
+IU1075.Cert.v19 : IU1075.Cert.verifyIndex 19 = true
+IU1075.Cert.v20 : IU1075.Cert.verifyIndex 20 = true
+IU1075.Cert.v21 : IU1075.Cert.verifyIndex 21 = true
+IU1075.Cert.v22 : IU1075.Cert.verifyIndex 22 = true
+IU1075.Cert.v23 : IU1075.Cert.verifyIndex 23 = true
+IU1075.Cert.v24 : IU1075.Cert.verifyIndex 24 = true
+IU1075.Cert.v25 : IU1075.Cert.verifyIndex 25 = true
+IU1075.Cert.v26 : IU1075.Cert.verifyIndex 26 = true
+IU1075.Cert.v27 : IU1075.Cert.verifyIndex 27 = true
+IU1075.Cert.v28 : IU1075.Cert.verifyIndex 28 = true
+IU1075.Cert.v29 : IU1075.Cert.verifyIndex 29 = true
+IU1075.Cert.v30 : IU1075.Cert.verifyIndex 30 = true
+IU1075.Cert.v31 : IU1075.Cert.verifyIndex 31 = true
+IU1075.Cert.v32 : IU1075.Cert.verifyIndex 32 = true
+IU1075.Cert.v33 : IU1075.Cert.verifyIndex 33 = true
+IU1075.Cert.v34 : IU1075.Cert.verifyIndex 34 = true
+IU1075.Cert.v35 : IU1075.Cert.verifyIndex 35 = true
+IU1075.Cert.v36 : IU1075.Cert.verifyIndex 36 = true
+IU1075.Cert.v37 : IU1075.Cert.verifyIndex 37 = true
+IU1075.Cert.v38 : IU1075.Cert.verifyIndex 38 = true
+IU1075.Cert.v39 : IU1075.Cert.verifyIndex 39 = true
+IU1075.Cert.v40 : IU1075.Cert.verifyIndex 40 = true
+IU1075.Cert.v41 : IU1075.Cert.verifyIndex 41 = true
+IU1075.Cert.v42 : IU1075.Cert.verifyIndex 42 = true
+IU1075.Cert.v43 : IU1075.Cert.verifyIndex 43 = true
+IU1075.Cert.v44 : IU1075.Cert.verifyIndex 44 = true
+IU1075.Cert.v45 : IU1075.Cert.verifyIndex 45 = true
+IU1075.Cert.v46 : IU1075.Cert.verifyIndex 46 = true
+IU1075.Cert.v47 : IU1075.Cert.verifyIndex 47 = true
+IU1075.Cert.v48 : IU1075.Cert.verifyIndex 48 = true
+IU1075.Cert.v49 : IU1075.Cert.verifyIndex 49 = true
+IU1075.Cert.v50 : IU1075.Cert.verifyIndex 50 = true
+IU1075.Cert.v51 : IU1075.Cert.verifyIndex 51 = true
+IU1075.Cert.v52 : IU1075.Cert.verifyIndex 52 = true
+IU1075.Cert.v53 : IU1075.Cert.verifyIndex 53 = true
+IU1075.Cert.v54 : IU1075.Cert.verifyIndex 54 = true
+IU1075.Cert.v55 : IU1075.Cert.verifyIndex 55 = true
+IU1075.Cert.v56 : IU1075.Cert.verifyIndex 56 = true
+IU1075.Cert.v57 : IU1075.Cert.verifyIndex 57 = true
+IU1075.Cert.v58 : IU1075.Cert.verifyIndex 58 = true
+IU1075.Cert.v59 : IU1075.Cert.verifyIndex 59 = true
+IU1075.Cert.v60 : IU1075.Cert.verifyIndex 60 = true
+IU1075.Cert.v61 : IU1075.Cert.verifyIndex 61 = true
+IU1075.Cert.v62 : IU1075.Cert.verifyIndex 62 = true
+IU1075.Cert.v63 : IU1075.Cert.verifyIndex 63 = true
+IU1075.Cert.v64 : IU1075.Cert.verifyIndex 64 = true
+IU1075.Cert.v65 : IU1075.Cert.verifyIndex 65 = true
+IU1075.Cert.v66 : IU1075.Cert.verifyIndex 66 = true
+IU1075.Cert.v67 : IU1075.Cert.verifyIndex 67 = true
+IU1075.Cert.v68 : IU1075.Cert.verifyIndex 68 = true
+IU1075.Cert.v69 : IU1075.Cert.verifyIndex 69 = true
+IU1075.Cert.v70 : IU1075.Cert.verifyIndex 70 = true
+IU1075.Cert.v71 : IU1075.Cert.verifyIndex 71 = true
+IU1075.Cert.v72 : IU1075.Cert.verifyIndex 72 = true
+IU1075.Cert.v73 : IU1075.Cert.verifyIndex 73 = true
+IU1075.Cert.v74 : IU1075.Cert.verifyIndex 74 = true
+IU1075.Cert.v75 : IU1075.Cert.verifyIndex 75 = true
+IU1075.Cert.v76 : IU1075.Cert.verifyIndex 76 = true
+IU1075.Cert.v77 : IU1075.Cert.verifyIndex 77 = true
+IU1075.Cert.v78 : IU1075.Cert.verifyIndex 78 = true
+IU1075.Cert.v79 : IU1075.Cert.verifyIndex 79 = true
+IU1075.Cert.v80 : IU1075.Cert.verifyIndex 80 = true
+IU1075.Cert.v81 : IU1075.Cert.verifyIndex 81 = true
+IU1075.Cert.v82 : IU1075.Cert.verifyIndex 82 = true
+IU1075.Cert.v83 : IU1075.Cert.verifyIndex 83 = true
+IU1075.Cert.v84 : IU1075.Cert.verifyIndex 84 = true
+IU1075.Cert.v85 : IU1075.Cert.verifyIndex 85 = true
+IU1075.Cert.v86 : IU1075.Cert.verifyIndex 86 = true
+IU1075.Cert.v87 : IU1075.Cert.verifyIndex 87 = true
+IU1075.Cert.v88 : IU1075.Cert.verifyIndex 88 = true
+IU1075.Cert.v89 : IU1075.Cert.verifyIndex 89 = true
+IU1075.Cert.v90 : IU1075.Cert.verifyIndex 90 = true
+IU1075.Cert.v91 : IU1075.Cert.verifyIndex 91 = true
+IU1075.Cert.v92 : IU1075.Cert.verifyIndex 92 = true
+IU1075.Cert.v93 : IU1075.Cert.verifyIndex 93 = true
+IU1075.Cert.v94 : IU1075.Cert.verifyIndex 94 = true
+IU1075.Cert.v95 : IU1075.Cert.verifyIndex 95 = true
+IU1075.Cert.v96 : IU1075.Cert.verifyIndex 96 = true
+IU1075.Cert.v97 : IU1075.Cert.verifyIndex 97 = true
+IU1075.Cert.v98 : IU1075.Cert.verifyIndex 98 = true
+IU1075.Cert.v99 : IU1075.Cert.verifyIndex 99 = true
+IU1075.Cert.v100 : IU1075.Cert.verifyIndex 100 = true
+IU1075.Cert.v101 : IU1075.Cert.verifyIndex 101 = true
+IU1075.Cert.v102 : IU1075.Cert.verifyIndex 102 = true
+IU1075.Cert.v103 : IU1075.Cert.verifyIndex 103 = true
+IU1075.Cert.v104 : IU1075.Cert.verifyIndex 104 = true
+IU1075.Cert.v105 : IU1075.Cert.verifyIndex 105 = true
+IU1075.Cert.v106 : IU1075.Cert.verifyIndex 106 = true
+IU1075.Cert.v107 : IU1075.Cert.verifyIndex 107 = true
+IU1075.Cert.v108 : IU1075.Cert.verifyIndex 108 = true
+IU1075.Cert.v109 : IU1075.Cert.verifyIndex 109 = true
+IU1075.Cert.v110 : IU1075.Cert.verifyIndex 110 = true
+IU1075.Cert.v111 : IU1075.Cert.verifyIndex 111 = true
+IU1075.Cert.v112 : IU1075.Cert.verifyIndex 112 = true
+IU1075.Cert.v113 : IU1075.Cert.verifyIndex 113 = true
+IU1075.Cert.v114 : IU1075.Cert.verifyIndex 114 = true
+IU1075.Cert.v115 : IU1075.Cert.verifyIndex 115 = true
+IU1075.Cert.v116 : IU1075.Cert.verifyIndex 116 = true
+IU1075.Cert.v117 : IU1075.Cert.verifyIndex 117 = true
+IU1075.Cert.v118 : IU1075.Cert.verifyIndex 118 = true
+IU1075.Cert.v119 : IU1075.Cert.verifyIndex 119 = true
+IU1075.Cert.v120 : IU1075.Cert.verifyIndex 120 = true
+IU1075.Cert.allTables (i : IU1075.Cert.Index) : IU1075.Cert.verifyIndex i = true
+IU1075.Cert.table (i : IU1075.Cert.Index) (r c : IU1075.Elementary.Idx) :
+  ↑(IU1075.Cert.word i) r c = IU1075.Cert.ent (IU1075.Cert.matRow ↑i) ↑r ↑c ∧
+    ↑(IU1075.Cert.back i) r c = IU1075.Cert.ent (IU1075.Cert.invRow ↑i) ↑r ↑c
+IU1075.Cert.mul_entry (i j : IU1075.Cert.Index) (r c : IU1075.Elementary.Idx) :
+  ↑((IU1075.Cert.word i)⁻¹ * IU1075.Cert.word j) r c = IU1075.Cert.entry ↑i ↑j ↑r ↑c
+IU1075.Cert.eq_move (i j k l : IU1075.Cert.Index) (h : IU1075.Cert.echeck ↑i ↑j ↑k ↑l = true) :
+  (IU1075.Cert.word i)⁻¹ * IU1075.Cert.word j = (IU1075.Cert.word k)⁻¹ * IU1075.Cert.word l
+IU1075.Cert.checked (i : IU1075.Cert.Index) : IU1075.Cert.check ↑i = true
+IU1075.Cert.check_parts (i : IU1075.Cert.Index) :
+  (IU1075.Cert.allOK (↑i) 121 = true ∧ IU1075.Cert.isum (IU1075.Cert.gram ↑i) 121 = 0) ∧
+    IU1075.Cert.isum (IU1075.Cert.excess ↑i) 121 = IU1075.Cert.budget ↑i
+IU1075.Cert.row_zero (i : IU1075.Cert.Index) : ∑ j, ↑(IU1075.Cert.gram ↑i ↑j) = 0
+IU1075.Cert.total : ∑ i, ∑ j, ↑(IU1075.Cert.excess ↑i ↑j) = 10052709300
+IU1075.Cert.item (i j : IU1075.Cert.Index) :
+  have p := IU1075.Cert.posN ↑i ↑j;
+  (p / 121 < 121 ∧ IU1075.Cert.prevN (p / 121) (p % 121) = 121 * ↑i + ↑j) ∧
+    (p = 121 * ↑i + ↑j ∨ IU1075.Cert.echeck (↑i) (↑j) (p / 121) (p % 121) = true)
+IU1075.Cert.nextPair (u : IU1075.Cert.Index × IU1075.Cert.Index) : IU1075.Cert.Index × IU1075.Cert.Index
+IU1075.Cert.next_inj : Function.Injective IU1075.Cert.nextPair
+IU1075.Cert.perm : IU1075.Cert.Index × IU1075.Cert.Index ≃ IU1075.Cert.Index × IU1075.Cert.Index
+IU1075.Cert.word_perm (i j : IU1075.Cert.Index) :
+  (IU1075.Cert.word i)⁻¹ * IU1075.Cert.word j =
+    (IU1075.Cert.word (IU1075.Cert.perm (i, j)).1)⁻¹ * IU1075.Cert.word (IU1075.Cert.perm (i, j)).2
+IU1075.Cert.d (i : IU1075.Cert.Index) : ℝ
+IU1075.Cert.weighted {W : Type} [AddCommGroup W] [Module ℝ W] (f : IU1075.Cert.Index → W) :
+  ∑ i, IU1075.Cert.d i • f i = ∑ j, (f 0 - f (IU1075.Cert.col j))
+IU1075.Cert.d_zero : ∑ i, IU1075.Cert.d i = 0
+IU1075.Cert.cost {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V) (v : V)
+  (a : IU1075.Source.SL) : ℝ
+IU1075.Cert.cost_inv {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) (a : IU1075.Source.SL) : IU1075.Cert.cost ρ v a⁻¹ = IU1075.Cert.cost ρ v a
+IU1075.Cert.gen_le {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) (i : Fin 12) : IU1075.Cert.cost ρ v (IU1075.Spectral.generators i) ≤ inner ℝ ((IU1075.Spectral.lap ρ) v) v
+IU1075.Cert.cost_triangle {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) (a b : IU1075.Source.SL) :
+  IU1075.Cert.cost ρ v (a * b) ≤ 2 * (IU1075.Cert.cost ρ v a + IU1075.Cert.cost ρ v b)
+IU1075.Cert.word_le {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) (i : IU1075.Cert.Index) :
+  IU1075.Cert.cost ρ v (IU1075.Cert.word i) ≤ 4 * inner ℝ ((IU1075.Spectral.lap ρ) v) v
+IU1075.Cert.C {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V) (v : V)
+  (i j : IU1075.Cert.Index) : ℝ
+IU1075.Cert.C_le {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V) (v : V)
+  (i j : IU1075.Cert.Index) : IU1075.Cert.C ρ v i j ≤ 16 * inner ℝ ((IU1075.Spectral.lap ρ) v) v
+IU1075.Cert.C_zero {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) : IU1075.Cert.C ρ v 0 0 = 0
+IU1075.Cert.C_inner {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) (i j : IU1075.Cert.Index) :
+  IU1075.Cert.C ρ v i j = 2 * ‖v‖ ^ 2 - 2 * inner ℝ ((ρ (IU1075.Cert.word i)) v) ((ρ (IU1075.Cert.word j)) v)
+IU1075.Cert.linear_cost {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) : ∑ j, IU1075.Cert.d j * IU1075.Cert.C ρ v 0 j = -(2 * inner ℝ ((IU1075.Spectral.lap ρ) v) v)
+IU1075.Cert.inner_square {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) (w : IU1075.Cert.Index → ℝ) :
+  ∑ i, ∑ j, w i * w j * inner ℝ ((ρ (IU1075.Cert.word i)) v) ((ρ (IU1075.Cert.word j)) v) =
+    ‖∑ i, w i • (ρ (IU1075.Cert.word i)) v‖ ^ 2
+IU1075.Cert.quadratic_cost {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+  (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V) (v : V) (m : IU1075.Cert.Index → IU1075.Cert.Index → ℝ)
+  (hz : ∀ (i : IU1075.Cert.Index), ∑ j, m i j = 0) :
+  ∑ i, ∑ j, m i j * IU1075.Cert.C ρ v i j =
+    -2 * ∑ i, ∑ j, m i j * inner ℝ ((ρ (IU1075.Cert.word i)) v) ((ρ (IU1075.Cert.word j)) v)
+IU1075.Cert.lap_cost {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) : ∑ i, ∑ j, IU1075.Cert.d i * IU1075.Cert.d j * IU1075.Cert.C ρ v i j = -2 * ‖(IU1075.Spectral.lap ρ) v‖ ^ 2
+IU1075.Cert.gram_inner {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) : 0 ≤ ∑ i, ∑ j, ↑(IU1075.Cert.gram ↑i ↑j) * inner ℝ ((ρ (IU1075.Cert.word i)) v) ((ρ (IU1075.Cert.word j)) v)
+IU1075.Cert.gram_cost {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) : ∑ i, ∑ j, ↑(IU1075.Cert.gram ↑i ↑j) * IU1075.Cert.C ρ v i j ≤ 0
+IU1075.Cert.flowTerm {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) (i j : IU1075.Cert.Index) : ℝ
+IU1075.Cert.flow_cancel {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) :
+  ∑ i, ∑ j, IU1075.Cert.flowTerm ρ v i j =
+    ∑ i, ∑ j, IU1075.Cert.flowTerm ρ v (IU1075.Cert.perm (i, j)).1 (IU1075.Cert.perm (i, j)).2
+IU1075.Cert.identity {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) (i j : IU1075.Cert.Index) :
+  ↑(IU1075.Cert.residual ↑i ↑j) * IU1075.Cert.C ρ v i j =
+    (1000000000000 * (IU1075.Cert.d i * IU1075.Cert.d j * IU1075.Cert.C ρ v i j) -
+            if i = 0 then 270000000000 * (IU1075.Cert.d j * IU1075.Cert.C ρ v i j) else 0) -
+          ↑(IU1075.Cert.gram ↑i ↑j) * IU1075.Cert.C ρ v i j +
+        IU1075.Cert.flowTerm ρ v i j -
+      IU1075.Cert.flowTerm ρ v (IU1075.Cert.perm (i, j)).1 (IU1075.Cert.perm (i, j)).2
+IU1075.Cert.residual_sum {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) :
+  ∑ i, ∑ j, ↑(IU1075.Cert.residual ↑i ↑j) * IU1075.Cert.C ρ v i j =
+    -2000000000000 * ‖(IU1075.Spectral.lap ρ) v‖ ^ 2 + 540000000000 * inner ℝ ((IU1075.Spectral.lap ρ) v) v -
+      ∑ i, ∑ j, ↑(IU1075.Cert.gram ↑i ↑j) * IU1075.Cert.C ρ v i j
+IU1075.Cert.residual_le {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V)
+  (v : V) (i j : IU1075.Cert.Index) :
+  ↑(IU1075.Cert.residual ↑i ↑j) * IU1075.Cert.C ρ v i j ≤
+    ↑(IU1075.Cert.excess ↑i ↑j) * (16 * inner ℝ ((IU1075.Spectral.lap ρ) v) v)
+IU1075.Cert.square_gap : IU1075.Spectral.SquareGap
+IU1075.Cert.sl_kazhdan : IU1077.Kazhdan IU1075.Source.SL
+IU1075.Source.intertwines {Q : Type} [Group Q] [Countable Q] (r : InvariantsUniversality.JPCube.Cantor) (F : Subgroup Q)
+  (c : IU1075.Source.Λ r → IU1075.Source.Ω r → IUPostPopa.D₀ F) (mc : ∀ (g : IU1075.Source.Λ r), Measurable (c g))
+  (cc : ∀ (g h : IU1075.Source.Λ r) (x : IU1075.Source.Ω r), c (g * h) x = c g (h • x) * c h x) :
+  IU1075.Source.Intertwines r F c
+IU1075.Source.bernoulli_untwist {Q : Type} [Group Q] [Countable Q] (r : InvariantsUniversality.JPCube.Cantor)
+  (F : Subgroup Q) (c : IU1075.Source.Λ r → IU1075.Source.Ω r → IUPostPopa.D₀ F)
+  (mc : ∀ (g : IU1075.Source.Λ r), Measurable (c g))
+  (cc : ∀ (g h : IU1075.Source.Λ r) (x : IU1075.Source.Ω r), c (g * h) x = c g (h • x) * c h x)
+  (U : Set (IU1075.Source.Ω r)) (mU : MeasurableSet U) (hU : ∀ᵐ (x : IU1075.Source.Ω r) ∂IU1075.Source.law r, x ∈ U)
+  (invU : ∀ (g : IU1075.Source.Λ r), ∀ x ∈ U, g • x ∈ U) :
+  ∃ S t ρ,
+    S ⊆ U ∧
+      MeasurableSet S ∧
+        (∀ᵐ (x : IU1075.Source.Ω r) ∂IU1075.Source.law r, x ∈ S) ∧
+          (∀ (g : IU1075.Source.Λ r) (x : ↑S), g • ↑x ∈ S) ∧
+            (∀ x ∈ S, ∀ (g : IU1075.Source.Λ r), g • x = x → g = 1) ∧
+              Measurable t ∧ ∀ (g : IU1075.Source.Λ r), ∀ x ∈ S, c g x = t (g • x) * ρ g * (t x)⁻¹
+IU1075.Source.movers_to_exhaustion {Q G X : Type} [Group Q] [Countable Q] [Group G] [Countable G] [MeasurableSpace X]
+  [StandardBorelSpace X] [MulAction G X] [MeasurableConstSMul G X] (r : InvariantsUniversality.JPCube.Cantor)
+  (π : G →* Q) (onto : Function.Surjective ⇑π) (amen : IU1075.Amenable ↥π.ker) (F : Subgroup Q)
+  (U : Set (IU1075.Source.Ω r)) (mU : MeasurableSet U) (hU : ∀ᵐ (x : IU1075.Source.Ω r) ∂IU1075.Source.law r, x ∈ U)
+  (invU : ∀ (g : IU1075.Source.Λ r), ∀ x ∈ U, g • x ∈ U) (f : IU1075.Source.Ω r → X) (mf : Measurable fun x => f ↑x)
+  (fib : ∀ (y : X), {x | x ∈ U ∧ f x = y}.Countable) (stab : ∀ x ∈ U, Subgroup.map π (MulAction.stabilizer G (f x)) = F)
+  (c : IU1075.Source.Λ r → IU1075.Source.Ω r → IUPostPopa.D₀ F) (mc : ∀ (g : IU1075.Source.Λ r), Measurable (c g))
+  (cc : ∀ (g h : IU1075.Source.Λ r) (x : IU1075.Source.Ω r), c (g * h) x = c g (h • x) * c h x)
+  (old : ∀ (g : IU1075.Source.Λ r), ∀ x ∈ U, ∃ a, a • f x = f (g • x) ∧ IUPostPopa.Above π F a (c g x)) :
+  ∃ S t ρ f',
+    S ⊆ U ∧
+      MeasurableSet S ∧
+        (∀ᵐ (x : IU1075.Source.Ω r) ∂IU1075.Source.law r, x ∈ S) ∧
+          (∀ (g : IU1075.Source.Λ r) (x : ↑S), g • ↑x ∈ S) ∧
+            (∀ x ∈ S, ∀ (g : IU1075.Source.Λ r), g • x = x → g = 1) ∧
+              Measurable t ∧
+                (∀ (g : IU1075.Source.Λ r), ∀ x ∈ S, c g x = t (g • x) * ρ g * (t x)⁻¹) ∧
+                  (∀ (x : ↑S), f' ↑x = (IUPostPopa.lift π F onto (t ↑x))⁻¹ • f ↑x) ∧
+                    (Measurable fun x => f' ↑x) ∧
+                      AEMeasurable f' (IU1075.Source.law r) ∧
+                        (∀ (y : X), {x | x ∈ S ∧ f' x = y}.Countable) ∧
+                          (∀ (x : ↑S), Subgroup.map π (MulAction.stabilizer G (f' ↑x)) = F) ∧
+                            (∀ x ∈ S,
+                                ∀ y ∈ MulAction.orbit (↥ρ.ker) x, y ∈ S ∧ f' y ∈ MulAction.orbit (↥π.ker) (f' x)) ∧
+                              ∃ T,
+                                MeasurableSet T ∧
+                                  (∀ (g : ↥π.ker), ∀ y ∈ T, g • y ∈ T) ∧
+                                    (∀ᵐ (x : IU1075.Source.Ω r) ∂IU1075.Source.law r, f' x ∈ T) ∧
+                                      (∀ᵐ (y : X) ∂MeasureTheory.Measure.map f' (IU1075.Source.law r), y ∈ T) ∧
+                                        (∀ (a : ℕ → ↥π.ker) (w : ℕ → ENNReal),
+                                            ∀ᵐ (y :
+                                              X) ∂MeasureTheory.Measure.sum fun i =>
+                                                w i •
+                                                  MeasureTheory.Measure.map (fun x => a i • x)
+                                                    (MeasureTheory.Measure.map f' (IU1075.Source.law r)),
+                                              y ∈ T) ∧
+                                          ∃ R,
+                                            (∀ (n : ℕ), MeasurableSet {p | R n p.1 p.2}) ∧
+                                              (∀ (n : ℕ) (x : X), R n x x ↔ x ∈ T) ∧
+                                                (∀ (n : ℕ) (x y : X), R n x y → R n y x) ∧
+                                                  (∀ (n : ℕ) (x y z : X), R n x y → R n y z → R n x z) ∧
+                                                    (∀ (n : ℕ) (x : X), {y | R n x y}.Finite) ∧
+                                                      (∀ (n : ℕ) (x y : X), R n x y → R (n + 1) x y) ∧
+                                                        ∀ (x y : X),
+                                                          (∃ n, R n x y) ↔
+                                                            x ∈ T ∧ y ∈ T ∧ y ∈ MulAction.orbit (↥π.ker) x

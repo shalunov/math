@@ -1,0 +1,98 @@
+def IU1077.Kazhdan : (D : Type) → [Group D] → Prop :=
+fun D [Group D] =>
+  ∃ S ε,
+    0 < ε ∧
+      ∀ (V : Type) [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℂ V] [CompleteSpace V]
+        (ρ : D →* V ≃ₗᵢ[ℂ] V) (v : V), v ≠ 0 → (∀ d ∈ S, ‖(ρ d) v - v‖ < ε * ‖v‖) → ∃ w, w ≠ 0 ∧ ∀ (d : D), (ρ d) w = w
+@[reducible] def IU1075.Source.SL : Type :=
+Matrix.SpecialLinearGroup (Fin 3) ℤ
+@[reducible] def IU1075.Source.Λ : InvariantsUniversality.JPCube.Cantor → Type :=
+fun r => IU1075.Source.SL × Monoid.CoprodI (IU1075.Source.factor r)
+@[reducible] def IU1075.Source.Ω : InvariantsUniversality.JPCube.Cantor → Type :=
+fun r => IU1075.Source.Λ r → ↑unitInterval
+@[reducible] def IU1075.Source.normalSL : (r : InvariantsUniversality.JPCube.Cantor) → Subgroup (IU1075.Source.Λ r) :=
+fun r => (MonoidHom.snd IU1075.Source.SL (Monoid.CoprodI (IU1075.Source.factor r))).ker
+@[instance_reducible] def IU1075.Source.shift : (r : InvariantsUniversality.JPCube.Cantor) →
+  MulAction (IU1075.Source.Λ r) (IU1075.Source.Ω r) :=
+fun r => { smul := fun g x i => x (g⁻¹ * i), mul_smul := ⋯, one_smul := ⋯ }
+def IU1075.Source.law : (r : InvariantsUniversality.JPCube.Cantor) → MeasureTheory.Measure (IU1075.Source.Ω r) :=
+fun r => MeasureTheory.Measure.infinitePi fun x => MeasureTheory.volume
+def IU1075.Source.Intertwines : {Q : Type} →
+  [inst : Group Q] →
+    (r : InvariantsUniversality.JPCube.Cantor) →
+      (F : Subgroup Q) → (IU1075.Source.Λ r → IU1075.Source.Ω r → IUPostPopa.D₀ F) → Prop :=
+fun {Q} [Group Q] r F c =>
+  ∃ J,
+    Measurable J ∧
+      ∀ (k : ↥(IU1075.Source.normalSL r)),
+        ∀ᵐ (p : IU1075.Source.Ω r × IU1075.Source.Ω r) ∂(IU1075.Source.law r).prod (IU1075.Source.law r),
+          J (↑k • p.1, ↑k • p.2) = c (↑k) p.1 * J p * (c (↑k) p.2)⁻¹
+@[reducible] def IUPostPopa.D₀.{u_2} : {Q : Type u_2} → [inst : Group Q] → Subgroup Q → Type u_2 :=
+fun {Q} [Group Q] F => ↥(IUPostPopa.N F) ⧸ F.subgroupOf (IUPostPopa.N F)
+def IUPostPopa.Above.{u_1, u_2} : {G : Type u_1} →
+  {Q : Type u_2} → [inst : Group G] → [inst_1 : Group Q] → (G →* Q) → (F : Subgroup Q) → G → IUPostPopa.D₀ F → Prop :=
+fun {G} {Q} [Group G] [Group Q] π F g d =>
+  ∃ (h : π g ∈ IUPostPopa.N F), (QuotientGroup.mk' (F.subgroupOf (IUPostPopa.N F))) ⟨π g, h⟩ = d
+def IU1075.Rows.row : {G : Type} → [Group G] → G → IU1075.Rows.Tape G → G × ℕ → Bool :=
+fun {G} [Group G] g x a => x (g⁻¹ * a.1, a.2)
+def IU1075.Rows.maskBits : {G : Type} → [Group G] → Set (IU1075.Rows.Tape G) → IU1075.Rows.Tape G → G × ℕ → Bool :=
+fun {G} [Group G] A z a => if IU1075.Rows.row a.1⁻¹ z ∈ A then z a else false
+def IU1075.Rows.blend : {G : Type} →
+  [Group G] → Set (IU1075.Rows.Tape G) → IU1075.Rows.Double G → IU1077.Shots (G × ℕ) :=
+fun {G} [Group G] A p => IU1077.xor (IU1075.Rows.maskBits A (IU1077.delta p)) p.1
+def IU1075.Rows.Link : {G D K : Type} →
+  [inst : Group G] →
+    [inst_1 : Group D] →
+      [inst_2 : Group K] →
+        [inst_3 : MeasurableSpace K] →
+          {i : D →* G} →
+            IU1075.Rows.Restricted i K →
+              (IU1075.Rows.Double G → IU1075.Rows.Tape G) → (IU1075.Rows.Double G → IU1075.Rows.Tape G) → Prop :=
+fun {G D K} [Group G] [Group D] [Group K] [MeasurableSpace K] {i} C a b =>
+  ∃ J,
+    Measurable J ∧
+      ∀ (d : D),
+        ∀ᵐ (p : IU1075.Rows.Double G) ∂IU1077.pairs (G × ℕ),
+          J (IU1075.Rows.both (i d) p) = C.c d (a p) * J p * (C.c d (b p))⁻¹
+def IU1075.Source.encode : (r : InvariantsUniversality.JPCube.Cantor) →
+  IU1075.Source.Ω r → IU1075.Rows.Tape (IU1075.Source.Λ r) :=
+fun r x p => IU1075.Lane.digits (x p.1) p.2
+def IU1075.Source.readRows : (r : InvariantsUniversality.JPCube.Cantor) →
+  IU1075.Rows.Tape (IU1075.Source.Λ r) → IU1075.Source.Ω r :=
+fun r z g => IU1075.Lane.emb.invFun fun n => z (g, n)
+def IU1075.Spectral.generators : Fin 12 → IU1075.Source.SL :=
+![IU1075.Elementary.T IU1075.Spectral.generators._proof_2 1,
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_2 (-1),
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_3 1,
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_3 (-1),
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_4 1,
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_4 (-1),
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_5 1,
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_5 (-1),
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_6 1,
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_6 (-1),
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_7 1,
+  IU1075.Elementary.T IU1075.Spectral.generators._proof_7 (-1)]
+def IU1075.Spectral.lap : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : InnerProductSpace ℂ V] → (IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V) → V →ₗ[ℝ] V :=
+fun {V} [NormedAddCommGroup V] [InnerProductSpace ℂ V] ρ =>
+  ∑ i, (LinearMap.id - ↑ℝ ↑(ρ (IU1075.Spectral.generators i)).toLinearEquiv)
+def IU1075.Spectral.SquareGap : Prop :=
+∀ (V : Type) [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] [CompleteSpace V]
+  (ρ : IU1075.Source.SL →* V ≃ₗᵢ[ℂ] V) (v : V),
+  inner ℝ ((IU1075.Spectral.lap ρ) v) v ≤ 6 * ‖(IU1075.Spectral.lap ρ) v‖ ^ 2
+def IU1075.Cert.gram : ℕ → ℕ → ℤ :=
+fun i j =>
+  ↑(IU1075.Cert.acc (IU1075.Cert.rootCol i) (IU1075.Cert.rootCol j) 112 + 112 * 4194304 ^ 2) -
+    ↑(4194304 * (IU1075.Cert.colsum (IU1075.Cert.rootCol i) 112 + IU1075.Cert.colsum (IU1075.Cert.rootCol j) 112))
+def IU1075.Cert.residual : ℕ → ℕ → ℤ :=
+fun i j =>
+  have p := IU1075.Cert.posN i j;
+  (1000000000000 * IU1075.Cert.coeff i - if i = 0 then 270000000000 else 0) * IU1075.Cert.coeff j -
+        IU1075.Cert.gram i j +
+      IU1075.Cert.flow i j -
+    IU1075.Cert.flow (p / 121) (p % 121)
+def IU1075.Cert.check : ℕ → Bool :=
+fun i =>
+  IU1075.Cert.allOK i 121 && IU1075.Cert.isum (IU1075.Cert.gram i) 121 == 0 &&
+    IU1075.Cert.isum (IU1075.Cert.excess i) 121 == IU1075.Cert.budget i

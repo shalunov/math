@@ -1,0 +1,55 @@
+def InvariantsUniversality.InvariantChoice.FiniteSlices.ThinOnCone : {Y : Type} →
+  (InvariantsUniversality.JPCube.Cantor → Y) → Prop :=
+fun {Y} f => ∃ b, ∀ (y : Y), {x | physicalTapeReducesTo b x ∧ f x = y}.Countable
+def InvariantsUniversality.InvariantChoice.FiniteSlices.actualTapeDegreeSame : InvariantsUniversality.JPCube.Cantor →
+  InvariantsUniversality.JPCube.Cantor → Prop :=
+fun x y => physicalTapeReducesTo x y ∧ physicalTapeReducesTo y x
+def InvariantsUniversality.InvariantChoice.FiniteSlices.physicalTapeReducesTo : InvariantsUniversality.JPCube.Cantor →
+  InvariantsUniversality.JPCube.Cantor → Prop :=
+fun x y => Nat.RecursiveIn {physicalTapeOracle y} (physicalTapeOracle x)
+def IU1075.Amenable : (A : Type) → [Group A] → Prop :=
+fun A [Group A] =>
+  ∀ (E : Finset A) (ε : ℝ), 0 < ε → ∃ F, F.Nonempty ∧ ∀ g ∈ E, ↑F.card - ↑(IU1075.overlap F g).card < ε * ↑F.card
+def IU1075.overlap : {A : Type} → [Group A] → Finset A → A → Finset A :=
+fun {A} [Group A] F g => {a ∈ F | a * g ∈ F}
+def IU1075.projected : {G Q X : Type} →
+  [inst : Group G] → [inst_1 : Group Q] → [MulAction G X] → (G →* Q) → X → Subgroup Q :=
+fun {G Q X} [Group G] [Group Q] [MulAction G X] π x => Subgroup.map π (MulAction.stabilizer G x)
+def IU1075.coords : {Q : Type} → [inst : Group Q] → Subgroup Q → Q → Prop :=
+fun {Q} [Group Q] H q => q ∈ H
+@[instance_reducible] def IU1075.sigmaMeasurable : {Q : Type} → [inst : Group Q] → MeasurableSpace (Subgroup Q) :=
+fun {Q} [Group Q] => MeasurableSpace.comap IU1075.coords inferInstance
+@[instance_reducible] def IU1075.conjugation : {Q : Type} → [inst : Group Q] → MulAction Q (Subgroup Q) :=
+fun {Q} [Group Q] =>
+  { smul := fun q H => Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj q)) H, mul_smul := ⋯, one_smul := ⋯ }
+def IU1075.WeakActionUniversal : (G : Type) → [Group G] → Prop :=
+fun G [Group G] =>
+  ∃ X x,
+    ∃ (_ : StandardBorelSpace X),
+      ∃ x_2,
+        ∃ (_ : MeasurableConstSMul G X),
+          ∀ (Y : Type) [inst_1 : MeasurableSpace Y] [StandardBorelSpace Y] (E : Y → Y → Prop),
+            Equivalence E →
+              MeasurableSet {p | E p.1 p.2} →
+                (∀ (y : Y), {z | E y z}.Countable) →
+                  ∃ f,
+                    Measurable f ∧
+                      (∀ (x : X), {y | f y = x}.Countable) ∧ ∀ (y z : Y), E y z → f y ∈ MulAction.orbit G (f z)
+def IU1075.WeakConjugation : (G : Type) → [Group G] → Prop :=
+fun G [Group G] =>
+  ∀ (Y : Type) [inst_1 : MeasurableSpace Y] [StandardBorelSpace Y] (E : Y → Y → Prop),
+    Equivalence E →
+      MeasurableSet {p | E p.1 p.2} →
+        (∀ (y : Y), {z | E y z}.Countable) →
+          ∃ f,
+            Measurable f ∧
+              (∀ (H : Subgroup G), {y | f y = H}.Countable) ∧ ∀ (y z : Y), E y z → f y ∈ MulAction.orbit G (f z)
+def IU1075.Source.tape : (r : InvariantsUniversality.Chapter4.Eggleston.Cantor) →
+  IU1075.Source.Ω r → InvariantsUniversality.Chapter4.Eggleston.Cantor :=
+fun r x i => IU1075.Source.encode r x ((IU1075.Source.slot r) i)
+def IU1075.arrow : {G Q X : Type} →
+  [inst : Group G] →
+    [inst_1 : Group Q] → [MulAction G X] → (G →* Q) → (F : Subgroup Q) → X → X → IUPostPopa.D₀ F → Prop :=
+fun {G Q X} [Group G] [Group Q] [MulAction G X] π F y z d => ∃ b, ↑b • y = z ∧ (IUPostPopa.pr π F) b = d
+def IU1075.Source.leading : {M : Bool → Type} → [inst : (i : Bool) → Group (M i)] → Monoid.CoprodI.Word M → M true :=
+fun {M} [(i : Bool) → Group (M i)] w => ((Monoid.CoprodI.Word.equivPair true) w).head

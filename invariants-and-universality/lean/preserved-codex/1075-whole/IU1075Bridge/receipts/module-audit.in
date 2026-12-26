@@ -1,0 +1,16 @@
+import IU1075Join
+open Lean
+run_cmd do
+  let env ← getEnv
+  let modules : List String := ["IU1075From1077", "IU1075Rows", "IU1075Multi", "IU1075Chain", "IU1075Lane", "IU1075Bridge", "IU1075Generate", "IU1075Spectral", "IU1075Cert", "IU1075Block0", "IU1075Block1", "IU1075Block2", "IU1075Block3", "IU1075Block4", "IU1075Block5", "IU1075Block6", "IU1075Block7", "IU1075Gram", "IU1075Ball", "IU1075Checked", "IU1075Energy", "IU1075Square", "IU1075Join"]
+  for mod in modules do
+    let some i := env.getModuleIdx? mod.toName | throwError "missing {mod}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    IO.println s!"module {mod} {entries.size}"
+    for c in entries do
+      if c.isAxiom then throwError "axiom {c.name}"
+      let axioms ← collectAxioms c.name
+      for ax in axioms do
+        unless [`propext, `Classical.choice, `Quot.sound].contains ax do
+          throwError "unexpected {ax} in {c.name}"
+      IO.println s!"{mod}\t{c.name}\t{axioms}"
