@@ -463,6 +463,7 @@ These are complete proof packages at the original printed scope. Their sources a
 | 16.3.1 | [Exact transfer](preserved-codex/1631/src/ExactTransfer1631.lean#L101) | Original fixed W-name Boolean transfer, exact list and family numbers, noncollapse, and the density and ccc criteria. [Verification](preserved-codex/1631/README.md) |
 | 16.3.2 | [Elementary reflection](preserved-codex/1632/names/src/RawNamedExtension.lean) | Original Boolean-valued reflection in the fixed W-name semantics, with actual named graphs and both list bounds. [Scope and verification](preserved-codex/1632/README.md) |
 | 16.3.3 | [Realization by an Fσ test](preserved-codex/1633/src/UniFSigma1633.lean#L16-L42) | Exact ground-one iff a ccc extension of density at most κ and continuum κ with one named universal Fσ test; arbitrary named binary reverse, in the original Boolean W-name semantics. [Verification](preserved-codex/1633/README.md) |
+| 16.3.8 | [Cohen spectrum](preserved-codex/1638/source/Cohen1638.lean#L18-L54) | Both original exact minima, attainment in the actual Cohen regular-open order, and arbitrary W-name families, for each finite arity and the printed ground bounds. [Verification](preserved-codex/1638/README.md) |
 
 | 15.12.3 | [Mixed profile host numbers](preserved-codex/15123/src/IUPrinted15123ActualMixedProfileOrdinaryAndElementaryHostNumbers.lean) | Both attained ordinary and elementary host minima, via maximal profiles and the actual mixed companion, at the original independent cardinal bounds. [Scope and verification](preserved-codex/15123/README.md) |
 
