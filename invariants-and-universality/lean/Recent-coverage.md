@@ -181,6 +181,7 @@ Run `bash verified/replay.sh algebra-followup` to rebuild this lane from source 
 | 16.4.9 | [OmittedMetrizableGroupsExact](verified/followup/OmittedMetrizableGroupsExact.lean) |
 | 17.6.5 | [HolyQuestionFourOneExact](verified/followup/HolyQuestionFourOneExact.lean) |
 | 17.9.3 | [An additional range of host cardinals](group/AdditionalHosts.lean#L724) | One host for each printed tensor and group class when 2^&lt;κ = κ, including singular countable-cofinality strong limits. [Verification notes](preserved-codex/1793/README.md) |
+| 17.10.1 | [Metric hosts](preserved-codex/17101/Endpoint.lean#L53-L57) | A common compact host iff uniform total boundedness; exact compact joint number 𝔡 and separable locally compact joint number 𝔠, all for the original isometric arrows. [Verification](preserved-codex/17101/README.md) |
 | 17.9.7 | [ShkarinProblemSixExact](verified/followup/ShkarinProblemSixExact.lean) |
 | 17.11.1 | [AntonyanFixedGroupHostsExact](verified/followup/AntonyanFixedGroupHostsExact.lean) |
 | 17.12.1 | [DarjiMatheronCommonHostsExact](verified/followup/DarjiMatheronCommonHostsExact.lean) |
