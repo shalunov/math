@@ -1,0 +1,161 @@
++ lean --trust=0 -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o [build-directory]/IU15125Audit.olean IU15125Audit.lean
+@MixedProfiles.printed_mixed_profile_host_numbers_15_12_3_exact : ∀ {σ : Signature} {m : ℕ} (A : Fin m → Type u_1)
+  [inst : (i : Fin m) → AlgebraOf σ (A i)] [inst_1 : ∀ (i : Fin m), Finite (A i)] [∀ (i : Fin m), Nonempty (A i)]
+  [Finite σ.Op] {E : Set (Equation σ)},
+  (∀ (i : Fin m), ModelsEquations E (A i)) →
+    EquationsCongruenceModular E PUnit.{u_1 + 1} →
+      ∀ («λ» κ : Cardinal.{u_1}),
+        Cardinal.aleph0 ≤ «λ» →
+          «λ» ≤ κ →
+            IsLeast (MixedProfiles.MixedResidualHostCosts A «λ» κ)
+                (Cardinal.sum (MixedProfiles.maximalProfilePrintedCost A «λ» κ)) ∧
+              IsLeast (MixedProfiles.MixedElementaryHostCosts A «λ» κ)
+                (Cardinal.sum (MixedProfiles.maximalProfilePrintedCost A «λ» κ))
+@freese_mckenzie_10_15_finite_bound : ∀ {σ : Signature} {E : Set (Equation σ)} {n : ℕ} (G : Fin n → Type u_1)
+  [inst : (i : Fin n) → AlgebraOf σ (G i)] [∀ (i : Fin n), Nonempty (G i)] [∀ (i : Fin n), Finite (G i)],
+  Generates E G → EquationsCongruenceModular E PUnit.{u_1 + 1} → RS E → SmallSI E
+@printed_whole_equational_variety_15_12_5_exact : ∀ {σ : Signature} {E : Set (Equation σ)} [Finite σ.Op] {n : ℕ}
+  (G : Fin n → Type u_1) [inst : (i : Fin n) → AlgebraOf σ (G i)] [∀ (i : Fin n), Nonempty (G i)]
+  [∀ (i : Fin n), Finite (G i)],
+  Generates E G →
+    EquationsCongruenceModular E PUnit.{u_1 + 1} →
+      (∃ ρ, ∀ (A : Type u_1) [inst : AlgebraOf σ A], ModelsEquations E A → SI σ A → Cardinal.mk A ≤ ρ) →
+        ∀ («λ» κ : Cardinal.{u_1}),
+          Cardinal.aleph0 ≤ «λ» →
+            «λ» ≤ κ →
+              ∃ R,
+                (∀ (A : Type u_1) [inst : AlgebraOf σ A] [Nontrivial A],
+                    (ModelsEquations E A → R.Subdirect A) ∧ (R.Mixed A ↔ ModelsEquations E A)) ∧
+                  IsLeast (WholeHostCosts E «λ» κ)
+                      (if R.m = 0 then 1
+                      else
+                        Cardinal.sum (MixedProfiles.maximalProfilePrintedCost R.A «λ» κ) +
+                          if R.isolated then 1 else 0) ∧
+                    (R.m = 0 ↔ TrivialVariety E) ∧
+                      (TrivialVariety E → IsLeast (WholeHostCosts E «λ» κ) 1) ∧
+                        (CommonZero E →
+                          (∀ (hm : R.m ≠ 0), R.UniqueMaximum hm ∧ ¬R.isolated ∧ R.correction = 0) ∧
+                            IsLeast (WholeHostCosts E «λ» κ)
+                              (if AllAbelian E then 1 else sInf (BooleanHostCosts «λ» κ)))
+def InvariantsUniversality.ResidualDetector.Whole.Generates.{u, v} : {σ : Signature} →
+  {n : ℕ} → Set (Equation σ) → (G : Fin n → Type u) → [(i : Fin n) → AlgebraOf σ (G i)] → Prop :=
+fun {σ} {n} E G [(i : Fin n) → AlgebraOf σ (G i)] =>
+  (∀ (i : Fin n), ModelsEquations E (G i)) ∧
+    ∀ (A : Type u) [inst_1 : AlgebraOf σ A],
+      ModelsEquations E A →
+        ∀ (e : Equation σ),
+          (∀ (i : Fin n) (a : Fin e.arity → G i), e.left.eval a = e.right.eval a) →
+            ∀ (a : Fin e.arity → A), e.left.eval a = e.right.eval a
+def InvariantsUniversality.ResidualDetector.Whole.SI.{u, v} : (σ : Signature) → (A : Type u) → [AlgebraOf σ A] → Prop :=
+fun σ A [AlgebraOf σ A] => ∃ a b, a ≠ b ∧ ∀ (c : Congruence σ A), (∃ x y, x ≠ y ∧ c.Rel x y) → c.Rel a b
+def InvariantsUniversality.ResidualDetector.Whole.RS.{u, v} : {σ : Signature} → Set (Equation σ) → Prop :=
+fun {σ} E => ∃ κ, ∀ (A : Type u) [inst : AlgebraOf σ A], ModelsEquations E A → SI σ A → Cardinal.mk A ≤ κ
+def InvariantsUniversality.ResidualDetector.Whole.SmallSI.{u, v} : {σ : Signature} → Set (Equation σ) → Prop :=
+fun {σ} E => ∃ m, ∀ (A : Type u) [inst : AlgebraOf σ A], ModelsEquations E A → SI σ A → Finite A ∧ Nat.card A ≤ m
+structure InvariantsUniversality.ResidualDetector.Whole.Roster.{u, v} {σ : Signature} (E : Set (Equation σ)) :
+  Type (max (u + 1) v)
+number of parameters: 2
+fields:
+  InvariantsUniversality.ResidualDetector.Whole.Roster.m : ℕ
+  InvariantsUniversality.ResidualDetector.Whole.Roster.factors : Fin self.m → Factor E
+  InvariantsUniversality.ResidualDetector.Whole.Roster.exhaustive : ∀ (G : Type u) [inst : AlgebraOf σ G],
+      ModelsEquations E G → SI σ G → ∃ i, AlgebraIso σ G (self.factors i).Carrier
+  InvariantsUniversality.ResidualDetector.Whole.Roster.irredundant : ∀ (i j : Fin self.m),
+      AlgebraIso σ (self.factors i).Carrier (self.factors j).Carrier → i = j
+constructor:
+  InvariantsUniversality.ResidualDetector.Whole.Roster.mk.{u, v} {σ : Signature} {E : Set (Equation σ)} (m : ℕ)
+    (factors : Fin m → Factor E)
+    (exhaustive :
+      ∀ (G : Type u) [inst : AlgebraOf σ G], ModelsEquations E G → SI σ G → ∃ i, AlgebraIso σ G (factors i).Carrier)
+    (irredundant : ∀ (i j : Fin m), AlgebraIso σ (factors i).Carrier (factors j).Carrier → i = j) : Roster E
+def InvariantsUniversality.ResidualDetector.Whole.Roster.Subdirect.{u, v} : {σ : Signature} →
+  {E : Set (Equation σ)} → Roster E → (G : Type u) → [AlgebraOf σ G] → Prop :=
+fun {σ} {E} R G [AlgebraOf σ G] =>
+  ∃ D, ∃ (_ : Nonempty D), ∃ p f, Function.Injective f.toFun ∧ ∀ (d : D), Function.Surjective fun g => f.toFun g d
+def InvariantsUniversality.ResidualDetector.Whole.WholeHostCosts.{u, v} : {σ : Signature} →
+  Set (Equation σ) → Cardinal.{u} → Cardinal.{u} → Set Cardinal.{u} :=
+fun {σ} E «λ» κ => {a | ∃ J H, Cardinal.mk J = a ∧ Covers «λ» κ H}
+def InvariantsUniversality.ResidualDetector.Whole.Covers.{u, v} : {σ : Signature} →
+  {E : Set (Equation σ)} → Cardinal.{u} → Cardinal.{u} → {J : Type u} → (J → Model E) → Prop :=
+fun {σ} {E} «λ» κ {J} H =>
+  (∀ (j : J), Cardinal.mk (H j).Carrier ≤ κ) ∧
+    ∀ (G : Type u) [inst : AlgebraOf σ G] [Nonempty G],
+      ModelsEquations E G → Cardinal.mk G ≤ «λ» → ∃ j e, Function.Injective e.toFun
+def InvariantsUniversality.ResidualDetector.Whole.CommonZero.{u, v} : {σ : Signature} → Set (Equation σ) → Prop :=
+fun {σ} E =>
+  ∃ z,
+    ∃ (hz : σ.arity z = 0),
+      ∀ (G : Type u) [inst : AlgebraOf σ G],
+        ModelsEquations E G →
+          have x := AlgebraOf.eval z fun i => (Fin.cast hz i).elim0;
+          ∀ (o : σ.Op), (AlgebraOf.eval o fun x_1 => x) = x
+def InvariantsUniversality.ResidualDetector.Whole.AllAbelian.{u, v} : {σ : Signature} → Set (Equation σ) → Prop :=
+fun {σ} E =>
+  ∀ (G : Type u) [inst : AlgebraOf σ G], ModelsEquations E G → ∀ (x y : G), Congruence.totalCommutator.Rel x y → x = y
+def InvariantsUniversality.ResidualDetector.Whole.Roster.UniqueMaximum.{u, v} : {σ : Signature} →
+  {E : Set (Equation σ)} → (R : Roster E) → R.m ≠ 0 → Prop :=
+fun {σ} {E} R hm => ∃ q, ↑q = MixedProfiles.profileClass R.A (R.full hm) ∧ ∀ (p : R.Maxima), p = q
+def InvariantsUniversality.ResidualDetector.Whole.Roster.isolated.{u, v} : {σ : Signature} →
+  {E : Set (Equation σ)} → Roster E → Prop :=
+fun {σ} {E} R => ¬R.Mixed (Whole.One σ)
+def InvariantsUniversality.ResidualDetector.MixedProfiles.maximalProfilePrintedCost.{u, v} : {σ : Signature} →
+  {m : ℕ} →
+    (A : Fin m → Type u) →
+      [inst : (i : Fin m) → AlgebraOf σ (A i)] →
+        [inst_1 : ∀ (i : Fin m), Finite (A i)] →
+          Cardinal.{u} → Cardinal.{u} → MixedProfiles.MaximalProfileClasses A → Cardinal.{u} :=
+fun {σ} {m} A [(i : Fin m) → AlgebraOf σ (A i)] [∀ (i : Fin m), Finite (A i)] «λ» κ q =>
+  if MixedProfiles.profileIsAbelian A (MixedProfiles.profileRepresentative A ↑q) then 1
+  else sInf (BooleanHostCosts «λ» κ)
+'InvariantsUniversality.ResidualDetector.MixedProfiles.printed_mixed_profile_host_numbers_15_12_3_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.maximal_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.si_iff_monolith' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.delta_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.CM.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.CM.sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.CM.push' depends on axioms: [Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.filter_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.term_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.ultra_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.power_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.centralizing_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.finite_index_abelian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.abelian_block_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.freese_mckenzie_10_15_finite_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.existsRoster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.Roster.subdirect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.Roster.empty_iff_trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.Roster.unique_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.Roster.printed_cost_isLeast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.Roster.printed_cost_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.ResidualDetector.Whole.printed_whole_equational_variety_15_12_5_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
++ leanchecker -v IU15125Audit
+replaying IU15125Audit
++ echo 'PASS statement and axiom audit'
+PASS statement and axiom audit

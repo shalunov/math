@@ -456,6 +456,8 @@ These are complete proof packages at the original printed scope. Their sources a
 | 15.12.3 | [Mixed profile host numbers](preserved-codex/15123/src/IUPrinted15123ActualMixedProfileOrdinaryAndElementaryHostNumbers.lean) | Both attained ordinary and elementary host minima, via maximal profiles and the actual mixed companion, at the original independent cardinal bounds. [Scope and verification](preserved-codex/15123/README.md) |
 
 | 15.12.4 | [Atomic test](preserved-codex/15124/src/IUPrinted15124AtomicTest.lean) | Both complete theories, the abelian stability and common atomic-IP alternatives, and both attained elementary host minima at independent bounds. [Scope and verification](preserved-codex/15124/README.md) |
+| 15.12.5 | [Whole equational variety](preserved-codex/15125/src/IUPrinted15125ActualWholeEquationalVariety.lean#L40-L71) | Exact attained maximal-profile minimum from residual smallness, including the trivial correction and common-zero dichotomy. [Verification](preserved-codex/15125/README.md) |
+| 15.12.6 | [All-residually-finite group varieties](preserved-codex/15126/new/IUPrinted15126Main.lean#L44-L61) | Exact attained ordinary minimum for every all-residually-finite variety, and the finite-group Sylow criterion. [Verification](preserved-codex/15126/README.md) |
 
 | 18.7.3 | [Common answers with homogeneous pairs](preserved-codex/1873/src/IUEndModel1873PrintedTests.lean), [model application](preserved-codex/1873/src/IUEndModel1873Models.lean) | Both directions, one ordered-pair copy for all four requirements, and the original application to countable models at the stipulated upper bound. [Scope and verification](preserved-codex/1873/README.md) |
 
