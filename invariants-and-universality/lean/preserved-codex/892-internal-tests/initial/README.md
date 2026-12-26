@@ -1,0 +1,44 @@
+# Choosing small tests in an arbitrary membership structure
+
+**Partial formalization of the original printed proof.** No whole-lemma claim is made. The two-arm conclusion is a checked statement. The proof of its unrestricted validity is open.
+
+[InvariantChoice.tex at 6fcbf322](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L1391-L1453) has Git blob 2cc034353cd9a50c6549fd7924becdadce71f143. Literal source excerpts include the standing foundations and the argument for countable choice. All new sources are under src and use namespace IU.SmallTests.
+
+## Read the exact endpoint
+
+Start with IU892MSentence.lean and evidence/IU892MSentence.log. The declaration printedSentence is a single closed Mathlib first-order sentence in the language with just binary membership. Its syntax does not depend on the model. The theorem sentence_read proves its realization is the displayed assertion with both arms. The equivalence exact_target identifies the remaining claim as ZF M → M ⊨ printedSentence. There is no proof of that implication in the archive.
+
+| Print | Source modules, after IU892M | Scope |
+|---|---|---|
+| 41–63 | Logic, Sets, ZF, AD, Objects, Graphs, Syntax, Pure, Raw, Printed, Sentence | Arbitrary L.Structure M. Empty set, extensionality, pairing, union, power, infinity, foundation, Separation and Replacement for actual membership formulas with parameters. ZF.full_separation and ZF.full_replacement work for any parameter sort. Internal omega, Cantor and Baire function spaces and their products exist. |
+| 122–127, 1423–1424 | Choice, Groups | Countable choices of natural streams and binary reals by the printed first-move game. grouped_choices uses two projections of a single definable set of choices for the groups, given the induction hypothesis and the individual group limits. |
+| 1391–1403 | Topology, Probability, Prefix, Statement | Arbitrary internal t on the product of C to the power n with C, and u on C to the power n. ManyThin quantifies every fiber. Avoids quantifies each fixed internally countable set outside Large. Borel relations use the product cylinder sigma algebra, with the first coordinate fixed in VerticalNull. |
+| 1392–1394, 1411–1418 | Order, Tower | The empty prefix, internal existence of all acceptance towers, monotonicity, and large_succ removing precisely the final quantifier. secondArm_empty proves the second arm in the empty case by the singleton obstruction. |
+| 1405–1412 | Lists, EmptySelect | Internally finite nonempty lists, multiplicities by positions, strict rational fraction comparison, and the actual empty-prefix selection theorem. LimitAt.select returns two functions in M choosing a level and successful list position at each budget for a given good point. |
+| 1417–1423, 1449–1450 | Words, Category | Comparison of arbitrary internal natural numbers and compatible finite words. Under the displayed Baire property premise, comeager_of_nonmeager_tests turns a nonmeager subset in each cylinder into one internal meager exception. |
+| 1426–1446 | TestPredicates, TestBank, Groups | For any internal family of test lists, read_bank constructs one simultaneous family of the same shape. TestSection reads exactly the actual unary value or ordered pair on U. read_chosen returns the same two index functions and original nonmeager preimages for a successful selection. No BP or measurability is inferred from existence of these preimages. |
+| 1448–1451 | Borel, Sections, Bounds, Simultaneous, Intersection | Internal Borel closure under countable intersections and sections. Probability.mono, rat_unit_lt and null_of_budgets prove the exact null comparisons. first_intersection and second_intersection construct Borel null witnesses from internal sequences with those bounds, with acceptance equivalent to simultaneous success under the unchanged prefix. They require no premise asserting coverage. |
+
+## Coding and scope
+
+The model's elements are the only set objects. No external transitivity, standard omega, determinacy of the ambient Lean universe, regularity of t and u, or externally selected witnesses are assumed. A game play is the pair of the two streams in move order. The internal strategies are causal maps on full opponent scripts. The first player's move depends only on the previous opponent moves, the second player's also on the current one. Every internal subset of that pair space is allowed. This uses the paired script presentation of AD directly. An equivalence to an independently encoded alternating single tape is not included.
+
+A probability is a function on the internal Borel sigma algebra. Its values are rounded lower cuts of nonnegative rational numbers, bounded by one. RatLess uses strict comparison of finite products, SumNat uses a disjoint union, and AddCuts allows zero when taking strict approximants. ProbabilityOn imposes finite additivity and continuity from below. OuterNull asks for Borel supersets of mass at most 1/d for every positive internal denominator. Completed uses a Borel representative modulo a Borel null hull. A null Borel set in the output has empty cut. These definitions use the model's own arithmetic. There is no external representation theorem converting different real-number encodings.
+
+A quantifier tag is the empty set for category and the actual Borel probability for measure. The acceptance tree is a set of tuples of all relevant lengths. Its successor rule uses meagerness or outer nullity of precisely the failing child section at that slot. The root is the empty function. AllFirst and AllSecond require one exceptional meager set of y for each good x simultaneously for all budget rounds. No exchange of opposite quantifiers occurs.
+
+## Open proof obligations
+
+The first foundational opening is regularity for arbitrary internal subsets of Cantor space. The current code derives countable choice of reals from internal AD. It does not derive BaireIn and Completed for every subset from AD, prove the sampling and countable cover-code conversions, or prove that the internal ordered prefix preserves all countable intersections required by the selection rule. In particular read_bank constructs the sections but cannot certify their regularity. The measure and category successor selection arguments, the bounded-width tree and compact atom-free coloring steps, lottery bounds, assembly of summable budgets and production of sequences meeting FirstCosts or SecondCosts together with AllFirst or AllSecond remain open.
+
+The earlier package with SHA-256 38910da5e13234915d07b61eeda36c776566466fc823dce4ad2317b4f2527c86 is a read-only reference. Its IU892Select fields Bank, Limit, Pick and chosen correspond respectively to BankAt, LimitAt, Picks and ChosenAt. Its ambient ℕ, Fintype and Filter carriers do not instantiate arbitrary model-finite types. No theorem on those external carriers has been used as an internal proof. Its checked Borel and supplied-regularity results, compilation logs and all other archives are unchanged. No public owner or package is imported beyond stock Mathlib.
+
+## Evidence
+
+The topological file evidence/new.tsv lists all new sources with original source, object, compiler and kernel hashes. Compilation used stock Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, with --trust=0 and warningAsError in every source. Every module has a separate named leanchecker receipt. No object files are included.
+
+The audit module imports the proof chain and uses Lean.collectAxioms for each logical declaration in those modules. Its log records all 1,237 results, and separately 59 compiler-only auxiliary names with no logical declaration. It accepts only propext, Classical.choice and Quot.sound. The audit module itself adds no mathematical claim.
+
+evidence/dependencies.tsv contains the complete import order from the compiler environment plus the audit module. Each entry gives the source identity, main object and available companion hashes, and direct imports. Paths are relative to package roots, the Lean source repository and toolchain distribution for Lean sources and objects, or the archive for this delta. The compiler environment can repeat imports. Stock package sources were matched to Git blobs at the pinned revisions. Lean distribution source blobs are computed from the shipped Lean sources. The current archive contains no Mathlib, Lean or historical proof sources.
+
+Run python3 verify.py in the extracted directory for a read-only integrity check. The verifier also accepts the ZIP path. For a fresh build with the recorded toolchain and Mathlib environment, use the source order in evidence/new.tsv and the exact commands in each log from src, putting the parallel build directory first on LEAN_PATH. The project folder records upstream pins and is not a second copy of upstream code.

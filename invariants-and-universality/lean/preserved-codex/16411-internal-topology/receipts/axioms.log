@@ -1,0 +1,481 @@
+def IU16411.Factors.{u} : IU16410.ZFCModel → Prop :=
+fun N =>
+  ∀ (G : IU16410.GroupCode N) (s : N.obj),
+    IU16411.HausdorffSIN G s →
+      IU16410.WeightLE G s N.K →
+        ∃ A,
+          N.AtMost A.index N.K ∧
+            (∀ (i : N.obj),
+                N.mem i A.index → ∃ t, IU16410.MetrizableSIN (A.entry i) t ∧ IU16410.WeightLE (A.entry i) t N.K) ∧
+              ∀ (U : N.obj),
+                N.mem U s →
+                  N.mem G.id U →
+                    ∃ i,
+                      N.mem i A.index ∧
+                        ∃ t q V,
+                          IU16410.MetrizableSIN (A.entry i) t ∧
+                            IU16410.WeightLE (A.entry i) t N.K ∧
+                              IU16410.Hom G (A.entry i) q ∧
+                                IU16411.ContinuousOn N G.carrier s t q ∧
+                                  N.mem V t ∧
+                                    N.mem (A.entry i).id V ∧
+                                      ∀ (y : N.obj), N.mem y G.carrier → N.mem (N.app q y) V → N.mem y U
+def IU16411.Powers.{u} : IU16410.ZFCModel → Prop :=
+fun N =>
+  ∀ (H : IU16410.GroupCode N) (t : N.obj),
+    IU16410.MetrizableSIN H t → IU16410.WeightEq H t N.K → ∃ P T, IU16411.Power H P t T
+structure IU16411.Power.{u} {M : IU16410.ZFCModel} (H P : IU16410.GroupCode M) (t T : M.obj) : Prop
+number of parameters: 5
+fields:
+  IU16411.Power.space : IU16411.HausdorffSIN P T
+  IU16411.Power.weight : IU16410.WeightEq P T M.K
+  IU16411.Power.carrier : ∀ (y : M.obj), M.mem y P.carrier ↔ M.Map y M.K H.carrier
+  IU16411.Power.unit : ∀ (i : M.obj), M.mem i M.K → M.app P.id i = H.id
+  IU16411.Power.mul : ∀ (x y : M.obj),
+      M.mem x P.carrier →
+        M.mem y P.carrier → ∀ (i : M.obj), M.mem i M.K → M.app (P.prod x y) i = H.prod (M.app x i) (M.app y i)
+  IU16411.Power.projection : ∀ (i : M.obj),
+      M.mem i M.K →
+        ∀ (V : M.obj),
+          M.mem V t →
+            ∀ (x : M.obj),
+              M.mem x P.carrier →
+                M.mem (M.app x i) V → ∃ W, M.mem W T ∧ M.mem x W ∧ ∀ (y : M.obj), M.mem y W → M.mem (M.app y i) V
+  IU16411.Power.initial : ∀ (G : IU16410.GroupCode M) (s f : M.obj),
+      IU16410.GroupTopology G s →
+        M.Map f G.carrier P.carrier →
+          (∀ (i : M.obj),
+              M.mem i M.K →
+                ∀ (V : M.obj),
+                  M.mem V t →
+                    ∀ (x : M.obj),
+                      M.mem x G.carrier →
+                        M.mem (M.app (M.app f x) i) V →
+                          ∃ U, M.mem U s ∧ M.mem x U ∧ ∀ (y : M.obj), M.mem y U → M.mem (M.app (M.app f y) i) V) →
+            IU16411.ContinuousOn M G.carrier s T f
+constructor:
+  IU16411.Power.mk.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {t T : M.obj}
+    (space : IU16411.HausdorffSIN P T) (weight : IU16410.WeightEq P T M.K)
+    (carrier : ∀ (y : M.obj), M.mem y P.carrier ↔ M.Map y M.K H.carrier)
+    (unit : ∀ (i : M.obj), M.mem i M.K → M.app P.id i = H.id)
+    (mul :
+      ∀ (x y : M.obj),
+        M.mem x P.carrier →
+          M.mem y P.carrier → ∀ (i : M.obj), M.mem i M.K → M.app (P.prod x y) i = H.prod (M.app x i) (M.app y i))
+    (projection :
+      ∀ (i : M.obj),
+        M.mem i M.K →
+          ∀ (V : M.obj),
+            M.mem V t →
+              ∀ (x : M.obj),
+                M.mem x P.carrier →
+                  M.mem (M.app x i) V → ∃ W, M.mem W T ∧ M.mem x W ∧ ∀ (y : M.obj), M.mem y W → M.mem (M.app y i) V)
+    (initial :
+      ∀ (G : IU16410.GroupCode M) (s f : M.obj),
+        IU16410.GroupTopology G s →
+          M.Map f G.carrier P.carrier →
+            (∀ (i : M.obj),
+                M.mem i M.K →
+                  ∀ (V : M.obj),
+                    M.mem V t →
+                      ∀ (x : M.obj),
+                        M.mem x G.carrier →
+                          M.mem (M.app (M.app f x) i) V →
+                            ∃ U, M.mem U s ∧ M.mem x U ∧ ∀ (y : M.obj), M.mem y U → M.mem (M.app (M.app f y) i) V) →
+              IU16411.ContinuousOn M G.carrier s T f) :
+    IU16411.Power H P t T
+def IU16411.AllSINAtK.{u} : IU16410.ZFCModel → Prop :=
+fun N =>
+  ∃ H t,
+    IU16411.HausdorffSIN H t ∧
+      IU16410.WeightEq H t N.K ∧
+        ∀ (G : IU16410.GroupCode N) (s : N.obj),
+          IU16411.HausdorffSIN G s → IU16410.WeightLE G s N.K → ∃ f, IU16410.TopEmbedding G H s t f
+def IU16410.GCHPreparation : Prop :=
+∀ (x : IU16410.ZFCModel), ∃ V, IU16410.CountableModel V ∧ V.GCH
+def IU16410.ForcingConstruction : Prop :=
+∀ (V : IU16410.ZFCModel),
+  IU16410.CountableModel V →
+    V.GCH →
+      ∀ (F : IU16410.GenericFilter V),
+        ∃ E, ∃ (eq : V = E.ground), ∀ (p : V.obj), F.holds p ↔ E.extension.mem (E.includeGround (eq ▸ p)) E.generic
+def IU16410.ExtensionRealization : Prop :=
+∀ (V : IU16410.ZFCModel),
+  IU16410.CountableModel V →
+    V.GCH →
+      ∀ (F : IU16410.GenericFilter V),
+        ∃ E,
+          ∃ (eq : V = E.ground),
+            (∀ (p : V.obj), F.holds p ↔ E.extension.mem (E.includeGround (eq ▸ p)) E.generic) ∧ E.relationNames
+IU16410.fixed_cardinal_contrast_16410 (constructible : IU16410.ConZFC → IU16410.Consistent fun V => V.GCH)
+  (realize : IU16410.ExtensionRealization) (metrics : ∀ (V : IU16410.ZFCModel), V.GCH → IU16410.MetricInputs V)
+  (central : ∀ (V : IU16410.ZFCModel), IU16410.CentralOmission V) (h : IU16410.ConZFC) :
+  (∃ E, IU16410.Contrast E) ∧
+    IU16410.Consistent IU16410.ContinuumOmission ∧
+      IU16410.Independent IU16410.AbstractAtK ∧ IU16410.Independent IU16410.MetrizableSINAtK
+IU16410.Hull.prepare (rel : IU16410.ConZFC → IU16410.Consistent fun N => N.GCH) : IU16410.GCHPreparation
+IU16410.forcing_of_realization (h : IU16410.ExtensionRealization) : IU16410.ForcingConstruction
+IU16410.MetricInputs.toSources.{u} {M : IU16410.ZFCModel} (h : IU16410.MetricInputs M) : IU16410.MetricSources M
+IU16410.negativeSources_of_central.{u} (M : IU16410.ZFCModel) (central : IU16410.CentralOmission M) :
+  IU16410.NegativeSources M
+IU16411.beyond_metrizable_same_models (prepare : IU16410.GCHPreparation) (force : IU16410.ForcingConstruction)
+  (metrics : ∀ (N : IU16410.ZFCModel), N.GCH → IU16410.MetricSources N)
+  (negative : ∀ (N : IU16410.ZFCModel), IU16410.NegativeSources N) (fac : ∀ (N : IU16410.ZFCModel), IU16411.Factors N)
+  (powers : ∀ (N : IU16410.ZFCModel), N.GCH → IU16411.Powers N) (h : IU16410.ConZFC) :
+  (∃ E, IU16410.Contrast E ∧ IU16411.AllSINAtK E.ground ∧ ¬IU16411.AllSINAtK E.extension) ∧
+    IU16410.Independent IU16411.AllSINAtK
+IU16411.beyond_metrizable_hosts_conditional.{u} :
+  (∀ {δ K : Cardinal.{u}},
+      Cardinal.aleph0 ≤ δ →
+        K = 2 ^ δ →
+          K.IsSingular →
+            ∀ {I : Type u} (H : I → Type u) [inst : (i : I) → Group (H i)] [inst_1 : (i : I) → TopologicalSpace (H i)]
+              [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)],
+              Cardinal.mk I ≤ K →
+                (∀ (i : I), IU.FixedGroupHosts.WeightAtMost (H i) K) →
+                  (∀ (i : I), InvariantsUniversality.OmittedGroup.Metric.ResiduallyMetrizable (H i)) →
+                    InvariantsUniversality.OmittedGroup.Metric.CommonDiscreteGuest H (Order.succ K.ord.cof)) ∧
+    (Cardinal.continuum = Cardinal.aleph (Ordinal.omega 1) →
+        ¬InvariantsUniversality.OmittedGroup.Metric.HasUniversalSIN (Cardinal.aleph (Ordinal.omega 1))) ∧
+      (InvariantsUniversality.OmittedGroup.Metric.GCH →
+          InvariantsUniversality.OmittedGroup.Metric.HasUniversalSIN (Cardinal.aleph (Ordinal.omega 1)) ∧
+            InvariantsUniversality.OmittedGroup.Metric.HasNonmetrizableUniversalSIN
+              (Cardinal.aleph (Ordinal.omega 1))) ∧
+        (IU16410.GCHPreparation →
+          IU16410.ForcingConstruction →
+            (∀ (N : IU16410.ZFCModel), N.GCH → IU16410.MetricSources N) →
+              (∀ (N : IU16410.ZFCModel), IU16410.NegativeSources N) →
+                (∀ (N : IU16410.ZFCModel), IU16411.Factors N) →
+                  (∀ (N : IU16410.ZFCModel), N.GCH → IU16411.Powers N) →
+                    IU16410.ConZFC →
+                      (∃ E, IU16410.Contrast E ∧ IU16411.AllSINAtK E.ground ∧ ¬IU16411.AllSINAtK E.extension) ∧
+                        IU16410.Independent IU16411.AllSINAtK)
+IU16411.Top.meet.{u} (M : IU16410.ZFCModel) (U V : M.obj) : ∃ W, IU16411.Top.Meet M U V W
+'IU16411.Top.meet' does not depend on any axioms
+IU16411.Top.empty_sub.{u} (M : IU16410.ZFCModel) (A : M.obj) : M.sub M.empty A
+'IU16411.Top.empty_sub' does not depend on any axioms
+IU16411.Top.eq_sub.{u} {M : IU16410.ZFCModel} {A B : M.obj} (s : M.sub A B) (t : M.sub B A) : A = B
+'IU16411.Top.eq_sub' does not depend on any axioms
+IU16411.Top.meet_open.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {t U V : M.obj}
+  (h : IU16410.GroupTopology G t) (hu : M.mem U t) (hv : M.mem V t) : ∃ W, M.mem W t ∧ IU16411.Top.Meet M U V W
+'IU16411.Top.meet_open' does not depend on any axioms
+IU16411.Top.locally_open.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {t U : M.obj}
+  (h : IU16410.GroupTopology G t) (l : ∀ (x : M.obj), M.mem x U → ∃ V, M.mem V t ∧ M.mem x V ∧ M.sub V U) : M.mem U t
+'IU16411.Top.locally_open' depends on axioms: [propext]
+IU16411.Top.rdom.{u} {M : IU16410.ZFCModel} {A B r x y : M.obj} {P : M.obj → M.obj → Prop} (h : M.Rel A B r P)
+  (p : M.atPair r x y) : M.mem x A ∧ M.mem y B
+'IU16411.Top.rdom' does not depend on any axioms
+IU16411.Top.rat.{u} {M : IU16410.ZFCModel} {A B r x y : M.obj} {P : M.obj → M.obj → Prop} (h : M.Rel A B r P)
+  (p : M.atPair r x y) : P x y
+'IU16411.Top.rat' does not depend on any axioms
+IU16411.Top.indexed.{u} {M : IU16410.ZFCModel} {A B X k : M.obj} (h : M.AtMost B k)
+  (s : ∀ (U : M.obj), M.mem U B → M.sub U X) (hA : ∀ (U : M.obj), M.mem U B → M.mem U A) :
+  ∃ R, ∀ (U : M.obj), M.mem U B → ∀ (x : M.obj), M.mem x U → IU16410.Refines M A R k x U
+'IU16411.Top.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.basic_section.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {t k : M.obj}
+  (_h : IU16410.GroupTopology G t) (w : IU16410.WeightLE G t k) :
+  ∃ B,
+    M.AtMost B k ∧
+      M.sub B t ∧
+        ∀ (U : M.obj), M.mem U t → ∀ (x : M.obj), M.mem x G.carrier → M.mem x U → ∃ V, M.mem V B ∧ M.mem x V ∧ M.sub V U
+'IU16411.Top.basic_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.generate.{u} {M : IU16410.ZFCModel} {X S : M.obj} (h : ∀ (U : M.obj), M.mem U S → M.sub U X) :
+  ∃ B, IU16411.Top.Base M X S B
+'IU16411.Top.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Base.ind.{u} {M : IU16410.ZFCModel} {X S B : M.obj} (b : IU16411.Top.Base M X S B) {P : M.obj → Prop}
+  {C : M.obj} (d : ∀ (U : M.obj), M.mem U C ↔ M.mem U B ∧ P U) (full : P X) (basic : ∀ (U : M.obj), M.mem U S → P U)
+  (inter : ∀ (U V W : M.obj), M.mem U B → M.mem V B → IU16411.Top.Meet M U V W → P U → P V → P W) (U : M.obj) :
+  M.mem U B → P U
+'IU16411.Top.Base.ind' does not depend on any axioms
+IU16411.Top.span.{u} (M : IU16410.ZFCModel) (X B : M.obj) : ∃ t, IU16411.Top.Span M X B t
+'IU16411.Top.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Span.opened.{u} {M : IU16410.ZFCModel} {X S B t : M.obj} (h : IU16411.Top.Span M X B t)
+  (b : IU16411.Top.Base M X S B) : M.sub B t
+'IU16411.Top.Span.opened' does not depend on any axioms
+IU16411.Top.Span.closed.{u} {M : IU16410.ZFCModel} {X S B t : M.obj} (h : IU16411.Top.Span M X B t)
+  (b : IU16411.Top.Base M X S B) : IU16411.Top.Closed M t
+'IU16411.Top.Span.closed' does not depend on any axioms
+IU16411.Top.Span.unions.{u} {M : IU16410.ZFCModel} {X B t : M.obj} (h : IU16411.Top.Span M X B t) (F : M.obj)
+  (u : M.sub F t) : M.mem (M.sUnion F) t
+'IU16411.Top.Span.unions' does not depend on any axioms
+IU16411.Top.Base.small.{u} {M : IU16410.ZFCModel} {X S B : M.obj} (b : IU16411.Top.Base M X S B) (le : M.AtMost S M.K)
+  (gch : M.GCH) : M.AtMost B M.K
+'IU16411.Top.Base.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Pointwise.ev.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {x i : M.obj}
+  (p : IU16411.Top.Pointwise H P) (hx : M.mem x P.carrier) (hi : M.mem i M.K) : M.mem (M.app x i) H.carrier
+'IU16411.Top.Pointwise.ev' does not depend on any axioms
+IU16411.Top.const_map.{u} {M : IU16410.ZFCModel} (A : M.obj) {y Y : M.obj} (hy : M.mem y Y) :
+  ∃ f, M.Map f A Y ∧ ∀ (i : M.obj), M.mem i A → M.app f i = y
+'IU16411.Top.const_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.pointwise.{u} {M : IU16410.ZFCModel} (H : IU16410.GroupCode M) : ∃ P, IU16411.Top.Pointwise H P
+'IU16411.Top.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.cyl.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {i x U V : M.obj} (p : IU16411.Top.Pointwise H P)
+  (hi : M.mem i M.K) (v : IU16411.Top.Cylinder M P.carrier i V U) (hx : M.mem x P.carrier) :
+  M.mem x U ↔ M.mem (M.app x i) V
+'IU16411.Top.cyl' depends on axioms: [propext]
+IU16411.Top.grid.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {t : M.obj} (p : IU16411.Top.Pointwise H P)
+  (ht : IU16410.MetrizableSIN H t) (w : IU16410.WeightLE H t M.K) (gch : M.GCH) : ∃ T B S, IU16411.Top.Grid H P t T B S
+'IU16411.Top.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Grid.full.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {t T B S : M.obj}
+  (g : IU16411.Top.Grid H P t T B S) : M.mem P.carrier T
+'IU16411.Top.Grid.full' does not depend on any axioms
+IU16411.Top.Grid.sub.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {t T B S : M.obj}
+  (g : IU16411.Top.Grid H P t T B S) {U : M.obj} (u : M.mem U T) : M.sub U P.carrier
+'IU16411.Top.Grid.sub' does not depend on any axioms
+IU16411.Top.Grid.meet.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {t T B S : M.obj}
+  (g : IU16411.Top.Grid H P t T B S) {U V : M.obj} (u : M.mem U T) (v : M.mem V T) :
+  ∃ W, M.mem W T ∧ IU16411.Top.Meet M U V W
+'IU16411.Top.Grid.meet' does not depend on any axioms
+IU16411.Top.Grid.initial.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {t T B S : M.obj}
+  (g : IU16411.Top.Grid H P t T B S) {G : IU16410.GroupCode M} {s f : M.obj} (hs : IU16410.GroupTopology G s)
+  (hf : M.Map f G.carrier P.carrier)
+  (co :
+    ∀ (i : M.obj),
+      M.mem i M.K →
+        ∀ (V : M.obj),
+          M.mem V t →
+            ∀ (x : M.obj),
+              M.mem x G.carrier →
+                M.mem (M.app (M.app f x) i) V →
+                  ∃ U, M.mem U s ∧ M.mem x U ∧ ∀ (y : M.obj), M.mem y U → M.mem (M.app (M.app f y) i) V) :
+  IU16411.ContinuousOn M G.carrier s T f
+'IU16411.Top.Grid.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Grid.group.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {t T B S : M.obj}
+  (g : IU16411.Top.Grid H P t T B S) : IU16410.GroupTopology P T
+'IU16411.Top.Grid.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.stable.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {V : M.obj} (s : M.sub V G.carrier) :
+  IU16411.Top.Stable M G.carrier G.mul G.inv V ↔
+    ∀ (g x : M.obj), M.mem g G.carrier → M.mem x V → M.mem (G.prod (G.prod g x) (G.inverse g)) V
+'IU16411.Top.stable' does not depend on any axioms
+IU16411.Top.Grid.sin.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {t T B S : M.obj}
+  (g : IU16411.Top.Grid H P t T B S) : IU16411.HausdorffSIN P T
+'IU16411.Top.Grid.sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Grid.weight.{u} {M : IU16410.ZFCModel} {H P : IU16410.GroupCode M} {t T B S : M.obj}
+  (g : IU16411.Top.Grid H P t T B S) (w : IU16410.WeightEq H t M.K) : IU16410.WeightEq P T M.K
+'IU16411.Top.Grid.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.powers.{u} (M : IU16410.ZFCModel) (gch : M.GCH) : IU16411.Powers M
+'IU16411.Top.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.zero.{u} (M : IU16410.ZFCModel) : M.mem M.empty M.omega
+'IU16411.Top.zero' does not depend on any axioms
+IU16411.Top.nextN.{u} {M : IU16410.ZFCModel} {i : M.obj} (hi : M.mem i M.omega) : M.mem (M.succ i) M.omega
+'IU16411.Top.nextN' does not depend on any axioms
+IU16411.Top.Scale.opened.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj}
+  (h : IU16411.Top.Scale G s u) {i : M.obj} (hi : M.mem i M.omega) : M.mem (M.app u i) s
+'IU16411.Top.Scale.opened' does not depend on any axioms
+IU16411.Top.Scale.desc.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj} (h : IU16411.Top.Scale G s u)
+  {i : M.obj} (hi : M.mem i M.omega) : M.sub (M.app u (M.succ i)) (M.app u i)
+'IU16411.Top.Scale.desc' does not depend on any axioms
+IU16411.Top.Scale.anti.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj} (h : IU16411.Top.Scale G s u)
+  {i j : M.obj} (hj : M.mem j M.omega) (ij : M.mem i j) : M.sub (M.app u j) (M.app u i)
+'IU16411.Top.Scale.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Scale.common.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj}
+  (h : IU16411.Top.Scale G s u) {i j : M.obj} (hi : M.mem i M.omega) (hj : M.mem j M.omega) :
+  ∃ l, M.mem l M.omega ∧ M.sub (M.app u l) (M.app u i) ∧ M.sub (M.app u l) (M.app u j)
+'IU16411.Top.Scale.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Near.mono.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {V W : M.obj} {x y : IU16411.Top.Pt G}
+  (a : IU16411.Top.Near V x y) (sub : M.sub V W) : IU16411.Top.Near W x y
+'IU16411.Top.Near.mono' depends on axioms: [propext]
+IU16411.Top.Near.symm.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {V : M.obj} {x y : IU16411.Top.Pt G}
+  (a : IU16411.Top.Near V x y) : IU16411.Top.Near V y x
+'IU16411.Top.Near.symm' depends on axioms: [propext]
+IU16411.Top.Near.left.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {V : M.obj} {x y : IU16411.Top.Pt G}
+  (a : IU16411.Top.Near V x y) (g : IU16411.Top.Pt G) : IU16411.Top.Near V (g * x) (g * y)
+'IU16411.Top.Near.left' depends on axioms: [propext]
+IU16411.Top.Scale.refl.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u i : M.obj}
+  (h : IU16411.Top.Scale G s u) (hi : M.mem i M.omega) (x : IU16411.Top.Pt G) : IU16411.Top.Near (M.app u i) x x
+'IU16411.Top.Scale.refl' depends on axioms: [propext]
+IU16411.Top.Scale.tri.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u i : M.obj} {x y z : IU16411.Top.Pt G}
+  (h : IU16411.Top.Scale G s u) (hi : M.mem i M.omega) (a : IU16411.Top.Near (M.app u (M.succ i)) x y)
+  (b : IU16411.Top.Near (M.app u (M.succ i)) y z) : IU16411.Top.Near (M.app u i) x z
+'IU16411.Top.Scale.tri' depends on axioms: [propext]
+IU16411.Top.Scale.right.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u i : M.obj} {x y : IU16411.Top.Pt G}
+  (h : IU16411.Top.Scale G s u) (hi : M.mem i M.omega) (a : IU16411.Top.Near (M.app u i) x y) (g : IU16411.Top.Pt G) :
+  IU16411.Top.Near (M.app u i) (x * g) (y * g)
+'IU16411.Top.Scale.right' depends on axioms: [propext]
+IU16411.Top.Scale.flip.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u i : M.obj} {x y : IU16411.Top.Pt G}
+  (h : IU16411.Top.Scale G s u) (hi : M.mem i M.omega) (a : IU16411.Top.Near (M.app u i) x y) :
+  IU16411.Top.Near (M.app u i) x⁻¹ y⁻¹
+'IU16411.Top.Scale.flip' depends on axioms: [propext]
+IU16411.Top.Scale.neighborhood.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u i : M.obj}
+  (h : IU16411.Top.Scale G s u) (hi : M.mem i M.omega) (x : IU16411.Top.Pt G) :
+  ∃ V, M.mem V s ∧ M.mem (↑x) V ∧ ∀ (y : IU16411.Top.Pt G), M.mem (↑y) V → IU16411.Top.Near (M.app u i) x y
+'IU16411.Top.Scale.neighborhood' depends on axioms: [propext]
+IU16411.Top.half.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} (V : M.obj) (x y : IU16411.Top.Pt G) :
+  IU16411.Top.Half M G.mul G.inv V ↑x ↑y ↔ M.mem (↑(x⁻¹ * y)) V
+'IU16411.Top.half' depends on axioms: [propext]
+IU16411.Top.close_iff.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} (V : M.obj) (x y : IU16411.Top.Pt G) :
+  IU16411.Top.Close M G.mul G.inv V ↑x ↑y ↔ IU16411.Top.Near V x y
+'IU16411.Top.close_iff' depends on axioms: [propext]
+IU16411.Top.Scale.kernel.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj}
+  (h : IU16411.Top.Scale G s u) (x y : IU16411.Top.Pt G) :
+  IU16411.Top.Kernel M G.mul G.inv u ↑x ↑y ↔ IU16411.Top.Same u x y
+'IU16411.Top.Scale.kernel' depends on axioms: [propext]
+IU16411.Top.Scale.classes.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj}
+  (h : IU16411.Top.Scale G s u) :
+  ∃ X q,
+    M.sub X (M.power G.carrier) ∧
+      M.Map q G.carrier X ∧
+        M.Onto q G.carrier X ∧ ∀ (x y : IU16411.Top.Pt G), M.app q ↑x = M.app q ↑y ↔ IU16411.Top.Same u x y
+'IU16411.Top.Scale.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Raw.lift.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {u X m e n q : M.obj}
+  (r : IU16411.Top.Raw G u X m e n q) {a : M.obj} (ha : M.mem a X) : ∃ x, IU16411.Top.valQ q x = a
+'IU16411.Top.Raw.lift' depends on axioms: [propext]
+IU16411.Top.Raw.hom.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {u X m e n q : M.obj}
+  (r : IU16411.Top.Raw G u X m e n q) : IU16410.Hom G r.group q
+'IU16411.Top.Raw.hom' depends on axioms: [propext]
+IU16411.Top.Scale.prod.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj} {x y a b : IU16411.Top.Pt G}
+  (h : IU16411.Top.Scale G s u) (hx : IU16411.Top.Same u x a) (hy : IU16411.Top.Same u y b) :
+  IU16411.Top.Same u (x * y) (a * b)
+'IU16411.Top.Scale.prod' depends on axioms: [propext]
+IU16411.Top.Scale.quotient.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj}
+  (h : IU16411.Top.Scale G s u) : ∃ X m e n q, M.sub X (M.power G.carrier) ∧ IU16411.Top.Raw G u X m e n q
+'IU16411.Top.Scale.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.records.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj} (h : IU16411.Top.Scale G s u)
+  {X m e n q : M.obj} : IU16411.Top.Records M G.carrier G.mul G.id G.inv u X m e n q ↔ IU16411.Top.Raw G u X m e n q
+'IU16411.Top.records' depends on axioms: [propext]
+IU16411.Top.Scale.deep_in.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj} {x y : IU16411.Top.Pt G}
+  {V : M.obj} (h : IU16411.Top.Scale G s u) (d : IU16411.Top.Deep V u x y) : IU16411.Top.Near V x y
+'IU16411.Top.Scale.deep_in' depends on axioms: [propext]
+IU16411.Top.Scale.deep_nhds.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj} {x y : IU16411.Top.Pt G}
+  {V : M.obj} (h : IU16411.Top.Scale G s u) (d : IU16411.Top.Deep V u x y) :
+  ∃ j, M.mem j M.omega ∧ ∀ (z : IU16411.Top.Pt G), IU16411.Top.Near (M.app u j) y z → IU16411.Top.Deep V u x z
+'IU16411.Top.Scale.deep_nhds' depends on axioms: [propext]
+IU16411.Top.Scale.deep_same.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u : M.obj}
+  {x y z : IU16411.Top.Pt G} {V : M.obj} (h : IU16411.Top.Scale G s u) (d : IU16411.Top.Deep V u x y)
+  (k : IU16411.Top.Same u y z) : IU16411.Top.Deep V u x z
+'IU16411.Top.Scale.deep_same' depends on axioms: [propext]
+IU16411.Top.Raw.ball.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q : M.obj}
+  (r : IU16411.Top.Raw G u X m e n q) (h : IU16411.Top.Scale G s u) {x y : IU16411.Top.Pt G} {V : M.obj} :
+  IU16411.Top.BallP M G.carrier G.mul G.inv u q (↑x) V (IU16411.Top.valQ q y) ↔ IU16411.Top.Deep V u x y
+'IU16411.Top.Raw.ball' depends on axioms: [propext]
+IU16411.Top.Raw.window.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {u X m e n q : M.obj}
+  (r : IU16411.Top.Raw G u X m e n q) (x : IU16411.Top.Pt G) (V : M.obj) :
+  ∃ D, IU16411.Top.Window M G.carrier G.mul G.inv u q (↑x) V D
+'IU16411.Top.Raw.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.window_sub.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {u X m e n q : M.obj}
+  (r : IU16411.Top.Raw G u X m e n q) {x V D : M.obj} (w : IU16411.Top.Window M G.carrier G.mul G.inv u q x V D) :
+  M.sub D X
+'IU16411.Top.window_sub' depends on axioms: [propext]
+IU16411.Top.uniform.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q : M.obj}
+  (r : IU16411.Top.Raw G u X m e n q) (h : IU16411.Top.Scale G s u) : ∃ t, IU16411.Top.Uniform G s u X m e n q t
+'IU16411.Top.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Uniform.win_open.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q t V D : M.obj}
+  (x : IU16411.Top.Pt G) (w : IU16411.Top.Window M G.carrier G.mul G.inv u q (↑x) V D)
+  (a : IU16411.Top.Uniform G s u X m e n q t) : M.mem D t
+'IU16411.Top.Uniform.win_open' depends on axioms: [propext]
+IU16411.Top.Uniform.win.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q t i : M.obj}
+  {x : IU16411.Top.Pt G} (hi : M.mem i M.omega) (a : IU16411.Top.Uniform G s u X m e n q t) :
+  ∃ D,
+    IU16411.Top.Center G u q x i D ∧
+      M.mem D t ∧
+        M.mem (IU16411.Top.valQ q x) D ∧
+          ∀ (y : IU16411.Top.Pt G), M.mem (IU16411.Top.valQ q y) D → IU16411.Top.Near (M.app u i) x y
+'IU16411.Top.Uniform.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Uniform.cont.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q t : M.obj}
+  (a : IU16411.Top.Uniform G s u X m e n q t) : IU16411.ContinuousOn M G.carrier s t q
+'IU16411.Top.Uniform.cont' depends on axioms: [propext]
+IU16411.Top.Uniform.group.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q t : M.obj}
+  (a : IU16411.Top.Uniform G s u X m e n q t) : IU16410.GroupTopology ⋯.group t
+'IU16411.Top.Uniform.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Uniform.first.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q t : M.obj}
+  (a : IU16411.Top.Uniform G s u X m e n q t) (x : IU16411.Top.Pt G) :
+  ∃ R,
+    ∀ (U : M.obj), M.mem U t → M.mem (IU16411.Top.valQ q x) U → IU16410.Refines M t R M.omega (IU16411.Top.valQ q x) U
+'IU16411.Top.Uniform.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Uniform.metric.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q t : M.obj}
+  (a : IU16411.Top.Uniform G s u X m e n q t) : IU16410.MetrizableSIN ⋯.group t
+'IU16411.Top.Uniform.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.centers.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s : M.obj} (h : IU16410.GroupTopology G s)
+  (w : IU16410.WeightLE G s M.K) :
+  ∃ A F,
+    M.AtMost A M.K ∧
+      M.Map F A G.carrier ∧ ∀ (U : M.obj), M.mem U s → ∀ (x : M.obj), M.mem x U → ∃ j, M.mem j A ∧ M.mem (M.app F j) U
+'IU16411.Top.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Uniform.weight.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q t : M.obj}
+  (a : IU16411.Top.Uniform G s u X m e n q t) (w : IU16410.WeightLE G s M.K) : IU16410.WeightLE ⋯.group t M.K
+'IU16411.Top.Uniform.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Uniform.refine.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s u X m e n q t : M.obj}
+  (a : IU16411.Top.Uniform G s u X m e n q t) :
+  ∃ V, M.mem V t ∧ M.mem e V ∧ ∀ (y : M.obj), M.mem y G.carrier → M.mem (M.app q y) V → M.mem y (M.app u M.empty)
+'IU16411.Top.Uniform.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.steps.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s : M.obj} (h : IU16411.HausdorffSIN G s) :
+  ∃ A f, IU16411.Top.Steps G s A f
+'IU16411.Top.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Steps.scale.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s A f : M.obj}
+  (p : IU16411.Top.Steps G s A f) {u a : M.obj} (graph : M.Map u M.omega A) (run : M.Runs f u a) :
+  IU16411.Top.Scale G s u
+'IU16411.Top.Steps.scale' does not depend on any axioms
+IU16411.Top.bounded_codes.{u} (M : IU16410.ZFCModel) (Y : M.obj) :
+  ∃ Z, ∀ (H : IU16410.GroupCode M), M.sub H.carrier Y → M.mem H.code Z
+'IU16411.Top.bounded_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.records_D.{u} (M : IU16410.ZFCModel) (A a b c u X m e n q : ℕ) :
+  M.D fun s => IU16411.Top.Records M (s A) (s a) (s b) (s c) (s u) (s X) (s m) (s e) (s n) (s q)
+'IU16411.Top.records_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.entry_D.{u} (M : IU16410.ZFCModel) (Y l d v A f ω o U c : ℕ) :
+  M.D fun s => IU16411.Top.RosterEntry M (s Y) (s l) (s d) (s v) (s A) (s f) (s ω) (s o) (s U) (s c)
+'IU16411.Top.entry_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.Steps.roster.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s A f : M.obj}
+  (p : IU16411.Top.Steps G s A f) (w : IU16410.WeightLE G s M.K) {I : M.obj}
+  (good : ∀ (U : M.obj), M.mem U I → M.mem U s ∧ M.mem G.id U) :
+  ∃ L, L.index = I ∧ ∀ (U : M.obj), M.mem U I → IU16411.Top.Realizes G (L.entry U) s U
+'IU16411.Top.Steps.roster' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.factors.{u} (M : IU16410.ZFCModel) : IU16411.Factors M
+'IU16411.Top.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.pullback.{u} {M : IU16410.ZFCModel} {G H : IU16410.GroupCode M} {s t d f : M.obj}
+  (hs : IU16410.GroupTopology G s) (hf : IU16410.Hom G H f) (co : IU16411.ContinuousOn M G.carrier s t f)
+  (hd : IU16410.BiMetric H t d) :
+  ∃ D,
+    IU16411.Top.Pseudometric G s D ∧
+      (∀ (x y : M.obj),
+          M.mem x G.carrier →
+            M.mem y G.carrier → ∀ (q : IU16410.Radius M), q.small D x y ↔ q.small d (M.app f x) (M.app f y)) ∧
+        ∀ (x y : M.obj),
+          M.mem x G.carrier → M.mem y G.carrier → ((∀ (q : IU16410.Radius M), q.small D x y) ↔ M.app f x = M.app f y)
+'IU16411.Top.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.Top.pseudometric_refinement.{u} {M : IU16410.ZFCModel} {G : IU16410.GroupCode M} {s : M.obj}
+  (met : ∀ (L : IU16410.GroupCode M) (v : M.obj), IU16410.MetrizableSIN L v → ∃ d, IU16410.BiMetric L v d)
+  (h : IU16411.HausdorffSIN G s) (w : IU16410.WeightLE G s M.K) (U : M.obj) :
+  M.mem U s →
+    M.mem G.id U →
+      ∃ D, IU16411.Top.Pseudometric G s D ∧ ∃ r, ∀ (x : M.obj), M.mem x G.carrier → r.small D G.id x → M.mem x U
+'IU16411.Top.pseudometric_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.internal_topology.{u} :
+  (∀ (M : IU16410.ZFCModel), IU16411.Factors M) ∧ ∀ (M : IU16410.ZFCModel), M.GCH → IU16411.Powers M
+'IU16411.internal_topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.internal_comparison (prepare : IU16410.GCHPreparation) (force : IU16410.ForcingConstruction)
+  (metrics : ∀ (N : IU16410.ZFCModel), N.GCH → IU16410.MetricSources N)
+  (negative : ∀ (N : IU16410.ZFCModel), IU16410.NegativeSources N) (h : IU16410.ConZFC) :
+  (∃ E, IU16410.Contrast E ∧ IU16411.AllSINAtK E.ground ∧ ¬IU16411.AllSINAtK E.extension) ∧
+    IU16410.Independent IU16411.AllSINAtK
+'IU16411.internal_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.model_transfer (constructible : IU16410.ConZFC → IU16410.Consistent fun V => V.GCH)
+  (realize : IU16410.ExtensionRealization) (metrics : ∀ (V : IU16410.ZFCModel), V.GCH → IU16410.MetricInputs V)
+  (central : ∀ (V : IU16410.ZFCModel), IU16410.CentralOmission V) (h : IU16410.ConZFC) :
+  (∃ E, IU16410.Contrast E ∧ IU16411.AllSINAtK E.ground ∧ ¬IU16411.AllSINAtK E.extension) ∧
+    IU16410.Independent IU16411.AllSINAtK
+'IU16411.model_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16411.beyond_metrizable_hosts_16411.{u} :
+  (∀ {δ K : Cardinal.{u}},
+      Cardinal.aleph0 ≤ δ →
+        K = 2 ^ δ →
+          K.IsSingular →
+            ∀ {I : Type u} (H : I → Type u) [inst : (i : I) → Group (H i)] [inst_1 : (i : I) → TopologicalSpace (H i)]
+              [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)],
+              Cardinal.mk I ≤ K →
+                (∀ (i : I), IU.FixedGroupHosts.WeightAtMost (H i) K) →
+                  (∀ (i : I), InvariantsUniversality.OmittedGroup.Metric.ResiduallyMetrizable (H i)) →
+                    InvariantsUniversality.OmittedGroup.Metric.CommonDiscreteGuest H (Order.succ K.ord.cof)) ∧
+    (Cardinal.continuum = Cardinal.aleph (Ordinal.omega 1) →
+        ¬InvariantsUniversality.OmittedGroup.Metric.HasUniversalSIN (Cardinal.aleph (Ordinal.omega 1))) ∧
+      (InvariantsUniversality.OmittedGroup.Metric.GCH →
+          InvariantsUniversality.OmittedGroup.Metric.HasUniversalSIN (Cardinal.aleph (Ordinal.omega 1)) ∧
+            InvariantsUniversality.OmittedGroup.Metric.HasNonmetrizableUniversalSIN
+              (Cardinal.aleph (Ordinal.omega 1))) ∧
+        ((IU16410.ConZFC → IU16410.Consistent fun V => V.GCH) →
+          IU16410.ExtensionRealization →
+            (∀ (V : IU16410.ZFCModel), V.GCH → IU16410.MetricInputs V) →
+              (∀ (V : IU16410.ZFCModel), IU16410.CentralOmission V) →
+                IU16410.ConZFC →
+                  (∃ E, IU16410.Contrast E ∧ IU16411.AllSINAtK E.ground ∧ ¬IU16411.AllSINAtK E.extension) ∧
+                    IU16410.Independent IU16411.AllSINAtK)
+'IU16411.beyond_metrizable_hosts_16411' depends on axioms: [propext, Classical.choice, Quot.sound]

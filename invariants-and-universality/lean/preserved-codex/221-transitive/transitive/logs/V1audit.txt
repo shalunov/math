@@ -1,0 +1,779 @@
+@infinite_capture : ∀ {M : U} (Z : TransitiveZF M), AD M → InfiniteCapture Z
+@ls_cor_rhead : ∀ {M : U} (Z : TransitiveZF M),
+  AD M →
+    ∀ {J : Type} {B : SortM Z J} (e : Numbering B) (a : Samples B) {R₀ : Setoid (R M)} (internal : Internal Z R₀),
+      CountableClasses Z R₀ → ∀ (f : Output B internal), Head e a f Mode.fair ∧ Head e a f Mode.category
+@fair_strategy : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  AD M →
+    ∀ (e : Numbering A) (a : Samples A),
+      CountableClasses Z S → ∀ (f : Output A hS), FairStrategy e a f (Box.real Z).set 1
+@category_strategy : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  AD M → ∀ (e : Numbering A) (a : Samples A), CountableClasses Z S → ∀ (f : Output A hS), ∃ s, CatStrategy e a f s
+@game_sides : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  AD M →
+    ∀ (e : Numbering A) (a : Samples A),
+      CountableClasses Z S → ∀ (f : Output A hS), FairStrategy e a f (Box.real Z).set 1 ∧ ∃ s, CatStrategy e a f s
+@read_classes : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  {e : Numbering A} {a : Samples A} {f : Output A hS} {s : HistFn},
+  CatStrategy e a f s →
+    ∀ {x : R M}, Regular s ↑x → ∃ u, (arr u = fun i j => record s (↑x) (Nat.pair i j)) ∧ listsFor a f (splitReal e x) u
+@local_agreement : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  {e : Numbering A} {a : Samples A} {f : Output A hS} {s : HistFn},
+  CatStrategy e a f s →
+    ∃ n i j,
+      width i = width j ∧
+        ∀ (x y : R M),
+          Regular s ↑x →
+            Regular s ↑y →
+              Fits i ↑x →
+                Fits j ↑y → Tied n (width i) ↑x ↑y → f.fn (draw a (splitReal e x)) = f.fn (draw a (splitReal e y))
+@category_whole : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  AD M →
+    ∀ (e : Numbering A) (a : Samples A),
+      CountableClasses Z S →
+        ∀ (f : Output A hS),
+          ∃ F,
+            Typically e Mode.category fun r =>
+              Typically e Mode.category fun t => cell S (f.fn (draw a (splice F r t))) = cell S (f.fn (draw a r))
+@category_capture : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  AD M → ∀ (e : Numbering A) (a : Samples A), CountableClasses Z S → ∀ (f : Output A hS), Capture e a f Mode.category
+@fair_lists : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  {e : Numbering A} {a : Samples A} {f : Output A hS} {B : U} {b : ℕ},
+  FairStrategy e a f B b →
+    ∃ P,
+      D (Box.real Z) P ∧
+        Thick Z (exponent b 0) P ∧ ∃ u, ∀ (r : R M), P r → IU1082.real ↑r ∈ B ∧ listsFor a f (splitReal e r) (u.fn r)
+@asAD : ∀ {M : U}, TransitiveZF M → AD M → IU821Internal.AD M
+@complete_relation : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  (e : Numbering A) (a : Samples A),
+  CountableClasses Z S →
+    ∀ (f : Output A hS),
+      ∃ W ∈ M,
+        IU821Internal.Typed M W ∧
+          IU821Internal.Total M W ∧ ∀ (x y : R M), IU821Internal.holds W ↑x ↑y ↔ CompleteRows e a f x y
+@fair_product_lists : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  [inst : Infinite I],
+  AD M →
+    ∀ (e : Numbering A) (a : Samples A),
+      CountableClasses Z S →
+        ∀ (f : Output A hS),
+          ∃ b,
+            ∃ (hb : IU821Internal.codedSelector M b),
+              Measurable (evaluateRows e b) ∧
+                (∀ (r : Samples A), arr ((internalRows e hb).fn r) = evaluateRows e b (arr r)) ∧
+                  ∃ w,
+                    Valid e Mode.fair w ∧
+                      ∀ (r : Samples A), Good e Mode.fair w (arr r) → listsFor a f r ((internalRows e hb).fn r)
+@fair_splice_sections : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} [inst : Infinite I] (e : Numbering A)
+  (F : Finset I) {E : ℕ → Set RawBudgetGame.Tape},
+  IU821Internal.openSequence M E →
+    (∀ (n : ℕ), InvariantsUniversality.JPCube.fairHaar (E n) ≤ 2⁻¹ ^ n) →
+      Typically e Mode.fair fun r => Typically e Mode.fair fun t => ↑(packM e (splice F r t)) ∉ ⋂ n, E n
+@positive_window : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  AD M → ∀ (e : Numbering A) (a : Samples A), CountableClasses Z S → ∀ (f : Output A hS), ∃ W, ExactWindow e a f W
+@uniform_lower : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  {e : Numbering A} {a : Samples A} {f : Output A hS} {W : Window Z},
+  ExactWindow e a f W →
+    ∃ n p δ,
+      0 < δ ∧ ∀ (q : ℕ), Freezes p q → δ ≤ InvariantsUniversality.JPCube.fairHaar (W.test n (Nat.unpair q).1 (flips q))
+@Window.average : ∀ {M : U} {Z : TransitiveZF M} (W : Window Z) {n p : ℕ} {δ : ENNReal},
+  (∀ (q : ℕ), Freezes p q → δ ≤ InvariantsUniversality.JPCube.fairHaar (W.test n (Nat.unpair q).1 (flips q))) →
+    δ ≤
+      ∫⁻ (x : InvariantsUniversality.JPCube.Cantor),
+        InvariantsUniversality.JPCube.fairHaar (W.Rel n p x) ∂InvariantsUniversality.JPCube.fairHaar
+@Window.positive_bond : ∀ {M : U} {Z : TransitiveZF M} (W : Window Z) {n p : ℕ},
+  ∫⁻ (x : InvariantsUniversality.JPCube.Cantor),
+        InvariantsUniversality.JPCube.fairHaar (W.Rel n p x) ∂InvariantsUniversality.JPCube.fairHaar ≠
+      0 →
+    PositiveOn Z fun x => PositiveOn Z fun y => W.Bond n (↑x) (offset p ↑x ↑y)
+@positive_links : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  AD M →
+    ∀ (e : Numbering A) (a : Samples A),
+      CountableClasses Z S → ∀ (f : Output A hS), ∃ F, PositiveOn Z fun x => PositiveOn Z (Linked e a f F x)
+@positive_capture : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  [Infinite I] (e : Numbering A) (a : Samples A) (f : Output A hS) (F : Finset I),
+  (PositiveOn Z fun x => PositiveOn Z (Linked (compressed e) a f F x)) → Capture e a f Mode.fair
+@fair_capture : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  [Infinite I],
+  AD M → ∀ (e : Numbering A) (a : Samples A), CountableClasses Z S → ∀ (f : Output A hS), Capture e a f Mode.fair
+'InternalRHead.category_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRHead.fair_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRHead.infinite_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRHead.ls_cor_rhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@internal_games : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  AD M →
+    ∀ (e : Numbering A) (a : Samples A),
+      CountableClasses Z S →
+        ∀ (f : Output A hS),
+          (∀ (x : R M),
+              ∃ y, ∀ (z : R M), (∃ n, ∀ (j : ℕ), ↑y (Nat.pair n j) = ↑z j) ↔ ⟦z⟧ = f.fn (draw a (splitReal e x))) ∧
+            (game e a f ∈ M ∧ (Wins M (game e a f) 0 ∨ Wins M (game e a f) 1)) ∧
+              ∀ B ∈ M,
+                ∀ (b : ℕ),
+                  ∃ W ∈ M,
+                    (∀ (z : ZFSet.{0}), z ∈ W ↔ ∃ p, fairWin e a f B b p ∧ seqCode p.fn = z) ∧ (Wins M W 0 ∨ Wins M W 1)
+ban_cost : ∀ (d b : ℕ), InvariantsUniversality.JPCube.fairHaar {x | banned d b x} ≤ (2 ^ d)⁻¹
+budget_sum : ∀ (b : ℕ), ∑' (n : ℕ), 4 ^ (n + 1) * (2 ^ exponent b n)⁻¹ = (2 ^ b)⁻¹
+clopen_ban : ∀ (d b : ℕ), IsClopen {x | banned d b x}
+@total_response : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  (e : Numbering A) (a : Samples A) (f : Output A hS),
+  CountableClasses Z S →
+    ∀ (x : R M), ∃ y, ∀ (z : R M), (∃ n, ∀ (j : ℕ), ↑y (Nat.pair n j) = ↑z j) ↔ ⟦z⟧ = f.fn (draw a (splitReal e x))
+@finite_both : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  [Finite I] (e : Numbering A) (a : Samples A) (f : Output A hS), Head e a f Mode.fair ∧ Head e a f Mode.category
+@game_spec : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  (e : Numbering A) (a : Samples A) (f : Output A hS) (p : ℕ → ℕ),
+  seqCode p ∈ M → (seqCode p ∈ game e a f ↔ ¬Success e a f p)
+@selectionGame : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  AD M → ∀ (e : Numbering A) (a : Samples A) (f : Output A hS), Wins M (game e a f) 0 ∨ Wins M (game e a f) 1
+@trace_iff_head : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  (e : Numbering A) (a : Samples A) (f : Output A hS) (m : Mode), Trace e a f m ↔ Head e a f m
+@whole_class : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  (e : Numbering A) (a : Samples A) (f : Output A hS) (m : Mode),
+  Capture e a f m ↔
+    ∃ F, Typically e m fun r => Typically e m fun t => cell S (f.fn (draw a (splice F r t))) = cell S (f.fn (draw a r))
+@transfer : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S},
+  InfiniteCapture Z →
+    ∀ (e : Numbering A) (a : Samples A),
+      CountableClasses Z S → ∀ (f : Output A hS), Head e a f Mode.fair ∧ Head e a f Mode.category
+@of_capture : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} {S : Setoid (R M)} {hS : Internal Z S}
+  (e : Numbering A) (a : Samples A) (f : Output A hS) (m : Mode), Capture e a f m → Head e a f m
+@classList : ∀ {M : U} {Z : TransitiveZF M} {S : Setoid (R M)},
+  Internal Z S → CountableClasses Z S → ∀ (q : Quotient S), ∃ u, Lists S q u
+@common : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} (e : Numbering A) (m : Mode)
+  {p q : Samples A → Prop}, Typically e m p → Typically e m q → ∃ s, p s ∧ q s
+@fair_test : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} (e : Numbering A) (w : Cover M),
+  Valid e Mode.fair w ↔ ∀ (n k : ℕ), (accepted e w n k).card • (2 ^ k)⁻¹ ^ (rows e k).card ≤ 2⁻¹ ^ n
+@category_test : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} (e : Numbering A) (w : Cover M),
+  Valid e Mode.category w ↔ ∀ (n k : ℕ) (s : Samples A), ∃ t, arr t ∈ cylinder e k s ∧ arr t ∈ opens e w n
+@draw_original : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} (a r : Samples A) (i : I),
+  original ((draw a r).fn i) = actualDegree (MissingMass.join (↑(a.fn i), ↑(r.fn i)))
+@finite_changes : ∀ {M : U} {Z : TransitiveZF M} {I : Type} {A : SortM Z I} (a r s : Samples A),
+  (∀ (i : I), {j | arr r i j ≠ arr s i j}.Finite) → draw a r = draw a s
+'InternalRHead.internal_games' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRHead.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRHead.trace_iff_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRHead.finite_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRHead.selectionGame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRHead.fair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRHead.category_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ls_cor_rhead Z ad e a hS cnt f : Head e a f Mode.fair ∧ Head e a f Mode.category
+trace_iff_head e a f : ∀ (m : Mode), Trace e a f m ↔ Head e a f m
+AX InternalRHead.twin_lt []
+AX InternalRHead.HistFn []
+AX InternalRHead.codePush [propext, Classical.choice, Quot.sound]
+AX InternalRHead.twinPlay [propext, Classical.choice, Quot.sound]
+AX InternalRHead.reply_prefix [propext, Quot.sound]
+AX InternalRHead.codedRounds [propext, Classical.choice, Quot.sound]
+AX InternalRHead.roundsAgainst []
+AX InternalRHead.responseList [propext, Classical.choice, Quot.sound]
+AX InternalRHead.replyAt []
+AX InternalRHead.replyRounds []
+AX InternalRHead.codeTwin [propext, Classical.choice, Quot.sound]
+AX InternalRHead.twin.eq_1 []
+AX InternalRHead.twin []
+AX InternalRHead.codeRun [propext, Classical.choice, Quot.sound]
+AX InternalRHead.reply_prefix._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.codedReply [propext, Classical.choice, Quot.sound]
+MODULE HeadReplies 16
+AX InternalRHead.OpenTape [propext, Classical.choice, Quot.sound]
+AX InternalRHead.openTape_of_tests [propext, Classical.choice, Quot.sound]
+AX InternalRHead.closed_pair [propext, Classical.choice, Quot.sound]
+AX InternalRHead.tapes_outside [propext, Classical.choice, Quot.sound]
+MODULE HeadOpenCodes 4
+AX InternalRHead.allBans [propext, Classical.choice, Quot.sound]
+AX InternalRHead.allBans_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.ban_ext [propext]
+AX InternalRHead.allBans_open [propext, Classical.choice, Quot.sound]
+AX InternalRHead.allBans_bound [propext, Classical.choice, Quot.sound]
+MODULE HeadBanUnion 5
+AX InternalRHead.fair_on_closed [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fair_strategy [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fair_alternative [propext, Classical.choice, Quot.sound]
+AX InternalRHead.FairStrategy [propext, Classical.choice, Quot.sound]
+MODULE HeadFairSide 4
+AX InternalRHead.codeFits [propext, Classical.choice, Quot.sound]
+AX InternalRHead.len.eq_1 []
+AX InternalRHead.start_agree._proof_1_3 [propext, Quot.sound]
+AX InternalRHead.codePrefix [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fresh_push [propext, Classical.choice, Quot.sound]
+AX InternalRHead.prefixOf [propext, Classical.choice, Quot.sound]
+AX InternalRHead.extend_block._proof_1_2 [propext, Quot.sound]
+AX InternalRHead.extend_block._proof_1_3 [propext, Quot.sound]
+AX InternalRHead.readTape [propext, Classical.choice, Quot.sound]
+AX InternalRHead.start_agree [propext, Quot.sound]
+AX InternalRHead.read_agree [propext, Classical.choice, Quot.sound]
+AX InternalRHead.width []
+AX InternalRHead.prefix_push [propext, Classical.choice, Quot.sound]
+AX InternalRHead.extend_block [propext, Classical.choice, Quot.sound]
+AX InternalRHead.start_agree._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.codeWidth [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Fits [propext, Classical.choice, Quot.sound]
+AX InternalRHead.read_below [propext, Classical.choice, Quot.sound]
+AX InternalRHead.tag.eq_1 [propext]
+AX InternalRHead.width_push [propext, Classical.choice, Quot.sound]
+AX InternalRHead.tag [propext]
+MODULE HeadBlocks 21
+AX InternalRHead.need_shift [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeAfter [propext, Classical.choice, Quot.sound]
+AX InternalRHead.sameBool [propext, Classical.choice, Quot.sound]
+AX InternalRHead.need_dense._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.codeTag [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Ready [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeNeed [propext, Classical.choice, Quot.sound]
+AX InternalRHead.width.eq_1 []
+AX InternalRHead.prefix_long._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.fits_shift [propext, Classical.choice, Quot.sound]
+AX InternalRHead.need_dense._proof_1_4 [propext, Quot.sound]
+AX InternalRHead.prefix_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.prefix_long [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Need [propext, Classical.choice, Quot.sound]
+AX InternalRHead.need_dense._proof_1_2 [propext, Quot.sound]
+AX InternalRHead.need_dense._proof_1_3 [propext, Quot.sound]
+AX InternalRHead.after []
+AX InternalRHead.ready_of_need [propext, Classical.choice, Quot.sound]
+AX InternalRHead.need_dense [propext, Classical.choice, Quot.sound]
+AX InternalRHead.width_zero [propext, Classical.choice, Quot.sound]
+MODULE HeadRequirements 20
+AX InternalRHead.fits_pop [propext, Classical.choice, Quot.sound]
+AX InternalRHead.ready_real [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeDigit [propext, Classical.choice, Quot.sound]
+AX InternalRHead.longer_limit [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fits_run._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.Longer [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeLonger [propext, Classical.choice, Quot.sound]
+AX InternalRHead.selectDigit [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fits_run [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fits_pop._proof_1_1 [propext, Quot.sound]
+MODULE HeadFusion 10
+AX InternalRHead.game_sides [propext, Classical.choice, Quot.sound]
+AX InternalRHead.category_strategy [propext, Classical.choice, Quot.sound]
+AX InternalRHead.counter_First [propext, Classical.choice, Quot.sound]
+AX InternalRHead.CatStrategy [propext, Classical.choice, Quot.sound]
+MODULE HeadCategorySide 4
+AX InternalRHead.read_classes [propext, Classical.choice, Quot.sound]
+AX InternalRHead.pick [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeRecord [propext, Classical.choice, Quot.sound]
+AX InternalRHead.walk [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeRegular [propext, Classical.choice, Quot.sound]
+AX InternalRHead.record_identifies [propext, Classical.choice, Quot.sound]
+AX InternalRHead.record [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Regular [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeWalk [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codePick [propext, Classical.choice, Quot.sound]
+AX InternalRHead.read_classes._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.record_matches [propext, Classical.choice, Quot.sound]
+MODULE HeadReading 12
+AX InternalRHead.codeApart [propext, Classical.choice, Quot.sound]
+AX InternalRHead.force_apart [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Coincide [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Agree []
+AX InternalRHead.record_stable [propext, Classical.choice, Quot.sound]
+AX InternalRHead.pick_stable [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Apart [propext, Classical.choice, Quot.sound]
+AX InternalRHead.agree_restrict []
+MODULE HeadSeparation 8
+AX InternalRHead.separate_of._proof_1_2 [propext, Quot.sound]
+AX InternalRHead.separate_of._proof_1_3 [propext, Quot.sound]
+AX InternalRHead.separate_of._proof_1_5 [propext, Quot.sound]
+AX InternalRHead.codeTie [propext, Classical.choice, Quot.sound]
+AX InternalRHead.separate_of [propext, Classical.choice, Quot.sound]
+AX InternalRHead.TieStep [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Stretch [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeSeparate [propext, Classical.choice, Quot.sound]
+AX InternalRHead.stretch_of [propext, Classical.choice, Quot.sound]
+AX InternalRHead.separate_of._proof_1_4 [propext, Quot.sound]
+AX InternalRHead.separate_of._proof_1_7 [propext, Quot.sound]
+AX InternalRHead.codeStretch [propext, Classical.choice, Quot.sound]
+AX InternalRHead.separate_of._proof_1_8 [propext, Quot.sound]
+AX InternalRHead.SeparateStep [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Tied []
+AX InternalRHead.exact_width [propext, Classical.choice, Quot.sound]
+AX InternalRHead.SeparateStep.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.separate_of._proof_1_6 [propext, Quot.sound]
+AX InternalRHead.separate_of._proof_1_9 [propext, Quot.sound]
+MODULE HeadPairedSteps 19
+AX InternalRHead.separate_impossible [propext, Classical.choice, Quot.sound]
+AX InternalRHead.tied_limit [propext, Classical.choice, Quot.sound]
+AX InternalRHead.tied_limit._proof_1_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.stretch_limit [propext, Classical.choice, Quot.sound]
+AX InternalRHead.local_agreement [propext, Classical.choice, Quot.sound]
+AX InternalRHead.tied_limit._proof_1_2 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.tied_limit._proof_1_3 [propext, Classical.choice, Quot.sound]
+MODULE HeadLocalCapture 7
+AX InternalRHead.Near [propext, Classical.choice, Quot.sound]
+AX InternalRHead.open_typical [propext, Classical.choice, Quot.sound]
+AX InternalRHead.near_self [propext, Classical.choice, Quot.sound]
+AX InternalRHead.arrayBox [propext, Classical.choice, Quot.sound]
+AX InternalRHead.near_symm [propext, Classical.choice, Quot.sound]
+AX InternalRHead.near_trans [propext, Classical.choice, Quot.sound]
+AX InternalRHead.open_sections [propext, Classical.choice, Quot.sound]
+AX InternalRHead.near_mono [propext, Classical.choice, Quot.sound]
+MODULE HeadOpenSections 8
+AX InternalRHead.splice_sections [propext, Classical.choice, Quot.sound]
+AX InternalRHead.arr.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.MapM.mk.congr_simp [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeSplice [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeSplice.match_1_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.level_near [propext, Classical.choice, Quot.sound]
+AX InternalRHead.near_splice [propext, Classical.choice, Quot.sound]
+AX InternalRHead.splice.eq_1 [propext, Classical.choice, Quot.sound]
+MODULE HeadSpliceSections 8
+AX InternalRHead.codeLayout [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packed._proof_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packed [propext, Classical.choice, Quot.sound]
+AX InternalRHead.patchTape.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.patchTape [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packed_draw [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codePatched [propext, Classical.choice, Quot.sound]
+AX InternalRHead.layout_used [propext, Classical.choice, Quot.sound]
+AX InternalRHead.layout_gap [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fits_packed [propext, Classical.choice, Quot.sound]
+AX InternalRHead.layout_gap.match_1_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.layout.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.layout [propext, Classical.choice, Quot.sound]
+AX InternalRHead.layout_used._simp_1_2 [propext]
+AX InternalRHead.packed_tied [propext, Classical.choice, Quot.sound]
+MODULE HeadLayout 15
+AX InternalRHead.layout_approx [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packed_sections [propext, Classical.choice, Quot.sound]
+AX InternalRHead.dense_layout [propext, Classical.choice, Quot.sound]
+AX InternalRHead.restore_gaps [propext, Classical.choice, Quot.sound]
+AX InternalRHead.layout_near [propext, Classical.choice, Quot.sound]
+MODULE HeadPackedSections 5
+AX InternalRHead.category_whole [propext, Classical.choice, Quot.sound]
+AX InternalRHead.category_capture [propext, Classical.choice, Quot.sound]
+AX InternalRHead.category_head [propext, Classical.choice, Quot.sound]
+MODULE HeadCategoryCapture 3
+AX InternalRHead.fixedWord.eq_1 []
+AX InternalRHead.fixed_meas [propext, Classical.choice, Quot.sound]
+AX InternalRHead.mask_ban._proof_1_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.mask_ban [propext, Classical.choice, Quot.sound]
+AX InternalRHead.clopen_bannable._simp_1_3 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.clopen_bannable.match_1_5 []
+AX InternalRHead.depth_clopen [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fixedWord []
+AX InternalRHead.clopen_bannable._simp_1_1 [propext]
+AX InternalRHead.clopen_bannable [propext, Classical.choice, Quot.sound]
+AX InternalRHead.mask_ban._simp_1_4 [propext]
+AX InternalRHead.mask_ban._proof_1_3 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.word.eq_1 [propext]
+AX InternalRHead.clopen_bannable._simp_1_2 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.clopen_bannable._simp_1_4 [propext]
+AX InternalRHead.ban_capacity [propext, Classical.choice, Quot.sound]
+MODULE HeadFiniteBans 16
+AX InternalRHead.Exhaustion.cut_spec [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.part [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.domain [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.mono [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.code_remove [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.noConfusionType [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.mk.injEq [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.mk.sizeOf_spec [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.mk._flat_ctor [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.mk [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.casesOn [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.mk.inj [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.schedule [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.mk.noConfusion [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.code_cut [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.ctorIdx [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion._sizeOf_inst [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.clopen [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion._sizeOf_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.exists_late [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.noConfusion [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.Remove [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.recOn [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.cut [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.rec [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.Late [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.congr_simp [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Exhaustion.code [propext, Classical.choice, Quot.sound]
+MODULE HeadBanSchedule 29
+AX InternalRHead.reach_escapes [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeReach.match_1_3 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeFollow._proof_1_2 [propext, Quot.sound]
+AX InternalRHead.Viable [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeReach [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeReach.match_1_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeFollow [propext, Classical.choice, Quot.sound]
+AX InternalRHead.faceBans [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeTab [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeFollow._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.codeViable [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Reach [propext, Classical.choice, Quot.sound]
+MODULE HeadReachable 12
+AX InternalRHead.chosen_works [propext, Classical.choice, Quot.sound]
+AX InternalRHead.chosen_works._proof_1_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.pathTo [propext, Classical.choice, Quot.sound]
+AX InternalRHead.firstMove [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeFirst [propext, Classical.choice, Quot.sound]
+AX InternalRHead.choosePlay [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fair_lists [propext, Classical.choice, Quot.sound]
+AX InternalRHead.viable_path [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codePath [propext, Classical.choice, Quot.sound]
+AX InternalRHead.chosen_works._proof_1_2 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.chosen_works._proof_1_3 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeChosen [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Thick._proof_1 [propext]
+AX InternalRHead.Thick [propext, Classical.choice, Quot.sound]
+MODULE HeadFairLists 14
+AX InternalRHead.respondList [propext, Classical.choice, Quot.sound]
+AX InternalRHead.asZF [propext, Classical.choice, Quot.sound]
+AX InternalRHead.asAD [propext, Classical.choice, Quot.sound]
+AX InternalRHead.all_headers [propext, Classical.choice, Quot.sound]
+AX IU821Internal.listCode.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.respond_compat [propext, Classical.choice, Quot.sound]
+AX InternalRHead.strategy_mem821 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.list_header [propext, Classical.choice, Quot.sound]
+AX InternalRHead.asAD._proof_1_1 [propext, Quot.sound]
+AX IU821Internal.strategyCode.eq_1 [propext, Classical.choice, Quot.sound]
+MODULE HeadModelBridge 10
+AX IU821Internal.holds.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.CompleteRows [propext, Classical.choice, Quot.sound]
+AX InternalRHead.complete_iff [propext, Classical.choice, Quot.sound]
+AX InternalRHead.complete_relation [propext, Classical.choice, Quot.sound]
+AX InternalRHead.complete_code [propext, Classical.choice, Quot.sound]
+MODULE HeadListRelation 5
+AX InternalRHead.selector_rows [propext, Classical.choice, Quot.sound]
+AX InternalRHead.selectM._proof_2 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.selectM._proof_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.selectM [propext, Classical.choice, Quot.sound]
+AX InternalRHead.conull_tape_lists [propext, Classical.choice, Quot.sound]
+MODULE HeadFairSelector 5
+AX InternalRHead.compressed_onto._proof_1_2 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.compressed_onto._proof_1_3 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.denseEquiv._proof_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.count_mono [propext, Classical.choice, Quot.sound]
+AX InternalRHead.compressed [propext, Classical.choice, Quot.sound]
+AX InternalRHead.count_step [propext, Classical.choice, Quot.sound]
+AX InternalRHead.beforeCount [propext, Classical.choice, Quot.sound]
+AX InternalRHead.count_inc [propext, Classical.choice, Quot.sound]
+AX InternalRHead.compressed._proof_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.count_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.compressed_onto._proof_1_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.compressed_onto [propext, Classical.choice, Quot.sound]
+AX InternalRHead.compressed_onto._proof_1_4 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.denseEquiv [propext, Classical.choice, Quot.sound]
+AX InternalRHead.count_mono._proof_1_2 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.count_mono._proof_1_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.compressed._proof_2 [propext, Classical.choice, Quot.sound]
+MODULE HeadDenseNumbering 17
+AX InternalRHead.pack_meas [propext, Classical.choice, Quot.sound]
+AX InternalRHead.denseEquiv.congr_simp [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packM._proof_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packM [propext, Classical.choice, Quot.sound]
+AX InternalRHead.pack_law [propext, Classical.choice, Quot.sound]
+AX InternalRHead.flipBy.eq_1 []
+AX InternalRHead.pack_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.flip_meas [propext, Classical.choice, Quot.sound]
+AX InternalRHead.flip_unique [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packed_layout [propext, Classical.choice, Quot.sound]
+AX InternalRHead.flipBy []
+AX InternalRHead.split_pack [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packRows.eq_1 [Quot.sound]
+AX InternalRHead.flip_left [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packRows [Quot.sound]
+MODULE HeadPackingLaw 15
+AX InternalRHead.same_prefix [propext, Classical.choice, Quot.sound]
+AX InternalRHead.pack_opens [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Wide [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeWide [propext, Classical.choice, Quot.sound]
+AX InternalRHead.bank_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.bankTest [propext, Classical.choice, Quot.sound]
+AX InternalRHead.existsWide [propext, Classical.choice, Quot.sound]
+AX InternalRHead.packM.congr_simp [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeTapeWord [propext, Classical.choice, Quot.sound]
+MODULE HeadPackOpen 9
+AX InternalRHead.internalRows._proof_2 [propext, Classical.choice, Quot.sound]
+AX _private.HeadProductLists.0.InternalRHead.Valid.match_1.splitter []
+AX _private.HeadProductLists.0.InternalRHead.Valid.match_1.eq_2 []
+AX InternalRHead.fair_product_lists [propext, Classical.choice, Quot.sound]
+AX InternalRHead.measurable_rows [propext, Classical.choice, Quot.sound]
+AX InternalRHead.evaluateRows [propext, Classical.choice, Quot.sound]
+AX InternalRHead.conull_unpack._simp_1_4 [propext]
+AX InternalRHead.conull_unpack._simp_1_6 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.internalRows._proof_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.internalRows [propext, Classical.choice, Quot.sound]
+AX InternalRHead.conull_unpack._simp_1_5 [propext]
+AX InternalRHead.fair_orbit_lists [propext, Classical.choice, Quot.sound]
+AX _private.HeadProductLists.0.InternalRHead.Valid.match_1.eq_1 []
+AX InternalRHead.conull_unpack [propext, Classical.choice, Quot.sound]
+AX InternalRHead.rows_match [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Good.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Good.eq_2 [propext, Classical.choice, Quot.sound]
+MODULE HeadProductLists 17
+AX InternalRHead.small_clopen [propext, Classical.choice, Quot.sound]
+AX InternalRHead.code_by_prefix [propext, Classical.choice, Quot.sound]
+AX InternalRHead.inside_prefix [propext, Classical.choice, Quot.sound]
+AX IU821Internal.opensCode.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.tape_of_tests [propext, Classical.choice, Quot.sound]
+MODULE HeadSectionTests 5
+AX InternalRHead.blend_law [propext, Classical.choice, Quot.sound]
+AX InternalRHead.blend_code.match_1_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codePart [propext, Classical.choice, Quot.sound]
+AX InternalRHead.piece_clopen [propext, Classical.choice, Quot.sound]
+AX InternalRHead.blend_agree [propext, Classical.choice, Quot.sound]
+AX InternalRHead.pieceTest [propext, Classical.choice, Quot.sound]
+AX InternalRHead.part_all [propext, Quot.sound]
+AX InternalRHead.blend_meas [propext, Classical.choice, Quot.sound]
+AX InternalRHead.partOpen []
+AX InternalRHead.blend [propext, Classical.choice, Quot.sound]
+AX InternalRHead.blend_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.blend_code._simp_1_4 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.blend.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.part_move [Quot.sound]
+MODULE HeadTapeSplice 14
+AX InternalRHead.part_small [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeLevelNum [propext, Classical.choice, Quot.sound]
+AX InternalRHead.levelNum []
+AX InternalRHead.fibre [propext, Classical.choice, Quot.sound]
+AX InternalRHead.coded_fibres [propext, Classical.choice, Quot.sound]
+AX InternalRHead.exceptional.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.part_small_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.exceptional_code._simp_1_2 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.test_language.match_1_1 []
+AX InternalRHead.exceptional_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.part_small._simp_1_1 [propext]
+AX InternalRHead.test_language [propext, Classical.choice, Quot.sound]
+AX InternalRHead.exceptional._proof_1 [propext]
+AX InternalRHead.exceptional [propext, Classical.choice, Quot.sound]
+AX InternalRHead.exceptional_code._simp_1_3 [propext, Classical.choice, Quot.sound]
+MODULE HeadSectionMass 15
+AX InternalRHead.packM.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.rowIDs [propext, Classical.choice, Quot.sound]
+AX InternalRHead.rowIDs.congr_simp [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fibre_bound [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fair_splice_sections [propext, Classical.choice, Quot.sound]
+AX InternalRHead.exceptional_bound [propext, Classical.choice, Quot.sound]
+AX InternalRHead.pack_splice [propext, Classical.choice, Quot.sound]
+AX InternalRHead.rowIDs.eq_1 [propext, Classical.choice, Quot.sound]
+MODULE HeadFairSections 8
+AX InternalRHead.missed.eq_1 [propext]
+AX InternalRHead.flips.eq_1 [propext]
+AX InternalRHead.missed_invariant [propext, Classical.choice, Quot.sound]
+AX InternalRHead.missed_open [propext, Classical.choice, Quot.sound]
+AX InternalRHead.missed [propext]
+AX InternalRHead.missed_open._simp_1_2 [propext]
+AX InternalRHead.small_missed [propext, Classical.choice, Quot.sound]
+AX InternalRHead.shifted [propext, Classical.choice, Quot.sound]
+AX InternalRHead.flips_finite [propext]
+AX InternalRHead.shifted._proof_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeFlip [propext, Classical.choice, Quot.sound]
+AX InternalRHead.missed_open._simp_1_1 [propext]
+AX InternalRHead.flips [propext]
+AX InternalRHead.flips_complete [propext, Classical.choice, Quot.sound]
+MODULE HeadSaturation 14
+AX InternalRHead.miss_all.match_1_1 [propext]
+AX InternalRHead.missAt [propext]
+AX InternalRHead.miss_all [propext, Classical.choice, Quot.sound]
+AX InternalRHead.miss_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.shifted.congr_simp [propext, Classical.choice, Quot.sound]
+AX InternalRHead.saturate [propext, Classical.choice, Quot.sound]
+AX InternalRHead.miss_clopen [propext, Classical.choice, Quot.sound]
+AX InternalRHead.test_missed [propext, Classical.choice, Quot.sound]
+AX InternalRHead.miss_move [propext, Quot.sound]
+MODULE HeadFlipCodes 9
+AX InternalRHead.rowsOf.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.positive_typical [propext, Classical.choice, Quot.sound]
+AX InternalRHead.positive_mono [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Linked [propext, Classical.choice, Quot.sound]
+AX InternalRHead.positive_capture [propext, Classical.choice, Quot.sound]
+AX InternalRHead.shifted.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.PositiveOn [propext, Classical.choice, Quot.sound]
+MODULE HeadPositive 7
+AX InternalRHead.Window.noConfusion [propext, Classical.choice, Quot.sound]
+AX InternalRHead.ExactWindow [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.values [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.positive [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window._sizeOf_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.signs_no [propext, Classical.choice, Quot.sound]
+AX InternalRHead.window_piece [propext, Classical.choice, Quot.sound]
+AX InternalRHead.negateM._proof_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.out [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.mk.injEq [propext, Classical.choice, Quot.sound]
+AX InternalRHead.signs [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.internalBits [propext, Classical.choice, Quot.sound]
+AX InternalRHead.positive_window [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.rec [propext, Classical.choice, Quot.sound]
+AX InternalRHead.negateM.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.mk [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.mk.inj [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.mk._flat_ctor [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.noConfusionType [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.ctorIdx [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window._sizeOf_inst [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.mk.noConfusion [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.casesOn [propext, Classical.choice, Quot.sound]
+AX InternalRHead.double_relation [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window [propext, Classical.choice, Quot.sound]
+AX InternalRHead.negateM [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.internalOut [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeSigns [propext, Classical.choice, Quot.sound]
+AX InternalRHead.signs_yes [propext, Classical.choice, Quot.sound]
+AX InternalRHead.signs_no._proof_1_2 [propext, Quot.sound]
+AX InternalRHead.Window.recOn [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.mk.sizeOf_spec [propext, Classical.choice, Quot.sound]
+MODULE HeadTwoSigns 32
+AX InternalRHead.bonded [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.reject_grows [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.bond_iff._proof_1_2 [propext, Quot.sound]
+AX InternalRHead.Window.bond_iff._proof_1_3 [propext, Quot.sound]
+AX InternalRHead.Window.reject_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.bond_iff [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.Reads [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.Bond [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.bond_iff._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.Window.bond_inside [propext, Classical.choice, Quot.sound]
+AX InternalRHead.part_mono []
+AX InternalRHead.Window.reject [propext, Classical.choice, Quot.sound]
+MODULE HeadBonds 12
+AX InternalRHead.still_next [propext]
+AX InternalRHead.freeze_limit [propext, Classical.choice, Quot.sound]
+AX InternalRHead.coded_outside.match_1_1 []
+AX InternalRHead.Freezes [propext]
+AX InternalRHead.Still [propext]
+AX InternalRHead.LocallyFinite []
+AX InternalRHead.codeStill [propext, Classical.choice, Quot.sound]
+AX InternalRHead.coded_outside [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeFreezes [propext, Classical.choice, Quot.sound]
+AX InternalRHead.flips_code [propext, Classical.choice, Quot.sound]
+AX InternalRHead.pointInClosed [propext, Classical.choice, Quot.sound]
+MODULE HeadShiftTree 11
+AX InternalRHead.Window.test_clopen [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.low [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Still.eq_1 [propext]
+AX InternalRHead.clopen_local [propext, Classical.choice, Quot.sound]
+AX InternalRHead.xor_agree []
+AX InternalRHead.agree_self []
+AX InternalRHead.Window.codeLow [propext, Classical.choice, Quot.sound]
+AX InternalRHead.agree_symm []
+AX InternalRHead.Window.low_limit [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeXor [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.test [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.test_subset [propext, Classical.choice, Quot.sound]
+MODULE HeadShiftCost 12
+AX InternalRHead.Window.escape_move [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.escape_coded [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.escape_internal [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.escape_internal._proof_1_2 [propext, Quot.sound]
+AX InternalRHead.Window.escape_internal._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.Window.escape_exists [propext, Classical.choice, Quot.sound]
+AX InternalRHead.uniform_lower [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.escapeTest [propext, Classical.choice, Quot.sound]
+MODULE HeadLowerBound 8
+AX InternalRHead.maskRows [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.average._simp_1_2 [propext]
+AX InternalRHead.Window.Rel.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.maskRows.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.rel_meas [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.Rel [propext, Classical.choice, Quot.sound]
+AX InternalRHead.perturb_approx._proof_1_5 [propext, Quot.sound]
+AX InternalRHead.perturb_approx._proof_1_2 [propext, Quot.sound]
+AX InternalRHead.perturb_approx._proof_1_1 [propext, Quot.sound]
+AX InternalRHead.perturb.eq_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.perturb [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.average [propext, Classical.choice, Quot.sound]
+AX InternalRHead.offset_eq [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.perturb_bound [propext, Classical.choice, Quot.sound]
+AX InternalRHead.perturb_approx [propext, Classical.choice, Quot.sound]
+AX InternalRHead.offset [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.bond_meas [propext, Classical.choice, Quot.sound]
+MODULE HeadAveraging 17
+AX InternalRHead.Window.screen_limit [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.Heavy [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.screen_closed [propext, Classical.choice, Quot.sound]
+AX InternalRHead.offset_agree [propext, Classical.choice, Quot.sound]
+AX InternalRHead.closed_positive [propext, Classical.choice, Quot.sound]
+AX InternalRHead.codeOffset [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.screen [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.some_heavy [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.positive_bond [propext, Classical.choice, Quot.sound]
+AX InternalRHead.Window.screen_code [propext, Classical.choice, Quot.sound]
+MODULE HeadPositiveFibres 10
+AX InternalRHead.offsetM._proof_1 [propext, Classical.choice, Quot.sound]
+AX InternalRHead.offsetM [propext, Classical.choice, Quot.sound]
+AX InternalRHead.ls_cor_rhead [propext, Classical.choice, Quot.sound]
+AX InternalRHead.infinite_capture [propext, Classical.choice, Quot.sound]
+AX InternalRHead.offset_draw [propext, Classical.choice, Quot.sound]
+AX InternalRHead.fair_capture [propext, Classical.choice, Quot.sound]
+AX InternalRHead.positive_links [propext, Classical.choice, Quot.sound]
+AX InternalRHead.offset.eq_1 [propext, Classical.choice, Quot.sound]
+MODULE HeadInternalTransfer 8
+TOTAL 500
+USES IU823.AD
+USES IU823.Wins
+USES IU823.deg
+USES InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree
+USES InvariantsUniversality.Chapter8.MissingMass.join
+USES InvariantsUniversality.JPCube.fairHaar
+USES MeasureTheory.Measure.infinitePi
+USES IU821Internal.printed_local_selection_measure_821
+REACHABLE 34574
+EDGE InternalRHead.ls_cor_rhead -> InternalRHead.infinite_capture
+EDGE InternalRHead.ls_cor_rhead -> InternalRHead.transfer
+EDGE InternalRHead.infinite_capture -> InternalRHead.fair_capture
+EDGE InternalRHead.infinite_capture -> InternalRHead.category_capture
+EDGE InternalRHead.fair_capture -> InternalRHead.positive_links
+EDGE InternalRHead.fair_capture -> InternalRHead.positive_capture
+EDGE InternalRHead.positive_links -> InternalRHead.positive_window
+EDGE InternalRHead.positive_links -> InternalRHead.uniform_lower
+EDGE InternalRHead.positive_links -> InternalRHead.Window.average
+EDGE InternalRHead.positive_links -> InternalRHead.Window.positive_bond
+EDGE InternalRHead.positive_links -> InternalRHead.offset_draw
+EDGE InternalRHead.positive_window -> InternalRHead.window_piece
+EDGE InternalRHead.positive_window -> InternalRHead.double_relation
+EDGE InternalRHead.window_piece -> InternalRHead.asZF
+EDGE InternalRHead.window_piece -> InternalRHead.asAD
+EDGE InternalRHead.window_piece -> IU821Internal.positive_piece
+EDGE InternalRHead.uniform_lower -> InternalRHead.Window.low_limit
+EDGE InternalRHead.uniform_lower -> InternalRHead.Window.escape_internal
+EDGE InternalRHead.uniform_lower -> InternalRHead.finite_changes
+EDGE InternalRHead.category_capture -> InternalRHead.whole_class
+EDGE InternalRHead.category_capture -> InternalRHead.category_whole
+EDGE InternalRHead.category_whole -> InternalRHead.local_agreement
+EDGE InternalRHead.category_whole -> InternalRHead.packed_sections
+EDGE InternalRHead.category_whole -> InternalRHead.splice_sections
+EDGE InternalRHead.category_whole -> InternalRHead.category_strategy
+EDGE InternalRHead.local_agreement -> InternalRHead.separate_impossible
+EDGE InternalRHead.separate_impossible -> InternalRHead.finite_changes
+EDGE InternalRHead.separate_impossible -> InternalRHead.record_matches
+EDGE InternalRHead.fair_product_lists -> InternalRHead.conull_tape_lists
+EDGE InternalRHead.conull_tape_lists -> IU821Internal.printed_local_selection_measure_821
+EDGE InternalRHead.fair_splice_sections -> InternalRHead.exceptional_code
+EDGE InternalRHead.transfer -> InternalRHead.of_capture
+EDGE InternalRHead.transfer -> InternalRHead.finite_both
+EDGE InternalRHead.of_capture -> InternalRHead.common
+EDGE InternalRHead.of_capture -> InternalRHead.reflectHead
+EDGE InternalRHead.of_capture -> InternalRHead.splice_draw
+EDGE InternalRHead.reflectHead -> InternalRHead.graphDescent
+EDGE InternalRHead.trace_iff_head -> InternalRHead.reflectHead
+EDGE InternalRHead.common -> InternalRHead.meet_fair
+EDGE InternalRHead.common -> InternalRHead.meet_category
+EDGE InternalRHead.meet_fair -> InternalRHead.limit_point
+EDGE InternalRHead.meet_category -> InternalRHead.limit_point
+EDGE InternalRHead.internal_games -> InternalRHead.total_response
+EDGE InternalRHead.internal_games -> InternalRHead.fairGame
+EDGE InternalRHead.internal_games -> InternalRHead.selectionGame
+EDGE InternalRHead.fairGame -> InternalRHead.codedWin
+EDGE InternalRHead.selectionGame -> InternalRHead.game_code
+EDGE InternalRHead.fair_test -> InternalRHead.mass_hits
+EDGE InternalRHead.category_test -> InternalRHead.cylinder_basis
+TERMINAL USES IU823.AD
+TERMINAL USES IU823.Wins
+TERMINAL USES InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree
+TERMINAL USES InvariantsUniversality.Chapter8.MissingMass.join
+TERMINAL USES InvariantsUniversality.JPCube.fairHaar
+TERMINAL USES MeasureTheory.Measure.infinitePi
+TERMINAL USES IU821Internal.positive_piece
+TERMINAL USES InternalRHead.transfer
+TERMINAL USES InternalRHead.finite_both
+TERMINAL USES InternalRHead.common
+TERMINAL USES InternalRHead.graphDescent
+TERMINAL USES InternalRHead.positive_capture
+TERMINAL USES InternalRHead.category_capture
+TERMINAL USES InternalRHead.record_matches
+TERMINAL USES InternalRHead.finite_changes
+TERMINAL REACHABLE 34233
