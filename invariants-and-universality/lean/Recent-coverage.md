@@ -546,10 +546,14 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | --- | --- | --- |
 | 8.2.2 | [Diagonal evaluation](preserved-codex/822/IU822FairWhole.lean#L13-L30) | In arbitrary membership models of ZF and internal AD, the actual internal fair law, every prescribed internal Borel probability, and category give the three conclusions on one exact cone test H. [Verification](preserved-codex/822/README.md). |
 
+### Further complete results
+
+| Printed claim | Lean theorem | Scope |
+| --- | --- | --- |
+| 2.5.5 | [JumpConclusion](preserved-codex/255/src/JumpConclusion.lean), [verification](preserved-codex/255/README.md) | Sharp finite hit bounds, recurrent hits and common invariant choices, and primeness against products of countable sets of idealistic classes, for one column and countably many columns |
 | 8.4.2 | [IURawComparisons842](preserved-codex/842-internal/IURawComparisons842.lean), [verification](preserved-codex/842-internal/README.md) | Both raw-comparison clauses, with greatest represented law and singular compact avoidance inside arbitrary first-order membership models of ZF+AD |
 | 9.3.1 | [IU931Printed](preserved-codex/931/project/IU931Printed.lean), [verification](preserved-codex/931/README.md) | Both printed product and Borel orbit arms: K, all five equivalent conditions in each arm, and the hyperfinite bireduction |
-
-| 2.5.5 | [JumpConclusion](preserved-codex/255/src/JumpConclusion.lean), [verification](preserved-codex/255/README.md) | Sharp finite hit bounds, recurrent hits and common invariant choices, and primeness against products of countable sets of idealistic classes, for one column and countably many columns |
+| 10.8.1 | [IUAll1081](preserved-codex/1081/src/IUAll1081.lean), [verification](preserved-codex/1081/README.md) | Nonuniversality of equality of actual generic extensions, both countable transitive grounds and grounds with an externally countable internal forcing powerset; a fixed finite fragment of ZFC suffices |
 
 ## Checked proof components (not complete numbered results)
 

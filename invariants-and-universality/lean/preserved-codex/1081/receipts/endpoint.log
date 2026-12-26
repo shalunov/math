@@ -1,0 +1,376 @@
+def IU1081.parts1081 : List (List Membership.Formula) :=
+[IU1082.Conventional.baseSentences, cardinalSentences, decideSentences, IU1082.Conventional.moveSentences,
+  IU1082.Conventional.poolSentences, IU1082.Conventional.nameSentences, IU1082.Conventional.powerSentences,
+  IU1082.Conventional.tableSentences, IU1082.Conventional.sliceSentences, IU1082.Conventional.edgeSentences,
+  IU1082.Conventional.certificateSentences, IU1082.Conventional.densitySentences, IU1082.Conventional.markedSentences]
+def IU1081.fixedZFC1081 : List Membership.Formula :=
+parts1081.flatten
+[14, 1, 1, 2, 4, 2, 2, 10, 1, 1, 3, 3, 2]
+46
+def IUActualGroundForcing.Membership.Formula.Realize.{u} : ZFSet.{u} → List ZFSet.{u} → Membership.Formula → Prop :=
+fun M v x => Membership.Formula.brecOn (motive := fun x => List ZFSet.{u} → Prop) x (Membership.Formula.Realize._f M) v
+def IU1081.Models : ZFSet.{0} → Prop :=
+fun M => M.IsTransitive ∧ ∀ σ ∈ fixedZFC1081, Membership.Formula.Realize M [] σ
+structure IUActualGroundForcing.InternalForcing.{u} (M : ZFSet.{u}) : Type (u + 1)
+number of parameters: 1
+fields:
+  IUActualGroundForcing.InternalForcing.down : ∀ {x y : ZFSet.{u}}, y ∈ M → x ∈ y → x ∈ M
+  IUActualGroundForcing.InternalForcing.carrier : ZFSet.{u}
+  IUActualGroundForcing.InternalForcing.orderCode : ZFSet.{u}
+  IUActualGroundForcing.InternalForcing.carrier_mem : self.carrier ∈ M
+  IUActualGroundForcing.InternalForcing.order_mem : self.orderCode ∈ M
+  IUActualGroundForcing.InternalForcing.order_sub : self.orderCode ⊆ self.carrier.prod self.carrier
+  IUActualGroundForcing.InternalForcing.refl : ∀ (p : ↥self.carrier), (↑p).pair ↑p ∈ self.orderCode
+  IUActualGroundForcing.InternalForcing.trans : ∀ {p q r : ↥self.carrier},
+      (↑p).pair ↑q ∈ self.orderCode → (↑q).pair ↑r ∈ self.orderCode → (↑p).pair ↑r ∈ self.orderCode
+constructor:
+  IUActualGroundForcing.InternalForcing.mk.{u} {M : ZFSet.{u}} (down : ∀ {x y : ZFSet.{u}}, y ∈ M → x ∈ y → x ∈ M)
+    (carrier orderCode : ZFSet.{u}) (carrier_mem : carrier ∈ M) (order_mem : orderCode ∈ M)
+    (order_sub : orderCode ⊆ carrier.prod carrier) (refl : ∀ (p : ↥carrier), (↑p).pair ↑p ∈ orderCode)
+    (trans : ∀ {p q r : ↥carrier}, (↑p).pair ↑q ∈ orderCode → (↑q).pair ↑r ∈ orderCode → (↑p).pair ↑r ∈ orderCode) :
+    InternalForcing M
+structure IUActualGroundForcing.Generic.{u} {M : ZFSet.{u}} (P : InternalForcing M) (G : Set P.Conditions) : Prop
+number of parameters: 3
+fields:
+  IUActualGroundForcing.Generic.nonempty : G.Nonempty
+  IUActualGroundForcing.Generic.directed : ∀ ⦃p q : P.Conditions⦄, p ∈ G → q ∈ G → ∃ r ∈ G, P.le r p ∧ P.le r q
+  IUActualGroundForcing.Generic.upward : ∀ ⦃p q : P.Conditions⦄, p ∈ G → P.le p q → q ∈ G
+  IUActualGroundForcing.Generic.meets : ∀ {D : ZFSet.{u}},
+      D ∈ M → D ⊆ P.carrier → (∀ (p : P.Conditions), ∃ q, P.le q p ∧ ↑q ∈ D) → ∃ p ∈ G, ↑p ∈ D
+constructor:
+  IUActualGroundForcing.Generic.mk.{u} {M : ZFSet.{u}} {P : InternalForcing M} {G : Set P.Conditions}
+    (nonempty : G.Nonempty) (directed : ∀ ⦃p q : P.Conditions⦄, p ∈ G → q ∈ G → ∃ r ∈ G, P.le r p ∧ P.le r q)
+    (upward : ∀ ⦃p q : P.Conditions⦄, p ∈ G → P.le p q → q ∈ G)
+    (meets :
+      ∀ {D : ZFSet.{u}}, D ∈ M → D ⊆ P.carrier → (∀ (p : P.Conditions), ∃ q, P.le q p ∧ ↑q ∈ D) → ∃ p ∈ G, ↑p ∈ D) :
+    Generic P G
+def IUActualGroundForcing.extension.{u} : {M : ZFSet.{u}} → (P : InternalForcing M) → Set P.Conditions → ZFSet.{u} :=
+fun {M} P G => ZFSet.range fun a => val P G ↑↑a
+@[reducible] def IUActualGroundForcing.GroundPower.{u} : {M : ZFSet.{u}} → InternalForcing M → Type (max 0 (u + 1)) :=
+fun {M} P => { S // S ∈ M ∧ S ⊆ P.carrier }
+@[reducible] def IUActualGroundForcing.GroundTable.{u} : {M : ZFSet.{u}} → InternalForcing M → Type (max 0 (u + 1)) :=
+fun {M} P => { T // T ∈ M ∧ T ⊆ P.carrier.prod P.carrier }
+def IUActualGroundForcing.readTable.{u} : {M : ZFSet.{u}} →
+  (P : InternalForcing M) → ZFSet.{u} → Set P.Conditions → Set P.Conditions :=
+fun {M} P T G => {p | ∃ q ∈ G, (↑p).pair ↑q ∈ T}
+structure IU1081.CBER (X : Type) [MeasurableSpace X] [StandardBorelSpace X] : Type
+number of parameters: 3
+fields:
+  IU1081.CBER.rel : X → X → Prop
+  IU1081.CBER.equiv : Equivalence self.rel
+  IU1081.CBER.borel : MeasurableSet {p | self.rel p.1 p.2}
+  IU1081.CBER.classes : ∀ (x : X), {y | self.rel x y}.Countable
+constructor:
+  IU1081.CBER.mk {X : Type} [MeasurableSpace X] [StandardBorelSpace X] (rel : X → X → Prop) (equiv : Equivalence rel)
+    (borel : MeasurableSet {p | rel p.1 p.2}) (classes : ∀ (x : X), {y | rel x y}.Countable) : CBER X
+@[reducible] def IU1081.Generics : {M : ZFSet.{0}} → InternalForcing M → Type 1 :=
+fun {M} P => { G // Generic P G }
+def IU1081.E : {M : ZFSet.{0}} → (P : InternalForcing M) → Generics P → Generics P → Prop :=
+fun {M} P G H => extension P ↑G = extension P ↑H
+def IU1081.Reduces : {M : ZFSet.{0}} →
+  {X : Type} → [inst : MeasurableSpace X] → [inst_1 : StandardBorelSpace X] → CBER X → InternalForcing M → Prop :=
+fun {M} {X} [MeasurableSpace X] [StandardBorelSpace X] R P =>
+  ∃ f, Measurable f ∧ (∀ (G : Generics P), {x | f x = G}.Countable) ∧ ∀ (x y : X), R.rel x y → E P (f x) (f y)
+def IU1081.WeaklyUniversal : {M : ZFSet.{0}} → InternalForcing M → Prop :=
+fun {M} P => ∀ (X : Type) [inst : MeasurableSpace X] [inst_1 : StandardBorelSpace X] (R : CBER X), Reduces R P
+def IU1081.turing : CBER Cantor :=
+{ rel := InvariantsUniversality.InvariantChoice.FiniteSlices.actualTapeDegreeSame,
+  equiv := InvariantsUniversality.InvariantChoice.FiniteSlices.actualTapeDegreeSame_equivalence,
+  borel := InvariantsUniversality.InvariantChoice.FiniteSlices.actualTapeDegreeSame_borel,
+  classes := InvariantsUniversality.InvariantChoice.FiniteSlices.actualTapeDegreeSame_countable }
+def IU1081.Successor : ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → Prop :=
+fun M X k => k ∈ M ∧ k.IsOrdinal ∧ (¬∃ F ∈ M, Inj k X F) ∧ ∀ a ∈ k, ∃ F ∈ M, Inj a X F
+def IU1081.Inj : ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → Prop :=
+fun X Y F =>
+  (∀ x ∈ X, ∃ y ∈ Y, x.pair y ∈ F) ∧
+    (∀ x ∈ X, ∀ y ∈ Y, ∀ z ∈ Y, x.pair y ∈ F → x.pair z ∈ F → y = z) ∧
+      ∀ y ∈ Y, ∀ x ∈ X, ∀ z ∈ X, x.pair y ∈ F → z.pair y ∈ F → x = z
+def IU1081.CodedType : Z → (ℕ → Bool) → Prop :=
+fun k b =>
+  ∃ e,
+    Function.Injective e ∧
+      (∀ (i : ℕ), IU1082.Counted.marked b i ↔ ∃ x, e x = i) ∧ ∀ (x y : ↥k), IU1082.Counted.edge b (e x) (e y) ↔ ↑x ∈ ↑y
+def IU1081.Row : {M : Z} → InternalForcing M → Z → Z → Z → Prop :=
+fun {M} P A i D =>
+  D ⊆ P.carrier ∧
+    (∀ p ∈ P.carrier, p ∈ D ↔ ZFSet.pair i p ∈ A) ∧
+      (∀ p ∈ D, ∀ q ∈ D, ∀ r ∈ P.carrier, r.pair p ∈ P.orderCode → r.pair q ∈ P.orderCode → p = q) ∧
+        ∀ p ∈ P.carrier, ∃ q ∈ D, ∃ r ∈ P.carrier, r.pair p ∈ P.orderCode ∧ r.pair q ∈ P.orderCode
+def IU1082.Counted : ZFSet.{0} → ZFSet.{0} → Prop :=
+fun M a => ∃ g ∈ M, IU1082.Enumerates a g
+structure IU1082.Enumerates (a g : ZFSet.{0}) : Prop
+number of parameters: 2
+fields:
+  IU1082.Enumerates.typed : ∀ e ∈ g, ∃ x ∈ a, ∃ n, e = x.pair (IU1082.nat n)
+  IU1082.Enumerates.onto : ∀ x ∈ a, ∃ n, x.pair (IU1082.nat n) ∈ g
+  IU1082.Enumerates.single : ∀ {n : ℕ} {x y : ZFSet.{0}}, x.pair (IU1082.nat n) ∈ g → y.pair (IU1082.nat n) ∈ g → x = y
+constructor:
+  IU1082.Enumerates.mk {a g : ZFSet.{0}} (typed : ∀ e ∈ g, ∃ x ∈ a, ∃ n, e = x.pair (IU1082.nat n))
+    (onto : ∀ x ∈ a, ∃ n, x.pair (IU1082.nat n) ∈ g)
+    (single : ∀ {n : ℕ} {x y : ZFSet.{0}}, x.pair (IU1082.nat n) ∈ g → y.pair (IU1082.nat n) ∈ g → x = y) :
+    IU1082.Enumerates a g
+def IU1082.Counted.bits : ZFSet.{0} → ZFSet.{0} → Cantor :=
+fun a g n => decide (IU1082.Counted.records a g (Nat.unpair n).1 (Nat.unpair n).2)
+structure IU1082.Counted.RecursionGraph (c d : ZFSet.{0}) : Prop
+number of parameters: 2
+fields:
+  IU1082.Counted.RecursionGraph.typed : ∀ e ∈ d, ∃ i, IU1082.nat (Nat.pair i i) ∈ c ∧ ∃ x, e = x.pair (IU1082.nat i)
+  IU1082.Counted.RecursionGraph.total : ∀ (i : ℕ), IU1082.nat (Nat.pair i i) ∈ c → ∃ x, x.pair (IU1082.nat i) ∈ d
+  IU1082.Counted.RecursionGraph.step : ∀ (i : ℕ) (x : ZFSet.{0}),
+      x.pair (IU1082.nat i) ∈ d →
+        ∀ (y : ZFSet.{0}), y ∈ x ↔ ∃ j, j ≠ i ∧ IU1082.nat (Nat.pair j i) ∈ c ∧ y.pair (IU1082.nat j) ∈ d
+constructor:
+  IU1082.Counted.RecursionGraph.mk {c d : ZFSet.{0}}
+    (typed : ∀ e ∈ d, ∃ i, IU1082.nat (Nat.pair i i) ∈ c ∧ ∃ x, e = x.pair (IU1082.nat i))
+    (total : ∀ (i : ℕ), IU1082.nat (Nat.pair i i) ∈ c → ∃ x, x.pair (IU1082.nat i) ∈ d)
+    (step :
+      ∀ (i : ℕ) (x : ZFSet.{0}),
+        x.pair (IU1082.nat i) ∈ d →
+          ∀ (y : ZFSet.{0}), y ∈ x ↔ ∃ j, j ≠ i ∧ IU1082.nat (Nat.pair j i) ∈ c ∧ y.pair (IU1082.nat j) ∈ d) :
+    IU1082.Counted.RecursionGraph c d
+theorem IU1081.fixedZFC1081_closed : ∀ s ∈ fixedZFC1081, s.Scoped 0 = true :=
+⋯
+theorem IU1081.omitted : ∀ {M : ZFSet.{0}},
+  Models M →
+    ∀ (P : InternalForcing M) [Countable (GroundPower P)],
+      Infinite P.Conditions →
+        Countable (GroundTable P) ∧
+          ∃ k,
+            Successor M P.carrier k ∧
+              Countable ↥k ∧
+                (∃ Y ∈ M, (∀ z ∈ M, z ∈ Y ↔ z ⊆ P.carrier) ∧ ∃ F ∈ M, Inj k Y F) ∧
+                  ∃ b,
+                    CodedType k b ∧
+                      ∀ (G : Set P.Conditions),
+                        Generic P G → ¬IU1082.Counted (extension P G) k ∧ IU1082.real b ∉ extension P G :=
+⋯
+theorem IU1081.no_turing_reduction : ∀ {M : ZFSet.{0}},
+  Models M → ∀ (P : InternalForcing M), Countable (GroundPower P) → ¬Reduces turing P :=
+⋯
+theorem IU1081.new_rand_all : ∀ {M : ZFSet.{0}},
+  Models M → ∀ (P : InternalForcing M), Countable (GroundPower P) → ¬WeaklyUniversal P :=
+⋯
+theorem IU1081.new_rand_all_countable : ∀ {M : ZFSet.{0}},
+  Models M → ∀ (P : InternalForcing M), Countable ↥M → ¬WeaklyUniversal P :=
+⋯
+theorem IU1081.section_10_8_1 : ∀ {M : ZFSet.{0}} (P : InternalForcing M),
+  M.IsTransitive →
+    (∀ σ ∈ fixedZFC1081, Membership.Formula.Realize M [] σ) →
+      (Countable ↥M → ¬WeaklyUniversal P) ∧ (Countable (GroundPower P) → ¬WeaklyUniversal P) :=
+⋯
+fixedZFC1081_closed : ∀ s ∈ fixedZFC1081, s.Scoped 0 = true
+@square_of_sentences : ∀ {M : ZFSet.{0}} (P : InternalForcing M),
+  ModelsGround M →
+    IU1082.Conventional.BoundedOps M →
+      (∀ s ∈ squareSentences, Membership.Formula.Realize M [] s) →
+        ∀ {X : ZFSet.{0}}, X ∈ M → Infinite ↥X → (∃ F ∈ M, Inj (X.prod X) X F) ∧ ∃ F ∈ M, Inj (ZFSet.omega.prod X) X F
+@hartogs_of_sentences : ∀ {M : ZFSet.{0}} (P : InternalForcing M),
+  ModelsGround M →
+    IU1082.Conventional.BoundedOps M →
+      (∀ s ∈ cardinalSentences, Membership.Formula.Realize M [] s) →
+        ∀ {X : ZFSet.{0}}, X ∈ M → ∃ k, Successor M X k ∧ ∃ Y ∈ M, (∀ z ∈ M, z ∈ Y ↔ z ⊆ X) ∧ ∃ F ∈ M, Inj k Y F
+@chain_condition : ∀ {M k : Z} (P : InternalForcing M),
+  IU1082.Conventional.BoundedOps M → Successor M P.carrier k → ∀ D ∈ M, D ⊆ P.carrier → ¬∃ F ∈ M, Inj k D F
+@decisions : ∀ {M k : Z} (P : InternalForcing M),
+  ModelsGround M →
+    IU1082.Conventional.BoundedOps M →
+      (∀ s ∈ decideSentences, Membership.Formula.Realize M [] s) →
+        k ∈ M →
+          ∀ {G : Set P.Conditions},
+            Generic P G →
+              IU1082.Counted (extension P G) k →
+                ∃ R ∈ M,
+                  (∀ x ∈ k, ∃ i ∈ ZFSet.omega, ∃ p ∈ P.carrier, x.pair (i.pair p) ∈ R) ∧
+                    (∀ x ∈ k,
+                        ∀ i ∈ ZFSet.omega,
+                          ∀ p ∈ P.carrier,
+                            ∀ q ∈ P.carrier, q.pair p ∈ P.orderCode → x.pair (i.pair p) ∈ R → x.pair (i.pair q) ∈ R) ∧
+                      ∀ i ∈ ZFSet.omega,
+                        ∀ p ∈ P.carrier, ∀ x ∈ k, ∀ y ∈ k, x.pair (i.pair p) ∈ R → y.pair (i.pair p) ∈ R → x = y
+@blocks : ∀ {M k R : Z} (P : InternalForcing M),
+  ModelsGround M →
+    IU1082.Conventional.BoundedOps M →
+      Membership.Formula.Realize M [] wellOrderAxiom →
+        k ∈ M →
+          R ∈ M →
+            (∀ x ∈ k,
+                ∀ i ∈ ZFSet.omega,
+                  ∀ p ∈ P.carrier,
+                    ∀ q ∈ P.carrier, q.pair p ∈ P.orderCode → x.pair (i.pair p) ∈ R → x.pair (i.pair q) ∈ R) →
+              ∃ A ∈ M,
+                (∀ i ∈ ZFSet.omega,
+                    ∃ D ∈ M,
+                      D ⊆ P.carrier ∧
+                        (∀ p ∈ P.carrier, p ∈ D ↔ i.pair p ∈ A) ∧
+                          (∀ p ∈ D, ∀ q ∈ D, ∀ r ∈ P.carrier, r.pair p ∈ P.orderCode → r.pair q ∈ P.orderCode → p = q) ∧
+                            ∀ p ∈ P.carrier,
+                              ∃ q ∈ D, ∃ r ∈ P.carrier, r.pair p ∈ P.orderCode ∧ r.pair q ∈ P.orderCode) ∧
+                  ∀ i ∈ ZFSet.omega,
+                    ∀ p ∈ P.carrier,
+                      (∃ x ∈ k, x.pair (i.pair p) ∈ R) →
+                        ∃ q ∈ P.carrier,
+                          i.pair q ∈ A ∧
+                            (∃ y ∈ k, y.pair (i.pair q) ∈ R) ∧
+                              ∃ r ∈ P.carrier, r.pair p ∈ P.orderCode ∧ r.pair q ∈ P.orderCode
+@antichain_bound : ∀ {M k : Z} (P : InternalForcing M),
+  ModelsGround M →
+    IU1082.Conventional.BoundedOps M →
+      Membership.Formula.Realize M [] wellOrderAxiom →
+        Successor M P.carrier k →
+          (∀ s ∈ decideSentences, Membership.Formula.Realize M [] s) →
+            ∀ {G : Set P.Conditions},
+              Generic P G →
+                IU1082.Counted (extension P G) k →
+                  ∃ A ∈ M,
+                    (∀ i ∈ ZFSet.omega, ∃ D ∈ M, Row P A i D ∧ ¬∃ F ∈ M, Inj k D F) ∧
+                      ∃ F ∈ M, Inj k (ZFSet.omega.prod P.carrier) F ∧ F ⊆ ZFSet.prod k A
+@preserved : ∀ {M k : Z} (P : InternalForcing M),
+  ModelsGround M →
+    IU1082.Conventional.BoundedOps M →
+      Membership.Formula.Realize M [] wellOrderAxiom →
+        Successor M P.carrier k →
+          (∃ F ∈ M, Inj (ZFSet.omega.prod P.carrier) P.carrier F) →
+            (∀ s ∈ decideSentences, Membership.Formula.Realize M [] s) →
+              ∀ {G : Set P.Conditions}, Generic P G → ¬IU1082.Counted (extension P G) k
+@code_omission : ∀ {M k Y F : Z} (P : InternalForcing M) [Countable (GroundPower P)],
+  IU1082.Conventional.BoundedOps M →
+    ZFSet.IsOrdinal k →
+      Y ∈ M →
+        (∀ z ∈ M, z ∈ Y ↔ z ⊆ P.carrier) →
+          Inj k Y F →
+            Countable ↥k ∧
+              ∃ g,
+                IU1082.Enumerates k g ∧
+                  CodedType k (IU1082.Counted.bits k g) ∧
+                    ∀ (W : Z),
+                      IU1082.Counted.Recursion W → ¬IU1082.Counted W k → IU1082.real (IU1082.Counted.bits k g) ∉ W
+@omitted : ∀ {M : ZFSet.{0}},
+  Models M →
+    ∀ (P : InternalForcing M) [Countable (GroundPower P)],
+      Infinite P.Conditions →
+        Countable (GroundTable P) ∧
+          ∃ k,
+            Successor M P.carrier k ∧
+              Countable ↥k ∧
+                (∃ Y ∈ M, (∀ z ∈ M, z ∈ Y ↔ z ⊆ P.carrier) ∧ ∃ F ∈ M, Inj k Y F) ∧
+                  ∃ b,
+                    CodedType k b ∧
+                      ∀ (G : Set P.Conditions),
+                        Generic P G → ¬IU1082.Counted (extension P G) k ∧ IU1082.real b ∉ extension P G
+@finite_case : ∀ {M : ZFSet.{0}} (P : InternalForcing M) [Finite P.Conditions], ¬Reduces turing P
+@countable_tables : ∀ {M : Z} (P : InternalForcing M) [Countable (GroundPower P)],
+  IU1082.Conventional.BoundedOps M → (∃ F ∈ M, Inj (P.carrier.prod P.carrier) P.carrier F) → Countable (GroundTable P)
+@countable_readers : ∀ {M : ZFSet.{0}} (P : InternalForcing M),
+  ModelsGround M →
+    ∀ [Countable P.Conditions] [Countable (GroundTable P)] (e : ℕ → P.Conditions),
+      Function.Surjective e →
+        ∃ t,
+          Function.Surjective t ∧
+            (∀ (j : ℕ), Measurable (readTable P ↑(t j))) ∧
+              (∀ (j : ℕ), Measurable (readTape P e ↑(t j))) ∧
+                ∀ (G H : Set P.Conditions),
+                  Generic P G →
+                    Generic P H →
+                      extension P G = extension P H →
+                        ∃ j, readTable P (↑(t j)) G = H ∧ readTape P e (↑(t j)) (setTape P e G) = setTape P e H
+@successful : ∀ {M : ZFSet.{0}} (P : InternalForcing M),
+  ModelsGround M →
+    ∀ [Countable P.Conditions] [Countable (GroundTable P)],
+      Reduces turing P →
+        ∀ (b : Cantor),
+          ∃ e,
+            Function.Surjective e ∧
+              ∃ t n T G H d d' u u',
+                Generic P G ∧
+                  Generic P H ∧
+                    extension P G = extension P H ∧
+                      IU1071Corrected.totalDecode (fun j => readTape P e ↑(t j)) T
+                          (InvariantsUniversality.InvariantChoice.FiniteSlices.taggedPhysicalRecord d u (setTape P e G),
+                            InvariantsUniversality.InvariantChoice.FiniteSlices.taggedPhysicalRecord d' u'
+                              (setTape P e H)) =
+                        b
+@Physical.parameters : ∀ {M : Z} (P : InternalForcing M) (e : ℕ → P.Conditions) (t : ℕ → GroundTable P) {n : ℕ}
+  (T : IU1071Corrected.Table n),
+  IU1082.Conventional.BoundedOps M →
+    Physical.tuple (Physical.points P e n) ∈ M ∧ Physical.tuple (Physical.tables P t T) ∈ M
+@Physical.internal : ∀ {M W : Z} (P : InternalForcing M) (e : ℕ → P.Conditions),
+  Function.Surjective e →
+    ∀ (t : ℕ → GroundTable P) {n : ℕ} (T : IU1071Corrected.Table n),
+      IU1082.Conventional.BoundedOps W →
+        P.carrier ∈ W →
+          Physical.tuple (Physical.points P e n) ∈ W →
+            Physical.tuple (Physical.tables P t T) ∈ W →
+              ∀ {G H : Set P.Conditions},
+                filterSet P G ∈ W →
+                  filterSet P H ∈ W →
+                    ∀ (a b : Physical.Tag),
+                      IU1082.real
+                          (IU1071Corrected.totalDecode (fun j => readTape P e ↑(t j)) T
+                            (Physical.tape P e a G, Physical.tape P e b H)) ∈
+                        W
+@reduction_hits : ∀ {M : Z} (P : InternalForcing M),
+  ModelsGround M →
+    ∀ [Countable P.Conditions] [Countable (GroundTable P)],
+      IU1082.Conventional.BoundedOps M →
+        (∀ {G : Set P.Conditions}, Generic P G → IU1082.Conventional.BoundedOps (extension P G)) →
+          Reduces turing P → ∀ (b : Cantor), ∃ G, Generic P G ∧ IU1082.real b ∈ extension P G
+@extension_ops : ∀ {M : ZFSet.{0}},
+  Models M →
+    ∀ (P : InternalForcing M) {G : Set P.Conditions}, Generic P G → IU1082.Conventional.BoundedOps (extension P G)
+@collapse_ops : ∀ {M : ZFSet.{0}},
+  Models M → ∀ (P : InternalForcing M) {G : Set P.Conditions}, Generic P G → IU1082.Counted.Recursion (extension P G)
+@no_turing_reduction : ∀ {M : ZFSet.{0}},
+  Models M → ∀ (P : InternalForcing M), Countable (GroundPower P) → ¬Reduces turing P
+@new_rand_all : ∀ {M : ZFSet.{0}}, Models M → ∀ (P : InternalForcing M), Countable (GroundPower P) → ¬WeaklyUniversal P
+@new_rand_all_countable : ∀ {M : ZFSet.{0}}, Models M → ∀ (P : InternalForcing M), Countable ↥M → ¬WeaklyUniversal P
+@section_10_8_1 : ∀ {M : ZFSet.{0}} (P : InternalForcing M),
+  M.IsTransitive →
+    (∀ σ ∈ fixedZFC1081, Membership.Formula.Realize M [] σ) →
+      (Countable ↥M → ¬WeaklyUniversal P) ∧ (Countable (GroundPower P) → ¬WeaklyUniversal P)
+⋯ : ∀ (M : ZFSet.{0}) (P : InternalForcing M),
+  M.IsTransitive →
+    (∀ σ ∈ fixedZFC1081, Membership.Formula.Realize M [] σ) →
+      (Countable ↥M →
+          ¬∀ (X : Type) [inst : MeasurableSpace X] [inst_1 : StandardBorelSpace X] (R : CBER X),
+              ∃ f,
+                Measurable f ∧
+                  (∀ (G : { G // Generic P G }), {x | f x = G}.Countable) ∧
+                    ∀ (x y : X), R.rel x y → extension P ↑(f x) = extension P ↑(f y)) ∧
+        (Countable { z // z ∈ M ∧ z ⊆ P.carrier } →
+          ¬∀ (X : Type) [inst : MeasurableSpace X] [inst_1 : StandardBorelSpace X] (R : CBER X),
+              ∃ f,
+                Measurable f ∧
+                  (∀ (G : { G // Generic P G }), {x | f x = G}.Countable) ∧
+                    ∀ (x y : X), R.rel x y → extension P ↑(f x) = extension P ↑(f y))
+'IU1081.fixedZFC1081_closed' depends on axioms: [propext, Quot.sound]
+'IU1081.square_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.hartogs_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.chain_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.decisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.antichain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.code_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.finite_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.countable_tables' depends on axioms: [propext, Quot.sound]
+'IU1081.countable_readers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.successful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.Physical.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.Physical.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.reduction_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.extension_ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.collapse_ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.no_turing_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.new_rand_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.new_rand_all_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1081.section_10_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IUActualGroundForcing.same_extension_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IUActualGroundForcing.ground_atomic_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IUActualGroundForcing.ground_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1071Corrected.printed_finite_readout_10_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.bounded_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.extension_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Conventional.collapse_of_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Counted.RecursionGraph.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1082.Counted.collapsed_enumerates' depends on axioms: [propext, Classical.choice, Quot.sound]
