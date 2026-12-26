@@ -1,0 +1,172 @@
+5d45a1f51eb5c624b5c3256b4a79928e0466a3d5376c9da8d92fde6565f5b876 audit/independent.in
+cwd . $ lean --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false --stdin < audit/independent.in
+structure InvariantsUniversality.MeasureCategory.Reduction.{u, w} {X : Type u} {Z : Type w} [MeasurableSpace.{u} X]
+  [MeasurableSpace.{w} Z] (E : Setoid.{u + 1} X) (R : Setoid.{w + 1} Z) (f : X → Z) : Prop
+number of parameters: 7
+fields:
+  InvariantsUniversality.MeasureCategory.Reduction.source.{u,
+    w} : MeasurableSet.{u} (InvariantsUniversality.HKLColoring.graphOf.{u} E)
+  InvariantsUniversality.MeasureCategory.Reduction.target.{u,
+    w} : MeasurableSet.{w} (InvariantsUniversality.HKLColoring.graphOf.{w} R)
+  InvariantsUniversality.MeasureCategory.Reduction.borel.{u, w} : Measurable.{u, w} f
+  InvariantsUniversality.MeasureCategory.Reduction.rel.{u, w} : ∀ (x x' : X), E x x' ↔ R (f x) (f x')
+constructor:
+  InvariantsUniversality.MeasureCategory.Reduction.mk.{u, w} {X : Type u} {Z : Type w} [MeasurableSpace.{u} X]
+    [MeasurableSpace.{w} Z] {E : Setoid.{u + 1} X} {R : Setoid.{w + 1} Z} {f : X → Z}
+    (source : MeasurableSet.{u} (InvariantsUniversality.HKLColoring.graphOf.{u} E))
+    (target : MeasurableSet.{w} (InvariantsUniversality.HKLColoring.graphOf.{w} R)) (borel : Measurable.{u, w} f)
+    (rel : ∀ (x x' : X), E x x' ↔ R (f x) (f x')) : InvariantsUniversality.MeasureCategory.Reduction.{u, w} E R f
+def InvariantsUniversality.MeasureCategory.Invariant.{u, v} : {X : Type u} →
+  {Y : Type v} → Setoid.{u + 1} X → Set.{max v u} (Prod.{u, v} X Y) → Prop :=
+fun {X} {Y} E P =>
+  ∀ (x x' : X),
+    E x x' →
+      Eq.{v + 1} (InvariantsUniversality.BorelCategory.Section.{u, v} P x)
+        (InvariantsUniversality.BorelCategory.Section.{u, v} P x')
+def InvariantsUniversality.MeasureCategory.CountableChoice.{u, v} : {X : Type u} →
+  {Y : Type v} →
+    [MeasurableSpace.{u} X] → [MeasurableSpace.{v} Y] → Setoid.{u + 1} X → Set.{max v u} (Prod.{u, v} X Y) → Prop :=
+fun {X} {Y} [MeasurableSpace.{u} X] [MeasurableSpace.{v} Y] E P =>
+  ∃ s,
+    Measurable.{u, v} s ∧
+      (∀ (x : X) (n : ℕ), Membership.mem.{max v u, max u v} P (Prod.mk.{u, v} x (s x n))) ∧
+        ∀ (x x' : X), E x x' → Eq.{v + 1} (Set.range.{v, 1} (s x)) (Set.range.{v, 1} (s x'))
+def InvariantsUniversality.MeasureCategory.ChoiceM.{u, v} : {X : Type u} →
+  [MeasurableSpace.{u} X] → Setoid.{u + 1} X → Prop :=
+fun {X} [MeasurableSpace.{u} X] E =>
+  ∀ (Y : Type v) [inst_1 : MeasurableSpace.{v} Y] [StandardBorelSpace.{v} Y] (μ : MeasureTheory.Measure.{v} Y)
+    [MeasureTheory.IsProbabilityMeasure.{v} μ] (P : Set.{max v u} (Prod.{u, v} X Y)),
+    MeasurableSet.{max u v} P →
+      InvariantsUniversality.MeasureCategory.Invariant.{u, v} E P →
+        (∀ (x : X), LT.lt.{0} 0 (μ (InvariantsUniversality.BorelCategory.Section.{u, v} P x))) →
+          InvariantsUniversality.MeasureCategory.CountableChoice.{u, v} E P
+def InvariantsUniversality.MeasureCategory.ChoiceC.{u, v} : {X : Type u} →
+  [MeasurableSpace.{u} X] → Setoid.{u + 1} X → Prop :=
+fun {X} [MeasurableSpace.{u} X] E =>
+  ∀ (Y : Type v) [inst_1 : TopologicalSpace.{v} Y] [PolishSpace.{v} Y] [inst_3 : MeasurableSpace.{v} Y]
+    [BorelSpace.{v} Y] (P : Set.{max v u} (Prod.{u, v} X Y)),
+    MeasurableSet.{max u v} P →
+      InvariantsUniversality.MeasureCategory.Invariant.{u, v} E P →
+        (∀ (x : X), ¬IsMeagre.{v} (InvariantsUniversality.BorelCategory.Section.{u, v} P x)) →
+          InvariantsUniversality.MeasureCategory.CountableChoice.{u, v} E P
+def InvariantsUniversality.MeasureCategory.OrdinaryM.{u, v} : (X : Type u) → [MeasurableSpace.{u} X] → Prop :=
+fun X [MeasurableSpace.{u} X] =>
+  ∀ (Y : Type v) [inst_1 : MeasurableSpace.{v} Y] [StandardBorelSpace.{v} Y] (μ : MeasureTheory.Measure.{v} Y)
+    [MeasureTheory.IsProbabilityMeasure.{v} μ] (P : Set.{max v u} (Prod.{u, v} X Y)),
+    MeasurableSet.{max u v} P →
+      (∀ (x : X), LT.lt.{0} 0 (μ (InvariantsUniversality.BorelCategory.Section.{u, v} P x))) →
+        ∃ s, Measurable.{u, v} s ∧ ∀ (x : X), Membership.mem.{max v u, max u v} P (Prod.mk.{u, v} x (s x))
+def InvariantsUniversality.MeasureCategory.OrdinaryC.{u, v} : (X : Type u) → [MeasurableSpace.{u} X] → Prop :=
+fun X [MeasurableSpace.{u} X] =>
+  ∀ (Y : Type v) [inst_1 : TopologicalSpace.{v} Y] [PolishSpace.{v} Y] [inst_3 : MeasurableSpace.{v} Y]
+    [BorelSpace.{v} Y] (P : Set.{max v u} (Prod.{u, v} X Y)),
+    MeasurableSet.{max u v} P →
+      (∀ (x : X), ¬IsMeagre.{v} (InvariantsUniversality.BorelCategory.Section.{u, v} P x)) →
+        ∃ s, Measurable.{u, v} s ∧ ∀ (x : X), Membership.mem.{max v u, max u v} P (Prod.mk.{u, v} x (s x))
+def InvariantsUniversality.MeasureCategory.spread.{u, v, w} : {X : Type u} →
+  {Y : Type v} →
+    {Z : Type w} → Setoid.{w + 1} Z → (X → Z) → Set.{max v u} (Prod.{u, v} X Y) → Set.{max v w} (Prod.{w, v} Z Y) :=
+fun {X} {Y} {Z} R f P =>
+  Set.ofPred.{max v w} fun p => ∃ x, R (f x) p.1 ∧ Membership.mem.{max v u, max u v} P (Prod.mk.{u, v} x p.2)
+@InvariantsUniversality.MeasureCategory.spread_analytic.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : MeasurableSpace.{u_1} X] [StandardBorelSpace.{u_1} X]
+  [inst_2 : MeasurableSpace.{u_3} Z] [StandardBorelSpace.{u_3} Z] {E : Setoid.{u_1 + 1} X} {R : Setoid.{u_3 + 1} Z}
+  {f : X → Z} [inst_4 : MeasurableSpace.{u_2} Y] [StandardBorelSpace.{u_2} Y] [inst_6 : TopologicalSpace.{u_3} Z]
+  [PolishSpace.{u_3} Z] [BorelSpace.{u_3} Z] [inst_9 : TopologicalSpace.{u_2} Y] [PolishSpace.{u_2} Y]
+  [BorelSpace.{u_2} Y],
+  InvariantsUniversality.MeasureCategory.Reduction.{u_1, u_3} E R f →
+    ∀ {P : Set.{max u_2 u_1} (Prod.{u_1, u_2} X Y)},
+      MeasurableSet.{max u_1 u_2} P →
+        MeasureTheory.AnalyticSet.{max u_3 u_2} (InvariantsUniversality.MeasureCategory.spread.{u_1, u_2, u_3} R f P)
+'InvariantsUniversality.MeasureCategory.spread_analytic' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@InvariantsUniversality.MeasureCategory.extend_on_hits.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : MeasurableSpace.{u_1} X] [StandardBorelSpace.{u_1} X]
+  [inst_2 : MeasurableSpace.{u_3} Z] [StandardBorelSpace.{u_3} Z] {E : Setoid.{u_1 + 1} X} {R : Setoid.{u_3 + 1} Z}
+  {f : X → Z} [inst_4 : MeasurableSpace.{u_2} Y] [StandardBorelSpace.{u_2} Y],
+  InvariantsUniversality.MeasureCategory.Reduction.{u_1, u_3} E R f →
+    ∀ {P : Set.{max u_2 u_1} (Prod.{u_1, u_2} X Y)},
+      MeasurableSet.{max u_1 u_2} P →
+        InvariantsUniversality.MeasureCategory.Invariant.{u_1, u_2} E P →
+          ∃ B,
+            MeasurableSet.{max u_2 u_3} B ∧
+              InvariantsUniversality.MeasureCategory.Invariant.{u_3, u_2} R B ∧
+                ∀ (x : X) (z : Z),
+                  R (f x) z →
+                    Eq.{u_2 + 1} (InvariantsUniversality.BorelCategory.Section.{u_3, u_2} B z)
+                      (InvariantsUniversality.BorelCategory.Section.{u_1, u_2} P x)
+'InvariantsUniversality.MeasureCategory.extend_on_hits' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@InvariantsUniversality.MeasureCategory.transfer_test.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : MeasurableSpace.{u_1} X] [StandardBorelSpace.{u_1} X]
+  [inst_2 : MeasurableSpace.{u_3} Z] [StandardBorelSpace.{u_3} Z] {E : Setoid.{u_1 + 1} X} {R : Setoid.{u_3 + 1} Z}
+  {f : X → Z} [inst_4 : MeasurableSpace.{u_2} Y] [StandardBorelSpace.{u_2} Y],
+  InvariantsUniversality.MeasureCategory.Reduction.{u_1, u_3} E R f →
+    ∀ {P : Set.{max u_2 u_1} (Prod.{u_1, u_2} X Y)},
+      MeasurableSet.{max u_1 u_2} P →
+        InvariantsUniversality.MeasureCategory.Invariant.{u_1, u_2} E P →
+          ∀ (Good : Set.{u_2} Y → Prop),
+            Good Set.univ.{u_2} →
+              (∀ (B : Set.{max u_2 u_3} (Prod.{u_3, u_2} Z Y)),
+                  MeasurableSet.{max u_2 u_3} B →
+                    MeasurableSet.{u_3}
+                      (Set.ofPred.{u_3} fun z => Good (InvariantsUniversality.BorelCategory.Section.{u_3, u_2} B z))) →
+                (∀ (x : X), Good (InvariantsUniversality.BorelCategory.Section.{u_1, u_2} P x)) →
+                  (∀ (Q : Set.{max u_2 u_3} (Prod.{u_3, u_2} Z Y)),
+                      MeasurableSet.{max u_2 u_3} Q →
+                        InvariantsUniversality.MeasureCategory.Invariant.{u_3, u_2} R Q →
+                          (∀ (z : Z), Good (InvariantsUniversality.BorelCategory.Section.{u_3, u_2} Q z)) →
+                            InvariantsUniversality.MeasureCategory.CountableChoice.{u_3, u_2} R Q) →
+                    InvariantsUniversality.MeasureCategory.CountableChoice.{u_1, u_2} E P
+'InvariantsUniversality.MeasureCategory.transfer_test' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@InvariantsUniversality.MeasureCategory.M_down.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Z : Type u_3} [inst : MeasurableSpace.{u_1} X] [StandardBorelSpace.{u_1} X]
+  [inst_2 : MeasurableSpace.{u_3} Z] [StandardBorelSpace.{u_3} Z] {E : Setoid.{u_1 + 1} X} {R : Setoid.{u_3 + 1} Z}
+  {f : X → Z},
+  InvariantsUniversality.MeasureCategory.Reduction.{u_1, u_3} E R f →
+    InvariantsUniversality.MeasureCategory.ChoiceM.{u_3, u_2} R →
+      InvariantsUniversality.MeasureCategory.ChoiceM.{u_1, u_2} E
+'InvariantsUniversality.MeasureCategory.M_down' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@InvariantsUniversality.MeasureCategory.C_down.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Z : Type u_3} [inst : MeasurableSpace.{u_1} X] [StandardBorelSpace.{u_1} X]
+  [inst_2 : MeasurableSpace.{u_3} Z] [StandardBorelSpace.{u_3} Z] {E : Setoid.{u_1 + 1} X} {R : Setoid.{u_3 + 1} Z}
+  {f : X → Z},
+  InvariantsUniversality.MeasureCategory.Reduction.{u_1, u_3} E R f →
+    InvariantsUniversality.MeasureCategory.ChoiceC.{u_3, u_2} R →
+      InvariantsUniversality.MeasureCategory.ChoiceC.{u_1, u_2} E
+'InvariantsUniversality.MeasureCategory.C_down' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@InvariantsUniversality.MeasureCategory.class_image.{u_1,
+    u_2} : ∀ {Y : Type u_1} {Z : Type u_2} [inst : MeasurableSpace.{u_2} Z] [StandardBorelSpace.{u_2} Z]
+  {R : Setoid.{u_2 + 1} Z} [inst_2 : MeasurableSpace.{u_1} Y],
+  MeasurableSet.{u_2} (InvariantsUniversality.HKLColoring.graphOf.{u_2} R) →
+    (∀ (z : Z), Set.Countable.{u_2} (Set.ofPred.{u_2} fun w => R z w)) →
+      ∀ {P : Set.{max u_1 u_2} (Prod.{u_2, u_1} Z Y)},
+        InvariantsUniversality.MeasureCategory.Invariant.{u_2, u_1} R P →
+          (∃ s,
+              Measurable.{u_2, u_1} s ∧
+                ∀ (z : Z), Membership.mem.{max u_1 u_2, max u_1 u_2} P (Prod.mk.{u_2, u_1} z (s z))) →
+            InvariantsUniversality.MeasureCategory.CountableChoice.{u_2, u_1} R P
+'InvariantsUniversality.MeasureCategory.class_image' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@InvariantsUniversality.MeasureCategory.EC_M.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Z : Type u_3} [inst : MeasurableSpace.{u_1} X] [StandardBorelSpace.{u_1} X]
+  [inst_2 : MeasurableSpace.{u_3} Z] [StandardBorelSpace.{u_3} Z] {E : Setoid.{u_1 + 1} X} {R : Setoid.{u_3 + 1} Z}
+  {f : X → Z},
+  InvariantsUniversality.MeasureCategory.Reduction.{u_1, u_3} E R f →
+    (∀ (z : Z), Set.Countable.{u_3} (Set.ofPred.{u_3} fun w => R z w)) →
+      InvariantsUniversality.MeasureCategory.OrdinaryM.{u_3, u_2} Z →
+        InvariantsUniversality.MeasureCategory.ChoiceM.{u_1, u_2} E
+'InvariantsUniversality.MeasureCategory.EC_M' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@InvariantsUniversality.MeasureCategory.EC_C.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {Z : Type u_3} [inst : MeasurableSpace.{u_1} X] [StandardBorelSpace.{u_1} X]
+  [inst_2 : MeasurableSpace.{u_3} Z] [StandardBorelSpace.{u_3} Z] {E : Setoid.{u_1 + 1} X} {R : Setoid.{u_3 + 1} Z}
+  {f : X → Z},
+  InvariantsUniversality.MeasureCategory.Reduction.{u_1, u_3} E R f →
+    (∀ (z : Z), Set.Countable.{u_3} (Set.ofPred.{u_3} fun w => R z w)) →
+      InvariantsUniversality.MeasureCategory.OrdinaryC.{u_3, u_2} Z →
+        InvariantsUniversality.MeasureCategory.ChoiceC.{u_1, u_2} E
+'InvariantsUniversality.MeasureCategory.EC_C' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+exit 0

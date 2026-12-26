@@ -1,0 +1,423 @@
+def IU842.Printed.{u} : Prop :=
+let L := FirstOrder.Language.mk.{0, 0} (fun x => Empty) fun n => PLift.{0} (Eq.{1} n 2);
+∀ (V : Type u) [S : FirstOrder.Language.Structure.{0, 0, u} L V] (z w : V),
+  have e := fun x y =>
+    FirstOrder.Language.Structure.RelMap.{0, 0, u} (PLift.up.{0} IU842.Printed._proof_1)
+      (Matrix.vecCons.{u} x (Matrix.vecCons.{u} y Matrix.vecEmpty.{u}));
+  have sub := fun a b => ∀ (x : V), e x a → e x b;
+  have up := fun a b c => ∀ (x : V), e x c ↔ Eq.{u + 1} x a ∨ Eq.{u + 1} x b;
+  have succ := fun a b => ∀ (x : V), e x b ↔ e x a ∨ Eq.{u + 1} x a;
+  have ind := fun a => e z a ∧ ∀ (x : V), e x a → ∃ y, e y a ∧ succ x y;
+  have ZF :=
+    (∀ (x : V), ¬e x z) ∧
+      ind w ∧
+        (∀ (a : V), ind a → sub w a) ∧
+          (∀ (a b : V), sub a b → sub b a → Eq.{u + 1} a b) ∧
+            (∀ (a b : V), ∃ c, up a b c) ∧
+              (∀ (a : V), ∃ b, ∀ (x : V), e x b ↔ ∃ y, e y a ∧ e x y) ∧
+                (∀ (a : V), ∃ b, ∀ (x : V), e x b ↔ sub x a) ∧
+                  (∀ (a : V), Ne.{u + 1} a z → ∃ x, e x a ∧ ∀ (y : V), e y x → ¬e y a) ∧
+                    ∀ (n : ℕ) (φ : FirstOrder.Language.Formula.{0, 0, 0} L (Fin (HAdd.hAdd.{0, 0, 0} n 2)))
+                      (p : Fin n → V) (a : V),
+                      have r := fun x y =>
+                        FirstOrder.Language.Formula.Realize.{0, 0, u, 0} φ (Fin.cons.{u + 1} x (Fin.cons.{u + 1} y p));
+                      (∃ b, ∀ (x : V), e x b ↔ e x a ∧ r x x) ∧
+                        ((∀ (x : V), e x a → ExistsUnique.{u + 1} fun y => r x y) →
+                          ∃ b, ∀ (y : V), e y b ↔ ∃ x, e x a ∧ r x y);
+  have op := fun x y p => ∃ a b, up x x a ∧ up x y b ∧ up a b p;
+  have G := fun g x y => ∃ p, e p g ∧ op x y p;
+  have rel := fun g X Y => ∀ (p : V), e p g → ∃ x y, X x ∧ Y y ∧ op x y p;
+  have fn := fun g X Y => rel g X Y ∧ ∀ (x : V), X x → ExistsUnique.{u + 1} fun y => G g x y;
+  have inj := fun g X Y => fn g X Y ∧ ∀ (x y a : V), G g x a → G g y a → Eq.{u + 1} x y;
+  have N := fun x => e x w;
+  have seq := fun n f => fn f (fun i => e i n) N;
+  have play := seq w;
+  have hist := fun h => ∃ n, N n ∧ seq n h;
+  have AD :=
+    ∀ (A : V),
+      rel A play play →
+        (∃ t,
+            fn t hist N ∧
+              ∀ (x y : V),
+                play x → play y → (∀ (i : V), N i → ∃ h b, seq i h ∧ sub h y ∧ G t h b ∧ G x i b) → G A x y) ∨
+          ∃ t,
+            fn t hist N ∧
+              ∀ (x y : V),
+                play x →
+                  play y → (∀ (i : V), N i → ∃ j h b, succ i j ∧ seq j h ∧ sub h x ∧ G t h b ∧ G y i b) → ¬G A x y;
+  have ltSize := fun X Y => ∃ g, inj g X Y ∧ ∃ y, Y y ∧ ¬∃ x, G g x y;
+  have box := fun a b p => ∃ x y, e x a ∧ e y b ∧ op x y p;
+  have rat := fun a b => N a ∧ N b ∧ Ne.{u + 1} b z;
+  have cut := fun r =>
+    (rel r N fun b => N b ∧ Ne.{u + 1} b z) ∧
+      (∃ a b, rat a b ∧ ¬G r a b) ∧ ∀ (a b : V), rat a b → (G r a b ↔ ∃ c d, G r c d ∧ ltSize (box a d) (box c b));
+  have one := fun r => cut r ∧ ∀ (a b : V), rat a b → (G r a b ↔ e a b);
+  have plus := fun x y r =>
+    cut r ∧
+      ∀ (a b : V),
+        rat a b →
+          (G r a b ↔
+            G x a b ∨
+              G y a b ∨
+                ∃ i j m,
+                  G x i m ∧ G y j m ∧ ltSize (box a m) fun p => ∃ t, op z t p ∧ box i b t ∨ op w t p ∧ box j b t);
+  have unionSeq := fun f a => ∀ (x : V), e x a ↔ ∃ i b, N i ∧ G f i b ∧ e x b;
+  have law := fun D m =>
+    fn m D cut ∧
+      G m z z ∧
+        (∀ (a b c x y r : V),
+            G m a x →
+              G m b y → G m c r → (∀ (t : V), e t a → ¬e t b) → (∀ (t : V), e t c ↔ e t a ∨ e t b) → plus x y r) ∧
+          ∀ (f a r : V),
+            fn f N D →
+              unionSeq f a →
+                G m a r →
+                  (∀ (i j b c : V), e i j → G f i b → G f j c → sub b c) →
+                    ∀ (t : V), e t r ↔ ∃ i b s, G f i b ∧ G m b s ∧ e t s;
+  ZF →
+    AD →
+      ∀ (C Y q κ : V),
+        (∀ (x : V), e x C ↔ sub x w) →
+          have tape := fun x => e x C;
+          have allY := fun b => sub b Y;
+          have opens := fun a =>
+            sub a C ∧ ∀ (x : V), e x a → ∃ n, N n ∧ ∀ (y : V), tape y → (∀ (i : V), e i n → (e i x ↔ e i y)) → e y a;
+          have compact := fun k => sub k C ∧ ∃ b, opens b ∧ ∀ (x : V), e x b ↔ tape x ∧ ¬e x k;
+          have sigma := fun a =>
+            (∀ (b : V), e b a → sub b C) ∧
+              (∀ (b : V), opens b → e b a) ∧
+                (∀ (b : V), e b a → ∃ c, e c a ∧ ∀ (x : V), e x c ↔ tape x ∧ ¬e x b) ∧
+                  ∀ (f : V), (fn f N fun b => e b a) → ∃ c, e c a ∧ unionSeq f c;
+          have bor := fun b => sub b C ∧ ∀ (a : V), sigma a → e b a;
+          have prob := fun D a m => law D m ∧ ∃ u, one u ∧ G m a u;
+          have rep := fun m =>
+            law allY m ∧
+              ∃ ρ,
+                law bor ρ ∧
+                  ∀ (a r : V),
+                    G m a r → ∃ b c, G ρ b r ∧ G ρ c r ∧ ∀ (x y : V), G q x y → (e x b → e y a) ∧ (e y a → e x c);
+          have leM := fun m t => ∀ (a r s : V), G m a r → G t a s → sub r s;
+          (fn q tape fun y => e y Y) →
+            (∀ (y : V), e y Y → (∃ x, G q x y) ∧ ∃ g, inj g (fun x => G q x y) N) →
+              prob allY Y κ →
+                (∃ R, rep R ∧ leM R κ ∧ ∀ (m : V), rep m → leM m κ → leM m R) ∧
+                  ∀ (τ : V),
+                    prob allY Y τ →
+                      (∀ (m : V), rep m → leM m τ → G m Y z) →
+                        ∀ (ρ ε : V),
+                          prob bor C ρ →
+                            cut ε →
+                              Ne.{u + 1} ε z →
+                                ∃ k a r s u,
+                                  compact k ∧
+                                    G ρ k r ∧
+                                      plus r ε s ∧
+                                        one u ∧
+                                          sub u s ∧ Ne.{u + 1} u s ∧ (∀ (y : V), e y a ↔ ∃ x, e x k ∧ G q x y) ∧ G τ a z
+theorem IU842.printed_internal_raw_comparisons_8_4_2.{u} : IU842.Printed.{u} :=
+Eq.mpr.{0} (id.{0} (congrArg.{1, 1} (fun _a => _a) IU842.printed_def.{u}))
+  fun M [FirstOrder.Language.Structure.{0, 0, u} IU842.L M] z w h ad C Y q κ cantor fq _count pk =>
+  ⟨IU842.ZF.greatestRepresented.{u} h ad cantor fq pk, IU842.ZF.compactAvoidance.{u} h ad cantor fq⟩
+def IU842.Interpretation.{u} : Prop :=
+∀ (M : Type u) [inst : FirstOrder.Language.Structure.{0, 0, u} IU842.L M] (z w : M) (h : IU842.ZF.{u} z w),
+  IU842.fullAD.{u} z w →
+    ∀ (C Y q κ : M),
+      (∀ (x : M), IU842.e.{u} x C ↔ IU842.sub.{u} x w) →
+        IU842.fn.{u} q (IU842.members.{u} C) (IU842.members.{u} Y) →
+          IU842.ontoCount.{u} w Y q → IU842.probability.{u} z w (IU842.allY.{u} Y) Y κ → IU842.interpreted.{u} h C Y q κ
+theorem IU842.interpreted_raw_comparisons_8_4_2.{u} : IU842.Interpretation.{u} :=
+IU842.printed_iff_interpretation.{u}.mp IU842.printed_internal_raw_comparisons_8_4_2.{u}
+IU842.printed_def.{u} :
+  IU842.Printed =
+    ∀ (M : Type u) [inst : IU842.L.Structure M] (z w : M),
+      IU842.ZF z w →
+        IU842.AD w →
+          ∀ (C Y q κ : M),
+            (∀ (x : M), IU842.e x C ↔ IU842.sub x w) →
+              (IU842.fn q (fun x => IU842.e x C) fun y => IU842.e y Y) →
+                IU842.ontoCount w Y q → IU842.prob z w (IU842.allY Y) Y κ → IU842.comparison z w C Y q κ
+'IU842.printed_def' depends on axioms: [propext, Quot.sound]
+IU842.printed_iff_interpretation.{u} : IU842.Printed ↔ IU842.Interpretation
+'IU842.printed_iff_interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.choiceReal.{u} {V : Type u} [S : IU842.L.Structure V] {z w C : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (T : V)
+  (total : ∀ (i : V), IU842.N w i → ∃ c, IU842.e c C ∧ IU842.G T i c) :
+  ∃ f, (IU842.fn f (IU842.N w) fun c => IU842.e c C) ∧ ∀ (i c : V), IU842.G f i c → IU842.G T i c
+'IU842.ZF.choiceReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.AD_iff_fullAD.{u} {V : Type u} [S : IU842.L.Structure V] {z w : V} (h : IU842.ZF z w) :
+  IU842.AD w ↔ IU842.fullAD z w
+'IU842.ZF.AD_iff_fullAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.borelSet.{u} {V : Type u} [S : IU842.L.Structure V] {z w : V} (h : IU842.ZF z w) (C : V) :
+  ∃ B, (∀ (a : V), IU842.e a B ↔ IU842.bor w C a) ∧ IU842.sigma w C B ∧ ∀ (T : V), IU842.sigma w C T → IU842.sub B T
+'IU842.ZF.borelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.compact_iff_finiteCover.{u} {V : Type u} [S : IU842.L.Structure V] {z w C K : V} (h : IU842.ZF z w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) : IU842.compact w C K ↔ IU842.compactCover w C K
+'IU842.ZF.compact_iff_finiteCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.law_iff_countablyAdditive.{u} {V : Type u} [S : IU842.L.Structure V] {z w X m : V} {D : V → Prop}
+  (h : IU842.ZF z w) (F : IU842.Field w X D) : IU842.law z w D m ↔ IU842.countablyAdditive z w D m
+'IU842.ZF.law_iff_countablyAdditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.positiveMass_iff.{u} {V : Type u} [S : IU842.L.Structure V] {z w m : V} (h : IU842.ZF z w) {X : V}
+  {D : V → Prop} (F : IU842.Field w X D) (lm : IU842.law z w D m) :
+  (∃ r, IU842.G m X r ∧ IU842.sub z r ∧ r ≠ z) ↔ ¬∀ (a : V), D a → IU842.G m a z
+'IU842.ZF.positiveMass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.rep_iff_pushCompleted.{u} {V : Type u} [S : IU842.L.Structure V] {z w m C Y q : V} (h : IU842.ZF z w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) : IU842.rep z w C Y q m ↔ IU842.pushCompleted z w C Y q m
+'IU842.ZF.rep_iff_pushCompleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.plus_iff_rational.{u} {V : Type u} [S : IU842.L.Structure V] {z w x y r : V} (h : IU842.ZF z w)
+  (cx : IU842.cut z w x) (cy : IU842.cut z w y) :
+  IU842.plus z w x y r ↔ IU842.cut z w r ∧ ∀ (p : IU842.Q h), p.below r ↔ IU842.addQ x y p
+'IU842.ZF.plus_iff_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.cross.{u} {V : Type u} [S : IU842.L.Structure V] {z w a b c d : V} (h : IU842.ZF z w) (na : IU842.N w a)
+  (nb : IU842.N w b) (nc : IU842.N w c) (nd : IU842.N w d) :
+  IU842.ltSize (IU842.box a d) (IU842.box c b) ↔ IU842.ratioLt w a b c d
+'IU842.ZF.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.taggedCross.{u} {V : Type u} [S : IU842.L.Structure V] {z w a b i j m : V} (h : IU842.ZF z w)
+  (na : IU842.N w a) (nb : IU842.N w b) (ni : IU842.N w i) (nj : IU842.N w j) (nm : IU842.N w m) :
+  IU842.ltSize (IU842.box a m) (IU842.joinTag z w (IU842.box i b) (IU842.box j b)) ↔ IU842.sumBound z w a b i j m
+'IU842.ZF.taggedCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.zeroCut.{u} {V : Type u} [S : IU842.L.Structure V] {z w : V} (h : IU842.ZF z w) : IU842.cut z w z
+'IU842.ZF.zeroCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.oneExists.{u} {V : Type u} [S : IU842.L.Structure V] {z w : V} (h : IU842.ZF z w) : ∃ u, IU842.one z w u
+'IU842.ZF.oneExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.plusExists.{u} {V : Type u} [S : IU842.L.Structure V] {z w x y : V} (h : IU842.ZF z w) (cx : IU842.cut z w x)
+  (cy : IU842.cut z w y) : ∃! r, IU842.plus z w x y r
+'IU842.ZF.plusExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.noAbsorption.{u} {V : Type u} [S : IU842.L.Structure V] {z w x y : V} (h : IU842.ZF z w) (cy : IU842.cut z w y)
+  (p : IU842.plus z w x y x) : y = z
+'IU842.ZF.noAbsorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.totalCuts.{u} {V : Type u} [S : IU842.L.Structure V] {z w x y : V} (h : IU842.ZF z w) (cx : IU842.cut z w x)
+  (cy : IU842.cut z w y) : IU842.sub x y ∨ IU842.sub y x
+'IU842.ZF.totalCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.firstCompact.{u} {V : Type u} [S : IU842.L.Structure V] {z w m g p q U B A T C : V} (h : IU842.ZF z w)
+  (rules : IU842.Rules z w C m g U B p q) (win : IU842.firstWins z w U B A T) :
+  ∃ K r, IU842.compact w C K ∧ IU842.sub K A ∧ IU842.G m K r ∧ ∀ u < IU842.Q.ofRat h ⋯, u.below r
+'IU842.ZF.firstCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.secondCompact.{u} {V : Type u} [S : IU842.L.Structure V] {z w m g p q U B A T C : V} (h : IU842.ZF z w)
+  (rules : IU842.Rules z w C m g U B p q) (win : IU842.secondWins z w U B A T) (a : IU842.Q h) (pa : 0 < a)
+  (fit : ∀ (r : V), IU842.G m C r → (IU842.Q.ofRat h ⋯ + a).below r) :
+  ∃ K r, IU842.compact w C K ∧ IU842.disjoint A K ∧ IU842.G m K r ∧ ∀ u < a, u.below r
+'IU842.ZF.secondCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.compactDichotomy.{u} {V : Type u} [S : IU842.L.Structure V] {z w m r C : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (lm : IU842.law z w (IU842.bor w C) m) (A : V)
+  (p q : IU842.Q h) (pp : 0 < p) (pq : 0 < q) (tot : IU842.G m C r) (fit : (p + q).below r) :
+  (∃ K s, IU842.compact w C K ∧ IU842.sub K A ∧ IU842.G m K s ∧ ∀ u < p, u.below s) ∨
+    ∃ K s, IU842.compact w C K ∧ IU842.disjoint A K ∧ IU842.G m K s ∧ ∀ u < q, u.below s
+'IU842.ZF.compactDichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.internalTrace.{u} {V : Type u} [S : IU842.L.Structure V] {z w A m C : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (lm : IU842.law z w (IU842.bor w C) m) (ac : IU842.sub A C) :
+  ∃! r, IU842.completed z m A r
+'IU842.ZF.internalTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.rawBrackets.{u} {V : Type u} [S : IU842.L.Structure V] {z w A m C : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (lm : IU842.law z w (IU842.bor w C) m) (ac : IU842.sub A C) :
+  ∃ r, IU842.brackets m A r
+'IU842.ZF.rawBrackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.choiceCompact.{u} {V : Type u} [S : IU842.L.Structure V] {z w C : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (T : V)
+  (total : ∀ (i : V), IU842.N w i → ∃ k, IU842.compact w C k ∧ IU842.G T i k) :
+  ∃ f, IU842.fn f (IU842.N w) (IU842.compact w C) ∧ ∀ (i k : V), IU842.G f i k → IU842.G T i k
+'IU842.ZF.choiceCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.continuityAbove.{u} {V : Type u} [S : IU842.L.Structure V] {z w y X m r f A : V} {D : V → Prop}
+  (h : IU842.ZF z w) (F : IU842.Field w X D) (lm : IU842.law z w D m) (ff : IU842.fn f (IU842.N w) D)
+  (cap : IU842.capSeq w f A) (shr : IU842.shrinking f) (ar : IU842.G m A r) (cy : IU842.cut z w y)
+  (bd : ∀ (i b v : V), IU842.G f i b → IU842.G m b v → IU842.sub y v) : IU842.sub y r
+'IU842.ZF.continuityAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.cashCancel.{u} {V : Type u} [S : IU842.L.Structure V] {z w a b c x y : V} (h : IU842.ZF z w)
+  (ca : IU842.cut z w a) (cb : IU842.cut z w b) (cc : IU842.cut z w c) (ac : IU842.plus z w a c x)
+  (bc : IU842.plus z w b c y) (xy : IU842.sub x y) : IU842.sub a b
+'IU842.ZF.cashCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.exhaust.{u} {V : Type u} [S : IU842.L.Structure V] {z w m r A C : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (lm : IU842.law z w (IU842.bor w C) m) (br : IU842.brackets m A r) :
+  ∃ f a, IU842.fn f (IU842.N w) (IU842.compact w C) ∧ IU842.unionSeq w f a ∧ IU842.sub a A ∧ IU842.G m a r
+'IU842.ZF.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.rawInnerRegular.{u} {V : Type u} [S : IU842.L.Structure V] {z w m r A C : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (lm : IU842.law z w (IU842.bor w C) m)
+  (br : IU842.brackets m A r) (x : V) (xr : IU842.e x r) :
+  ∃ K s, IU842.compact w C K ∧ IU842.sub K A ∧ IU842.G m K s ∧ IU842.e x s
+'IU842.ZF.rawInnerRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.completedLaw.{u} {V : Type u} [S : IU842.L.Structure V] {z w m C : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (lm : IU842.law z w (IU842.bor w C) m) :
+  ∃ M, IU842.completion z w C m M
+'IU842.ZF.completedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.allRegular.{u} {V : Type u} [S : IU842.L.Structure V] {z w a m r C : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (lm : IU842.law z w (IU842.allY C) m) (ar : IU842.G m a r) (t : V)
+  (tr : IU842.e t r) : ∃ K s, IU842.compact w C K ∧ IU842.sub K a ∧ IU842.G m K s ∧ IU842.e t s
+'IU842.ZF.allRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.rep_iff_lifted.{u} {V : Type u} [S : IU842.L.Structure V] {z w m q C Y : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) :
+  IU842.rep z w C Y q m ↔ IU842.law z w (IU842.allY Y) m ∧ ∃ M, IU842.lifted z w C Y q m M
+'IU842.ZF.rep_iff_lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.mapPart.{u} {V : Type u} [S : IU842.L.Structure V] {z w q C K Y M : V} (h : IU842.ZF z w)
+  (lm : IU842.law z w (IU842.allY C) M) (kc : IU842.sub K C) (fq : IU842.fn q (IU842.members C) (IU842.members Y)) :
+  ∃ m,
+    IU842.law z w (IU842.allY Y) m ∧
+      ∀ (a r : V), IU842.G m a r ↔ IU842.sub a Y ∧ ∃ b, IU842.mapSet q K a b ∧ IU842.G M b r
+'IU842.ZF.mapPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.compactComparison.{u} {V : Type u} [S : IU842.L.Structure V] {z w a m n q C Y M : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (lm : IU842.law z w (IU842.allY Y) m)
+  (ln : IU842.law z w (IU842.allY Y) n) (lift' : IU842.lifted z w C Y q m M) (ay : IU842.sub a Y) (b : IU842.Mass h)
+  (bound : ∀ (K u : V), IU842.compact w C K → IU842.image q K u → h.score Y m n u ≤ b) : h.score Y m n a ≤ b
+'IU842.ZF.compactComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.hahnSequence.{u} {V : Type u} [S : IU842.L.Structure V] {z w f g q C Y : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (fm' : IU842.fn f (IU842.N w) (IU842.rep z w C Y q))
+  (gn : IU842.fn g (IU842.N w) (IU842.law z w (IU842.allY Y))) :
+  ∃ P,
+    IU842.fn P (IU842.N w) (IU842.allY Y) ∧
+      ∀ (i a m n : V), IU842.G P i a → IU842.G f i m → IU842.G g i n → IU842.hahn Y m n a
+'IU842.ZF.hahnSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.Mass.divAdd.{u} {V : Type u} [S : IU842.L.Structure V] {z w : V} {h : IU842.ZF z w} {d : IU842.NN h}
+  (a b : IU842.Mass h) (pos : 0 < d) : (a + b).divN pos = a.divN pos + b.divN pos
+'IU842.Mass.divAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.repPortion.{u} {V : Type u} [S : IU842.L.Structure V] {z w m n q C Y : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (fq : IU842.fn q (IU842.members C) (IU842.members Y))
+  (rm : IU842.rep z w C Y q m) {d : IU842.NN h} (pos : 0 < d) (p : IU842.lawPortion z w Y d.val m n) :
+  IU842.rep z w C Y q n
+'IU842.ZF.repPortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.singularSeparation.{u} {V : Type u} [S : IU842.L.Structure V] {z w m q t C Y : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (rm : IU842.rep z w C Y q m) (unit : IU842.mass h m Y = 1)
+  (lt : IU842.law z w (IU842.allY Y) t) (sing : ∀ (v : V), IU842.rep z w C Y q v → IU842.leM v t → IU842.G v Y z) :
+  ∃ A, IU842.sub A Y ∧ IU842.mass h m A = 1 ∧ IU842.mass h t A = 0
+'IU842.ZF.singularSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.compactAvoidance.{u} {V : Type u} [S : IU842.L.Structure V] {z w q C Y : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (τ : V) (pt : IU842.prob z w (IU842.allY Y) Y τ)
+  (sing : ∀ (m : V), IU842.rep z w C Y q m → IU842.leM m τ → IU842.G m Y z) (ρ ε : V)
+  (pr : IU842.prob z w (IU842.bor w C) C ρ) (ce : IU842.cut z w ε) (ne : ε ≠ z) :
+  ∃ k a r s u,
+    IU842.compact w C k ∧
+      IU842.G ρ k r ∧
+        IU842.plus z w r ε s ∧
+          IU842.one z w u ∧
+            IU842.sub u s ∧ u ≠ s ∧ (∀ (y : V), IU842.e y a ↔ ∃ x, IU842.e x k ∧ IU842.G q x y) ∧ IU842.G τ a z
+'IU842.ZF.compactAvoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.brackets_iff_completed.{u} {V : Type u} [S : IU842.L.Structure V] {z w m r X A : V} {D : V → Prop}
+  (h : IU842.ZF z w) (F : IU842.Field w X D) (lm : IU842.law z w D m) (inc : IU842.sub A X) :
+  IU842.brackets m A r ↔ IU842.completed z m A r
+'IU842.ZF.brackets_iff_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.supLaws.{u} {V : Type u} [S : IU842.L.Structure V] {z w B X : V} (h : IU842.ZF z w)
+  (lb : ∀ (m : V), IU842.e m B → IU842.law z w (IU842.allY X) m) (bd : IU842.Mass h)
+  (ub : ∀ (m : V), IU842.e m B → IU842.mass h m X ≤ bd) (ne : ∃ m, IU842.e m B)
+  (dir : ∀ (m n : V), IU842.e m B → IU842.e n B → ∃ p, IU842.e p B ∧ IU842.leM m p ∧ IU842.leM n p) :
+  ∃ m, IU842.lawSup z w X B m
+'IU842.ZF.supLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.increaseExists.{u} {V : Type u} [S : IU842.L.Structure V] {z w q C Y L M κ : V} (h : IU842.ZF z w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (pk : IU842.law z w (IU842.allY Y) κ)
+  (ok : IU842.fits z w C q κ L) (lM : IU842.law z w (IU842.allY C) M) :
+  ∃! R, IU842.fits z w C q κ R ∧ IU842.increase z w C Y q κ L M R
+'IU842.ZF.increaseExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.iteration.{u} {V : Type u} [S : IU842.L.Structure V] {z w a T F : V} (h : IU842.ZF z w) (base : IU842.e a F)
+  (total : ∀ (i m : V), IU842.N w i → IU842.e m F → ∃! n, IU842.advance T i m n)
+  (rng : ∀ (i m n : V), IU842.advance T i m n → IU842.e n F) :
+  ∃ g,
+    IU842.fn g (IU842.N w) (IU842.members F) ∧
+      IU842.G g z a ∧ ∀ (i j m n : V), IU842.succ i j → IU842.G g i m → IU842.G g j n → IU842.advance T i m n
+'IU842.ZF.iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.schedule.{u} {V : Type u} [S : IU842.L.Structure V] {z w f C : V} (h : IU842.ZF z w)
+  (ff : IU842.fn f (IU842.N w) (IU842.law z w (IU842.allY C))) :
+  ∃ g,
+    IU842.fn g (IU842.N w) (IU842.law z w (IU842.allY C)) ∧
+      ∀ (i M : V),
+        IU842.G f i M →
+          ∀ (d : IU842.NN h) (t : V),
+            IU842.N w t → ∃ s m, IU842.sub t s ∧ IU842.G g s m ∧ IU842.lawPortion z w C d.next.val M m
+'IU842.ZF.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.increasesMono.{u} {V : Type u} [S : IU842.L.Structure V] {z w i j m n f g q C Y κ : V} (h : IU842.ZF z w)
+  (fg : IU842.fn g (IU842.N w) (IU842.law z w (IU842.allY C))) (ff : IU842.fn f (IU842.N w) (IU842.fits z w C q κ))
+  (steps :
+    ∀ (i j m n M : V),
+      IU842.succ i j → IU842.G f i m → IU842.G f j n → IU842.G g i M → IU842.increase z w C Y q κ m M n)
+  (im : IU842.G f i m) (jn : IU842.G f j n) (ij : IU842.sub i j) : IU842.leM m n
+'IU842.ZF.increasesMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.saturate.{u} {V : Type u} [S : IU842.L.Structure V] {z w f q C Y κ : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (fq : IU842.fn q (IU842.members C) (IU842.members Y))
+  (pk : IU842.law z w (IU842.allY Y) κ) (family : IU842.fn f (IU842.N w) (IU842.law z w (IU842.allY C))) :
+  ∃ R,
+    IU842.fits z w C q κ R ∧
+      ∀ (i M : V),
+        IU842.G f i M →
+          ∀ (d : IU842.NN h) (D : V),
+            IU842.lawPortion z w C d.next.val M D →
+              ∀ (a A : V),
+                IU842.sub a Y →
+                  IU842.inverseImage q a A →
+                    (∀ (b B : V),
+                        IU842.sub b a →
+                          IU842.inverseImage q b B → IU842.mass h R B + IU842.mass h D B ≤ IU842.mass h κ b) →
+                      IU842.mass h M A = 0
+'IU842.ZF.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.dominateScheduled.{u} {V : Type u} [S : IU842.L.Structure V] {z w f q C Y κ : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (pk : IU842.prob z w (IU842.allY Y) Y κ)
+  (family : IU842.fn f (IU842.N w) (IU842.fits z w C q κ)) :
+  ∃ R,
+    IU842.fits z w C q κ R ∧
+      ∀ (a A : V),
+        IU842.sub a Y → IU842.inverseImage q a A → ∀ (i M : V), IU842.G f i M → IU842.mass h M A ≤ IU842.mass h R A
+'IU842.ZF.dominateScheduled' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.cylDetermine.{u} {V : Type u} [S : IU842.L.Structure V] {z w m n C : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (lm : IU842.law z w (IU842.allY C) m)
+  (ln : IU842.law z w (IU842.allY C) n) (eq : IU842.sameCyl w C m n) : m = n
+'IU842.ZF.cylDetermine' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.lawCoded.{u} {V : Type u} [S : IU842.L.Structure V] {z w C : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) : IU842.coded C (IU842.law z w (IU842.allY C))
+'IU842.ZF.lawCoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.approach.{u} {V : Type u} [S : IU842.L.Structure V] {z w q C Y κ : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (fq : IU842.fn q (IU842.members C) (IU842.members Y))
+  (pk : IU842.prob z w (IU842.allY Y) Y κ) :
+  ∃ f,
+    IU842.fn f (IU842.N w) (IU842.fits z w C q κ) ∧
+      ∀ (M : V),
+        IU842.fits z w C q κ M →
+          ∀ (i : IU842.NN h) (m : V), IU842.G f i.val m → IU842.mass h M C ≤ IU842.mass h m C + i.fee
+'IU842.ZF.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.largestMass.{u} {V : Type u} [S : IU842.L.Structure V] {z w q C Y κ : V} (h : IU842.ZF z w) (ad : IU842.AD w)
+  (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w) (fq : IU842.fn q (IU842.members C) (IU842.members Y))
+  (pk : IU842.prob z w (IU842.allY Y) Y κ) :
+  ∃ r,
+    IU842.rep z w C Y q r ∧
+      IU842.leM r κ ∧ ∀ (m : V), IU842.rep z w C Y q m → IU842.leM m κ → IU842.mass h m Y ≤ IU842.mass h r Y
+'IU842.ZF.largestMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.representedMaximum.{u} {V : Type u} [S : IU842.L.Structure V] {z w m n q C Y : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (rm : IU842.rep z w C Y q m) (rn : IU842.rep z w C Y q n) :
+  ∃ R,
+    IU842.rep z w C Y q R ∧
+      IU842.leM m R ∧
+        IU842.leM n R ∧ ∀ (κ : V), IU842.law z w (IU842.allY Y) κ → IU842.leM m κ → IU842.leM n κ → IU842.leM R κ
+'IU842.ZF.representedMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.greatestRepresented.{u} {V : Type u} [S : IU842.L.Structure V] {z w q C Y κ : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (pk : IU842.prob z w (IU842.allY Y) Y κ) :
+  ∃ R, IU842.rep z w C Y q R ∧ IU842.leM R κ ∧ ∀ (m : V), IU842.rep z w C Y q m → IU842.leM m κ → IU842.leM m R
+'IU842.ZF.greatestRepresented' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.printed_internal_raw_comparisons_8_4_2.{u} : IU842.Printed
+'IU842.printed_internal_raw_comparisons_8_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.interpreted_raw_comparisons_8_4_2.{u} : IU842.Interpretation
+'IU842.interpreted_raw_comparisons_8_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.simpleDensity.{u} {V : Type u} [S : IU842.L.Structure V] {z w q C Y L M R κ : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (ok : IU842.fits z w C q κ L)
+  (lM : IU842.law z w (IU842.allY C) M) (inc : IU842.increase z w C Y q κ L M R) :
+  ∃ a A,
+    IU842.sub a Y ∧
+      IU842.inverseImage q a A ∧
+        ∀ (b : V), IU842.sub b C → IU842.mass h R b = IU842.mass h L b + IU842.mass h M (h.meetSet b A)
+'IU842.ZF.simpleDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU842.ZF.maximalDensity.{u} {V : Type u} [S : IU842.L.Structure V] {z w q C Y L M R κ : V} (h : IU842.ZF z w)
+  (ad : IU842.AD w) (cantor : ∀ (x : V), IU842.e x C ↔ IU842.sub x w)
+  (fq : IU842.fn q (IU842.members C) (IU842.members Y)) (pk : IU842.law z w (IU842.allY Y) κ)
+  (ok : IU842.fits z w C q κ L) (lM : IU842.law z w (IU842.allY C) M) (inc : IU842.increase z w C Y q κ L M R) :
+  ∃ p P,
+    IU842.sub p Y ∧
+      IU842.inverseImage q p P ∧
+        (∀ (b : V), IU842.sub b C → IU842.mass h R b = IU842.mass h L b + IU842.mass h M (h.meetSet b P)) ∧
+          ∀ (a A : V),
+            IU842.sub a Y →
+              IU842.inverseImage q a A →
+                (∀ (b B : V),
+                    IU842.sub b a → IU842.inverseImage q b B → IU842.mass h L B + IU842.mass h M B ≤ IU842.mass h κ b) →
+                  IU842.mass h M A ≤ IU842.mass h M P
+'IU842.ZF.maximalDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
