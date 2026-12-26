@@ -1,0 +1,115 @@
+'FD.select_blocks_8102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FD.finite_ac_8102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FD.raw_box_8102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FD.singular_borel_8102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FD.printed_abs_continuous_finite_marginals_8_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure FD.CBE {X : ℕ → Type} (E : (i : ℕ) → Setoid (X i)) [(i : ℕ) → MeasurableSpace (X i)] : Prop
+number of parameters: 3
+fields:
+  FD.CBE.borel : ∀ (i : ℕ), MeasurableSet {p | (E i) p.1 p.2}
+  FD.CBE.ct : ∀ (i : ℕ) (x : X i), {y | (E i) x y}.Countable
+constructor:
+  FD.CBE.mk {X : ℕ → Type} {E : (i : ℕ) → Setoid (X i)} [(i : ℕ) → MeasurableSpace (X i)]
+    (borel : ∀ (i : ℕ), MeasurableSet {p | (E i) p.1 p.2}) (ct : ∀ (i : ℕ) (x : X i), {y | (E i) x y}.Countable) :
+    FD.CBE E
+def FD.MeasureTail : {X : ℕ → Type} →
+  [inst : (i : ℕ) → MeasurableSpace (X i)] →
+    ((i : ℕ) → Setoid (X i)) → ((i : ℕ) → MeasureTheory.Measure (X i)) → ℕ → Prop :=
+fun {X} [(i : ℕ) → MeasurableSpace (X i)] E μ h =>
+  ∀ i ≥ h, ∀ (A : Set (X i)), MeasurableSet A → (∀ (x y : X i), (E i) x y → x ∈ A → y ∈ A) → (μ i) A = 0 ∨ (μ i) Aᶜ = 0
+def FD.qBorel : {X : ℕ → Type} →
+  (E : (i : ℕ) → Setoid (X i)) → [(i : ℕ) → MeasurableSpace (X i)] → (A : Set ℕ) → MeasurableSpace (FD.Q E A) :=
+fun {X} E [(i : ℕ) → MeasurableSpace (X i)] A => MeasurableSpace.map (FD.q E) inferInstance
+@[instance_reducible] def FD.qComplete : {X : ℕ → Type} →
+  (E : (i : ℕ) → Setoid (X i)) →
+    [inst : (i : ℕ) → MeasurableSpace (X i)] →
+      ((i : ℕ) → MeasureTheory.Measure (X i)) → MeasurableSpace (FD.Q E Set.univ) :=
+fun {X} E [(i : ℕ) → MeasurableSpace (X i)] μ =>
+  MeasurableSpace.map (FD.q E) MeasureTheory.NullMeasurableSpace.instMeasurableSpace
+def FD.qLaw : {X : ℕ → Type} →
+  (E : (i : ℕ) → Setoid (X i)) →
+    [inst : (i : ℕ) → MeasurableSpace (X i)] →
+      ((i : ℕ) → MeasureTheory.Measure (X i)) → (A : Set ℕ) → MeasureTheory.Measure (FD.Q E A) :=
+fun {X} E [(i : ℕ) → MeasurableSpace (X i)] μ A => MeasureTheory.Measure.map (FD.q E) (FD.law μ A)
+def FD.qCompleteLaw : {X : ℕ → Type} →
+  (E : (i : ℕ) → Setoid (X i)) →
+    [inst : (i : ℕ) → MeasurableSpace (X i)] →
+      (μ : (i : ℕ) → MeasureTheory.Measure (X i)) → MeasureTheory.Measure (FD.Q E Set.univ) :=
+fun {X} E [(i : ℕ) → MeasurableSpace (X i)] μ => MeasureTheory.Measure.map (FD.q E) (FD.law μ Set.univ).completion
+def FD.HeadFormula : {Y : Type} →
+  {K : ℕ → Type} →
+    [inst : MeasurableSpace Y] →
+      [(n : ℕ) → MeasurableSpace (K n)] → ((n : ℕ) → Y → K n) → ℕ → MeasureTheory.Measure Y → Prop :=
+fun {Y} {K} [MeasurableSpace Y] [(n : ℕ) → MeasurableSpace (K n)] π h ρ =>
+  ∀ (ν : MeasureTheory.Measure Y),
+    MeasureTheory.IsFiniteMeasure ν →
+      ((∀ (n : ℕ), (MeasureTheory.Measure.map (π n) ν).AbsolutelyContinuous (MeasureTheory.Measure.map (π n) ρ)) ↔
+          ν.AbsolutelyContinuous ρ) ∧
+        ((∀ (n : ℕ), (MeasureTheory.Measure.map (π n) ν).AbsolutelyContinuous (MeasureTheory.Measure.map (π n) ρ)) ↔
+            ∃ g,
+              Measurable g ∧
+                ν = ρ.withDensity (g ∘ π h) ∧ ∫⁻ (x : K h), g x ∂MeasureTheory.Measure.map (π h) ρ = ν Set.univ) ∧
+          ((∀ (n : ℕ), (MeasureTheory.Measure.map (π n) ν).AbsolutelyContinuous (MeasureTheory.Measure.map (π n) ρ)) →
+              ν =
+                ρ.withDensity ((MeasureTheory.Measure.map (π h) ν).rnDeriv (MeasureTheory.Measure.map (π h) ρ) ∘ π h)) ∧
+            ∀ (g : K h → ENNReal),
+              Measurable g →
+                ν = ρ.withDensity (g ∘ π h) →
+                  (MeasureTheory.Measure.map (π h) ν).rnDeriv
+                      (MeasureTheory.Measure.map (π h) ρ) =ᵐ[MeasureTheory.Measure.map (π h) ρ]
+                    g
+def FD.BothHeadFormula : {X : ℕ → Type} →
+  ((i : ℕ) → Setoid (X i)) →
+    [inst : (i : ℕ) → MeasurableSpace (X i)] → ((i : ℕ) → MeasureTheory.Measure (X i)) → ℕ → Prop :=
+fun {X} E [(i : ℕ) → MeasurableSpace (X i)] μ h =>
+  FD.HeadFormula (FD.proj E) h (FD.qLaw E μ Set.univ) ∧ FD.HeadFormula (FD.proj E) h (FD.qCompleteLaw E μ)
+FD.positive_density {X : ℕ → Type} [(i : ℕ) → TopologicalSpace (X i)] [(i : ℕ) → MeasurableSpace (X i)]
+  [∀ (i : ℕ), PolishSpace (X i)] [∀ (i : ℕ), BorelSpace (X i)] {E : (i : ℕ) → Setoid (X i)} {h : ℕ}
+  {μ : (i : ℕ) → MeasureTheory.Measure (X i)} [∀ (i : ℕ), MeasureTheory.IsProbabilityMeasure (μ i)] (b : FD.CBE E)
+  (er : FD.MeasureTail E μ h) : FD.BothHeadFormula E μ h
+FD.singular_borel_8102 {X : ℕ → Type} [(i : ℕ) → MeasurableSpace (X i)] {E : (i : ℕ) → Setoid (X i)}
+  {μ : (i : ℕ) → MeasureTheory.Measure (X i)} [∀ (i : ℕ), MeasureTheory.IsProbabilityMeasure (μ i)]
+  (h : ¬∃ k, FD.MeasureTail E μ k) :
+  ∃ ν,
+    MeasureTheory.IsProbabilityMeasure ν ∧
+      (∀ (n : ℕ),
+          (MeasureTheory.Measure.map (FD.proj E n) ν).AbsolutelyContinuous
+            (MeasureTheory.Measure.map (FD.proj E n) (FD.qLaw E μ Set.univ))) ∧
+        ν.MutuallySingular (FD.qLaw E μ Set.univ) ∧ ¬ν.AbsolutelyContinuous (FD.qLaw E μ Set.univ)
+theorem FD.printed_abs_continuous_finite_marginals_8_10_2 : ∀ {X : ℕ → Type} [inst : (i : ℕ) → MeasurableSpace (X i)]
+  {E : (i : ℕ) → Setoid (X i)} [inst_1 : (i : ℕ) → TopologicalSpace (X i)] [∀ (i : ℕ), PolishSpace (X i)]
+  [∀ (i : ℕ), BorelSpace (X i)],
+  FD.CBE E →
+    ∀ (μ : (i : ℕ) → MeasureTheory.Measure (X i)) [∀ (i : ℕ), MeasureTheory.IsProbabilityMeasure (μ i)],
+      ((∃ h, FD.MeasureTail E μ h) ↔
+          ∀ (ν : MeasureTheory.Measure (FD.Q E Set.univ)),
+            MeasureTheory.IsProbabilityMeasure ν →
+              (∀ (n : ℕ),
+                  (MeasureTheory.Measure.map (FD.proj E n) ν).AbsolutelyContinuous
+                    (MeasureTheory.Measure.map (FD.proj E n) (FD.qLaw E μ Set.univ))) →
+                ν.AbsolutelyContinuous (FD.qLaw E μ Set.univ)) ∧
+        ∀ (h : ℕ), FD.MeasureTail E μ h → FD.BothHeadFormula E μ h :=
+fun {X} [(i : ℕ) → MeasurableSpace (X i)] {E} [(i : ℕ) → TopologicalSpace (X i)] [∀ (i : ℕ), PolishSpace (X i)]
+    [∀ (i : ℕ), BorelSpace (X i)] b μ [∀ (i : ℕ), MeasureTheory.IsProbabilityMeasure (μ i)] =>
+  ⟨{
+      mp := fun a =>
+        Exists.casesOn (motive := fun x =>
+          ∀ (ν : MeasureTheory.Measure (FD.Q E Set.univ)),
+            MeasureTheory.IsProbabilityMeasure ν →
+              (∀ (n : ℕ),
+                  (MeasureTheory.Measure.map (FD.proj E n) ν).AbsolutelyContinuous
+                    (MeasureTheory.Measure.map (FD.proj E n) (FD.qLaw E μ Set.univ))) →
+                ν.AbsolutelyContinuous (FD.qLaw E μ Set.univ))
+          a fun h er ν hν ac => ((FD.positive_density b er).left ν inferInstance).left.mp ac,
+      mpr := fun all =>
+        Classical.byContradiction fun h =>
+          Exists.casesOn (FD.singular_borel_8102 h) fun ν h =>
+            And.casesOn h fun p right =>
+              And.casesOn right fun a right => And.casesOn right fun left bad => bad (all ν p a) },
+    fun x er => FD.positive_density b er⟩
+trust 0
+direct FD.select_blocks_8102 [Mathlib.Tactic.Push.not_forall_eq, Equivalence.symm, Eq.mpr, NonAssocSemiring.toAddCommMonoidWithOne, ENNReal.instAdd, MulOne.toOne, False, DivInvMonoid.toInv, MeasureTheory.Measure, instHDiv, trivial, HMul.hMul, StrictMono, MeasurableSet, FD.MeasureTail, ENNReal.instAddCommMonoid, Monoid.toMulOneClass, congrArg, CommSemiring.toSemiring, Compl.compl, NeZero.charZero_one, Set.univ, False.elim, ENNReal.instCharZero, PartialOrder.toPreorder, Nat.instAtLeastTwoHAddOfNat, Classical.propDecidable, Preorder.toLE, Membership.mem, Exists, ENNReal.one_ne_top._simp_1, OfNat.ofNat_ne_zero._simp_1, ENNReal.le_div_iff_mul_le, GE.ge, Eq.mp, MeasureTheory.IsProbabilityMeasure.measure_univ, id, one_ne_zero._simp_1, Distrib.toAdd, HDiv.hDiv, Eq.le, DivInvMonoid.toMonoid, AddMonoidWithOne.toNatCast, Setoid, Ne, instOfNatNat, add_le_add_right, AddCommMonoidWithOne.toAddMonoidWithOne, ENNReal.instCommSemiring, le_total, MeasureTheory.measure_add_measure_compl, LE.le, instLENat, MeasurableSet.compl, add_comm, Set.instCompl, not_or._simp_2, dite, Or.casesOn, instDistribOfSemiring, Classical.not_imp._simp_2, And.casesOn, Classical.choose_spec, ENNReal.ofNat_ne_top._simp_1, MeasurableSpace, funext, GT.gt, instHAdd, MulOneClass.toMulOne, And, Inv.inv, Exists.casesOn, And.right, Distrib.toMul, And.left, HAdd.hAdd, Nat.instNeZeroSucc, Nat.instPreorder, NonAssocSemiring.toNonUnitalNonAssocSemiring, Nat, And.intro, congr, MeasureTheory.IsProbabilityMeasure, one_div, True, ENNReal.instLE, ENNReal.instLinearOrder, ENNReal, ENNReal.instDivInvMonoid, propext, Exists.intro, DivInvMonoid.toDiv, or_self, of_eq_true, Eq.ndrec, Classical.choose, One.toOfNat1, NonUnitalNonAssocSemiring.toDistrib, instAddNat, ENNReal.instPartialOrder, Zero.toOfNat0, ENNReal.instOne, ENNReal.instInv, ENNReal.instTop, congrFun', Or, AddCommSemigroup.toAddCommMagma, Set.range, ENNReal.instZero, LE.le.trans, instLTNat, ENNReal.instIsOrderedAddMonoid, Top.top, OfNat.ofNat, Eq.symm, AddCommMonoid.toAddCommSemigroup, not_false_eq_true, LinearOrder.toPartialOrder, Semiring.toNonAssocSemiring, Eq, Set.instMembership, DFunLike.coe, mul_two, instOfNatAtLeastTwo, Not, Nat.exists_strictMono_subsequence, ENNReal.instAddCommMonoidWithOne, Setoid.iseqv, rfl, MeasurableSet.univ, Setoid.r, Eq.trans, AddCommMagma.toAdd, IsOrderedAddMonoid.toAddLeftMono, MeasureTheory.Measure.instFunLike, instHMul, Set]
+direct FD.finite_ac_8102 [Eq.mpr, Finset.prod_mul_distrib, MeasureTheory.Measure, ProbabilityTheory.cond_apply, FD.law, HMul.hMul, MeasurableSet, Finset.univ, Monoid.toMulOneClass, congrArg, CommSemiring.toSemiring, Finset, Set.univ, MeasureTheory.IsFiniteMeasure.toSigmaFinite, MeasureTheory.Measure.pi_eq, Membership.mem, MeasureTheory.Measure.AbsolutelyContinuous, Set.Elem, id, MulOne.toMul, MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure, Ne, Finset.prod_congr, ENNReal.instCommSemiring, Set.instInter, ENNReal.prod_inv_distrib, MeasureTheory.Measure.infinitePi, instDistribOfSemiring, Finset.prod, Inter.inter, ProbabilityTheory.cond_isProbabilityMeasure, MeasurableSpace, MulOneClass.toMulOne, Inv.inv, Fintype, SetLike.coe, ProbabilityTheory.cond_absolutelyContinuous, MeasureTheory.instIsZeroOrProbabilityMeasureOfIsProbabilityMeasure, Finset.instSetLike, Distrib.toMul, CommMonoid.toMonoid, ProbabilityTheory.instIsZeroOrProbabilityMeasureCond, MeasurableSpace.pi, Nat, SetCoe.countable, MeasureTheory.IsProbabilityMeasure, CommSemiring.toCommMonoid, ENNReal, FD.Part, Zero.toOfNat0, ENNReal.instInv, ENNReal.instTop, MeasureTheory.Measure.pi, Set.pi, Or.inl, ENNReal.instZero, ProbabilityTheory.cond, Top.top, OfNat.ofNat, Eq.symm, Subtype.val, Eq, Set.instMembership, MeasureTheory.Measure.pi_pi, DFunLike.coe, Set.pi_inter_distrib, instCountableNat, SetLike.instMembership, rfl, MeasurableSet.univ_pi, MeasureTheory.Measure.infinitePi_eq_pi, MeasureTheory.Measure.instFunLike, instHMul, Set]
+direct FD.raw_box_8102 [ENNReal.instCanonicallyOrderedAdd, Eq.mpr, MulOne.toOne, Trans.trans, MeasureTheory.Measure, FD.law, StrictMono, MeasurableSet, Finset.mem_image, ProbabilityTheory.cond_apply_self, Monoid.toMulOneClass, congrArg, CommSemiring.toSemiring, instIsBotZeroClass, Finset, Set.univ, AddMonoid.toAddZeroClass, SummationFilter, MeasureTheory.Measure.infinitePi_pi, PartialOrder.toPreorder, Nat.instAtLeastTwoHAddOfNat, instClosedIciTopology, instArchimedeanNat, Finset.card_range, ENNReal.instIsOrderedMonoid, Filter.atTop_neBot, Preorder.toLE, MeasureTheory.measure_ne_top, instInhabitedNat, Membership.mem, Exists, ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one, Set.Elem, id, Subtype, Nat.instStarOrderedRing, AddMonoidWithOne.toNatCast, MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure, Nat.instStarRing, Ne, instOfNatNat, AddCommMonoidWithOne.toAddMonoidWithOne, tprod_one, ENNReal.instCommSemiring, LE.le, Finset.card_image_of_injective, MeasureTheory.Measure.infinitePi, ge_of_tendsto', NPow.toPow, OrderTopology.to_orderClosedTopology, Finset.prod, Subtype.mk, And.casesOn, ProbabilityTheory.cond_isProbabilityMeasure, Finset.range, Filter.atTop, MeasurableSpace, funext, StrictMono.injective, MulOneClass.toMulOne, And, Inv.inv, Exists.casesOn, SetLike.coe, HPow.hPow, Set.instLE, MeasureTheory.instIsZeroOrProbabilityMeasureOfIsProbabilityMeasure, Finset.instSetLike, CommMonoid.toMonoid, Nat.instNeZeroSucc, Nat.instPreorder, instNonemptyOfInhabited, MeasurableSpace.pi, ENNReal.instOrderTopology, Nat, instTransLE, And.intro, SetCoe.countable, MeasureTheory.IsProbabilityMeasure, Nat.instCommSemiring, True, ENNReal.instLE, CommSemiring.toCommMonoid, ENNReal.instLinearOrder, eq_self, ENNReal, MeasureTheory.measure_mono, Semiring.toMonoid, Iff.mp, Set.mem_univ, Nat.instPartialOrder, Finset.card, StarOrderedRing.toIsOrderedRing, of_eq_true, Eq.ndrec, tprod, FD.Part, One.toOfNat1, ENNReal.instPartialOrder, Nat.instSemiring, Zero.toOfNat0, Eq.refl, ENNReal.instOne, ENNReal.instInv, ENNReal.instTopologicalSpace, congrFun', Set.pi, instDecidableEqNat, instTransEq_1, instHPow, Function.Injective, ENNReal.instZero, AddMonoidWithOne.toAddMonoid, ENNReal.one_half_lt_one, ProbabilityTheory.cond, optParam, OfNat.ofNat, Subtype.val, Eq, Set.instMembership, Subtype.instDecidableEq, DFunLike.coe, Finset.image, IsOrderedMonoid.toMulLeftMono, instCountableNat, instOfNatAtLeastTwo, Monoid.toNPow, SetLike.instMembership, instIsDirectedOrder, ENNReal.instAddCommMonoidWithOne, MeasureTheory.Measure.infinitePi_pi_univ, SummationFilter.unconditional, Eq.trans, Finset.prod_le_pow_card, nonpos_iff_eq_zero, MeasureTheory.Measure.instFunLike, MeasureTheory.Measure.instOuterMeasureClass, Set, Nat.instLinearOrder]
+direct FD.singular_borel_8102 [ENNReal.instCanonicallyOrderedAdd, FD.finite_ac_8102, Eq.mpr, FD.Inv, MeasureTheory.Measure, FD.law, StrictMono, ENNReal.instOrderedSub, MeasurableSet, FD.MeasureTail, ENNReal.instAddCommMonoid, FD.Q, congrArg, MeasureTheory.Measure.map_apply, FD.pull_image, Compl.compl, FD.select_blocks_8102, NeZero.charZero_one, Set.univ, ENNReal.instCharZero, AddMonoid.toAddZeroClass, Nat.instAtLeastTwoHAddOfNat, tsub_self, HSub.hSub, Nat.instLocallyFiniteOrder, FD.qLaw.eq_1, Membership.mem, Exists, FD.qLaw, AddZeroClass.toAddZero, MeasureTheory.Measure.AbsolutelyContinuous, LocallyFiniteOrder.toLocallyFiniteOrderBot, Set.Elem, FD.raw_box_8102, id, AddMonoidWithOne.toNatCast, MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure, Setoid, Ne, instOfNatNat, AddCommMonoidWithOne.toAddMonoidWithOne, LE.le, FD.q_eq, Set.instCompl, And.casesOn, ProbabilityTheory.cond_isProbabilityMeasure, MeasurableSpace, AddZero.toZero, And, instHSub, Inv.inv, Exists.casesOn, FD.borel_marginal, FD.qBorel, MeasureTheory.instIsZeroOrProbabilityMeasureOfIsProbabilityMeasure, Set.preimage, MeasureTheory.Measure.MutuallySingular, Nat.instNeZeroSucc, Nat.instPreorder, MeasurableSpace.pi, FD.qLaw_prob, Nat, MeasureTheory.Measure.map, And.intro, SetCoe.countable, MeasureTheory.IsProbabilityMeasure, True, ENNReal.instLE, eq_self, ENNReal, FD.measurable_q, ENNReal.instSub, Exists.intro, Iff.mp, of_eq_true, FD.Part, One.toOfNat1, ENNReal.instPartialOrder, Zero.toOfNat0, Eq.refl, Set.image, ENNReal.instOne, ENNReal.instInv, congrFun', AddCommMonoid.toAddMonoid, Set.pi, Set.range, ENNReal.instZero, MeasureTheory.prob_compl_eq_one_sub, ProbabilityTheory.cond_univ, ProbabilityTheory.cond, Set.instFintypeIio, Nat.instOrderBot, one_ne_zero, OfNat.ofNat, Eq.symm, Subtype.val, Set.Iio, MeasureTheory.Measure.AbsolutelyContinuous.map, Eq, Set.instMembership, FD.proj, DFunLike.coe, instCountableNat, instOfNatAtLeastTwo, Not, ENNReal.instAddCommMonoidWithOne, FD.q, MeasurableSet.univ_pi, Setoid.r, Eq.trans, MeasureTheory.Measure.MutuallySingular.symm, MeasureTheory.Measure.instFunLike, Set]
+direct FD.printed_abs_continuous_finite_marginals_8_10_2 [MeasureTheory.ae, FD.positive_density, MeasureTheory.Measure.withDensity, False, MeasureTheory.Measure, FD.BothHeadFormula, FD.MeasureTail, FD.Q, Set.univ, Classical.byContradiction, Measurable, MeasureTheory.Measure.rnDeriv, FD.qCompleteLaw, ENNReal.measurableSpace, Function.comp, Exists, BorelSpace, FD.qLaw, MeasureTheory.Measure.AbsolutelyContinuous, inferInstance, Filter.EventuallyEq, MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure, Setoid, And.casesOn, MeasurableSpace, TopologicalSpace, FD.HeadFormula._proof_1, And, Iff, Exists.casesOn, FD.qBorel, MeasureTheory.instIsZeroOrProbabilityMeasureOfIsProbabilityMeasure, And.left, MeasureTheory.Measure.MutuallySingular, Nat.instPreorder, Nat, MeasureTheory.IsFiniteMeasure, MeasureTheory.Measure.map, And.intro, MeasureTheory.IsProbabilityMeasure, Iff.intro, ENNReal, Iff.mp, PolishSpace, FD.singular_borel_8102, Set.Iio, Eq, FD.proj, DFunLike.coe, FD.HeadFormula, Not, MeasureTheory.lintegral, FD.CBE, FD.qComplete, MeasureTheory.Measure.instFunLike, Set]
