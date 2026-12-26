@@ -1,0 +1,132 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Strict checks in [temporary original build directory omitted]
+Checking RootDecoder.lean
+'IU.Root.mk_rootVertex_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Root.intoRootDecode' depends on axioms: [propext, Quot.sound]
+Checking IU17141/Common.lean
+Checking IU17141/Faces.lean
+Checking IU17141/Orientation.lean
+Checking IU17141/Euler.lean
+Checking IU17141/Plane.lean
+Checking IU17141/Mask.lean
+Checking IU17141/Connect.lean
+Checking IU17141/Conversion.lean
+Checking IU17141/Ring.lean
+Checking IU17141/CycleRing.lean
+Checking IU17141/Packing.lean
+Checking IU17141/Address.lean
+Checking IU17141/Compact.lean
+Checking IU17141/Triangulation.lean
+Checking IU17141/Ear.lean
+Checking IU17141/TriCount.lean
+Checking IU17141/Cells.lean
+Checking IU17141/Sphere.lean
+Checking IU17141/FiniteHost.lean
+Checking IU17141/Scope.lean
+Checking PlanarBoundedHosts.lean
+Checking Audit17141.lean
+def PlanarHost.Planar.{u} : {V : Type u} → SimpleGraph V → Prop :=
+fun {V} G =>
+  ∀ {U : Type u} [Finite U] (H : SimpleGraph U), Ordinary H G → H.Connected → 3 ≤ Nat.card U → ∃ F, PlaneMap F
+def PlanarHost.PlaneMap.{u} : {V : Type u} → {G : SimpleGraph V} → FaceSystem G → Prop :=
+fun {V} {G} F => DualConnected F ∧ Nat.card V + F.count = Nat.card ↑G.edgeSet + 2
+def PlanarHost.DualConnected.{u} : {V : Type u} → {G : SimpleGraph V} → FaceSystem G → Prop :=
+fun {V} {G} F =>
+  ∀ (P : G.Dart → Prop),
+    (∀ (d : G.Dart), P d ↔ P d.symm) →
+      (∀ (f : Fin F.count) (i : Fin (F.len f)), P (F.order ⟨f, i⟩) ↔ P (F.order ⟨f, faceSucc i⟩)) →
+        ∀ (d e : G.Dart), P d ↔ P e
+structure PlanarHost.Sphere.{u} {V : Type u} (G : SimpleGraph V) (a b c : V) : Prop
+number of parameters: 5
+fields:
+  PlanarHost.Sphere.connected : G.Connected
+  PlanarHost.Sphere.euler : Nat.card ↑G.edgeSet + 6 = 3 * Nat.card V
+  PlanarHost.Sphere.faces : ∃ t,
+      t a b c ∧
+        (∀ (x y z : V), t x y z → t y z x) ∧
+          (∀ (x y z : V), t x y z → G.Adj x y) ∧
+            (∀ (x y : V), G.Adj x y → ∃! z, t x y z) ∧
+              ∀ (P : V → V → Prop),
+                (∀ (x y : V), P x y ↔ P y x) →
+                  (∀ (x y z : V), t x y z → (P x y ↔ P y z)) → ∀ (x y z w : V), G.Adj x y → G.Adj z w → (P x y ↔ P z w)
+constructor:
+  PlanarHost.Sphere.mk.{u} {V : Type u} {G : SimpleGraph V} {a b c : V} (connected : G.Connected)
+    (euler : Nat.card ↑G.edgeSet + 6 = 3 * Nat.card V)
+    (faces :
+      ∃ t,
+        t a b c ∧
+          (∀ (x y z : V), t x y z → t y z x) ∧
+            (∀ (x y z : V), t x y z → G.Adj x y) ∧
+              (∀ (x y : V), G.Adj x y → ∃! z, t x y z) ∧
+                ∀ (P : V → V → Prop),
+                  (∀ (x y : V), P x y ↔ P y x) →
+                    (∀ (x y z : V), t x y z → (P x y ↔ P y z)) →
+                      ∀ (x y z w : V), G.Adj x y → G.Adj z w → (P x y ↔ P z w)) :
+    Sphere G a b c
+def PlanarHost.Koebe.{u} : Prop :=
+∀ {V : Type u} [Finite V] {G : SimpleGraph V} {a b c : V},
+  Sphere G a b c →
+    ∃ x y R,
+      (∀ (i : V), 0 < R i) ∧
+        (∀ (i j : V), i ≠ j → (R i + R j) ^ 2 ≤ (x i - x j) ^ 2 + (y i - y j) ^ 2) ∧
+          (∀ (i j : V), G.Adj i j ↔ (x i - x j) ^ 2 + (y i - y j) ^ 2 = (R i + R j) ^ 2) ∧
+            ∀ (i : V),
+              i ≠ a →
+                i ≠ b →
+                  i ≠ c →
+                    ContactCycle (SimpleGraph.induce (G.neighborSet i) G) ∧
+                      ∀ (u v : ℝ), ∃ j, u * (x ↑j - x i) + v * (y ↑j - y i) ≤ 0
+def PlanarHost.Bounded.{u} : {V : Type u} → SimpleGraph V → ℕ → Prop :=
+fun {V} G D => ∀ (x : V), ∃ s, (∀ (y : V), y ∈ s ↔ G.Adj x y) ∧ s.card ≤ D
+def PlanarHost.Ordinary.{u, v} : {V : Type u} → {W : Type v} → SimpleGraph V → SimpleGraph W → Prop :=
+fun {V} {W} G H => ∃ f, ∀ (x y : V), G.Adj x y → H.Adj (f x) (f y)
+def PlanarHost.OrdinaryClass.{u, v} : ℕ → {W : Type v} → SimpleGraph W → Prop :=
+fun Δ {W} H =>
+  ∀ {V : Type u} [Countable V] (G : SimpleGraph V),
+    Planar G → (∀ (x : V), IU.Root.valency G x ≤ ↑Δ) → ∃ f, ∀ (x y : V), G.Adj x y → H.Adj (f x) (f y)
+def PlanarHost.InducedClass.{u, v} : ℕ → {W : Type v} → SimpleGraph W → Prop :=
+fun Δ {W} H =>
+  ∀ {V : Type u} [Countable V] (G : SimpleGraph V),
+    Planar G → (∀ (x : V), IU.Root.valency G x ≤ ↑Δ) → ∃ f, ∀ (x y : V), G.Adj x y ↔ H.Adj (f x) (f y)
+def PlanarHost.IsOrdinaryHost.{u, v} : {W : Type v} → SimpleGraph W → ℕ → Prop :=
+fun {W} H Δ => ∀ {X : Type u} [Countable X] (K : SimpleGraph X), Planar K → Bounded K Δ → Ordinary K H
+def PlanarHost.IsInducedHost.{u, v} : {W : Type v} → SimpleGraph W → ℕ → Prop :=
+fun {W} H Δ => ∀ {X : Type u} [Countable X] (K : SimpleGraph X), Planar K → Bounded K Δ → Nonempty (K ↪g H)
+def PlanarHost.ConversionClaim.{u, v} : ℕ → Prop :=
+fun Δ =>
+  (∀ {W : Type v} (H : SimpleGraph W) (D : ℕ),
+      (∀ (w : W), IU.Root.valency H w ≤ ↑D) →
+        OrdinaryClass Δ H →
+          ∃ U J,
+            (Countable W → Countable U) ∧
+              InducedClass Δ J ∧
+                (∀ (z : U), IU.Root.valency J z ≤ ↑(budget D (slots Δ))) ∧
+                  (∀ (z : U), IU.Root.valency J z ≤ ↑(20 * (1 + D) ^ 3)) ∧
+                    (Δ ≤ 3 → ∀ (z : U), IU.Root.valency J z ≤ ↑(20 * (1 + D) ^ 2))) ∧
+    ((fun D => ↑(budget D (slots Δ))) =O[Filter.atTop] fun D => (1 + ↑D) ^ 3) ∧
+      (Δ ≤ 3 → (fun D => ↑(budget D (slots Δ))) =O[Filter.atTop] fun D => (1 + ↑D) ^ 2)
+def PlanarHost.budget : ℕ → ℕ → ℕ :=
+fun D a => if D = 0 then 0 else a * ∑ j ∈ Finset.range (a + 1), D.choose j + D * ∑ j ∈ Finset.range a, (D - 1).choose j
+PlanarHost.boundedDegreePlanarHosts.{u, v} (koebe : Koebe) (Δ : ℕ) :
+  (∃ W J D, Countable W ∧ J.Connected ∧ (∀ (w : W), IU.Root.valency J w ≤ ↑D) ∧ InducedClass Δ J) ∧ ConversionClaim Δ
+'PlanarHost.triangulateBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.sphereExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.CompleteRing.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.packSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.Dyadic.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.addressHost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.compactHost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.ordinaryHost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.eulerSparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.subcubic_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.maskEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.maskBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.bounded_iff_valency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.budget_bigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.printedConversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHost.boundedDegreePlanarHosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay of the audit entry point, the project, and its entire imported closure
+replaying Audit17141 with --fresh
+Fresh kernel replay passed
