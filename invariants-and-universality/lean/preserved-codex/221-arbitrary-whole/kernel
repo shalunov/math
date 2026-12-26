@@ -1,0 +1,11 @@
+set -eu
+while IFS=$'\t' read -r n s o rc; do
+ test -n "$n"
+ test "$rc" = 0
+ if test -e "logs/$n.kernel"; then grep -q "^$n[[:space:]]" kernel.tsv && continue; exit 1;fi
+ test "$(sha256sum "$n.lean"|cut -d' ' -f1)" = "$s"
+ test "$(sha256sum "art/$n.olean"|cut -d' ' -f1)" = "$o"
+ leanchecker -v "$n" >logs/$n.kernel 2>&1 || { tail -55 logs/$n.kernel; exit 1; }
+ test "$(cat logs/$n.kernel)" = "replaying $n" || { head logs/$n.kernel; exit 1; }
+ printf '%s\t%s\t%s\t0\n' "$n" "$s" "$o" | tee -a kernel.tsv
+done < checked.tsv

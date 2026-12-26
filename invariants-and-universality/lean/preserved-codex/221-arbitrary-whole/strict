@@ -1,0 +1,5 @@
+set -eu
+n=$1
+test ! -e art/$n.olean
+lean -j3 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o art/$n.olean $n.lean >logs/$n.strict 2>&1 || { head -100 logs/$n.strict;exit 1; }
+printf '%s\t%s\t%s\t0\n' "$n" "$(sha256sum "$n.lean"|cut -d' ' -f1)" "$(sha256sum art/$n.olean|cut -d' ' -f1)" | tee -a checked.tsv

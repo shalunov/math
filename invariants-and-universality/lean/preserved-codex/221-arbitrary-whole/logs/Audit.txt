@@ -1,0 +1,738 @@
+ls_cor_rhead : ∀ (M : Model),
+  AD M →
+    ∀ (I e : M.obj),
+      Numbered M I e →
+        ∀ (a : M.obj),
+          Rows M I a →
+            ∀ (Y : M.obj),
+              Partition M Y →
+                ∀ (F : M.obj), Into M I Y F → Head M I a Y F (TypicalFair I e) ∧ Head M I a Y F (TypicalCategory I e)
+printed_221 : ∀ (M : Model), RawAD M → IU221FO.Printed M
+sentence_holds : ∀ (M : Model) (s : IU821FO.Uniform.E M), Formula.holds M.mem s sentence
+structure IU823FO.Model.{u} : Type (u + 1)
+number of parameters: 0
+parents:
+  IU823FO.Model.toSets : Sets
+fields:
+  IU16410.Sets.obj : Type u
+  IU16410.Sets.mem : self.obj → self.obj → Prop
+  IU16410.Sets.empty : self.obj
+  IU16410.Sets.pair : self.obj → self.obj → self.obj
+  IU16410.Sets.sUnion : self.obj → self.obj
+  IU16410.Sets.power : self.obj → self.obj
+  IU16410.Sets.app : self.obj → self.obj → self.obj
+  IU16410.Sets.omega : self.obj
+  IU16410.Sets.omegaOne : self.obj
+  IU16410.Sets.omegaTwo : self.obj
+  IU16410.Sets.K : self.obj
+  IU823FO.Model.ext : ∀ (a b : self.obj), (∀ (x : self.obj), self.mem x a ↔ self.mem x b) → a = b
+  IU823FO.Model.empty_spec : ∀ (x : self.obj), ¬self.mem x self.empty
+  IU823FO.Model.pair_spec : ∀ (a b x : self.obj), self.mem x (self.pair a b) ↔ x = a ∨ x = b
+  IU823FO.Model.union_spec : ∀ (a x : self.obj), self.mem x (self.sUnion a) ↔ ∃ b, self.mem b a ∧ self.mem x b
+  IU823FO.Model.power_spec : ∀ (a x : self.obj), self.mem x (self.power a) ↔ self.sub x a
+  IU823FO.Model.infinity : self.inductiveSet self.omega ∧ ∀ (a : self.obj), self.inductiveSet a → self.sub self.omega a
+  IU823FO.Model.foundation : ∀ (a : self.obj),
+      a ≠ self.empty → ∃ b, self.mem b a ∧ ∀ (x : self.obj), self.mem x b → ¬self.mem x a
+  IU823FO.Model.separation : ∀ (p : Formula) (s : Nat → self.obj) (a : self.obj),
+      ∃ b, ∀ (x : self.obj), self.mem x b ↔ self.mem x a ∧ Formula.holds self.mem (push x s) p
+  IU823FO.Model.replacement : ∀ (p : Formula) (s : Nat → self.obj) (a : self.obj),
+      (∀ (x : self.obj),
+          self.mem x a →
+            ∃ y,
+              Formula.holds self.mem (push y (push x s)) p ∧
+                ∀ (z : self.obj), Formula.holds self.mem (push z (push x s)) p → z = y) →
+        ∃ b, ∀ (y : self.obj), self.mem y b ↔ ∃ x, self.mem x a ∧ Formula.holds self.mem (push y (push x s)) p
+constructor:
+  IU823FO.Model.mk.{u} (toSets : Sets)
+    (ext : ∀ (a b : toSets.obj), (∀ (x : toSets.obj), toSets.mem x a ↔ toSets.mem x b) → a = b)
+    (empty_spec : ∀ (x : toSets.obj), ¬toSets.mem x toSets.empty)
+    (pair_spec : ∀ (a b x : toSets.obj), toSets.mem x (toSets.pair a b) ↔ x = a ∨ x = b)
+    (union_spec : ∀ (a x : toSets.obj), toSets.mem x (toSets.sUnion a) ↔ ∃ b, toSets.mem b a ∧ toSets.mem x b)
+    (power_spec : ∀ (a x : toSets.obj), toSets.mem x (toSets.power a) ↔ toSets.sub x a)
+    (infinity :
+      toSets.inductiveSet toSets.omega ∧ ∀ (a : toSets.obj), toSets.inductiveSet a → toSets.sub toSets.omega a)
+    (foundation :
+      ∀ (a : toSets.obj), a ≠ toSets.empty → ∃ b, toSets.mem b a ∧ ∀ (x : toSets.obj), toSets.mem x b → ¬toSets.mem x a)
+    (separation :
+      ∀ (p : Formula) (s : Nat → toSets.obj) (a : toSets.obj),
+        ∃ b, ∀ (x : toSets.obj), toSets.mem x b ↔ toSets.mem x a ∧ Formula.holds toSets.mem (push x s) p)
+    (replacement :
+      ∀ (p : Formula) (s : Nat → toSets.obj) (a : toSets.obj),
+        (∀ (x : toSets.obj),
+            toSets.mem x a →
+              ∃ y,
+                Formula.holds toSets.mem (push y (push x s)) p ∧
+                  ∀ (z : toSets.obj), Formula.holds toSets.mem (push z (push x s)) p → z = y) →
+          ∃ b,
+            ∀ (y : toSets.obj), toSets.mem y b ↔ ∃ x, toSets.mem x a ∧ Formula.holds toSets.mem (push y (push x s)) p) :
+    Model
+field notation resolution order:
+  IU823FO.Model, IU16410.Sets
+def IU823FO.RawAD.{u} : Model → Prop :=
+fun M => ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → RawWins M W True ∨ RawWins M W False
+def IU823FO.AD.{u} : Model → Prop :=
+fun M => ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → Wins M W True ∨ Wins M W False
+def IU823FO.Computes.{u} : {M : Model} → (N M → N M) → (N M → N M) → Prop :=
+fun {M} o t => Inside t ∧ ∀ (W : M.obj), Closed o W → Table W t
+def IU823FO.Degree.{u} : {M : Model} → Real M → M.obj → Prop :=
+fun {M} a d => ∀ (z : M.obj), M.mem z d ↔ ∃ b, z = b.v ∧ TLe a b ∧ TLe b a
+def IU823FO.Join.{u} : {M : Model} → Real M → Real M → Real M → Prop :=
+fun {M} a b c => ∀ (i : N M), bit c (plus i i) = bit a i ∧ bit c (S (plus i i)) = bit b i
+def IU222FO.draw.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj :=
+fun M I a r => array M I fun i => degree (X M a r i)
+def IU222FO.DegreesAt.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M I b => ArrayOf M I (IU823FO.read M b) b ∧ ∀ (i : M.obj), M.mem i I → ∃ x, degree x = IU823FO.read M b i
+def IU222FO.CountableIn.{u} : (M : Model) → M.obj → Prop :=
+fun M I =>
+  ∃ f,
+    (∀ (i : M.obj), M.mem i I → M.mem (IU823FO.read M f i) M.omega) ∧
+      ∀ (i j : M.obj), M.mem i I → M.mem j I → IU823FO.read M f i = IU823FO.read M f j → i = j
+def IU222FO.FiniteIn.{u} : (M : Model) → M.obj → Prop :=
+fun M D => ∃ n e, ∀ (z : M.obj), M.mem z D ↔ ∃ j, j < n ∧ IU823FO.read M e j.v = z
+def IU221FO.Numbered.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M I e =>
+  (∀ (i : M.obj), M.mem i I → M.mem (IU823FO.read M e i) M.omega) ∧
+    ∀ (i j : M.obj), M.mem i I → M.mem j I → IU823FO.read M e i = IU823FO.read M e j → i = j
+def IU221FO.Partition.{u} : (M : Model) → M.obj → Prop :=
+fun M Y =>
+  (∀ (C : M.obj), M.mem C Y → (∃ z, M.mem z.v C) ∧ M.sub C (M.power M.omega) ∧ CountableIn M C) ∧
+    ∀ (z : Real M), ∃ C, M.mem C Y ∧ M.mem z.v C ∧ ∀ (B : M.obj), M.mem B Y → M.mem z.v B → B = C
+def IU221FO.Into.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M I Y F =>
+  (∀ (z : M.obj), M.mem z F ↔ ∃ t, DegreesAt M I t ∧ z = M.ordered t (IU823FO.read M F t)) ∧
+    ∀ (t : M.obj), DegreesAt M I t → M.mem (IU823FO.read M F t) Y
+def IU221FO.Complete.{u} : {M : Model} → Real M → M.obj → Prop :=
+fun {M} w C => (∀ (i : N M), ∃ z, Item w i z ∧ M.mem z.v C) ∧ ∀ (z : Real M), M.mem z.v C → ∃ i, Item w i z
+def IU221FO.SitesOnly.{u} : {M : Model} → M.obj → M.obj → Real M → Prop :=
+fun {M} I e B => ∀ (j n : N M) (x y : Real M), Same I e x y n → IU821FO.stage B j n x → IU821FO.stage B j n y
+def IU221FO.ProductOpen.{u} : {M : Model} → M.obj → M.obj → Real M → Prop :=
+fun {M} I e B =>
+  ∀ (j : N M) (r : M.obj), ArrayOpen I e B j r → ∃ n, ∀ (s : M.obj), Rows M I s → Near M I e r s n → ArrayOpen I e B j s
+def IU221FO.FairBound.{u} : {M : Model} → M.obj → M.obj → Real M → Prop :=
+fun {M} I e B =>
+  ∀ (j n : N M), IU821FO.stretch (IU821FO.size (fun x => ArrayStage I e B j n (sample I e x)) n) j ≤ IU821FO.pow n
+def IU221FO.ProductDense.{u} : {M : Model} → M.obj → M.obj → Real M → Prop :=
+fun {M} I e B => ∀ (j n : N M) (r : M.obj), Rows M I r → ∃ s, Rows M I s ∧ Near M I e r s n ∧ ArrayOpen I e B j s
+def IU221FO.Head.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → ((M.obj → Prop) → Prop) → Prop :=
+fun M I a Y F T => ∃ H G, M.sub H I ∧ FiniteIn M H ∧ Into M H Y G ∧ T (Agrees M I a F H G)
+def IU221FO.Agrees.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a F H G r => IU823FO.read M F (draw M I a r) = IU823FO.read M G (retain M H (draw M I a r))
+def IU221FO.Printed.{u} : Model → Prop :=
+fun M =>
+  ∀ (I : M.obj),
+    CountableIn M I →
+      ∀ (e : M.obj),
+        Numbered M I e →
+          ∀ (a : M.obj),
+            Rows M I a →
+              ∀ (Y : M.obj),
+                Partition M Y →
+                  ∀ (F : M.obj), Into M I Y F → Head M I a Y F (TypicalFair I e) ∧ Head M I a Y F (TypicalCategory I e)
+def IU221FO.sentence.{v} : Formula :=
+IU821FO.Uniform.gameBody.all.imp headBody.all
+countable_iff : ∀ (M : Model) (I : M.obj), CountableIn M I ↔ ∃ e, Numbered M I e
+'IU221FO.countable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@complete_exists : ∀ {M : Model} {Y : M.obj}, Partition M Y → ∀ {C : M.obj}, M.mem C Y → ∃ w, Complete w C
+'IU221FO.complete_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@table_exists : ∀ {M : Model} {I Y F : M.obj}, Partition M Y → Into M I Y F → ∀ (e a : M.obj), ∃ R, TableFor I e a F R
+'IU221FO.table_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@local_lists : ∀ {M : Model} {I Y F : M.obj},
+  AD M → Partition M Y → Into M I Y F → ∀ (e a : M.obj), ∃ R, TableFor I e a F R ∧ IU821FO.Selection M R
+'IU221FO.local_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@unchanged : ∀ {M : Model} (I e a F : M.obj) {x y : Real M}, RowTail x y → cell I e a F x = cell I e a F y
+'IU221FO.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+@category_local : ∀ {M : Model} {I Y F : M.obj},
+  AD M →
+    Partition M Y →
+      Into M I Y F →
+        ∀ (e a : M.obj),
+          ∃ U n u v,
+            IU821FO.Dense U ∧
+              lo u = lo v ∧
+                ∀ (r t : Real M),
+                  IU821FO.AllOpen U r →
+                    IU821FO.AllOpen U t →
+                      IU821FO.InCyl r u → IU821FO.InCyl t v → Tied n (lo u) r t → cell I e a F r = cell I e a F t
+'IU221FO.category_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+@category_link : ∀ {M : Model} {I Y F : M.obj},
+  AD M → Partition M Y → Into M I Y F → ∀ (e a : M.obj), ∃ n y, ResidualOn (Link I e a F n y)
+'IU221FO.category_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@category_head : ∀ {M : Model} {I e Y F : M.obj},
+  AD M → Numbered M I e → ∀ (a : M.obj), Partition M Y → Into M I Y F → Factors I e a Y F ResidualOn
+'IU221FO.category_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+@positive_lists : ∀ {M : Model} {I Y F : M.obj},
+  AD M →
+    Partition M Y →
+      Into M I Y F →
+        ∀ (e a : M.obj),
+          ∃ W C b,
+            IU821FO.Large W b ∧
+              ∀ (x : Real M),
+                ¬IU821FO.OpenAt W 0 x →
+                  ∃ w, Complete w (cell I e a F x) ∧ ∀ (i : N M), bit w i = 1 ↔ IU821FO.OpenAt C i x
+'IU221FO.positive_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@uniform_lower : ∀ {M : Model} {I e a F : M.obj} {W C : Real M} {b : N M},
+  AD M →
+    Presents I e a F W C →
+      IU821FO.Large W b →
+        ∃ n p k,
+          ∀ (q : N M),
+            Freeze p q →
+              IU821FO.pow (lo q) < IU821FO.stretch (IU821FO.size (Trial W C n (lo q) (IU821FO.unword q)) (lo q)) k
+'IU221FO.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fixed_filler : ∀ {M : Model} {W C : Real M} {p n b : N M},
+  AD M →
+    Lower W C n p b →
+      ∃ y U, IU821FO.Large U (S b) ∧ ∀ (x : Real M), ¬IU821FO.OpenAt U 0 x → ∀ (m : N M), Check W C n p m y x
+'IU221FO.fixed_filler' depends on axioms: [propext, Classical.choice, Quot.sound]
+@saturation_thin : ∀ {M : Model} {U : Real M} {b : N M},
+  AD M →
+    IU821FO.Large U b →
+      ∀ {P : Real M → Prop},
+        (∀ (x : Real M), ¬IU821FO.OpenAt U 0 x → P x) →
+          (∀ (x y : Real M), RowTail x y → P x → P y) → ∀ (k : N M), IU821FO.Thin (fun x => ¬P x) k
+'IU221FO.saturation_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fair_link : ∀ {M : Model} {I Y F : M.obj},
+  AD M → Partition M Y → Into M I Y F → ∀ (e a : M.obj), ∃ n y, ConullOn (Link I e a F n y)
+'IU221FO.fair_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fair_head : ∀ {M : Model} {I e Y F : M.obj},
+  AD M → Numbered M I e → ∀ (a : M.obj), Partition M Y → Into M I Y F → Factors I e a Y F ConullOn
+'IU221FO.fair_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+@descend : ∀ {M : Model} {I e a Y F : M.obj},
+  Numbered M I e →
+    Into M I Y F →
+      ∀ {T : (Real M → Prop) → Prop},
+        (∀ (P Q : Real M → Prop), T P → (∀ (x : Real M), P x → Q x) → T Q) →
+          (∃ n y, T (Link I e a F n y)) → Factors I e a Y F T
+'IU221FO.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@graph_paste : ∀ {M : Model} {I Y F : M.obj},
+  Into M I Y F →
+    ∀ (H : M.obj) {s : M.obj},
+      DegreesAt M I s →
+        ∃ G, Into M H Y G ∧ ∀ (t : M.obj), DegreesAt M H t → IU823FO.read M G t = IU823FO.read M F (paste M I H t s)
+'IU221FO.graph_paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+@retain_eq : ∀ {M : Model} {I H : M.obj}, M.sub H I → ∀ (a r : M.obj), retain M H (draw M I a r) = draw M H a r
+'IU221FO.retain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fair_cylinders : ∀ {M : Model} {I e : M.obj},
+  Numbered M I e →
+    ∀ (s t : M.obj) (v : Real M) (d : N M),
+      (∀ (i : N M), i < d → M.mem (IU823FO.read M s i.v) I) →
+        (∀ (i j : N M), i < d → j < d → IU823FO.read M s i.v = IU823FO.read M s j.v → val M t i = val M t j → i = j) →
+          ∃ k,
+            ∀ (n : N M),
+              k ≤ n →
+                IU821FO.stretch
+                    (IU821FO.size
+                      (fun x =>
+                        ∀ (i : N M),
+                          i < d → bit (IU222FO.row M (sample I e x) (IU823FO.read M s i.v)) (val M t i) = bit v i)
+                      n)
+                    d =
+                  IU821FO.pow n
+'IU221FO.fair_cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fair_sites : ∀ {M : Model} (I e : M.obj) {E : Real M},
+  IU821FO.Small E →
+    ∃ B,
+      SitesOnly I e B ∧
+        IU821FO.Small B ∧ ∀ (x : Real M), ¬IU821FO.AllOpen B x → ∃ y, sample I e y = sample I e x ∧ ¬IU821FO.AllOpen E y
+'IU221FO.fair_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+@category_sites : ∀ {M : Model} (I e : M.obj) {U : Real M},
+  IU821FO.Dense U →
+    ∃ B,
+      SitesOnly I e B ∧
+        IU821FO.Dense B ∧ ∀ (x : Real M), IU821FO.AllOpen B x → ∃ y, sample I e y = sample I e x ∧ IU821FO.AllOpen U y
+'IU221FO.category_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sample_onto : ∀ {M : Model} {I e : M.obj}, Numbered M I e → ∀ {r : M.obj}, Rows M I r → ∃ x, sample I e x = r
+'IU221FO.sample_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fair_iff : ∀ {M : Model} {I e : M.obj} {B : Real M}, SitesOnly I e B → (FairBound I e B ↔ IU821FO.Small B)
+'IU221FO.fair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+paired_heads : ∀ (M : Model),
+  AD M →
+    ∀ (I e : M.obj),
+      Numbered M I e →
+        ∀ (a Y F : M.obj),
+          Rows M I a → Partition M Y → Into M I Y F → Factors I e a Y F ConullOn ∧ Factors I e a Y F ResidualOn
+'IU221FO.paired_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+ls_cor_rhead : ∀ (M : Model),
+  AD M →
+    ∀ (I e : M.obj),
+      Numbered M I e →
+        ∀ (a : M.obj),
+          Rows M I a →
+            ∀ (Y : M.obj),
+              Partition M Y →
+                ∀ (F : M.obj), Into M I Y F → Head M I a Y F (TypicalFair I e) ∧ Head M I a Y F (TypicalCategory I e)
+'IU221FO.ls_cor_rhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+printed_221 : ∀ (M : Model), RawAD M → IU221FO.Printed M
+'IU221FO.printed_221' depends on axioms: [propext, Classical.choice, Quot.sound]
+Syntax.claimFormula : ∃ φ,
+  IU821FO.Uniform.Scoped 1 φ ∧ ∀ (M : Model) (s : IU821FO.Uniform.E M), Formula.holds M.mem s φ ↔ Syntax.Claim M (s 0)
+'IU221FO.Syntax.claimFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+sentence_closed : IU821FO.Uniform.Scoped 0 sentence
+'IU221FO.sentence_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+head_body_iff : ∀ (M : Model) (s : IU821FO.Uniform.E M) (I : M.obj),
+  Formula.holds M.mem (push I s) headBody ↔ Syntax.Claim M I
+'IU221FO.head_body_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+heads_iff : ∀ (M : Model) (s : IU821FO.Uniform.E M), Formula.holds M.mem s headBody.all ↔ IU221FO.Printed M
+'IU221FO.heads_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+sentence_iff : ∀ (M : Model) (s : IU821FO.Uniform.E M), Formula.holds M.mem s sentence ↔ RawAD M → IU221FO.Printed M
+'IU221FO.sentence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+sentence_holds : ∀ (M : Model) (s : IU821FO.Uniform.E M), Formula.holds M.mem s sentence
+'IU221FO.sentence_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+AX IU221FO.serial_read [propext, Classical.choice, Quot.sound]
+AX IU221FO.serial [propext, Classical.choice, Quot.sound]
+AX IU221FO.finite_preimage [propext, Classical.choice, Quot.sound]
+AX IU221FO.stripeD [propext, Classical.choice, Quot.sound]
+AX IU221FO.sample_rows [propext, Classical.choice, Quot.sound]
+AX IU221FO.Numbered [propext, Classical.choice, Quot.sound]
+AX IU221FO.serial_unique [propext, Classical.choice, Quot.sound]
+AX IU221FO.sample_at [propext, Classical.choice, Quot.sound]
+AX IU221FO.degrees [propext, Classical.choice, Quot.sound]
+AX IU221FO.sampleD [propext, Classical.choice, Quot.sound]
+AX IU221FO.stripe [propext, Classical.choice, Quot.sound]
+AX IU221FO.cellD [propext, Classical.choice, Quot.sound]
+AX IU221FO.unchanged [propext, Classical.choice, Quot.sound]
+AX IU221FO.RowTail [propext, Classical.choice, Quot.sound]
+AX IU221FO.stripe_bit [propext, Classical.choice, Quot.sound]
+AX IU221FO.sample [propext, Classical.choice, Quot.sound]
+AX IU221FO.finite_preimage.match_1_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.cell [propext, Classical.choice, Quot.sound]
+MODULE IU221Coordinates 18
+AX IU221FO.local_lists [propext, Classical.choice, Quot.sound]
+AX IU221FO.TableFor [propext, Classical.choice, Quot.sound]
+AX IU221FO.table_exists [propext, Classical.choice, Quot.sound]
+AX IU221FO.cell_mem [propext, Classical.choice, Quot.sound]
+AX IU221FO.Item [propext, Classical.choice, Quot.sound]
+AX IU221FO.item_unique [propext, Classical.choice, Quot.sound]
+AX IU221FO.Into [propext, Classical.choice, Quot.sound]
+AX IU221FO.Partition [propext, Classical.choice, Quot.sound]
+AX IU221FO.completeD [propext, Classical.choice, Quot.sound]
+AX IU221FO.disjoint [propext, Classical.choice, Quot.sound]
+AX IU221FO.complete_exists [propext, Classical.choice, Quot.sound]
+AX IU221FO.Complete [propext, Classical.choice, Quot.sound]
+MODULE IU221Classes 12
+AX IU221FO.Ext [propext, Classical.choice, Quot.sound]
+AX IU221FO.NextDef []
+AX IU221FO.dense_point [propext, Classical.choice, Quot.sound]
+AX IU221FO.fusion [propext, Classical.choice, Quot.sound]
+AX IU221FO.extD [propext, Classical.choice, Quot.sound]
+AX IU221FO.ext_cyl [propext, Classical.choice, Quot.sound]
+AX IU221FO.branch [propext, Classical.choice, Quot.sound]
+MODULE IU221Fusion 7
+AX IU221FO.Breaks.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.Match [propext, Classical.choice, Quot.sound]
+AX IU221FO.breaksD [propext, Classical.choice, Quot.sound]
+AX IU221FO.match_iff [propext, Classical.choice, Quot.sound]
+AX IU221FO.Breaks [propext, Classical.choice, Quot.sound]
+AX IU221FO.regular_lists [propext, Classical.choice, Quot.sound]
+AX IU221FO.CatData [propext, Classical.choice, Quot.sound]
+AX IU221FO.matchD [propext, Classical.choice, Quot.sound]
+AX IU221FO.break_step [propext, Classical.choice, Quot.sound]
+AX IU221FO.apart [propext, Classical.choice, Quot.sound]
+AX IU221FO.Tied [propext, Classical.choice, Quot.sound]
+MODULE IU221Stability 11
+AX IU221FO.rising [propext, Classical.choice, Quot.sound]
+AX IU221FO.no_breaks [propext, Classical.choice, Quot.sound]
+AX IU221FO.interval [propext, Classical.choice, Quot.sound]
+AX IU221FO.category_local [propext, Classical.choice, Quot.sound]
+MODULE IU221CatLocal 4
+AX IU221FO.patchD [propext, Classical.choice, Quot.sound]
+AX IU221FO.patch_move [propext, Classical.choice, Quot.sound]
+AX IU221FO.blend_bit [propext, Classical.choice, Quot.sound]
+AX IU221FO.blend [propext, Classical.choice, Quot.sound]
+AX IU221FO.link_tail [propext, Classical.choice, Quot.sound]
+AX IU221FO.patch_cyl [propext, Classical.choice, Quot.sound]
+AX IU221FO.blend.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.blend_same [propext, Classical.choice, Quot.sound]
+AX IU221FO.tail_patch [propext, Classical.choice, Quot.sound]
+AX IU221FO.blend_tail [propext, Classical.choice, Quot.sound]
+AX IU221FO.patch.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.blendD [propext, Classical.choice, Quot.sound]
+AX IU221FO.patch [propext, Classical.choice, Quot.sound]
+AX IU221FO.patch_bit [propext, Classical.choice, Quot.sound]
+AX IU221FO.blend_move [propext, Classical.choice, Quot.sound]
+AX IU221FO.Link [propext, Classical.choice, Quot.sound]
+MODULE IU221Blend 16
+AX IU221FO.patch_dense [propext, Classical.choice, Quot.sound]
+AX IU221FO.category_link [propext, Classical.choice, Quot.sound]
+AX IU221FO.ResidualOn [propext, Classical.choice, Quot.sound]
+AX IU221FO.rectangle [propext, Classical.choice, Quot.sound]
+AX IU221FO.section_filler [propext, Classical.choice, Quot.sound]
+AX IU221FO.two_open [propext, Classical.choice, Quot.sound]
+MODULE IU221Sections 6
+AX IU221FO.degrees.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.pasted_at [propext, Classical.choice, Quot.sound]
+AX IU221FO.pasted [propext, Classical.choice, Quot.sound]
+AX IU221FO.pasted_at.match_1_3 [propext, Classical.choice, Quot.sound]
+AX IU221FO.graph_paste [propext, Classical.choice, Quot.sound]
+AX IU221FO.Factors [propext, Classical.choice, Quot.sound]
+AX IU221FO.pasteD [propext, Classical.choice, Quot.sound]
+AX IU221FO.degree_domain [propext, Classical.choice, Quot.sound]
+AX IU221FO.paste [propext, Classical.choice, Quot.sound]
+AX IU222FO.X.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.blend_degrees [propext, Classical.choice, Quot.sound]
+AX IU221FO.ConullOn [propext, Classical.choice, Quot.sound]
+AX IU221FO.pasted_at.match_1_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.descend [propext, Classical.choice, Quot.sound]
+AX IU221FO.category_head [propext, Classical.choice, Quot.sound]
+MODULE IU221Descent 15
+AX IU221FO.liveD [propext, Classical.choice, Quot.sound]
+AX IU221FO.nested [propext, Classical.choice, Quot.sound]
+AX IU221FO.bit_cases [propext, Classical.choice, Quot.sound]
+AX IU221FO.live_next [propext, Classical.choice, Quot.sound]
+AX IU221FO.size_all [propext, Classical.choice, Quot.sound]
+AX IU221FO.Live [propext, Classical.choice, Quot.sound]
+AX IU821FO.slice.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.full_escape [propext, Classical.choice, Quot.sound]
+AX IU221FO.thin_of_size [propext, Classical.choice, Quot.sound]
+AX IU221FO.AntitoneR []
+AX IU821FO.Level.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.positive_lists [propext, Classical.choice, Quot.sound]
+MODULE IU221Compact 12
+AX IU221FO.copiesD [propext, Classical.choice, Quot.sound]
+AX IU221FO.transport.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.transport [propext, Classical.choice, Quot.sound]
+AX IU221FO.fibresD [propext, Classical.choice, Quot.sound]
+AX IU221FO.double_count [propext, Classical.choice, Quot.sound]
+AX IU221FO.Injection []
+AX IU221FO.uniform [propext, Classical.choice, Quot.sound]
+AX IU221FO.transport_in [propext, Classical.choice, Quot.sound]
+AX IU221FO.unpack [propext, Classical.choice, Quot.sound]
+MODULE IU221DoubleCount 9
+AX IU221FO.BinaryD.sectionR [propext]
+AX IU221FO.cyl_agree [propext, Classical.choice, Quot.sound]
+AX IU221FO.hitLevel [propext, Classical.choice, Quot.sound]
+AX IU221FO.average [propext, Classical.choice, Quot.sound]
+AX IU221FO.at_word [propext, Classical.choice, Quot.sound]
+AX IU221FO.lev_round [propext, Classical.choice, Quot.sound]
+AX IU221FO.BinaryD []
+AX IU221FO.lev_agree [propext, Classical.choice, Quot.sound]
+AX IU221FO.MapD []
+AX IU221FO.secD [propext, Classical.choice, Quot.sound]
+MODULE IU221Average 10
+AX IU221FO.add_move [propext, Classical.choice, Quot.sound]
+AX IU221FO.cancel_bit [propext, Classical.choice, Quot.sound]
+AX IU221FO.zero_bit [propext, Classical.choice, Quot.sound]
+AX IU221FO.clip_agree [propext, Classical.choice, Quot.sound]
+AX IU221FO.clipD [propext, Classical.choice, Quot.sound]
+AX IU221FO.cancel_bit._simp_1_1 [propext, Quot.sound]
+AX IU221FO.zero_bit._simp_1_1 [propext, Quot.sound]
+AX IU221FO.size_translate_le [propext, Classical.choice, Quot.sound]
+AX IU221FO.clip [propext, Classical.choice, Quot.sound]
+AX IU221FO.addD [propext, Classical.choice, Quot.sound]
+AX IU221FO.clip_move [propext, Classical.choice, Quot.sound]
+AX IU221FO.size_translate [propext, Classical.choice, Quot.sound]
+AX IU221FO.addBits.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.rev [propext, Classical.choice, Quot.sound]
+AX IU221FO.addBits [propext, Classical.choice, Quot.sound]
+AX IU221FO.clip.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.cancel_add [propext, Classical.choice, Quot.sound]
+AX IU221FO.add_cancel [propext, Classical.choice, Quot.sound]
+AX IU221FO.clip_bit [propext, Classical.choice, Quot.sound]
+AX IU221FO.add_tail [propext, Classical.choice, Quot.sound]
+AX IU221FO.add_bit [propext, Classical.choice, Quot.sound]
+MODULE IU221Shifts 21
+AX IU221FO.charge_lt [propext, Classical.choice, Quot.sound]
+AX IU221FO.screen_large [propext, Classical.choice, Quot.sound]
+AX IU221FO.closed_gt [propext, Classical.choice, Quot.sound]
+AX IU221FO.Screen.region [propext, Classical.choice, Quot.sound]
+AX IU221FO.closedD [propext, Classical.choice, Quot.sound]
+AX IU221FO.preserve_lower [propext, Classical.choice, Quot.sound]
+AX IU221FO.screen_code [propext, Classical.choice, Quot.sound]
+AX IU221FO.Screen [propext, Classical.choice, Quot.sound]
+MODULE IU221Screens 8
+AX IU221FO.Miss [propext, Classical.choice, Quot.sound]
+AX IU821FO.stage.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.missD [propext, Classical.choice, Quot.sound]
+AX IU221FO.miss_bound [propext, Classical.choice, Quot.sound]
+AX IU221FO.add_comm [propext, Classical.choice, Quot.sound]
+AX IU221FO.miss_bound.match_1_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.saturation_thin [propext, Classical.choice, Quot.sound]
+AX IU221FO.saturation_thin._simp_1_1 [propext, Classical.choice, Quot.sound]
+AX IU821FO.size.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.conull_of_thin [propext, Classical.choice, Quot.sound]
+AX IU221FO.miss_screen [propext, Classical.choice, Quot.sound]
+MODULE IU221Saturate 11
+AX IU221FO.testD [propext, Classical.choice, Quot.sound]
+AX IU221FO.same_tests [propext, Classical.choice, Quot.sound]
+AX IU221FO.Presents [propext, Classical.choice, Quot.sound]
+AX IU221FO.test_move [propext, Classical.choice, Quot.sound]
+AX IU221FO.translate_thin [propext, Classical.choice, Quot.sound]
+AX IU221FO.test [propext, Classical.choice, Quot.sound]
+AX IU221FO.test_down [propext, Classical.choice, Quot.sound]
+AX IU221FO.translate_thin.match_1_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.digit [propext, Classical.choice, Quot.sound]
+AX IU221FO.comparison [propext, Classical.choice, Quot.sound]
+MODULE IU221Comparison 10
+AX IU221FO.size_param [propext, Classical.choice, Quot.sound]
+AX IU221FO.trialR [propext, Classical.choice, Quot.sound]
+AX IU221FO.Trial [propext, Classical.choice, Quot.sound]
+AX IU221FO.trialD [propext, Classical.choice, Quot.sound]
+AX IU221FO.cheap_chain [propext, Classical.choice, Quot.sound]
+AX IU221FO.freezeD [propext, Classical.choice, Quot.sound]
+AX IU221FO.frozen_tail [propext, Classical.choice, Quot.sound]
+AX IU221FO.uniform_lower [propext, Classical.choice, Quot.sound]
+AX IU221FO.trialL [propext, Classical.choice, Quot.sound]
+AX IU221FO.lowD [propext, Classical.choice, Quot.sound]
+AX IU221FO.Freeze [propext, Classical.choice, Quot.sound]
+AX IU221FO.Low [propext, Classical.choice, Quot.sound]
+MODULE IU221Lower 12
+AX IU221FO.perturb.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.offset [propext, Classical.choice, Quot.sound]
+AX IU221FO.delta [propext, Classical.choice, Quot.sound]
+AX IU221FO.perturb_gt [propext, Classical.choice, Quot.sound]
+AX IU221FO.perturb_prefix [propext, Classical.choice, Quot.sound]
+AX IU221FO.heavy_screen [propext, Classical.choice, Quot.sound]
+AX IU221FO.checkD [propext, Classical.choice, Quot.sound]
+AX IU221FO.check_screen [propext, Classical.choice, Quot.sound]
+AX IU221FO.heavy_level [propext, Classical.choice, Quot.sound]
+AX IU221FO.offset.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.perturb [propext, Classical.choice, Quot.sound]
+AX IU221FO.Lower [propext, Classical.choice, Quot.sound]
+AX IU221FO.fixed_filler [propext, Classical.choice, Quot.sound]
+AX IU221FO.low_index [propext, Classical.choice, Quot.sound]
+AX IU221FO.offset_move [propext, Classical.choice, Quot.sound]
+AX IU221FO.delta.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.Check [propext, Classical.choice, Quot.sound]
+AX IU221FO.perturb_ext [propext, Classical.choice, Quot.sound]
+AX IU221FO.Heavy [propext, Classical.choice, Quot.sound]
+AX IU221FO.offset_eq [propext, Classical.choice, Quot.sound]
+MODULE IU221Filler 20
+AX IU221FO.retain [propext, Classical.choice, Quot.sound]
+AX IU221FO.restrict_degrees [propext, Classical.choice, Quot.sound]
+AX IU221FO.fair_link [propext, Classical.choice, Quot.sound]
+AX IU221FO.fair_head [propext, Classical.choice, Quot.sound]
+AX IU221FO.linkD [propext, Classical.choice, Quot.sound]
+AX IU221FO.paired_heads [propext, Classical.choice, Quot.sound]
+AX IU221FO.retain_eq [propext, Classical.choice, Quot.sound]
+MODULE IU221Fair 7
+AX IU221FO.test_bank [propext, Classical.choice, Quot.sound]
+AX IU221FO.same_all [propext, Classical.choice, Quot.sound]
+AX IU221FO.same_of_sample [propext, Classical.choice, Quot.sound]
+AX IU221FO.Used [propext, Classical.choice, Quot.sound]
+AX IU221FO.sameD [propext, Classical.choice, Quot.sound]
+AX IU221FO.usedD [propext, Classical.choice, Quot.sound]
+AX IU221FO.Same [propext, Classical.choice, Quot.sound]
+AX IU221FO.site_inj [propext, Classical.choice, Quot.sound]
+AX IU221FO.SitesOnly [propext, Classical.choice, Quot.sound]
+AX IU221FO.fair_sites [propext, Classical.choice, Quot.sound]
+AX IU221FO.sample_bit [propext, Classical.choice, Quot.sound]
+AX IU221FO.sample_onto [propext, Classical.choice, Quot.sound]
+AX IU221FO.StageD []
+MODULE IU221Product 13
+AX IU221FO.completeTape.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.near_iff [propext, Classical.choice, Quot.sound]
+AX IU221FO.ArrayStage [propext, Classical.choice, Quot.sound]
+AX IU221FO.ArrayOpen [propext, Classical.choice, Quot.sound]
+AX IU221FO.completion_bit [propext, Classical.choice, Quot.sound]
+AX IU221FO.completeTape [propext, Classical.choice, Quot.sound]
+AX IU221FO.completion_eq [propext, Classical.choice, Quot.sound]
+AX IU221FO.product_dense [propext, Classical.choice, Quot.sound]
+AX IU221FO.complete_rect [propext, Classical.choice, Quot.sound]
+AX IU221FO.array_open [propext, Classical.choice, Quot.sound]
+AX IU221FO.completion_move [propext, Classical.choice, Quot.sound]
+AX IU221FO.completionD [propext, Classical.choice, Quot.sound]
+AX IU221FO.category_sites [propext, Classical.choice, Quot.sound]
+AX IU221FO.Near [propext, Classical.choice, Quot.sound]
+AX IU221FO.ProductDense [propext, Classical.choice, Quot.sound]
+MODULE IU221Topology 15
+AX IU221FO.single_at._simp_1_1 [propext, Quot.sound]
+AX IU221FO.single_at [propext, Classical.choice, Quot.sound]
+AX IU221FO.half_step._simp_1_1 [propext, Quot.sound]
+AX IU221FO.prescribeD [propext, Classical.choice, Quot.sound]
+AX IU221FO.pattern_count [propext, Classical.choice, Quot.sound]
+AX IU221FO.half_step [propext, Classical.choice, Quot.sound]
+AX IU221FO.single [propext, Classical.choice, Quot.sound]
+AX IU221FO.single_bit [propext, Classical.choice, Quot.sound]
+AX IU221FO.Prescribed [propext, Classical.choice, Quot.sound]
+AX IU221FO.single_away [propext, Classical.choice, Quot.sound]
+AX IU221FO.fair_cylinders [propext, Classical.choice, Quot.sound]
+AX IU221FO.single.eq_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.prescribeR [propext, Classical.choice, Quot.sound]
+MODULE IU221Independence 13
+AX IU221FO.open_iff [propext, Classical.choice, Quot.sound]
+AX IU221FO.Agrees [propext, Classical.choice, Quot.sound]
+AX IU221FO.fair_iff [propext, Classical.choice, Quot.sound]
+AX IU221FO.TypicalCategory [propext, Classical.choice, Quot.sound]
+AX IU221FO.stage_iff.match_1_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.TypicalFair [propext, Classical.choice, Quot.sound]
+AX IU221FO.Head [propext, Classical.choice, Quot.sound]
+AX IU221FO.Printed [propext, Classical.choice, Quot.sound]
+AX IU221FO.countable_iff [propext, Classical.choice, Quot.sound]
+AX IU221FO.ProductOpen [propext, Classical.choice, Quot.sound]
+AX IU221FO.FairBound [propext, Classical.choice, Quot.sound]
+AX IU221FO.from_fair [propext, Classical.choice, Quot.sound]
+AX IU221FO.printed_221 [propext, Classical.choice, Quot.sound]
+AX IU221FO.from_category [propext, Classical.choice, Quot.sound]
+AX IU221FO.stage_iff [propext, Classical.choice, Quot.sound]
+AX IU221FO.head_category [propext, Classical.choice, Quot.sound]
+AX IU221FO.head_fair [propext, Classical.choice, Quot.sound]
+AX IU221FO.ls_cor_rhead [propext, Classical.choice, Quot.sound]
+MODULE IU221Whole 18
+AX IU221FO.Syntax._aux_IU221MachineSyntax___macroRules_IU221FO_Syntax_tacticUnif1_1 []
+AX IU221FO.Syntax.instruction [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.instruction._simp_1_2 [propext]
+AX IU221FO.Syntax.instruction._simp_1_4 [propext, Quot.sound]
+AX IU221FO.Syntax.fn_eq [Quot.sound]
+AX IU221FO.Syntax.condN [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.tacticUnif []
+AX IU221FO.Syntax._aux_IU221MachineSyntax___macroRules_IU221FO_Syntax_tacticUnif_1 []
+AX IU221FO.Syntax.instruction._simp_1_1 [propext]
+AX IU221FO.Syntax.tacticUnif1 []
+AX IU221FO.Syntax.powSet [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.instruction._simp_1_3 [propext, Classical.choice, Quot.sound]
+MODULE IU221MachineSyntax 12
+AX IU221FO.Syntax.closed [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.degCode [propext, Classical.choice, Quot.sound]
+AX IU823FO.Represents.eq_1 []
+AX IU221FO.Syntax.closed._simp_1_2 [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.joinCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.stripeCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.leCode [propext, Classical.choice, Quot.sound]
+AX IU823FO.Closed.eq_1 [propext, Classical.choice, Quot.sound]
+MODULE IU221DegreeSyntax 8
+AX IU221FO.Syntax.intoCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.drawCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.sampleCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.numberedCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.degreesCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.partitionCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.countCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.retainCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.rowsCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.finiteCode [propext, Classical.choice, Quot.sound]
+MODULE IU221InputSyntax 10
+AX IU221FO.Syntax.tacticUcover1 []
+AX IU221FO.Syntax.fairCode.match_1_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.sameCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.sitesCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.usedCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.arrayOpenCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.nearCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.denseCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.stageCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.fairCode.match_1_3 [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax._aux_IU221CoverSyntax___macroRules_IU221FO_Syntax_tacticUcover1_1 []
+AX IU221FO.Syntax.fairCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.openCode [propext, Classical.choice, Quot.sound]
+MODULE IU221CoverSyntax 13
+AX IU221FO.Syntax.claimFormula [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.fairConj.match_1_3 [propext, Classical.choice, Quot.sound]
+AX IU221FO.sentence_iff [propext, Classical.choice, Quot.sound]
+AX IU221FO.sentence_closed [propext, Classical.choice, Quot.sound]
+AX IU221FO.sentence [propext, Classical.choice, Quot.sound]
+AX IU221FO.head_body_iff [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.fairConj.match_1_1 [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.claimCode [propext, Classical.choice, Quot.sound]
+AX IU221FO.headBody [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.Claim [propext, Classical.choice, Quot.sound]
+AX IU221FO.sentence_holds [propext, Classical.choice, Quot.sound]
+AX IU221FO.Syntax.fairConj [propext, Classical.choice, Quot.sound]
+AX IU221FO.heads_iff [propext, Classical.choice, Quot.sound]
+MODULE IU221Sentence 13
+TOTAL 324
+USES IU823FO.AD
+USES IU823FO.Wins
+USES IU823FO.degree
+USES IU823FO.join
+USES IU222FO.draw
+USES IU222FO.tail_degree
+USES IU821FO.positive_piece
+USES IU821FO.cat_strategy
+USES IU221FO.finite_preimage
+USES IU221FO.graph_paste
+USES IU221FO.table_exists
+USES IU221FO.complete_exists
+USES IU221FO.category_local
+USES IU221FO.category_link
+USES IU221FO.fixed_filler
+USES IU221FO.uniform_lower
+USES IU221FO.average
+USES IU221FO.double_count
+USES IU221FO.saturation_thin
+USES IU221FO.comparison
+USES IU221FO.from_fair
+USES IU221FO.from_category
+USES IU221FO.sample_onto
+USES IU221FO.fair_sites
+USES IU221FO.category_sites
+USES IU221FO.fair_iff
+USES IU221FO.product_dense
+USES IU221FO.retain_eq
+USES IU221FO.fair_cylinders
+USES IU221FO.local_lists
+USES IU821FO.printed_local_selection_821
+USES IU823FO.raw_ad_iff
+USES IU221FO.Syntax.instruction
+USES IU221FO.Syntax.claimFormula
+USES IU821FO.Uniform.gameFormula
+REACHABLE 2398
+EDGE IU221FO.ls_cor_rhead -> IU221FO.paired_heads
+EDGE IU221FO.ls_cor_rhead -> IU221FO.head_fair
+EDGE IU221FO.ls_cor_rhead -> IU221FO.head_category
+EDGE IU221FO.head_fair -> IU221FO.from_fair
+EDGE IU221FO.head_fair -> IU221FO.restrict_degrees
+EDGE IU221FO.head_category -> IU221FO.from_category
+EDGE IU221FO.head_category -> IU221FO.restrict_degrees
+EDGE IU221FO.paired_heads -> IU221FO.fair_head
+EDGE IU221FO.paired_heads -> IU221FO.category_head
+EDGE IU221FO.fair_head -> IU221FO.fair_link
+EDGE IU221FO.fair_head -> IU221FO.descend
+EDGE IU221FO.category_head -> IU221FO.category_link
+EDGE IU221FO.category_head -> IU221FO.descend
+EDGE IU221FO.descend -> IU221FO.finite_preimage
+EDGE IU221FO.descend -> IU221FO.graph_paste
+EDGE IU221FO.descend -> IU221FO.blend_degrees
+EDGE IU221FO.fair_link -> IU221FO.positive_lists
+EDGE IU221FO.fair_link -> IU221FO.uniform_lower
+EDGE IU221FO.fair_link -> IU221FO.fixed_filler
+EDGE IU221FO.fair_link -> IU221FO.saturation_thin
+EDGE IU221FO.fair_link -> IU221FO.comparison
+EDGE IU221FO.category_link -> IU221FO.category_local
+EDGE IU221FO.category_link -> IU221FO.unchanged
+EDGE IU221FO.category_local -> IU221FO.regular_lists
+EDGE IU221FO.category_local -> IU221FO.no_breaks
+EDGE IU221FO.category_local -> IU221FO.match_iff
+EDGE IU221FO.regular_lists -> IU221FO.table_exists
+EDGE IU221FO.regular_lists -> IU821FO.cat_strategy
+EDGE IU221FO.positive_lists -> IU221FO.table_exists
+EDGE IU221FO.positive_lists -> IU821FO.positive_piece
+EDGE IU221FO.table_exists -> IU221FO.complete_exists
+EDGE IU221FO.unchanged -> IU222FO.tail_degree
+EDGE IU221FO.unchanged -> IU222FO.draw_congr
+EDGE IU221FO.printed_221 -> IU221FO.ls_cor_rhead
+EDGE IU221FO.printed_221 -> IU823FO.raw_ad_iff
+EDGE IU221FO.sentence_holds -> IU221FO.sentence_iff
+EDGE IU221FO.sentence_holds -> IU221FO.printed_221
+EDGE IU221FO.sentence_iff -> IU821FO.Uniform.raw_games_iff
+EDGE IU221FO.sentence_iff -> IU221FO.heads_iff
+EDGE IU221FO.heads_iff -> IU221FO.head_body_iff
+TERMINAL USES IU823FO.AD
+TERMINAL USES IU823FO.Wins
+TERMINAL USES IU823FO.degree
+TERMINAL USES IU823FO.join
+TERMINAL USES IU222FO.draw
+TERMINAL USES IU222FO.tail_degree
+TERMINAL USES IU821FO.positive_piece
+TERMINAL USES IU821FO.cat_strategy
+TERMINAL USES IU221FO.finite_preimage
+TERMINAL USES IU221FO.graph_paste
+TERMINAL USES IU221FO.table_exists
+TERMINAL USES IU221FO.complete_exists
+TERMINAL USES IU221FO.category_local
+TERMINAL USES IU221FO.category_link
+TERMINAL USES IU221FO.fixed_filler
+TERMINAL USES IU221FO.uniform_lower
+TERMINAL USES IU221FO.average
+TERMINAL USES IU221FO.double_count
+TERMINAL USES IU221FO.saturation_thin
+TERMINAL USES IU221FO.comparison
+TERMINAL USES IU221FO.from_fair
+TERMINAL USES IU221FO.from_category
+TERMINAL USES IU221FO.sample_onto
+TERMINAL USES IU221FO.fair_sites
+TERMINAL USES IU221FO.category_sites
+TERMINAL USES IU221FO.fair_iff
+TERMINAL USES IU221FO.product_dense
+TERMINAL USES IU221FO.retain_eq
+TERMINAL REACHABLE 1570

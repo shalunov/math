@@ -1,0 +1,8 @@
+set -eu
+while IFS=$'\t' read -r n p g s; do
+ test ! -e art/$n.olean
+ test "$(sha256sum src/$n.lean|cut -d' ' -f1)" = "$s"
+ lean -t0 -j3 -R src -o art/$n.olean src/$n.lean > logs/$n.provider 2>&1 || { head -35 logs/$n.provider; exit 1; }
+ echo "$n"
+ printf '%s\t%s\t%s\t0\n' "$n" "$s" "$(sha256sum art/$n.olean|cut -d' ' -f1)" >> providers.tsv
+done < pins.tsv

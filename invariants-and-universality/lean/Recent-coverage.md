@@ -578,6 +578,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | 10.7.5 | [IU1075Whole](preserved-codex/1075-whole/src/IU1075Whole.lean) | Actual cone countable-fiber equivalence for a Borel homomorphism and its projected stabilizers, and weak action universality in both directions for a countable quotient with amenable kernel. [Exact verification](preserved-codex/1075-whole/README.md). |
 | 10.7.6 | [IU1075Identity](preserved-codex/1075-whole/src/IU1075Identity.lean) | A countable group is weakly action universal exactly when its actual subgroup conjugacy relation is weakly universal. [Exact verification](preserved-codex/1075-whole/README.md). |
 
+| 2.2.1 | [IU221Whole](preserved-codex/221-arbitrary-whole/IU221Whole.lean) | A finite head and total retained-degree map in both the fair and category readings, on the original arbitrary ZF+AD model and actual internal countable arrays (including empty and nonstandard). [Exact original verification](preserved-codex/221-arbitrary-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
