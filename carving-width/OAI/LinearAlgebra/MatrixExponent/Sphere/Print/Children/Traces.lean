@@ -2,6 +2,7 @@
    Converted to Lean modules; explicit exports and upstream autoImplicit setting. -/
 module
 
+import Batteries.Tactic.OpenPrivate
 public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Pins
 public import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
 public import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Host

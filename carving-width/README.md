@@ -148,7 +148,7 @@ and `oai.lock.json` for the Git blob fingerprints of the original input
 files. We do not claim the matrix multiplication formula as new work.
 
 Run `lake exe cache get`, then `lake build` in this directory, at the
-pinned Lean 4.35.0-rc2 and matching Mathlib. The only intended proof holes
+pinned Lean 4.35.0 and matching Mathlib. The only intended proof holes
 are the four challenge declarations in `Challenge.lean`. That module
 imports only Mathlib. `Solution.lean` and its local supporting modules
 prove the same four statements. Direct Lean checks are distinct from

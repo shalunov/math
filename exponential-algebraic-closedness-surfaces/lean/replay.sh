@@ -4,7 +4,18 @@ cd "$(dirname "$0")"
 if [[ ${1:-} != --after-build ]]; then
   lean --version | grep -F 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc'
   lake build Frontier13
-  exec lake env bash "$PWD/replay.sh" --after-build
+  # Read Lake's environment as data. Repeated library roots can exceed
+  # Linux's per-string exec limit before a child of lake env even starts.
+  exec python3 - "$PWD/replay.sh" <<'PYENV'
+import os, subprocess, sys
+
+env = os.environ.copy()
+for line in subprocess.check_output(["lake", "env"], text=True).splitlines():
+    key, value = line.split("=", 1)
+    if key in {"PATH", "LEAN_PATH", "LEAN_SRC_PATH", "LD_LIBRARY_PATH", "DYLD_LIBRARY_PATH"}:
+        env[key] = os.pathsep.join(dict.fromkeys(value.split(os.pathsep)))
+os.execvpe("bash", ["bash", sys.argv[1], "--after-build"], env)
+PYENV
 fi
 
 python3 - <<'PY'

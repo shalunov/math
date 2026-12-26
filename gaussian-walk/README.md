@@ -79,7 +79,7 @@ licensing and limitations of review are described in
 
 ## Verification
 
-Use the pinned Lean and Mathlib release `v4.35.0-rc2`:
+Use the pinned Lean and Mathlib release `v4.35.0`:
 
 ```sh
 lake exe cache get

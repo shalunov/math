@@ -1,6 +1,6 @@
 # Math formalizations
 
-[![Pinned Lean: 4.35.0-rc2](https://img.shields.io/badge/Lean-4.35.0--rc2-555.svg)](lean-toolchain)
+[![Pinned Lean: 4.35.0](https://img.shields.io/badge/Lean-4.35.0-555.svg)](lean-toolchain)
 [![Palomar registry entries](https://data.palomar-registry.org/badges/repo/shalunov/math.svg)](https://palomar-registry.org/?repo=shalunov%2Fmath)
 
 Standalone Lean proofs, one project per problem. Projects packaged for Palomar have a statement (`Challenge.lean`), a proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).

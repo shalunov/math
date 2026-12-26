@@ -59,7 +59,7 @@ AI-assisted work. See [formalization.yaml](formalization.yaml) for the roles of
 AI agents, sources and limits of review. No priority or peer-review claim
 is made.
 
-Use Lean and Mathlib `v4.35.0-rc2` as pinned in the project. From this folder:
+Use Lean and Mathlib `v4.35.0` as pinned in the project. From this folder:
 
 ```sh
 lake exe cache get

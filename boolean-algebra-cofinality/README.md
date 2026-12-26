@@ -33,7 +33,7 @@ lake exe cache get
 lake build Challenge Solution
 ```
 
-Target: Lean and Mathlib `v4.35.0-rc2`. Both packaged modules replay on
+Target: Lean and Mathlib `v4.35.0`. Both packaged modules replay on
 `v4.33.1`; both Solution theorems use only `propext`, `Classical.choice`
 and `Quot.sound`. The pinned registry snapshot subsequently passed verification and is registered as [PALOMAR-2026-12-16-000014 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1).
 See [CITATION.bib](CITATION.bib), [NOTICE](NOTICE), and the repository's

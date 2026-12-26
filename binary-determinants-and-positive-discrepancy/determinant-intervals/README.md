@@ -31,9 +31,11 @@ Use the Lean 4.35.0 toolchain specified in `lean-toolchain` and the Mathlib pin 
 ```sh
 lake exe cache get
 lake build BinaryRange
-bash verify.sh
+./verify.sh
 bash replay.sh
 ```
+
+Use `./verify.sh` for verification. It compiles `Check.lean` directly with `lake env lean`. There is no `Check` Lake target.
 
 The two Lean files are the entire new proof and audit source. The build uses the supplied Lake configuration and lockfile. `verify.sh` checks both files against an empty source baseline, verifies the revision and clean Mathlib checkout, runs stock Lean with trust level zero, prints the statements and axiom sets, and replays both project modules with stock `leanchecker`. The expected status 1 from `git diff --no-index --check` records an added file. Its diagnostic output must be empty.
 

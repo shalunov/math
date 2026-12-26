@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Topology.ContinuousMap.Weierstrass
 public import Minkowski50.BallSlice
 public import Minkowski50.SphereMoment

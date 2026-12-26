@@ -68,19 +68,18 @@ cardinal bound 2 to the less than κ, and there are only cf(κ) blocks. -/
 theorem cofinalBlocks (κ : Cardinal.{u}) :
     ∃ (I : Type u) (X : I → Type u), #I = κ.ord.cof ∧
       (∀ i, #(X i) < κ) ∧ (∀ μ < κ, ∃ i, μ ≤ #(X i)) := by
-  obtain ⟨I, f, hsup, hI⟩ := Ordinal.exists_lsub_cof κ.ord
-  refine ⟨I, fun i => (f i).card.out, hI, ?_, ?_⟩
+  obtain ⟨s, hs, hcard⟩ := Order.exists_cof_eq κ.ord.ToType
+  refine ⟨s, fun i => i.val.toOrd.val.card.out, hcard.trans (Ordinal.cof_toType _), ?_, ?_⟩
   · intro i
     rw [Cardinal.mk_out]
-    apply Cardinal.lt_ord.mp
-    rw [← hsup]
-    exact Ordinal.lt_lsub f i
+    exact Cardinal.lt_ord.mp i.val.toOrd.property
   · intro μ hμ
-    have hm : μ.ord < Ordinal.lsub f := by
-      rw [hsup]
-      exact Cardinal.ord_lt_ord.mpr hμ
-    obtain ⟨i, hi⟩ := Ordinal.lt_lsub_iff.mp hm
-    exact ⟨i, by simpa only [Cardinal.mk_out] using Cardinal.ord_le.mp hi⟩
+    let a : Set.Iio κ.ord := ⟨μ.ord, Cardinal.ord_lt_ord.mpr hμ⟩
+    obtain ⟨i, hi, hle⟩ := hs (Ordinal.ToType.mk a)
+    have h : a ≤ i.toOrd := (Ordinal.ToType.mk.le_symm_apply).mpr hle
+    refine ⟨⟨i, hi⟩, ?_⟩
+    rw [Cardinal.mk_out]
+    exact Cardinal.ord_le.mp h
 
 /-- Block generators have the exact requested supremum; all block unions
 also contribute no more than the requested number of generators. -/

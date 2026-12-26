@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
-cd -- "$ROOT"
-if [[ -z "${P3_MATHLIB_LEAN_PATH:-}" ]] && [[ "${P3_IN_LAKE_ENV:-0}" != 1 ]]; then
-  export P3_IN_LAKE_ENV=1
-  exec lake env bash "$ROOT/scripts/replay.sh" "$@"
+cd -- "$(dirname -- "$0")/.."
+if [[ $# -ne 0 ]]; then
+  echo "For historical replay options use the 4.33.1 checkout described in README.md" >&2
+  exit 2
 fi
-export P3_MATHLIB_LEAN_PATH="${P3_MATHLIB_LEAN_PATH:-${LEAN_PATH:-}}"
-exec python3 "$ROOT/scripts/replay.py" "$@"
+exec python3 scripts/replay.py

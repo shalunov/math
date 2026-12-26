@@ -34,11 +34,47 @@ From this directory, with elan installed:
 
 ```sh
 lake exe cache get
-lake build
+bash scripts/replay.sh
 lake comparator --config comparator.json
 ```
 
 The compatibility snapshot pins Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The challenge contains the expected statement placeholder; the solution imports only the completed proof and is checked separately.
+
+### Replay versions
+
+For the current port, start with a fresh project build directory. The script checks
+the compiler, manifest, dependency checkouts and all 373 sources, runs the default
+Lake build, audits both theorem axiom lists and invokes stock `leanchecker` on
+`Pass6StrictThermalPressure` and `Solution`. This local replay is separate from
+the hosted preflight and from registration.
+
+The original [source ledger](src/SHA256SUMS) matches the intermediate port
+`ef787a9fdc0de07ccf5637765fb9474c59d73288`. [SOURCE-PORT.tsv](SOURCE-PORT.tsv)
+maps the 371 original files to that port. The two comparison modules were
+added for the port. [CURRENT-PORT.tsv](CURRENT-PORT.tsv) records the 45
+subsequent changes in `d79e50a7cfd1671ea7eeebbf2d8eafd3f58358c3`.
+These include explicit arguments to measurable compositions, updated
+inequalities, measurability proofs and imports. Seventeen definitions moved
+from Classical, Model and Target into Gaussian, including
+`Paper3.StrictThermalPressure`. Their defining text is unchanged.
+The source ledger and this overlay together specify the current build.
+
+For historical Lean 4.33.1 replay, extract the exact release from a clone
+containing its history. Run these commands from this project directory
+with elan installed. The release includes its own toolchain, manifest,
+source checksums and original replay options.
+
+```sh
+set -eo pipefail
+release=$(mktemp -d)
+git -C .. archive bdbb6eed9c83b73170312c4f8ba1fbec0926cef0:quantum-p-spin-corrections | tar -x -C "$release"
+(
+  cd "$release"
+  (cd src && sha256sum -c SHA256SUMS)
+  lake exe cache get
+  bash scripts/replay.sh
+)
+```
 
 ## Attribution
 
