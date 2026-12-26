@@ -1,0 +1,85 @@
+IU321.common_mixed_from_ordinals.{u, v, w} {I : Type u} {Y : Type v} (n : I → ℕ) (f : (i : I) → (Fin (n i) ↪ X) → Y)
+  [Countable I] (ord : OrdinalCopy) (hf : MixedBorel n f) : ∃ e, BorelLift e ∧ PreservesShapes e ∧ MixedOn n f e
+IU321.mixed_on_same_copy.{u, v, w} {I : Type u} {Y : Type v} (n : I → ℕ) (f : (i : I) → (Fin (n i) ↪ X) → Y)
+  (e : Xh ↪ X)
+  (h :
+    ∀ (r : Roster n) (x y : Fin r.snd.snd.k ↪ Xh),
+      shape ⇑x = shape ⇑y → probe n f r (x.trans e) = probe n f r (y.trans e)) :
+  MixedOn n f e
+def IU321.OrdinalCopy.{u, w} : Prop :=
+∀ {J : Type u} [Countable J] (k : J → ℕ) (g : (j : J) → (Fin (k j) ↪ X) → Ordinal.{w}),
+  (∀ (j : J), OrdinalBorel (g j)) →
+    ∃ e,
+      BorelLift e ∧
+        PreservesShapes e ∧ ∀ (j : J) (x y : Fin (k j) ↪ Xh), shape ⇑x = shape ⇑y → g j (x.trans e) = g j (y.trans e)
+def IU321.MixedBorel.{u, v} : {I : Type u} → {Y : Type v} → (n : I → ℕ) → ((i : I) → (Fin (n i) ↪ X) → Y) → Prop :=
+fun {I} {Y} n f => ∀ (i j : I), MeasurableSet (equalArrays n f i j)
+def IU321.equalArrays.{u, v} : {I : Type u} →
+  {Y : Type v} →
+    (n : I → ℕ) → ((i : I) → (Fin (n i) ↪ X) → Y) → (i j : I) → Set ((Fin (n i) → ENum) × (Fin (n j) → ENum)) :=
+fun {I} {Y} n f i j => {z | ∃ s t, Presents z.1 s ∧ Presents z.2 t ∧ f i s = f j t}
+def IU321.MixedOn.{u, v} : {I : Type u} →
+  {Y : Type v} → (n : I → ℕ) → ((i : I) → (Fin (n i) ↪ X) → Y) → (Xh ↪ X) → Prop :=
+fun {I} {Y} n f e =>
+  ∀ (i j : I) (s s' : Fin (n i) ↪ Xh) (t t' : Fin (n j) ↪ Xh),
+    shape (joint s t) = shape (joint s' t') → (f i (s.trans e) = f j (t.trans e) ↔ f i (s'.trans e) = f j (t'.trans e))
+def IU321.PreservesShapes : (Xh ↪ X) → Prop :=
+fun e => ∀ (m : ℕ) (s : Fin m → Xh), shape (forgetX ∘ ⇑e ∘ s) = shape s
+def IU321.BorelLift : (Xh ↪ X) → Prop :=
+fun e => ∃ L, Measurable L ∧ ∀ (a : ENum), ↑(denote (L a)) = ↑(e (denote a))
+def IU321.OrdinalBorel.{w} : {m : ℕ} → ((Fin m ↪ X) → Ordinal.{w}) → Prop :=
+fun {m} g => (range g).Countable ∧ ∀ (o : Ordinal.{w}), MeasurableSet {a | ∃ x, Presents a x ∧ g x = o}
+def IU321.shape.{u_1} : {α : Type u_1} → (α → Xh) → Set (Set α) :=
+fun {α} s => insert ∅ (range (block s))
+def IU321.block.{u_1} : {α : Type u_1} → (α → Xh) → Finset InvariantsUniversality.RowPermutation.C → Set α :=
+fun {α} s D => {a | ∀ r ∈ D, a ∈ column s r}
+def IU321.joint : {m l : ℕ} → (Fin m ↪ Xh) → (Fin l ↪ Xh) → Fin m ⊕ Fin l → Xh :=
+fun {m l} s t => Sum.elim ⇑s ⇑t
+def IU321.probe.{u, v, w} : {I : Type u} →
+  {Y : Type v} → (n : I → ℕ) → ((i : I) → (Fin (n i) ↪ X) → Y) → (r : Roster n) → (Fin r.snd.snd.k ↪ X) → Ordinal.{w} :=
+fun {I} {Y} n f r x => bit (f r.fst ((leftMap r.snd.snd).trans x) = f r.snd.fst ((rightMap r.snd.snd).trans x))
+IU321.ordinalCopy_of_positive.{u, w} (h : PositiveOrdinalCopy) : OrdinalCopy
+IU321.realize_borel_equivalence.{u} {I : Type u} (n : I → ℕ) (R : TaggedTuple n → TaggedTuple n → Prop)
+  (heq : Equivalence R)
+  (hshape :
+    ∀ (i j : I) (s s' : Fin (n i) ↪ Xh) (t t' : Fin (n j) ↪ Xh),
+      shape (joint s t) = shape (joint s' t') → (R ⟨i, s⟩ ⟨j, t⟩ ↔ R ⟨i, s'⟩ ⟨j, t'⟩)) :
+  ∃ Y f,
+    MixedBorel n f ∧
+      ∀ (e : Xh ↪ X),
+        PreservesShapes e →
+          ∀ (i j : I) (s : Fin (n i) ↪ Xh) (t : Fin (n j) ↪ Xh), f i (s.trans e) = f j (t.trans e) ↔ R ⟨i, s⟩ ⟨j, t⟩
+IU321.finite_on_copies.{u} (m : ℕ) :
+  ∃ T,
+    T.Finite ∧
+      ∀ {Y : Type u} (f : (Fin m ↪ X) → Y) (e : Xh ↪ X),
+        MixedOn (fun x => m) (fun x => f) e → {a | f (a.1.trans e) = f (a.2.trans e)} ∈ T
+'IU321.common_mixed_from_ordinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.mixed_on_same_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.probe_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.shape_pullback_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.borelLift_iff_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.measurableSet_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.mixedBorel_iff_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.realize_borel_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.finite_on_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+def IU321.ArityOrdinalCopy.{w} : Prop :=
+∀ {J : ℕ → Type} [∀ (m : ℕ), Countable (J m)] (O : (m : ℕ) → J m → (Fin m ↪ X) → Ordinal.{w}),
+  (∀ (m : ℕ) (j : J m), OrdinalBorel (O m j)) →
+    ∃ e,
+      BorelLift e ∧
+        PreservesShapes e ∧
+          ∀ (m : ℕ) (j : J m) (x y : Fin m ↪ Xh), shape ⇑x = shape ⇑y → O m j (x.trans e) = O m j (y.trans e)
+IU321.arity_roster.{u, v, w} {I : Type u} [Countable I] {Y : Type v} (n : I → ℕ) (f : (i : I) → (Fin (n i) ↪ X) → Y)
+  (hf : MixedBorel n f) :
+  ∃ J O,
+    (∀ (m : ℕ), Countable (J m)) ∧
+      (∀ (m : ℕ) (j : J m), OrdinalBorel (O m j)) ∧
+        (∀ (m : ℕ) (j : J m) (x : Fin m ↪ X), O m j x = 0 ∨ O m j x = 1) ∧
+          ∀ (e : Xh ↪ X),
+            (∀ (m : ℕ) (j : J m) (x y : Fin m ↪ Xh), shape ⇑x = shape ⇑y → O m j (x.trans e) = O m j (y.trans e)) →
+              MixedOn n f e
+IU321.ordinalCopy_of_arity.{u, w} (h : ArityOrdinalCopy) : OrdinalCopy
+'IU321.arity_roster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU321.ordinalCopy_of_arity' depends on axioms: [propext, Classical.choice, Quot.sound]
