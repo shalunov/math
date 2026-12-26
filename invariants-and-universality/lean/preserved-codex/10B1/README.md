@@ -1,0 +1,7 @@
+# §10.B.1: random representatives in a collapse
+
+[`InvariantsUniversality.RandomCollapse10B1.printed_random_representatives_10_B_1`](src/RCEndpoint.lean#L76-L99) proves [the complete printed theorem](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L3784-L3810) in its ordinary ZFC Boolean-name presentation. It verifies the three exact equivalent clauses for arbitrary Borel degree-respecting (f), probability (ρ) and covering partial bijections including the identity; the diffuse-law random-algebra implication; and both directions of the atomless-random-algebra characterization by translation with one fixed ground parameter.
+
+The original [strict build](receipts/strict.log), [provider audit](receipts/providers.tsv), and [fresh replay](receipts/kernel.log) match the exact 12 original new Lean files and 86 unchanged public inputs selected by [repository source order](public-replay-order.tsv). The replay checks 40,654 reachable declarations in an empty kernel environment, compares the named theorem's type and proof, reports only the standard axioms, and explicitly excludes `FullHistoryNaturalAD` and the protected old translated obstruction. No next assignment or follow-on proof source is included.
+
+Original archive SHA-256 `b79f53dd83f64280fb461977304458dbc043bf7630b455eb36a5415f25801619`; Lean 4.35.0 / Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. No publication-time build.
