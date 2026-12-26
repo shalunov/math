@@ -1,0 +1,3 @@
+# The actual marked category rules from internal AD
+
+`marked_omegaMeet_of_AD` builds the needed countable internal choice bank from the actual definable relation code and same-model AD, and `marked_category_of_AD` and `Streams.of_AD` now supply all three exact CategoryRules. The source imports the prior exact public MarkedHit and J821Choice; J821Runs is unchanged. Strict, independent named stock kernel and fresh expanded-head checks exit zero; three standard-only reports. General differently placed KU, well-ordered union, RowDirection and the final same-bank arbitrary-model theorem remain open.
