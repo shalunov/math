@@ -534,6 +534,12 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | --- | --- | --- |
 | 8.2.3 | [Eventual membership in ideals](preserved-codex/823/src/IU823Scope.lean#L12-L35) | Arbitrary internal Turing-ideal assignments with no invariance, in all membership models of the stated ZF axioms and internal AD, including nonstandard models. [Verification](preserved-codex/823/README.md). |
 
+## Fixed and moving outputs
+
+| Printed claim | Lean theorem | Scope |
+| --- | --- | --- |
+| 16.4.3 | [Fixed and moving outputs](preserved-codex/1643/src/IU1643Result.lean#L60-L78) | Singular radius obstruction, exact strong-limit ℵω decoder criterion and list size, both ZFC nonimplications on infinite carriers, and the transfer under κ^ω=κ. Full ZFC satisfaction and decoder interpretation of the separate Hechler extension are not asserted. [Verification](preserved-codex/1643/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
@@ -579,4 +585,4 @@ These modules are published separately from the complete numbered results. They 
 | §16.4.10 | [Fixed-cardinal contrast and Cohen-spectrum adapter](preserved-codex/16410-scoped/FixedCardinalConsistency.lean#L51) | Checked native fixed-cardinal comparisons, omission and Cohen preservation. The contrast requires genuine `GCHPreparation`, `ForcingConstruction`, `MetricSources` and `NegativeSources`; the §16.4.12 adapter also requires actual trace realization and ordinary subset names. No external generic-model or relative-consistency conclusion is asserted. [Verification](preserved-codex/16410-scoped/README.md) |
 | §16.4.11 | [Beyond metrizable hosts](preserved-codex/16411-scoped/BeyondMetrizableHostsExact.lean#L608) | The actual simultaneous central involution is unconditionally checked. The positive SIN conclusion still needs the §16.4.10 GCH metrizable SIN universal-host producer, and the relative-consistency statement needs its actual forcing transfer. [Verification](preserved-codex/16411-scoped/README.md) |
 | §16.4.12 | [Cohen spectra via ordinary subset names and representation](preserved-codex/16412-model-trace/src/SpectrumFromModel.lean#L50-L79) · [Conditional Cohen spectrum](preserved-codex/16412-scoped/src/CohenSpectrum16412.lean#L54) | The checked spectrum and attainment use a supplied exact `IU16410.CohenExtension` plus `Full E E.ground.K`, the representation of every external subset of the old K. Ordinary subset names are constructed in the supplied model; a checked diagonal obstruction shows why a countable-ground trace does not meet the remaining full-representation premise. [Verification](preserved-codex/16412-model-trace/README.md) |
-| §16.4.3 | [Fixed and moving outputs](preserved-codex/1643-scoped/src/FixedAndMovingOutputs.lean#L26) | Checked ordinary decoder and rectangle minima, and concrete countermodels to both universal implications over infinite cardinals. The printed GCH and Hechler realization and formal syntactic nonprovability are not asserted. [Verification](preserved-codex/1643-scoped/README.md) |
+| §16.4.3 | [Fixed and moving outputs](preserved-codex/1643-scoped/src/FixedAndMovingOutputs.lean#L26) | Checked ordinary decoder and rectangle minima, and concrete countermodels to both universal implications over infinite cardinals. The printed GCH and Hechler realization and formal syntactic nonprovability are not asserted. These components are used unchanged in the [whole displayed corollary](preserved-codex/1643/src/IU1643Result.lean#L60-L78). [Verification](preserved-codex/1643-scoped/README.md) |
