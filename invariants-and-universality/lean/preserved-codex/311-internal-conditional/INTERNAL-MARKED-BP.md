@@ -1,0 +1,3 @@
+# Internal marked-board Baire property from AD
+
+The two exact files use the existing public 61-module order. The category selector is the byte-identical public `J821Category`, and the streams use the existing internal nominal `IU311Actual`. The checked scope gives the same-model marked Baire property on every internally numbered marked board (including singleton cases), a local selection and its streams receiver. It does not prove full internal §3.1.1. Exact original strict, independently named stock-kernel and fresh import receipts are preserved. Four strict named reports use the standard trio.

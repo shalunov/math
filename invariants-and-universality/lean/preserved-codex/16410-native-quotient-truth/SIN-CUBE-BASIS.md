@@ -1,0 +1,3 @@
+# Internally coded normal cube basis for metrizable SIN groups
+
+`IU16410.SINMetric.normal_cube_basis` constructs the literal model-internal omega-indexed cofinal symmetric conjugation-invariant neighborhoods, with each successor triple product contained in its predecessor. It uses actual internal finite recursion and the exact public group and cardinal base. The original strict and independently named kernel commands each exited zero for both source files; 3 named standard-or-empty reports are preserved. No numerical distance, triangle, ball comparison, GCH host, central omission, or whole §16.4.10 is claimed.
