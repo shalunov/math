@@ -1,0 +1,912 @@
+Steps.successive : Steps.GroundGCH →
+  ∃ g L,
+    Nonempty g.Full ∧
+      g.Signed ∧
+        g.Size ∧
+          g.Closed ∧
+            g.CC ∧
+              IU1635.Universal g.Full (Order.succ nu) g.host ∧
+                Intermediate (EastonGround.PosetRO g.Full) L ∧
+                  ∃ F e,
+                    Steps.Wins F ∧
+                      Function.Surjective e ∧
+                        Nontrivial (EastonGround.PosetRO (Steps.Pair F e)) ∧
+                          IU1635.Preserves (Steps.Pair F e) ∧
+                            IU1635.CC (Steps.Pair F e) lam ∧
+                              Cardinal.mk (Steps.Pair F e) ≤ theta ∧
+                                ∃ W, Steps.ModelData (EastonGround.PosetRO (Steps.Pair F e)) L W
+successive_cases : Steps.GroundGCH →
+  ∃ g L,
+    Nonempty g.Full ∧
+      g.Signed ∧
+        g.Size ∧
+          g.Closed ∧
+            g.CC ∧
+              IU1635.Universal g.Full (Order.succ nu) g.host ∧
+                Intermediate (EastonGround.PosetRO g.Full) L ∧
+                  ∃ F e,
+                    Steps.Wins F ∧
+                      Function.Surjective e ∧
+                        Nontrivial (EastonGround.PosetRO (Steps.Pair F e)) ∧
+                          IU1635.Preserves (Steps.Pair F e) ∧
+                            IU1635.CC (Steps.Pair F e) lam ∧ Cardinal.mk (Steps.Pair F e) ≤ theta ∧ ∃ W, Cases L W
+structure IU.Model1636.Steps.ModelData (A : Type) [CompleteBooleanAlgebra A]
+  (L : IU.Root.Ch17.JointGroups.IntervalLadderSystem lam nu) (W : EastonBV.Name A) : Prop
+number of parameters: 4
+fields:
+  IU.Model1636.Steps.ModelData.continuum : IU1633.Names.NamedContinuum A lam
+  IU.Model1636.Steps.ModelData.powerNu : FinalPower A nu theta
+  IU.Model1636.Steps.ModelData.powerLam : FinalPower A lam theta
+  IU.Model1636.Steps.ModelData.streams : Steps.Streams A
+  IU.Model1636.Steps.ModelData.decoder : NamedOne A lam
+  IU.Model1636.Steps.ModelData.ladders : GuessTruth A L
+  IU.Model1636.Steps.ModelData.test : Steps.NamedDecoder W
+  IU.Model1636.Steps.ModelData.reals : Steps.RealHost W
+  IU.Model1636.Steps.ModelData.roster : Steps.RealList A
+  IU.Model1636.Steps.ModelData.lower : IU1633.Lower A lam
+  IU.Model1636.Steps.ModelData.square : Steps.LabeledSquare W
+constructor:
+  IU.Model1636.Steps.ModelData.mk {A : Type} [CompleteBooleanAlgebra A]
+    {L : IU.Root.Ch17.JointGroups.IntervalLadderSystem lam nu} {W : EastonBV.Name A}
+    (continuum : IU1633.Names.NamedContinuum A lam) (powerNu : FinalPower A nu theta)
+    (powerLam : FinalPower A lam theta) (streams : Steps.Streams A) (decoder : NamedOne A lam)
+    (ladders : GuessTruth A L) (test : Steps.NamedDecoder W) (reals : Steps.RealHost W) (roster : Steps.RealList A)
+    (lower : IU1633.Lower A lam) (square : Steps.LabeledSquare W) : Steps.ModelData A L W
+def IU.Model1636.Steps.NamedDecoder : {A : Type} → [inst : CompleteBooleanAlgebra A] → EastonBV.Name A → Prop :=
+fun {A} [CompleteBooleanAlgebra A] W =>
+  W.sub (IU1633.Names.space A (Fin 2)) = ⊤ ∧
+    IU1633.Names.NamedFSigma (Fin 2) W ∧ IU1633.Names.universalTruth axis W = ⊤ ∧ NamedBits W ∧ RealTargets W
+inductive IU.Model1636.Hosts.Borel : {A I : Type} → [CompleteBooleanAlgebra A] → IU1633.Test A I → Prop
+number of parameters: 3
+constructors:
+IU.Model1636.Hosts.Borel.const : ∀ {A I : Type} [inst : CompleteBooleanAlgebra A] (b : A), Borel fun x => b
+IU.Model1636.Hosts.Borel.coord : ∀ {A I : Type} [inst : CompleteBooleanAlgebra A] (i : I) (n : ℕ), Borel fun x => x i n
+IU.Model1636.Hosts.Borel.neg : ∀ {A I : Type} [inst : CompleteBooleanAlgebra A] {f : IU1633.Test A I},
+  Borel f → Borel fun x => (f x)ᶜ
+IU.Model1636.Hosts.Borel.union : ∀ {A I : Type} [inst : CompleteBooleanAlgebra A] {J : Type} [Countable J]
+  (f : J → IU1633.Test A I), (∀ (j : J), Borel (f j)) → Borel fun x => ⨆ j, f j x
+structure IU.Model1636.Hosts.Tables {A : Type} [CompleteBooleanAlgebra A] (W : EastonBV.Name A)
+  (r : V → IU1633.RealName A) : Prop
+number of parameters: 4
+fields:
+  IU.Model1636.Hosts.Tables.bijective : Steps.Bijection r
+  IU.Model1636.Hosts.Tables.faithful : ∀ (p : A) (x y : Point A),
+      p ≤ IU1632.Index.agree x y ↔ IU1633.Agree p (IU1633.realOfColor r x) (IU1633.realOfColor r y)
+  IU.Model1636.Hosts.Tables.square : ∃ F,
+      F.run = IU1633.readRows (IU1633.Names.test W) ∧
+        (∀ (p : A) (M : IU1645.GroupName A lam),
+            M.Laws p → Factor F r p (fun q x => M.has q (x 0) ∧ M.has q (x 1)) fun x => M.mul (x 0) (x 1)) ∧
+          ∃ H,
+            (∀ (x : Fin 2 → IU1645.Val A lam),
+                IU1633.realOfColor r (H.run x) =
+                  IU1633.readRows (IU1633.Names.test W) fun i => IU1633.realOfColor r (x i)) ∧
+              ∀ (t : Square → Point A), ∃ g, ∀ (u : Square), (H.run fun i => g i (u i)) = t u
+  IU.Model1636.Hosts.Tables.finite : ∀ (n : ℕ),
+      ∃ F,
+        (∀ (m : ℕ),
+            ∃ K,
+              K.sub (IU1633.Names.space A (Fin (n + 1))) = ⊤ ∧
+                Borel (IU1633.Names.test K) ∧
+                  (∀ (x : Fin (n + 1) → IU1633.RealName A), IU1633.Names.test K x = F.run x m) ∧
+                    IU1633.Names.universalTruth (fun i x => x i) K = ⊤) ∧
+          (∀ (p : A) (T : IU1645.TensorName A (Fin (n + 1)) lam), T.Laws p → Factor F r p T.typed T.op) ∧
+            ∃ H,
+              (∀ (x : Fin (n + 1) → IU1645.Val A lam),
+                  IU1633.realOfColor r (H.run x) = F.run fun i => IU1633.realOfColor r (x i)) ∧
+                ∀ (t : (Fin (n + 1) → V) → Point A), ∃ g, ∀ (u : Fin (n + 1) → V), (H.run fun i => g i (u i)) = t u
+constructor:
+  IU.Model1636.Hosts.Tables.mk {A : Type} [CompleteBooleanAlgebra A] {W : EastonBV.Name A} {r : V → IU1633.RealName A}
+    (bijective : Steps.Bijection r)
+    (faithful :
+      ∀ (p : A) (x y : Point A),
+        p ≤ IU1632.Index.agree x y ↔ IU1633.Agree p (IU1633.realOfColor r x) (IU1633.realOfColor r y))
+    (square :
+      ∃ F,
+        F.run = IU1633.readRows (IU1633.Names.test W) ∧
+          (∀ (p : A) (M : IU1645.GroupName A lam),
+              M.Laws p → Factor F r p (fun q x => M.has q (x 0) ∧ M.has q (x 1)) fun x => M.mul (x 0) (x 1)) ∧
+            ∃ H,
+              (∀ (x : Fin 2 → IU1645.Val A lam),
+                  IU1633.realOfColor r (H.run x) =
+                    IU1633.readRows (IU1633.Names.test W) fun i => IU1633.realOfColor r (x i)) ∧
+                ∀ (t : Square → Point A), ∃ g, ∀ (u : Square), (H.run fun i => g i (u i)) = t u)
+    (finite :
+      ∀ (n : ℕ),
+        ∃ F,
+          (∀ (m : ℕ),
+              ∃ K,
+                K.sub (IU1633.Names.space A (Fin (n + 1))) = ⊤ ∧
+                  Borel (IU1633.Names.test K) ∧
+                    (∀ (x : Fin (n + 1) → IU1633.RealName A), IU1633.Names.test K x = F.run x m) ∧
+                      IU1633.Names.universalTruth (fun i x => x i) K = ⊤) ∧
+            (∀ (p : A) (T : IU1645.TensorName A (Fin (n + 1)) lam), T.Laws p → Factor F r p T.typed T.op) ∧
+              ∃ H,
+                (∀ (x : Fin (n + 1) → IU1645.Val A lam),
+                    IU1633.realOfColor r (H.run x) = F.run fun i => IU1633.realOfColor r (x i)) ∧
+                  ∀ (t : (Fin (n + 1) → V) → Point A), ∃ g, ∀ (u : Fin (n + 1) → V), (H.run fun i => g i (u i)) = t u) :
+    Tables W r
+structure IU.Model1636.Hosts.Cases {A : Type} [CompleteBooleanAlgebra A] (L : Ladder) (W : EastonBV.Name A) : Prop
+number of parameters: 4
+fields:
+  IU.Model1636.Hosts.Cases.data : Steps.ModelData A L W
+  IU.Model1636.Hosts.Cases.tables : ∃ r, Tables W r
+  IU.Model1636.Hosts.Cases.all_sizes : ∀ (E : Semi.Theory A), Semi.bad E = Semi.unboundedBad E
+  IU.Model1636.Hosts.Cases.semigroups : ∀ (E : Semi.Theory A),
+      (Semi.bad E = ⊥ ↔ Semi.Triple E) ∧ Semi.Positive E ∧ Semi.Negative E
+constructor:
+  IU.Model1636.Hosts.Cases.mk {A : Type} [CompleteBooleanAlgebra A] {L : Ladder} {W : EastonBV.Name A}
+    (data : Steps.ModelData A L W) (tables : ∃ r, Tables W r)
+    (all_sizes : ∀ (E : Semi.Theory A), Semi.bad E = Semi.unboundedBad E)
+    (semigroups : ∀ (E : Semi.Theory A), (Semi.bad E = ⊥ ↔ Semi.Triple E) ∧ Semi.Positive E ∧ Semi.Negative E) :
+    Cases L W
+def IU1645.GroupName.exponent.{u} : {B : Type u} →
+  [inst : CompleteBooleanAlgebra B] → {a : Cardinal.{u}} → IU1645.GroupName B a → B → ℕ → Prop :=
+fun {B} [CompleteBooleanAlgebra B] {a} G p e =>
+  ∀ q ≤ p, ∀ (x : IU1645.Val B a), G.has q x → q ≤ IU1632.Index.agree (G.power x e) G.unit
+def IU1645.GroupName.embedsBy.{u} : {B : Type u} →
+  [inst : CompleteBooleanAlgebra B] →
+    {a κ : Cardinal.{u}} → IU1645.GroupName B a → IU1645.GroupName B κ → B → (IU1645.Val B a → IU1645.Val B κ) → Prop :=
+fun {B} [CompleteBooleanAlgebra B] {a κ} G H p f =>
+  (∀ q ≤ p, ∀ (x : IU1645.Val B a), G.has q x → H.has q (f x)) ∧
+    (∀ q ≤ p,
+        ∀ (x y : IU1645.Val B a),
+          G.has q x → G.has q y → (q ≤ IU1632.Index.agree x y ↔ q ≤ IU1632.Index.agree (f x) (f y))) ∧
+      (∀ q ≤ p,
+          ∀ (x y : IU1645.Val B a),
+            G.has q x → G.has q y → q ≤ IU1632.Index.agree (f (G.mul x y)) (H.mul (f x) (f y))) ∧
+        p ≤ IU1632.Index.agree (f G.unit) H.unit
+structure IU1645.TensorName.{u} (B I : Type u) [CompleteBooleanAlgebra B] (a : Cardinal.{u}) : Type u
+number of parameters: 4
+fields:
+  IU1645.TensorName.input : I → IU1645.GroupName B a
+  IU1645.TensorName.output : IU1645.GroupName B a
+  IU1645.TensorName.op : (I → IU1645.Val B a) → IU1645.Val B a
+constructor:
+  IU1645.TensorName.mk.{u} {B I : Type u} [CompleteBooleanAlgebra B] {a : Cardinal.{u}}
+    (input : I → IU1645.GroupName B a) (output : IU1645.GroupName B a) (op : (I → IU1645.Val B a) → IU1645.Val B a) :
+    IU1645.TensorName B I a
+structure IU1645.TensorName.Laws.{u} {B : Type u} [CompleteBooleanAlgebra B] {a : Cardinal.{u}} {I : Type u}
+  (T : IU1645.TensorName B I a) (p : B) : Prop
+number of parameters: 6
+fields:
+  IU1645.TensorName.Laws.inputs : ∀ (i : I), (T.input i).abelian p
+  IU1645.TensorName.Laws.out : T.output.abelian p
+  IU1645.TensorName.Laws.mem : ∀ q ≤ p, ∀ (x : I → IU1645.Val B a), T.typed q x → T.output.has q (T.op x)
+  IU1645.TensorName.Laws.congr : ∀ q ≤ p,
+      ∀ (x y : I → IU1645.Val B a),
+        T.typed q x →
+          T.typed q y → (∀ (i : I), q ≤ IU1632.Index.agree (x i) (y i)) → q ≤ IU1632.Index.agree (T.op x) (T.op y)
+  IU1645.TensorName.Laws.additive : ∀ q ≤ p,
+      ∀ (x : I → IU1645.Val B a),
+        T.typed q x →
+          ∀ (i : I) (y : IU1645.Val B a),
+            (T.input i).has q y →
+              q ≤
+                IU1632.Index.agree (T.op (Function.update x i ((T.input i).mul (x i) y)))
+                  (T.output.mul (T.op x) (T.op (Function.update x i y)))
+constructor:
+  IU1645.TensorName.Laws.mk.{u} {B : Type u} [CompleteBooleanAlgebra B] {a : Cardinal.{u}} {I : Type u}
+    {T : IU1645.TensorName B I a} {p : B} (inputs : ∀ (i : I), (T.input i).abelian p) (out : T.output.abelian p)
+    (mem : ∀ q ≤ p, ∀ (x : I → IU1645.Val B a), T.typed q x → T.output.has q (T.op x))
+    (congr :
+      ∀ q ≤ p,
+        ∀ (x y : I → IU1645.Val B a),
+          T.typed q x →
+            T.typed q y → (∀ (i : I), q ≤ IU1632.Index.agree (x i) (y i)) → q ≤ IU1632.Index.agree (T.op x) (T.op y))
+    (additive :
+      ∀ q ≤ p,
+        ∀ (x : I → IU1645.Val B a),
+          T.typed q x →
+            ∀ (i : I) (y : IU1645.Val B a),
+              (T.input i).has q y →
+                q ≤
+                  IU1632.Index.agree (T.op (Function.update x i ((T.input i).mul (x i) y)))
+                    (T.output.mul (T.op x) (T.op (Function.update x i y)))) :
+    T.Laws p
+def IU1645.TensorName.embeds.{u} : {B : Type u} →
+  [inst : CompleteBooleanAlgebra B] →
+    {a κ : Cardinal.{u}} → {I : Type u} → IU1645.TensorName B I a → IU1645.TensorName B I κ → B → Prop :=
+fun {B} [CompleteBooleanAlgebra B] {a κ} {I} T H p =>
+  ∃ f g,
+    (∀ (i : I), (T.input i).embedsBy (H.input i) p (f i)) ∧
+      T.output.embedsBy H.output p g ∧
+        ∀ q ≤ p, ∀ (x : I → IU1645.Val B a), T.typed q x → q ≤ IU1632.Index.agree (g (T.op x)) (H.op fun i => f i (x i))
+structure IU1645.Problem.Exact.{u} {B : Type u} [CompleteBooleanAlgebra B] (P : IU1645.Problem B) (μ : Cardinal.{u}) :
+  Prop
+number of parameters: 4
+fields:
+  IU1645.Problem.Exact.attained : P.Cover μ.ord ⊤
+  IU1645.Problem.Exact.shorter : ∀ τ < μ.ord, ∀ (p : B), ⊥ < p → ¬P.Cover τ p
+  IU1645.Problem.Exact.number : ∀ (p : B), ⊥ < p → P.value p = ↑μ
+constructor:
+  IU1645.Problem.Exact.mk.{u} {B : Type u} [CompleteBooleanAlgebra B] {P : IU1645.Problem B} {μ : Cardinal.{u}}
+    (attained : P.Cover μ.ord ⊤) (shorter : ∀ τ < μ.ord, ∀ (p : B), ⊥ < p → ¬P.Cover τ p)
+    (number : ∀ (p : B), ⊥ < p → P.value p = ↑μ) : P.Exact μ
+structure IU.Model1636.Hosts.Binary.Elementary {A : Type} [CompleteBooleanAlgebra A] (G : IU1645.GroupName A lam)
+  (p : A) : Prop
+number of parameters: 4
+fields:
+  IU.Model1636.Hosts.Binary.Elementary.ab : G.abelian p
+  IU.Model1636.Hosts.Binary.Elementary.two : ∀ q ≤ p,
+      ∀ (x : IU1645.Val A lam), G.has q x → q ≤ IU1632.Index.agree (G.mul x x) G.unit
+constructor:
+  IU.Model1636.Hosts.Binary.Elementary.mk {A : Type} [CompleteBooleanAlgebra A] {G : IU1645.GroupName A lam} {p : A}
+    (ab : G.abelian p)
+    (two : ∀ q ≤ p, ∀ (x : IU1645.Val A lam), G.has q x → q ≤ IU1632.Index.agree (G.mul x x) G.unit) : Elementary G p
+def IU.Model1636.Hosts.Binary.Section.fresh : {A : Type} →
+  [inst : CompleteBooleanAlgebra A] → {p : A} → {G : IU1645.GroupName A lam} → Elementary G p → V → A :=
+fun {A} [CompleteBooleanAlgebra A] {p} {G} h i =>
+  (⨆ u, IU1632.Index.agree (Section.gen h i).val ((Section.sum h) ↑u).val)ᶜ
+structure IU.Model1636.Hosts.Binary.Section.Reads {A : Type} [CompleteBooleanAlgebra A] {p : A}
+  {G : IU1645.GroupName A lam} (h : Elementary G p) (q : A) (x : Point A) (u : W V) : Prop
+number of parameters: 8
+fields:
+  IU.Model1636.Hosts.Binary.Section.Reads.active : Section.Active h q u
+  IU.Model1636.Hosts.Binary.Section.Reads.atSum : q ≤ IU1632.Index.agree x ((Section.sum h) u).val
+constructor:
+  IU.Model1636.Hosts.Binary.Section.Reads.mk {A : Type} [CompleteBooleanAlgebra A] {p : A} {G : IU1645.GroupName A lam}
+    {h : Elementary G p} {q : A} {x : Point A} {u : W V} (active : Section.Active h q u)
+    (atSum : q ≤ IU1632.Index.agree x ((Section.sum h) u).val) : Section.Reads h q x u
+structure IU.Model1636.Hosts.Binary.Guest {A : Type} [CompleteBooleanAlgebra A] (T : Two A) (p : A) : Prop
+number of parameters: 4
+fields:
+  IU.Model1636.Hosts.Binary.Guest.laws : IU1645.TensorName.Laws T p
+  IU.Model1636.Hosts.Binary.Guest.src : ∀ (i : Fin 2), Elementary (T.input i) p
+  IU.Model1636.Hosts.Binary.Guest.dst : Elementary T.output p
+constructor:
+  IU.Model1636.Hosts.Binary.Guest.mk {A : Type} [CompleteBooleanAlgebra A] {T : Two A} {p : A}
+    (laws : IU1645.TensorName.Laws T p) (src : ∀ (i : Fin 2), Elementary (T.input i) p) (dst : Elementary T.output p) :
+    Guest T p
+def IU.Model1636.Hosts.Binary.Bounded : {A : Type} → [inst : CompleteBooleanAlgebra A] → Two A → A → Prop :=
+fun {A} [CompleteBooleanAlgebra A] T p =>
+  IU1645.TensorName.Laws T p ∧ (∀ (i : Fin 2), (T.input i).exponent p 2) ∧ T.output.exponent p 2
+def IU.Model1636.Hosts.Binary.host : {A : Type} →
+  [inst : CompleteBooleanAlgebra A] → Operation A (Fin 2) → {r : V → IU1633.RealName A} → Steps.Bijection r → Two A :=
+fun {A} [CompleteBooleanAlgebra A] F {r} hr =>
+  { input := fun x => IU1645.TG.group code, output := out hr, op := fun x => app F hr (x 0) (x 1) }
+def IU.Model1636.Hosts.Binary.Chart.domain : {A : Type} →
+  [CompleteBooleanAlgebra A] → {s : Chart.Sheet} → Chart.Page A ↥s → A :=
+fun {A} [CompleteBooleanAlgebra A] {s} x => ⨅ i, Chart.first x i ↑i
+def IU.Model1636.Hosts.Binary.Chart.Represents : {A : Type} →
+  [inst : CompleteBooleanAlgebra A] →
+    {s : Chart.Sheet} → (V → IU1633.RealName A) → A → Chart.Page A ↥s → Point A → Prop :=
+fun {A} [CompleteBooleanAlgebra A] {s} r p x z =>
+  p ≤ Chart.domain x ∧ ∀ b ≤ p, ∀ (a : ↥s → J), Chart.Trace r b x a → IU1645.TG.At code b z (Chart.vec a)
+structure IU.Model1636.Hosts.Binary.Chart.Atlas {A : Type} [CompleteBooleanAlgebra A] (r : V → IU1633.RealName A) : Prop
+number of parameters: 3
+fields:
+  IU.Model1636.Hosts.Binary.Chart.Atlas.count : Countable Chart.Sheet
+  IU.Model1636.Hosts.Binary.Chart.Atlas.borel : ∀ {U : Type} {s : Chart.Sheet} (x : Chart.Args A U → Chart.Page A ↥s),
+      Chart.BP x → Borel fun w => Chart.domain (x w)
+  IU.Model1636.Hosts.Binary.Chart.Atlas.onto : ∀ (p : A),
+      ⊥ < p → ∀ (z : Point A), ∃ b, ⊥ < b ∧ b ≤ p ∧ ∃ s x, Chart.Represents r b x z
+  IU.Model1636.Hosts.Binary.Chart.Atlas.total : ∀ (p : A) (s : Chart.Sheet) (x : Chart.Page A ↥s),
+      p ≤ Chart.domain x → ∃ z, Chart.Represents r p x z
+  IU.Model1636.Hosts.Binary.Chart.Atlas.index : ∀ (p : A),
+      ⊥ < p →
+        ∀ (s t : Chart.Sheet) (x : Chart.Page A ↥s) (y : Chart.Page A ↥t) (z : Point A),
+          Chart.Represents r p x z → Chart.Represents r p y z → s = t
+  IU.Model1636.Hosts.Binary.Chart.Atlas.unique : ∀ (p : A) (s : Chart.Sheet) (x y : Chart.Page A ↥s) (z : Point A),
+      Chart.Represents r p x z → Chart.Represents r p y z → ∀ (i : ↥s) (d : Fin 2), IU1633.Agree p (x i d) (y i d)
+  IU.Model1636.Hosts.Binary.Chart.Atlas.single : ∀ (p : A) (s : Chart.Sheet) (x : Chart.Page A ↥s) (z w : Point A),
+      Chart.Represents r p x z → Chart.Represents r p x w → p ≤ IU1632.Index.agree z w
+  IU.Model1636.Hosts.Binary.Chart.Atlas.stable : ∀ (p : A) (s : Chart.Sheet) (x : Chart.Page A ↥s) (z w : Point A),
+      Chart.Represents r p x z → p ≤ IU1632.Index.agree w z → Chart.Represents r p x w
+  IU.Model1636.Hosts.Binary.Chart.Atlas.source : ∀ (p : A) (s : Chart.Sheet) (x y : Chart.Page A ↥s) (z : Point A),
+      Chart.Represents r p x z → (∀ (i : ↥s) (d : Fin 2), IU1633.Agree p (x i d) (y i d)) → Chart.Represents r p y z
+constructor:
+  IU.Model1636.Hosts.Binary.Chart.Atlas.mk {A : Type} [CompleteBooleanAlgebra A] {r : V → IU1633.RealName A}
+    (count : Countable Chart.Sheet)
+    (borel :
+      ∀ {U : Type} {s : Chart.Sheet} (x : Chart.Args A U → Chart.Page A ↥s),
+        Chart.BP x → Borel fun w => Chart.domain (x w))
+    (onto : ∀ (p : A), ⊥ < p → ∀ (z : Point A), ∃ b, ⊥ < b ∧ b ≤ p ∧ ∃ s x, Chart.Represents r b x z)
+    (total : ∀ (p : A) (s : Chart.Sheet) (x : Chart.Page A ↥s), p ≤ Chart.domain x → ∃ z, Chart.Represents r p x z)
+    (index :
+      ∀ (p : A),
+        ⊥ < p →
+          ∀ (s t : Chart.Sheet) (x : Chart.Page A ↥s) (y : Chart.Page A ↥t) (z : Point A),
+            Chart.Represents r p x z → Chart.Represents r p y z → s = t)
+    (unique :
+      ∀ (p : A) (s : Chart.Sheet) (x y : Chart.Page A ↥s) (z : Point A),
+        Chart.Represents r p x z → Chart.Represents r p y z → ∀ (i : ↥s) (d : Fin 2), IU1633.Agree p (x i d) (y i d))
+    (single :
+      ∀ (p : A) (s : Chart.Sheet) (x : Chart.Page A ↥s) (z w : Point A),
+        Chart.Represents r p x z → Chart.Represents r p x w → p ≤ IU1632.Index.agree z w)
+    (stable :
+      ∀ (p : A) (s : Chart.Sheet) (x : Chart.Page A ↥s) (z w : Point A),
+        Chart.Represents r p x z → p ≤ IU1632.Index.agree w z → Chart.Represents r p x w)
+    (source :
+      ∀ (p : A) (s : Chart.Sheet) (x y : Chart.Page A ↥s) (z : Point A),
+        Chart.Represents r p x z →
+          (∀ (i : ↥s) (d : Fin 2), IU1633.Agree p (x i d) (y i d)) → Chart.Represents r p y z) :
+    Chart.Atlas r
+structure IU.Model1636.Hosts.Binary.Chart.Presentation {A : Type} [CompleteBooleanAlgebra A] (r : V → IU1633.RealName A)
+  (H : Two A) : Prop
+number of parameters: 4
+fields:
+  IU.Model1636.Hosts.Binary.Chart.Presentation.named : ∀ {U : Type} {T : IU1633.Test A U},
+      Borel T → ∃ D, D.sub (IU1633.Names.space A U) = ⊤ ∧ IU1633.Names.test D = T
+  IU.Model1636.Hosts.Binary.Chart.Presentation.charts : Chart.Atlas r
+  IU.Model1636.Hosts.Binary.Chart.Presentation.reals : Steps.Bijection r
+  IU.Model1636.Hosts.Binary.Chart.Presentation.inputFull : ∀ (i : Fin 2) (z : IU1645.Val A lam),
+      (H.input i).carrier z = ⊤
+  IU.Model1636.Hosts.Binary.Chart.Presentation.inputZero : ∀ (i : Fin 2) (x : Chart.Page A ↥∅),
+      Chart.Represents r ⊤ x (H.input i).unit
+  IU.Model1636.Hosts.Binary.Chart.Presentation.inputInv : ∀ (i : Fin 2) (z : IU1645.Val A lam), (H.input i).inv z = z
+  IU.Model1636.Hosts.Binary.Chart.Presentation.count : ∀ (s t : Chart.Sheet), Countable (Chart.Pick s t)
+  IU.Model1636.Hosts.Binary.Chart.Presentation.inputBorel : ∀ {U : Type} {s t : Chart.Sheet}
+      (x : Chart.Args A U → Chart.Page A ↥s) (y : Chart.Args A U → Chart.Page A ↥t),
+      Chart.BP x →
+        Chart.BP y →
+          ∀ (g : Chart.Pick s t), (Borel fun w => Chart.piece (x w) (y w) g) ∧ Chart.BP fun w => Chart.sub (x w) (y w) g
+  IU.Model1636.Hosts.Binary.Chart.Presentation.inputTotal : ∀ (p : A) (s t : Chart.Sheet) (x : Chart.Page A ↥s)
+      (y : Chart.Page A ↥t) (z w : Point A),
+      Chart.Represents r p x z → Chart.Represents r p y w → p ≤ ⨆ g, Chart.piece x y g
+  IU.Model1636.Hosts.Binary.Chart.Presentation.inputAdd : ∀ (i : Fin 2) (p : A) (s t : Chart.Sheet)
+      (x : Chart.Page A ↥s) (y : Chart.Page A ↥t) (z w : Point A),
+      Chart.Represents r p x z →
+        Chart.Represents r p y w →
+          ∀ (g : Chart.Pick s t), p ≤ Chart.piece x y g → Chart.Represents r p (Chart.sub x y g) ((H.input i).mul z w)
+  IU.Model1636.Hosts.Binary.Chart.Presentation.outputFull : ∀ (z : IU1645.Val A lam), H.output.carrier z = ⊤
+  IU.Model1636.Hosts.Binary.Chart.Presentation.outputEq : ∀ (p : A) (z w : Point A),
+      p ≤ IU1632.Index.agree z w ↔ IU1633.Agree p (bits (readY r z)) (bits (readY r w))
+  IU.Model1636.Hosts.Binary.Chart.Presentation.outputOnto : ∀ (y : IU1633.RealName A), ∃ z, bits (readY r z) = y
+  IU.Model1636.Hosts.Binary.Chart.Presentation.outputZero : readY r H.output.unit = 0
+  IU.Model1636.Hosts.Binary.Chart.Presentation.outputInv : ∀ (z : IU1645.Val A lam), H.output.inv z = z
+  IU.Model1636.Hosts.Binary.Chart.Presentation.outputAdd : ∀ (z w : IU1645.Val A lam),
+      readY r (H.output.mul z w) = readY r z + readY r w
+  IU.Model1636.Hosts.Binary.Chart.Presentation.outputBorel : ∀ {U : Type} (a b : Chart.Args A U → IU1633.RealName A),
+      Chart.BR a → Chart.BR b → Chart.BY fun t => asY (a t) + asY (b t)
+  IU.Model1636.Hosts.Binary.Chart.Presentation.operation : ∀ (s t : Chart.Sheet),
+      ∃ f,
+        (∀ {U : Type} (x : Chart.Args A U → Chart.Page A ↥s) (y : Chart.Args A U → Chart.Page A ↥t),
+            Chart.BP x → Chart.BP y → Chart.BY fun w => f (x w) (y w)) ∧
+          ∀ (p : A) (x : Chart.Page A ↥s) (y : Chart.Page A ↥t) (z w : Point A),
+            Chart.Represents r p x z →
+              Chart.Represents r p y w → IU1633.Agree p (bits (readY r (H.op (duo z w)))) (bits (f x y))
+constructor:
+  IU.Model1636.Hosts.Binary.Chart.Presentation.mk {A : Type} [CompleteBooleanAlgebra A] {r : V → IU1633.RealName A}
+    {H : Two A}
+    (named :
+      ∀ {U : Type} {T : IU1633.Test A U}, Borel T → ∃ D, D.sub (IU1633.Names.space A U) = ⊤ ∧ IU1633.Names.test D = T)
+    (charts : Chart.Atlas r) (reals : Steps.Bijection r)
+    (inputFull : ∀ (i : Fin 2) (z : IU1645.Val A lam), (H.input i).carrier z = ⊤)
+    (inputZero : ∀ (i : Fin 2) (x : Chart.Page A ↥∅), Chart.Represents r ⊤ x (H.input i).unit)
+    (inputInv : ∀ (i : Fin 2) (z : IU1645.Val A lam), (H.input i).inv z = z)
+    (count : ∀ (s t : Chart.Sheet), Countable (Chart.Pick s t))
+    (inputBorel :
+      ∀ {U : Type} {s t : Chart.Sheet} (x : Chart.Args A U → Chart.Page A ↥s) (y : Chart.Args A U → Chart.Page A ↥t),
+        Chart.BP x →
+          Chart.BP y →
+            ∀ (g : Chart.Pick s t),
+              (Borel fun w => Chart.piece (x w) (y w) g) ∧ Chart.BP fun w => Chart.sub (x w) (y w) g)
+    (inputTotal :
+      ∀ (p : A) (s t : Chart.Sheet) (x : Chart.Page A ↥s) (y : Chart.Page A ↥t) (z w : Point A),
+        Chart.Represents r p x z → Chart.Represents r p y w → p ≤ ⨆ g, Chart.piece x y g)
+    (inputAdd :
+      ∀ (i : Fin 2) (p : A) (s t : Chart.Sheet) (x : Chart.Page A ↥s) (y : Chart.Page A ↥t) (z w : Point A),
+        Chart.Represents r p x z →
+          Chart.Represents r p y w →
+            ∀ (g : Chart.Pick s t),
+              p ≤ Chart.piece x y g → Chart.Represents r p (Chart.sub x y g) ((H.input i).mul z w))
+    (outputFull : ∀ (z : IU1645.Val A lam), H.output.carrier z = ⊤)
+    (outputEq :
+      ∀ (p : A) (z w : Point A), p ≤ IU1632.Index.agree z w ↔ IU1633.Agree p (bits (readY r z)) (bits (readY r w)))
+    (outputOnto : ∀ (y : IU1633.RealName A), ∃ z, bits (readY r z) = y) (outputZero : readY r H.output.unit = 0)
+    (outputInv : ∀ (z : IU1645.Val A lam), H.output.inv z = z)
+    (outputAdd : ∀ (z w : IU1645.Val A lam), readY r (H.output.mul z w) = readY r z + readY r w)
+    (outputBorel :
+      ∀ {U : Type} (a b : Chart.Args A U → IU1633.RealName A),
+        Chart.BR a → Chart.BR b → Chart.BY fun t => asY (a t) + asY (b t))
+    (operation :
+      ∀ (s t : Chart.Sheet),
+        ∃ f,
+          (∀ {U : Type} (x : Chart.Args A U → Chart.Page A ↥s) (y : Chart.Args A U → Chart.Page A ↥t),
+              Chart.BP x → Chart.BP y → Chart.BY fun w => f (x w) (y w)) ∧
+            ∀ (p : A) (x : Chart.Page A ↥s) (y : Chart.Page A ↥t) (z w : Point A),
+              Chart.Represents r p x z →
+                Chart.Represents r p y w → IU1633.Agree p (bits (readY r (H.op (duo z w)))) (bits (f x y))) :
+    Chart.Presentation r H
+def IU.Model1636.Hosts.Binary.tensorsTwo : (A : Type) → [inst : CompleteBooleanAlgebra A] → IU1645.Problem A :=
+fun A [CompleteBooleanAlgebra A] =>
+  { Guest := IU1645.TensorName A (Fin 2) lam, Host := IU1645.TensorName A (Fin 2) lam, guest := fun p T => Bounded T p,
+    host := fun p T => Bounded T p, fits := fun p T H => T.embeds H p }
+def IU.Model1636.Hosts.Binary.boundedProblem : (A : Type) → [inst : CompleteBooleanAlgebra A] → IU1645.Problem A :=
+fun A [CompleteBooleanAlgebra A] =>
+  { Guest := IU1645.TensorName A (Fin 2) lam, Host := IU1645.TensorName A (Fin 2) lam, guest := fun p T => Bounded T p,
+    host := fun p H => Bounded H p ∧ ∃ r, Chart.Presentation r H, fits := fun p T H => T.embeds H p }
+structure IU.Model1636.Hosts.Binary.Model {A : Type} [CompleteBooleanAlgebra A] (L : Ladder) (W : EastonBV.Name A) :
+  Prop
+number of parameters: 4
+fields:
+  IU.Model1636.Hosts.Binary.Model.previous : Cases L W
+  IU.Model1636.Hosts.Binary.Model.bounded : ∃ r,
+      Tables W r ∧
+        ∃ F,
+          F.run = IU1633.readRows (IU1633.Names.test W) ∧
+            ∃ H,
+              (∃ (hr : Steps.Bijection r), H = host F hr) ∧
+                H.Laws ⊤ ∧
+                  Bounded H ⊤ ∧
+                    Chart.Presentation r H ∧
+                      (∀ (p : A) (T : IU1645.TensorName A (Fin 2) lam),
+                          T.Laws p → (∀ (i : Fin 2), (T.input i).exponent p 2) → T.output.exponent p 2 → T.embeds H p) ∧
+                        ∀ (p : A),
+                          ⊥ < p →
+                            ∀ (T : IU1645.TensorName A (Fin 2) lam), Bounded T p → ∃ q, ⊥ < q ∧ q ≤ p ∧ T.embeds H q
+  IU.Model1636.Hosts.Binary.Model.exact : (tensorsTwo A).Exact 1
+  IU.Model1636.Hosts.Binary.Model.exact_charts : (boundedProblem A).Exact 1
+constructor:
+  IU.Model1636.Hosts.Binary.Model.mk {A : Type} [CompleteBooleanAlgebra A] {L : Ladder} {W : EastonBV.Name A}
+    (previous : Cases L W)
+    (bounded :
+      ∃ r,
+        Tables W r ∧
+          ∃ F,
+            F.run = IU1633.readRows (IU1633.Names.test W) ∧
+              ∃ H,
+                (∃ (hr : Steps.Bijection r), H = host F hr) ∧
+                  H.Laws ⊤ ∧
+                    Bounded H ⊤ ∧
+                      Chart.Presentation r H ∧
+                        (∀ (p : A) (T : IU1645.TensorName A (Fin 2) lam),
+                            T.Laws p →
+                              (∀ (i : Fin 2), (T.input i).exponent p 2) → T.output.exponent p 2 → T.embeds H p) ∧
+                          ∀ (p : A),
+                            ⊥ < p →
+                              ∀ (T : IU1645.TensorName A (Fin 2) lam), Bounded T p → ∃ q, ⊥ < q ∧ q ≤ p ∧ T.embeds H q)
+    (exact : (tensorsTwo A).Exact 1) (exact_charts : (boundedProblem A).Exact 1) : Model L W
+@Section.decompose : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p q : A} {G : IU1645.GroupName A lam} {x : Point A}
+  (h : Elementary G p), ⊥ < q → q ≤ p → G.has q x → ∃ b, ⊥ < b ∧ b ≤ q ∧ ∃ u, Section.Reads h b x u
+@Section.embedding : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p : A} {G H : IU1645.GroupName A lam}
+  (h : Elementary G p) {k : Elementary H ⊤} (L : W V →ₗ[K] Section k),
+  Section.Independent L → G.embedsBy H p (Section.send h L)
+@independent_labels : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] (l : V → Point A), Section.Independent (labels l)
+@independent_colors : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {r : V → IU1633.RealName A}
+  (hr : Steps.Bijection r), Section.Independent (colors hr)
+@host_laws : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] (F : Operation A (Fin 2)) {r : V → IU1633.RealName A}
+  (hr : Steps.Bijection r), IU1645.TensorName.Laws (host F hr) ⊤
+@universal : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p : A} {T : Two A} {r : V → IU1633.RealName A}
+  (F : Operation A (Fin 2)) (hr : Steps.Bijection r), Guest T p → IU1645.TensorName.embeds T (host F hr) p
+@Chart.cover : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p : A} {r : V → IU1633.RealName A},
+  Steps.Bijection r → ∀ (z : Point A), ⊥ < p → ∃ b, ⊥ < b ∧ b ≤ p ∧ ∃ s x, Chart.Represents r b x z
+@Chart.realize : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p : A} {r : V → IU1633.RealName A},
+  Steps.Bijection r → ∀ {s : Chart.Sheet} {x : Chart.Page A ↥s}, p ≤ Chart.domain x → ∃ z, Chart.Represents r p x z
+@Chart.named_test : ∀ {A U : Type} [inst : CompleteBooleanAlgebra A] {T : IU1633.Test A U},
+  Borel T → ∃ D, D.sub (IU1633.Names.space A U) = ⊤ ∧ IU1633.Names.test D = T
+@Chart.tensor_read : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p : A} {r : V → IU1633.RealName A}
+  (F : Operation A (Fin 2)) (hr : Steps.Bijection r) {s t : Chart.Sheet} {x : Chart.Page A ↥s} {y : Chart.Page A ↥t}
+  {z w : Point A},
+  Chart.Represents r p x z →
+    Chart.Represents r p y w → IU1633.Agree p (bits (readY r (app F hr z w))) (bits (Chart.tensor F x y))
+@Chart.pieces_cover : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p : A} {r : V → IU1633.RealName A},
+  Steps.Bijection r →
+    ∀ {s t : Chart.Sheet} {x : Chart.Page A ↥s} {y : Chart.Page A ↥t} {z w : Point A},
+      Chart.Represents r p x z → Chart.Represents r p y w → p ≤ ⨆ g, Chart.piece x y g
+@Chart.piece_correct : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p : A} {r : V → IU1633.RealName A},
+  Steps.Bijection r →
+    ∀ {s t : Chart.Sheet} {x : Chart.Page A ↥s} {y : Chart.Page A ↥t} {z w : Point A},
+      Chart.Represents r p x z →
+        Chart.Represents r p y w →
+          ∀ (g : Chart.Pick s t),
+            p ≤ Chart.piece x y g → Chart.Represents r p (Chart.sub x y g) ((IU1645.TG.group code).mul z w)
+@Chart.presentation : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {r : V → IU1633.RealName A}
+  (hr : Steps.Bijection r) (F : Operation A (Fin 2)), Chart.Presentation r (host F hr)
+@bounded_embeddings : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p : A} {T : Two A} (F : Operation A (Fin 2))
+  {r : V → IU1633.RealName A} (hr : Steps.Bijection r), Bounded T p → IU1645.TensorName.embeds T (host F hr) p
+@exact_bounded : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] (F : Operation A (Fin 2)) {r : V → IU1633.RealName A},
+  Steps.Bijection r → (tensorsTwo A).Exact 1
+@one_exact : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] (F : Operation A (Fin 2)) {r : V → IU1633.RealName A},
+  Steps.Bijection r → (boundedProblem A).Exact 1
+size_gate : ¬lam ≤ Cardinal.aleph 1
+@no_unrestricted : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {p : A} (F : Operation A (Fin 2))
+  {r : V → IU1633.RealName A} (hr : Steps.Bijection r),
+  ⊥ < p → ∃ G, G.Laws p ∧ ∀ (q : A), ⊥ < q → q ≤ p → ¬G.embeds (host F hr) q
+@interpret : ∀ {A : Type} [inst : CompleteBooleanAlgebra A] {L : Ladder} {W : EastonBV.Name A}, Cases L W → Model L W
+successive_bounded : Steps.GroundGCH →
+  ∃ g L,
+    Nonempty g.Full ∧
+      g.Signed ∧
+        g.Size ∧
+          g.Closed ∧
+            g.CC ∧
+              IU1635.Universal g.Full (Order.succ nu) g.host ∧
+                Intermediate (EastonGround.PosetRO g.Full) L ∧
+                  ∃ F e,
+                    Steps.Wins F ∧
+                      Function.Surjective e ∧
+                        Nontrivial (EastonGround.PosetRO (Steps.Pair F e)) ∧
+                          IU1635.Preserves (Steps.Pair F e) ∧
+                            IU1635.CC (Steps.Pair F e) lam ∧ Cardinal.mk (Steps.Pair F e) ≤ theta ∧ ∃ W, Model L W
+'IU.Model1636.Hosts.Binary.Section.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.Hosts.Binary.Section.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.Hosts.Binary.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.Hosts.Binary.Chart.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.Hosts.Binary.bounded_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.Hosts.Binary.exact_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.Hosts.Binary.one_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.Hosts.Binary.no_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.Hosts.Binary.interpret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Model1636.Hosts.Binary.successive_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Elementary	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.K	#[]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.W	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.basis	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.casesK	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.span_ind	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Elementary.ab	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Elementary.casesOn	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Elementary.mk	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Elementary.rec	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Elementary.recOn	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Elementary.two	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section._sizeOf_1	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section._sizeOf_inst	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.add_at	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.add_congr	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.casesOn	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.ctorIdx	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.ext	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.gen	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.gen_at	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAdd	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instModuleK	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instNeg	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instZero	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.mem	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.mk	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.noConfusion	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.noConfusionType	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.off	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.rec	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.recOn	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.sum	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.sum_basis	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.total	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.total_at	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.two	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.val	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.val_zero	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.wrap	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.basis.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Elementary.mk._flat_ctor	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAdd._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_10	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_2	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_3	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_4	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_5	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_6	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_7	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_8	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instAddCommGroup._proof_9	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instModuleK._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instZero._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.instZero._proof_2	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.mk._flat_ctor	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.mk.inj	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.mk.injEq	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.mk.noConfusion	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.mk.sizeOf_spec	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.sum.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.total._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.wrap._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorSections1636	IU.Model1636.Hosts.Binary.Section.wrap._proof_2	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.combine	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.double	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.supp	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Active	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Before	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Covered	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.cover_gen	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.cover_sum	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.decompose	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.fresh	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.independent	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Active.add	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Before._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.active	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.add	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.atSum	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.casesOn	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.down	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.mk	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.move	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.rec	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.recOn	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.unique	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.fresh.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorBasis1636	IU.Model1636.Hosts.Binary.Section.Reads.mk._flat_ctor	#[propext, Classical.choice, Quot.sound]
+TensorEmbedding1636	IU.Model1636.Hosts.Binary.Section.Independent	#[propext, Classical.choice, Quot.sound]
+TensorEmbedding1636	IU.Model1636.Hosts.Binary.Section.assignment	#[propext, Classical.choice, Quot.sound]
+TensorEmbedding1636	IU.Model1636.Hosts.Binary.Section.embedding	#[propext, Classical.choice, Quot.sound]
+TensorEmbedding1636	IU.Model1636.Hosts.Binary.Section.read_at	#[propext, Classical.choice, Quot.sound]
+TensorEmbedding1636	IU.Model1636.Hosts.Binary.Section.read_generator	#[propext, Classical.choice, Quot.sound]
+TensorEmbedding1636	IU.Model1636.Hosts.Binary.Section.reflects	#[propext, Classical.choice, Quot.sound]
+TensorEmbedding1636	IU.Model1636.Hosts.Binary.Section.send	#[propext, Classical.choice, Quot.sound]
+TensorEmbedding1636	IU.Model1636.Hosts.Binary.Section.send.congr_simp	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.J	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.X	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.code	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.ground_eq	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.independent_labels	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.input	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.labels	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.labels_basis	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.proj	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.proj_basis	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.project_at	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.tag	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.tag_at	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.vector_code	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.labels.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.proj.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.tag._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.tag._proof_2	#[propext, Classical.choice, Quot.sound]
+TensorInputs1636	IU.Model1636.Hosts.Binary.vector_code._simp_1_1	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.Y	#[]
+TensorOutput1636	IU.Model1636.Hosts.Binary.asY	#[Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.bits	#[Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.liftY	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.liftY_val	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.mask	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.mask_add	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.mask_zero	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.masked	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.matchY	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.out	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.out_mul	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.out_zero	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.output	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.readY	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.read_write	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.twice	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.writeY	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.yModule	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.liftY._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.liftY._proof_2	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.liftY._proof_3	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.liftY._proof_4	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.liftY._proof_5	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.liftY._proof_6	#[propext, Classical.choice, Quot.sound]
+TensorOutput1636	IU.Model1636.Hosts.Binary.yModule._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU1633.lit.eq_1	#[]
+TensorColumns1636	IU.Model1636.Hosts.Binary.Cell	#[propext, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.cell	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.colors	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.column	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.column_at	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.columns	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.diff_bit	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.holds	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.holds_iff	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.independent_colors	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.isolate	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.split_bit	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.vanishes	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.cell._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.colors._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorColumns1636	IU.Model1636.Hosts.Binary.columns.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.Two	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.app	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.app_at	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.app_congr	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.app_label	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.app_linear	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.duo	#[propext]
+TensorHost1636	IU.Model1636.Hosts.Binary.duo_fst	#[propext]
+TensorHost1636	IU.Model1636.Hosts.Binary.duo_snd	#[propext]
+TensorHost1636	IU.Model1636.Hosts.Binary.eta	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.form	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.form_single	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.host	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.host_laws	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.upd0	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.upd1	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.app.congr_simp	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.duo._proof_1	#[propext]
+TensorHost1636	IU.Model1636.Hosts.Binary.form._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.form.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.host.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorHost1636	IU.Model1636.Hosts.Binary.out.congr_simp	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.hom_of	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.local_laws	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.on_axis	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.on_generators	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.on_word	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.casesOn	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.comp	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.congr	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.mem	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.mk	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.mul	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.rec	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.recOn	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.zero	#[propext, Classical.choice, Quot.sound]
+TensorAxes1636	IU.Model1636.Hosts.Binary.Hom.mk._flat_ctor	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Guest	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Matches	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.extend	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.promote	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.universal	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Guest.casesOn	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Guest.dst	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Guest.laws	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Guest.mk	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Guest.rec	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Guest.recOn	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Guest.src	#[propext, Classical.choice, Quot.sound]
+TensorUniversal1636	IU.Model1636.Hosts.Binary.Guest.mk._flat_ctor	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Page	#[]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Rect	#[propext, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Same	#[]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Sheet	#[propext, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Trace	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.alone	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.data	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.different	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.domain	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.first	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.first_eq	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.first_unique	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.inside	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.rect	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.row	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.same_holds	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.trace_cases	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.valid_inj	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Same.meet	#[propext]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Same.neg	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Same.of_inf	#[]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Trace.down	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.Trace.unique	#[propext, Classical.choice, Quot.sound]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.inside._proof_1	#[propext]
+TensorCharts1636	IU.Model1636.Hosts.Binary.Chart.rect._proof_1	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.Represents	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.all_keys	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.cover	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.expose	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.key	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.realize	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.vec	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.vec_at	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.vec_in	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.vec_mem	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.vec_support	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.Represents.down	#[propext, Classical.choice, Quot.sound]
+TensorChartCover1636	IU.Model1636.Hosts.Binary.Chart.vec.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorChartUnique1636	IU.Model1636.Hosts.Binary.Chart.chart_match	#[propext, Classical.choice, Quot.sound]
+TensorChartUnique1636	IU.Model1636.Hosts.Binary.Chart.empty_rep	#[propext, Classical.choice, Quot.sound]
+TensorChartUnique1636	IU.Model1636.Hosts.Binary.Chart.inv_rep	#[propext, Classical.choice, Quot.sound]
+TensorChartUnique1636	IU.Model1636.Hosts.Binary.Chart.vec_equiv	#[propext, Classical.choice, Quot.sound]
+TensorChartUnique1636	IU.Model1636.Hosts.Binary.Chart.Represents.functional	#[propext, Classical.choice, Quot.sound]
+TensorChartUnique1636	IU.Model1636.Hosts.Binary.Chart.Represents.move	#[propext, Classical.choice, Quot.sound]
+TensorChartUnique1636	IU.Model1636.Hosts.Binary.Chart.Represents.sheet	#[propext, Classical.choice, Quot.sound]
+TensorChartUnique1636	IU.Model1636.Hosts.Binary.Chart.Represents.unique	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.Args	#[]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.BP	#[]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.BR	#[]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.BY	#[Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.borel_coincide	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.borel_holds	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.borel_join	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.borel_output	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.borel_tensor	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.imp_bits	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.real_bits	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.substitute	#[]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.sum_bits	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.tensor	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.bits.eq_1	#[Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.BP.alone_test	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.BP.domain_test	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.BP.inside_test	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.BY.add	#[propext, Classical.choice, Quot.sound]
+TensorBorel1636	IU.Model1636.Hosts.Binary.Chart.tensor._proof_1	#[propext]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.EvenClass	#[propext, Classical.choice, Quot.sound]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.borel_van	#[propext, Classical.choice, Quot.sound]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.cat	#[]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.pairEq	#[]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.van	#[propext, Classical.choice, Quot.sound]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.van_exact	#[propext, Classical.choice, Quot.sound]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.vec_cat	#[propext, Classical.choice, Quot.sound]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.BP.cat	#[]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.Trace.cat	#[propext, Classical.choice, Quot.sound]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.Trace.ne	#[propext, Classical.choice, Quot.sound]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.Trace.same	#[propext, Classical.choice, Quot.sound]
+TensorParity1636	IU.Model1636.Hosts.Binary.Chart.van_exact._simp_1_1	#[propext, Classical.choice, Quot.sound]
+TensorMap1636	IU.Model1636.Hosts.Binary.Chart.chart_formula	#[propext, Classical.choice, Quot.sound]
+TensorMap1636	IU.Model1636.Hosts.Binary.Chart.inverse_read	#[propext, Classical.choice, Quot.sound]
+TensorMap1636	IU.Model1636.Hosts.Binary.Chart.mask_sum	#[propext, Classical.choice, Quot.sound]
+TensorMap1636	IU.Model1636.Hosts.Binary.Chart.out_point	#[propext, Classical.choice, Quot.sound]
+TensorMap1636	IU.Model1636.Hosts.Binary.Chart.out_real	#[propext, Classical.choice, Quot.sound]
+TensorMap1636	IU.Model1636.Hosts.Binary.Chart.tensor_read	#[propext, Classical.choice, Quot.sound]
+TensorMap1636	IU.Model1636.Hosts.Binary.Chart.tensor.eq_1	#[propext, Classical.choice, Quot.sound]
+TensorAddition1636	IU.Model1636.Hosts.Binary.Chart.Pick	#[propext, Classical.choice, Quot.sound]
+TensorAddition1636	IU.Model1636.Hosts.Binary.Chart.borel_add	#[propext, Classical.choice, Quot.sound]
+TensorAddition1636	IU.Model1636.Hosts.Binary.Chart.choose_piece	#[propext, Classical.choice, Quot.sound]
+TensorAddition1636	IU.Model1636.Hosts.Binary.Chart.count_pick	#[propext, Classical.choice, Quot.sound]
+TensorAddition1636	IU.Model1636.Hosts.Binary.Chart.piece	#[propext, Classical.choice, Quot.sound]
+TensorAddition1636	IU.Model1636.Hosts.Binary.Chart.piece_correct	#[propext, Classical.choice, Quot.sound]
+TensorAddition1636	IU.Model1636.Hosts.Binary.Chart.pieces_cover	#[propext, Classical.choice, Quot.sound]
+TensorAddition1636	IU.Model1636.Hosts.Binary.Chart.sub	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.atlas	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.named_test	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.presentation	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.borel	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.casesOn	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.count	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.index	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.mk	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.onto	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.rec	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.recOn	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.single	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.source	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.stable	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.total	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.unique	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.casesOn	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.charts	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.count	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.inputAdd	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.inputBorel	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.inputFull	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.inputInv	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.inputTotal	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.inputZero	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.mk	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.named	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.operation	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.outputAdd	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.outputBorel	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.outputEq	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.outputFull	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.outputInv	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.outputOnto	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.outputZero	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.reals	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.rec	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.recOn	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Atlas.mk._flat_ctor	#[propext, Classical.choice, Quot.sound]
+TensorPresentation1636	IU.Model1636.Hosts.Binary.Chart.Presentation.mk._flat_ctor	#[propext, Classical.choice, Quot.sound]
+TensorBound1636	IU.Model1636.Hosts.Binary.Bounded	#[propext, Classical.choice, Quot.sound]
+TensorBound1636	IU.Model1636.Hosts.Binary.boundedProblem	#[propext, Classical.choice, Quot.sound]
+TensorBound1636	IU.Model1636.Hosts.Binary.bounded_embeddings	#[propext, Classical.choice, Quot.sound]
+TensorBound1636	IU.Model1636.Hosts.Binary.guest_iff	#[propext, Classical.choice, Quot.sound]
+TensorBound1636	IU.Model1636.Hosts.Binary.host_bounded	#[propext, Classical.choice, Quot.sound]
+TensorBound1636	IU.Model1636.Hosts.Binary.one_cover	#[propext, Classical.choice, Quot.sound]
+TensorBound1636	IU.Model1636.Hosts.Binary.one_exact	#[propext, Classical.choice, Quot.sound]
+TensorBound1636	IU.Model1636.Hosts.Binary.twice_iff	#[propext, Classical.choice, Quot.sound]
+TensorBoundary1636	IU.Model1636.Hosts.Binary.Other	#[propext, Classical.choice, Quot.sound]
+TensorBoundary1636	IU.Model1636.Hosts.Binary.forces_two	#[propext, Classical.choice, Quot.sound]
+TensorBoundary1636	IU.Model1636.Hosts.Binary.no_unrestricted	#[propext, Classical.choice, Quot.sound]
+TensorBoundary1636	IU.Model1636.Hosts.Binary.obstruction	#[propext, Classical.choice, Quot.sound]
+TensorBoundary1636	IU.Model1636.Hosts.Binary.other	#[propext, Classical.choice, Quot.sound]
+TensorBoundary1636	IU.Model1636.Hosts.Binary.otherCode	#[propext, Classical.choice, Quot.sound]
+TensorBoundary1636	IU.Model1636.Hosts.Binary.other_laws	#[propext, Classical.choice, Quot.sound]
+TensorBoundary1636	IU.Model1636.Hosts.Binary.otherCode._proof_1	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.exact_bounded	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.interpret	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.size_gate	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.successive_bounded	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.tensorsTwo	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model.bounded	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model.casesOn	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model.exact	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model.exact_charts	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model.mk	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model.previous	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model.rec	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model.recOn	#[propext, Classical.choice, Quot.sound]
+IU1636NamedTensor	IU.Model1636.Hosts.Binary.Model.mk._flat_ctor	#[propext, Classical.choice, Quot.sound]
+Checked 380 declarations in 20 new modules.

@@ -1,0 +1,37 @@
+# Named bounded tensors on the §16.3.6 extension
+
+## Result
+
+[IU1636NamedTensor.lean](src/IU1636NamedTensor.lean) proves `IU.Model1636.Hosts.Binary.successive_bounded` from the original `GroundGCH`. The result is scoped to the printed bounded tensor problem T₂[2] on the original product. The full numbered §16.3.6 remains open.
+
+The product is literally `PosetRO (Pair F e)`. The theorem uses the existing `Hosts.successive_cases` and adds the new conclusion to its very same ladder, W-name and final algebra. The previous `Cases` and `ModelData` retain the continuum, both powers, guessing, the named square decoder with Fσ bit tests, the semigroup-with-zero dichotomy and the finite-arity Borel factorizations. No ordinary extension is inferred from a countable trace.
+
+For every locally typed `IU1645.TensorName A (Fin 2) lam` whose input and output abelian groups have exponent dividing two, there are actual `TensorName.embeds` maps into a single host on the same condition. In particular they meet the dense witness requirement. Each map preserves multiplication and the unit and preserves and reflects equality on every smaller Boolean piece. The operation commutes with the three maps. Both the unrestricted choice of bounded hosts and the more restrictive choice of bounded hosts with the exhibited standard Borel presentation have `IU1645.Problem.Exact 1`. These are the two fields `exact` and `exact_charts`. The host has the full ordinal carriers at λ = ℵ₂.
+
+* [Local sections](src/TensorSections1636.lean), [basis selection](src/TensorBasis1636.lean) and [embeddings](src/TensorEmbedding1636.lean) construct coordinates from the named group itself. At each ordinal the fresh part is the complement of the join of all predecessor representations. This permits different bases on different conditions. No basis is assumed in the guest type.
+* [Free input](src/TensorInputs1636.lean) uses tagged real pairs. [The output](src/TensorOutput1636.lean) is the whole Cantor group. [Finite cylinders](src/TensorColumns1636.lean) supply locally independent columns for the output embedding.
+* [The tensor](src/TensorHost1636.lean) is the bilinear extension of the fixed square operation. [The axis lemma](src/TensorAxes1636.lean) and [universality](src/TensorUniversal1636.lean) prove commutation for arbitrary locally typed mixed names. [The bounded minimum](src/TensorBound1636.lean) uses the public exponent predicate.
+* [Charts](src/TensorCharts1636.lean) index each finite set by its least isolating rectangles. [Coverage](src/TensorChartCover1636.lean) and [uniqueness](src/TensorChartUnique1636.lean) give mutually inverse local coordinate descriptions. Each of countably many chart domains is a Borel subset of a finite power of Cantor space. [Borel substitution](src/TensorBorel1636.lean) and [the tensor formula](src/TensorMap1636.lean) verify the operation. [Parity](src/TensorParity1636.lean) and [addition](src/TensorAddition1636.lean) give countably many Borel pieces, each copying explicit input coordinates. [The presentation](src/TensorPresentation1636.lean) collects the full chart laws and gives W-name realizations for the Boolean Borel tests by `IU1633.Names.test_iff`. All real arguments range over arbitrary Boolean streams. Only the decoder bit tests carry the original Fσ assertion.
+
+## First unresolved obligation
+
+[UnrestrictedType.lean](scope/UnrestrictedType.lean) checks the exact remaining algebraic type on the product. It contains no proof declaration and is outside the imports. That obligation asks for one host for all abelian binary tensor guests, with only the public laws assumed. The current host cannot be that host. [TensorBoundary1636.lean](src/TensorBoundary1636.lean) proves `no_unrestricted` by giving an actual named zero tensor with an input element of order three. No positive refinement admits the embedding. The [public internalTensor](https://github.com/shalunov/math/blob/8d34d2becf0b68072f8eb133f99b943511be3470/invariants-and-universality/lean/preserved-codex/1645/src/Universal1645.lean#L74-L76) requires a guest bound at most ℵ₁. The theorem `size_gate` checks that this fails at λ. An unrestricted construction still needs mixed-order inputs and a compatible output, together with a standard Borel presentation for them.
+
+The new work gives no full integral tensor, alternating or fixed-output generalization, countable cyclic signature, general Borel group, or additional group, Lie, ring or algebra variety dichotomy. No external transfer from the ground hypothesis to a consistency assertion has been added. Neither the first forcing, its continuation, nor the separate graph truth work is redeveloped here.
+
+## Sources and verification
+
+The [original print](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Boundary-of-Universality.tex#L3390-L3413) is at `6fcbf322f7427c66d562949b1380a8b2cf5c36c9`. The whole TeX file has SHA-256 `3118fea61b1a720120e929f19cc34d9c648efa93a2412ccbaee0079eb77fda4f`. The bounded problem is defined at lines 508–513. The Borel statement is at lines 2515–2534, with the bounded construction at lines 2560–2566.
+
+[imports.tsv](imports.tsv) lists 551 ordered public source paths, git blobs and SHA-256 values at `shalunov/math` commit `8d34d2becf0b68072f8eb133f99b943511be3470`. [bindings.tsv](bindings.tsv) fixes their checked objects. [prior.tsv](prior.tsv) records the additional 18 unchanged prerequisites with their exact sources in [prior-src](prior-src). [sources.tsv](sources.tsv) fixes the new modules in [order.txt](order.txt) and the separate audit. The checked stock is Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The stock Lake manifest is included.
+
+The isolated check uses already checked public and prior objects matching the manifests. Binary Lean objects are not distributed. With those objects and the pinned stock dependencies, run the following from the archive root. The stock path must exclude previous project builds. Supply repeated `--objects` paths if necessary.
+
+```sh
+sha256sum -c SHA256SUMS
+python3 verify.py /path/to/public/repo --objects /path/to/checked/objects --stock-path "$STOCK_LEAN_PATH"
+```
+
+[verification.tsv](verification.tsv) and [checks.json](receipts/checks.json) record strict and independent named kernel exits per module. The flags include zero trust, warnings as errors and both implicit options disabled. [AuditTensor1636.log](receipts/AuditTensor1636.log) prints the types, key axiom reports and the axiom scan for every declaration in the new proof modules. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The audit itself has a separate named kernel receipt.
+
+Publication note: the normal source files are unchanged. [Original member identities](receipts/archive-member-digests.tsv) distinguish the two receipt files whose local build prefix was normalized; all other receipts and stock pins are original. The source-only archive SHA-256 is `630d4639d086084b3f2555c4e2d61fb7892cc27c2eec0165e6f786c7321412c3` and its original member-manifest SHA-256 is `740abf55de308abbc20adebda1a5b6a95e29d729281e75c64e51484db95aab1f`. The 551 public source pins were checked independently in the repository; all 18 retained source files are included. All 21 original strict and separate named kernel checks succeeded, with 380 original standard-only axiom rows. No new compilation or whole-number claim is made here.
