@@ -1,0 +1,248 @@
+lean --trust=0 -j1 -DwarningAsError=true -o ../obj/IU845WholeAudit.olean IU845WholeAudit.lean
+3b7886d565d65981b7e043bd8473d584ecff813c930af682faaf3067989ab7c0  IU845WholeAudit.lean
+printed_internal_zero_one_8_4_5 : ∀ (M : Type u_1) [inst : L.Structure M], ZeroOne845 M
+theorem IU845.printed_internal_zero_one_8_4_5.{u} : ∀ (M : Type u) [inst : L.Structure M], ZeroOne845 M :=
+fun M [L.Structure M] Z w C coin z o Y q U s hu =>
+  have complete := complete_by_baire Z s hu;
+  Exists.casesOn (ZF.indicator Z z o Y U) fun τ ind =>
+    have prob := indicator_probability Z s hu complete ind;
+    have forward := represented_commutes Z s hu ind;
+    ⟨complete,
+      Exists.intro τ
+        ⟨ind,
+          ⟨prob,
+            ⟨{ mp := forward, mpr := commutation_suffices Z s hu ind },
+              { mp := fun r => (zero_expected_iff_raw Z s ind).mpr (commutes_raw Z s hu ind (forward r)),
+                mpr := fun hit =>
+                  Exists.casesOn (expected_witness Z s hu ind prob hit) fun f h =>
+                    And.casesOn h fun rep right => And.casesOn right fun unit right => Exists.intro f ⟨rep, unit⟩ }⟩⟩⟩⟩
+def IU845.ZeroOne845.{u} : (M : Type u) → [L.Structure M] → Prop :=
+fun M [L.Structure M] =>
+  ZF M →
+    ∀ (w C coin z o Y q U : M),
+      Scope w C coin z o Y q →
+        UF Y U →
+          Complete w Y U ∧
+            ∃ τ,
+              Indicator z o Y U τ ∧
+                (Probability w o Y τ fun A => IU845.Sub A Y) ∧
+                  (Represented w C o Y q τ ↔ Commutes w C coin z Y U) ∧
+                    (Represented w C o Y q τ ↔ ExpectedZero w C coin z o Y q τ)
+structure IU845.ZF.{u} (M : Type u) [L.Structure M] : Prop
+number of parameters: 2
+fields:
+  IU845.ZF.ext : ∀ (a b : M), (∀ (x : M), x ∈ₘ a ↔ x ∈ₘ b) → a = b
+  IU845.ZF.empty : ∃ z, EmptySet z
+  IU845.ZF.pair : ∀ (a b : M), ∃ c, Pair a b c
+  IU845.ZF.union : ∀ (a : M), ∃ b, ∀ (x : M), x ∈ₘ b ↔ ∃ y, y ∈ₘ a ∧ x ∈ₘ y
+  IU845.ZF.power : ∀ (a : M), ∃ p, Power a p
+  IU845.ZF.infinity : ∃ a, InductiveSet a
+  IU845.ZF.regular : ∀ (a : M), (∃ x, x ∈ₘ a) → ∃ y, y ∈ₘ a ∧ ∀ (z : M), z ∈ₘ y → ¬z ∈ₘ a
+  IU845.ZF.sep : ∀ (a : M) (P : M → Prop), Set.univ.Definable₁ L {x | P x} → ∃ b, ∀ (x : M), x ∈ₘ b ↔ x ∈ₘ a ∧ P x
+  IU845.ZF.repl : ∀ (a : M) (P : M → M → Prop),
+      Set.univ.Definable₂ L {p | P p.1 p.2} →
+        (∀ (x : M), x ∈ₘ a → ∃! y, P x y) → ∃ b, ∀ (y : M), y ∈ₘ b ↔ ∃ x, x ∈ₘ a ∧ P x y
+constructor:
+  IU845.ZF.mk.{u} {M : Type u} [L.Structure M] (ext : ∀ (a b : M), (∀ (x : M), x ∈ₘ a ↔ x ∈ₘ b) → a = b)
+    (empty : ∃ z, EmptySet z) (pair : ∀ (a b : M), ∃ c, Pair a b c)
+    (union : ∀ (a : M), ∃ b, ∀ (x : M), x ∈ₘ b ↔ ∃ y, y ∈ₘ a ∧ x ∈ₘ y) (power : ∀ (a : M), ∃ p, Power a p)
+    (infinity : ∃ a, InductiveSet a) (regular : ∀ (a : M), (∃ x, x ∈ₘ a) → ∃ y, y ∈ₘ a ∧ ∀ (z : M), z ∈ₘ y → ¬z ∈ₘ a)
+    (sep : ∀ (a : M) (P : M → Prop), Set.univ.Definable₁ L {x | P x} → ∃ b, ∀ (x : M), x ∈ₘ b ↔ x ∈ₘ a ∧ P x)
+    (repl :
+      ∀ (a : M) (P : M → M → Prop),
+        Set.univ.Definable₂ L {p | P p.1 p.2} →
+          (∀ (x : M), x ∈ₘ a → ∃! y, P x y) → ∃ b, ∀ (y : M), y ∈ₘ b ↔ ∃ x, x ∈ₘ a ∧ P x y) :
+    ZF M
+def IU845.AD.{u} : {M : Type u} → [L.Structure M] → M → Prop :=
+fun {M} [L.Structure M] w =>
+  ∀ (A : M),
+    (∀ (p : M), p ∈ₘ A → ∃ x y, Plays w x ∧ Plays w y ∧ OP x y p) →
+      (∃ σ, Strategy w σ True ∧ ∀ (y x : M), At σ y x → At A x y) ∨
+        ∃ σ, Strategy w σ False ∧ ∀ (x y : M), At σ x y → ¬At A x y
+def IU845.Scope.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C coin z o Y q =>
+  Omega w ∧ AD w ∧ Power w C ∧ EmptySet z ∧ IU845.One w o ∧ Fair w C o coin ∧ QuotientMap w C Y q
+def IU845.Power.{u} : {M : Type u} → [L.Structure M] → M → M → Prop :=
+fun {M} [L.Structure M] a p => ∀ (x : M), x ∈ₘ p ↔ IU845.Sub x a
+def IU845.QuotientMap.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C Y q =>
+  MapOn C Y q ∧
+    Onto Y q ∧ ∀ (y : M), y ∈ₘ Y → ∃ f, (Graph f (fun t => t ∈ₘ C ∧ At q t y) fun n => n ∈ₘ w) ∧ InjectiveGraph f
+def IU845.Fair.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C o coin =>
+  Probability w o C coin (Borel w C) ∧
+    ∀ (n : M),
+      n ∈ₘ w →
+        ∃ p d one z b,
+          Power n p ∧
+            d ∈ₘ w ∧
+              Equinum p d ∧
+                EmptySet z ∧ Succ z one ∧ FractionValue w one d b ∧ ∀ (r B : M), r ∈ₘ C → Cylinder C n r B → At coin B b
+def IU845.UF.{u} : {M : Type u} → [L.Structure M] → M → M → Prop :=
+fun {M} [L.Structure M] Y U =>
+  (∀ (A : M), A ∈ₘ U → IU845.Sub A Y) ∧
+    Y ∈ₘ U ∧
+      (∀ (A : M), A ∈ₘ U → ¬EmptySet A) ∧
+        (∀ (A B : M), A ∈ₘ U → IU845.Sub A B → IU845.Sub B Y → B ∈ₘ U) ∧
+          (∀ (A B D : M), A ∈ₘ U → B ∈ₘ U → Intersection A B D → D ∈ₘ U) ∧
+            ∀ (A D : M), IU845.Sub A Y → Diff Y A D → (D ∈ₘ U ↔ ¬A ∈ₘ U)
+def IU845.Complete.{u} : {M : Type u} → [L.Structure M] → M → M → M → Prop :=
+fun {M} [L.Structure M] w Y U => ∀ (s : M), MapOn w U s → ∀ (b : M), Meet Y s b → b ∈ₘ U
+def IU845.Probability.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → (M → Prop) → Prop :=
+fun {M} [L.Structure M] w o X μ D => FiniteLaw w μ D ∧ At μ X o
+def IU845.FiniteLaw.{u} : {M : Type u} → [L.Structure M] → M → M → (M → Prop) → Prop :=
+fun {M} [L.Structure M] w μ D =>
+  Graph μ D (UnitCut w) ∧
+    (∀ (A v : M), EmptySet A → At μ A v → EmptySet v) ∧
+      (∀ (A B T a b t : M), IU845.Disjoint A B → IU845.Union A B T → At μ A a → At μ B b → At μ T t → CutSum w a b t) ∧
+        ContinuousAtEmpty w μ D
+def IU845.Indicator.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] z o Y U τ =>
+  (Graph τ (fun A => IU845.Sub A Y) fun v => v = z ∨ v = o) ∧
+    ∀ (A : M), IU845.Sub A Y → ∀ (v : M), At τ A v ↔ A ∈ₘ U ∧ v = o ∨ ¬A ∈ₘ U ∧ v = z
+def IU845.Represents.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C Y q ρ τ =>
+  FiniteLaw w ρ (Borel w C) ∧
+    (FiniteLaw w τ fun A => IU845.Sub A Y) ∧
+      ∀ (A : M), IU845.Sub A Y → ∃ S v, Pre C q A S ∧ Completed w C ρ S v ∧ At τ A v
+def IU845.Represented.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C o Y q τ => ∃ ρ, Represents w C Y q ρ τ ∧ At ρ C o
+def IU845.Completed.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C μ A v =>
+  IU845.Sub A C ∧ ∃ B D, Borel w C B ∧ Borel w C D ∧ IU845.Sub B A ∧ IU845.Sub A D ∧ At μ B v ∧ At μ D v
+def IU845.Null.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → (M → Prop) → Prop :=
+fun {M} [L.Structure M] w C μ z P => ∃ B, Borel w C B ∧ At μ B z ∧ ∀ (r : M), r ∈ₘ C → P r → r ∈ₘ B
+def IU845.Commutes.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C coin z Y U =>
+  ∀ (H : M), Relation C Y H → ∃ G, G ∈ₘ U ∧ ∀ (y : M), y ∈ₘ G → Null w C coin z fun r => ¬(At H r y ↔ InRows Y U H r)
+def IU845.InRows.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → Prop :=
+fun {M} [L.Structure M] Y U H r => ∃ A, Row Y H r A ∧ A ∈ₘ U
+def IU845.Relation.{u} : {M : Type u} → [L.Structure M] → M → M → M → Prop :=
+fun {M} [L.Structure M] C Y H => ∀ (p : M), p ∈ₘ H → ∃ r y, r ∈ₘ C ∧ y ∈ₘ Y ∧ OP r y p
+def IU845.Test.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C coin z N =>
+  Relation C C N ∧
+    ∃ f,
+      Graph f (fun n => n ∈ₘ w ∧ n ≠ z) (OpenSquare w C) ∧
+        (∀ (n H : M), At f n H → Level w C coin n H) ∧
+          ∀ (r t : M), r ∈ₘ C → t ∈ₘ C → (At N r t ↔ ∀ (n H : M), At f n H → At H r t)
+def IU845.Level.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C coin n H =>
+  OpenSquare w C H ∧
+    ∀ (t : M),
+      t ∈ₘ C →
+        ∃ S v r B b,
+          (∀ (x : M), x ∈ₘ S ↔ x ∈ₘ C ∧ At H x t) ∧
+            At coin S v ∧ r ∈ₘ C ∧ Cylinder C n r B ∧ At coin B b ∧ IU845.Sub v b
+def IU845.HitImage.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] C Y q N r A => ∀ (y : M), y ∈ₘ A ↔ y ∈ₘ Y ∧ Hits C q N r y
+def IU845.Score.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] C Y q τ N r v => ∃ A, HitImage C Y q N r A ∧ At τ A v
+def IU845.Integral01.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C coin z o f v =>
+  (Graph f (fun r => r ∈ₘ C) fun t => t = z ∨ t = o) ∧
+    ∃ S, (∀ (r : M), r ∈ₘ S ↔ r ∈ₘ C ∧ At f r o) ∧ Completed w C coin S v
+def IU845.RawZero.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C coin z Y q τ => ∀ (N : M), Test w C coin z N → Null w C coin z fun r => ¬Score C Y q τ N r z
+def IU845.ExpectedZero.{u} : {M : Type u} → [L.Structure M] → M → M → M → M → M → M → M → M → Prop :=
+fun {M} [L.Structure M] w C coin z o Y q τ =>
+  ∀ (N : M),
+    Test w C coin z N →
+      ∃ f, (∀ (r : M), r ∈ₘ C → ∀ (v : M), At f r v ↔ Score C Y q τ N r v) ∧ Integral01 w C coin z o f z
+def IU845.Receiver844.{u} : (M : Type u) → [L.Structure M] → Prop :=
+fun M [L.Structure M] =>
+  ZF M →
+    ∀ (w C coin z o Y q τ : M),
+      Scope w C coin z o Y q →
+        (Probability w o Y τ fun A => IU845.Sub A Y) → RawZero w C coin z Y q τ → PositivePart w C z o Y q τ
+def IU845.NullSwapGoal.{u} : (M : Type u) → [L.Structure M] → Prop :=
+fun M [L.Structure M] =>
+  ZF M →
+    ∀ (w C coin z o Y q ρ K : M),
+      Scope w C coin z o Y q →
+        Probability w o C ρ (Borel w C) →
+          Relation C C K →
+            (∀ (r : M), r ∈ₘ C → Null w C ρ z fun t => At K r t) →
+              Null w C ρ z fun t => ¬Null w C coin z fun r => At K r t
+@centered_sections : ∀ {M : Type u_1} [inst : L.Structure M] {w C coin z o Y q U τ : M},
+  ZF M →
+    Scope w C coin z o Y q →
+      UF Y U →
+        Indicator z o Y U τ →
+          Represented w C o Y q τ →
+            ∀ (H : M),
+              ∃ B,
+                (∀ (r : M), r ∈ₘ B ↔ r ∈ₘ C ∧ InRows Y U H r) ∧
+                  ∃ G, G ∈ₘ U ∧ ∀ (y : M), y ∈ₘ G → Null w C coin z fun r => ¬(At H r y ↔ r ∈ₘ B)
+@expected_witness : ∀ {M : Type u_1} [inst : L.Structure M] {w C coin z o Y q U τ : M},
+  ZF M →
+    Scope w C coin z o Y q →
+      UF Y U →
+        Indicator z o Y U τ →
+          (Probability w o Y τ fun A => IU845.Sub A Y) →
+            ExpectedZero w C coin z o Y q τ → ∃ f, Represents w C Y q f τ ∧ At f C o ∧ CountablyAdditive w C z f
+Join.receive : ∀ (M : Type u_1) [inst : L.Structure M], Receiver844 M
+Join.completedSwap : ∀ (M : Type u_1) [inst : L.Structure M], NullSwapGoal M
+@IU842.ZF.nullSwap845 : ∀ {V : Type u_1} [S : IU842.L.Structure V] {z w m n C K : V},
+  IU842.ZF z w →
+    IU842.AD w →
+      (∀ (x : V), IU842.e x C ↔ IU842.sub x w) →
+        IU842.prob z w (IU842.allY C) C m →
+          IU842.prob z w (IU842.allY C) C n →
+            (∀ (x : V), IU842.e x C → ∃ b, IU842.G n b z ∧ ∀ (y : V), IU842.e y C → IU842.G K x y → IU842.e y b) →
+              ∃ E,
+                IU842.G n E z ∧
+                  ∀ (y : V),
+                    IU842.e y C →
+                      ¬IU842.e y E → ∃ b, IU842.G m b z ∧ ∀ (x : V), IU842.e x C → IU842.G K x y → IU842.e x b
+@IU842.ZF.interchange845 : ∀ {V : Type u_1} [S : IU842.L.Structure V] {z w i j m n g p q s C R : V} (h : IU842.ZF z w),
+  IU842.AD w →
+    (∀ (x : V), IU842.e x C ↔ IU842.sub x w) →
+      IU842.prob z w (IU842.allY C) C m →
+        IU842.prob z w (IU842.allY C) C n →
+          IU842.inj g (IU842.box w w) (IU842.N w) →
+            i ≠ j →
+              IU842.joined845 C g i j R →
+                IU842.joined845 C g j i s → IU842.iter845 h C R m n p → IU842.iter845 h C s n m q → p = q
+'IU845.printed_internal_zero_one_8_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.ZeroOne845' depends on axioms: [propext, Quot.sound]
+'IU845.complete_by_baire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.incomplete_non_baire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.Join.Category.fromAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.SmallTests.arbitrary_baire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.indicator_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.centered_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.represented_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.error_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.Join.completedSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.Cover.completed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.representative_error_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.descend_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.commutation_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.commutes_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.expected_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.expected_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.zero_expected_iff_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.Join.receive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.Join.sameZF' depends on axioms: [propext, Quot.sound]
+'IU845.Join.sameAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.Join.lawIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.Join.lawOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.Join.pushFair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.Join.returnPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.normalize_positive_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.ratio_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.normalized_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU844.printed_internal_positive_part_8_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.printed_internal_raw_comparisons_8_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.ZF.completedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.ZF.cylDetermine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.ZF.nullSwap845' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.ZF.interchange845' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.ZF.strict845' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.ZF.iterated845' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.ZF.weight845' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.ZF.weightedSum845' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.ZF.weightedLimit845' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.Mass.prodAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.Mass.prodPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
