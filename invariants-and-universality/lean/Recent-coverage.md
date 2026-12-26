@@ -554,6 +554,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | 8.4.2 | [IURawComparisons842](preserved-codex/842-internal/IURawComparisons842.lean), [verification](preserved-codex/842-internal/README.md) | Both raw-comparison clauses, with greatest represented law and singular compact avoidance inside arbitrary first-order membership models of ZF+AD |
 | 9.3.1 | [IU931Printed](preserved-codex/931/project/IU931Printed.lean), [verification](preserved-codex/931/README.md) | Both printed product and Borel orbit arms: K, all five equivalent conditions in each arm, and the hyperfinite bireduction |
 | 10.8.1 | [IUAll1081](preserved-codex/1081/src/IUAll1081.lean), [verification](preserved-codex/1081/README.md) | Nonuniversality of equality of actual generic extensions, both countable transitive grounds and grounds with an externally countable internal forcing powerset; a fixed finite fragment of ZFC suffices |
+| A.1.1 | [IUAppendixA11](preserved-codex/a11/src/IUAppendixA11.lean), [verification](preserved-codex/a11/README.md) | Full Σ¹₂-completeness, fixed degree-three hyperfinite-forest hardness, and reductions using induced copies of an arbitrary fixed locally finite hyperfinite forest of infinite Borel asymptotic dimension |
+| 9.2.2 | [IU922](preserved-codex/922/src/IU922.lean), [verification](preserved-codex/922/README.md) | One fixed nonsmooth lightface Δ¹₁ equivalence and recursively closed invariant nonsmooth set, with an invariant effective selector constant there for each of the three printed alternatives |
 
 ## Checked proof components (not complete numbered results)
 

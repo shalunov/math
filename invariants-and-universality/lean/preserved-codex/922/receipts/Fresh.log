@@ -1,0 +1,129 @@
+def Brief922.pref : X → ℕ → S :=
+fun x n => List.map x (List.range n)
+def Brief922.rc : Set X → Prop :=
+fun N => ∃ t, ComputablePred t ∧ ∀ (x : X), x ∈ N ↔ ∀ (n : ℕ), t (pref x n)
+def Brief922.an : (X → X → Prop) → Prop :=
+fun P => ∃ t, ComputablePred t ∧ ∀ (x y : X), P x y ↔ ∃ z, ∀ (n : ℕ), t (pref x n, pref y n, pref z n)
+def Brief922.delta : (X → X → Prop) → Prop :=
+fun P => an P ∧ an fun x y => ¬P x y
+def Brief922.anNat : (K → Prop) → Prop :=
+fun A => ∃ t, ComputablePred t ∧ ∀ (k : K), A k ↔ ∃ z, ∀ (n : ℕ), t (k, pref z n)
+def Brief922.cut : Measure X → K → Prop :=
+fun μ k => ↑k.2.1 / (↑k.2.2 + 1) < μ {x | pref x (List.length k.1) = k.1}
+def Brief922.eff : Measure X → Prop :=
+fun μ => IsProbabilityMeasure μ ∧ anNat (cut μ) ∧ anNat fun k => ¬cut μ k
+def Brief922.good : (X → X → Prop) → Prop :=
+fun P =>
+  (∃ μ, eff μ ∧ ∀ (x : X), 0 < μ {y | P x y}) ∨
+    (∀ (x : X), ¬IsMeagre {y | P x y}) ∨ ∀ (x : X), {y | P x y}.Nonempty ∧ IsSigmaCompact {y | P x y}
+def Brief922.goal : Prop :=
+∃ E N,
+  delta ⇑E ∧
+    ¬Smooth E ∧
+      rc N ∧
+        (∀ (x y : X), E x y → x ∈ N → y ∈ N) ∧
+          ¬Smooth (Setoid.comap (fun x => ↑x) E) ∧
+            ∀ (P : X → X → Prop),
+              delta P →
+                (∀ (x y : X), E x y → P x = P y) →
+                  good P →
+                    ∃ s,
+                      (delta fun x y => s x = y) ∧
+                        (∀ (x : X), P x (s x)) ∧ (∀ (x y : X), E x y → s x = s y) ∧ ∃ a, ∀ x ∈ N, s x = a
+def InvariantsUniversality.HKLColoring.Smooth.{u_1} : {X : Type u_1} → [MeasurableSpace X] → Setoid X → Prop :=
+fun {X} [MeasurableSpace X] E => ∃ f, Measurable f ∧ ∀ (x y : X), f x = f y ↔ E x y
+def IU922.F : InvariantsUniversality.Effective.KW922Eval.W → InvariantsUniversality.Effective.KW922Eval.W → Prop :=
+fun x y => ∃ R, ∀ r ≥ R, ∃ K, ∀ k ≥ K, x r k = y r k
+def IU922.E : Set X → Setoid X :=
+fun B => { r := fun a b => a = b ∨ a ∈ B ∧ b ∈ B ∧ IU922.F (IU922.proj a) (IU922.proj b), iseqv := ⋯ }
+def IU922.proj : X → InvariantsUniversality.Effective.KW922Eval.W :=
+fun a r k => (Nat.unpair (a (Nat.pair r k))).1 == 1
+def IU922.prod : InvariantsUniversality.Effective.KW922Eval.W → X → X :=
+fun w u i => Nat.pair (InvariantsUniversality.Effective.KW922Eval.flat w i) (u i)
+def IU922.C : Set ℕ →
+  (ℕ → InvariantsUniversality.Effective.KW922Eval.Q) → Set InvariantsUniversality.Effective.KW922Eval.W :=
+fun R L => {w | ∀ i ∈ R, w ∈ InvariantsUniversality.Effective.KW922Eval.D (L i)}
+def IU922.N : (ℕ × S → Prop) → Set X :=
+fun t => IU922.domain (IU922.test t)
+def IU922.analytic : Set InvariantsUniversality.Effective.KW922Eval.W → Prop :=
+fun C =>
+  ∃ t,
+    ComputablePred t ∧
+      ∀ (w : InvariantsUniversality.Effective.KW922Eval.W),
+        w ∈ C ↔ ∃ z, ∀ (n : ℕ), t (pref (InvariantsUniversality.Effective.KW922Eval.flat w) n, pref z n)
+def IU922.Below : InvariantsUniversality.Effective.KW922Eval.Q → InvariantsUniversality.Effective.KW922Eval.Q → Prop :=
+fun p q => ∀ (r : ℕ), ∃ K, ∀ k ≥ K, q r k = none ∨ p r k = q r k
+def InvariantsUniversality.Effective.KW922Eval.Condition : InvariantsUniversality.Effective.KW922Eval.Q → Prop :=
+fun q => ∀ (r c m : ℕ), ∃ j ≥ m, q r (InvariantsUniversality.Effective.KW922Eval.column c j) = none
+def IU922.Supports : Set InvariantsUniversality.Effective.KW922Eval.W → Prop :=
+fun A =>
+  ∀ (P : Set (InvariantsUniversality.Effective.KW922Eval.W × X)),
+    InvariantsUniversality.TypicalConstantSelection.LightfaceDelta11 P →
+      InvariantsUniversality.TypicalConstantSelection.FieldInvariant InvariantsUniversality.TypicalConstantSelection.F
+          P →
+        IU922.large P → ∃ y, InvariantsUniversality.TypicalConstantSelection.Hyperarithmetic y ∧ ∀ w ∈ A, (w, y) ∈ P
+def InvariantsUniversality.Effective.KW922Eval.D : InvariantsUniversality.Effective.KW922Eval.Q →
+  Set InvariantsUniversality.Effective.KW922Eval.W :=
+fun q => {x | ∃ R, ∀ r ≥ R, ∃ K, ∀ k ≥ K, q r k = none ∨ q r k = some (x r k)}
+def IU922.requirement : Set ℕ :=
+{i |
+  IU922.left i ∈ IU922.invariantIndex ∧
+    ((IU922.right i = 0 ∧
+        ∀ (w : InvariantsUniversality.Effective.KW922Eval.W), ¬IsMeagre (Prod.mk w ⁻¹' IU922.field (IU922.left i))) ∨
+      (IU922.right i = 1 ∧
+          ∀ (w : InvariantsUniversality.Effective.KW922Eval.W), IU922.compactGood (IU922.field (IU922.left i)) w) ∨
+        2 ≤ IU922.right i ∧ IU922.positiveAt (IU922.left i) (IU922.right i - 2))}
+def IU922.Numerical.Stage.record : {R : IU922.Numerical.Ranking IU922.Numerical.Stage.req} →
+  IU922.Numerical.Ranking (IU922.Numerical.Stage.solves R) → ℕ → Prop :=
+fun {R} D a =>
+  IU922.Numerical.Stage.pick D a ∧
+    ∀ (j : ℕ), R.before j (IU922.Numerical.Stage.task a) → ∃ b, IU922.Numerical.Stage.matchesAt D a b j
+def IU922.Numerical.Stage.pick : {R : IU922.Numerical.Ranking IU922.Numerical.Stage.req} →
+  IU922.Numerical.Ranking (IU922.Numerical.Stage.solves R) → ℕ → Prop :=
+fun {R} D a =>
+  IU922.Numerical.Stage.solves R a ∧
+    ¬∃ b,
+        D.before b a ∧
+          IU922.Numerical.Stage.task b = IU922.Numerical.Stage.task a ∧
+            IU922.Numerical.Stage.agrees R (IU922.Numerical.Stage.task a) a b
+IU923.printed_refinement_9_2_3 : IU923.Printed923
+IU922.simultaneous_with_witnesses :
+  ∃ J L t,
+    IU922.coIndex J t ∧
+      (∀ j ∈ J,
+          InvariantsUniversality.Effective.KW922G17.GraphCode j
+            (InvariantsUniversality.Effective.KW922G17.tags (L j))) ∧
+        IU922.Chain L ∧
+          (∀ (j : ℕ), InvariantsUniversality.Effective.KW922Eval.Condition (L j)) ∧
+            IU922.Supports (IU922.C J L) ∧
+              IU922.analytic (IU922.C J L) ∧
+                (∀ (x y : InvariantsUniversality.Effective.KW922Eval.W),
+                    IU922.F x y → x ∈ IU922.C J L → y ∈ IU922.C J L) ∧
+                  InvariantsUniversality.Effective.KW922Eval.Condition (IU922.lower L) ∧
+                    IU922.Ext (IU922.lower L) ⊆ IU922.C J L ∧
+                      IU922.proj '' IU922.N t = IU922.C J L ∧
+                        rc (IU922.N t) ∧
+                          delta ⇑(IU922.E (IU922.N t)) ∧
+                            MeasurableSet {p | (IU922.E (IU922.N t)) p.1 p.2} ∧
+                              (∀ (x y : X), (IU922.E (IU922.N t)) x y → x ∈ IU922.N t → y ∈ IU922.N t) ∧
+                                (∀ x ∈ IU922.N t,
+                                    ∀ y ∈ IU922.N t,
+                                      (IU922.E (IU922.N t)) x y ↔ IU922.F (IU922.proj x) (IU922.proj y)) ∧
+                                  (∀ x ∉ IU922.N t, ∀ (y : X), (IU922.E (IU922.N t)) x y ↔ x = y) ∧
+                                    ¬Smooth (Setoid.comap (fun x => ↑x) (IU922.E (IU922.N t))) ∧
+                                      ¬Smooth (IU922.E (IU922.N t)) ∧
+                                        ∀ (P : X → X → Prop),
+                                          delta P →
+                                            (∀ (x y : X), (IU922.E (IU922.N t)) x y → P x = P y) →
+                                              good P →
+                                                ∃ s a,
+                                                  (delta fun x y => s x = y) ∧
+                                                    Measurable s ∧
+                                                      InvariantsUniversality.TypicalConstantSelection.Hyperarithmetic
+                                                          a ∧
+                                                        (∀ (x : X), P x (s x)) ∧
+                                                          (∀ (x y : X), (IU922.E (IU922.N t)) x y → s x = s y) ∧
+                                                            ∀ x ∈ IU922.N t, s x = a
+IU922.simultaneous_effective_uniformization : goal
+'IU922.simultaneous_with_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU922.simultaneous_effective_uniformization' depends on axioms: [propext, Classical.choice, Quot.sound]
