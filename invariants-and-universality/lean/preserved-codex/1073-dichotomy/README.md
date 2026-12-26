@@ -1,0 +1,11 @@
+# §10.7.3 — The conditional dichotomy
+
+[Printed dichotomy and proof](https://github.com/shalunov/math/blob/6d5bb162bec74392cf1aa49f36d5e4911d2a20d0/invariants-and-universality/Source/iu-viii-main-decoder.tex#L120-L170). [`printed_dichotomy_10_7_3_of_payload`](src/IU1073Dichotomy.lean#L15-L53) proves the thin-on-a-cone versus stable-at-every-base alternatives, their mutual exclusion, and confinement to one target class on an almost-everywhere slice at each fixed base. It does not claim constancy on an entire cone.
+
+The theorem takes [`InvariantsUniversality.InvariantChoice.FiniteSlices.Payload1072`](src/IU1073Base.lean#L21-L32), the exact projection required from [`IU1072Payload.Payload1072`](../1072-payload/IU1072Payload.lean#L462-L480) of §10.7.2. The latter has a prescribed census and unary family; this consumer requires its measurable, invariant-range, and recovery clauses for the same unary family. This archived build did not compile that nominal projection or close the §10.7.2 assumption, so this component does not give numbered credit.
+
+## Sources and original verification
+
+The [ordered 86-module selector](source-order.tsv) gives exact public paths and Git blobs. Use one provider per module. In particular, use the checked adapted [`Manthe.Cone`](src/Manthe/Cone.lean) here, **not** the old file of the same name, with the existing unchanged `Manthe.History`, `Manthe.Adapter`, and [32 LeanPool modules](cone-provenance.tsv) at their selected sources. The adapted file imports the public `IUPrintedDegreeLaws855Fused` and retains the earlier public recursive-in congruence lemma. The existing LeanPool attribution and [license](../../preserved-pro/9416/licenses/LeanPool-LICENSE) apply to the existing LeanPool sources, which are not duplicated here.
+
+The [original strict checks](logs/strict.log), [Lake build report](logs/project.log), and [fresh empty-environment kernel replay](logs/kernel.log) document the original source-bound Lean 4.35.0 check. The endpoint and [ordinary Borel determinacy theorem](logs/cone-borel-axioms.log) use only the three standard Lean axioms. The [declaration dependency audit](logs/uses.log) explicitly excludes the ambient `FullHistoryNaturalAD` premise. [Public pins](pinned-sources.tsv) record the book and Lean inputs; the original producer used Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
