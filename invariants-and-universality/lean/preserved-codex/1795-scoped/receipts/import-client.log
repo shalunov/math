@@ -1,0 +1,160 @@
+def IU179.WeightAtMost.{u} : (H : Type u) → [TopologicalSpace H] → Cardinal.{u} → Prop :=
+fun (H : Type u) [TopologicalSpace H] (κ : Cardinal.{u}) =>
+  ∃ (B : Set (Set H)), TopologicalSpace.IsTopologicalBasis B ∧ Cardinal.mk ↑B ≤ κ
+def IU179.HasInvBase.{u} : (H : Type u) → [Group H] → [TopologicalSpace H] → Prop :=
+fun (H : Type u) [Group H] [TopologicalSpace H] =>
+  ∀ U ∈ nhds 1, ∃ V ∈ nhds 1, V ⊆ U ∧ ∀ (g x : H), x ∈ V → g * x * g⁻¹ ∈ V
+def IU179.Omits.{u} : (H E : Type u) → [Group H] → [TopologicalSpace H] → [AddGroup E] → [TopologicalSpace E] → Prop :=
+fun (H E : Type u) [Group H] [TopologicalSpace H] [AddGroup E] [TopologicalSpace E] =>
+  ¬∃ (f : Multiplicative E →* H), Topology.IsEmbedding ⇑f
+def IU179.PrimeGuest.{u} : {I : Type u} →
+  (H : I → Type u) → [(i : I) → Group (H i)] → [(i : I) → TopologicalSpace (H i)] → Cardinal.{u} → ℕ → Prop :=
+fun {I : Type u} (H : I → Type u) [(i : I) → Group (H i)] [(i : I) → TopologicalSpace (H i)] (θ : Cardinal.{u})
+    (q : ℕ) =>
+  ∃ (E : Type u) (_g : NormedAddCommGroup E),
+    CompleteSpace E ∧
+      TopologicalSpace.MetrizableSpace E ∧
+        IsTopologicalAddGroup E ∧
+          AddMonoid.exponent E = q ∧ (∀ (x : E), q • x = 0) ∧ WeightAtMost E θ ∧ ∀ (i : I), Omits (H i) E
+def IU179.BanachGuest.{u} : {I : Type u} →
+  (H : I → Type u) → [(i : I) → Group (H i)] → [(i : I) → TopologicalSpace (H i)] → Cardinal.{u} → ℝ → Prop :=
+fun {I : Type u} (H : I → Type u) [(i : I) → Group (H i)] [(i : I) → TopologicalSpace (H i)] (θ : Cardinal.{u})
+    (p : ℝ) =>
+  ∃ (E : Type u) (_g : NormedAddCommGroup E) (_s : NormedSpace ℝ E),
+    CompleteSpace E ∧
+      TopologicalSpace.MetrizableSpace E ∧
+        IsTopologicalAddGroup E ∧
+          (∃ (s : Set E), Dense s ∧ Cardinal.mk ↑s ≤ θ) ∧
+            WeightAtMost E θ ∧
+              (∀ (x y : E), ‖2⁻¹ • (x + y)‖ ^ p + ‖2⁻¹ • (x - y)‖ ^ p ≤ (‖x‖ ^ p + ‖y‖ ^ p) / 2) ∧
+                UniformConvexSpace E ∧ ∀ (i : I), Omits (H i) E
+def IU179.OneGuest.{u} : {I : Type u} →
+  (H : I → Type u) → [(i : I) → Group (H i)] → [(i : I) → TopologicalSpace (H i)] → Cardinal.{u} → Prop :=
+fun {I : Type u} (H : I → Type u) [(i : I) → Group (H i)] [(i : I) → TopologicalSpace (H i)] (θ : Cardinal.{u}) =>
+  PrimeGuest H θ 2 ∧ (∀ (q : ℕ), Nat.Prime q → PrimeGuest H θ q) ∧ ∀ (p : ℝ), 2 < p → BanachGuest H θ p
+def IU179.FaceNumbers.{u} : Cardinal.{u} → Cardinal.{u} → Prop :=
+fun (κ θ : Cardinal.{u}) =>
+  ∀ (n : ℕ),
+    2 ≤ n →
+      ∃ (S : Type u) (X : S → Type u),
+        Cardinal.mk S = ↑n ∧
+          (∀ (i : S), Cardinal.mk (X i) ≤ θ) ∧
+            InvariantsUniversality.MissingColors.ExactDecoderNumber (IU1794.dropFace X) (2 ^ κ)
+def IU179.SystemNumbers.{u} : Cardinal.{u} → Cardinal.{u} → Prop :=
+fun (κ θ : Cardinal.{u}) =>
+  ∀ (n : ℕ),
+    2 ≤ n →
+      ∃ (S : Type u) (x : Nonempty S) (X : S → Type u),
+        Cardinal.mk S = ↑n ∧ (∀ (i : S), Cardinal.mk (X i) ≤ θ) ∧ (IU1794.faceSystem X).v κ = ↑(2 ^ κ)
+def IU179.FaceLower.{u} : Cardinal.{u} → Cardinal.{u} → Prop :=
+fun (κ θ : Cardinal.{u}) =>
+  ∀ (n : ℕ),
+    2 ≤ n →
+      ∃ (S : Type u) (X : S → Type u),
+        Cardinal.mk S = ↑n ∧
+          (∀ (i : S), Cardinal.mk (X i) ≤ θ) ∧
+            ∀ (J : Type u) (D : J → (S → IU1631.Color κ) → IU1631.Color κ),
+              InvariantsUniversality.MissingColors.Covers (IU1794.dropFace X) D → 2 ^ κ ≤ Cardinal.mk J
+def IU179.MissingFaces.{u} : Cardinal.{u} → Cardinal.{u} → Prop :=
+fun (κ θ : Cardinal.{u}) =>
+  ∀ (n : ℕ),
+    2 ≤ n →
+      ∃ (X : Fin n → Type u),
+        (∀ (i : Fin n), Cardinal.mk (X i) ≤ θ) ∧
+          ∀ (I : Type u),
+            Cardinal.mk I < 2 ^ κ →
+              ∀ (D : I → (Fin n → Quotient.out κ) → ℕ → Bool),
+                ∃ (A : ((i : Fin n) → X i) → ℕ → Bool),
+                  ∀ (h : I) (L : (i : Fin n) → Face X i → Quotient.out κ),
+                    ¬∀ (x : (i : Fin n) → X i), (D h fun (i : Fin n) => L i (erase x i)) = A x
+IU179.hostTables.{u} {κ θ : Cardinal.{u}} {I : Type u} (H : I → Type u) [(i : I) → Group (H i)]
+  [(i : I) → TopologicalSpace (H i)] [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)]
+  (hκ : Cardinal.aleph0 ≤ κ) (hω : κ ^ Cardinal.aleph0 = κ) (hθ : Cardinal.aleph0 ≤ θ) (missing : MissingFaces κ θ)
+  (hI : Cardinal.mk I < 2 ^ κ) (hW : ∀ (i : I), WeightAtMost (H i) κ)
+  (hH : ∀ (i : I), TopologicalSpace.MetrizableSpace (H i) ∨ HasInvBase (H i)) :
+  ∃ (T : Tables),
+    Cardinal.mk T.Coord ≤ θ ∧
+      Nonempty T.Coord ∧
+        ∀ {E : Type u} [inst : NormedAddCommGroup E] {p : ℝ},
+          2 < p → ∀ (v : T.Coord → E), Records T p v → ∀ (i : I), Omits (H i) E
+IU179.oneGuestOfMissingFaces.{u} {κ θ : Cardinal.{u}} {I : Type u} (H : I → Type u) [(i : I) → Group (H i)]
+  [(i : I) → TopologicalSpace (H i)] [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)]
+  (hκ : Cardinal.aleph0 ≤ κ) (hω : κ ^ Cardinal.aleph0 = κ) (hθ : Cardinal.aleph0 ≤ θ) (missing : MissingFaces κ θ)
+  (hI : Cardinal.mk I < 2 ^ κ) (hW : ∀ (i : I), WeightAtMost (H i) κ)
+  (hH : ∀ (i : I), TopologicalSpace.MetrizableSpace (H i) ∨ HasInvBase (H i)) : OneGuest H θ
+IU179.oneGuestOmitted.{u} {κ θ : Cardinal.{u}} {I : Type u} (H : I → Type u) [(i : I) → Group (H i)]
+  [(i : I) → TopologicalSpace (H i)] [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)]
+  (hc : κ = Cardinal.continuum) (hθ : Cardinal.aleph0 ≤ θ) (faces : FaceLower κ θ) (hI : Cardinal.mk I < 2 ^ κ)
+  (hW : ∀ (i : I), WeightAtMost (H i) κ) (hH : ∀ (i : I), TopologicalSpace.MetrizableSpace (H i) ∨ HasInvBase (H i)) :
+  OneGuest H θ
+IU179.oneGuestOfSystemNumbers.{u} {κ θ : Cardinal.{u}} {I : Type u} (H : I → Type u) [(i : I) → Group (H i)]
+  [(i : I) → TopologicalSpace (H i)] [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)]
+  (hc : κ = Cardinal.continuum) (hθ : Cardinal.aleph0 ≤ θ) (faces : SystemNumbers κ θ) (hI : Cardinal.mk I < 2 ^ κ)
+  (hW : ∀ (i : I), WeightAtMost (H i) κ) (hH : ∀ (i : I), TopologicalSpace.MetrizableSpace (H i) ∨ HasInvBase (H i)) :
+  OneGuest H θ
+IU179.oneGuestJump.{u} {I : Type u} (H : I → Type u) [(i : I) → Group (H i)] [(i : I) → TopologicalSpace (H i)]
+  [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)]
+  (hc : Cardinal.aleph (Ordinal.omega 1) = Cardinal.continuum)
+  (faces : FaceNumbers (Cardinal.aleph (Ordinal.omega 1)) (Cardinal.aleph Ordinal.omega0))
+  (hI : Cardinal.mk I < 2 ^ Cardinal.aleph (Ordinal.omega 1))
+  (hW : ∀ (i : I), WeightAtMost (H i) (Cardinal.aleph (Ordinal.omega 1)))
+  (hH : ∀ (i : I), TopologicalSpace.MetrizableSpace (H i) ∨ HasInvBase (H i)) :
+  OneGuest H (Cardinal.aleph Ordinal.omega0)
+IU179.oneGuestTransfer.{u} {κ : Cardinal.{u}} {I : Type u} (H : I → Type u) [(i : I) → Group (H i)]
+  [(i : I) → TopologicalSpace (H i)] [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)] (Θ : Type u)
+  [Infinite Θ] (hc : κ = Cardinal.continuum) (faces : FaceNumbers κ (Cardinal.mk Θ)) (hI : Cardinal.mk I < 2 ^ κ)
+  (hW : ∀ (i : I), WeightAtMost (H i) κ) (hH : ∀ (i : I), TopologicalSpace.MetrizableSpace (H i) ∨ HasInvBase (H i)) :
+  OneGuest H (Cardinal.mk Θ)
+'IU179.hostTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU179.oneGuestOfMissingFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU179.oneGuestOmitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU179.oneGuestOfSystemNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU179.oneGuestJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU179.oneGuestTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU179.printedOfFaceNumbers.{u} {κ θ : Cardinal.{u}} (hc : κ = Cardinal.continuum) (faces : FaceNumbers κ θ) {I : Type u}
+  (H : I → Type u) [(i : I) → Group (H i)] [(i : I) → TopologicalSpace (H i)] [∀ (i : I), IsTopologicalGroup (H i)]
+  [∀ (i : I), T2Space (H i)] (hI : Cardinal.mk I < 2 ^ κ) (hW : ∀ (i : I), WeightAtMost (H i) κ)
+  (hH : ∀ (i : I), TopologicalSpace.MetrizableSpace (H i) ∨ HasInvBase (H i)) :
+  (∃ (B : Type u) (_g : NormedAddCommGroup B),
+      CompleteSpace B ∧
+        TopologicalSpace.MetrizableSpace B ∧
+          IsTopologicalAddGroup B ∧
+            (∀ (x : B), x + x = 0) ∧
+              WeightAtMost B θ ∧ ∀ (i : I), ¬∃ (f : Multiplicative B →* H i), Topology.IsEmbedding ⇑f) ∧
+    (∀ (q : ℕ),
+        Nat.Prime q →
+          ∃ (G : Type u) (_g : NormedAddCommGroup G),
+            CompleteSpace G ∧
+              TopologicalSpace.MetrizableSpace G ∧
+                IsTopologicalAddGroup G ∧
+                  AddMonoid.exponent G = q ∧
+                    (∀ (x : G), q • x = 0) ∧
+                      WeightAtMost G θ ∧ ∀ (i : I), ¬∃ (f : Multiplicative G →* H i), Topology.IsEmbedding ⇑f) ∧
+      ∀ (p : ℝ),
+        2 < p →
+          ∃ (E : Type u) (_g : NormedAddCommGroup E) (_s : NormedSpace ℝ E),
+            CompleteSpace E ∧
+              TopologicalSpace.MetrizableSpace E ∧
+                IsTopologicalAddGroup E ∧
+                  (∃ (s : Set E), Dense s ∧ Cardinal.mk ↑s ≤ θ) ∧
+                    WeightAtMost E θ ∧
+                      (∀ (x y : E), ‖2⁻¹ • (x + y)‖ ^ p + ‖2⁻¹ • (x - y)‖ ^ p ≤ (‖x‖ ^ p + ‖y‖ ^ p) / 2) ∧
+                        UniformConvexSpace E ∧ ∀ (i : I), ¬∃ (f : Multiplicative E →* H i), Topology.IsEmbedding ⇑f
+'IU179.printedOfFaceNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+def IU179.TaggedOmission.{u} : Cardinal.{u} → Cardinal.{u} → Type u → Prop :=
+fun (κ θ : Cardinal.{u}) (R : Type u) =>
+  ∀ (n : ℕ),
+    2 ≤ n →
+      ∃ (S : Type u) (X : S → Type u),
+        Cardinal.mk S = ↑n ∧
+          (∀ (i : S), Cardinal.mk (X i) ≤ θ) ∧
+            ∀ (J : Type u),
+              Cardinal.mk J < 2 ^ κ →
+                ∀ (D : J → (S → IU1631.Color κ) → R),
+                  ∃ (A : IU1794.Tuple X → R), ∀ (j : J), ¬IU1794.ReadsFaces X κ (D j) A
+IU179.oneGuestOfTaggedOmission.{u} {κ θ : Cardinal.{u}} {R : Type u} (hc : κ = Cardinal.continuum)
+  (hr : Cardinal.mk R = κ) (faces : TaggedOmission κ θ R) {I : Type u} (H : I → Type u) [(i : I) → Group (H i)]
+  [(i : I) → TopologicalSpace (H i)] [∀ (i : I), IsTopologicalGroup (H i)] [∀ (i : I), T2Space (H i)]
+  (hI : Cardinal.mk I < 2 ^ κ) (hW : ∀ (i : I), WeightAtMost (H i) κ)
+  (hH : ∀ (i : I), TopologicalSpace.MetrizableSpace (H i) ∨ HasInvBase (H i)) : OneGuest H θ
+'IU179.oneGuestOfTaggedOmission' depends on axioms: [propext, Classical.choice, Quot.sound]
