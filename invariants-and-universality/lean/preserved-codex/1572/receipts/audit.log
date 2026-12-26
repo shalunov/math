@@ -1,0 +1,82 @@
+lean -j1 -DwarningAsError=true --trust=0 -DautoImplicit=false -DrelaxedAutoImplicit=false Audit.lean
+structure IU.Root.Ch17.JointGroups.SemanticModelCompanion.{u} {L : Language} (T S : L.Theory) : Prop
+number of parameters: 3
+fields:
+  IU.Root.Ch17.JointGroups.SemanticModelCompanion.extend : ∀ (M : IUModel T), ∃ N, Nonempty (↑M ↪[L] ↑N)
+  IU.Root.Ch17.JointGroups.SemanticModelCompanion.back : ∀ (M : IUModel S), ∃ N, Nonempty (↑M ↪[L] ↑N)
+  IU.Root.Ch17.JointGroups.SemanticModelCompanion.elementary : ∀ (M N : IUModel S) (e : ↑M ↪[L] ↑N), ∃ f, ⇑f = ⇑e
+constructor:
+  IU.Root.Ch17.JointGroups.SemanticModelCompanion.mk.{u} {L : Language} {T S : L.Theory}
+    (extend : ∀ (M : IUModel T), ∃ N, Nonempty (↑M ↪[L] ↑N)) (back : ∀ (M : IUModel S), ∃ N, Nonempty (↑M ↪[L] ↑N))
+    (elementary : ∀ (M N : IUModel S) (e : ↑M ↪[L] ↑N), ∃ f, ⇑f = ⇑e) : SemanticModelCompanion T S
+@[reducible] def IU.Root.Ch17.JointGroups.BoundedIUModel.{u} : {L : Language} →
+  L.Theory → Cardinal.{u} → Type (max 0 (u + 1)) :=
+fun {L} T a => { M // #↑M ≤ a }
+def IU.Root.Ch17.JointGroups.embeddingCover.{u, v} : {L : Language} →
+  L.Theory → Cardinal.{u} → Cardinal.{u} → Type v → Prop :=
+fun {L} T a b I => ∃ F, ∀ (M : BoundedIUModel T a), ∃ i, Nonempty (↑↑M ↪[L] ↑↑(F i))
+def IU.Root.Ch17.JointGroups.elementaryCover.{u, v} : {L : Language} →
+  L.Theory → Cardinal.{u} → Cardinal.{u} → Type v → Prop :=
+fun {L} S a b I => ∃ F, ∀ (M : BoundedIUModel S a), ∃ i, Nonempty (↑↑M ↪ₑ[L] ↑↑(F i))
+def IU.Root.Ch17.JointGroups.embeddingNumber.{u} : {L : Language} →
+  L.Theory → Cardinal.{u} → Cardinal.{u} → Cardinal.{u + 1} :=
+fun {L} T a b => sInf {q | IU.Root.CofinalAt (fun M N => Nonempty (↑↑M ↪[L] ↑↑N)) q}
+def IU.Root.Ch17.JointGroups.elementaryNumber.{u} : {L : Language} →
+  L.Theory → Cardinal.{u} → Cardinal.{u} → Cardinal.{u + 1} :=
+fun {L} S a b => sInf {q | IU.Root.CofinalAt (fun M N => Nonempty (↑↑M ↪ₑ[L] ↑↑N)) q}
+def IU.Root.Ch17.JointGroups.Boundary.Olive.classOf.{u} : {L : Language} → L.Theory → Class L :=
+fun {L} T M s => M ⊨ T ∧ Nonempty M
+def IU.Root.Ch17.JointGroups.Boundary.Olive.StrongQF.{u} : {L : Language} → Class L → Prop :=
+fun {L} C => ∃ n p, p.QF ∧ p.FiniteDiagrams C ∧ p.Strong C
+def IU.Root.Ch17.JointGroups.Boundary.Olive.WeakFO.{u} : {L : Language} → Class L → Prop :=
+fun {L} C => ∃ n p, p.FiniteDiagrams C ∧ p.Weak C
+def IU.Root.Ch17.JointGroups.Boundary.Olive.CompanionClaims.{u} : {L : Language} → Prop → L.Theory → L.Theory → Prop :=
+fun {L} law T S =>
+  (∀ (lam κ : Cardinal.{u}), ℵ₀ ≤ lam → lam ≤ κ → L.card ≤ lam → embeddingNumber T lam κ = elementaryNumber S lam κ) ∧
+    (¬law → StrongQF (classOf S)) ∧ (law → ¬WeakFO (classOf S))
+def IU.Root.Ch17.JointGroups.Boundary.Olive.CompanionConclusion.{u} : {L : Language} → Prop → Class L → Prop :=
+fun {L} law V =>
+  ∀ (T S : L.Theory) [T.IsUniversal],
+    classOf T = V → SemanticModelCompanion T S → CompanionClaims law T S ∧ S.IsComplete
+@SemanticModelCompanion.covers : ∀ {L : Language} {T S : L.Theory},
+  SemanticModelCompanion T S →
+    ∀ [T.IsUniversal] {a b : Cardinal.{u_1}},
+      ℵ₀ ≤ a → a ≤ b → L.card ≤ a → ∀ (I : Type u_2), embeddingCover T a b I ↔ elementaryCover S a b I
+@companion_universality_number : ∀ {L : Language} {T S : L.Theory} [T.IsUniversal],
+  SemanticModelCompanion T S →
+    ∀ {a b : Cardinal.{u_1}}, ℵ₀ ≤ a → a ≤ b → L.card ≤ a → embeddingNumber T a b = elementaryNumber S a b
+@SemanticModelCompanion.existentialEquivalents : ∀ {L : Language} {T S : L.Theory},
+  SemanticModelCompanion T S → HasExistentialEquivalents S
+interval_identity_test : (∀ (E : Set (GroupWord × GroupWord)),
+    Classification (GroupLaw E) (LHom.id groupLang) (groups E) allGroups) ∧
+  (∀ (K : Type u_1) [inst : Field K] (E : Set (AdditiveWord K × AdditiveWord K)),
+      Classification (LieLaw E) (lieRed K) (lies K E) allLies) ∧
+    (∀ (E : Set (RingWord × RingWord)), Classification (RingLaw E) (mulRed PEmpty.{u_1 + 1}) (rings E) allSemis) ∧
+      (∀ (K : Type u_1) [inst : Field K] (E : Set (AdditiveWord K × AdditiveWord K)),
+          Classification (AlgebraLaw E) (mulRed K) (algebras K E) allSemis) ∧
+        ∀ (E : Set (Word × Word)), Classification (TripleLaw E) zeroRed (semis E) allSemis
+@companion_strong : ∀ {L : Language} {T S : L.Theory} [T.IsUniversal],
+  SemanticModelCompanion T S → StrongQF (classOf T) → StrongQF (classOf S)
+@companion_no_weak : ∀ {L : Language} {T S : L.Theory} [L.IsAlgebraic] [T.IsUniversal],
+  SemanticModelCompanion T S → CanFill (classOf T) → ¬WeakFO (classOf S)
+model_companion_interval_test : (∀ (E : Set (GroupWord × GroupWord)), CompanionConclusion (GroupLaw E) (groups E)) ∧
+  (∀ (K : Type u_1) [inst : Field K] (E : Set (AdditiveWord K × AdditiveWord K)),
+      CompanionConclusion (LieLaw E) (lies K E)) ∧
+    (∀ (E : Set (RingWord × RingWord)), CompanionConclusion (RingLaw E) (rings E)) ∧
+      (∀ (K : Type u_1) [inst : Field K] (E : Set (AdditiveWord K × AdditiveWord K)),
+          CompanionConclusion (AlgebraLaw E) (algebras K E)) ∧
+        ∀ (E : Set (Word × Word)), CompanionConclusion (TripleLaw E) (semis E)
+'IU.Root.Ch17.JointGroups.SemanticModelCompanion.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Root.Ch17.JointGroups.companion_universality_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Root.Ch17.JointGroups.SemanticModelCompanion.existentialEquivalents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.Root.Ch17.JointGroups.Boundary.Olive.interval_identity_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.Root.Ch17.JointGroups.Boundary.Olive.companion_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Root.Ch17.JointGroups.Boundary.Olive.companion_no_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.Root.Ch17.JointGroups.Boundary.Olive.model_companion_interval_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
