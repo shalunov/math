@@ -1,0 +1,88 @@
+$ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+[exit 0]
+$ wc -lc IUActualIndiscernibleTermWellFounded.lean
+ 191 8545 IUActualIndiscernibleTermWellFounded.lean
+[exit 0]
+$ sha256sum IUActualIndiscernibleTermWellFounded.lean
+d4aaa35dc9cb6d190b84b7dc4efbef281c31cd24a681f94858cf1dabd3b81d2c  IUActualIndiscernibleTermWellFounded.lean
+[exit 0]
+$ git hash-object mathlib/Mathlib/ModelTheory/Semantics.lean
+d682194262f2de65285dd46c07e62f8d13eb6617
+[exit 0]
+$ git hash-object mathlib/Mathlib/SetTheory/ZFC/Basic.lean
+d5dd9a46dc83d5ad57a09d57965ce7600a5bcc87
+[exit 0]
+$ git hash-object mathlib/Mathlib/SetTheory/Ordinal/Basic.lean
+2059a7a9582590b462afd39b46cc3762b0e5e176
+[exit 0]
+$ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -Ddebug.skipKernelTC=false -o out/IUActualIndiscernibleTermWellFounded.olean IUActualIndiscernibleTermWellFounded.lean
+[exit 0]
+$ leanchecker --verbose IUActualIndiscernibleTermWellFounded
+replaying IUActualIndiscernibleTermWellFounded
+[exit 0]
+$ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -Ddebug.skipKernelTC=false Audit.lean
+IU.CardinalFoundation.IUActualIndiscernibleTermWellFounded.{u, v, l, r, p} {L : FirstOrder.Language} {X : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type p} (B : Bank L X P) (a : Ordinal.{v}) : WellFounded (B.Mem a)
+structure IU.CardinalFoundation.IndiscernibleTerms.Bank.{u, l, r, p} (L : FirstOrder.Language) (X : ZFSet.{u})
+  [L.Structure ↥X] (P : Type p) : Type (max (max p r) (u + 1))
+number of parameters: 4
+fields:
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.mem : L.Relations 2
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.actual : ∀ (x y : ↥X),
+      FirstOrder.Language.Structure.RelMap self.mem ![x, y] ↔ ↑x ∈ ↑y
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.param : P → ↥X
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.point : Index ↪ ↥X
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.indisc : ∀ {n : ℕ} (f g : Fin n → Index),
+      StrictMono f →
+        StrictMono g →
+          ∀ (s t : L.Term (Fin n ⊕ P)),
+            ((s.equal t).Realize (Sum.elim (⇑self.point ∘ f) self.param) ↔
+                (s.equal t).Realize (Sum.elim (⇑self.point ∘ g) self.param)) ∧
+              ((self.mem.formula₂ s t).Realize (Sum.elim (⇑self.point ∘ f) self.param) ↔
+                (self.mem.formula₂ s t).Realize (Sum.elim (⇑self.point ∘ g) self.param))
+constructor:
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.mk.{u, l, r, p} {L : FirstOrder.Language} {X : ZFSet.{u}}
+    [L.Structure ↥X] {P : Type p} (mem : L.Relations 2)
+    (actual : ∀ (x y : ↥X), FirstOrder.Language.Structure.RelMap mem ![x, y] ↔ ↑x ∈ ↑y) (param : P → ↥X)
+    (point : Index ↪ ↥X)
+    (indisc :
+      ∀ {n : ℕ} (f g : Fin n → Index),
+        StrictMono f →
+          StrictMono g →
+            ∀ (s t : L.Term (Fin n ⊕ P)),
+              ((s.equal t).Realize (Sum.elim (⇑point ∘ f) param) ↔ (s.equal t).Realize (Sum.elim (⇑point ∘ g) param)) ∧
+                ((mem.formula₂ s t).Realize (Sum.elim (⇑point ∘ f) param) ↔
+                  (mem.formula₂ s t).Realize (Sum.elim (⇑point ∘ g) param))) :
+    Bank L X P
+IU.CardinalFoundation.IndiscernibleTerms.Bank.independent.{u, v, l, r, p} {L : FirstOrder.Language} {X : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type p} (B : Bank L X P) {a : Ordinal.{v}} (s t : Terms L P a) (f g : a.ToType → Index)
+  (hf : StrictMonoOn f ↑(FirstOrder.Language.Term.varFinsetLeft s ∪ FirstOrder.Language.Term.varFinsetLeft t))
+  (hg : StrictMonoOn g ↑(FirstOrder.Language.Term.varFinsetLeft s ∪ FirstOrder.Language.Term.varFinsetLeft t)) :
+  (B.eval f s = B.eval f t ↔ B.eval g s = B.eval g t) ∧ (↑(B.eval f s) ∈ ↑(B.eval f t) ↔ ↑(B.eval g s) ∈ ↑(B.eval g t))
+IU.CardinalFoundation.IndiscernibleTerms.Bank.simultaneous.{u, v, l, r, p, u_1} {L : FirstOrder.Language}
+  {X : ZFSet.{u}} [L.Structure ↥X] {P : Type p} (B : Bank L X P) {a : Ordinal.{v}} {ι : Type u_1} [Countable ι]
+  (t : ι → Terms L P a) :
+  ∃ f,
+    StrictMonoOn f (⋃ i, ↑(FirstOrder.Language.Term.varFinsetLeft (t i))) ∧
+      ∀ (i j : ι),
+        (B.readEq (t i) (t j) ↔ B.eval f (t i) = B.eval f (t j)) ∧
+          (B.readMem (t i) (t j) ↔ ↑(B.eval f (t i)) ∈ ↑(B.eval f (t j)))
+IU.CardinalFoundation.IndiscernibleTerms.Bank.eq_iff.{u, v, l, r, p} {L : FirstOrder.Language} {X : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type p} (B : Bank L X P) {a : Ordinal.{v}} (s t : Terms L P a) : ⟦s⟧ = ⟦t⟧ ↔ B.readEq s t
+IU.CardinalFoundation.IndiscernibleTerms.Bank.mem_iff.{u, v, l, r, p} {L : FirstOrder.Language} {X : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type p} (B : Bank L X P) {a : Ordinal.{v}} (s t : Terms L P a) : B.Mem a ⟦s⟧ ⟦t⟧ ↔ B.readMem s t
+'IU.CardinalFoundation.IndiscernibleTerms.intoBank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.place_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.eval_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.termSetoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.readMem_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IUActualIndiscernibleTermWellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ sha256sum IUActualIndiscernibleTermWellFounded.lean
+d4aaa35dc9cb6d190b84b7dc4efbef281c31cd24a681f94858cf1dabd3b81d2c  IUActualIndiscernibleTermWellFounded.lean
+[exit 0]

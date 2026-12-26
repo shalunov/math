@@ -1,0 +1,688 @@
+IUActualIndiscernibleRelativeHulls.lean: OK
+b6d46043c3447843ba1bd65682f4cafe55000015cfa902f1d569d9f2a2b2f22e  IUActualIndiscernibleRelativeHulls.lean
+add35f1e633e50a3f96f12612861afe50e1494f1bd5ef4ce5bfc828f8073a020  out/IUActualIndiscernibleRelativeHulls.olean
+f40814f9b040442d67e36c43993026cc89b79d7201d015733702947ccf7becba  audit.commands
+$ lean --deps audit.commands
+<producer-path>
+<producer-path>
+<producer-path>
+$ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -Ddebug.skipKernelTC=false --stdin < audit.commands
+@[instance_reducible] def IU.CardinalFoundation.Relative.structureOn.{u} : ZFSet.{u} →
+  (X : ZFSet.{u}) → Relative.language.Structure ↥X :=
+fun A X =>
+  { funMap := fun {x} f => nomatch f,
+    RelMap := fun {x} R v =>
+      match x, R, v with
+      | .(2), Relative.Rel.mem, v => ↑(v 0) ∈ ↑(v 1)
+      | .(1), Relative.Rel.pred, v => ↑(v 0) ∈ A }
+def IU.CardinalFoundation.Relative.DefinableOver.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun A X y => y ⊆ X ∧ ∃ n φ p, ∀ (x : ↥X), ↑x ∈ y ↔ φ.Realize (Fin.cons x p)
+structure IU.CardinalFoundation.Relative.LevelObservation.{u} (level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) : Prop
+number of parameters: 1
+fields:
+  IU.CardinalFoundation.Relative.LevelObservation.zero : ∀ (A : ZFSet.{u}), level A 0 = ∅
+  IU.CardinalFoundation.Relative.LevelObservation.succ : ∀ (A : ZFSet.{u}) (a : Ordinal.{u}) (y : ZFSet.{u}),
+      y ∈ level A (a + 1) ↔ Relative.DefinableOver A (level A a) y
+  IU.CardinalFoundation.Relative.LevelObservation.limit : ∀ (A : ZFSet.{u}) (a : Ordinal.{u}),
+      Order.IsSuccLimit a → level A a = ZFSet.iUnion fun b => level A ↑b
+constructor:
+  IU.CardinalFoundation.Relative.LevelObservation.mk.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+    (zero : ∀ (A : ZFSet.{u}), level A 0 = ∅)
+    (succ :
+      ∀ (A : ZFSet.{u}) (a : Ordinal.{u}) (y : ZFSet.{u}), y ∈ level A (a + 1) ↔ Relative.DefinableOver A (level A a) y)
+    (limit : ∀ (A : ZFSet.{u}) (a : Ordinal.{u}), Order.IsSuccLimit a → level A a = ZFSet.iUnion fun b => level A ↑b) :
+    Relative.LevelObservation level
+def IU.CardinalFoundation.Relative.TailType.{u} : {X : ZFSet.{u}} → ZFSet.{u} → (Index ↪ ↥X) → Prop :=
+fun {X} A point =>
+  have this := Relative.structureOn A X;
+  ∀ (c : Index) {n : ℕ} (f g : Fin n → Index),
+    StrictMono f →
+      StrictMono g →
+        (∀ (i : Fin n), c ≤ f i) →
+          (∀ (i : Fin n), c ≤ g i) →
+            ∀ {m : ℕ} (φ : Relative.language.Formula (Fin m)) (v w : Fin m → ↥X),
+              (∀ (j : Fin m), v j = w j ∧ ↑(v j) ∈ ↑(point c) ∨ ∃ i, v j = point (f i) ∧ w j = point (g i)) →
+                (φ.Realize v ↔ φ.Realize w)
+def IU.CardinalFoundation.Relative.Elementary.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun A Y D X =>
+  ∃ (h : Y ⊆ X),
+    ∀ ⦃n : ℕ⦄ (φ : Relative.language.Formula (Fin n)) (v : Fin n → ↥Y), φ.Realize (Mark.inclusion h ∘ v) ↔ φ.Realize v
+def IU.CardinalFoundation.Relative.Good.{u} : (ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) → ZFSet.{u} → Ordinal.{u} → Prop :=
+fun level A κ =>
+  ∃ p,
+    (∀ (i j : Index), i < j → ↑(p i) ∈ ↑(p j)) ∧
+      Relative.TailType A p ∧
+        ∀ (c : Index),
+          ∃ i < κ, ↑(p c) = i.toZFSet ∧ Relative.Elementary (A ∩ i.toZFSet) (level (A ∩ i.toZFSet) i) A (level A κ)
+structure IU.CardinalFoundation.Relative.EarlyPoints.{u} (level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) (A : ZFSet.{u})
+  (γ κ : Ordinal.{u}) (p : Index ↪ ↥(level A κ)) : Prop
+number of parameters: 5
+fields:
+  IU.CardinalFoundation.Relative.EarlyPoints.increasing : ∀ (i j : Index), i < j → ↑(p i) ∈ ↑(p j)
+  IU.CardinalFoundation.Relative.EarlyPoints.tail : Relative.TailType A p
+  IU.CardinalFoundation.Relative.EarlyPoints.ord : ∀ (c : Index), (↑(p c)).IsOrdinal
+  IU.CardinalFoundation.Relative.EarlyPoints.early : ∀ (c : Index), γ < (↑(p c)).rank
+  IU.CardinalFoundation.Relative.EarlyPoints.elem : ∀ (c : Index),
+      Relative.Elementary A (level A (↑(p c)).rank) A (level A κ)
+constructor:
+  IU.CardinalFoundation.Relative.EarlyPoints.mk.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+    {γ κ : Ordinal.{u}} {p : Index ↪ ↥(level A κ)} (increasing : ∀ (i j : Index), i < j → ↑(p i) ∈ ↑(p j))
+    (tail : Relative.TailType A p) (ord : ∀ (c : Index), (↑(p c)).IsOrdinal) (early : ∀ (c : Index), γ < (↑(p c)).rank)
+    (elem : ∀ (c : Index), Relative.Elementary A (level A (↑(p c)).rank) A (level A κ)) :
+    Relative.EarlyPoints level A γ κ p
+def IU.CardinalFoundation.Relative.LevelGraph.{u} : (ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) →
+  ZFSet.{u} → ZFSet.{u} → Prop :=
+fun level A X => ∃ φ, ∀ (x : ↥X), (↑x).IsOrdinal → ∀ (y : ↥X), φ.Realize ![y, x] ↔ ↑y = level A (↑x).rank
+def IU.CardinalFoundation.Relative.DefinableOrder.{u} : ZFSet.{u} → ZFSet.{u} → Prop :=
+fun A X => ∃ r, ∃ (_ : IsWellOrder (↥X) r), ∃ θ, ∀ (x y : ↥X), θ.Realize ![x, y] ↔ r x y
+@[reducible] def IU.CardinalFoundation.Relative.skolemLanguage.{u} : FirstOrder.Language :=
+{ Functions := fun n => ULift.{u, 0} (Relative.language.Formula (Fin (n + 1))),
+  Relations := fun n => ULift.{u, 0} (Relative.Rel n) }
+structure IU.CardinalFoundation.Relative.Selectors.{u} (A X : ZFSet.{u}) : Type (u + 1)
+number of parameters: 2
+fields:
+  IU.CardinalFoundation.Relative.Selectors.pick : {n : ℕ} → Relative.language.Formula (Fin (n + 1)) → (Fin n → ↥X) → ↥X
+  IU.CardinalFoundation.Relative.Selectors.graph : ∀ {n : ℕ} (φ : Relative.language.Formula (Fin (n + 1))),
+      ∃ ψ, ∀ (v : Fin n → ↥X) (z : ↥X), ψ.Realize (Fin.cons z v) ↔ z = self.pick φ v
+  IU.CardinalFoundation.Relative.Selectors.spec : ∀ {n : ℕ} (φ : Relative.language.Formula (Fin (n + 1)))
+      (v : Fin n → ↥X), (∃ z, φ.Realize (Fin.cons z v)) → φ.Realize (Fin.cons (self.pick φ v) v)
+constructor:
+  IU.CardinalFoundation.Relative.Selectors.mk.{u} {A X : ZFSet.{u}}
+    (pick : {n : ℕ} → Relative.language.Formula (Fin (n + 1)) → (Fin n → ↥X) → ↥X)
+    (graph :
+      ∀ {n : ℕ} (φ : Relative.language.Formula (Fin (n + 1))),
+        ∃ ψ, ∀ (v : Fin n → ↥X) (z : ↥X), ψ.Realize (Fin.cons z v) ↔ z = pick φ v)
+    (spec :
+      ∀ {n : ℕ} (φ : Relative.language.Formula (Fin (n + 1))) (v : Fin n → ↥X),
+        (∃ z, φ.Realize (Fin.cons z v)) → φ.Realize (Fin.cons (pick φ v) v)) :
+    Relative.Selectors A X
+structure IU.CardinalFoundation.SourceExpansion.{u} (L : FirstOrder.Language) (X A : ZFSet.{u}) [L.Structure ↥X]
+  (level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) : Type u
+number of parameters: 5
+fields:
+  IU.CardinalFoundation.SourceExpansion.mem : L.Relations 2
+  IU.CardinalFoundation.SourceExpansion.pred : L.Relations 1
+  IU.CardinalFoundation.SourceExpansion.sep : L.Functions 2
+  IU.CardinalFoundation.SourceExpansion.mem_ok : ∀ (x y : ↥X),
+      FirstOrder.Language.Structure.RelMap self.mem ![x, y] ↔ ↑x ∈ ↑y
+  IU.CardinalFoundation.SourceExpansion.pred_ok : ∀ (x : ↥X),
+      FirstOrder.Language.Structure.RelMap self.pred ![x] ↔ ↑x ∈ A
+  IU.CardinalFoundation.SourceExpansion.sep_ok : Separates X self.sep
+  IU.CardinalFoundation.SourceExpansion.graphs : Relative.FunctionGraphs L X A
+  IU.CardinalFoundation.SourceExpansion.witness : HasWitnesses L X A
+  IU.CardinalFoundation.SourceExpansion.symbols : Bank.StageSymbols L X A level
+constructor:
+  IU.CardinalFoundation.SourceExpansion.mk.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}} [L.Structure ↥X]
+    {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} (mem : L.Relations 2) (pred : L.Relations 1) (sep : L.Functions 2)
+    (mem_ok : ∀ (x y : ↥X), FirstOrder.Language.Structure.RelMap mem ![x, y] ↔ ↑x ∈ ↑y)
+    (pred_ok : ∀ (x : ↥X), FirstOrder.Language.Structure.RelMap pred ![x] ↔ ↑x ∈ A) (sep_ok : Separates X sep)
+    (graphs : Relative.FunctionGraphs L X A) (witness : HasWitnesses L X A) (symbols : Bank.StageSymbols L X A level) :
+    SourceExpansion L X A level
+structure IU.CardinalFoundation.IndiscernibleTerms.Bank.StageSymbols.{u} (L : FirstOrder.Language) (X A : ZFSet.{u})
+  [L.Structure ↥X] (level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) : Type u
+number of parameters: 5
+fields:
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.StageSymbols.lev : L.Functions 1
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.StageSymbols.first : L.Functions 1
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.StageSymbols.lev_eq : ∀ (x : ↥X),
+      (↑x).IsOrdinal → ↑(FirstOrder.Language.Structure.funMap self.lev fun x_1 => x) = level A (↑x).rank
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.StageSymbols.first_eq : ∀ (y : ↥X),
+      ∃ δ, ↑(FirstOrder.Language.Structure.funMap self.first fun x => y) = δ.toZFSet ∧ IsLeast {o | ↑y ∈ level A o} δ
+constructor:
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.StageSymbols.mk.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}}
+    [L.Structure ↥X] {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} (lev first : L.Functions 1)
+    (lev_eq : ∀ (x : ↥X), (↑x).IsOrdinal → ↑(FirstOrder.Language.Structure.funMap lev fun x_1 => x) = level A (↑x).rank)
+    (first_eq :
+      ∀ (y : ↥X),
+        ∃ δ, ↑(FirstOrder.Language.Structure.funMap first fun x => y) = δ.toZFSet ∧ IsLeast {o | ↑y ∈ level A o} δ) :
+    Bank.StageSymbols L X A level
+def IU.CardinalFoundation.IndiscernibleTerms.Bank.TailEquality.{u} : {L : FirstOrder.Language} →
+  {X : ZFSet.{u}} → [inst : L.Structure ↥X] → {P : Type u} → Bank L X P → Prop :=
+fun {L} {X} [L.Structure ↥X] {P} B =>
+  ∀ (c : Index) {n : ℕ} (f g : Fin n → Index),
+    StrictMono f →
+      StrictMono g →
+        (∀ (j : Fin n), c ≤ f j) →
+          (∀ (j : Fin n), c ≤ g j) →
+            ∀ (t : L.Term (Fin n ⊕ P ⊕ B.Early c)) (x : B.Early c),
+              have p := Sum.elim B.param Subtype.val;
+              FirstOrder.Language.Term.realize (Sum.elim (⇑B.point ∘ f) p) t = ↑x ↔
+                FirstOrder.Language.Term.realize (Sum.elim (⇑B.point ∘ g) p) t = ↑x
+structure IU.CardinalFoundation.IndiscernibleTerms.Bank.ClosedCuts.{u} {L : FirstOrder.Language} {X : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} (B : Bank L X P) (level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) (A : ZFSet.{u}) : Prop
+number of parameters: 7
+fields:
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.ClosedCuts.param : ∀ (c : Index) (p : P),
+      ↑(B.param p) ∈ level A (↑(B.point c)).rank
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.ClosedCuts.app : ∀ (c : Index) {n : ℕ} (k : L.Functions n)
+      (x : Fin n → ↥X),
+      (∀ (j : Fin n), ↑(x j) ∈ level A (↑(B.point c)).rank) →
+        ↑(FirstOrder.Language.Structure.funMap k x) ∈ level A (↑(B.point c)).rank
+constructor:
+  IU.CardinalFoundation.IndiscernibleTerms.Bank.ClosedCuts.mk.{u} {L : FirstOrder.Language} {X : ZFSet.{u}}
+    [L.Structure ↥X] {P : Type u} {B : Bank L X P} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+    (param : ∀ (c : Index) (p : P), ↑(B.param p) ∈ level A (↑(B.point c)).rank)
+    (app :
+      ∀ (c : Index) {n : ℕ} (k : L.Functions n) (x : Fin n → ↥X),
+        (∀ (j : Fin n), ↑(x j) ∈ level A (↑(B.point c)).rank) →
+          ↑(FirstOrder.Language.Structure.funMap k x) ∈ level A (↑(B.point c)).rank) :
+    B.ClosedCuts level A
+structure IU.CardinalFoundation.Relative.InternalStages.{u} (A H : ZFSet.{u}) (stage : Ordinal.{u} → ZFSet.{u}) : Prop
+number of parameters: 3
+fields:
+  IU.CardinalFoundation.Relative.InternalStages.inside : ∀ (a : Ordinal.{u}), a.toZFSet ∈ H → stage a ∈ H
+  IU.CardinalFoundation.Relative.InternalStages.zero : Ordinal.toZFSet 0 ∈ H → stage 0 = ∅
+  IU.CardinalFoundation.Relative.InternalStages.succ : ∀ (a : Ordinal.{u}),
+      (a + 1).toZFSet ∈ H → ∀ y ∈ H, y ∈ stage (a + 1) ↔ Relative.DefinableOver (A ∩ H) (stage a) y
+  IU.CardinalFoundation.Relative.InternalStages.full : ∀ (a : Ordinal.{u}),
+      (a + 1).toZFSet ∈ H → ∀ (y : ZFSet.{u}), Relative.DefinableOver (A ∩ H) (stage a) y → y ∈ H
+  IU.CardinalFoundation.Relative.InternalStages.limit : ∀ (a : Ordinal.{u}),
+      a.toZFSet ∈ H → Order.IsSuccLimit a → ∀ y ∈ H, y ∈ stage a ↔ ∃ b < a, y ∈ stage b
+  IU.CardinalFoundation.Relative.InternalStages.cover : ∀ y ∈ H, ∃ a, a.toZFSet ∈ H ∧ y ∈ stage a
+constructor:
+  IU.CardinalFoundation.Relative.InternalStages.mk.{u} {A H : ZFSet.{u}} {stage : Ordinal.{u} → ZFSet.{u}}
+    (inside : ∀ (a : Ordinal.{u}), a.toZFSet ∈ H → stage a ∈ H) (zero : Ordinal.toZFSet 0 ∈ H → stage 0 = ∅)
+    (succ :
+      ∀ (a : Ordinal.{u}),
+        (a + 1).toZFSet ∈ H → ∀ y ∈ H, y ∈ stage (a + 1) ↔ Relative.DefinableOver (A ∩ H) (stage a) y)
+    (full :
+      ∀ (a : Ordinal.{u}), (a + 1).toZFSet ∈ H → ∀ (y : ZFSet.{u}), Relative.DefinableOver (A ∩ H) (stage a) y → y ∈ H)
+    (limit : ∀ (a : Ordinal.{u}), a.toZFSet ∈ H → Order.IsSuccLimit a → ∀ y ∈ H, y ∈ stage a ↔ ∃ b < a, y ∈ stage b)
+    (cover : ∀ y ∈ H, ∃ a, a.toZFSet ∈ H ∧ y ∈ stage a) : Relative.InternalStages A H stage
+def IU.CardinalFoundation.IndiscernibleTerms.Bank.stages.{u} : {L : FirstOrder.Language} →
+  {X A : ZFSet.{u}} →
+    [inst : L.Structure ↥X] →
+      {P : Type u} →
+        {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+          Bank.StageSymbols L X A level → Bank L X P → Ordinal.{u} → Ordinal.{u} → ZFSet.{u} :=
+fun {L} {X A} [L.Structure ↥X] {P} {level} C B a o =>
+  if h : o.toZFSet ∈ B.hull a then ↑(B.onHull C.lev ⟨o.toZFSet, h⟩) else ∅
+@[reducible] def IU.CardinalFoundation.IndiscernibleTerms.Bank.Test.{u} : FirstOrder.Language →
+  Type u → Type (max 0 u) :=
+fun L P => (n : ℕ) × (m : ℕ) × Relative.language.Formula (Fin m) × (Fin m → L.Term (Fin n ⊕ P))
+def IU.CardinalFoundation.IndiscernibleTerms.Bank.truth.{u} : {L : FirstOrder.Language} →
+  {P : Type u} → {X : ZFSet.{u}} → [inst : L.Structure ↥X] → Bank L X P → ZFSet.{u} → Bank.Test L P → Prop :=
+fun {L} {P} {X} [L.Structure ↥X] B A t =>
+  ∀ (f : Fin t.fst → Index),
+    StrictMono f →
+      t.snd.snd.1.Realize fun i => FirstOrder.Language.Term.realize (Sum.elim (⇑B.point ∘ f) B.param) (t.snd.snd.2 i)
+structure IU.CardinalFoundation.Generated.{u} (level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) {κ : Cardinal.{u}}
+  {γ : Ordinal.{u}} {A : ZFSet.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  (B : Bank L (level A κ.ord) (γ + 1).ToType) : Prop
+number of parameters: 7
+fields:
+  IU.CardinalFoundation.Generated.names : ∀ (i : (γ + 1).ToType), ↑(B.param i) = (↑i.toOrd).toZFSet
+  IU.CardinalFoundation.Generated.ord : ∀ (i : Index), (↑(B.point i)).IsOrdinal
+  IU.CardinalFoundation.Generated.increasing : ∀ (i j : Index), i < j → ↑(B.point i) ∈ ↑(B.point j)
+  IU.CardinalFoundation.Generated.tail : B.TailEquality
+  IU.CardinalFoundation.Generated.cuts : B.ClosedCuts level A
+constructor:
+  IU.CardinalFoundation.Generated.mk.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {κ : Cardinal.{u}}
+    {γ : Ordinal.{u}} {A : ZFSet.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+    {B : Bank L (level A κ.ord) (γ + 1).ToType} (names : ∀ (i : (γ + 1).ToType), ↑(B.param i) = (↑i.toOrd).toZFSet)
+    (ord : ∀ (i : Index), (↑(B.point i)).IsOrdinal) (increasing : ∀ (i j : Index), i < j → ↑(B.point i) ∈ ↑(B.point j))
+    (tail : B.TailEquality) (cuts : B.ClosedCuts level A) : Generated level B
+def IU.CardinalFoundation.HullConclusions.{u} : {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+  {A : ZFSet.{u}} →
+    {γ : Ordinal.{u}} →
+      {κ : Cardinal.{u}} →
+        {L : FirstOrder.Language} →
+          [inst : L.Structure ↥(level A κ.ord)] →
+            SourceExpansion L (level A κ.ord) A level →
+              (B : Bank L (level A κ.ord) (γ + 1).ToType) → B.Unary A → Prop :=
+fun {level} {A} {γ} {κ} {L} [L.Structure ↥(level A κ.ord)] E B U =>
+  Generated level B ∧
+    (∀ (a : Ordinal.{u}), U.predImage a = A) ∧
+      (∀ (a : Ordinal.{u}), WellFounded (B.Mem a)) ∧
+        (∀ (a : Ordinal.{u}), B.hull a = level A (Relative.height (B.hull a))) ∧
+          (∀ a < κ.ord,
+              B.hull a ∈ ZFSet.vonNeumann κ.ord ∧
+                (∃! b, b < κ.ord ∧ B.hull a = level A b) ∧ B.hull a ∈ level A κ.ord ∧ B.hull a ⊂ level A κ.ord) ∧
+            (∀ (a : Ordinal.{u}) (t : Terms L (γ + 1).ToType a) (i : a.ToType),
+                (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < i) →
+                  (↑(B.atHull t)).IsOrdinal → B.Mem a ⟦t⟧ (B.generator i)) ∧
+              (∀ (a : Ordinal.{u}) (t : Terms L (γ + 1).ToType a) (k : a.ToType) (c : Index) (f g : a.ToType → Index),
+                  StrictMonoOn f ↑(FirstOrder.Language.Term.varFinsetLeft t) →
+                    StrictMonoOn g ↑(FirstOrder.Language.Term.varFinsetLeft t) →
+                      (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < k → f j = g j ∧ f j < c) →
+                        (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, k ≤ j → c ≤ f j ∧ c ≤ g j) →
+                          ↑(B.eval f t) ∈ ↑(B.point c) → B.eval f t = B.eval g t) ∧
+                (∀ (a b : Ordinal.{u}),
+                    Order.IsSuccLimit a → ∀ (h : a ≤ b) (x : ↥(B.hull a)), ↑((B.hullMap ⋯ (Bank.inc h)) x) = ↑x) ∧
+                  (∀ (i : LimitIndex κ), Relative.Elementary A (B.hull ↑↑i) A (level A κ.ord)) ∧
+                    (ZFSet.iUnion fun i => B.hull ↑↑i) = level A κ.ord ∧
+                      (∀ (n m : ℕ) (φ : Relative.language.Formula (Fin m))
+                          (t : Fin m → L.Term (Fin n ⊕ (γ + 1).ToType)),
+                          (B.truth A ⟨n, ⟨m, (φ.not, t)⟩⟩ ↔ ¬B.truth A ⟨n, ⟨m, (φ, t)⟩⟩) ∧
+                            (∀ (f : Fin n → Index),
+                                StrictMono f →
+                                  (B.truth A ⟨n, ⟨m, (φ, t)⟩⟩ ↔
+                                    φ.Realize fun i =>
+                                      FirstOrder.Language.Term.realize (Sum.elim (⇑B.point ∘ f) B.param) (t i))) ∧
+                              ∀ (a : Ordinal.{u}) (p : Fin n → a.ToType),
+                                StrictMono p → (B.truth A ⟨n, ⟨m, (φ, t)⟩⟩ ↔ φ.Realize (B.instanceAt p ∘ t))) ∧
+                        ∃ δ < κ.ord,
+                          ∃ code,
+                            ∃ S ∈ ZFSet.vonNeumann κ.ord,
+                              S ⊆ δ.toZFSet ∧
+                                ∀ (t : Bank.Test L (γ + 1).ToType), (↑(code t).toOrd).toZFSet ∈ S ↔ B.truth A t
+IU.CardinalFoundation.Relative.LevelObservation.unique.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  (h : Relative.LevelObservation level) {level' : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  (h' : Relative.LevelObservation level') : level = level'
+IU.CardinalFoundation.Relative.LevelObservation.marked_elementary.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {A : ZFSet.{u}} {γ i κ : Ordinal.{u}} (h : Relative.LevelObservation level) (hA : A ⊆ γ.toZFSet) (hγ : γ < κ)
+  (hi : i < κ)
+  (he :
+    ∀ ⦃n : ℕ⦄ (φ : Relative.language.Formula (Fin n)) (v : Fin n → ↥(level (Mark.marked γ A ∩ i.toZFSet) i)),
+      φ.Realize (Mark.inclusion ⋯ ∘ v) ↔ φ.Realize v)
+  ⦃n : ℕ⦄ (φ : Relative.language.Formula (Fin n)) (v : Fin n → ↥(level A i)) :
+  φ.Realize (Mark.inclusion ⋯ ∘ v) ↔ φ.Realize v
+IU.CardinalFoundation.Relative.LevelObservation.early_points.{u} {A : ZFSet.{u}} {γ κ : Ordinal.{u}}
+  {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} (H : Relative.LevelObservation level)
+  (good : ∀ D ⊆ κ.toZFSet, Relative.Good level D κ) (hA : A ⊆ γ.toZFSet) (hγ : γ < κ) :
+  ∃ p, Relative.EarlyPoints level A γ κ p
+IU.CardinalFoundation.Relative.DefinableOrder.select.{u} {A X : ZFSet.{u}} (h : Relative.DefinableOrder A X)
+  (hne : X.Nonempty) {n : ℕ} (φ : Relative.language.Formula (Fin (n + 1))) :
+  ∃ ψ,
+    ∀ (v : Fin n → ↥X),
+      ∃ y, (∀ (z : ↥X), ψ.Realize (Fin.cons z v) ↔ z = y) ∧ ((∃ z, φ.Realize (Fin.cons z v)) → φ.Realize (Fin.cons y v))
+IU.CardinalFoundation.Relative.LevelGraph.first.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A X : ZFSet.{u}}
+  {κ : Ordinal.{u}} (hg : Relative.LevelGraph level A X) (H : Relative.LevelObservation level)
+  (hl : Order.IsSuccLimit κ) (hX : X = level A κ) :
+  ∃ ψ, ∀ (y : ↥X), ∃ δ, IsLeast {o | ↑y ∈ level A o} δ ∧ δ.toZFSet ∈ X ∧ ∀ (x : ↥X), ψ.Realize ![x, y] ↔ ↑x = δ.toZFSet
+IU.CardinalFoundation.Relative.Selectors.expand.{u} {A X : ZFSet.{u}} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {κ : Ordinal.{u}} (F : Relative.Selectors A X) (H : Relative.LevelObservation level) (hl : Order.IsSuccLimit κ)
+  (hX : X = level A κ) (hg : Relative.LevelGraph level A X) :
+  Nonempty (SourceExpansion Relative.skolemLanguage X A level)
+IU.CardinalFoundation.generate_bank.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}} {γ : Ordinal.{u}}
+  {κ : Cardinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)] (H : Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (good : ∀ D ⊆ κ.ord.toZFSet, Relative.Good level D κ.ord) (hA : A ⊆ γ.toZFSet)
+  (hγ : γ < κ.ord) (E : SourceExpansion L (level A κ.ord) A level) : ∃ B, Generated level B ∧ Nonempty (B.Unary A)
+IU.CardinalFoundation.IndiscernibleTerms.Bank.transfer_formula.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} {B : Bank L X P} {s : L.Functions 2} {a : Ordinal.{u}} {m : ℕ} (U : B.Unary A)
+  (hs : Separates X s) (hwit : HasWitnesses L X A) (φ : Relative.language.Formula (Fin m)) (v : Fin m → Terms L P a)
+  {S : Finset a.ToType} (hv : ∀ (i : Fin m), FirstOrder.Language.Term.varFinsetLeft (v i) ⊆ S) (f : a.ToType → Index)
+  (hf : StrictMonoOn f ↑S) : φ.Realize (B.atHull ∘ v) ↔ φ.Realize (B.eval f ∘ v)
+IU.CardinalFoundation.IndiscernibleTerms.Bank.transfer_definable.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} {B : Bank L X P} {s : L.Functions 2} {a : Ordinal.{u}} (U : B.Unary A)
+  (hs : Separates X s) (hwit : HasWitnesses L X A) (ht : X.IsTransitive) (ha : U.predImage a = A) (t r : Terms L P a)
+  {S : Finset a.ToType} (htS : FirstOrder.Language.Term.varFinsetLeft t ⊆ S)
+  (hrS : FirstOrder.Language.Term.varFinsetLeft r ⊆ S) (f : a.ToType → Index) (hf : StrictMonoOn f ↑S) :
+  Relative.DefinableOver A ↑(B.atHull t) ↑(B.atHull r) ↔ Relative.DefinableOver A ↑(B.eval f t) ↑(B.eval f r)
+IU.CardinalFoundation.IndiscernibleTerms.Bank.full_definable.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} {B : Bank L X P} {s : L.Functions 2} {a : Ordinal.{u}} (U : B.Unary A)
+  (hs : Separates X s) (hwit : HasWitnesses L X A) (ht : X.IsTransitive) (ha : U.predImage a = A) (t : Terms L P a)
+  (h :
+    ∀ (f : a.ToType → Index),
+      StrictMonoOn f ↑(FirstOrder.Language.Term.varFinsetLeft t) →
+        ∀ (y : ZFSet.{u}), Relative.DefinableOver A (↑(B.eval f t)) y → y ∈ X)
+  (y : ZFSet.{u}) : Relative.DefinableOver A (↑(B.atHull t)) y → y ∈ B.hull a
+IU.CardinalFoundation.IndiscernibleTerms.Bank.internal_stages.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} {B : Bank L X P} {a : Ordinal.{u}} {s : L.Functions 2}
+  {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {κ : Ordinal.{u}} (C : Bank.StageSymbols L X A level)
+  (H : Relative.LevelObservation level) (U : B.Unary A) (hs : Separates X s) (hwit : HasWitnesses L X A)
+  (ht : X.IsTransitive) (hX : X = level A κ) (hl : Order.IsSuccLimit κ) (ha : U.predImage a = A) :
+  Relative.InternalStages A (B.hull a) (Bank.stages C B a)
+IU.CardinalFoundation.IndiscernibleTerms.Bank.hull_recognition.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} {B : Bank L X P} {s : L.Functions 2} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {κ : Ordinal.{u}} (C : Bank.StageSymbols L X A level) (H : Relative.LevelObservation level) (U : B.Unary A)
+  (hs : Separates X s) (hwit : HasWitnesses L X A) (hX : X = level A κ) (hl : Order.IsSuccLimit κ)
+  (pred : ∀ (a : Ordinal.{u}), U.predImage a = A) (a : Ordinal.{u}) : B.hull a = level A (Relative.height (B.hull a))
+IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_fixed.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} {B : Bank L X P} {a b : Ordinal.{u}} {s : L.Functions 2}
+  {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {κ : Ordinal.{u}} (C : Bank.StageSymbols L X A level)
+  (H : Relative.LevelObservation level) (U : B.Unary A) (hs : Separates X s) (hwit : HasWitnesses L X A)
+  (hX : X = level A κ) (hl : Order.IsSuccLimit κ) (pred : ∀ (a : Ordinal.{u}), U.predImage a = A)
+  (hi : ∀ (i j : Index), i < j → ↑(B.point i) ∈ ↑(B.point j)) (tail : B.TailEquality)
+  (ho : ∀ (i : Index), (↑(B.point i)).IsOrdinal) (hc : B.ClosedCuts level A) (ha : Order.IsSuccLimit a) (h : a ≤ b)
+  (x : ↥(B.hull a)) : ↑((B.hullMap hs (Bank.inc h)) x) = ↑x
+IU.CardinalFoundation.Generated.union.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {γ : Ordinal.{u}} {κ : Cardinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {B : Bank L (level A κ.ord) (γ + 1).ToType} (G : Generated level B) (E : SourceExpansion L (level A κ.ord) A level)
+  (U : B.Unary A) (hA : A ⊆ γ.toZFSet) (H : Relative.LevelObservation level) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord)
+  (hL : Cardinal.mk ((n : ℕ) × L.Functions n) < κ) : (ZFSet.iUnion fun i => B.hull ↑↑i) = level A κ.ord
+IU.CardinalFoundation.Generated.elementary.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {γ : Ordinal.{u}} {κ : Cardinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {B : Bank L (level A κ.ord) (γ + 1).ToType} (G : Generated level B) (E : SourceExpansion L (level A κ.ord) A level)
+  (U : B.Unary A) (hA : A ⊆ γ.toZFSet) (H : Relative.LevelObservation level) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord)
+  (hL : Cardinal.mk ((n : ℕ) × L.Functions n) < κ) (i : LimitIndex κ) :
+  Relative.Elementary A (B.hull ↑↑i) A (level A κ.ord)
+IU.CardinalFoundation.IUActualIndiscernibleRelativeHulls.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {A : ZFSet.{u}} {γ : Ordinal.{u}} {κ : Cardinal.{u}} {L : FirstOrder.Language} (H : Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (good : ∀ D ⊆ κ.ord.toZFSet, Relative.Good level D κ.ord) (hA : A ⊆ γ.toZFSet)
+  (hγ : γ < κ.ord) [L.Structure ↥(level A κ.ord)] (E : SourceExpansion L (level A κ.ord) A level)
+  (hL : Cardinal.mk ((n : ℕ) × L.Functions n) < κ) : ∃ B U, HullConclusions E B U
+IU.CardinalFoundation.IUActualIndiscernibleCodedHulls.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {κ : Cardinal.{u}} (H : Relative.LevelObservation level) (hκ : κ.IsInaccessible)
+  (good : ∀ D ⊆ κ.ord.toZFSet, Relative.Good level D κ.ord) {x : ZFSet.{u}} (hx : x ∈ ZFSet.vonNeumann κ.ord) :
+  ∃ T ∈ ZFSet.vonNeumann κ.ord,
+    T.IsTransitive ∧
+      x ∈ T ∧
+        (∀ (S : ZFSet.{u}), S.IsTransitive → x ∈ S → T ⊆ S) ∧
+          ∃ γ < κ.ord,
+            γ = T.card.ord ∧
+              ∃ e r D,
+                ↑(e r) = x ∧
+                  (∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j)) ∧
+                    WellFounded D ∧
+                      (∀ (i j : γ.ToType), (∀ (k : γ.ToType), D k i ↔ D k j) → i = j) ∧
+                        ∃ A δ,
+                          A = Presentation.ordinalTrack D r ∧
+                            δ = Mark.tag (γ * γ) γ ∧
+                              δ < κ.ord ∧
+                                A ⊆ δ.toZFSet ∧
+                                  A ∈ ZFSet.vonNeumann κ.ord ∧
+                                    (∀ (i j : γ.ToType), (Presentation.pairIndex i j).toZFSet ∈ A ↔ D i j) ∧
+                                      (∀ (i : γ.ToType), (Mark.tag (γ * γ) ↑i.toOrd).toZFSet ∈ A ↔ i = r) ∧
+                                        (∃ p, Relative.EarlyPoints level A δ κ.ord p) ∧
+                                          (Relative.LevelGraph level A (level A κ.ord) →
+                                            Relative.DefinableOrder A (level A κ.ord) →
+                                              ∃ F,
+                                                have this := F.interpret;
+                                                ∃ E B U,
+                                                  HullConclusions E B U ∧
+                                                    (∀ (a : Ordinal.{u}) (i j : γ.ToType),
+                                                        (Presentation.pairIndex i j).toZFSet ∈ U.predImage a ↔
+                                                          ↑(e i) ∈ ↑(e j)) ∧
+                                                      ∀ (a : Ordinal.{u}) (i : γ.ToType),
+                                                        (Mark.tag (γ * γ) ↑i.toOrd).toZFSet ∈ U.predImage a ↔ i = r)
+'IU.CardinalFoundation.Relative.definable_self' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.definable_member' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.definable_predicate' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.realize_ordinalFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.mem_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.predicate_mem_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.mem_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.mem_iff_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.ordinals_mem_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.toZFSet_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.toZFSet_mem_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Mark.maximum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.unique_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.unmark_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.transitive_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.marked_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.realize_maxOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.realize_existsMaxOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.transfer_sentence' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Mark.defines_maxOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.defines_removeMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.elementary_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.read_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.defines_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.defines_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.lt_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.read_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.inner_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.rooted_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.rooted_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Mark.rooted_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.cut_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.marked_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.marked_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.root_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.height_toZFSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.mem_iff_lt_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.structureOn_congr' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.definableOver_restrict' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.stage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.height_isSuccLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.recognize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.rank_eq_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.recognize_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.collapse_generator_isOrdinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.collapse_generator_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.le_generator_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.toZFSet_subset_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.mem_hull_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.toZFSet_subset_hull_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.support_relabel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.eval_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.read_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.modelMap_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.modelMap_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.modelMap_named' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.modelMap_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.modelMap_mem_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.modelMap_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.modelMap_trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_collapseIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.inc_toOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.inc_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.inc_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.finite_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.finite_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.term_of_bounded_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.modelMap_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.model_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.collapse_rank_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hull_rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hull_mem_vonNeumann' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.hull_eq_level_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.hull_unique_earlier_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.hull_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.hull_ranks_unbounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.hull_union_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.later_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.hull_earlier_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.hull_union_inaccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.limit_hull_union_inaccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.atHull_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.transfer_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.transfer_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.ordinal_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_elementary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.realize_zeroFormula' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.realize_succFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.realize_limitFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.transfer_ordinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.transfer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.transfer_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.transfer_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.realize_within' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.realize_isDefBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.realize_existsRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.realize_existsSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.realize_existsParams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.definable_iff_existsParams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.subset_by_formula' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.transfer_definable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.full_definable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.fix_elements' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.eval_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.early_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.remarkable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.below_in_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.ordinal_below_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.ordinal_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.ordinal_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.onHull_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.stages_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.internal_stages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.predicate_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hull_recognition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hull_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.limit_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.limit_elementary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.elementary_bd' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.chain_elementary_bd' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.chain_elementary' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.realize_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.definable_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.definable_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.marked_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.marked_elementary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.TailType.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.TailType.unmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelObservation.early_points' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.Relative.FunctionGraphs.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.FunctionGraphs.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.FunctionGraphs.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.FunctionGraphs.pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.FunctionGraphs.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.test_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.truth_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.SourceExpansion.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.generate_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Generated.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.realization_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.truth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.pairIndex_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.pairIndex_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.read_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.read_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.read_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.track_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.track_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Presentation.bounded_ordinalTrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Generated.stages_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Generated.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Generated.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Generated.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Generated.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.truth_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IndiscernibleTerms.Bank.truth_negation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IU.CardinalFoundation.IUActualIndiscernibleRelativeHulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.counterexample' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.symdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.DefinableOrder.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.LevelGraph.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.small_skolemLanguage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.Selectors.graphs' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Relative.Selectors.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.Selectors.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.Selectors.exists_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.Selectors.stage_symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Relative.Selectors.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IUActualIndiscernibleCodedHulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+IUActualIndiscernibleRelativeHulls.lean: OK
+b6d46043c3447843ba1bd65682f4cafe55000015cfa902f1d569d9f2a2b2f22e  IUActualIndiscernibleRelativeHulls.lean
+add35f1e633e50a3f96f12612861afe50e1494f1bd5ef4ce5bfc828f8073a020  out/IUActualIndiscernibleRelativeHulls.olean
+f40814f9b040442d67e36c43993026cc89b79d7201d015733702947ccf7becba  audit.commands

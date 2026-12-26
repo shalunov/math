@@ -1,0 +1,1728 @@
+IUActualIndiscernibleInternalTests.lean: OK
+095cb5a38b2981fe71138cfc5a322f7256aa2557b49cd78a51d5e66e0906cb0d  IUActualIndiscernibleInternalTests.lean
+e1b092ef66d5bb2bc303869d0294025d9eac60d58dd1035ce7a2ec2fa66073e4  out/IUActualIndiscernibleInternalTests.olean
+d2fe55712e060d3abdcc251936967d64532bdb637f904978ffee67baafada5a1  audit.commands
+$ lean --deps audit.commands
+<producer-path>
+<producer-path>
+<producer-path>
+$ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -Ddebug.skipKernelTC=false --stdin < audit.commands
+@[instance_reducible] def IU.CardinalFoundation.Relative.structureOn.{u} : ZFSet.{u} →
+  (X : ZFSet.{u}) → Relative.language.Structure ↥X :=
+fun A X =>
+  { funMap := fun {x} f => nomatch f,
+    RelMap := fun {x} R v =>
+      match x, R, v with
+      | .(2), Relative.Rel.mem, v => ↑(v 0) ∈ ↑(v 1)
+      | .(1), Relative.Rel.pred, v => ↑(v 0) ∈ A }
+structure IU.CardinalFoundation.Relative.LevelObservation.{u} (level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) : Prop
+number of parameters: 1
+fields:
+  IU.CardinalFoundation.Relative.LevelObservation.zero : ∀ (A : ZFSet.{u}), level A 0 = ∅
+  IU.CardinalFoundation.Relative.LevelObservation.succ : ∀ (A : ZFSet.{u}) (a : Ordinal.{u}) (y : ZFSet.{u}),
+      y ∈ level A (a + 1) ↔ Relative.DefinableOver A (level A a) y
+  IU.CardinalFoundation.Relative.LevelObservation.limit : ∀ (A : ZFSet.{u}) (a : Ordinal.{u}),
+      Order.IsSuccLimit a → level A a = ZFSet.iUnion fun b => level A ↑b
+constructor:
+  IU.CardinalFoundation.Relative.LevelObservation.mk.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+    (zero : ∀ (A : ZFSet.{u}), level A 0 = ∅)
+    (succ :
+      ∀ (A : ZFSet.{u}) (a : Ordinal.{u}) (y : ZFSet.{u}), y ∈ level A (a + 1) ↔ Relative.DefinableOver A (level A a) y)
+    (limit : ∀ (A : ZFSet.{u}) (a : Ordinal.{u}), Order.IsSuccLimit a → level A a = ZFSet.iUnion fun b => level A ↑b) :
+    Relative.LevelObservation level
+def IU.CardinalFoundation.Relative.LevelGraph.{u} : (ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) →
+  ZFSet.{u} → ZFSet.{u} → Prop :=
+fun level A X => ∃ φ, ∀ (x : ↥X), (↑x).IsOrdinal → ∀ (y : ↥X), φ.Realize ![y, x] ↔ ↑y = level A (↑x).rank
+def IU.CardinalFoundation.Relative.DefinableOrder.{u} : ZFSet.{u} → ZFSet.{u} → Prop :=
+fun A X => ∃ r, ∃ (_ : IsWellOrder (↥X) r), ∃ θ, ∀ (x y : ↥X), θ.Realize ![x, y] ↔ r x y
+def IU.CardinalFoundation.Relative.Good.{u} : (ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) → ZFSet.{u} → Ordinal.{u} → Prop :=
+fun level A κ =>
+  ∃ p,
+    (∀ (i j : Index), i < j → ↑(p i) ∈ ↑(p j)) ∧
+      Relative.TailType A p ∧
+        ∀ (c : Index),
+          ∃ i < κ, ↑(p c) = i.toZFSet ∧ Relative.Elementary (A ∩ i.toZFSet) (level (A ∩ i.toZFSet) i) A (level A κ)
+structure IU.CardinalFoundation.SourceExpansion.{u} (L : FirstOrder.Language) (X A : ZFSet.{u}) [L.Structure ↥X]
+  (level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) : Type u
+number of parameters: 5
+fields:
+  IU.CardinalFoundation.SourceExpansion.mem : L.Relations 2
+  IU.CardinalFoundation.SourceExpansion.pred : L.Relations 1
+  IU.CardinalFoundation.SourceExpansion.sep : L.Functions 2
+  IU.CardinalFoundation.SourceExpansion.mem_ok : ∀ (x y : ↥X),
+      FirstOrder.Language.Structure.RelMap self.mem ![x, y] ↔ ↑x ∈ ↑y
+  IU.CardinalFoundation.SourceExpansion.pred_ok : ∀ (x : ↥X),
+      FirstOrder.Language.Structure.RelMap self.pred ![x] ↔ ↑x ∈ A
+  IU.CardinalFoundation.SourceExpansion.sep_ok : Separates X self.sep
+  IU.CardinalFoundation.SourceExpansion.graphs : Relative.FunctionGraphs L X A
+  IU.CardinalFoundation.SourceExpansion.witness : HasWitnesses L X A
+  IU.CardinalFoundation.SourceExpansion.symbols : Bank.StageSymbols L X A level
+constructor:
+  IU.CardinalFoundation.SourceExpansion.mk.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}} [L.Structure ↥X]
+    {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} (mem : L.Relations 2) (pred : L.Relations 1) (sep : L.Functions 2)
+    (mem_ok : ∀ (x y : ↥X), FirstOrder.Language.Structure.RelMap mem ![x, y] ↔ ↑x ∈ ↑y)
+    (pred_ok : ∀ (x : ↥X), FirstOrder.Language.Structure.RelMap pred ![x] ↔ ↑x ∈ A) (sep_ok : Separates X sep)
+    (graphs : Relative.FunctionGraphs L X A) (witness : HasWitnesses L X A) (symbols : Bank.StageSymbols L X A level) :
+    SourceExpansion L X A level
+def IU.CardinalFoundation.HullConclusions.{u} : {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+  {A : ZFSet.{u}} →
+    {γ : Ordinal.{u}} →
+      {κ : Cardinal.{u}} →
+        {L : FirstOrder.Language} →
+          [inst : L.Structure ↥(level A κ.ord)] →
+            SourceExpansion L (level A κ.ord) A level →
+              (B : Bank L (level A κ.ord) (γ + 1).ToType) → B.Unary A → Prop :=
+fun {level} {A} {γ} {κ} {L} [L.Structure ↥(level A κ.ord)] E B U =>
+  Generated level B ∧
+    (∀ (a : Ordinal.{u}), U.predImage a = A) ∧
+      (∀ (a : Ordinal.{u}), WellFounded (B.Mem a)) ∧
+        (∀ (a : Ordinal.{u}), B.hull a = level A (Relative.height (B.hull a))) ∧
+          (∀ a < κ.ord,
+              B.hull a ∈ ZFSet.vonNeumann κ.ord ∧
+                (∃! b, b < κ.ord ∧ B.hull a = level A b) ∧ B.hull a ∈ level A κ.ord ∧ B.hull a ⊂ level A κ.ord) ∧
+            (∀ (a : Ordinal.{u}) (t : Terms L (γ + 1).ToType a) (i : a.ToType),
+                (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < i) →
+                  (↑(B.atHull t)).IsOrdinal → B.Mem a ⟦t⟧ (B.generator i)) ∧
+              (∀ (a : Ordinal.{u}) (t : Terms L (γ + 1).ToType a) (k : a.ToType) (c : Index) (f g : a.ToType → Index),
+                  StrictMonoOn f ↑(FirstOrder.Language.Term.varFinsetLeft t) →
+                    StrictMonoOn g ↑(FirstOrder.Language.Term.varFinsetLeft t) →
+                      (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < k → f j = g j ∧ f j < c) →
+                        (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, k ≤ j → c ≤ f j ∧ c ≤ g j) →
+                          ↑(B.eval f t) ∈ ↑(B.point c) → B.eval f t = B.eval g t) ∧
+                (∀ (a b : Ordinal.{u}),
+                    Order.IsSuccLimit a → ∀ (h : a ≤ b) (x : ↥(B.hull a)), ↑((B.hullMap ⋯ (Bank.inc h)) x) = ↑x) ∧
+                  (∀ (i : LimitIndex κ), Relative.Elementary A (B.hull ↑↑i) A (level A κ.ord)) ∧
+                    (ZFSet.iUnion fun i => B.hull ↑↑i) = level A κ.ord ∧
+                      (∀ (n m : ℕ) (φ : Relative.language.Formula (Fin m))
+                          (t : Fin m → L.Term (Fin n ⊕ (γ + 1).ToType)),
+                          (B.truth A ⟨n, ⟨m, (φ.not, t)⟩⟩ ↔ ¬B.truth A ⟨n, ⟨m, (φ, t)⟩⟩) ∧
+                            (∀ (f : Fin n → Index),
+                                StrictMono f →
+                                  (B.truth A ⟨n, ⟨m, (φ, t)⟩⟩ ↔
+                                    φ.Realize fun i =>
+                                      FirstOrder.Language.Term.realize (Sum.elim (⇑B.point ∘ f) B.param) (t i))) ∧
+                              ∀ (a : Ordinal.{u}) (p : Fin n → a.ToType),
+                                StrictMono p → (B.truth A ⟨n, ⟨m, (φ, t)⟩⟩ ↔ φ.Realize (B.instanceAt p ∘ t))) ∧
+                        ∃ δ < κ.ord,
+                          ∃ code,
+                            ∃ S ∈ ZFSet.vonNeumann κ.ord,
+                              S ⊆ δ.toZFSet ∧
+                                ∀ (t : Bank.Test L (γ + 1).ToType), (↑(code t).toOrd).toZFSet ∈ S ↔ B.truth A t
+@[reducible] def IU.CardinalFoundation.Inside.V.{u} : Cardinal.{u} → ZFSet.{u} :=
+fun κ => ZFSet.vonNeumann κ.ord
+def IU.CardinalFoundation.Inside.graph.{u, u_1} : {ι : Type u_1} →
+  [Small.{u, u_1} ι] → (ι → ZFSet.{u}) → (ι → ZFSet.{u}) → ZFSet.{u} :=
+fun {ι} [Small.{u, u_1} ι] d f => ZFSet.range fun i => (d i).pair (f i)
+def IU.CardinalFoundation.Inside.ordGraph.{u} : {a : Ordinal.{u}} → (a.ToType → ZFSet.{u}) → ZFSet.{u} :=
+fun {a} f => Inside.graph (fun i => (↑i.toOrd).toZFSet) f
+@[reducible] def IU.CardinalFoundation.Inside.numeral.{u} : ℕ → ZFSet.{u} :=
+fun n => (↑n).toZFSet
+def IU.CardinalFoundation.Inside.freeKey.{u} : ℕ → ZFSet.{u} :=
+fun i => (Inside.numeral 0).pair (Inside.numeral i)
+def IU.CardinalFoundation.Inside.boundKey.{u} : ℕ → ZFSet.{u} :=
+fun i => (Inside.numeral 1).pair (Inside.numeral i)
+def IU.CardinalFoundation.Inside.slot.{u} : {m k : ℕ} → Fin m ⊕ Fin k → ZFSet.{u} :=
+fun {m k} x =>
+  match x with
+  | Sum.inl i => Inside.freeKey ↑i
+  | Sum.inr i => Inside.boundKey ↑i
+def IU.CardinalFoundation.Inside.env.{u} : {m k : ℕ} → {D : ZFSet.{u}} → (Fin m → ↥D) → (Fin k → ↥D) → ZFSet.{u} :=
+fun {m k} {D} v w => Inside.graph Inside.slot fun i => ↑(Sum.elim v w i)
+def IU.CardinalFoundation.Inside.node.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} :=
+fun t x y => t.pair (x.pair y)
+def IU.CardinalFoundation.Inside.operand.{u} : {m k : ℕ} → Relative.language.Term (Fin m ⊕ Fin k) → ZFSet.{u} :=
+fun {m k} x =>
+  match x with
+  | FirstOrder.Language.var i => Inside.slot i
+  | FirstOrder.Language.func r _ts => nomatch r
+def IU.CardinalFoundation.Inside.syntaxCode.{u} : {m k : ℕ} → Relative.language.BoundedFormula (Fin m) k → ZFSet.{u} :=
+fun {m} x x_1 => FirstOrder.Language.BoundedFormula.brecOn x_1 Inside.syntaxCode._f
+def IU.CardinalFoundation.Inside.key.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} :=
+fun m k c e => (m.pair k).pair (c.pair e)
+def IU.CardinalFoundation.Inside.row.{u} : {D : ZFSet.{u}} →
+  {m k : ℕ} → Relative.language.BoundedFormula (Fin m) k → (Fin m → ↥D) → (Fin k → ↥D) → ZFSet.{u} :=
+fun {D} {m k} φ v w => Inside.key (Inside.numeral m) (Inside.numeral k) (Inside.syntaxCode φ) (Inside.env v w)
+def IU.CardinalFoundation.Inside.rowsBound.{u} : ZFSet.{u} → ZFSet.{u} :=
+fun D =>
+  have square := Ordinal.omega0.toZFSet.prod Ordinal.omega0.toZFSet;
+  square.prod ((ZFSet.vonNeumann Ordinal.omega0).prod (square.prod D).powerset)
+def IU.CardinalFoundation.Inside.Rows.{u} : ZFSet.{u} → ZFSet.{u} :=
+fun D => ZFSet.sep (fun z => ∃ m k φ v w, z = Inside.row φ v w) (Inside.rowsBound D)
+def IU.CardinalFoundation.Inside.TrueRows.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} :=
+fun A D => ZFSet.sep (fun z => ∃ m k φ v w, z = Inside.row φ v w ∧ φ.Realize v w) (Inside.Rows D)
+def IU.CardinalFoundation.Inside.tags.{u} : Fin 6 → ZFSet.{u} :=
+fun i => Inside.numeral ↑i
+def IU.CardinalFoundation.Inside.clause.{u} : ZFSet.{u} →
+  ZFSet.{u} →
+    ZFSet.{u} →
+      ZFSet.{u} →
+        ZFSet.{u} →
+          (Fin 6 → ZFSet.{u}) → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun W D A R T t m k b x y e =>
+  have z := Inside.key m k (Inside.node b x y) e;
+  have left := Inside.key m k x e;
+  have right := Inside.key m k y e;
+  have child := fun w => Inside.key m (insert k k) y (insert (x.pair ↑w) e);
+  b = t 0 ∧ z ∉ T ∨
+    b = t 1 ∧ (z ∈ T ↔ ∃ w, x.pair ↑w ∈ e ∧ y.pair ↑w ∈ e) ∨
+      b = t 2 ∧ (z ∈ T ↔ ∃ w v, x.pair ↑w ∈ e ∧ y.pair ↑v ∈ e ∧ ↑w ∈ ↑v) ∨
+        b = t 3 ∧ (z ∈ T ↔ ∃ w, x.pair ↑w ∈ e ∧ ↑w ∈ A) ∨
+          b = t 4 ∧ left ∈ R ∧ right ∈ R ∧ (z ∈ T ↔ left ∈ T → right ∈ T) ∨
+            b = t 5 ∧ (∀ (w : ↥W), ↑w ∈ D → child w ∈ R) ∧ (z ∈ T ↔ ∀ (w : ↥W), ↑w ∈ D → child w ∈ T)
+def IU.CardinalFoundation.Inside.Rules.{u} : ZFSet.{u} →
+  ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → (Fin 6 → ZFSet.{u}) → Prop :=
+fun W D A R T t =>
+  ∀ (m k b x y e : ↥W), Inside.key (↑m) (↑k) (Inside.node ↑b ↑x ↑y) ↑e ∈ R → Inside.clause W D A R T t ↑m ↑k ↑b ↑x ↑y ↑e
+def IU.CardinalFoundation.Inside.ValidAt.{u} : ZFSet.{u} →
+  ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → (Fin 6 → ZFSet.{u}) → Prop :=
+fun W D A z t => ∃ R T, Inside.Rules W D A (↑R) (↑T) t ∧ z ∈ ↑R ∧ z ∈ ↑T
+def IU.CardinalFoundation.Inside.edge : Relative.language.Formula (Fin 3) :=
+have m :=
+  FirstOrder.Language.Relations.formula₂ Relative.Rel.mem (FirstOrder.Language.var (Sum.inr 2))
+    (FirstOrder.Language.var (Sum.inl 0));
+FirstOrder.Language.Formula.iExs (Fin 3)
+  (m ⊓
+    (IU.CardinalFoundation.Inside.two✝ (Sum.inr 0) (Sum.inl 1) (Sum.inl 1) ⊓
+      (IU.CardinalFoundation.Inside.two✝ (Sum.inr 1) (Sum.inl 1) (Sum.inl 2) ⊓
+        IU.CardinalFoundation.Inside.two✝ (Sum.inr 2) (Sum.inr 0) (Sum.inr 1))))
+def IU.CardinalFoundation.Inside.wfFormula : Relative.language.Formula (Fin 2) :=
+have m := fun {n} x y =>
+  FirstOrder.Language.Relations.boundedFormula₂ Relative.Rel.mem (FirstOrder.Language.var x)
+    (FirstOrder.Language.var y);
+have sub := ((m (Sum.inr 1) (Sum.inr 0)).imp (m (Sum.inr 1) (Sum.inl 0))).all;
+have ne := (m (Sum.inr 1) (Sum.inr 0)).ex;
+have minimal :=
+  m (Sum.inr 1) (Sum.inr 0) ⊓ ((m (Sum.inr 2) (Sum.inr 0)).imp IU.CardinalFoundation.Inside.incoming✝.not).all;
+(sub.imp (ne.imp minimal.ex)).all
+def IU.CardinalFoundation.Inside.DefP.{u} : {κ : Cardinal.{u}} → {I : Type} → ((I → ↥(Inside.V κ)) → Prop) → Prop :=
+fun {κ} {I} P => ∃ φ, ∀ (v : I → ↥(Inside.V κ)), φ.Realize v ↔ P v
+def IU.CardinalFoundation.Inside.DefF.{u} : {κ : Cardinal.{u}} →
+  {I : Type} → ((I → ↥(Inside.V κ)) → ZFSet.{u}) → Prop :=
+fun {κ} {I} f => (∀ (v : I → ↥(Inside.V κ)), f v ∈ Inside.V κ) ∧ Inside.DefP fun w => ↑(w (Sum.inr 0)) = f (w ∘ Sum.inl)
+def IU.CardinalFoundation.Inside.satFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 3) :=
+fun {κ} hκ => Exists.choose ⋯
+@[reducible] def IU.CardinalFoundation.Inside.natCode.{u} : ℕ → ZFSet.{u} :=
+fun n => (↑n).toZFSet
+def IU.CardinalFoundation.Inside.argumentGraph.{u} : {n : ℕ} → (Fin n → ZFSet.{u}) → ZFSet.{u} :=
+fun {n} c => Inside.graph (fun i => Inside.natCode ↑i.down) fun i => c i.down
+def IU.CardinalFoundation.Inside.termCode.{u} : {I : Type u} →
+  (I → ZFSet.{u}) → Relative.skolemLanguage.Term I → ZFSet.{u} :=
+fun {I} e x => FirstOrder.Language.Term.brecOn x (Inside.termCode._f e)
+def IU.CardinalFoundation.Inside.variableCode.{u} : (a γ : Ordinal.{u}) → a.ToType ⊕ (γ + 1).ToType → ZFSet.{u} :=
+fun a γ x =>
+  match x with
+  | Sum.inl i => (Inside.natCode 0).pair (↑i.toOrd).toZFSet
+  | Sum.inr j => (Inside.natCode 1).pair (↑j.toOrd).toZFSet
+@[reducible] def IU.CardinalFoundation.Inside.bankTermCode.{u} : (a γ : Ordinal.{u}) →
+  Relative.skolemLanguage.Term (a.ToType ⊕ (γ + 1).ToType) → ZFSet.{u} :=
+fun a γ => Inside.termCode (Inside.variableCode a γ)
+def IU.CardinalFoundation.Inside.termDomain.{u} : Ordinal.{u} → Ordinal.{u} → ZFSet.{u} :=
+fun a γ => ZFSet.range (Inside.bankTermCode a γ)
+def IU.CardinalFoundation.Inside.qcode.{u} : {a γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      (B : Bank Relative.skolemLanguage X (γ + 1).ToType) → B.Model a → ZFSet.{u} :=
+fun {a γ} {X} [Relative.skolemLanguage.Structure ↥X] B q =>
+  ZFSet.sep (fun z => ∃ t, Inside.bankTermCode a γ t = z ∧ ⟦t⟧ = q) (Inside.termDomain a γ)
+def IU.CardinalFoundation.Inside.qDomain.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      Bank Relative.skolemLanguage X (γ + 1).ToType → Ordinal.{u} → ZFSet.{u} :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B a => ZFSet.range (Inside.qcode B)
+def IU.CardinalFoundation.Inside.qRelation.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      Bank Relative.skolemLanguage X (γ + 1).ToType → Ordinal.{u} → ZFSet.{u} :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B a =>
+  ZFSet.sep (fun z => ∃ p q, z = (Inside.qcode B p).pair (Inside.qcode B q) ∧ B.Mem a p q)
+    ((Inside.qDomain B a).prod (Inside.qDomain B a))
+def IU.CardinalFoundation.Inside.qIso.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      (B : Bank Relative.skolemLanguage X (γ + 1).ToType) →
+        (a : Ordinal.{u}) → B.Mem a ≃r fun x y => (↑x).pair ↑y ∈ Inside.qRelation B a :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B a =>
+  let __Equiv := Equiv.ofBijective (fun q => ⟨Inside.qcode B q, ⋯⟩) ⋯;
+  { toEquiv := __Equiv, map_rel_iff' := ⋯ }
+def IU.CardinalFoundation.Inside.quotientGraph.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      Bank Relative.skolemLanguage X (γ + 1).ToType → Ordinal.{u} → ZFSet.{u} :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B a =>
+  Inside.graph (Inside.bankTermCode a γ) fun t => Inside.qcode B ⟦t⟧
+def IU.CardinalFoundation.Inside.collapseGraph.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      Bank Relative.skolemLanguage X (γ + 1).ToType → Ordinal.{u} → ZFSet.{u} :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B a => Inside.graph (Inside.qcode B) B.collapse
+def IU.CardinalFoundation.Inside.codedCollapseIso.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      (B : Bank Relative.skolemLanguage X (γ + 1).ToType) →
+        {s : Relative.skolemLanguage.Functions 2} →
+          Separates X s → (a : Ordinal.{u}) → (fun x y => (↑x).pair ↑y ∈ Inside.qRelation B a) ≃r fun x y => ↑x ∈ ↑y :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B {s} hs a => (Inside.qIso B a).symm.trans (B.collapseIso hs a)
+@[reducible] def IU.CardinalFoundation.Inside.TestIndex.{u} : Ordinal.{u} → Type u :=
+fun γ => Bank.Test Relative.skolemLanguage (γ + 1).ToType
+def IU.CardinalFoundation.Inside.testVariable.{u} : (γ : Ordinal.{u}) → (n : ℕ) → Fin n ⊕ (γ + 1).ToType → ZFSet.{u} :=
+fun γ n x =>
+  match x with
+  | Sum.inl i => Inside.freeKey ↑i
+  | Sum.inr j => (Inside.numeral 1).pair (↑j.toOrd).toZFSet
+def IU.CardinalFoundation.Inside.testCode.{u} : (γ : Ordinal.{u}) → Inside.TestIndex γ → ZFSet.{u} :=
+fun γ x =>
+  match x with
+  | ⟨n, ⟨m, (φ, ts)⟩⟩ =>
+    Inside.key (Inside.numeral n) (Inside.numeral m) (Inside.syntaxCode φ)
+      (Inside.argumentGraph fun i => Inside.termCode (Inside.testVariable γ n) (ts i))
+def IU.CardinalFoundation.Inside.testUniverse.{u} : Ordinal.{u} → ZFSet.{u} :=
+fun γ => ZFSet.range (Inside.testCode γ)
+def IU.CardinalFoundation.Inside.testTruth.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      Bank Relative.skolemLanguage X (γ + 1).ToType → ZFSet.{u} → ZFSet.{u} :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B A =>
+  ZFSet.sep (fun z => ∃ t, Inside.testCode γ t = z ∧ B.truth A t) (Inside.testUniverse γ)
+def IU.CardinalFoundation.Inside.finiteAssignments.{u} : ZFSet.{u} → ZFSet.{u} :=
+fun D => ZFSet.iUnion fun n => (Inside.numeral n).funs D
+def IU.CardinalFoundation.Inside.skolemSymbolCode.{u} : Relative.skolemLanguage.Symbols → ZFSet.{u} :=
+fun x =>
+  match x with
+  | Sum.inl ⟨n, k⟩ => (Inside.numeral 0).pair ((Inside.numeral n).pair (Inside.syntaxCode k.down))
+  | Sum.inr ⟨n, snd⟩ => (Inside.numeral 1).pair (Inside.numeral n)
+def IU.CardinalFoundation.Inside.skolemSymbols.{u} : ZFSet.{u} :=
+ZFSet.range Inside.skolemSymbolCode
+def IU.CardinalFoundation.Inside.testRow.{u} : {γ a : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      Bank Relative.skolemLanguage X (γ + 1).ToType → (t : Inside.TestIndex γ) → (Fin t.fst → a.ToType) → ZFSet.{u} :=
+fun {γ a} {X} [Relative.skolemLanguage.Structure ↥X] B t p =>
+  Inside.row t.snd.snd.1 (B.instanceAt p ∘ t.snd.snd.2) default
+def IU.CardinalFoundation.Inside.links.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      Bank Relative.skolemLanguage X (γ + 1).ToType → Ordinal.{u} → ZFSet.{u} :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B a =>
+  ZFSet.sep (fun z => ∃ t p, StrictMono p ∧ z = (Inside.testCode γ t).pair (Inside.testRow B t p))
+    ((Inside.testUniverse γ).prod (Inside.Rows (B.hull a)))
+def IU.CardinalFoundation.Inside.Agreement.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun W D A L S => ∀ (c z : ↥W), (↑c).pair ↑z ∈ L → (↑c ∈ S ↔ Inside.ValidAt W D A (↑z) Inside.tags)
+def IU.CardinalFoundation.Inside.Coverage.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun W C L S => (∀ (c : ↥W), ↑c ∈ S → ↑c ∈ C) ∧ ∀ (c : ↥W), ↑c ∈ C → ∃ z, (↑c).pair ↑z ∈ L
+def IU.CardinalFoundation.Inside.checkFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 6) :=
+fun {κ} hκ => FirstOrder.Language.Formula.relabel ![0, 1] Inside.wfFormula ⊓ Exists.choose ⋯
+def IU.CardinalFoundation.Inside.coverFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 3) :=
+fun {κ} hκ => Exists.choose ⋯
+structure IU.CardinalFoundation.Inside.Decoded.{u} {W : ZFSet.{u}} (d r i t g x : ↥W) : Prop
+number of parameters: 7
+fields:
+  IU.CardinalFoundation.Inside.Decoded.ordinal : (↑d).IsOrdinal
+  IU.CardinalFoundation.Inside.Decoded.relation : ↑r ⊆ (↑d).prod ↑d
+  IU.CardinalFoundation.Inside.Decoded.transitive : (↑t).IsTransitive
+  IU.CardinalFoundation.Inside.Decoded.graph : ↑g ⊆ (↑d).prod ↑t
+  IU.CardinalFoundation.Inside.Decoded.total : ∀ (j : ↥W), ↑j ∈ ↑d → ∃ y, (↑j).pair ↑y ∈ ↑g
+  IU.CardinalFoundation.Inside.Decoded.onto : ∀ (y : ↥W), ↑y ∈ ↑t → ∃ j, (↑j).pair ↑y ∈ ↑g
+  IU.CardinalFoundation.Inside.Decoded.iso : ∀ (j k y z : ↥W),
+      (↑j).pair ↑y ∈ ↑g → (↑k).pair ↑z ∈ ↑g → (j = k ↔ y = z) ∧ ((↑j).pair ↑k ∈ ↑r ↔ ↑y ∈ ↑z)
+  IU.CardinalFoundation.Inside.Decoded.root : (↑i).pair ↑x ∈ ↑g
+constructor:
+  IU.CardinalFoundation.Inside.Decoded.mk.{u} {W : ZFSet.{u}} {d r i t g x : ↥W} (ordinal : (↑d).IsOrdinal)
+    (relation : ↑r ⊆ (↑d).prod ↑d) (transitive : (↑t).IsTransitive) (graph : ↑g ⊆ (↑d).prod ↑t)
+    (total : ∀ (j : ↥W), ↑j ∈ ↑d → ∃ y, (↑j).pair ↑y ∈ ↑g) (onto : ∀ (y : ↥W), ↑y ∈ ↑t → ∃ j, (↑j).pair ↑y ∈ ↑g)
+    (iso : ∀ (j k y z : ↥W), (↑j).pair ↑y ∈ ↑g → (↑k).pair ↑z ∈ ↑g → (j = k ↔ y = z) ∧ ((↑j).pair ↑k ∈ ↑r ↔ ↑y ∈ ↑z))
+    (root : (↑i).pair ↑x ∈ ↑g) : Inside.Decoded d r i t g x
+def IU.CardinalFoundation.Inside.decodeFormula : Relative.language.Formula (Fin 6) :=
+FirstOrder.Language.Formula.relabel (fun x => 0) Relative.ordinalFormula ⊓
+  (IU.CardinalFoundation.Inside.Decode.typed✝ 1 0 0 ⊓
+    (IU.CardinalFoundation.Inside.Decode.transitive✝ 3 ⊓
+      (IU.CardinalFoundation.Inside.Decode.typed✝ 4 0 3 ⊓
+        (IU.CardinalFoundation.Inside.Decode.total✝ 0 4 ⊓
+          (IU.CardinalFoundation.Inside.Decode.onto✝ 3 4 ⊓
+            (IU.CardinalFoundation.Inside.Decode.transport✝ 4 1 ⊓ IU.CardinalFoundation.Inside.Decode.arc✝ 4 2 5))))))
+structure IU.CardinalFoundation.Inside.Transports.{u} {W : ZFSet.{u}} (d r t g : ↥W) : Prop
+number of parameters: 5
+fields:
+  IU.CardinalFoundation.Inside.Transports.transitive : (↑t).IsTransitive
+  IU.CardinalFoundation.Inside.Transports.graph : ↑g ⊆ (↑d).prod ↑t
+  IU.CardinalFoundation.Inside.Transports.total : ∀ (j : ↥W), ↑j ∈ ↑d → ∃ y, (↑j).pair ↑y ∈ ↑g
+  IU.CardinalFoundation.Inside.Transports.onto : ∀ (y : ↥W), ↑y ∈ ↑t → ∃ j, (↑j).pair ↑y ∈ ↑g
+  IU.CardinalFoundation.Inside.Transports.iso : ∀ (j k y z : ↥W),
+      (↑j).pair ↑y ∈ ↑g → (↑k).pair ↑z ∈ ↑g → (j = k ↔ y = z) ∧ ((↑j).pair ↑k ∈ ↑r ↔ ↑y ∈ ↑z)
+constructor:
+  IU.CardinalFoundation.Inside.Transports.mk.{u} {W : ZFSet.{u}} {d r t g : ↥W} (transitive : (↑t).IsTransitive)
+    (graph : ↑g ⊆ (↑d).prod ↑t) (total : ∀ (j : ↥W), ↑j ∈ ↑d → ∃ y, (↑j).pair ↑y ∈ ↑g)
+    (onto : ∀ (y : ↥W), ↑y ∈ ↑t → ∃ j, (↑j).pair ↑y ∈ ↑g)
+    (iso : ∀ (j k y z : ↥W), (↑j).pair ↑y ∈ ↑g → (↑k).pair ↑z ∈ ↑g → (j = k ↔ y = z) ∧ ((↑j).pair ↑k ∈ ↑r ↔ ↑y ∈ ↑z)) :
+    Inside.Transports d r t g
+def IU.CardinalFoundation.Inside.rootFormula : Relative.language.Formula (Fin 4) :=
+FirstOrder.Language.Formula.relabel ![0, 1] Inside.wfFormula ⊓
+  FirstOrder.Language.Formula.iExs (Fin 2)
+    (FirstOrder.Language.Formula.relabel ![Sum.inl 0, Sum.inl 1, Sum.inl 2, Sum.inr 0, Sum.inr 1, Sum.inl 3]
+      Inside.decodeFormula)
+def IU.CardinalFoundation.Inside.ordRelation.{u} : {γ : Ordinal.{u}} → (γ.ToType → γ.ToType → Prop) → ZFSet.{u} :=
+fun {γ} D =>
+  ZFSet.sep (fun z => ∃ i j, z = (↑i.toOrd).toZFSet.pair (↑j.toOrd).toZFSet ∧ D i j) (γ.toZFSet.prod γ.toZFSet)
+def IU.CardinalFoundation.Inside.ordIsoGraph.{u} : {γ : Ordinal.{u}} → {T : ZFSet.{u}} → γ.ToType ≃ ↥T → ZFSet.{u} :=
+fun {γ} {T} e => Inside.ordGraph fun i => ↑(e i)
+def IU.CardinalFoundation.Inside.parameterEquiv.{u} : {γ : Ordinal.{u}} →
+  {T x : ZFSet.{u}} →
+    (e : γ.ToType ≃ ↥T) →
+      (D : γ.ToType → γ.ToType → Prop) →
+        (∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j)) →
+          (r : γ.ToType) → ↑(e r) = x → Relative.language.Equiv γ.ToType ↥T :=
+fun {γ} {T x} e D he r hr =>
+  have this := Inside.ordinalStructure D r;
+  have this := Relative.structureOn x T;
+  { toEquiv := e, map_fun' := ⋯, map_rel' := ⋯ }
+def IU.CardinalFoundation.Inside.symbolCode.{u} : (n : ℕ) × Relative.skolemLanguage.Functions n → ZFSet.{u} :=
+fun k => (Inside.numeral k.fst).pair (Inside.syntaxCode k.snd.down)
+def IU.CardinalFoundation.Inside.graphFormula.{u} : {X A : ZFSet.{u}} →
+  {n : ℕ} →
+    Relative.Selectors A X → Relative.language.Formula (Fin (n + 1)) → Relative.language.Formula (Fin (n + 1)) :=
+fun {X A} {n} F φ => ⋯.choose
+def IU.CardinalFoundation.Inside.selectorGraph.{u} : {X A : ZFSet.{u}} → Relative.Selectors A X → ZFSet.{u} :=
+fun {X A} F => Inside.graph Inside.symbolCode fun k => Inside.syntaxCode (Inside.graphFormula F k.snd.down)
+def IU.CardinalFoundation.Inside.hullStages.{u} : {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+  {A : ZFSet.{u}} →
+    {κ : Cardinal.{u}} →
+      {γ : Ordinal.{u}} →
+        [inst : Relative.skolemLanguage.Structure ↥(level A κ.ord)] →
+          Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType → Ordinal.{u} → ZFSet.{u} :=
+fun {level} {A} {κ} {γ} [Relative.skolemLanguage.Structure ↥(level A κ.ord)] B a =>
+  Inside.ordGraph fun i => level A ↑i.toOrd
+def IU.CardinalFoundation.Inside.transitionGraph.{u} : {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+  {A : ZFSet.{u}} →
+    {κ : Cardinal.{u}} →
+      {γ a b : Ordinal.{u}} →
+        [inst : Relative.skolemLanguage.Structure ↥(level A κ.ord)] →
+          SourceExpansion Relative.skolemLanguage (level A κ.ord) A level →
+            Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType → a.ToType ↪o b.ToType → ZFSet.{u} :=
+fun {level} {A} {κ} {γ a b} [Relative.skolemLanguage.Structure ↥(level A κ.ord)] E B e =>
+  Inside.graph (fun x => ↑x) fun x => ↑((B.hullMap ⋯ e) x)
+def IU.CardinalFoundation.Inside.nameGraph.{u} : {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+  {A : ZFSet.{u}} →
+    {κ : Cardinal.{u}} →
+      {γ : Ordinal.{u}} →
+        [inst : Relative.skolemLanguage.Structure ↥(level A κ.ord)] →
+          Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType → Ordinal.{u} → ZFSet.{u} :=
+fun {level} {A} {κ} {γ} [Relative.skolemLanguage.Structure ↥(level A κ.ord)] B a =>
+  Inside.ordGraph fun i => Inside.qcode B (B.named a i)
+def IU.CardinalFoundation.Inside.rootedFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 5) :=
+fun {κ} hκ =>
+  have d := Sum.inl 0;
+  have e := Sum.inl 1;
+  have r := Sum.inl 2;
+  have x := Sum.inr 0;
+  FirstOrder.Language.Formula.iExs (Fin 1)
+    (FirstOrder.Language.Formula.relabel ![d, e, r, x] Inside.rootFormula ⊓
+      FirstOrder.Language.Formula.relabel ![Sum.inl 3, x, Sum.inl 4] (Inside.satFormula hκ))
+def IU.CardinalFoundation.Inside.TermLaws.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun W P M Q C =>
+  (∀ (t g q x : ↥W), (↑t).pair ↑g ∈ P → (↑t).pair ↑q ∈ Q → (↑q).pair ↑x ∈ C → (↑x).IsOrdinal → ↑x ∈ ↑g) ∧
+    ∀ (t u g q r x y : ↥W),
+      (↑t).pair ((↑u).pair ↑g) ∈ M →
+        (↑t).pair ↑q ∈ Q → (↑u).pair ↑r ∈ Q → (↑q).pair ↑x ∈ C → (↑r).pair ↑y ∈ C → ↑x ∈ ↑g → ↑x = ↑y
+def IU.CardinalFoundation.Inside.termLawsFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 4) :=
+fun {κ} hκ => Exists.choose ⋯
+def IU.CardinalFoundation.Inside.prior.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      Bank Relative.skolemLanguage X (γ + 1).ToType → Ordinal.{u} → ZFSet.{u} :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B a =>
+  ZFSet.sep
+    (fun z =>
+      ∃ t i,
+        z = (Inside.bankTermCode a γ t).pair (B.collapse (B.generator i)) ∧
+          ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < i)
+    ((Inside.termDomain a γ).prod (B.hull a))
+def IU.CardinalFoundation.Inside.moves.{u} : {γ : Ordinal.{u}} →
+  {X : ZFSet.{u}} →
+    [inst : Relative.skolemLanguage.Structure ↥X] →
+      Bank Relative.skolemLanguage X (γ + 1).ToType → Ordinal.{u} → ZFSet.{u} :=
+fun {γ} {X} [Relative.skolemLanguage.Structure ↥X] B a =>
+  ZFSet.sep
+    (fun z =>
+      ∃ t i d,
+        z =
+            (Inside.bankTermCode a γ t).pair
+              ((Inside.bankTermCode a γ (FirstOrder.Language.Term.relabel (Sum.map d id) t)).pair
+                (B.collapse (B.generator i))) ∧
+          StrictMonoOn d ↑(FirstOrder.Language.Term.varFinsetLeft t) ∧
+            (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < i → d j = j) ∧
+              ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, i ≤ j → i ≤ d j)
+    ((Inside.termDomain a γ).prod ((Inside.termDomain a γ).prod (B.hull a)))
+def IU.CardinalFoundation.Inside.Projection.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun W d p => ∀ (t q : ↥W), (↑t).pair ↑q ∈ p ↔ ↑q ∈ d ∧ ↑t ∈ ↑q
+def IU.CardinalFoundation.Inside.projectionFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 2) :=
+fun {κ} hκ => Exists.choose ⋯
+def IU.CardinalFoundation.Inside.isoFormula : Relative.language.Formula (Fin 4) :=
+IU.CardinalFoundation.Inside.Decode.typed✝ 1 0 0 ⊓
+  (IU.CardinalFoundation.Inside.Decode.transitive✝ 2 ⊓
+    (IU.CardinalFoundation.Inside.Decode.typed✝ 3 0 2 ⊓
+      (IU.CardinalFoundation.Inside.Decode.total✝ 0 3 ⊓
+        (IU.CardinalFoundation.Inside.Decode.onto✝ 2 3 ⊓ IU.CardinalFoundation.Inside.Decode.transport✝ 3 1))))
+def IU.CardinalFoundation.Inside.VarValue.{u} : (W : ZFSet.{u}) → ZFSet.{u} → ZFSet.{u} → ℕ → ↥W → ↥W → Prop :=
+fun W Q C tag i y => ∃ q, (Inside.node (Inside.numeral 0) (Inside.numeral tag) ↑i).pair ↑q ∈ Q ∧ (↑q).pair ↑y ∈ C
+def IU.CardinalFoundation.Inside.Coordinates.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun W a b Q C =>
+  (∀ (i : ↥W), ↑i ∈ b → Inside.VarValue W Q C 1 i i) ∧
+    (∀ (i : ↥W), ↑i ∈ a → ∃ x, Inside.VarValue W Q C 0 i x ∧ (↑x).IsOrdinal) ∧
+      ∀ (i j x y : ↥W), ↑i ∈ a → ↑j ∈ a → ↑i ∈ ↑j → Inside.VarValue W Q C 0 i x → Inside.VarValue W Q C 0 j y → ↑x ∈ ↑y
+def IU.CardinalFoundation.Inside.coordinatesFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 4) :=
+fun {κ} hκ => Exists.choose ⋯
+@[reducible] def IU.CardinalFoundation.Inside.Holds.{u} : (κ : Cardinal.{u}) →
+  {I : Type} → Relative.language.Formula I → (I → ↥(Inside.V κ)) → Prop :=
+fun κ {I} φ v => φ.Realize v
+def IU.CardinalFoundation.Inside.edgeAddresses.{u} : Ordinal.{u} → ZFSet.{u} :=
+fun γ =>
+  Inside.graph (fun ij => (↑ij.1.toOrd).toZFSet.pair (↑ij.2.toOrd).toZFSet) fun ij =>
+    (Presentation.pairIndex ij.1 ij.2).toZFSet
+def IU.CardinalFoundation.Inside.rootAddresses.{u} : Ordinal.{u} → ZFSet.{u} :=
+fun γ => Inside.ordGraph fun i => (Mark.tag (γ * γ) ↑i.toOrd).toZFSet
+def IU.CardinalFoundation.Inside.Hit.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun W A G z => ∃ w, z.pair ↑w ∈ G ∧ ↑w ∈ A
+def IU.CardinalFoundation.Inside.ReadTrack.{u} : ZFSet.{u} →
+  ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun W A K H R i => (∀ (z : ↥W), ↑z ∈ R ↔ Inside.Hit W A K ↑z) ∧ Inside.Hit W A H i
+def IU.CardinalFoundation.Inside.trackFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 5) :=
+fun {κ} hκ => Exists.choose ⋯
+@[reducible] def IU.CardinalFoundation.Inside.CodeTerm.{u} : Ordinal.{u} → Ordinal.{u} → Type u :=
+fun a γ => Terms Relative.skolemLanguage (γ + 1).ToType a
+def IU.CardinalFoundation.Inside.equalityTest : Relative.language.Formula (Fin 2) :=
+(FirstOrder.Language.var 0).equal (FirstOrder.Language.var 1)
+def IU.CardinalFoundation.Inside.membershipTest : Relative.language.Formula (Fin 2) :=
+FirstOrder.Language.Relations.formula₂ Relative.Rel.mem (FirstOrder.Language.var 0) (FirstOrder.Language.var 1)
+def IU.CardinalFoundation.Inside.binaryTest.{u} : {γ a : Ordinal.{u}} →
+  Relative.language.Formula (Fin 2) → Inside.CodeTerm a γ → Inside.CodeTerm a γ → Inside.TestIndex γ :=
+fun {γ a} φ t u =>
+  let s := FirstOrder.Language.Term.varFinsetLeft t ∪ FirstOrder.Language.Term.varFinsetLeft u;
+  ⟨s.card, ⟨2, (φ, ![Bank.number s t ⋯, Bank.number s u ⋯])⟩⟩
+def IU.CardinalFoundation.Inside.syntaxMap.{u} : Ordinal.{u} →
+  Ordinal.{u} → Relative.language.Formula (Fin 2) → ZFSet.{u} :=
+fun a γ φ =>
+  Inside.graph (fun p => (Inside.bankTermCode a γ p.1).pair (Inside.bankTermCode a γ p.2)) fun p =>
+    Inside.testCode γ (Inside.binaryTest φ p.1 p.2)
+def IU.CardinalFoundation.Inside.Extract.{u} : ZFSet.{u} →
+  ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun W S T E M P D R =>
+  (∀ (z : ↥W), ↑z ∈ P ↔ ∃ x q, ↑z = (↑x).pair ↑q ∧ ↑x ∈ T ∧ ∀ (y : ↥W), ↑y ∈ ↑q ↔ Inside.Hit W S E ((↑y).pair ↑x)) ∧
+    (∀ (q : ↥W), ↑q ∈ D ↔ ∃ x, (↑x).pair ↑q ∈ P) ∧
+      ∀ (z : ↥W),
+        ↑z ∈ R ↔ ∃ x y q r, ↑z = (↑q).pair ↑r ∧ (↑x).pair ↑q ∈ P ∧ (↑y).pair ↑r ∈ P ∧ Inside.Hit W S M ((↑x).pair ↑y)
+def IU.CardinalFoundation.Inside.extractFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 7) :=
+fun {κ} hκ => Exists.choose ⋯
+@[reducible] def IU.CardinalFoundation.Inside.StageVars : Type :=
+(Fin 5 ⊕ Fin 1) ⊕ Fin 11
+def IU.CardinalFoundation.Inside.stageFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula Inside.StageVars :=
+fun {κ} hκ =>
+  have p := fun i => Sum.inl (Sum.inl i);
+  have l := Sum.inl (Sum.inr 0);
+  have w := fun i => Sum.inr i;
+  have long :=
+    (FirstOrder.Language.Relations.formula₂ Relative.Rel.mem (FirstOrder.Language.var l)
+        (FirstOrder.Language.var (p 0))).not;
+  FirstOrder.Language.Formula.relabel ![w 0, w 1, w 2, p 2, w 3, p 4] (Inside.checkFormula hκ) ⊓
+    (FirstOrder.Language.Formula.relabel ![w 4, w 5, w 6, w 7] (Inside.termLawsFormula hκ) ⊓
+      (FirstOrder.Language.Formula.relabel ![w 0, w 6] (Inside.projectionFormula hκ) ⊓
+        (FirstOrder.Language.Formula.relabel ![w 0, w 1, w 2, w 7] Inside.isoFormula ⊓
+          (FirstOrder.Language.Formula.relabel ![l, p 1, w 6, w 7] (Inside.coordinatesFormula hκ) ⊓
+            (FirstOrder.Language.Formula.relabel ![p 4, w 8, w 9, w 10, w 6, w 0, w 1] (Inside.extractFormula hκ) ⊓
+              long.imp (FirstOrder.Language.Formula.relabel ![p 3, w 3, p 4] (Inside.coverFormula hκ)))))))
+def IU.CardinalFoundation.Inside.stageEnv.{u} : {κ : Cardinal.{u}} →
+  (Fin 5 → ↥(Inside.V κ)) → ↥(Inside.V κ) → (Fin 11 → ↥(Inside.V κ)) → Inside.StageVars → ↥(Inside.V κ) :=
+fun {κ} v l w => Sum.elim (Sum.elim v fun x => l) w
+def IU.CardinalFoundation.Inside.allLengthsFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 5) :=
+fun {κ} hκ =>
+  FirstOrder.Language.Formula.iAlls (Fin 1)
+    ((FirstOrder.Language.Formula.relabel (fun x => Sum.inr 0) Relative.ordinalFormula).imp
+      (FirstOrder.Language.Formula.iExs (Fin 11) (Inside.stageFormula hκ)))
+def IU.CardinalFoundation.Inside.parameters.{u} : {A : ZFSet.{u}} →
+  {κ : Cardinal.{u}} →
+    {γ : Ordinal.{u}} → κ.IsInaccessible → γ < κ.ord → A ∈ Inside.V κ → ↥(Inside.V κ) → Fin 5 → ↥(Inside.V κ) :=
+fun {A} {κ} {γ} hκ hγ hA S =>
+  ![⟨Ordinal.omega0.toZFSet, ⋯⟩, ⟨(γ + 1).toZFSet, ⋯⟩, ⟨A, hA⟩, ⟨Inside.testUniverse γ, ⋯⟩, S]
+def IU.CardinalFoundation.Inside.witnesses.{u} : {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+  {A : ZFSet.{u}} →
+    {κ : Cardinal.{u}} →
+      {γ a : Ordinal.{u}} →
+        [inst : Relative.skolemLanguage.Structure ↥(level A κ.ord)] →
+          Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType →
+            κ.IsInaccessible → γ < κ.ord → a < κ.ord → Fin 11 → ↥(Inside.V κ) :=
+fun {level} {A} {κ} {γ a} [Relative.skolemLanguage.Structure ↥(level A κ.ord)] B hκ hγ ha =>
+  ![⟨Inside.qDomain B a, ⋯⟩, ⟨Inside.qRelation B a, ⋯⟩, ⟨B.hull a, ⋯⟩, ⟨Inside.links B a, ⋯⟩, ⟨Inside.prior B a, ⋯⟩,
+    ⟨Inside.moves B a, ⋯⟩, ⟨Inside.quotientGraph B a, ⋯⟩, ⟨Inside.collapseGraph B a, ⋯⟩, ⟨Inside.termDomain a γ, ⋯⟩,
+    ⟨Inside.syntaxMap a γ Inside.equalityTest, ⋯⟩, ⟨Inside.syntaxMap a γ Inside.membershipTest, ⋯⟩]
+def IU.CardinalFoundation.Inside.markedFormula.{u} : {κ : Cardinal.{u}} →
+  κ.IsInaccessible → Relative.language.Formula (Fin 7) :=
+fun {κ} hκ =>
+  have p := fun i => Sum.inl i;
+  have d := Sum.inr 0;
+  have r := Sum.inr 1;
+  FirstOrder.Language.Formula.iExs (Fin 2)
+    (FirstOrder.Language.Formula.relabel ![p 1, p 2, p 3, d, r] (Inside.trackFormula hκ) ⊓
+      (FirstOrder.Language.Formula.relabel ![p 0, d, r, p 4] Inside.rootFormula ⊓
+        FirstOrder.Language.Formula.relabel ![p 0, d, r, p 5, p 6] (Inside.rootedFormula hκ)))
+def IU.CardinalFoundation.Inside.markedInputs.{u} : {κ : Cardinal.{u}} →
+  {A D : ZFSet.{u}} →
+    {m k : ℕ} →
+      {γ : Ordinal.{u}} →
+        κ.IsInaccessible →
+          γ < κ.ord →
+            A ∈ Inside.V κ →
+              ↥(Inside.V κ) →
+                D ∈ Inside.V κ →
+                  Relative.language.BoundedFormula (Fin m) k → (Fin m → ↥D) → (Fin k → ↥D) → Fin 7 → ↥(Inside.V κ) :=
+fun {κ} {A D} {m k} {γ} hκ hγ hA y hD φ v w =>
+  ![⟨γ.toZFSet, ⋯⟩, ⟨A, hA⟩, ⟨Inside.edgeAddresses γ, ⋯⟩, ⟨Inside.rootAddresses γ, ⋯⟩, y, ⟨D, hD⟩,
+    ⟨Inside.row φ v w, ⋯⟩]
+IU.CardinalFoundation.Inside.range_mem.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) {ι : Type u}
+  (hι : Cardinal.mk ι < κ) (f : ι → ZFSet.{u}) (hf : ∀ (i : ι), f i ∈ Inside.V κ) : ZFSet.range f ∈ Inside.V κ
+IU.CardinalFoundation.Inside.ord_mem.{u} {κ : Cardinal.{u}} {a : Ordinal.{u}} (h : a < κ.ord) : a.toZFSet ∈ Inside.V κ
+IU.CardinalFoundation.Inside.omega_mem.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) :
+  Ordinal.omega0.toZFSet ∈ Inside.V κ
+IU.CardinalFoundation.Inside.nat_mem.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) (n : ℕ) : (↑n).toZFSet ∈ Inside.V κ
+IU.CardinalFoundation.Inside.pair_mem.{u} {κ : Cardinal.{u}} {x y : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hx : x ∈ Inside.V κ) (hy : y ∈ Inside.V κ) : x.pair y ∈ Inside.V κ
+IU.CardinalFoundation.Inside.power_mem.{u} {κ : Cardinal.{u}} {x : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hx : x ∈ Inside.V κ) : x.powerset ∈ Inside.V κ
+IU.CardinalFoundation.Inside.prod_mem.{u} {κ : Cardinal.{u}} {x y : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hx : x ∈ Inside.V κ) (hy : y ∈ Inside.V κ) : x.prod y ∈ Inside.V κ
+IU.CardinalFoundation.Inside.funs_mem.{u} {κ : Cardinal.{u}} {x y : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hx : x ∈ Inside.V κ) (hy : y ∈ Inside.V κ) : x.funs y ∈ Inside.V κ
+IU.CardinalFoundation.Inside.mem_graph.{u, u_1} {ι : Type u_1} [Small.{u, u_1} ι] {d f : ι → ZFSet.{u}}
+  {z : ZFSet.{u}} : z ∈ Inside.graph d f ↔ ∃ i, (d i).pair (f i) = z
+IU.CardinalFoundation.Inside.pair_mem_graph.{u, u_1} {x y : ZFSet.{u}} {ι : Type u_1} [Small.{u, u_1} ι]
+  {d f : ι → ZFSet.{u}} : x.pair y ∈ Inside.graph d f ↔ ∃ i, d i = x ∧ f i = y
+IU.CardinalFoundation.Inside.graph_read.{u, u_1} {ι : Type u_1} [Small.{u, u_1} ι] {d : ι → ZFSet.{u}}
+  (hd : Function.Injective d) (f : ι → ZFSet.{u}) (i : ι) (z : ZFSet.{u}) : (d i).pair z ∈ Inside.graph d f ↔ f i = z
+IU.CardinalFoundation.Inside.graph_isFunc.{u, u_1} {Y : ZFSet.{u}} {ι : Type u_1} [Small.{u, u_1} ι]
+  {d f : ι → ZFSet.{u}} (hd : Function.Injective d) (hf : ∀ (i : ι), f i ∈ Y) :
+  (ZFSet.range d).IsFunc Y (Inside.graph d f)
+IU.CardinalFoundation.Inside.graph_mem_funs.{u, u_1} {Y : ZFSet.{u}} {ι : Type u_1} [Small.{u, u_1} ι]
+  {d f : ι → ZFSet.{u}} (hd : Function.Injective d) (hf : ∀ (i : ι), f i ∈ Y) :
+  Inside.graph d f ∈ (ZFSet.range d).funs Y
+IU.CardinalFoundation.Inside.graph_mem.{u} {κ : Cardinal.{u}} {ι : Type u} {d f : ι → ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hι : Cardinal.mk ι < κ) (hd : ∀ (i : ι), d i ∈ Inside.V κ) (hf : ∀ (i : ι), f i ∈ Inside.V κ) :
+  Inside.graph d f ∈ Inside.V κ
+IU.CardinalFoundation.Inside.ord_domain.{u} (a : Ordinal.{u}) : (ZFSet.range fun i => (↑i.toOrd).toZFSet) = a.toZFSet
+IU.CardinalFoundation.Inside.ord_domain_injective.{u} (a : Ordinal.{u}) : Function.Injective fun i => (↑i.toOrd).toZFSet
+IU.CardinalFoundation.Inside.pair_mem_ordGraph.{u} {a : Ordinal.{u}} (f : a.ToType → ZFSet.{u}) (i : a.ToType)
+  (y : ZFSet.{u}) : (↑i.toOrd).toZFSet.pair y ∈ Inside.ordGraph f ↔ f i = y
+IU.CardinalFoundation.Inside.ordGraph_isFunc.{u} {a : Ordinal.{u}} {X : ZFSet.{u}} {g : a.ToType → ZFSet.{u}}
+  (hg : ∀ (i : a.ToType), g i ∈ X) : a.toZFSet.IsFunc X (Inside.ordGraph g)
+IU.CardinalFoundation.Inside.ordGraph_mem_funs.{u} {a : Ordinal.{u}} {X : ZFSet.{u}} {g : a.ToType → ZFSet.{u}}
+  (hg : ∀ (i : a.ToType), g i ∈ X) : Inside.ordGraph g ∈ a.toZFSet.funs X
+IU.CardinalFoundation.Inside.ordGraph_mem.{u} {κ : Cardinal.{u}} {a : Ordinal.{u}} {X : ZFSet.{u}}
+  {g : a.ToType → ZFSet.{u}} (hκ : κ.IsInaccessible) (ha : a < κ.ord) (hX : X ∈ Inside.V κ)
+  (hg : ∀ (i : a.ToType), g i ∈ X) : Inside.ordGraph g ∈ Inside.V κ
+IU.CardinalFoundation.Inside.assignment.{u} {κ : Cardinal.{u}} {a : Ordinal.{u}} {X : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (ha : a < κ.ord) (hX : X ∈ Inside.V κ) (p : a.ToType → ↥X) :
+  ∃ G ∈ Inside.V κ, G ∈ a.toZFSet.funs X ∧ ∀ (i : a.ToType) (y : ZFSet.{u}), (↑i.toOrd).toZFSet.pair y ∈ G ↔ ↑(p i) = y
+IU.CardinalFoundation.Inside.omega_assignment.{u} {κ : Cardinal.{u}} {X : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hX : X ∈ Inside.V κ) (p : ℕ → ↥X) :
+  ∃ G ∈ Inside.V κ, G ∈ Ordinal.omega0.toZFSet.funs X ∧ ∀ (i : ℕ) (y : ZFSet.{u}), (↑i).toZFSet.pair y ∈ G ↔ ↑(p i) = y
+IU.CardinalFoundation.Inside.fin_assignment.{u} {κ : Cardinal.{u}} {X : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hX : X ∈ Inside.V κ) {n : ℕ} (p : Fin n → ↥X) :
+  ∃ G ∈ Inside.V κ, G ∈ (↑n).toZFSet.funs X ∧ ∀ (i : Fin n) (y : ZFSet.{u}), (↑↑i).toZFSet.pair y ∈ G ↔ ↑(p i) = y
+IU.CardinalFoundation.Inside.numeral_injective.{u} : Function.Injective Inside.numeral
+IU.CardinalFoundation.Inside.numeral_mem_omega.{u} (n : ℕ) : Inside.numeral n ∈ Ordinal.omega0.toZFSet
+IU.CardinalFoundation.Inside.slot_injective.{u} {m k : ℕ} : Function.Injective Inside.slot
+IU.CardinalFoundation.Inside.slot_mem.{u} {m k : ℕ} (i : Fin m ⊕ Fin k) :
+  Inside.slot i ∈ Ordinal.omega0.toZFSet.prod Ordinal.omega0.toZFSet
+IU.CardinalFoundation.Inside.env_sub.{u} {m k : ℕ} {D : ZFSet.{u}} (v : Fin m → ↥D) (w : Fin k → ↥D) :
+  Inside.env v w ⊆ (Ordinal.omega0.toZFSet.prod Ordinal.omega0.toZFSet).prod D
+IU.CardinalFoundation.Inside.env_read.{u} {m k : ℕ} {D : ZFSet.{u}} (v : Fin m → ↥D) (w : Fin k → ↥D)
+  (i : Fin m ⊕ Fin k) (z : ZFSet.{u}) : (Inside.slot i).pair z ∈ Inside.env v w ↔ ↑(Sum.elim v w i) = z
+IU.CardinalFoundation.Inside.env_snoc.{u} {m k : ℕ} {D : ZFSet.{u}} (v : Fin m → ↥D) (w : Fin k → ↥D) (x : ↥D) :
+  Inside.env v (Fin.snoc w x) = insert ((Inside.boundKey k).pair ↑x) (Inside.env v w)
+IU.CardinalFoundation.Inside.num_eq.{u} {a b : ℕ} : Inside.numeral a = Inside.numeral b ↔ a = b
+IU.CardinalFoundation.Inside.node_eq.{u} {t x y r u v : ZFSet.{u}} :
+  Inside.node t x y = Inside.node r u v ↔ t = r ∧ x = u ∧ y = v
+IU.CardinalFoundation.Inside.operand_injective.{u} {m k : ℕ} : Function.Injective Inside.operand
+IU.CardinalFoundation.Inside.syntaxCode_injective.{u} {m k : ℕ} : Function.Injective Inside.syntaxCode
+IU.CardinalFoundation.Inside.syntaxCode_mem.{u} {m k : ℕ} (φ : Relative.language.BoundedFormula (Fin m) k) :
+  Inside.syntaxCode φ ∈ ZFSet.vonNeumann Ordinal.omega0
+IU.CardinalFoundation.Inside.rowsBound_mem.{u} {κ : Cardinal.{u}} {D : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hD : D ∈ Inside.V κ) : Inside.rowsBound D ∈ Inside.V κ
+IU.CardinalFoundation.Inside.row_bound.{u} {D : ZFSet.{u}} {m k : ℕ} (φ : Relative.language.BoundedFormula (Fin m) k)
+  (v : Fin m → ↥D) (w : Fin k → ↥D) : Inside.row φ v w ∈ Inside.rowsBound D
+IU.CardinalFoundation.Inside.row_mem.{u} {κ : Cardinal.{u}} {D : ZFSet.{u}} {m k : ℕ}
+  (φ : Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥D) (w : Fin k → ↥D) (hκ : κ.IsInaccessible)
+  (hD : D ∈ Inside.V κ) : Inside.row φ v w ∈ Inside.V κ
+IU.CardinalFoundation.Inside.row_valid.{u} {D : ZFSet.{u}} {m k : ℕ} (φ : Relative.language.BoundedFormula (Fin m) k)
+  (v : Fin m → ↥D) (w : Fin k → ↥D) : Inside.row φ v w ∈ Inside.Rows D
+IU.CardinalFoundation.Inside.env_eq.{u} {D : ZFSet.{u}} {m k : ℕ} (v : Fin m → ↥D) (w : Fin k → ↥D) {v' : Fin m → ↥D}
+  {w' : Fin k → ↥D} (h : Inside.env v w = Inside.env v' w') : v = v' ∧ w = w'
+IU.CardinalFoundation.Inside.row_true.{u} {D : ZFSet.{u}} {m k : ℕ} (φ : Relative.language.BoundedFormula (Fin m) k)
+  (v : Fin m → ↥D) (w : Fin k → ↥D) (A : ZFSet.{u}) : Inside.row φ v w ∈ Inside.TrueRows A D ↔ φ.Realize v w
+IU.CardinalFoundation.Inside.rows_mem.{u} {κ : Cardinal.{u}} {D : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hD : D ∈ Inside.V κ) : Inside.Rows D ∈ Inside.V κ
+IU.CardinalFoundation.Inside.trueRows_mem.{u} {κ : Cardinal.{u}} {A D : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hD : D ∈ Inside.V κ) : Inside.TrueRows A D ∈ Inside.V κ
+IU.CardinalFoundation.Inside.canonical_rules.{u} {W D : ZFSet.{u}} (ht : W.IsTransitive) (hd : D ∈ W) (A : ZFSet.{u}) :
+  Inside.Rules W D A (Inside.Rows D) (Inside.TrueRows A D) Inside.tags
+IU.CardinalFoundation.Inside.rules_agree.{u} {W A D R T : ZFSet.{u}} {m k : ℕ} (ht : W.IsTransitive) (hd : D ∈ W)
+  (hr : R ∈ W) (h : Inside.Rules W D A R T Inside.tags) (φ : Relative.language.BoundedFormula (Fin m) k)
+  (v : Fin m → ↥D) (w : Fin k → ↥D) (hz : Inside.row φ v w ∈ R) : Inside.row φ v w ∈ T ↔ φ.Realize v w
+IU.CardinalFoundation.Inside.validAt_iff.{u} {κ : Cardinal.{u}} {D : ZFSet.{u}} {m k : ℕ} (hκ : κ.IsInaccessible)
+  (hd : D ∈ Inside.V κ) (A : ZFSet.{u}) (φ : Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥D)
+  (w : Fin k → ↥D) : Inside.ValidAt (Inside.V κ) D A (Inside.row φ v w) Inside.tags ↔ φ.Realize v w
+IU.CardinalFoundation.Inside.realize_edge.{u} (W : ZFSet.{u}) (ht : W.IsTransitive) (R x y : ↥W) :
+  Inside.edge.Realize ![R, x, y] ↔ (↑x).pair ↑y ∈ ↑R
+IU.CardinalFoundation.Inside.realize_wf.{u} (W : ZFSet.{u}) (ht : W.IsTransitive) (D R : ↥W) (sub : ∀ Y ⊆ ↑D, Y ∈ W) :
+  Inside.wfFormula.Realize ![D, R] ↔ WellFounded fun x y => (↑x).pair ↑y ∈ ↑R
+IU.CardinalFoundation.Inside.DefF.var.{u} {κ : Cardinal.{u}} {I : Type} (i : I) : Inside.DefF fun v => ↑(v i)
+IU.CardinalFoundation.Inside.DefF.reindex.{u} {κ : Cardinal.{u}} {I J : Type} {f : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hf : Inside.DefF f) (ρ : I → J) : Inside.DefF fun w => f (w ∘ ρ)
+IU.CardinalFoundation.Inside.DefF.lift.{u} {κ : Cardinal.{u}} {I : Type} {f : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hf : Inside.DefF f) : Inside.DefF fun w => f (w ∘ Sum.inl)
+IU.CardinalFoundation.Inside.DefF.mem.{u} {κ : Cardinal.{u}} {I : Type} {f g : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hf : Inside.DefF f) (hg : Inside.DefF g) : Inside.DefP fun v => f v ∈ g v
+IU.CardinalFoundation.Inside.DefF.eq.{u} {κ : Cardinal.{u}} {I : Type} {f g : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hf : Inside.DefF f) (hg : Inside.DefF g) : Inside.DefP fun v => f v = g v
+IU.CardinalFoundation.Inside.DefF.insert.{u} {κ : Cardinal.{u}} {I : Type} {f g : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hf : Inside.DefF f) (hg : Inside.DefF g) (hκ : κ.IsInaccessible) : Inside.DefF fun v => insert (f v) (g v)
+IU.CardinalFoundation.Inside.DefF.double.{u} {κ : Cardinal.{u}} {I : Type} {f g : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hf : Inside.DefF f) (hg : Inside.DefF g) (hκ : κ.IsInaccessible) : Inside.DefF fun v => {f v, g v}
+IU.CardinalFoundation.Inside.DefF.pair.{u} {κ : Cardinal.{u}} {I : Type} {f g : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hf : Inside.DefF f) (hg : Inside.DefF g) (hκ : κ.IsInaccessible) : Inside.DefF fun v => (f v).pair (g v)
+IU.CardinalFoundation.Inside.DefP.congr.{u} {κ : Cardinal.{u}} {I : Type} {P Q : (I → ↥(Inside.V κ)) → Prop}
+  (h : Inside.DefP P) (e : ∀ (v : I → ↥(Inside.V κ)), P v ↔ Q v) : Inside.DefP Q
+IU.CardinalFoundation.Inside.DefP.and.{u} {κ : Cardinal.{u}} {I : Type} {P Q : (I → ↥(Inside.V κ)) → Prop}
+  (hp : Inside.DefP P) (hq : Inside.DefP Q) : Inside.DefP fun v => P v ∧ Q v
+IU.CardinalFoundation.Inside.DefP.or.{u} {κ : Cardinal.{u}} {I : Type} {P Q : (I → ↥(Inside.V κ)) → Prop}
+  (hp : Inside.DefP P) (hq : Inside.DefP Q) : Inside.DefP fun v => P v ∨ Q v
+IU.CardinalFoundation.Inside.DefP.imp.{u} {κ : Cardinal.{u}} {I : Type} {P Q : (I → ↥(Inside.V κ)) → Prop}
+  (hp : Inside.DefP P) (hq : Inside.DefP Q) : Inside.DefP fun v => P v → Q v
+IU.CardinalFoundation.Inside.DefP.iff.{u} {κ : Cardinal.{u}} {I : Type} {P Q : (I → ↥(Inside.V κ)) → Prop}
+  (hp : Inside.DefP P) (hq : Inside.DefP Q) : Inside.DefP fun v => P v ↔ Q v
+IU.CardinalFoundation.Inside.DefP.not.{u} {κ : Cardinal.{u}} {I : Type} {P : (I → ↥(Inside.V κ)) → Prop}
+  (hp : Inside.DefP P) : Inside.DefP fun v => ¬P v
+IU.CardinalFoundation.Inside.DefP.alls.{u} {κ : Cardinal.{u}} {I J : Type} [Finite J]
+  {B : (I ⊕ J → ↥(Inside.V κ)) → Prop} (h : Inside.DefP B) :
+  Inside.DefP fun v => ∀ (w : J → ↥(Inside.V κ)), B (Sum.elim v w)
+IU.CardinalFoundation.Inside.DefP.exs.{u} {κ : Cardinal.{u}} {I J : Type} [Finite J]
+  {B : (I ⊕ J → ↥(Inside.V κ)) → Prop} (h : Inside.DefP B) : Inside.DefP fun v => ∃ w, B (Sum.elim v w)
+IU.CardinalFoundation.Inside.DefP.all.{u} {κ : Cardinal.{u}} {I : Type} {B : (I ⊕ Fin 1 → ↥(Inside.V κ)) → Prop}
+  (h : Inside.DefP B) : Inside.DefP fun v => ∀ (x : ↥(Inside.V κ)), B (Sum.elim v fun x_1 => x)
+IU.CardinalFoundation.Inside.DefP.ex.{u} {κ : Cardinal.{u}} {I : Type} {B : (I ⊕ Fin 1 → ↥(Inside.V κ)) → Prop}
+  (h : Inside.DefP B) : Inside.DefP fun v => ∃ x, B (Sum.elim v fun x_1 => x)
+IU.CardinalFoundation.Inside.DefF.key.{u} {κ : Cardinal.{u}} {I : Type} {m k x e : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hm : Inside.DefF m) (hk : Inside.DefF k) (hx : Inside.DefF x) (he : Inside.DefF e) (hκ : κ.IsInaccessible) :
+  Inside.DefF fun v => Inside.key (m v) (k v) (x v) (e v)
+IU.CardinalFoundation.Inside.DefF.node.{u} {κ : Cardinal.{u}} {I : Type} {b x y : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hb : Inside.DefF b) (hx : Inside.DefF x) (hy : Inside.DefF y) (hκ : κ.IsInaccessible) :
+  Inside.DefF fun v => Inside.node (b v) (x v) (y v)
+IU.CardinalFoundation.Inside.DefP.clause.{u} {κ : Cardinal.{u}} {I : Type}
+  {D A R T m k b x y e : (I → ↥(Inside.V κ)) → ZFSet.{u}} {t : Fin 6 → (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  (hκ : κ.IsInaccessible) (hD : Inside.DefF D) (hA : Inside.DefF A) (hR : Inside.DefF R) (hT : Inside.DefF T)
+  (ht : ∀ (i : Fin 6), Inside.DefF (t i)) (hm : Inside.DefF m) (hk : Inside.DefF k) (hb : Inside.DefF b)
+  (hx : Inside.DefF x) (hy : Inside.DefF y) (he : Inside.DefF e) :
+  Inside.DefP fun v =>
+    Inside.clause (Inside.V κ) (D v) (A v) (R v) (T v) (fun i => t i v) (m v) (k v) (b v) (x v) (y v) (e v)
+IU.CardinalFoundation.Inside.DefP.rules.{u} {κ : Cardinal.{u}} {I : Type} {D A R T : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  {t : Fin 6 → (I → ↥(Inside.V κ)) → ZFSet.{u}} (hκ : κ.IsInaccessible) (hD : Inside.DefF D) (hA : Inside.DefF A)
+  (hR : Inside.DefF R) (hT : Inside.DefF T) (ht : ∀ (i : Fin 6), Inside.DefF (t i)) :
+  Inside.DefP fun v => Inside.Rules (Inside.V κ) (D v) (A v) (R v) (T v) fun i => t i v
+IU.CardinalFoundation.Inside.DefP.valid.{u} {κ : Cardinal.{u}} {I : Type} {D A z : (I → ↥(Inside.V κ)) → ZFSet.{u}}
+  {t : Fin 6 → (I → ↥(Inside.V κ)) → ZFSet.{u}} (hκ : κ.IsInaccessible) (hD : Inside.DefF D) (hA : Inside.DefF A)
+  (hz : Inside.DefF z) (ht : ∀ (i : Fin 6), Inside.DefF (t i)) :
+  Inside.DefP fun v => Inside.ValidAt (Inside.V κ) (D v) (A v) (z v) fun i => t i v
+IU.CardinalFoundation.Inside.valid_formula.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) :
+  ∃ φ,
+    ∀ (v : Fin 9 → ↥(Inside.V κ)),
+      φ.Realize v ↔ Inside.ValidAt (Inside.V κ) ↑(v 0) ↑(v 1) ↑(v 2) fun i => ↑(v (Fin.natAdd 3 i))
+IU.CardinalFoundation.Inside.DefF.numeral_const.{u} {κ : Cardinal.{u}} {I : Type} (hκ : κ.IsInaccessible) (n : ℕ) :
+  Inside.DefF fun x => Inside.numeral n
+IU.CardinalFoundation.Inside.DefP.sat.{u} {κ : Cardinal.{u}} {I : Type} (hκ : κ.IsInaccessible)
+  {d a z : (I → ↥(Inside.V κ)) → ZFSet.{u}} (hd : Inside.DefF d) (ha : Inside.DefF a) (hz : Inside.DefF z) :
+  Inside.DefP fun v => Inside.ValidAt (Inside.V κ) (d v) (a v) (z v) Inside.tags
+IU.CardinalFoundation.Inside.realize_sat.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) (d a z : ↥(Inside.V κ)) :
+  (Inside.satFormula hκ).Realize ![d, a, z] ↔ Inside.ValidAt (Inside.V κ) (↑d) (↑a) (↑z) Inside.tags
+IU.CardinalFoundation.Inside.satisfaction.{u} {κ : Cardinal.{u}} {A D : ZFSet.{u}} {m k : ℕ} (hκ : κ.IsInaccessible)
+  (hd : D ∈ Inside.V κ) (ha : A ∈ Inside.V κ) (φ : Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥D)
+  (w : Fin k → ↥D) : (Inside.satFormula hκ).Realize ![⟨D, hd⟩, ⟨A, ha⟩, ⟨Inside.row φ v w, ⋯⟩] ↔ φ.Realize v w
+IU.CardinalFoundation.Inside.internal_ordinal.{u} (κ : Cardinal.{u}) (x : ↥(Inside.V κ)) :
+  Relative.ordinalFormula.Realize ![x] ↔ ∃! a, a < κ.ord ∧ ↑x = a.toZFSet
+IU.CardinalFoundation.Inside.natCode_injective.{u} : Function.Injective Inside.natCode
+IU.CardinalFoundation.Inside.mem_argumentGraph.{u} {n : ℕ} {c : Fin n → ZFSet.{u}} (i : Fin n) (y : ZFSet.{u}) :
+  (Inside.natCode ↑i).pair y ∈ Inside.argumentGraph c ↔ y = c i
+IU.CardinalFoundation.Inside.argumentGraph_injective.{u} {n : ℕ} : Function.Injective Inside.argumentGraph
+IU.CardinalFoundation.Inside.termCode_injective.{u} {I : Type u} {e : I → ZFSet.{u}} (he : Function.Injective e) :
+  Function.Injective (Inside.termCode e)
+IU.CardinalFoundation.Inside.argumentGraph_mem.{u} {κ : Cardinal.{u}} {n : ℕ} (hκ : κ.IsInaccessible)
+  {c : Fin n → ZFSet.{u}} (hc : ∀ (i : Fin n), c i ∈ Inside.V κ) : Inside.argumentGraph c ∈ Inside.V κ
+IU.CardinalFoundation.Inside.syntax_in_V.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) {m k : ℕ}
+  (φ : Relative.language.BoundedFormula (Fin m) k) : Inside.syntaxCode φ ∈ Inside.V κ
+IU.CardinalFoundation.Inside.termCode_mem.{u} {κ : Cardinal.{u}} {I : Type u} (hκ : κ.IsInaccessible)
+  {e : I → ZFSet.{u}} (he : ∀ (i : I), e i ∈ Inside.V κ) (t : Relative.skolemLanguage.Term I) :
+  Inside.termCode e t ∈ Inside.V κ
+IU.CardinalFoundation.Inside.variableCode_injective.{u} (a γ : Ordinal.{u}) :
+  Function.Injective (Inside.variableCode a γ)
+IU.CardinalFoundation.Inside.variableCode_mem.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) {a γ : Ordinal.{u}}
+  (ha : a < κ.ord) (hγ : γ < κ.ord) (i : a.ToType ⊕ (γ + 1).ToType) : Inside.variableCode a γ i ∈ Inside.V κ
+IU.CardinalFoundation.Inside.parameter_card_lt.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) : Cardinal.mk (γ + 1).ToType < κ
+IU.CardinalFoundation.Inside.term_card_lt.{u} {κ : Cardinal.{u}} {a γ : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Cardinal.mk (Terms Relative.skolemLanguage (γ + 1).ToType a) < κ
+IU.CardinalFoundation.Inside.termDomain_mem.{u} {κ : Cardinal.{u}} {a γ : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Inside.termDomain a γ ∈ Inside.V κ
+IU.CardinalFoundation.Inside.mem_qcode.{u} {a γ : Ordinal.{u}} {X : ZFSet.{u}} [Relative.skolemLanguage.Structure ↥X]
+  (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (t : Terms Relative.skolemLanguage (γ + 1).ToType a)
+  (q : B.Model a) : Inside.bankTermCode a γ t ∈ Inside.qcode B q ↔ ⟦t⟧ = q
+IU.CardinalFoundation.Inside.qcode_injective.{u} {γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (a : Ordinal.{u}) :
+  Function.Injective (Inside.qcode B)
+IU.CardinalFoundation.Inside.qRelation_subset.{u} {γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (a : Ordinal.{u}) :
+  Inside.qRelation B a ⊆ (Inside.qDomain B a).prod (Inside.qDomain B a)
+IU.CardinalFoundation.Inside.pair_mem_qRelation.{u} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (p q : B.Model a) :
+  (Inside.qcode B p).pair (Inside.qcode B q) ∈ Inside.qRelation B a ↔ B.Mem a p q
+IU.CardinalFoundation.Inside.qRelation_wf.{u} {γ : Ordinal.{u}} {X : ZFSet.{u}} [Relative.skolemLanguage.Structure ↥X]
+  (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (a : Ordinal.{u}) :
+  WellFounded fun x y => (↑x).pair ↑y ∈ Inside.qRelation B a
+IU.CardinalFoundation.Inside.qDomain_mem.{u} {κ : Cardinal.{u}} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Inside.qDomain B a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.qRelation_mem.{u} {κ : Cardinal.{u}} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Inside.qRelation B a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.qRelation_realize.{u} {κ : Cardinal.{u}} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Inside.wfFormula.Realize ![⟨Inside.qDomain B a, ⋯⟩, ⟨Inside.qRelation B a, ⋯⟩]
+IU.CardinalFoundation.Inside.quotientGraph_isFunc.{u} {γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (a : Ordinal.{u}) :
+  (Inside.termDomain a γ).IsFunc (Inside.qDomain B a) (Inside.quotientGraph B a)
+IU.CardinalFoundation.Inside.pair_mem_quotientGraph.{u} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType)
+  (t : Terms Relative.skolemLanguage (γ + 1).ToType a) (y : ZFSet.{u}) :
+  (Inside.bankTermCode a γ t).pair y ∈ Inside.quotientGraph B a ↔ Inside.qcode B ⟦t⟧ = y
+IU.CardinalFoundation.Inside.quotientGraph_mem.{u} {κ : Cardinal.{u}} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Inside.quotientGraph B a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.collapseGraph_isFunc.{u} {γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (a : Ordinal.{u}) :
+  (Inside.qDomain B a).IsFunc (B.hull a) (Inside.collapseGraph B a)
+IU.CardinalFoundation.Inside.pair_mem_collapseGraph.{u} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (q : B.Model a)
+  (y : ZFSet.{u}) : (Inside.qcode B q).pair y ∈ Inside.collapseGraph B a ↔ B.collapse q = y
+IU.CardinalFoundation.Inside.collapseGraph_mem.{u} {κ : Cardinal.{u}} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Inside.collapseGraph B a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.collapseGraph_iff_iso.{u} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType)
+  {s : Relative.skolemLanguage.Functions 2} (hs : Separates X s) (x : ↥(Inside.qDomain B a)) (y : ↥(B.hull a)) :
+  (↑x).pair ↑y ∈ Inside.collapseGraph B a ↔ (Inside.codedCollapseIso B hs a) x = y
+IU.CardinalFoundation.Inside.testVariable_injective.{u} (γ : Ordinal.{u}) (n : ℕ) :
+  Function.Injective (Inside.testVariable γ n)
+IU.CardinalFoundation.Inside.testVariable_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (n : ℕ) (i : Fin n ⊕ (γ + 1).ToType) : Inside.testVariable γ n i ∈ Inside.V κ
+IU.CardinalFoundation.Inside.testCode_injective.{u} (γ : Ordinal.{u}) : Function.Injective (Inside.testCode γ)
+IU.CardinalFoundation.Inside.testCode_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (t : Inside.TestIndex γ) : Inside.testCode γ t ∈ Inside.V κ
+IU.CardinalFoundation.Inside.testUniverse_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) : Inside.testUniverse γ ∈ Inside.V κ
+IU.CardinalFoundation.Inside.testTruth_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (A : ZFSet.{u})
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) : Inside.testTruth B A ∈ Inside.V κ
+IU.CardinalFoundation.Inside.testCode_mem_truth.{u} {γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (A : ZFSet.{u})
+  (t : Inside.TestIndex γ) : Inside.testCode γ t ∈ Inside.testTruth B A ↔ B.truth A t
+IU.CardinalFoundation.Inside.testTruth_numbering.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (A : ZFSet.{u})
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) :
+  ∃ δ < κ.ord,
+    ∃ code S G,
+      S ∈ Inside.V κ ∧
+        S ⊆ δ.toZFSet ∧
+          G ∈ Inside.V κ ∧
+            (Inside.testUniverse γ).IsFunc δ.toZFSet G ∧
+              (∀ (t : Inside.TestIndex γ) (z : ZFSet.{u}),
+                  (Inside.testCode γ t).pair z ∈ G ↔ (↑(code t).toOrd).toZFSet = z) ∧
+                ∀ (t : Inside.TestIndex γ), Inside.testCode γ t ∈ Inside.testTruth B A ↔ (↑(code t).toOrd).toZFSet ∈ S
+IU.CardinalFoundation.Inside.finiteSpace_mem.{u} {κ : Cardinal.{u}} {D : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hD : D ∈ Inside.V κ) (n : ℕ) : (Inside.numeral n).funs D ∈ Inside.V κ
+IU.CardinalFoundation.Inside.finiteAssignments_mem.{u} {κ : Cardinal.{u}} {D : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hD : D ∈ Inside.V κ) : Inside.finiteAssignments D ∈ Inside.V κ
+IU.CardinalFoundation.Inside.skolemSymbolCode_injective.{u} : Function.Injective Inside.skolemSymbolCode
+IU.CardinalFoundation.Inside.skolemSymbols_mem.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) :
+  Inside.skolemSymbols ∈ Inside.V κ
+IU.CardinalFoundation.Inside.q_sequences.{u} {κ : Cardinal.{u}} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) :
+  (∀ S ⊆ Inside.qDomain B a, S ∈ Inside.V κ) ∧
+    (∀ R ⊆ (Inside.qDomain B a).prod (Inside.qDomain B a), R ∈ Inside.V κ) ∧
+      Ordinal.omega0.toZFSet.funs (Inside.qDomain B a) ∈ Inside.V κ ∧
+        ∀ (f : ℕ → ↥(Inside.qDomain B a)),
+          ∃ G ∈ Inside.V κ,
+            G ∈ Ordinal.omega0.toZFSet.funs (Inside.qDomain B a) ∧
+              ∀ (n : ℕ) (y : ZFSet.{u}), (Inside.numeral n).pair y ∈ G ↔ ↑(f n) = y
+IU.CardinalFoundation.Inside.no_descending_graph.{u} {a γ : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) {G : ZFSet.{u}}
+  (hG : G ∈ Ordinal.omega0.toZFSet.funs (Inside.qDomain B a)) :
+  ¬∀ (n : ℕ),
+      ∃ x y, (Inside.numeral n).pair x ∈ G ∧ (Inside.numeral (n + 1)).pair y ∈ G ∧ y.pair x ∈ Inside.qRelation B a
+IU.CardinalFoundation.Inside.links_iff.{u} {γ a : Ordinal.{u}} {X : ZFSet.{u}} [Relative.skolemLanguage.Structure ↥X]
+  (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (c z : ZFSet.{u}) :
+  c.pair z ∈ Inside.links B a ↔ ∃ t p, StrictMono p ∧ c = Inside.testCode γ t ∧ z = Inside.testRow B t p
+IU.CardinalFoundation.Inside.linked.{u} {γ a : Ordinal.{u}} {X : ZFSet.{u}} [Relative.skolemLanguage.Structure ↥X]
+  (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (t : Inside.TestIndex γ) (p : Fin t.fst → a.ToType)
+  (hp : StrictMono p) : (Inside.testCode γ t).pair (Inside.testRow B t p) ∈ Inside.links B a
+IU.CardinalFoundation.Inside.small_hull.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : B.hull a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.links_mem.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Inside.links B a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.testRow_mem.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) (t : Inside.TestIndex γ) (p : Fin t.fst → a.ToType) :
+  Inside.testRow B t p ∈ Inside.V κ
+IU.CardinalFoundation.Inside.links_total.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) (hl : Ordinal.omega0 ≤ a) (c : ↥(Inside.V κ)) (hc : ↑c ∈ Inside.testUniverse γ) :
+  ∃ z, (↑c).pair ↑z ∈ Inside.links B a
+IU.CardinalFoundation.Inside.test_satisfaction.{u} {κ : Cardinal.{u}} {A : ZFSet.{u}} {γ a : Ordinal.{u}}
+  {X : ZFSet.{u}} [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType)
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (ha : a < κ.ord) {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A)
+  (hs : Separates X s) (hwit : HasWitnesses Relative.skolemLanguage X A) (hp : U.predImage a = A) (hA : A ∈ Inside.V κ)
+  (t : Inside.TestIndex γ) (p : Fin t.fst → a.ToType) (h : StrictMono p) :
+  Inside.testCode γ t ∈ Inside.testTruth B A ↔
+    (Inside.satFormula hκ).Realize ![⟨B.hull a, ⋯⟩, ⟨A, hA⟩, ⟨Inside.testRow B t p, ⋯⟩]
+IU.CardinalFoundation.Inside.realize_check.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible)
+  (q r d a l s : ↥(Inside.V κ)) :
+  (Inside.checkFormula hκ).Realize ![q, r, d, a, l, s] ↔
+    (WellFounded fun x y => (↑x).pair ↑y ∈ ↑r) ∧ Inside.Agreement (Inside.V κ) ↑d ↑a ↑l ↑s
+IU.CardinalFoundation.Inside.realize_cover.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) (c l s : ↥(Inside.V κ)) :
+  (Inside.coverFormula hκ).Realize ![c, l, s] ↔ Inside.Coverage (Inside.V κ) ↑c ↑l ↑s
+IU.CardinalFoundation.Inside.realize_decode.{u} {W : ZFSet.{u}} (ht : W.IsTransitive) (d r i t g x : ↥W) :
+  Inside.decodeFormula.Realize ![d, r, i, t, g, x] ↔ Inside.Decoded d r i t g x
+IU.CardinalFoundation.Inside.Transports.forced.{u} {W : ZFSet.{u}} {d r t g t' g' : ↥W} (ht : W.IsTransitive)
+  (h : Inside.Transports d r t g) (h' : Inside.Transports d r t' g') (x x' i : ↥W) (hx : (↑i).pair ↑x ∈ ↑g)
+  (hx' : (↑i).pair ↑x' ∈ ↑g') : x = x'
+IU.CardinalFoundation.Inside.Transports.subsets.{u} {W : ZFSet.{u}} {d r t g t' g' : ↥W} (ht : W.IsTransitive)
+  (h : Inside.Transports d r t g) (h' : Inside.Transports d r t' g') : ↑g ⊆ ↑g' ∧ ↑t ⊆ ↑t'
+IU.CardinalFoundation.Inside.Decoded.unique.{u} {W : ZFSet.{u}} {d r i t g x t' g' x' : ↥W} (ht : W.IsTransitive)
+  (h : Inside.Decoded d r i t g x) (h' : Inside.Decoded d r i t' g' x') : x = x'
+IU.CardinalFoundation.Inside.realize_root.{u} {W : ZFSet.{u}} (ht : W.IsTransitive) (d r i x : ↥W) :
+  Inside.rootFormula.Realize ![d, r, i, x] ↔ Inside.wfFormula.Realize ![d, r] ∧ ∃ t g, Inside.Decoded d r i t g x
+IU.CardinalFoundation.Inside.root_unique.{u} {W : ZFSet.{u}} (ht : W.IsTransitive) {d r i x y : ↥W}
+  (hx : Inside.rootFormula.Realize ![d, r, i, x]) (hy : Inside.rootFormula.Realize ![d, r, i, y]) : x = y
+IU.CardinalFoundation.Inside.pair_mem_ordRelation.{u} {γ : Ordinal.{u}} (D : γ.ToType → γ.ToType → Prop)
+  (i j : γ.ToType) : (↑i.toOrd).toZFSet.pair (↑j.toOrd).toZFSet ∈ Inside.ordRelation D ↔ D i j
+IU.CardinalFoundation.Inside.ordRelation_subset.{u} {γ : Ordinal.{u}} (D : γ.ToType → γ.ToType → Prop) :
+  Inside.ordRelation D ⊆ γ.toZFSet.prod γ.toZFSet
+IU.CardinalFoundation.Inside.ordRelation_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (D : γ.ToType → γ.ToType → Prop) : Inside.ordRelation D ∈ Inside.V κ
+IU.CardinalFoundation.Inside.ordRelation_wf.{u} {γ : Ordinal.{u}} {T : ZFSet.{u}} (e : γ.ToType ≃ ↥T)
+  (D : γ.ToType → γ.ToType → Prop) (he : ∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j)) :
+  WellFounded fun i j => (↑i).pair ↑j ∈ Inside.ordRelation D
+IU.CardinalFoundation.Inside.ordRelation_realize.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} {T : ZFSet.{u}}
+  (e : γ.ToType ≃ ↥T) (D : γ.ToType → γ.ToType → Prop) (he : ∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j))
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) : Inside.wfFormula.Realize ![⟨γ.toZFSet, ⋯⟩, ⟨Inside.ordRelation D, ⋯⟩]
+IU.CardinalFoundation.Inside.ordIsoGraph_isFunc.{u} {γ : Ordinal.{u}} {T : ZFSet.{u}} (e : γ.ToType ≃ ↥T) :
+  γ.toZFSet.IsFunc T (Inside.ordIsoGraph e)
+IU.CardinalFoundation.Inside.ordIsoGraph_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} {T : ZFSet.{u}}
+  (e : γ.ToType ≃ ↥T) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hT : T ∈ Inside.V κ) : Inside.ordIsoGraph e ∈ Inside.V κ
+IU.CardinalFoundation.Inside.position_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (hγ : γ < κ.ord) (r : γ.ToType) :
+  (↑r.toOrd).toZFSet ∈ Inside.V κ
+IU.CardinalFoundation.Inside.ordinal_decoded.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} {T x : ZFSet.{u}}
+  (e : γ.ToType ≃ ↥T) (D : γ.ToType → γ.ToType → Prop) (he : ∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j))
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hT : T ∈ Inside.V κ) (ht : T.IsTransitive) (r : γ.ToType) (hx : x ∈ T)
+  (hr : ↑(e r) = x) :
+  Inside.Decoded ⟨γ.toZFSet, ⋯⟩ ⟨Inside.ordRelation D, ⋯⟩ ⟨(↑r.toOrd).toZFSet, ⋯⟩ ⟨T, hT⟩ ⟨Inside.ordIsoGraph e, ⋯⟩
+    ⟨x, ⋯⟩
+IU.CardinalFoundation.Inside.ordinal_decode.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} {T x : ZFSet.{u}}
+  (e : γ.ToType ≃ ↥T) (D : γ.ToType → γ.ToType → Prop) (he : ∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j))
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hT : T ∈ Inside.V κ) (ht : T.IsTransitive) (r : γ.ToType) (hx : x ∈ T)
+  (hr : ↑(e r) = x) :
+  have d := ⟨γ.toZFSet, ⋯⟩;
+  have rel := ⟨Inside.ordRelation D, ⋯⟩;
+  have i := ⟨(↑r.toOrd).toZFSet, ⋯⟩;
+  have g := ⟨Inside.ordIsoGraph e, ⋯⟩;
+  have z := ⟨x, ⋯⟩;
+  Inside.wfFormula.Realize ![d, rel] ∧
+    Inside.decodeFormula.Realize ![d, rel, i, ⟨T, hT⟩, g, z] ∧
+      ∀ (y : ↥(Inside.V κ)), Inside.rootFormula.Realize ![d, rel, i, y] ↔ ↑y = x
+IU.CardinalFoundation.Inside.parameter_transfer.{u} {γ : Ordinal.{u}} {T x : ZFSet.{u}} {m : ℕ} (e : γ.ToType ≃ ↥T)
+  (D : γ.ToType → γ.ToType → Prop) (he : ∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j)) (r : γ.ToType) (hr : ↑(e r) = x)
+  (φ : Relative.language.Formula (Fin m)) (j : Fin m → γ.ToType) : φ.Realize (⇑e ∘ j) ↔ φ.Realize j
+IU.CardinalFoundation.Inside.parameter_decode.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} {T : ZFSet.{u}} {m : ℕ}
+  (e : γ.ToType ≃ ↥T) (D : γ.ToType → γ.ToType → Prop) (he : ∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j))
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hT : T ∈ Inside.V κ) (ht : T.IsTransitive) (j : Fin m → γ.ToType) :
+  have d := ⟨γ.toZFSet, ⋯⟩;
+  have rel := ⟨Inside.ordRelation D, ⋯⟩;
+  have g := ⟨Inside.ordIsoGraph e, ⋯⟩;
+  have p := fun i => ⟨(↑(j i).toOrd).toZFSet, ⋯⟩;
+  have q := fun i => ⟨↑(e (j i)), ⋯⟩;
+  ∃ I ∈ Inside.V κ,
+    ∃ F ∈ Inside.V κ,
+      I ∈ (↑m).toZFSet.funs γ.toZFSet ∧
+        F ∈ (↑m).toZFSet.funs T ∧
+          ∀ (i : Fin m),
+            (∀ (z : ZFSet.{u}), (↑↑i).toZFSet.pair z ∈ I ↔ ↑(p i) = z) ∧
+              (∀ (z : ZFSet.{u}), (↑↑i).toZFSet.pair z ∈ F ↔ ↑(q i) = z) ∧
+                Inside.decodeFormula.Realize ![d, rel, p i, ⟨T, hT⟩, g, q i] ∧
+                  ∀ (y : ↥(Inside.V κ)), Inside.rootFormula.Realize ![d, rel, p i, y] ↔ ↑y = ↑(e (j i))
+IU.CardinalFoundation.Inside.symbolCode_injective.{u} : Function.Injective Inside.symbolCode
+IU.CardinalFoundation.Inside.selectorGraph_isFunc.{u} {X A : ZFSet.{u}} (F : Relative.Selectors A X) :
+  (ZFSet.range Inside.symbolCode).IsFunc (ZFSet.vonNeumann Ordinal.omega0) (Inside.selectorGraph F)
+IU.CardinalFoundation.Inside.selectorGraph_mem.{u} {κ : Cardinal.{u}} {X A : ZFSet.{u}} (F : Relative.Selectors A X)
+  (hκ : κ.IsInaccessible) : Inside.selectorGraph F ∈ Inside.V κ
+IU.CardinalFoundation.Inside.pair_mem_selectorGraph.{u} {X A : ZFSet.{u}} {n : ℕ} (F : Relative.Selectors A X)
+  (φ : Relative.language.Formula (Fin (n + 1))) (z : ZFSet.{u}) :
+  ((Inside.numeral n).pair (Inside.syntaxCode φ)).pair z ∈ Inside.selectorGraph F ↔
+    Inside.syntaxCode (Inside.graphFormula F φ) = z
+IU.CardinalFoundation.Inside.selectorGraph_read.{u} {X A : ZFSet.{u}} {n : ℕ} (F : Relative.Selectors A X)
+  (φ ψ : Relative.language.Formula (Fin (n + 1))) :
+  ((Inside.numeral n).pair (Inside.syntaxCode φ)).pair (Inside.syntaxCode ψ) ∈ Inside.selectorGraph F ↔
+    Inside.graphFormula F φ = ψ
+IU.CardinalFoundation.Inside.hull_function.{u} {a γ : Ordinal.{u}} {X A : ZFSet.{u}} {n : ℕ}
+  (F : Relative.Selectors A X) (φ : Relative.language.Formula (Fin (n + 1)))
+  (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (U : B.Unary A) {s : Relative.skolemLanguage.Functions 2} :
+  Separates X s →
+    HasWitnesses Relative.skolemLanguage X A →
+      U.predImage a = A →
+        ∀ (t : Fin n → Terms Relative.skolemLanguage (γ + 1).ToType a) (y : ↥(B.hull a)),
+          (Inside.graphFormula F φ).Realize (Fin.cons y (B.atHull ∘ t)) ↔
+            y = B.atHull (FirstOrder.Language.func { down := φ } t)
+IU.CardinalFoundation.Inside.satisfaction_function.{u} {κ : Cardinal.{u}} {a γ : Ordinal.{u}} {X A : ZFSet.{u}} {n : ℕ}
+  (F : Relative.Selectors A X) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (ha : a < κ.ord) (hA : A ∈ Inside.V κ)
+  (φ : Relative.language.Formula (Fin (n + 1))) (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (U : B.Unary A)
+  {s : Relative.skolemLanguage.Functions 2} :
+  Separates X s →
+    HasWitnesses Relative.skolemLanguage X A →
+      U.predImage a = A →
+        ∀ (t : Fin n → Terms Relative.skolemLanguage (γ + 1).ToType a) (y : ↥(B.hull a)),
+          have hd := ⋯;
+          have v := Fin.cons y (B.atHull ∘ t);
+          have ψ := Inside.graphFormula F φ;
+          (Inside.satFormula hκ).Realize ![⟨B.hull a, hd⟩, ⟨A, hA⟩, ⟨Inside.row ψ v default, ⋯⟩] ↔
+            y = B.atHull (FirstOrder.Language.func { down := φ } t)
+IU.CardinalFoundation.Inside.template_agrees.{u} {κ : Cardinal.{u}} {A : ZFSet.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) (hA : A ∈ Inside.V κ) {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A)
+  (hs : Separates X s) (hwit : HasWitnesses Relative.skolemLanguage X A) (hp : U.predImage a = A) :
+  Inside.Agreement (Inside.V κ) (B.hull a) A (Inside.links B a) (Inside.testTruth B A)
+IU.CardinalFoundation.Inside.internal_check.{u} {κ : Cardinal.{u}} {A : ZFSet.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) (hA : A ∈ Inside.V κ) {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A)
+  (hs : Separates X s) (hwit : HasWitnesses Relative.skolemLanguage X A) (hp : U.predImage a = A) :
+  (Inside.checkFormula hκ).Realize
+    ![⟨Inside.qDomain B a, ⋯⟩, ⟨Inside.qRelation B a, ⋯⟩, ⟨B.hull a, ⋯⟩, ⟨A, hA⟩, ⟨Inside.links B a, ⋯⟩,
+      ⟨Inside.testTruth B A, ⋯⟩]
+IU.CardinalFoundation.Inside.unique_theory.{u} {κ : Cardinal.{u}} {A : ZFSet.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) (hA : A ∈ Inside.V κ) {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A)
+  (hs : Separates X s) (hwit : HasWitnesses Relative.skolemLanguage X A) (hp : U.predImage a = A)
+  (hl : Ordinal.omega0 ≤ a) (S : ↥(Inside.V κ)) :
+  (Inside.checkFormula hκ).Realize
+        ![⟨Inside.qDomain B a, ⋯⟩, ⟨Inside.qRelation B a, ⋯⟩, ⟨B.hull a, ⋯⟩, ⟨A, hA⟩, ⟨Inside.links B a, ⋯⟩, S] ∧
+      (Inside.coverFormula hκ).Realize ![⟨Inside.testUniverse γ, ⋯⟩, ⟨Inside.links B a, ⋯⟩, S] ↔
+    ↑S = Inside.testTruth B A
+IU.CardinalFoundation.Inside.pair_mem_hullStages.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a b : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) (hb : b < (B.hull a).rank) (y : ZFSet.{u}) :
+  b.toZFSet.pair y ∈ Inside.hullStages B a ↔ level A b = y
+IU.CardinalFoundation.Inside.hullStages_isFunc.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (H : Relative.LevelObservation level) (a : Ordinal.{u}) :
+  (B.hull a).rank.toZFSet.IsFunc (B.hull a) (Inside.hullStages B a)
+IU.CardinalFoundation.Inside.hullStages_mem.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (H : Relative.LevelObservation level) (hκ : κ.IsInaccessible) (ha : a < κ.ord) : Inside.hullStages B a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.pair_mem_transitionGraph.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a b : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  (E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level)
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) (e : a.ToType ↪o b.ToType) (x : ↥(B.hull a))
+  (y : ZFSet.{u}) : (↑x).pair y ∈ Inside.transitionGraph E B e ↔ ↑((B.hullMap ⋯ e) x) = y
+IU.CardinalFoundation.Inside.transitionGraph_isFunc.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a b : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  (E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level)
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) (e : a.ToType ↪o b.ToType) :
+  (B.hull a).IsFunc (B.hull b) (Inside.transitionGraph E B e)
+IU.CardinalFoundation.Inside.transitionGraph_mem.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a b : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  (E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level)
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (hκ : κ.IsInaccessible) (ha : a < κ.ord) (hb : b < κ.ord) (e : a.ToType ↪o b.ToType) :
+  Inside.transitionGraph E B e ∈ Inside.V κ
+IU.CardinalFoundation.Inside.limit_transition.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a b : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  (E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level)
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (hl : Order.IsSuccLimit a) (h : a ≤ b) :
+  B.hull a ⊆ B.hull b ∧
+    ∀ (x : ↥(B.hull a)) (y : ZFSet.{u}), (↑x).pair y ∈ Inside.transitionGraph E B (Bank.inc h) ↔ ↑x = y
+IU.CardinalFoundation.Inside.nameGraph_isFunc.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) (a : Ordinal.{u}) :
+  (γ + 1).toZFSet.IsFunc (Inside.qDomain B a) (Inside.nameGraph B a)
+IU.CardinalFoundation.Inside.pair_mem_nameGraph.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) (a : Ordinal.{u}) (i : (γ + 1).ToType)
+  (q : ZFSet.{u}) : (↑i.toOrd).toZFSet.pair q ∈ Inside.nameGraph B a ↔ Inside.qcode B (B.named a i) = q
+IU.CardinalFoundation.Inside.nameGraph_mem.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord)
+  (ha : a < κ.ord) : Inside.nameGraph B a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.collapse_names.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (a : Ordinal.{u}) (i : (γ + 1).ToType) (z : ZFSet.{u}) :
+  (∃ q, (↑i.toOrd).toZFSet.pair q ∈ Inside.nameGraph B a ∧ q.pair z ∈ Inside.collapseGraph B a) ↔ (↑i.toOrd).toZFSet = z
+IU.CardinalFoundation.Inside.rooted_satisfaction.{u} {κ : Cardinal.{u}} {D T : ZFSet.{u}} {m k : ℕ} {γ : Ordinal.{u}}
+  {x : ZFSet.{u}} (e : γ.ToType ≃ ↥T) (E : γ.ToType → γ.ToType → Prop)
+  (he : ∀ (i j : γ.ToType), E i j ↔ ↑(e i) ∈ ↑(e j)) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hT : T ∈ Inside.V κ)
+  (ht : T.IsTransitive) (r : γ.ToType) (hx : x ∈ T) (hr : ↑(e r) = x) (hD : D ∈ Inside.V κ)
+  (φ : Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥D) (w : Fin k → ↥D) :
+  (Inside.rootedFormula hκ).Realize
+      ![⟨γ.toZFSet, ⋯⟩, ⟨Inside.ordRelation E, ⋯⟩, ⟨(↑r.toOrd).toZFSet, ⋯⟩, ⟨D, hD⟩, ⟨Inside.row φ v w, ⋯⟩] ↔
+    φ.Realize v w
+IU.CardinalFoundation.Inside.rooted_parameter.{u} {κ : Cardinal.{u}} {T : ZFSet.{u}} {m : ℕ} {γ : Ordinal.{u}}
+  {x : ZFSet.{u}} (e : γ.ToType ≃ ↥T) (E : γ.ToType → γ.ToType → Prop)
+  (he : ∀ (i j : γ.ToType), E i j ↔ ↑(e i) ∈ ↑(e j)) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hT : T ∈ Inside.V κ)
+  (ht : T.IsTransitive) (r : γ.ToType) (hx : x ∈ T) (hr : ↑(e r) = x) (φ : Relative.language.Formula (Fin m))
+  (j : Fin m → γ.ToType) :
+  (Inside.rootedFormula hκ).Realize
+      ![⟨γ.toZFSet, ⋯⟩, ⟨Inside.ordRelation E, ⋯⟩, ⟨(↑r.toOrd).toZFSet, ⋯⟩, ⟨T, hT⟩,
+        ⟨Inside.row φ (⇑e ∘ j) default, ⋯⟩] ↔
+    φ.Realize j
+IU.CardinalFoundation.Inside.DefP.ordinalVar.{u} {κ : Cardinal.{u}} {I : Type} (i : I) :
+  Inside.DefP fun v => (↑(v i)).IsOrdinal
+IU.CardinalFoundation.Inside.DefP.termLaws.{u} {κ : Cardinal.{u}} {I : Type} (hκ : κ.IsInaccessible)
+  {P M Q C : (I → ↥(Inside.V κ)) → ZFSet.{u}} (hP : Inside.DefF P) (hM : Inside.DefF M) (hQ : Inside.DefF Q)
+  (hC : Inside.DefF C) : Inside.DefP fun v => Inside.TermLaws (Inside.V κ) (P v) (M v) (Q v) (C v)
+IU.CardinalFoundation.Inside.realize_termLaws.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) (P M Q C : ↥(Inside.V κ)) :
+  (Inside.termLawsFormula hκ).Realize ![P, M, Q, C] ↔ Inside.TermLaws (Inside.V κ) ↑P ↑M ↑Q ↑C
+IU.CardinalFoundation.Inside.shift_quotient.{u} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType)
+  (hi : ∀ (i j : Index), i < j → ↑(B.point i) ∈ ↑(B.point j)) (tail : B.TailEquality)
+  (t : Terms Relative.skolemLanguage (γ + 1).ToType a) (i : a.ToType) (d : a.ToType → a.ToType)
+  (hd : StrictMonoOn d ↑(FirstOrder.Language.Term.varFinsetLeft t))
+  (early : ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < i → d j = j)
+  (late : ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, i ≤ j → i ≤ d j) (ht : B.Mem a ⟦t⟧ (B.generator i)) :
+  ⟦t⟧ = ⟦FirstOrder.Language.Term.relabel (Sum.map d id) t⟧
+IU.CardinalFoundation.Inside.shift_atHull.{u} {γ a : Ordinal.{u}} {X : ZFSet.{u}} [Relative.skolemLanguage.Structure ↥X]
+  (B : Bank Relative.skolemLanguage X (γ + 1).ToType) {s : Relative.skolemLanguage.Functions 2} (hs : Separates X s)
+  (hi : ∀ (i j : Index), i < j → ↑(B.point i) ∈ ↑(B.point j)) (tail : B.TailEquality)
+  (t : Terms Relative.skolemLanguage (γ + 1).ToType a) (i : a.ToType) (d : a.ToType → a.ToType)
+  (hd : StrictMonoOn d ↑(FirstOrder.Language.Term.varFinsetLeft t))
+  (early : ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < i → d j = j)
+  (late : ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, i ≤ j → i ≤ d j)
+  (ht : ↑(B.atHull t) ∈ B.collapse (B.generator i)) :
+  ↑(B.atHull t) = ↑(B.atHull (FirstOrder.Language.Term.relabel (Sum.map d id) t))
+IU.CardinalFoundation.Inside.pair_mem_prior.{u} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (x g : ZFSet.{u}) :
+  x.pair g ∈ Inside.prior B a ↔
+    ∃ t i,
+      x = Inside.bankTermCode a γ t ∧
+        g = B.collapse (B.generator i) ∧ ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < i
+IU.CardinalFoundation.Inside.pair_mem_moves.{u} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (x y g : ZFSet.{u}) :
+  x.pair (y.pair g) ∈ Inside.moves B a ↔
+    ∃ t i d,
+      x = Inside.bankTermCode a γ t ∧
+        y = Inside.bankTermCode a γ (FirstOrder.Language.Term.relabel (Sum.map d id) t) ∧
+          g = B.collapse (B.generator i) ∧
+            StrictMonoOn d ↑(FirstOrder.Language.Term.varFinsetLeft t) ∧
+              (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < i → d j = j) ∧
+                ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, i ≤ j → i ≤ d j
+IU.CardinalFoundation.Inside.moves_atHull.{u} {γ a : Ordinal.{u}} {X : ZFSet.{u}} [Relative.skolemLanguage.Structure ↥X]
+  (B : Bank Relative.skolemLanguage X (γ + 1).ToType) {s : Relative.skolemLanguage.Functions 2} (hs : Separates X s)
+  (hi : ∀ (i j : Index), i < j → ↑(B.point i) ∈ ↑(B.point j)) (tail : B.TailEquality)
+  (t r : Terms Relative.skolemLanguage (γ + 1).ToType a) (g : ZFSet.{u})
+  (hm : (Inside.bankTermCode a γ t).pair ((Inside.bankTermCode a γ r).pair g) ∈ Inside.moves B a)
+  (ht : ↑(B.atHull t) ∈ g) : ↑(B.atHull t) = ↑(B.atHull r)
+IU.CardinalFoundation.Inside.prior_mem.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Inside.prior B a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.moves_mem.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) : Inside.moves B a ∈ Inside.V κ
+IU.CardinalFoundation.Inside.internal_laws.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (ha : a < κ.ord) :
+  (Inside.termLawsFormula hκ).Realize
+    ![⟨Inside.prior B a, ⋯⟩, ⟨Inside.moves B a, ⋯⟩, ⟨Inside.quotientGraph B a, ⋯⟩, ⟨Inside.collapseGraph B a, ⋯⟩]
+IU.CardinalFoundation.Inside.internal_names.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (ha : a < κ.ord) (i : (γ + 1).ToType) (z : ↥(Inside.V κ)) :
+  (∃ q,
+      Inside.edge.Realize ![⟨Inside.nameGraph B a, ⋯⟩, ⟨(↑i.toOrd).toZFSet, ⋯⟩, q] ∧
+        Inside.edge.Realize ![⟨Inside.collapseGraph B a, ⋯⟩, q, z]) ↔
+    (↑i.toOrd).toZFSet = ↑z
+IU.CardinalFoundation.Inside.realize_iso.{u} {W : ZFSet.{u}} (ht : W.IsTransitive) (d r t g : ↥W) :
+  Inside.isoFormula.Realize ![d, r, t, g] ↔
+    ↑r ⊆ (↑d).prod ↑d ∧
+      (↑t).IsTransitive ∧
+        ↑g ⊆ (↑d).prod ↑t ∧
+          (∀ (j : ↥W), ↑j ∈ ↑d → ∃ y, (↑j).pair ↑y ∈ ↑g) ∧
+            (∀ (y : ↥W), ↑y ∈ ↑t → ∃ j, (↑j).pair ↑y ∈ ↑g) ∧
+              ∀ (j k y z : ↥W), (↑j).pair ↑y ∈ ↑g → (↑k).pair ↑z ∈ ↑g → (j = k ↔ y = z) ∧ ((↑j).pair ↑k ∈ ↑r ↔ ↑y ∈ ↑z)
+IU.CardinalFoundation.Inside.internal_projection.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) :
+  (Inside.projectionFormula hκ).Realize ![⟨Inside.qDomain B a, ⋯⟩, ⟨Inside.quotientGraph B a, ⋯⟩]
+IU.CardinalFoundation.Inside.internal_iso.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) {s : Relative.skolemLanguage.Functions 2} (hs : Separates X s) :
+  Inside.isoFormula.Realize
+    ![⟨Inside.qDomain B a, ⋯⟩, ⟨Inside.qRelation B a, ⋯⟩, ⟨B.hull a, ⋯⟩, ⟨Inside.collapseGraph B a, ⋯⟩]
+IU.CardinalFoundation.Inside.DefP.varValue.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) {I : Type} (p c : I) (tag : ℕ)
+  (i y : I) : Inside.DefP fun v => Inside.VarValue (Inside.V κ) (↑(v p)) (↑(v c)) tag (v i) (v y)
+IU.CardinalFoundation.Inside.gen_value.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord)
+  (ha : a < κ.ord) (i : a.ToType) (z y : ↥(Inside.V κ)) (hi : (↑i.toOrd).toZFSet = ↑z) :
+  Inside.VarValue (Inside.V κ) (Inside.quotientGraph B a) (Inside.collapseGraph B a) 0 z y ↔
+    B.collapse (B.generator i) = ↑y
+IU.CardinalFoundation.Inside.internal_coordinates.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (ha : a < κ.ord) :
+  (Inside.coordinatesFormula hκ).Realize
+    ![⟨a.toZFSet, ⋯⟩, ⟨(γ + 1).toZFSet, ⋯⟩, ⟨Inside.quotientGraph B a, ⋯⟩, ⟨Inside.collapseGraph B a, ⋯⟩]
+IU.CardinalFoundation.Inside.edgeAddresses_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) : Inside.edgeAddresses γ ∈ Inside.V κ
+IU.CardinalFoundation.Inside.rootAddresses_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) : Inside.rootAddresses γ ∈ Inside.V κ
+IU.CardinalFoundation.Inside.DefP.hit.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) {I : Type} (a g z : I) :
+  Inside.DefP fun v => Inside.Hit (Inside.V κ) ↑(v a) ↑(v g) ↑(v z)
+IU.CardinalFoundation.Inside.realize_track.{u} {κ : Cardinal.{u}} {A : ZFSet.{u}} {γ : Ordinal.{u}}
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (E : γ.ToType → γ.ToType → Prop) (r : γ.ToType) (hA : A ∈ Inside.V κ)
+  (ha : A = Presentation.ordinalTrack E r) (d i : ↥(Inside.V κ)) :
+  Inside.Holds κ (Inside.trackFormula hκ) ![⟨A, hA⟩, ⟨Inside.edgeAddresses γ, ⋯⟩, ⟨Inside.rootAddresses γ, ⋯⟩, d, i] ↔
+    ↑d = Inside.ordRelation E ∧ ↑i = (↑r.toOrd).toZFSet
+IU.CardinalFoundation.Inside.syntaxMap_mem.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) (φ : Relative.language.Formula (Fin 2)) : Inside.syntaxMap a γ φ ∈ Inside.V κ
+IU.CardinalFoundation.Inside.binary_truth.{u} {A : ZFSet.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType)
+  {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A) (hs : Separates X s)
+  (hwit : HasWitnesses Relative.skolemLanguage X A) (φ : Relative.language.Formula (Fin 2))
+  (t u : Inside.CodeTerm a γ) :
+  Inside.testCode γ (Inside.binaryTest φ t u) ∈ Inside.testTruth B A ↔
+    φ.Realize ![B.eval (Bank.pairPlacement t u) t, B.eval (Bank.pairPlacement t u) u]
+IU.CardinalFoundation.Inside.hit_test.{u} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (A : ZFSet.{u}) (φ : Relative.language.Formula (Fin 2)) (x y : ZFSet.{u}) :
+  Inside.Hit (Inside.V κ) (Inside.testTruth B A) (Inside.syntaxMap a γ φ) (x.pair y) ↔
+    ∃ t u,
+      Inside.bankTermCode a γ t = x ∧
+        Inside.bankTermCode a γ u = y ∧ Inside.testCode γ (Inside.binaryTest φ t u) ∈ Inside.testTruth B A
+IU.CardinalFoundation.Inside.equality_truth.{u} {A : ZFSet.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType)
+  {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A) (hs : Separates X s)
+  (hwit : HasWitnesses Relative.skolemLanguage X A) (t u : Inside.CodeTerm a γ) :
+  Inside.testCode γ (Inside.binaryTest Inside.equalityTest t u) ∈ Inside.testTruth B A ↔ ⟦t⟧ = ⟦u⟧
+IU.CardinalFoundation.Inside.membership_truth.{u} {A : ZFSet.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType)
+  {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A) (hs : Separates X s)
+  (hwit : HasWitnesses Relative.skolemLanguage X A) (t u : Inside.CodeTerm a γ) :
+  Inside.testCode γ (Inside.binaryTest Inside.membershipTest t u) ∈ Inside.testTruth B A ↔ B.Mem a ⟦t⟧ ⟦u⟧
+IU.CardinalFoundation.Inside.DefP.hitPair.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) {I : Type} (s g x y : I) :
+  Inside.DefP fun v => Inside.Hit (Inside.V κ) (↑(v s)) (↑(v g)) ((↑(v x)).pair ↑(v y))
+IU.CardinalFoundation.Inside.realize_extract.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible)
+  (s t e m p d r : ↥(Inside.V κ)) :
+  Inside.Holds κ (Inside.extractFormula hκ) ![s, t, e, m, p, d, r] ↔ Inside.Extract (Inside.V κ) ↑s ↑t ↑e ↑m ↑p ↑d ↑r
+IU.CardinalFoundation.Inside.ext_in.{u} {κ : Cardinal.{u}} {X Y : ZFSet.{u}} (hX : X ∈ Inside.V κ) (hY : Y ∈ Inside.V κ)
+  (h : ∀ (z : ↥(Inside.V κ)), ↑z ∈ X ↔ ↑z ∈ Y) : X = Y
+IU.CardinalFoundation.Inside.Extract.unique.{u} {κ : Cardinal.{u}} {D R T S E M P P' D' R' : ZFSet.{u}}
+  (hp : P ∈ Inside.V κ) (hd : D ∈ Inside.V κ) (hr : R ∈ Inside.V κ) (hp' : P' ∈ Inside.V κ) (hd' : D' ∈ Inside.V κ)
+  (hr' : R' ∈ Inside.V κ) (h : Inside.Extract (Inside.V κ) S T E M P D R)
+  (h' : Inside.Extract (Inside.V κ) S T E M P' D' R') : P = P' ∧ D = D' ∧ R = R'
+IU.CardinalFoundation.Inside.class_from_test.{u} {κ : Cardinal.{u}} {A : ZFSet.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A) (hs : Separates X s)
+  (hwit : HasWitnesses Relative.skolemLanguage X A) (t : Inside.CodeTerm a γ) (q : ↥(Inside.V κ)) :
+  (∀ (y : ↥(Inside.V κ)),
+      ↑y ∈ ↑q ↔
+        Inside.Hit (Inside.V κ) (Inside.testTruth B A) (Inside.syntaxMap a γ Inside.equalityTest)
+          ((↑y).pair (Inside.bankTermCode a γ t))) ↔
+    ↑q = Inside.qcode B ⟦t⟧
+IU.CardinalFoundation.Inside.extract_model.{u} {κ : Cardinal.{u}} {A : ZFSet.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A) (hs : Separates X s)
+  (hwit : HasWitnesses Relative.skolemLanguage X A) :
+  Inside.Extract (Inside.V κ) (Inside.testTruth B A) (Inside.termDomain a γ) (Inside.syntaxMap a γ Inside.equalityTest)
+    (Inside.syntaxMap a γ Inside.membershipTest) (Inside.quotientGraph B a) (Inside.qDomain B a) (Inside.qRelation B a)
+IU.CardinalFoundation.Inside.recover_model.{u} {κ : Cardinal.{u}} {A : ZFSet.{u}} {γ a : Ordinal.{u}} {X : ZFSet.{u}}
+  [Relative.skolemLanguage.Structure ↥X] (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (ha : a < κ.ord) {s : Relative.skolemLanguage.Functions 2} (U : B.Unary A) (hs : Separates X s)
+  (hwit : HasWitnesses Relative.skolemLanguage X A) (p d r : ↥(Inside.V κ)) :
+  Inside.Holds κ (Inside.extractFormula hκ)
+      ![⟨Inside.testTruth B A, ⋯⟩, ⟨Inside.termDomain a γ, ⋯⟩, ⟨Inside.syntaxMap a γ Inside.equalityTest, ⋯⟩,
+        ⟨Inside.syntaxMap a γ Inside.membershipTest, ⋯⟩, p, d, r] ↔
+    ↑p = Inside.quotientGraph B a ∧ ↑d = Inside.qDomain B a ∧ ↑r = Inside.qRelation B a
+IU.CardinalFoundation.Inside.realize_allLengths.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible)
+  (v : Fin 5 → ↥(Inside.V κ)) :
+  Inside.Holds κ (Inside.allLengthsFormula hκ) v ↔
+    ∀ (l : ↥(Inside.V κ)),
+      Inside.Holds κ Relative.ordinalFormula ![l] → ∃ w, Inside.Holds κ (Inside.stageFormula hκ) (Inside.stageEnv v l w)
+IU.CardinalFoundation.Inside.realize_stage.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible) (v : Fin 5 → ↥(Inside.V κ))
+  (l : ↥(Inside.V κ)) (w : Fin 11 → ↥(Inside.V κ)) :
+  Inside.Holds κ (Inside.stageFormula hκ) (Inside.stageEnv v l w) ↔
+    Inside.Holds κ (Inside.checkFormula hκ) ![w 0, w 1, w 2, v 2, w 3, v 4] ∧
+      Inside.Holds κ (Inside.termLawsFormula hκ) ![w 4, w 5, w 6, w 7] ∧
+        Inside.Holds κ (Inside.projectionFormula hκ) ![w 0, w 6] ∧
+          Inside.Holds κ Inside.isoFormula ![w 0, w 1, w 2, w 7] ∧
+            Inside.Holds κ (Inside.coordinatesFormula hκ) ![l, v 1, w 6, w 7] ∧
+              Inside.Holds κ (Inside.extractFormula hκ) ![v 4, w 8, w 9, w 10, w 6, w 0, w 1] ∧
+                (↑l ∉ ↑(v 0) → Inside.Holds κ (Inside.coverFormula hκ) ![v 3, w 3, v 4])
+IU.CardinalFoundation.Inside.actual_stage.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hA : A ∈ Inside.V κ) (ha : a < κ.ord) :
+  Inside.Holds κ (Inside.stageFormula hκ)
+    (Inside.stageEnv (Inside.parameters hκ hγ hA ⟨Inside.testTruth B A, ⋯⟩) ⟨a.toZFSet, ⋯⟩
+      (Inside.witnesses B hκ hγ ha))
+IU.CardinalFoundation.Inside.actual_stage_iff.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hA : A ∈ Inside.V κ) (ha : a < κ.ord) (hl : Ordinal.omega0 ≤ a)
+  (S : ↥(Inside.V κ)) :
+  Inside.Holds κ (Inside.stageFormula hκ)
+      (Inside.stageEnv (Inside.parameters hκ hγ hA S) ⟨a.toZFSet, ⋯⟩ (Inside.witnesses B hκ hγ ha)) ↔
+    ↑S = Inside.testTruth B A
+IU.CardinalFoundation.Inside.all_lengths.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (laws : HullConclusions E B U)
+  (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hA : A ∈ Inside.V κ) :
+  Inside.Holds κ (Inside.allLengthsFormula hκ) (Inside.parameters hκ hγ hA ⟨Inside.testTruth B A, ⋯⟩)
+IU.CardinalFoundation.Inside.iso_unique.{u} {κ : Cardinal.{u}} {d r t g t' g' : ↥(Inside.V κ)}
+  (h : Inside.Holds κ Inside.isoFormula ![d, r, t, g]) (h' : Inside.Holds κ Inside.isoFormula ![d, r, t', g']) :
+  ↑t = ↑t' ∧ ↑g = ↑g'
+IU.CardinalFoundation.Inside.forced_model.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} [Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {E : SourceExpansion Relative.skolemLanguage (level A κ.ord) A level}
+  (B : Bank Relative.skolemLanguage (level A κ.ord) (γ + 1).ToType) {U : B.Unary A} (hκ : κ.IsInaccessible)
+  (hγ : γ < κ.ord) (hA : A ∈ Inside.V κ) (ha : a < κ.ord) (w : Fin 11 → ↥(Inside.V κ))
+  (hw :
+    Inside.Holds κ (Inside.stageFormula hκ)
+      (Inside.stageEnv (Inside.parameters hκ hγ hA ⟨Inside.testTruth B A, ⋯⟩) ⟨a.toZFSet, ⋯⟩ w))
+  (ht : ↑(w 8) = Inside.termDomain a γ) (he : ↑(w 9) = Inside.syntaxMap a γ Inside.equalityTest)
+  (hm : ↑(w 10) = Inside.syntaxMap a γ Inside.membershipTest) :
+  ↑(w 6) = Inside.quotientGraph B a ∧
+    ↑(w 0) = Inside.qDomain B a ∧ ↑(w 1) = Inside.qRelation B a ∧ ↑(w 2) = B.hull a ∧ ↑(w 7) = Inside.collapseGraph B a
+IU.CardinalFoundation.Inside.realize_marked.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible)
+  (b a g h x t z : ↥(Inside.V κ)) :
+  Inside.Holds κ (Inside.markedFormula hκ) ![b, a, g, h, x, t, z] ↔
+    ∃ d r,
+      Inside.Holds κ (Inside.trackFormula hκ) ![a, g, h, d, r] ∧
+        Inside.Holds κ Inside.rootFormula ![b, d, r, x] ∧ Inside.Holds κ (Inside.rootedFormula hκ) ![b, d, r, t, z]
+IU.CardinalFoundation.Inside.marked_satisfaction.{u} {κ : Cardinal.{u}} {A D T : ZFSet.{u}} {m k : ℕ} {γ : Ordinal.{u}}
+  {x : ZFSet.{u}} (e : γ.ToType ≃ ↥T) (E : γ.ToType → γ.ToType → Prop)
+  (he : ∀ (i j : γ.ToType), E i j ↔ ↑(e i) ∈ ↑(e j)) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hT : T ∈ Inside.V κ)
+  (ht : T.IsTransitive) (r : γ.ToType) (hx : x ∈ T) (hr : ↑(e r) = x) (hA : A ∈ Inside.V κ)
+  (ha : A = Presentation.ordinalTrack E r) (y : ↥(Inside.V κ)) (hD : D ∈ Inside.V κ)
+  (φ : Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥D) (w : Fin k → ↥D) :
+  Inside.Holds κ (Inside.markedFormula hκ) (Inside.markedInputs hκ hγ hA y hD φ v w) ↔ ↑y = x ∧ φ.Realize v w
+IU.CardinalFoundation.Inside.marked_parameter.{u} {κ : Cardinal.{u}} {A T : ZFSet.{u}} {m : ℕ} {γ : Ordinal.{u}}
+  {x : ZFSet.{u}} (e : γ.ToType ≃ ↥T) (E : γ.ToType → γ.ToType → Prop)
+  (he : ∀ (i j : γ.ToType), E i j ↔ ↑(e i) ∈ ↑(e j)) (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) (hT : T ∈ Inside.V κ)
+  (ht : T.IsTransitive) (r : γ.ToType) (hx : x ∈ T) (hr : ↑(e r) = x) (hA : A ∈ Inside.V κ)
+  (ha : A = Presentation.ordinalTrack E r) (y : ↥(Inside.V κ)) (φ : Relative.language.Formula (Fin m))
+  (j : Fin m → γ.ToType) :
+  Inside.Holds κ (Inside.markedFormula hκ) (Inside.markedInputs hκ hγ hA y hT φ (⇑e ∘ j) default) ↔ ↑y = x ∧ φ.Realize j
+IU.CardinalFoundation.IUActualIndiscernibleInternalTests.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {κ : Cardinal.{u}} (H : Relative.LevelObservation level) (hκ : κ.IsInaccessible)
+  (good : ∀ D ⊆ κ.ord.toZFSet, Relative.Good level D κ.ord) (x : ↥(Inside.V κ)) :
+  ∃ T,
+    ∃ (hT : T ∈ Inside.V κ),
+      T.IsTransitive ∧
+        ↑x ∈ T ∧
+          (∀ (S : ZFSet.{u}), S.IsTransitive → ↑x ∈ S → T ⊆ S) ∧
+            ∃ γ,
+              ∃ (hg : γ < κ.ord),
+                γ = T.card.ord ∧
+                  ∃ e r D,
+                    ↑(e r) = ↑x ∧
+                      (∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j)) ∧
+                        Inside.Holds κ Inside.wfFormula ![⟨γ.toZFSet, ⋯⟩, ⟨Inside.ordRelation D, ⋯⟩] ∧
+                          (∀ (y : ↥(Inside.V κ)),
+                              Inside.Holds κ Inside.rootFormula
+                                  ![⟨γ.toZFSet, ⋯⟩, ⟨Inside.ordRelation D, ⋯⟩, ⟨(↑r.toOrd).toZFSet, ⋯⟩, y] ↔
+                                y = x) ∧
+                            ∃ A δ,
+                              ∃ (hδ : δ < κ.ord) (hA : A ∈ Inside.V κ),
+                                A = Presentation.ordinalTrack D r ∧
+                                  δ = Mark.tag (γ * γ) γ ∧
+                                    A ⊆ δ.toZFSet ∧
+                                      (∀ (y : ↥(Inside.V κ)) (m : ℕ) (φ : Relative.language.Formula (Fin m))
+                                          (j : Fin m → γ.ToType),
+                                          Inside.Holds κ (Inside.markedFormula hκ)
+                                              (Inside.markedInputs hκ hg hA y hT φ (⇑e ∘ j) default) ↔
+                                            y = x ∧ φ.Realize j) ∧
+                                        (∀ (Y : ZFSet.{u}) (hy : Y ∈ Inside.V κ) (m k : ℕ)
+                                            (φ : Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥Y)
+                                            (w : Fin k → ↥Y),
+                                            Inside.Holds κ (Inside.markedFormula hκ)
+                                                (Inside.markedInputs hκ hg hA x hy φ v w) ↔
+                                              φ.Realize v w) ∧
+                                          (∃ p, Relative.EarlyPoints level A δ κ.ord p) ∧
+                                            (Relative.LevelGraph level A (level A κ.ord) →
+                                              Relative.DefinableOrder A (level A κ.ord) →
+                                                ∃ F,
+                                                  have this := F.interpret;
+                                                  ∃ E B U,
+                                                    HullConclusions E B U ∧
+                                                      (∀ (a : Ordinal.{u}) (i j : γ.ToType),
+                                                          (Presentation.pairIndex i j).toZFSet ∈ U.predImage a ↔
+                                                            ↑(e i) ∈ ↑(e j)) ∧
+                                                        (∀ (a : Ordinal.{u}) (i : γ.ToType),
+                                                            (Mark.tag (γ * γ) ↑i.toOrd).toZFSet ∈ U.predImage a ↔
+                                                              i = r) ∧
+                                                          ∃ S,
+                                                            ↑S = Inside.testTruth B A ∧
+                                                              Inside.Holds κ (Inside.allLengthsFormula hκ)
+                                                                  (Inside.parameters hκ hδ hA S) ∧
+                                                                ∀ (a : Ordinal.{u}) (ha : a < κ.ord),
+                                                                  Inside.hullStages B a ∈ Inside.V κ ∧
+                                                                    Inside.Holds κ (Inside.stageFormula hκ)
+                                                                        (Inside.stageEnv (Inside.parameters hκ hδ hA S)
+                                                                          ⟨a.toZFSet, ⋯⟩
+                                                                          (Inside.witnesses B hκ hδ ha)) ∧
+                                                                      (∀ (w : Fin 11 → ↥(Inside.V κ)),
+                                                                          Inside.Holds κ (Inside.stageFormula hκ)
+                                                                              (Inside.stageEnv
+                                                                                (Inside.parameters hκ hδ hA S)
+                                                                                ⟨a.toZFSet, ⋯⟩ w) →
+                                                                            ↑(w 8) = Inside.termDomain a δ →
+                                                                              ↑(w 9) =
+                                                                                  Inside.syntaxMap a δ
+                                                                                    Inside.equalityTest →
+                                                                                ↑(w 10) =
+                                                                                    Inside.syntaxMap a δ
+                                                                                      Inside.membershipTest →
+                                                                                  ↑(w 6) = Inside.quotientGraph B a ∧
+                                                                                    ↑(w 0) = Inside.qDomain B a ∧
+                                                                                      ↑(w 1) = Inside.qRelation B a ∧
+                                                                                        ⋯) ∧
+                                                                        (Ordinal.omega0 ≤ a →
+                                                                            ∀ (Z : ↥(Inside.V κ)),
+                                                                              Inside.Holds κ (Inside.stageFormula hκ)
+                                                                                  (Inside.stageEnv
+                                                                                    (Inside.parameters hκ hδ hA Z)
+                                                                                    ⟨a.toZFSet, ⋯⟩
+                                                                                    (Inside.witnesses B hκ hδ ha)) ↔
+                                                                                Z = S) ∧
+                                                                          ∀ (m k : ℕ)
+                                                                            (φ :
+                                                                              Relative.language.BoundedFormula (Fin m)
+                                                                                k)
+                                                                            (v : Fin m → ↥(B.hull a))
+                                                                            (w : Fin k → ↥(B.hull a)),
+                                                                            Inside.Holds κ (Inside.markedFormula hκ)
+                                                                                (Inside.markedInputs hκ hg hA x ⋯ φ v
+                                                                                  w) ↔
+                                                                              φ.Realize v w)
+theorem IU.CardinalFoundation.IUActualIndiscernibleInternalTests.{u} : ∀ {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {κ : Cardinal.{u}},
+  Relative.LevelObservation level →
+    ∀ (hκ : κ.IsInaccessible),
+      (∀ D ⊆ κ.ord.toZFSet, Relative.Good level D κ.ord) →
+        ∀ (x : ↥(Inside.V κ)),
+          ∃ T,
+            ∃ (hT : T ∈ Inside.V κ),
+              T.IsTransitive ∧
+                ↑x ∈ T ∧
+                  (∀ (S : ZFSet.{u}), S.IsTransitive → ↑x ∈ S → T ⊆ S) ∧
+                    ∃ γ,
+                      ∃ (hg : γ < κ.ord),
+                        γ = T.card.ord ∧
+                          ∃ e r D,
+                            ↑(e r) = ↑x ∧
+                              (∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j)) ∧
+                                Inside.Holds κ Inside.wfFormula ![⟨γ.toZFSet, ⋯⟩, ⟨Inside.ordRelation D, ⋯⟩] ∧
+                                  (∀ (y : ↥(Inside.V κ)),
+                                      Inside.Holds κ Inside.rootFormula
+                                          ![⟨γ.toZFSet, ⋯⟩, ⟨Inside.ordRelation D, ⋯⟩, ⟨(↑r.toOrd).toZFSet, ⋯⟩, y] ↔
+                                        y = x) ∧
+                                    ∃ A δ,
+                                      ∃ (hδ : δ < κ.ord) (hA : A ∈ Inside.V κ),
+                                        A = Presentation.ordinalTrack D r ∧
+                                          δ = Mark.tag (γ * γ) γ ∧
+                                            A ⊆ δ.toZFSet ∧
+                                              (∀ (y : ↥(Inside.V κ)) (m : ℕ) (φ : Relative.language.Formula (Fin m))
+                                                  (j : Fin m → γ.ToType),
+                                                  Inside.Holds κ (Inside.markedFormula hκ)
+                                                      (Inside.markedInputs hκ hg hA y hT φ (⇑e ∘ j) default) ↔
+                                                    y = x ∧ φ.Realize j) ∧
+                                                (∀ (Y : ZFSet.{u}) (hy : Y ∈ Inside.V κ) (m k : ℕ)
+                                                    (φ : Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥Y)
+                                                    (w : Fin k → ↥Y),
+                                                    Inside.Holds κ (Inside.markedFormula hκ)
+                                                        (Inside.markedInputs hκ hg hA x hy φ v w) ↔
+                                                      φ.Realize v w) ∧
+                                                  (∃ p, Relative.EarlyPoints level A δ κ.ord p) ∧
+                                                    (Relative.LevelGraph level A (level A κ.ord) →
+                                                      Relative.DefinableOrder A (level A κ.ord) →
+                                                        ∃ F,
+                                                          have this := F.interpret;
+                                                          ∃ E B U,
+                                                            HullConclusions E B U ∧
+                                                              (∀ (a : Ordinal.{u}) (i j : γ.ToType),
+                                                                  (Presentation.pairIndex i j).toZFSet ∈ U.predImage a ↔
+                                                                    ↑(e i) ∈ ↑(e j)) ∧
+                                                                (∀ (a : Ordinal.{u}) (i : γ.ToType),
+                                                                    (Mark.tag (γ * γ) ↑i.toOrd).toZFSet ∈
+                                                                        U.predImage a ↔
+                                                                      i = r) ∧
+                                                                  ∃ S,
+                                                                    ↑S = Inside.testTruth B A ∧
+                                                                      Inside.Holds κ (Inside.allLengthsFormula hκ)
+                                                                          (Inside.parameters hκ hδ hA S) ∧
+                                                                        ∀ (a : Ordinal.{u}) (ha : a < κ.ord),
+                                                                          Inside.hullStages B a ∈ Inside.V κ ∧
+                                                                            Inside.Holds κ (Inside.stageFormula hκ)
+                                                                                (Inside.stageEnv
+                                                                                  (Inside.parameters hκ hδ hA S)
+                                                                                  ⟨a.toZFSet, ⋯⟩
+                                                                                  (Inside.witnesses B hκ hδ ha)) ∧
+                                                                              (∀ (w : Fin 11 → ↥(Inside.V κ)), ⋯ → ⋯) ∧
+                                                                                (Ordinal.omega0 ≤ a → ⋯) ∧
+                                                                                  ∀ (m k : ℕ), ⋯) :=
+⋯
+'IU.CardinalFoundation.Inside.range_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.omega_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.nat_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.power_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.prod_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.funs_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.mem_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.graph_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.graph_isFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.graph_mem_funs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.graph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ord_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ord_domain_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_ordGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordGraph_isFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordGraph_mem_funs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordGraph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.omega_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.fin_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.numeral_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.numeral_mem_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.slot_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.slot_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.env_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.env_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.env_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.num_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.node_eq' depends on axioms: [propext, Quot.sound]
+'IU.CardinalFoundation.Inside.operand_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.syntaxCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.syntaxCode_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.rowsBound_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.row_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.row_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.env_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.row_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.rows_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.trueRows_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.canonical_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.rules_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.validAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.alls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.exs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.valid_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefF.numeral_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.satisfaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.internal_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.natCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.mem_argumentGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.argumentGraph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.termCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.argumentGraph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.syntax_in_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.termCode_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.variableCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.variableCode_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.parameter_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.term_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.termDomain_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.mem_qcode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.qcode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.qRelation_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_qRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.qRelation_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.qDomain_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.qRelation_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.qRelation_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.quotientGraph_isFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_quotientGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.quotientGraph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.collapseGraph_isFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_collapseGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.collapseGraph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.collapseGraph_iff_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.testVariable_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.testVariable_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.testCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.testCode_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.testUniverse_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.testTruth_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.testCode_mem_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.testTruth_numbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.finiteSpace_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.finiteAssignments_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.skolemSymbolCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.skolemSymbols_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.q_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.no_descending_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.links_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.small_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.links_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.testRow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.links_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.test_satisfaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.Transports.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.Transports.subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.Decoded.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_ordRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordRelation_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordRelation_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordRelation_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordRelation_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordIsoGraph_isFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordIsoGraph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.position_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordinal_decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ordinal_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.parameter_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.parameter_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.symbolCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.selectorGraph_isFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.selectorGraph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_selectorGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.selectorGraph_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.hull_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.satisfaction_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.template_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.internal_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.unique_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_hullStages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.hullStages_isFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.hullStages_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_transitionGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.transitionGraph_isFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.transitionGraph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.limit_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.nameGraph_isFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_nameGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.nameGraph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.collapse_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.rooted_satisfaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.rooted_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.ordinalVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.termLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_termLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.shift_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.shift_atHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.pair_mem_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.moves_atHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.prior_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.moves_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.internal_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.internal_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.internal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.internal_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.varValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.gen_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.internal_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.edgeAddresses_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.rootAddresses_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.syntaxMap_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.binary_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.hit_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.equality_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.membership_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.DefP.hitPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.ext_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.Extract.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.class_from_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.extract_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.recover_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_allLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.actual_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.actual_stage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.iso_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.forced_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.realize_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.marked_satisfaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.Inside.marked_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU.CardinalFoundation.IUActualIndiscernibleInternalTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+IUActualIndiscernibleInternalTests.lean: OK
+095cb5a38b2981fe71138cfc5a322f7256aa2557b49cd78a51d5e66e0906cb0d  IUActualIndiscernibleInternalTests.lean
+e1b092ef66d5bb2bc303869d0294025d9eac60d58dd1035ce7a2ec2fa66073e4  out/IUActualIndiscernibleInternalTests.olean
+d2fe55712e060d3abdcc251936967d64532bdb637f904978ffee67baafada5a1  audit.commands

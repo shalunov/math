@@ -1,0 +1,40 @@
+# Theorem-to-print crosswalk
+
+All line references refer to the immutable print in the README. Files in `src/` have the prefix `IU13B` and the suffix `.lean`. Names have the prefix `IU13B.` unless otherwise indicated.
+
+| Printed lines | Source and checked scope |
+| --- | --- |
+| 3393–3407 | `Khezeli` lines 16–128. `kernel_inputs`, `total_inputs`, `total_of_recode`, `counterexample_transfer`. Borel recoding, Dirac tests, measurable graph inversion and the exact local reductions for arbitrary inputs. |
+| 3419–3421 and 3485 | `Base` lines 8–26. `C` is ℕ → Bool. `Term n` is a continuous map to Fin (2^n). `Assignment` uses partial option values, countable domain and mandatory zero values on all eventually constant tapes. `Closure` lines 12–144 give ambient graph union and simultaneous dense decision. `Line.E_countable` proves the fixed input set is countable. |
+| 3419 and 3429 | `Closure` lines 153–320 and 322–508. `First.Ground.closed_in_ground`, `meet_decision`, `no_new_real` and `no_new_tape`. All first names use the public set valuation. Lines 516–812 produce the assignment order with its weakest condition in `assignment_order_preserves`. Lines 819–1051 prove `extend_domain`, `old_iff` and `first_generic`, identifying its graph on exactly the old tapes. |
+| 3421–3423 | `Stem` lines 7–95 and `Poset` lines 8–68. Discreteness and countability of continuous finite maps, binary packing and reading, disjoint clopen neighborhoods, interpolation, countable finite stems, `Second.Ext`, `grow`, `add`, and `sigma_centered`. The extension tests every new term against every commitment of the weaker condition. |
+| 3423–3427 | `Read` lines 19–150. `stable_iff`, `g_of_tendsto`, `g_default`, `g_measurable`, `K_closed`, `K_uniform`, `h_continuous`, `h_eq_g` and `g_continuousOn`. Failure of convergence sets the entire output to the zero tape. |
+| 3427–3429 | `Poset` lines 70–120 and `Generic` lines 8–167. The triple has an actual finite commitment set contained in the assignment domain. `Stock.compatible` uses the longer stem and both unions. `Stock.Meets.unique`, `tail`, `assigned`, `member_iff`, `fixed`, `cover` and `union_graph` give the stream and recovery. `Internal.generic_meets` derives the three dense families from the supplied public generic. |
+| 3429 | `Code`, `Valid` and `Trace` lines 9–36. `R.exists_code`, `R.Codes.unique`, `R.decode_surjective`, `R.realDomain_measurable`, `R.realOrder_measurable`, `real_Reads_measurable` and `R.Codes.reads`. Enumerations can repeat pairs and contain unused slots. Different codes of a condition yield the same test. The unrestricted domain and order live in standard Borel spaces. |
+| 3429 | `Internal` lines 15–258, `Stock` lines 10–146, `OneStep` lines 19–66. Concrete ZF-coded carrier and order, injection and equivalence, four internal Separation formulas, generic projection, projected graph and `Internal.one_step`. The exact remaining ground inputs are listed in the README. |
+| 3434 | `Master` lines 14–128. `generic_through`, `assignment_union`, `reflect_compatibility`, `first_master`. The master proof covers the first forcing. `Internal.triple_generic_through` gives existence of a generic over a countable supplied ground below any of its triples. |
+| 3436 | `Predensity` lines 19–167. `Second.compatible_iff` tests the two possible stem lengths. `Predensity.witness_measurable`, `failure_analytic`, `labels`, `failure_iff` prove that some assignment extending the fixed labels permits a failure exactly when the real family belongs to the analytic failure set. A witnessing condition adds only its finitely many commitment labels. |
+| 3441–3446 | `Names` lines 14–121. `accept_bit`, `generic_borel`, `fixed_reader`, `digitRead_correct` and `stage_reading` test a generic containing a condition and evaluate arbitrary names on that one ground. |
+| 3463 and 3472 | `Free` lines 7–98. `Assignment.forbidden`, `Assignment.free_off_countable`, `Internal.put_mem`, `free_column`, `agreement_dense`. The fresh input cannot belong to E. The assignment can be extended to any old output without moving the stem or commitments. The agreement lemma requires a family whose domain escapes every ground-enumerable condition. |
+| 3476–3480 and 3485–3491 | `Trace` lines 38–62, `Line` lines 16–369, and `Internal.one_step`. Countable union trace on old inputs, binary map, selector, binary fibers, closed-set descent, interval extension, restoration of countably many fixed columns, affine square exhaustion, real-line traces and Borel agreement loci. Both traces use the same stream. |
+
+## Public source checks
+
+The actual imported provider is `IUActualGroundForcing` through `IUActualGround`, with commit, Git blobs, byte lengths and paths for the 13 modules recorded in `public-pins.txt`. All were checked against the tree at `a5d7abbf2e331ec3e3ab366a8baa80f01a8d84fa`. The source includes the membership interpreter, internally coded order, hereditary names, valuation, check names and atomic forcing truth. The new name reader uses `ground_atomic_mem`.
+
+The following files were inspected at `71352c78ab42e428b256e842d20e8d7b39210fb0` under `invariants-and-universality/lean/`. They are outside the imported closure.
+
+| Path | Git blob | Reason the interface is still open |
+| --- | --- | --- |
+| `verified/components/IU13BTwoWadgeFinish.lean` | `9e22e7f73250862f2e90f372df55d0bd6505e786` | `InvariantsUniversality.BT13B.sameStage_twoWadge_measurable` at line 91 consumes both actual winning strategies and both nonreductions. Those four proofs have not been produced. |
+| `verified/components/IU13BBoundedRealBank.lean` | `e996f63db30ad44913eb4354a227404f2dee40a5` | `EastonBV.Bank13B.bounded_real_bank` requires actual chain-condition and regular-open cut data with the correct embeddings. No such iteration is constructed here. |
+| `preserved-codex/16410-scoped/CohenModel.lean` | `cb3a1ef6538eeb0a4e4013d41cacaff9e6c59fd9` | `IU16410.Formula.holds` and `ZFCModel` use arbitrary membership structures. There is no automatic identification with a transitive `ZFSet`. |
+| `preserved-codex/823/src/IU823Interpret.lean` | `375bb49fe58cd01d78ecccfd2f3a780c40ee1cce` | `IU823FO.D.formula` interprets definable tests. An internal interpretation of this forcing, its payoffs and large cardinals still has to be supplied. |
+
+## Remaining proof work
+
+1. Derive the ground interfaces and absolute finite-table presentation described in the README. Prove the dense equivalence with names for the two-step forcing.
+2. For lines 3434–3436, obtain the internal enumeration of each relevant maximal antichain and the common assignment deciding its labels. Translate the analytic failure predicate to absolute codes in the candidate. Prove nonfailure in the candidate and its transfer by well-foundedness of countable trees. Construct the second master below the original condition.
+3. For lines 3438–3469, prove the successor and limit generic criteria, collapse and name compatibility, induction and shortening, and the Σ¹₂ possibility statement with well-founded candidates, satisfaction, real ordinal codes and ranks. The local reader uses no such lifting theorem. [Kellner §4](https://www.dmg.tuwien.ac.at/kellner/publications/MR3305544.pdf), Definition 4.3 and Lemmas 4.7, 4.10 and 4.24 specify these separate steps. Lemma 4.24 applies to iterations of the same nep definition and a ground family of Borel codes.
+4. For lines 3410–3414 and 3472–3482, prove the CH preparation, proper iteration, size and chain condition, bounded support and reflection on common unbounded stages, agreement at uncountably many points, analytic rank bounds and both nonreductions. Establish the cardinal preservation and determinacy needed for the actual games. The [Hamkins–Woodin corollary](https://arxiv.org/abs/math/9808124) and [Martin–Steel](https://doi.org/10.1090/S0894-0347-1989-0955605-X) are mathematical references only. No theorem from a citation is taken as a Lean constant.
+5. Transport the universal statements, the two real consequences and the resulting model back to the actual consistency language. The separate smaller-bound result has not been attempted.
