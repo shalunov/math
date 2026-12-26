@@ -486,3 +486,15 @@ These are complete proof packages at the original printed scope. Their sources a
 | 3.5.4 | [Classifiable bases](preserved-codex/354/src/Classifiable354.lean) | The literal jump is weakly compact iff the classifiable quotient is countable; both original base and power arrows. [Verification notes](preserved-codex/354/README.md) |
 
 See the [pinned dependencies and verification notes](preserved-pro/chapter-3/README.md).
+
+## Checked proof components (not complete numbered results)
+
+These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
+
+| Printed context | Lean source | Checked scope |
+| --- | --- | --- |
+| §A.3.1 | [IUAppendixA31RelativeRedraw](verified/components/IUAppendixA31RelativeRedraw.lean) | Finite redraw in a given straightened local chart; no arbitrary straightening or iteration. |
+| §10.7.7 | [IU1077FiniteKernelCountability](verified/components/IU1077FiniteKernelCountability.lean) | Finite-kernel countability obstruction for countable hosts; no remaining rigidity or transfer. |
+| §8.2.1 | [IUPrintedLocalSelectionBorelGames821](verified/components/IUPrintedLocalSelectionBorelGames821.lean) | Closed compatible-play graph, analytic projection and positive Borel selection without a blanket tape-determinacy premise. |
+| §13.B.1 | [IU13BTwoWadgeFinish](verified/components/IU13BTwoWadgeFinish.lean) | Same-stage Borel conclusion from two supplied winning strategies and the stated nonreduction conditions. |
+| §A.1.1 | [IUGHClosedDominationA11](verified/components/IUGHClosedDominationA11.lean) | Borel eventual-domination sections for closed families and restriction of the profile coloring. |
