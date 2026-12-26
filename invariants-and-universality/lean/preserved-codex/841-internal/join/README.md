@@ -1,0 +1,33 @@
+# Theorem 8.4.1 · The missing mass
+
+Import `IU841MissingMass`. The declaration `IU841_internal_missing_mass.{u}` appears in `join/work/IU841MissingMass.lean`, lines 13–180. The statement unfolds the entire membership interpretation. The complete imported type is in `join/logs/imported-final.log`, lines 69–238.
+
+The manuscript is [InvariantChoice.tex, lines 337–384](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L337-L384), label `cmp:thm:missingmass`. The theorem occupies lines 354–374. The [proof and context](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L557-L625) include the proof at lines 584–622. The Git blob is `2cc034353cd9a50c6549fd7924becdadce71f143`.
+
+## Scope and proof
+
+The graph language supplies a single binary relation interpreted as membership. ZF includes parameter-definable separation and replacement. AD quantifies over internal payoffs, strategies, histories and plays of the natural game. All sequences, quotient fibres, law graphs, integrals, tests and witnesses refer to the same structure. The statement assumes no definability of the quotient. It ranges over all internal events of Y. Representation uses a finite nonnegative Borel law and equal-mass inner and outer Borel witnesses for every inverse image.
+
+* `IU841Native842` proves comparison and compact avoidance after transport of the language, schemes, games, Borel laws and numerical codes. `IU841Fair` transports the fair coin, completes it and matches every dyadic budget. `IU841Choice` obtains the needed internal choices of test codes.
+* `IU841CommonTest` applies the original tape construction to get one fair law L, test T, set D and Borel null exception Z. For every prior η absolutely continuous with respect to κ, the complement restriction has no hit. The same T has optimal score η(D), and the hit sections agree with D modulo η outside the same Z.
+* `IU841JointLaw` constructs the two internal iterated laws. `IU841SquareExchange` compares them via coding the Cantor square and agreement on cylinders. `IU841SublawExchange` transfers the result through completed inverse images. The argument never assumes interchange on the product of Cantor space with Y.
+* `IU841Positive844` converts the coin, quotient, raw test and zero condition to the public §8.4.4 interface and converts back the positive represented part. `IU841Identification` identifies the restriction with the largest represented sublaw, then proves the sharp represented-prior distance bound and attainment.
+* `IU841Attainment` applies compact quota attainment and obtains the discrepancy maximum from the hit event of T. The two orders give η(D) and zero. The bounds cover every internal event and every admissible test. The witness tuple L, T, D, Z precedes the quantifier over η. The original prior follows by reflexivity of absolute continuity.
+
+The earlier conditional `IU841.Data.remaining` asked for more than the applications use. Its `Data.lower` counts levels only up to one. Doubling a probability refutes the unrestricted constant and square requirements, as `constBoundary` and `squareBoundary` prove in the separate audit module `IU841Boundary`. The proof uses `constProb` and `squareExchange` at the actual bounds, deriving the subprobability bound by domination. This leaves the original 12 modules intact and preserves the full quantification over finite represented laws. The terminal import closure excludes the boundary audit.
+
+## Sources and pins
+
+The definitive record is `join/manifest.json`. The earlier `audit/manifest.json` and its receipts describe the original conditional stage only. The earlier kernel logs record absence of the whole declaration at those stages. The terminal receipts are in the final group.
+
+* Stock Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+* The archive contains all 12 original sources under `src`, 109 new proof modules and one audit module under `join/work`, checking sources, order files and original logs. It omits compiled objects and public source copies.
+* For each of the 298 public imports the manifest gives revision, repository path, Git blob, SHA-256 and direct imports. The [§8.4.2 and §8.2.2 dependencies](https://github.com/shalunov/math/tree/28ac933f555c53418085573cb69302ed132ea0ac/invariants-and-universality/lean/preserved-codex) supply 91 and 81 modules. The [§8.4.4 dependency](https://github.com/shalunov/math/tree/dcebfadeed6f365d2c01e790c29d612450e6b3ff/invariants-and-universality/lean/preserved-codex/844-internal) supplies 126 further modules. Its first 91 order entries agree in name, source hash and imports with the §8.4.2 dependency. Only one copy of each module is used.
+* In a clean environment with the pinned Mathlib on the Lean search path, the source order is `original_source`, `public_sources`, `new_source`. Each array is topological. Resolve public entries from `shalunov/math` at each entry's `revision` and `upstream`. Verify the source hashes. Place compiled modules in directories on the search path using the bare module names. `IU841Boundary` is required only for its audit group. The full theorem closure contains 419 project modules. Object hashes identify the original check environment.
+* The shell scripts and manifest generator record the original workspace layout. The latter reads installed sources, local object files and Git tree records. The portable integrity check is `sha256sum -c SHA256SUMS` from the extracted archive root. It does not invoke Lean.
+
+## Receipts
+
+All new modules passed `--trust=0 -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`. See `join/logs/strict.log`, lines 464–467 for the terminal source and object. The 10 named stock-kernel groups check 812 new declarations and compare 283 selected imported theorem types and proof terms. Each group excludes its existing base. The final comparison is in `join/logs/named-final.log` and its checker is `join/checks/NamedFinal.lean`.
+
+The fresh import and axiom query are in `join/checks/InspectFinal.lean`. The terminal axiom line at `join/logs/imported-final.log` line 239 lists only `propext`, `Classical.choice` and `Quot.sound`. The earlier axiom census and later fresh imports cover 510 new theorem names. An exploratory invocation of `leanchecker --help` appeared to start default checking and was stopped. Its targets are unknown and it supplied no evidence. The terminal stock-kernel check used the explicit declaration difference in the named checker.
