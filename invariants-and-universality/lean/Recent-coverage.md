@@ -234,9 +234,12 @@ These sources use the existing pinned Lean toolchain. The manuscript is unchange
 | 4.6.4 | [IUPrintedTFBounding-a53b25864c](verified/halfway/IUPrintedTFBounding-a53b25864c.lean) |
 | 4.6.5 | [IUPrintedFreeCoordinateProductStock-d911244fbc](verified/halfway/IUPrintedFreeCoordinateProductStock-d911244fbc.lean) |
 | 4.6.6 | [IUPrintedCompactProductFusionStock-cc339ba7de](verified/halfway/IUPrintedCompactProductFusionStock-cc339ba7de.lean) |
+| 9.4.4 | [Nonmeager marked head restriction](marked/MarkedFinal.lean#L2763-L2777) | No reduction to EΠ on any nonmeager Borel restriction of the literal marked head relation, with no invariance assumption. [Verification](marked/MarkedRoster-9.4.4-9.4.6-9.4.9-verification.md) |
 | 9.4.5 | [IUMarkedFreezeTheorem945Stock-1e7c87a18c](verified/halfway/IUMarkedFreezeTheorem945Stock-1e7c87a18c.lean) |
+| 9.4.6 | [Pointwise countable product](marked/MarkedRank.lean#L146-L157) | A Borel PCP* relation on a literal restriction of a countable product, with countable raw class projections and no reduction to EΠ. [Verification](marked/MarkedRoster-9.4.4-9.4.6-9.4.9-verification.md) |
 | 9.4.7 | [IUMarkedFreezeTheorem947Stock-c4f8d582cc](verified/halfway/IUMarkedFreezeTheorem947Stock-c4f8d582cc.lean), [IUMarkedFreezeTheorem947SpectrumStock-bc9600c3ee](verified/halfway/IUMarkedFreezeTheorem947SpectrumStock-bc9600c3ee.lean) |
 | 9.4.8 | [IUMarkedFreezeTheorem948Stock-57db3563dd](verified/halfway/IUMarkedFreezeTheorem948Stock-57db3563dd.lean) |
+| 9.4.9 | [Hyperfinite fibers over E₃](marked/MarkedFinal.lean#L2802-L2814) | One Borel graph and equivalence relation refining E₃ base comparison, with exact E₀ degree on each nonempty whole-class fiber and no reduction to E₃ × E₀. [Verification](marked/MarkedRoster-9.4.4-9.4.6-9.4.9-verification.md) |
 | 9.4.10 | [BookLookup](marked/BookLookup.lean) | A single jointly Borel anchored classifier on the entire pullback incidence, from separate smoothness on each full fiber. |
 | 9.4.11 | [UniversalSmoothFiberEnvelope-3e40bc87c0](verified/halfway/UniversalSmoothFiberEnvelope-3e40bc87c0.lean) |
 | 9.4.12 | [SameGraphEnvelope-39ef71e810](verified/halfway/SameGraphEnvelope-39ef71e810.lean) |
