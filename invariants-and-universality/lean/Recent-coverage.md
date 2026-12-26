@@ -33,6 +33,8 @@ The source proofs below use the same Lean 4.35.0 and Mathlib locks. Paths in thi
 | 11.2.4 | Same-rank packing | [Packing endpoint](measure/PackingFromSameRanks.lean) |
 | 14.4.3 | Atomless product forward randomizer, values and attainment | [Product sources](transport-endpoints/one-target/ProductMonge.lean) |
 | 17.1.1 | Exact singular valencies at aleph-omega | [Main singular-valency theorem](sparse/MainSingularValencyExact.lean) |
+| 17.2.1 | [Root calculation](sparse/PairedRootSolution.lean#L9-L20) | The exact rooted product cofinality and both unrooted losses for connected radius-two guests, with every positive uniform subdivision and lower bounds against arbitrary hosts of the original size bound. [Verification](sparse/PairedRoot-17.2.1-17.2.2-verification.md) |
+| 17.2.2 | [Valency diagonal](sparse/Solution.lean#L10-L19) | Cofinal failure gives the strict product bound. At every singular cardinal, one valency-preserving host forces eventual ordinary single-host universality. The proof also gives the root-loss bound for each covering budget. [Verification](sparse/PairedRoot-17.2.1-17.2.2-verification.md) |
 | 17.2.3 | Bipartite product lower bound | [Bipartite product](sparse/BipartiteProductExact.lean) |
 | 17.3.1 | Global valency bounds and exact cases at singular cardinals | [Global singular valency](sparse/SingularValencyGlobalExact.lean) |
 | 17.3.4 | Local degree capping | [Local capping](sparse/LocalDegreeCappingExact.lean) |
