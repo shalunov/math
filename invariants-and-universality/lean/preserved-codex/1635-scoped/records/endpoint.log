@@ -1,0 +1,95 @@
+structure IU1635.Original.{u} (θ ν : Cardinal.{u}) : Type (u + 1)
+number of parameters: 2
+fields:
+  IU1635.Original.f : DeltaCount.Stage θ → IU1635.Gates.Bank θ ν
+  IU1635.Original.m : IU1635.Gates.Stations θ ν
+  IU1635.Original.lists : IU1635.Gates.Lists self.f
+  IU1635.Original.capture : MixedSupport.Gate.Captures (self.m.script self.f).real
+constructor:
+  IU1635.Original.mk.{u} {θ ν : Cardinal.{u}} (f : DeltaCount.Stage θ → IU1635.Gates.Bank θ ν)
+    (m : IU1635.Gates.Stations θ ν) (lists : IU1635.Gates.Lists f)
+    (capture : MixedSupport.Gate.Captures (m.script f).real) : IU1635.Original θ ν
+def IU1635.original.{u} : {θ ν : Cardinal.{u}} → IU1635.Hyp (Order.succ ν) θ ν → IU1635.Original θ ν :=
+fun {θ ν} h =>
+  let f := ⋯.choose;
+  have hm := ⋯;
+  { f := f, m := hm.choose, lists := ⋯, capture := ⋯ }
+def IU1635.Original.PairStep.{u} : {θ ν : Cardinal.{u}} → IU1635.Original θ ν → Prop :=
+fun {θ ν} o => o.signed.Amalgamation
+def IU1635.Gates.Script.Amalgamation.{u} : {θ ν : Cardinal.{u}} → {g : IU1635.Gates θ ν} → g.Script → Prop :=
+fun {θ ν} {g} s =>
+  ∀ (a b : g.Full),
+    s.Prepared a →
+      s.Prepared b →
+        IU1635.Gates.Script.Clean (↑a).2 (↑b).2 →
+          ∀ p ≤ (↑a).1, p ≤ (↑b).1 → ∃ q ≤ p, ∃ w ≤ (↑a).2, w ≤ (↑b).2 ∧ g.Legal q w
+def IU1635.CleanPairLemma.{u} : Prop :=
+∀ (Λ θ ν : Cardinal.{u}) (h : IU1635.Hyp Λ θ ν), (IU1635.chosen h).PairStep
+theorem IU1635.locked_block_of_pair_step.{u} : ∀ {Λ θ ν : Cardinal.{u}} (h : IU1635.Hyp Λ θ ν),
+  (IU1635.chosen h).PairStep → IU1635.LockedBlock Λ θ ν :=
+fun {Λ θ ν} h hp => IU1635.Original.locked (IU1635.chosen h) h hp
+theorem IU1635.uni_locked_block.{u} : IU1635.CleanPairLemma →
+  ∀ (Λ θ ν : Cardinal.{u}), IU1635.Hyp Λ θ ν → IU1635.LockedBlock Λ θ ν :=
+fun pairStep Λ θ ν h => IU1635.locked_block_of_pair_step h (pairStep Λ θ ν h)
+IU1635.Gates.Script.real.{u} {θ ν : Cardinal.{u}} {g : IU1635.Gates θ ν} (s : g.Script) :
+  MixedSupport.Gate.Realization g
+'IU1635.Gates.Script.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Gates.Script.captured.{u} {θ ν : Cardinal.{u}} (h : IU1635.Hyp (Order.succ ν) θ ν)
+  (f : DeltaCount.Stage θ → IU1635.Gates.Bank θ ν) : ∃ m, MixedSupport.Gate.Captures (m.script f).real
+'IU1635.Gates.Script.captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Gates.Script.early_cc.{u} {θ ν : Cardinal.{u}} {g : IU1635.Gates θ ν} (s : g.Script)
+  (h : IU1635.Hyp (Order.succ ν) θ ν) (ha : s.Amalgamation) (k : DeltaCount.Stage θ) (hd : s.CompleteAt (Set.Iio k)) :
+  IU1635.Gates.Script.EarlyCC g k
+'IU1635.Gates.Script.early_cc' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Gates.Script.prior_pair.{u} {θ ν : Cardinal.{u}} {g : IU1635.Gates θ ν} (s : g.Script)
+  {A : Set (DeltaCount.Stage θ)} (h : IU1635.Hyp (Order.succ ν) θ ν) (cap : MixedSupport.Gate.Captures s.real)
+  (hA : IsLowerSet A) (t : DeltaCount.Stage θ) (ht : t ∈ A) (cc : IU1635.Gates.Script.EarlyCC g t)
+  (x y : DeltaCount.Stage (Order.succ ν)) (p : g.OrderAt A) :
+  ∃ q ≤ p,
+    MixedSupport.Gate.Ready s.real t x y (↑q).1 (↑q).2 ∧
+      ∀ (j : DeltaCount.Stage θ),
+        t ≤ j →
+          ∀ (a : ShelahActual.ExactAtom (DeltaCount.Stage (Order.succ ν))),
+            (j, a) ∈ (↑q).2.entries ↔ (j, a) ∈ (↑p).2.entries
+'IU1635.Gates.Script.prior_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Gates.Script.complete_uncountable.{u} {θ ν : Cardinal.{u}} {g : IU1635.Gates θ ν} (s : g.Script)
+  {A : Set (DeltaCount.Stage θ)} (h : IU1635.Hyp (Order.succ ν) θ ν) (cap : MixedSupport.Gate.Captures s.real)
+  (hA : IsLowerSet A) (hc : ∀ t ∈ A, IU1635.Gates.Script.EarlyCC g t) (ho : Cardinal.aleph0 < ν) : s.CompleteAt A
+'IU1635.Gates.Script.complete_uncountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Gates.Script.complete_segment.{u} {θ ν : Cardinal.{u}} {g : IU1635.Gates θ ν} (s : g.Script)
+  {A : Set (DeltaCount.Stage θ)} (h : IU1635.Hyp (Order.succ ν) θ ν) (cap : MixedSupport.Gate.Captures s.real)
+  (ha : s.Amalgamation) (hA : IsLowerSet A) (ih : ∀ i ∈ A, s.CompleteAt (Set.Iio i)) : s.CompleteAt A
+'IU1635.Gates.Script.complete_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Gates.Script.density.{u} {θ ν : Cardinal.{u}} {g : IU1635.Gates θ ν} (s : g.Script)
+  (h : IU1635.Hyp (Order.succ ν) θ ν) (cap : MixedSupport.Gate.Captures s.real) (ha : s.Amalgamation) : s.DenseTwo
+'IU1635.Gates.Script.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Original.original_captures.{u} {θ ν : Cardinal.{u}} (o : IU1635.Original θ ν) :
+  MixedSupport.Gate.Captures o.signed.real
+'IU1635.Original.original_captures' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Original.dense_two.{u} {θ ν : Cardinal.{u}} (o : IU1635.Original θ ν) (h : IU1635.Hyp (Order.succ ν) θ ν)
+  (hp : o.PairStep) : o.signed.DenseTwo
+'IU1635.Original.dense_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Original.comparable.{u} {θ ν : Cardinal.{u}} (o : IU1635.Original θ ν) (h : IU1635.Hyp (Order.succ ν) θ ν)
+  (hp : o.PairStep) : o.order.CC
+'IU1635.Original.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Original.positive.{u} {θ ν : Cardinal.{u}} (o : IU1635.Original θ ν) (h : IU1635.Hyp (Order.succ ν) θ ν)
+  (hp : o.PairStep) :
+  o.order.Signed ∧
+    o.order.Size ∧
+      o.order.Closed ∧
+        o.order.CC ∧
+          IU1635.Universal o.order.Full (Order.succ ν) o.order.host ∧
+            IU1635.Powers o.order.Full (Order.succ ν) θ ν ∧
+              IU1635.Guesses o.order.Full (Order.succ ν) ν (IU1635.ladderSet (Order.succ ν) ν)
+'IU1635.Original.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.Original.locked.{u} {Λ θ ν : Cardinal.{u}} (o : IU1635.Original θ ν) (h : IU1635.Hyp Λ θ ν) (hp : o.PairStep) :
+  IU1635.LockedBlock Λ θ ν
+'IU1635.Original.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.chosen.{u} {Λ θ ν : Cardinal.{u}} (h : IU1635.Hyp Λ θ ν) : IU1635.Original θ ν
+'IU1635.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.locked_block_of_pair_step.{u} {Λ θ ν : Cardinal.{u}} (h : IU1635.Hyp Λ θ ν) (hp : (IU1635.chosen h).PairStep) :
+  IU1635.LockedBlock Λ θ ν
+'IU1635.locked_block_of_pair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1635.uni_locked_block.{u} (pairStep : IU1635.CleanPairLemma) (Λ θ ν : Cardinal.{u}) :
+  IU1635.Hyp Λ θ ν → IU1635.LockedBlock Λ θ ν
+'IU1635.uni_locked_block' depends on axioms: [propext, Classical.choice, Quot.sound]
