@@ -561,6 +561,7 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | 6.3.3 | [Rectangles](preserved-codex/633/src/IU633Rectangles.lean), [full interval arm](preserved-codex/633/check/Crosswalk.lean) | Internal arbitrary-model AD proof of countably many full rectangles, a single rectangle at uncountable cofinality, and a common full section in every occupied bounded interval |
 | 8.11.2 | [IU8112ContentOfDegree](preserved-codex/8112/src/IU8112ContentOfDegree.lean), [verification](preserved-codex/8112/README.md) | Exact content dichotomy for every degree at every oracle above the zero jump; in the positive case ordinary random representatives exist and all of them are relative Schnorr random |
 | 8.4.4 | [IU844PosPart](preserved-codex/844-internal/src/IU844PosPart.lean), [verification](preserved-codex/844-internal/README.md) | In arbitrary internal ZF+AD models with the fixed fair Cantor law, a countable-class quotient law vanishing on raw-zero sets has a nonzero dominated part with an internal Borel probability representative |
+| 13.1.2 | [IUAnalyticJumps](transport/IUAnalyticJumps.lean#L104-L130), [verification](preserved-codex/1312/README.md) | A fixed answer for each analytic quota system on a single copy exists exactly when every joint Borel homomorphism has a full-degree fiber; the ordinal jump criterion uses the sharp bad-cut threshold and the printed nonreduction orientation |
 
 ## Checked proof components (not complete numbered results)
 
