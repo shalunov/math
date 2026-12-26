@@ -251,6 +251,7 @@ These sources use the existing pinned Lean toolchain. The manuscript is unchange
 | 9.4.13 | [BookLookup](marked/BookLookup.lean), [BookEThree](marked/BookEThree.lean) | The countable-factor anchored lookup, its hyperfinite specialization, and the concrete E₃ case. |
 | 9.4.14 | [AllFriedmanStanleyRanks-bcc4b2d7e3](verified/halfway/AllFriedmanStanleyRanks-bcc4b2d7e3.lean) |
 | 9.4.15 | [EPiSmooth](marked/EPiSmooth.lean) | The anchored lookup theorem for EΠ. |
+| 10.2.1 | [IUPrinted1021OriginalValueOfInvariantConcentration](preserved-codex/1021-native/src/IUPrinted1021OriginalValueOfInvariantConcentration.lean#L60-L104), [verification](preserved-codex/1021-native/README.md) | The exact attained invariant-concentration value with one fixed marginal, every finite rational-price test, the full-success equivalence, and the full-band fibre formula |
 | 10.3.1 | [PrintedIndependentObservations-ea2489dbed](verified/halfway/PrintedIndependentObservations-ea2489dbed.lean) |
 | 10.3.2 | [PrintedBothMarginalGraphDistance-328d65cd3d](verified/halfway/PrintedBothMarginalGraphDistance-328d65cd3d.lean) |
 | 10.3.3 | [PrintedEveryFiniteBudget-49e90deec5](verified/halfway/PrintedEveryFiniteBudget-49e90deec5.lean) |

@@ -1,0 +1,738 @@
+--- original/src/IU1021ActualSignedBandNormalization.lean
++++ checked/src/IU1021ActualSignedBandNormalization.lean
+@@ -56,7 +56,7 @@
+     exact (Set.mem_iInter.mp hx n) hxn
+   have hDominated (n : ℕ) : κ.restrict (A n) ≤ (n : ℝ≥0) • ν := by
+     change (ν.withDensity a).restrict (A n) ≤ (n : ℝ≥0) • ν
+-    rw [← withDensity_indicator (hA n), ← Measure.coe_nnreal_smul,
++    rw [restrict_withDensity (hA n), ← withDensity_indicator (hA n), ← Measure.coe_nnreal_smul,
+       ← withDensity_const]
+     apply withDensity_mono
+     exact ae_of_all _ fun x => by
+@@ -69,7 +69,7 @@
+   have hs (n : ℕ) : s n ∈ H := by
+     apply hi (s n) (((n : ℝ≥0) • ν).toSignedMeasure)
+     · exact Measure.zero_le_toSignedMeasure _
+-    · exact Measure.toSignedMeasure_le_toSignedMeasure_iff.mpr (hDominated n)
++    · exact (Measure.toSignedMeasure_le_toSignedMeasure_iff _ _).mpr (hDominated n)
+     · rw [Measure.toSignedMeasure_smul, NNReal.smul_def]
+       exact H.smul_mem ((n : ℝ≥0) : ℝ) hν
+   have hDiff (n : ℕ) :
+@@ -78,7 +78,8 @@
+         s n + (κ.restrict (A n)ᶜ).toSignedMeasure = κ.toSignedMeasure := by
+       change (κ.restrict (A n)).toSignedMeasure +
+           (κ.restrict (A n)ᶜ).toSignedMeasure = κ.toSignedMeasure
+-      rw [← Measure.toSignedMeasure_add, Measure.restrict_add_restrict_compl (hA n)]
++      rw [← Measure.toSignedMeasure_add]
++      exact Measure.toSignedMeasure_congr (Measure.restrict_add_restrict_compl (hA n))
+     calc
+       κ.toSignedMeasure - s n =
+           (s n + (κ.restrict (A n)ᶜ).toSignedMeasure) - s n := by rw [hSum]
+@@ -91,10 +92,12 @@
+     have h := tendsto_measure_iInter_atTop (μ := κ)
+       (s := fun n => (A n)ᶜ) (fun n => (hA n).compl.nullMeasurableSet)
+       hAnti ⟨0, measure_ne_top κ _⟩
+-    simpa only [Function.comp_apply, hInter, measure_empty] using h
++    change Tendsto (fun n => κ (A n)ᶜ) atTop (𝓝 (κ (⋂ n, (A n)ᶜ))) at h
++    rwa [hInter, measure_empty] at h
+   refine hc s κ.toSignedMeasure hs ?_
+   have h := (ENNReal.continuousAt_toReal (x := 0) (by simp)).tendsto.comp hTail
+-  simpa only [Function.comp_apply, ENNReal.toReal_zero, hTV] using h
++  change Tendsto (fun n => (κ (A n)ᶜ).toReal) atTop (𝓝 (ENNReal.toReal 0)) at h
++  simpa only [ENNReal.toReal_zero, hTV] using h
+ 
+ /-- Both constructed positive pieces lie in the same signed band. The
+ output measure is finite because its exact first marginal is finite. -/
+@@ -126,7 +129,7 @@
+       ((finitePositiveDensityReciprocal_measurable d hd).comp hp)
+       (fun x => finitePositiveDensityReciprocal_ne_top d (p x))
+   · apply hi _ ρ.toSignedMeasure (Measure.zero_le_toSignedMeasure _) _ hρH
+-    exact Measure.toSignedMeasure_le_toSignedMeasure_iff.mpr Measure.restrict_le_self
++    exact (Measure.toSignedMeasure_le_toSignedMeasure_iff _ _).mpr Measure.restrict_le_self
+ 
+ end
+ 
+--- original/src/IU1021OriginalSignedBandActualRNCellAvailability.lean
++++ checked/src/IU1021OriginalSignedBandActualRNCellAvailability.lean
+@@ -97,7 +97,7 @@
+       exact Measure.map_mono Measure.restrict_le_self hp
+     have hMem : (π.restrict C).toSignedMeasure ∈ H :=
+       hi _ _ (Measure.zero_le_toSignedMeasure _)
+-        (Measure.toSignedMeasure_le_toSignedMeasure_iff.mpr Measure.restrict_le_self) hπH
++        ((Measure.toSignedMeasure_le_toSignedMeasure_iff _ _).mpr Measure.restrict_le_self) hπH
+     exact hWitnesses (π.restrict C) (Measure.absolutelyContinuous_of_le hLe) hMem
+       (ae_restrict_mem hC)
+ 
+--- original/src/IU1021OriginalSignedBandToPublicQuotientSchedule.lean
++++ checked/src/IU1021OriginalSignedBandToPublicQuotientSchedule.lean
+@@ -1,11 +1,12 @@
+ module
+ 
+ public import PrintedSeparateAccuracies
++import all PrintedSimultaneousImprovement
+ public import IU1021ActualSignedBandNormalization
+ public import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure
+ 
+ @[expose] public section
+-open Filter MeasureTheory Set Topology
++open Filter MeasureTheory Set Topology TopologicalSpace
+ open scoped ENNReal NNReal MeasureTheory Topology
+ 
+ namespace InvariantsUniversality.InvariantChoice.Concentration1021
+@@ -38,7 +39,7 @@
+     let qfin : IsFiniteMeasure q := isFiniteMeasure_of_le p hqp
+     let _ : IsFiniteMeasure q := qfin
+     exact ⟨qfin, hi _ _ (Measure.zero_le_toSignedMeasure q)
+-      (Measure.toSignedMeasure_le_toSignedMeasure_iff.mpr hqp) pB⟩
++      ((Measure.toSignedMeasure_le_toSignedMeasure_iff _ _).mpr hqp) pB⟩
+   add_mem := by
+     intro p hp q hq hpf hqf
+     obtain ⟨_,hpB⟩ := hp
+@@ -67,8 +68,10 @@
+       obtain ⟨_,hB⟩ := hP n
+       exact hB
+     · have h := (ENNReal.tendsto_toReal (a := 0) (by simp)).comp hLim
++      change Tendsto (fun n => (finiteMeasureVariationGap q (p n) hq (hp n)).toReal)
++        atTop (𝓝 (ENNReal.toReal 0)) at h
+       simpa only [finiteMeasureVariationGap, SignedMeasure.totalVariation_eq_variation,
+-        VectorMeasure.etvDist, Function.comp_apply, ENNReal.toReal_zero] using h
++        VectorMeasure.etvDist, ENNReal.toReal_zero] using h
+ 
+ variable {A Z Y : Type*} [MeasurableSpace A] [StandardBorelSpace A]
+   [MetricSpace Z] [CompactSpace Z] [MeasurableSpace Z] [BorelSpace Z]
+@@ -106,10 +109,10 @@
+   exact printed_separate_accuracies_first_band E mE P mP hP K hK hNest hEx
+     B μ ρ hρB hρμ hBCompact
+ 
++omit [StandardBorelSpace A] [MetricSpace Z] [CompactSpace Z] [BorelSpace Z]
++  [MetricSpace Y] [CompactSpace Y] [BorelSpace Y] in
+ /-- On the printed nonempty parameter space, the public score's cap
+ does not alter the literal infimum on the same family. -/
+-omit [StandardBorelSpace A] [MetricSpace Z] [CompactSpace Z] [BorelSpace Z]
+-  [MetricSpace Y] [CompactSpace Y] [BorelSpace Y] in
+ theorem originalSignedBandUniformScore_eq_iInf_1021
+     [Nonempty A] (E : Setoid A) (P : Set (A × (Z × Y)))
+     (H : Submodule ℝ (SignedMeasure (Z × Y))) (μ : Measure Z) [IsProbabilityMeasure μ]
+@@ -123,7 +126,7 @@
+   calc
+     (⨅ a', c.law a' (JointSection P a')) ≤ c.law a (JointSection P a) := iInf_le _ a
+     _ ≤ c.law a univ := measure_mono (subset_univ _)
+-    _ = (c.law a).fst univ := (Measure.fst_univ _).symm
++    _ = (c.law a).fst univ := Measure.fst_univ.symm
+     _ = 1 := by rw [hμa, measure_univ]
+ 
+ end
+--- original/src/IU1021ActualCompactProbabilityNarrowBorelKernelEquivalence.lean
++++ checked/src/IU1021ActualCompactProbabilityNarrowBorelKernelEquivalence.lean
+@@ -4,7 +4,7 @@
+ 
+ @[expose] public section
+ open Function MeasureTheory Set Topology TopologicalSpace
+-open scoped ENNReal NNReal MeasureTheory Topology
++open scoped ENNReal NNReal MeasureTheory Topology BoundedContinuousFunction
+ 
+ namespace InvariantsUniversality.InvariantChoice.Concentration1021
+ 
+@@ -36,47 +36,41 @@
+       exact continuous_subtype_val.measurable
+     exact (measurable_probability_eval hC).comp (hVal.comp hf)
+   · intro h
+-    let t : TopologicalSpace F := inferInstance
+     let eval (q : F) (g : W →ᵇ ℝ≥0) : ℝ≥0∞ := ∫⁻ x, g x ∂(q.val : Measure W)
+-    let tEval : TopologicalSpace F :=
+-      TopologicalSpace.induced eval (inferInstance : TopologicalSpace ((W →ᵇ ℝ≥0) → ℝ≥0∞))
+-    have hTEq : t = tEval := by
++    have hTEq : (inferInstance : TopologicalSpace F) =
++        TopologicalSpace.induced eval inferInstance := by
+       apply le_antisymm
+-      · have he : @Continuous F ((W →ᵇ ℝ≥0) → ℝ≥0∞) t _ eval :=
+-          continuous_pi fun g =>
+-            (ProbabilityMeasure.continuous_lintegral_boundedContinuousFunction g).comp
+-              continuous_subtype_val
+-        exact he.le_induced
+-      · have he : @Continuous F ((W →ᵇ ℝ≥0) → ℝ≥0∞) tEval _ eval :=
+-          continuous_induced_dom
+-        have hv : @Continuous F (ProbabilityMeasure W) tEval _ Subtype.val := by
+-          let _ : TopologicalSpace F := tEval
++      · exact (continuous_pi fun g =>
++          (ProbabilityMeasure.continuous_lintegral_boundedContinuousFunction g).comp
++            continuous_subtype_val).le_induced
++      · have hv : @Continuous F (ProbabilityMeasure W)
++            (TopologicalSpace.induced eval inferInstance) _ Subtype.val := by
++          let : TopologicalSpace F := TopologicalSpace.induced eval inferInstance
++          have he : Continuous eval := continuous_induced_dom
+           apply ProbabilityMeasure.continuous_iff_forall_continuous_lintegral.mpr
+           intro g
+           exact (continuous_apply g).comp he
+-        have hi : @Continuous F F tEval t id := by
+-          change @Continuous F F tEval
+-            (TopologicalSpace.induced (Subtype.val : F → ProbabilityMeasure W) inferInstance) id
+-          apply continuous_induced_rng.mpr
+-          exact hv
+-        simpa only [induced_id] using hi.le_induced
++        change _ ≤ TopologicalSpace.induced (Subtype.val : F → ProbabilityMeasure W) inferInstance
++        exact hv.le_induced
+     let cyl : Set (Set ((W →ᵇ ℝ≥0) → ℝ≥0∞)) :=
+       {U | ∃ (s : (W →ᵇ ℝ≥0) → Set ℝ≥0∞) (i : Finset (W →ᵇ ℝ≥0)),
+         (∀ g ∈ i, IsOpen (s g)) ∧ U = Set.pi ↑i s}
+-    have hTop : t = TopologicalSpace.generateFrom (Set.preimage eval '' cyl) := by
++    have hTop : (inferInstance : TopologicalSpace F) =
++        TopologicalSpace.generateFrom (Set.preimage eval '' cyl) := by
+       rw [hTEq]
+       change TopologicalSpace.induced eval
+           (inferInstance : TopologicalSpace ((W →ᵇ ℝ≥0) → ℝ≥0∞)) = _
+       rw [pi_eq_generateFrom, induced_generateFrom_eq]
+-    let _ : CompactSpace F := isCompact_iff_compactSpace.1 hF
+-    let _ : PseudoMetricSpace F := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F
+-    let _ : SecondCountableTopology F := EMetric.secondCountable_of_sigmaCompact
++    let : CompactSpace F := isCompact_iff_compactSpace.1 hF
++    let : PseudoMetricSpace F := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F
++    let : SecondCountableTopology F := EMetric.secondCountable_of_sigmaCompact F
+     have hB : borel F = MeasurableSpace.generateFrom (Set.preimage eval '' cyl) :=
+       borel_eq_generateFrom_of_subbasis hTop
+     have hLaw : Measurable (fun a => ((f a).val : Measure W)) :=
+       Measure.measurable_of_measurable_coe _ h
+     have hEval : Measurable (eval ∘ f) := measurable_pi_iff.mpr fun g =>
+       (Measure.measurable_lintegral (measurable_coe_nnreal_ennreal.comp g.continuous.measurable)).comp hLaw
++    change @Measurable A F _ (borel F) f
+     rw [hB]
+     apply measurable_iff_le_map.mpr
+     apply MeasurableSpace.generateFrom_le
+@@ -116,7 +110,10 @@
+   law := ⟨fun a => ((f a).val : Measure W), Measure.measurable_of_measurable_coe _
+     ((compactProbabilityBody_narrowBorel_iff_events_1021 _ hQ f).1 hf)⟩
+   valid a := (f a).property
+-  invariant hab := congrArg (fun q => (q.val : Measure W)) (hInv hab)
++  invariant := by
++    intro a b hab
++    exact congrArg (fun q : {q : ProbabilityMeasure W | (q : Measure W) ∈ Q} =>
++      (q.val : Measure W)) (hInv hab)
+ 
+ end
+ 
+--- original/src/IU1021OriginalSameFixedMarginalFinitePanelRationalPrice.lean
++++ checked/src/IU1021OriginalSameFixedMarginalFinitePanelRationalPrice.lean
+@@ -4,7 +4,7 @@
+ public import QuotaFeas
+ 
+ @[expose] public section
+-open MeasureTheory Set Topology
++open MeasureTheory Set Topology TopologicalSpace
+ open scoped BigOperators ENNReal NNReal MeasureTheory Topology
+ 
+ namespace InvariantsUniversality.InvariantChoice.Concentration1021
+@@ -45,7 +45,7 @@
+       Measure.map_smul b' measurable_fst.aemeasurable]
+     change a' • p.fst + b' • q.fst = μ
+     rw [hpf, hqf, ← add_smul, hsum, one_smul]
+-  have hwMass : w univ = 1 := by rw [← Measure.fst_univ w, hwf, measure_univ]
++  have hwMass : w univ = 1 := by rw [← Measure.fst_univ, hwf, measure_univ]
+   let hProb : IsProbabilityMeasure w := ⟨hwMass⟩
+   let _ : IsProbabilityMeasure w := hProb
+   have hwH : w.toSignedMeasure ∈ H := by
+@@ -53,10 +53,12 @@
+     rw [Measure.toSignedMeasure_add, Measure.toSignedMeasure_smul, Measure.toSignedMeasure_smul,
+       NNReal.smul_def, NNReal.smul_def]
+     exact H.add_mem (H.smul_mem a hpH) (H.smul_mem b hqH)
+-  refine ⟨⟨⟨w,hProb⟩,hwf,⟨inferInstance,hwH⟩⟩, ?_⟩
++  have hwFin : IsFiniteMeasure w := inferInstance
++  refine ⟨⟨⟨w,hProb⟩,hwf,⟨hwFin,hwH⟩⟩, ?_⟩
+   intro C
+   change (a' • p + b' • q).real C = a * p.real C + b * q.real C
+   rw [measureReal_add_apply, measureReal_nnreal_smul_apply, measureReal_nnreal_smul_apply]
++  rfl
+ 
+ /-- Original finite quota test over the exact compact fixed-law body.
+ The rational vector is a literal Fin n → ℚ in the probability simplex,
+@@ -90,7 +92,7 @@
+         ∃ q : F, ∀ i, α.toReal ≤ g i q := by
+     constructor
+     · rintro ⟨q,hq,hHit⟩
+-      have hp : IsProbabilityMeasure q := ⟨by rw [← Measure.fst_univ q, hq.1, measure_univ]⟩
++      have hp : IsProbabilityMeasure q := ⟨by rw [← Measure.fst_univ, hq.1, measure_univ]⟩
+       refine ⟨⟨⟨q,hp⟩,hq⟩,fun i => ENNReal.toReal_mono ?_ (hHit i)⟩
+       let _ : IsProbabilityMeasure q := hp
+       exact measure_ne_top q _
+--- original/src/IU1021CountableOriginalCarrierFamilyEssentialUnion.lean
++++ checked/src/IU1021CountableOriginalCarrierFamilyEssentialUnion.lean
+@@ -60,7 +60,10 @@
+         (show μ (U v) + μ ((U v ∪ D i) \ U v) ≤ μ (U v) + 0 by
+           rw [hSplit,add_zero]
+           exact hLe)
+-    exact measure_mono_null (fun _ hz => ⟨Or.inr hz.1,hz.2⟩) (nonpos_iff_eq_zero.mp hCancel)
++    have hSub : D i \ U v ⊆ (U v ∪ D i) \ U v := by
++      intro z hz
++      exact ⟨Or.inr hz.1, hz.2⟩
++    exact measure_mono_null hSub (nonpos_iff_eq_zero.mp hCancel)
+   · intro A hA
+     rw [iUnion_sdiff]
+     exact measure_iUnion_null_iff.mpr (fun n => hA (v n))
+--- original/src/IU1021OriginalFixedMarginalCellEssentialCarrierAttainment.lean
++++ checked/src/IU1021OriginalFixedMarginalCellEssentialCarrierAttainment.lean
+@@ -32,7 +32,7 @@
+     apply positiveMixture_fst k () μ
+     intro n
+     simpa only [k,Kernel.const_apply] using (hq n).1
+-  let _ : IsProbabilityMeasure T := ⟨by rw [← Measure.fst_univ T,hTfst,measure_univ]⟩
++  let _ : IsProbabilityMeasure T := ⟨by rw [← Measure.fst_univ,hTfst,measure_univ]⟩
+   let m (n : ℕ) := positiveMixWeight n • q n
+   have hTsum : T = Measure.sum m := by
+     simpa only [T,m,k,Kernel.const_apply] using positiveMixture_at k ()
+@@ -46,7 +46,7 @@
+     have hmFin : IsFiniteMeasure (m n) :=
+       isFiniteMeasure_of_le (Measure.sum m) (Measure.le_sum m n)
+     exact B.mem_of_ac (q n) (hq n).2 hn (m n) hmFin
+-      (Measure.AbsolutelyContinuous.rfl.smul _)
++      Measure.smul_absolutelyContinuous
+   refine ⟨T,⟨hTfst,hTmem⟩,fun n => ?_⟩
+   simpa only [T,k,Kernel.const_apply] using positiveMixture_absolutelyContinuous k () n
+ 
+@@ -76,7 +76,10 @@
+     obtain ⟨hQ,_⟩ := q.property.2
+     let _ : IsFiniteMeasure q.val := hQ
+     let _ : IsFiniteMeasure (baseCell q) := Measure.isFiniteMeasure_map (q.val.restrict C) Prod.fst
+-    simpa only [ae_iff,not_imp] using
++    have hSet : {z | 0 < (baseCell q).rnDeriv μ z ∧ z ∉ A} = D q \ A := by
++      ext z
++      simp [D]
++    simpa only [ae_iff,not_imp,hSet] using
+       (rnPositiveCarrier_ae_subsets_iff_null_map_1021 (baseCell q) μ (hAC q) A).symm
+   obtain ⟨v,hV,_⟩ := countable_originalCarrierFamily_essentialUnion_1021 μ D hD
+   obtain ⟨T,hT,hMajor⟩ := originalSignedFixedMarginal_exists_dominatingMixture_1021
+--- original/src/IU1021OriginalPositiveCellNormalizedRestrictionOnActualBaseCut.lean
++++ checked/src/IU1021OriginalPositiveCellNormalizedRestrictionOnActualBaseCut.lean
+@@ -43,7 +43,7 @@
+       (fun x => finitePositiveDensityReciprocal_ne_top d (p x))
+   have hθH : θ.toSignedMeasure ∈ H :=
+     hi _ _ (Measure.zero_le_toSignedMeasure θ)
+-      (Measure.toSignedMeasure_le_toSignedMeasure_iff.mpr Measure.restrict_le_self) hτH
++      ((Measure.toSignedMeasure_le_toSignedMeasure_iff _ _).mpr Measure.restrict_le_self) hτH
+   have hBD : B ∩ D =ᵐ[μ] B := by
+     filter_upwards [hBIn, Measure.rnDeriv_ne_top (ν.map p) μ] with z hz hzFin
+     change (z ∈ B ∧ (d z ≠ 0 ∧ d z ≠ ∞)) = (z ∈ B)
+--- original/src/IU1021OriginalAvailabilityRealizeFiniteMaximizingCellLaw.lean
++++ checked/src/IU1021OriginalAvailabilityRealizeFiniteMaximizingCellLaw.lean
+@@ -72,7 +72,7 @@
+     let ν := T.restrict (C i)
+     have hνH : ν.toSignedMeasure ∈ H :=
+       hi _ _ (Measure.zero_le_toSignedMeasure _)
+-        (Measure.toSignedMeasure_le_toSignedMeasure_iff.mpr Measure.restrict_le_self) hTH
++        ((Measure.toSignedMeasure_le_toSignedMeasure_iff _ _).mpr Measure.restrict_le_self) hTH
+     have hν : ν.fst ≪ μ := by
+       rw [← hT.1]
+       exact Measure.absolutelyContinuous_restrict.map measurable_fst
+--- original/src/IU1021OriginalAvailabilityFiniteCellSupportAttainmentAndSharpUpper.lean
++++ checked/src/IU1021OriginalAvailabilityFiniteCellSupportAttainmentAndSharpUpper.lean
+@@ -31,7 +31,7 @@
+   classical
+   let B := originalMaximizingBaseCell1021 A c
+   let U := ⋃ i, B i
+-  let L (j : I) := Prod.fst ⁻¹' B j
++  let L (j : I) : Set (Z × Y) := Prod.fst ⁻¹' B j
+   have hBm (j : I) : MeasurableSet (B j) :=
+     originalMaximizingBaseCell_measurable_1021 A (fun i => (hA i).1) c j
+   have hBdis : Pairwise (Disjoint on B) := fun i j hij =>
+@@ -51,7 +51,7 @@
+         μ U = ∑' j, μ (B j) := measure_iUnion hBdis hBm
+         _ = ∑' j, π₀ (C j) := tsum_congr (fun j => (hπ₀Cells j).symm)
+         _ = π₀ (⋃ j, C j) := (measure_iUnion hCdis hC).symm
+-        _ = μ univ := by rw [hCcover,← Measure.fst_univ π₀,hπ₀.1]
++        _ = μ univ := by rw [hCcover,← Measure.fst_univ,hπ₀.1]
+     have hUa : U ∈ ae μ := by
+       apply mem_ae_iff.mpr
+       rw [measure_compl (MeasurableSet.iUnion hBm) (measure_ne_top μ _), hFull,tsub_self]
+@@ -60,6 +60,7 @@
+         rw [show π.map Prod.fst = μ from hπ.1]
+         exact hUa
+       have h' := mem_ae_of_mem_ae_map (μ := π) measurable_fst.aemeasurable h
++      apply Filter.eventually_mem_set.mpr
+       simpa only [U,L,preimage_iUnion] using h'
+     have hRow (i : I) : π.real (C i) = ∑ j, π.real (C i ∩ L j) := by
+       have hd : Pairwise (Disjoint on (fun j => C i ∩ L j)) := by
+@@ -90,7 +91,7 @@
+     have hOff (i j : I) (hlt : c j < c i) : π.real (C i ∩ L j) = 0 := by
+       have hNull : (π.restrict (C i)).fst (A i)ᶜ = 0 := by
+         apply ((hA i).2 (A i)).mp _ π hπ
+-        simp only [sdiff_self,measure_empty]
++        simp only [Set.sdiff_self,measure_empty]
+       rw [Measure.fst_apply (hA i).1.compl,Measure.restrict_apply (measurable_fst (hA i).1.compl)]
+         at hNull
+       have hz : π (C i ∩ L j) = 0 := by
+--- original/src/IU1021OriginalFiniteAvailabilityMaximumIntegralExactMass.lean
++++ checked/src/IU1021OriginalFiniteAvailabilityMaximumIntegralExactMass.lean
+@@ -58,7 +58,7 @@
+     have hInd (i : I) :
+         (originalMaximizingBaseCell1021 A c i).indicator (fun _ => c i) z = 0 :=
+       Set.indicator_of_notMem (hNo i) _
+-    simp only [originalFiniteAvailabilityMax_1021,hEmpty,Set.image_empty,sSup_singleton,
++    simp only [originalFiniteAvailabilityMax_1021,hEmpty,Set.image_empty,insert_empty_eq,csSup_singleton,
+       hInd,Finset.sum_const_zero]
+ 
+ /-- Integrate the literal pointwise maximum on the fixed base. Each
+--- original/src/IU1021OriginalCompactListBooleanCellsAndLiteralM.lean
++++ checked/src/IU1021OriginalCompactListBooleanCellsAndLiteralM.lean
+@@ -51,12 +51,17 @@
+     · intro h i
+       by_cases hi : i ∈ J
+       · exact ⟨fun _ => by simpa only [ite_eq_left hi] using h i, fun _ => hi⟩
+-      · have hj : x ∉ L i := by simpa only [ite_eq_right hi] using h i
+-        exact ⟨fun h' => (hi h').elim,fun h' => (hj h').elim⟩
++      · have hj : x ∈ (L i)ᶜ := by simpa only [ite_eq_right hi] using h i
++        change x ∉ L i at hj
++        exact ⟨fun h' => (hi h').elim, fun h' => (hj h').elim⟩
+   rw [hForm]
+-  exact MeasurableSet.iInter fun i => by split
+-                                       · exact hL i
+-                                       · exact (hL i).compl
++  apply MeasurableSet.iInter
++  intro i
++  by_cases hi : i ∈ J
++  · rw [ite_eq_left hi]
++    exact hL i
++  · rw [ite_eq_right hi]
++    exact (hL i).compl
+ 
+ theorem originalListBooleanCell_pairwise_1021 (L : Fin n → Set W) :
+     Pairwise (Disjoint on originalListBooleanCell_1021 L) := by
+@@ -100,17 +105,19 @@
+         simpa only [D,ite_eq_left hj] using (show x ∈ C J from rfl)
+     have hDpair : Pairwise (Disjoint on D) := by
+       intro J K hJK
++      change Disjoint (D J) (D K)
+       by_cases hj : i ∈ J
+       · by_cases hk : i ∈ K
+         · simpa only [D,ite_eq_left hj,ite_eq_left hk] using
+-            originalListBooleanCell_pairwise_1021 L hJK
+-        · simp [D,hj,hk]
++            (show Disjoint (C J) (C K) from originalListBooleanCell_pairwise_1021 L hJK)
++        · simp [D,hk]
+       · simp [D,hj]
+     have hDm (J) : MeasurableSet (D J) := by
++      change MeasurableSet (if i ∈ J then C J else ∅)
+       by_cases hj : i ∈ J
+-      · rw [D,ite_eq_left hj]
++      · rw [ite_eq_left hj]
+         exact originalListBooleanCell_measurable_1021 L hL J
+-      · rw [D,ite_eq_right hj]
++      · rw [ite_eq_right hj]
+         exact MeasurableSet.empty
+     rw [← hUnion,measureReal_iUnion_fintype hDpair hDm]
+     apply Finset.sum_congr rfl
+@@ -163,11 +170,9 @@
+     let _ : IsFiniteMeasure q.val := hFin
+     exact originalListScore_eq_booleanCells_1021 q.val L hL r
+   refine ⟨⟨⟨π,hπ⟩,?_⟩,?_⟩
+-  · rw [hScore,hMass]
+-    exact hEq
++  · exact (hScore ⟨π,hπ⟩).trans (hEq.trans hMass.symm)
+   · rintro _ ⟨q,rfl⟩
+-    rw [hScore,hMass]
+-    exact hUpper q.val q.property
++    exact (hScore q).trans_le ((hUpper q.val q.property).trans_eq hMass.symm)
+ 
+ end
+ 
+--- original/src/IU1021OriginalCompactListMRepresentativesAndRationalQuota.lean
++++ checked/src/IU1021OriginalCompactListMRepresentativesAndRationalQuota.lean
+@@ -3,7 +3,7 @@
+ public import IU1021OriginalCompactListBooleanCellsAndLiteralM
+ 
+ @[expose] public section
+-open Filter MeasureTheory Set Topology
++open Filter MeasureTheory Set Topology TopologicalSpace
+ open scoped BigOperators ENNReal MeasureTheory Topology
+ 
+ namespace InvariantsUniversality.InvariantChoice.Concentration1021
+@@ -16,11 +16,11 @@
+ variable {Z Y : Type*} [MetricSpace Z] [CompactSpace Z] [MeasurableSpace Z] [BorelSpace Z]
+   [MetricSpace Y] [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y]
+ 
++omit [MetricSpace Z] [CompactSpace Z] [BorelSpace Z]
++  [MetricSpace Y] [CompactSpace Y] [BorelSpace Y] in
+ /-- An actual Borel representative exists for every cell. It is the RN
+ carrier of a lift in the original F, not of an unrelated dominating
+ measure or a substituted capacity. -/
+-omit [MetricSpace Z] [CompactSpace Z] [BorelSpace Z]
+-  [MetricSpace Y] [CompactSpace Y] [BorelSpace Y] in
+ theorem exists_originalCellAvailability_1021
+     (H : Submodule ℝ (SignedMeasure (Z × Y))) (hi : PositiveIdealPart1021 H)
+     (hc : SignedTVClosed1021 H) (μ : Measure Z) [IsProbabilityMeasure μ]
+@@ -37,7 +37,10 @@
+   let A := {z | 0 < ν.rnDeriv μ z}
+   refine ⟨A,measurableSet_lt measurable_const (Measure.measurable_rnDeriv _ _),fun U => ?_⟩
+   have hz : μ (A \ U) = 0 ↔ ν Uᶜ = 0 := by
+-    simpa only [ae_iff,not_imp] using rnPositiveCarrier_ae_subsets_iff_null_map_1021 ν μ hAC U
++    have hSet : {z | 0 < ν.rnDeriv μ z ∧ z ∉ U} = A \ U := by
++      ext z
++      simp [A]
++    simpa only [ae_iff,not_imp,hSet] using rnPositiveCarrier_ae_subsets_iff_null_map_1021 ν μ hAC U
+   exact hz.trans (hNull U)
+ 
+ /-- The value M for exactly the supplied compact list and prices. It
+@@ -99,7 +102,7 @@
+   let F := originalSignedFixedMarginalFamily1021 H μ
+   let G := {q : ProbabilityMeasure (Z × Y) | (q : Measure (Z × Y)) ∈ F}
+   have box (π : F) : IsProbabilityMeasure π.val := ⟨by
+-    rw [← Measure.fst_univ π.val,π.property.1,measure_univ]⟩
++    rw [← Measure.fst_univ,π.property.1,measure_univ]⟩
+   have hG : G.Nonempty := by
+     obtain ⟨π,hπ⟩ := hne
+     exact ⟨⟨π,box ⟨π,hπ⟩⟩,hπ⟩
+--- original/src/IU1021OriginallyPricedNarrowValueAndFullSuccessExactExhaustion.lean
++++ checked/src/IU1021OriginallyPricedNarrowValueAndFullSuccessExactExhaustion.lean
+@@ -2,9 +2,11 @@
+ 
+ public import IU1021OriginalCompactListMRepresentativesAndRationalQuota
+ public import IU1021ActualCompactProbabilityNarrowBorelKernelEquivalence
++import all PrintedSeparateAccuracies
++import all PrintedSimultaneousImprovement
+ 
+ @[expose] public section
+-open Filter MeasureTheory Set Topology
++open Filter MeasureTheory Set Topology TopologicalSpace
+ open scoped BigOperators ENNReal MeasureTheory Topology
+ 
+ namespace InvariantsUniversality.InvariantChoice.Concentration1021
+@@ -102,15 +104,18 @@
+         (1 - (j : ℝ≥0∞)⁻¹)) := by
+   let F := originalSignedFixedMarginalFamily1021 H μ
+   have hProb (q : Measure (Z × Y)) (hq : q ∈ F) : q univ = 1 := by
+-    rw [← Measure.fst_univ q,hq.1,measure_univ]
+-  obtain ⟨ρ,hρ⟩ := hne
++    rw [← Measure.fst_univ,hq.1,measure_univ]
++  have hne' := hne
++  obtain ⟨ρ,hρ⟩ := hne'
+   obtain ⟨hρFin,hρH⟩ := hρ.2
+   let _ : IsFiniteMeasure ρ := hρFin
+   have hSched := originalSignedBandSeparateAccuracy_1021 E hE P hPm hP K hKm hNest hEx
+     H hi hc μ ρ hρH hρ.1 hComp
+   let box (a : Assignment E F) : OriginalNarrowConcentrationAssignment1021 E F :=
+     ⟨assignmentNarrowBox_1021 E F hProb a,assignmentNarrowBox_measurable_1021 E F hProb a hComp,
+-      fun h => assignmentNarrowBox_invariant_1021 E F hProb a h⟩
++      by
++        intro x y h
++        exact assignmentNarrowBox_invariant_1021 E F hProb a h⟩
+   let unbox (b : OriginalNarrowConcentrationAssignment1021 E F) : Assignment E F :=
+     narrowBoxAssignment_1021 E F hComp b.law b.measurableLaw b.invariantLaw
+   have hLevels : CoverLevels E K F =
+--- original/src/IU1021CompactGraphAndCountableCompactUnionExactBorelSelection.lean
++++ checked/src/IU1021CompactGraphAndCountableCompactUnionExactBorelSelection.lean
+@@ -29,18 +29,22 @@
+   have hP : IsClosed P := (hC.image continuous_fst).isClosed
+   let y₀ := Classical.choice (inferInstance : Nonempty Y)
+   let F (x : Z) : Set Y := if x ∈ P then (fun y => (x,y)) ⁻¹' C else {y₀}
++  have hAt (x : Z) (hx : x ∈ P) : F x = (fun y => (x,y)) ⁻¹' C := by
++    simp [F, hx]
++  have hOff (x : Z) (hx : x ∉ P) : F x = {y₀} := by
++    simp [F, hx]
+   have hFC (x : Z) : IsClosed (F x) := by
+     by_cases hx : x ∈ P
+-    · rw [F,ite_eq_left hx]
++    · rw [hAt x hx]
+       exact hC.isClosed.preimage (continuous_const.prodMk continuous_id)
+-    · rw [F,ite_eq_right hx]
++    · rw [hOff x hx]
+       exact isClosed_singleton
+   have hFN (x : Z) : (F x).Nonempty := by
+     by_cases hx : x ∈ P
+-    · rw [F,ite_eq_left hx]
++    · rw [hAt x hx]
+       obtain ⟨⟨x',y⟩,hy,rfl⟩ := hx
+       exact ⟨y,hy⟩
+-    · rw [F,ite_eq_right hx]
++    · rw [hOff x hx]
+       exact singleton_nonempty _
+   let E : Setoid Z := ⟨Eq,⟨Eq.refl,Eq.symm,Eq.trans⟩⟩
+   have hEg : IsClosed (graphOf E) := by
+@@ -64,11 +68,12 @@
+       · exact fun h => ⟨y₀,mem_singleton _,h⟩
+     have he : {x | (F x ∩ D).Nonempty} = (P ∩ Q) ∪ (Pᶜ ∩ {x | y₀ ∈ D}) := by
+       ext x
++      change (F x ∩ D).Nonempty ↔ x ∈ (P ∩ Q) ∪ (Pᶜ ∩ {x | y₀ ∈ D})
+       by_cases hx : x ∈ P
+-      · simp only [Set.mem_ofPred_eq,F,ite_eq_left hx,hHit,Set.mem_union,Set.mem_inter_iff,
+-          hx,Set.mem_compl_iff,not_true_eq_false,true_and,false_and,or_false]
+-      · simp only [Set.mem_ofPred_eq,F,ite_eq_right hx,hSingleton,Set.mem_union,Set.mem_inter_iff,
+-          hx,Set.mem_compl_iff,not_false_eq_true,true_and,false_and,false_or]
++      · rw [hAt x hx, hHit]
++        simp [hx]
++      · rw [hOff x hx,hSingleton]
++        simp [hx]
+     have hConst : MeasurableSet ({x : Z | y₀ ∈ D}) := by
+       by_cases h : y₀ ∈ D
+       · simpa only [h,Set.ofPred_true] using (MeasurableSet.univ : MeasurableSet (univ : Set Z))
+@@ -80,7 +85,11 @@
+     exact heB.compl.analyticSet
+   obtain ⟨s,hs,_,hS⟩ := invariant_borel_compact_selector E hEg.measurableSet.analyticSet F hFC hFN
+     hFI hMiss
+-  exact ⟨hP.measurableSet,s,hs,fun x hx => by simpa only [F,ite_eq_left hx] using hS x⟩
++  refine ⟨hP.measurableSet,s,hs,?_⟩
++  intro x hx
++  have h := hS x
++  rw [hAt x hx] at h
++  exact h
+ 
+ /-- For the actual globally Kσ Boolean cells, paste each compact
+ component's certified selection at the first index whose projection
+@@ -109,7 +118,7 @@
+   rw [hProj]
+   refine ⟨hU,fun x => s (Nat.find (hR x)) x,Measurable.find hs hRm hR,?_⟩
+   intro x hx
+-  exact mem_iUnion.mpr ⟨_,hsg _ x ((Nat.find_spec (hR x)).resolve_left hx)⟩
++  exact mem_iUnion.mpr ⟨_,hsg _ x ((Nat.find_spec (hR x)).resolve_left (fun hn => hn hx))⟩
+ 
+ end
+ 
+--- original/src/IU1021FullBandOriginalBooleanCellProjectionAvailability.lean
++++ checked/src/IU1021FullBandOriginalBooleanCellProjectionAvailability.lean
+@@ -4,7 +4,7 @@
+ public import IU1021CompactGraphAndCountableCompactUnionExactBorelSelection
+ 
+ @[expose] public section
+-open Function Filter MeasureTheory Set Topology
++open Function Filter MeasureTheory Set Topology TopologicalSpace
+ open scoped BigOperators ENNReal MeasureTheory Topology
+ 
+ namespace InvariantsUniversality.InvariantChoice.Concentration1021
+@@ -57,7 +57,9 @@
+         exact ⟨fun h' => (hi h').elim,fun h' => (hx h').elim⟩
+   obtain ⟨V,hV,hEq⟩ := hU.isClosed_compl.isGδ.eq_iInter_nat
+   have hUUnion : U = ⋃ n, (V n)ᶜ := by
+-    simpa only [compl_compl,compl_iInter] using congrArg Set.compl hEq
++    have hc := congrArg Set.compl hEq
++    change (Uᶜ)ᶜ = (⋂ n, V n)ᶜ at hc
++    rwa [compl_compl, compl_iInter] at hc
+   refine ⟨fun n => F ∩ (V n)ᶜ,fun n => (hF.inter (hV n).isClosed_compl).isCompact,?_⟩
+   rw [hCell,hUUnion,inter_iUnion]
+ 
+@@ -98,10 +100,12 @@
+     change (μ.map g) (Prod.fst ⁻¹' V ∩ D) = _
+     rw [Measure.map_apply hg ((measurable_fst hV).inter hD),preimage_inter,hPre,
+       Measure.restrict_apply hV]
++    rfl
+   refine ⟨hU,fun V => ?_⟩
+   constructor
+   · intro hCover π hπ
+     have hπU : ∀ᵐ z ∂(π.restrict D).fst, z ∈ U := by
++      apply Filter.eventually_mem_set.mpr
+       apply mem_ae_iff.mpr
+       rw [Measure.fst_apply hU.compl,Measure.restrict_apply (measurable_fst hU.compl)]
+       have hNo : Prod.fst ⁻¹' Uᶜ ∩ D = ∅ := by
+@@ -118,12 +122,12 @@
+           rw [← hπ.1]
+           exact Measure.map_mono Measure.restrict_le_self measurable_fst
+     have h0 : μ.restrict U Vᶜ = 0 := by
+-      rw [Measure.restrict_apply' hU,inter_comm,← sdiff_eq]
++      rw [Measure.restrict_apply' hU,inter_comm,← Set.sdiff_eq]
+       exact hCover
+     exact Measure.absolutelyContinuous_of_le hDom h0
+   · intro h
+     have h0 := h γ hγF
+-    rw [hCut,Measure.restrict_apply' hU,inter_comm,← sdiff_eq] at h0
++    rw [hCut,Measure.restrict_apply' hU,inter_comm,← Set.sdiff_eq] at h0
+     exact h0
+ 
+ theorem fullBand_originalCompactListCell_projectedAvailability_1021
+--- original/src/IU1021FullBandExactPointwiseFibreMaximumAndOriginalM.lean
++++ checked/src/IU1021FullBandExactPointwiseFibreMaximumAndOriginalM.lean
+@@ -4,7 +4,7 @@
+ public import IU1021OriginalCompactListMRepresentativesAndRationalQuota
+ 
+ @[expose] public section
+-open Function Filter MeasureTheory Set Topology
++open Function Filter MeasureTheory Set Topology TopologicalSpace
+ open scoped BigOperators Classical ENNReal MeasureTheory Topology
+ 
+ namespace InvariantsUniversality.InvariantChoice.Concentration1021
+@@ -27,11 +27,11 @@
+   rw [originalFibreListScore_1021,originalListCellScore_1021,originalListCellProfile_1021,
+     Finset.sum_filter]
+ 
++omit [CompactSpace Z] [MeasurableSpace Z] [BorelSpace Z]
++  [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y] in
+ /-- In the full band the printed pointwise integrand is the actual
+ attained maximum over the original fibre Y. No selection is made from
+ an enclosing graph. -/
+-omit [CompactSpace Z] [MeasurableSpace Z] [BorelSpace Z]
+-  [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y] in
+ theorem fullBand_originalPointwiseFibreMax_1021
+     {n : ℕ} (L : Fin n → Compacts (Z × Y))
+     (r : Fin n → ℚ) (hr : ∀ i, 0 ≤ r i) (z : Z) :
+--- original/src/IU1021VietorisMeasurableOfClosedHits.lean
++++ checked/src/IU1021VietorisMeasurableOfClosedHits.lean
+@@ -19,7 +19,9 @@
+       MeasurableSet {x | ((K x : Set Y) ∩ U).Nonempty} := by
+     obtain ⟨V,hV,hEq⟩ := hU.isClosed_compl.isGδ.eq_iInter_nat
+     have hUnion : U = ⋃ n,(V n)ᶜ := by
+-      simpa only [compl_compl,compl_iInter] using congrArg Set.compl hEq
++      have hc := congrArg Set.compl hEq
++      change (Uᶜ)ᶜ = (⋂ n, V n)ᶜ at hc
++      rwa [compl_compl, compl_iInter] at hc
+     have hSet : {x | ((K x : Set Y) ∩ U).Nonempty} =
+         ⋃ n,{x | ((K x : Set Y) ∩ (V n)ᶜ).Nonempty} := by
+       ext x
+--- original/src/IU1021ActualPublicSaintRaymondBorelCompactExhaustion.lean
++++ checked/src/IU1021ActualPublicSaintRaymondBorelCompactExhaustion.lean
+@@ -1,10 +1,7 @@
+-module
++import IUOrdinaryBorelCompactDecomposition
++import IU1021VietorisMeasurableOfClosedHits
+ 
+-public import IUOrdinaryBorelCompactDecomposition
+-public import IU1021VietorisMeasurableOfClosedHits
+-
+-@[expose] public section
+-open MeasureTheory Set Topology
++open MeasureTheory Set Topology TopologicalSpace
+ open scoped Topology
+ 
+ namespace InvariantsUniversality.InvariantChoice.Concentration1021
+--- original/src/IUPrinted1021OriginalValueOfInvariantConcentration.lean
++++ checked/src/IUPrinted1021OriginalValueOfInvariantConcentration.lean
+@@ -1,11 +1,9 @@
+-module
++import IU1021OriginallyPricedNarrowValueAndFullSuccessExactExhaustion
++import IU1021ActualPublicSaintRaymondBorelCompactExhaustion
++import IU1021FullBandExactPointwiseFibreMaximumAndOriginalM
++import PrintedSimultaneousImprovement
+ 
+-public import IU1021OriginallyPricedNarrowValueAndFullSuccessExactExhaustion
+-public import IU1021ActualPublicSaintRaymondBorelCompactExhaustion
+-public import IU1021FullBandExactPointwiseFibreMaximumAndOriginalM
+-
+-@[expose] public section
+-open Function Filter MeasureTheory Set Topology
++open Function Filter MeasureTheory Set Topology TopologicalSpace
+ open scoped BigOperators ENNReal MeasureTheory Topology
+ 
+ namespace InvariantsUniversality.InvariantChoice.Concentration1021
+@@ -30,13 +28,13 @@
+     (H : OriginalSignedMeasureTVBand1021 W) : PositiveIdealPart1021 H.carrier := by
+   intro s t hs hst htH
+   have ht : 0 ≤ t := hs.trans hst
+-  have hs' := VectorMeasure.le_restrict_univ_iff_le.mpr hs
+-  have ht' := VectorMeasure.le_restrict_univ_iff_le.mpr ht
++  have hs' := (VectorMeasure.le_restrict_univ_iff_le _ _).mpr hs
++  have ht' := (VectorMeasure.le_restrict_univ_iff_le _ _).mpr ht
+   let a := s.toMeasureOfZeroLE univ MeasurableSet.univ hs'
+   let b := t.toMeasureOfZeroLE univ MeasurableSet.univ ht'
+-  have ha : a.toSignedMeasure = s := SignedMeasure.toMeasureOfZeroLE_toSignedMeasure hs'
+-  have hb : b.toSignedMeasure = t := SignedMeasure.toMeasureOfZeroLE_toSignedMeasure ht'
+-  have hab : a ≤ b := Measure.toSignedMeasure_le_toSignedMeasure_iff.mp (by simpa only [ha,hb] using hst)
++  have ha : a.toSignedMeasure = s := SignedMeasure.toMeasureOfZeroLE_toSignedMeasure s hs'
++  have hb : b.toSignedMeasure = t := SignedMeasure.toMeasureOfZeroLE_toSignedMeasure t ht'
++  have hab : a ≤ b := (Measure.toSignedMeasure_le_toSignedMeasure_iff _ _).mp (by simpa only [ha,hb] using hst)
+   apply H.solid s t _ htH
+   rw [← ha,← hb,Measure.variation_toSignedMeasure,Measure.variation_toSignedMeasure]
+   exact hab
+@@ -89,9 +87,9 @@
+   exact ⟨K,hKm,hNest,hEx,originalConcentration_value_and_fullSuccess_from_exactExhaustion_1021
+     E hE P hPm hP K hKm hNest hEx H.carrier H.positiveIdeal H.closed μ hne hComp⟩
+ 
++omit [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X] [Nonempty X] in
+ /-- The full-band formula in the printed proof, with the actual original
+ finite-list fibre maximum and no ideal-closure premise on the caller. -/
+-omit [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X] [Nonempty X] in
+ theorem printed1021_fullBand_M_eq_actual_FibreMax [Nonempty Y]
+     (μ : Measure Z) [IsProbabilityMeasure μ]
+     (hne : (originalSignedFixedMarginalFamily1021
