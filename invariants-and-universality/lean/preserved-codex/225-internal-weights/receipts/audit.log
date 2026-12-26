@@ -1,0 +1,204 @@
+IU225.matching_iff_weights.{u} {M : IU823FO.Model} (A B : IU225.ListCode M) :
+  (∃ U d, IU225.Match A B U d) ↔ ∃ w, IU225.Weights A B w
+IU225.Match.extract.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {U d : M.obj} (t : IU225.Match A B U d) :
+  ∃ w, IU225.Weights A B w
+IU225.Weights.allocate.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {w : IU225.Plan M} (t : IU225.Weights A B w) :
+  ∃ U d, IU225.Match A B U d
+IU225.finiteJoin.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {U d a : M.obj} {y : IU823FO.N M}
+  (t : IU225.Match A B U d) (u : IU225.Rows A a) (hy : B.Pos y) :
+  ∃ r, IU225.Least a (B.baseAt (IU823FO.lo y)) (IU225.Fibre U d y) r
+IU225.descent.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {U d a b a' b' : M.obj} (t : IU225.Match A B U d)
+  (e : IU225.Align A a a') (v : IU225.Decodes B U d a b) (v' : IU225.Decodes B U d a' b') : IU225.Align B b b'
+IU225.receiver.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {U d : M.obj} (t : IU225.Match A B U d) :
+  ∃ F,
+    IU225.Arrow A B F ∧
+      ∀ (a b : M.obj),
+        IU225.Rows A a → IU225.Decodes B U d a b → IU823FO.read M F (IU225.orbitOf A a) = IU225.orbitOf B b
+IU225.allMarked.{u} {M : IU823FO.Model} {B : IU225.ListCode M} {K : M.obj} (m : IU225.Marginal B)
+  (h : IU225.PrincipalOld B K) (y : IU823FO.N M) (hy : B.Pos y) : IU225.Has K y
+IU225.event_codes.{u} {M : IU823FO.Model} (A B : IU225.ListCode M) (U d T F E : M.obj) :
+  IU225.Coded (IU225.Ordered B T) ∧
+    IU225.Coded (IU225.Event B E) ∧ IU225.Coded (IU225.Pull A F E) ∧ IU225.Coded (IU225.Joined A B U d T)
+IU225.iff_of_inputs.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} (m : IU225.Marginal B)
+  (e : IU225.PrincipalExtraction A B) (p : IU225.ProductTransport A B) : IU225.RKImage A B ↔ ∃ w, IU225.Weights A B w
+IU225.conditional225.{u} (M : IU823FO.Model) (m : IU823FO.AD M → ∀ (B : IU225.ListCode M), IU225.Marginal B)
+  (e : IU823FO.AD M → ∀ (A B : IU225.ListCode M), IU225.PrincipalExtraction A B)
+  (p : IU823FO.AD M → ∀ (A B : IU225.ListCode M), IU225.ProductTransport A B) : IU225.Printed225 M
+IU225.conditional_numeric.{u} (M : IU823FO.Model) (m : IU823FO.AD M → ∀ (B : IU225.ListCode M), IU225.Marginal B)
+  (e : IU823FO.AD M → ∀ (A B : IU225.ListCode M), IU225.PrincipalExtraction A B)
+  (p : IU823FO.AD M → ∀ (A B : IU225.ListCode M), IU225.ProductTransport A B) : IU225.PrintedNumeric M
+IU225.Roster.present.{u} {M : IU823FO.Model} (R : IU225.Roster M) :
+  ∃ A,
+    (∀ (i : IU823FO.N M), IU225.Has A.dom i ↔ ∃ p, M.mem p R.domain ∧ R.name p = i) ∧
+      ∀ (p : M.obj),
+        M.mem p R.domain →
+          A.len (R.name p) = IU823FO.asN M (IU823FO.read M R.size p) ∧
+            A.baseAt (R.name p) = IU823FO.view M (IU823FO.read M R.param p)
+IU225.group_exists.{u} {M : IU823FO.Model} (A : IU225.ListCode M) :
+  ∃ G, ∀ (s : M.obj), M.mem s G ↔ ∃ g, IU225.Perm A g ∧ IU225.Restricted A s g
+def IU225.Printed225.{u} : IU823FO.Model → Prop :=
+fun M =>
+  IU823FO.AD M →
+    ∀ (A B : IU225.ListCode M),
+      (∃ F, IU225.Arrow A B F ∧ ∀ (E : M.obj), IU225.Full (IU225.Pull A F E) ↔ IU225.Full (IU225.Event B E)) ↔
+        ∃ w, IU225.Weights A B w
+def IU225.PrintedNumeric.{u} : IU823FO.Model → Prop :=
+fun M => IU823FO.AD M → ∀ (A B : IU225.ListCode M), IU225.RKImage A B ↔ ∃ d v, IU225.Numeric A B d v
+def IU225.Numeric.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → M.obj → M.obj → Prop :=
+fun {M} A B d v =>
+  (∀ (p : IU823FO.N M),
+      IU225.Has A.dom p →
+        IU823FO.val M v p = 0 ∨
+          IU225.Has B.dom (IU823FO.val M d p) ∧
+            IU225.Legal A B p (IU823FO.val M d p) ∧ (IU823FO.val M v p = 1 ∨ IU823FO.val M v p = A.len p)) ∧
+    ∀ (q : IU823FO.N M), IU225.Has B.dom q → IU225.Count (IU225.summands A d v q) (B.len q)
+def IU225.RKImage.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → Prop :=
+fun {M} A B => ∃ F, IU225.Arrow A B F ∧ IU225.Pushes A B F
+def IU225.ProductTransport.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → Prop :=
+fun {M} A B =>
+  ∀ (U d : M.obj),
+    (∀ (i : IU823FO.N M), IU225.Has U i → A.Pos i) →
+      (∀ (i : IU823FO.N M), IU225.Has U i → B.Pos (IU823FO.val M d i)) →
+        (∀ (i : IU823FO.N M), IU225.Has U i → IU225.Legal A B (IU823FO.lo i) (IU823FO.lo (IU823FO.val M d i))) →
+          (∀ (y : IU823FO.N M), B.Pos y → ∃ i, IU225.Fibre U d y i) →
+            (∀ (y : IU823FO.N M), B.Pos y → IU225.Small (IU225.Fibre U d y)) →
+              ∀ (T : M.obj), IU225.Full (IU225.Joined A B U d T) ↔ IU225.Full (IU225.Ordered B T)
+def IU225.PrincipalExtraction.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → Prop :=
+fun {M} A B => ∀ (F : M.obj), IU225.Arrow A B F → IU225.Pushes A B F → ∃ U K d, IU225.Marked A B U K d
+structure IU225.Marginal.{u} {M : IU823FO.Model} (B : IU225.ListCode M) : Prop
+number of parameters: 2
+fields:
+  IU225.Marginal.diffuse : ∀ (y : IU823FO.N M),
+      B.Pos y → ∀ (r : IU823FO.Real M), ¬IU225.Full fun t => IU225.sample B t y = IU823FO.degree r
+  IU225.Marginal.prime : ∀ (y : IU823FO.N M),
+      B.Pos y →
+        ∀ (E F : M.obj),
+          (IU225.Full fun t => M.mem (IU225.sample B t y) E ∨ M.mem (IU225.sample B t y) F) →
+            (IU225.Full fun t => M.mem (IU225.sample B t y) E) ∨ IU225.Full fun t => M.mem (IU225.sample B t y) F
+constructor:
+  IU225.Marginal.mk.{u} {M : IU823FO.Model} {B : IU225.ListCode M}
+    (diffuse :
+      ∀ (y : IU823FO.N M), B.Pos y → ∀ (r : IU823FO.Real M), ¬IU225.Full fun t => IU225.sample B t y = IU823FO.degree r)
+    (prime :
+      ∀ (y : IU823FO.N M),
+        B.Pos y →
+          ∀ (E F : M.obj),
+            (IU225.Full fun t => M.mem (IU225.sample B t y) E ∨ M.mem (IU225.sample B t y) F) →
+              (IU225.Full fun t => M.mem (IU225.sample B t y) E) ∨ IU225.Full fun t => M.mem (IU225.sample B t y) F) :
+    IU225.Marginal B
+'IU225.collect_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.flip_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.flip_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.flip_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.flip_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.sortExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.sorted_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.sorted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.count_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.rank_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.rank_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.rank_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.rank_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.ListCode.pos_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.ListCode.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.ListCode.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.swapPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.perm_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Perm.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Perm.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.row_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Plan.tokens_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Plan.tokens_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Plan.contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.countOfBijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Match.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Match.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Match.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Match.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Match.keep_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Match.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Plan.active_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Plan.image_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Plan.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Plan.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.respect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.liftPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.matching_iff_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.allReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.posD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.getV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.rowsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.exactD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.alignD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Align.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Align.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Align.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Align.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.pairMem' does not depend on any axioms
+'IU225.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.orbitV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.orbit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.orbitMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Align.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.align_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.sameDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.finiteJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.joinAt_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.decodesD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Decodes.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.normalizedDecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.pullOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.realJoinV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.rowV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.row_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.sampleV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.draw_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Draw.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.drawD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Full.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.full_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.budgetD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.coversD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.testD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.hitCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Marginal.no_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.allMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Marked.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.event_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Match.pushes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.iff_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.conditional225' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Roster.name_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Roster.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Roster.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.tokens_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Weights.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Numeric.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.numeric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.conditional_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Within.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Perm.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.restrict_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.withinD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.group_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Match.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.residual_code' depends on axioms: [propext, Classical.choice, Quot.sound]

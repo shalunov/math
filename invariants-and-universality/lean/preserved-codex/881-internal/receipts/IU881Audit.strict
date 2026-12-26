@@ -1,0 +1,354 @@
+module IU881Audit
+git blob 001a886f9b90ea6178f47b23d98faab5cf095d3d
+source sha256 0ffde76e6d5c81ceeec2ab6e2023d37f546d64af913e4a4069431f28c3cea1cf
+lean -t0 -j2 -DautoImplicit=false -DwarningAsError=true -R src -o objects/IU881Audit.olean src/IU881Audit.lean
+IU881.Printed : Model → Prop
+counterexample_reduction : ∀ (M : Model),
+  ¬IU881.Printed M → AD M ∧ (¬Fair M fun x => False) ∧ (BadMatching M ∨ BadSections M ∨ BadSlice M)
+def IU881.Printed.{u} : Model → Prop :=
+fun M => AD M → ∀ (I a : M.obj), lists M I a → (∀ (J b : M.obj), lists M J b → cancellation M I a J b) ∧ rigidity M I a
+def IU881.cancellation.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a J b =>
+  RK M (cross M (degrees M) (vectors M J)) (outer M J b) (cross M (degrees M) (vectors M I)) (outer M I a) ↔
+    RK M (vectors M J) (coins M J b) (vectors M I) (coins M I a)
+def IU881.rigidity.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M I a =>
+  ∀ (U : M.obj),
+    ultra M (degrees M) U →
+      RK M (degrees M) (martin M) (degrees M) U →
+        RK M (degrees M) U (cross M (degrees M) (vectors M I)) (outer M I a) → U = martin M
+def IU881.RK.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M Y V X U => ∃ f, Maps M X Y f ∧ ∀ (B : M.obj), M.sub B Y → (M.mem B V ↔ M.mem (pull M X f B) U)
+def IU881.outer.{u} : (M : Model) → M.obj → M.obj → M.obj :=
+fun M I a =>
+  IU881.cut M (M.power (cross M (degrees M) (vectors M I))) fun A =>
+    cones M fun d => Fair M fun z => M.mem (M.ordered d (vector M I a z)) A
+def IU881.coins.{u} : (M : Model) → M.obj → M.obj → M.obj :=
+fun M I a => IU881.cut M (M.power (vectors M I)) fun A => Fair M fun z => M.mem (vector M I a z) A
+def IU881.martin.{u} : (M : Model) → M.obj :=
+fun M => IU881.cut M (M.power (degrees M)) fun A => cones M fun d => M.mem d A
+def IU881.Fair.{u} : (M : Model) → (Real M → Prop) → Prop :=
+fun M p => ∀ (k : N M), ∃ O, budget M O k ∧ ∀ (z : Real M), ¬p z → ∃ n, hit M O z.v n
+def IU881.budget.{u} : (M : Model) → M.obj → N M → Prop :=
+fun M O k =>
+  ∀ (m : N M),
+    ∃ f,
+      (∀ (w : M.obj), seen M O w (plus k m) → M.sub (IU823FO.read M f w) m.v) ∧
+        ∀ (v w : M.obj), seen M O v (plus k m) → seen M O w (plus k m) → IU823FO.read M f v = IU823FO.read M f w → v = w
+def IU881.unmatched.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a J b =>
+  ¬hasMatching M I a J b ∧
+    ∃ f,
+      Maps M (source M I) (source M J) f ∧
+        (∀ (B : M.obj),
+            M.sub B (source M J) → (M.mem B (outer M J b) ↔ M.mem (pull M (source M I) f B) (outer M I a))) ∧
+          (cones M fun d => Fair M fun z => below M d (first M (output M I a f d z))) ∧
+            ∀ (j : M.obj),
+              M.mem j J →
+                (cones M fun d => ∀ (t : M.obj), ¬Fair M fun z => coord M I a f j d z = t) ∧
+                  ∀ (h : M.obj),
+                    Maps M (degrees M) (degrees M) h →
+                      cones M fun d => Fair M fun z => coord M I a f j d z ≠ IU823FO.read M h d
+def IU881.failedLift.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a J b =>
+  hasMatching M I a J b ∧
+    ∀ (h : M.obj),
+      Maps M (vectors M I) (vectors M J) h →
+        ∃ B, M.sub B (vectors M J) ∧ ¬(M.mem B (coins M J b) ↔ M.mem (pull M (vectors M I) h B) (coins M I a))
+def IU881.BadMatching.{u} : Model → Prop :=
+fun M => ∃ I a J b, lists M I a ∧ lists M J b ∧ I ≠ M.empty ∧ J ≠ M.empty ∧ (unmatched M I a J b ∨ failedLift M I a J b)
+def IU881.BadSections.{u} : Model → Prop :=
+fun M =>
+  ∃ A,
+    M.sub A (twoTapes M) ∧
+      (∀ (r : Real M), Fair M fun z => M.mem (M.ordered r.v z.v) A) ∧
+        ∀ (z : Real M), ¬Fair M fun r => M.mem (M.ordered r.v z.v) A
+def IU881.BadSlice.{u} : Model → Prop :=
+fun M =>
+  ∃ k g x,
+    Maps M (degrees M) (degrees M) k ∧
+      Maps M (degrees M) (degrees M) g ∧
+        (Fair M fun r => conflict M g (degree (join x r)) (IU823FO.read M k (degree (join x r)))) ∧
+          ∀ (t : M.obj), ¬Fair M fun r => IU823FO.read M k (degree (join x r)) = t
+IU881.tensor.{u} {M : Model} (I a B : M.obj) (hB : M.sub B (cross M (degrees M) (vectors M I))) :
+  M.mem B (outer M I a) ↔ M.mem (fullRows M I a B) (martin M)
+IU881.retain_outer.{u} {M : Model} {I a J b : M.obj}
+  (h : RK M (vectors M J) (coins M J b) (vectors M I) (coins M I a)) :
+  RK M (cross M (degrees M) (vectors M J)) (outer M J b) (cross M (degrees M) (vectors M I)) (outer M I a)
+IU881.leading_dominates.{u} {M : Model} (ad : AD M) {I a f : M.obj} (hf : Maps M (source M I) (degrees M) f)
+  (law : ∀ (B : M.obj), M.sub B (degrees M) → (M.mem B (martin M) ↔ M.mem (pull M (source M I) f B) (outer M I a))) :
+  dominates M I a f
+IU881.exclude_leader_only.{u} {M : Model} (ad : AD M) {I J a b f : M.obj} (hf : Maps M (source M I) (source M J) f)
+  (law : ∀ (B : M.obj), M.sub B (source M J) → (M.mem B (outer M J b) ↔ M.mem (pull M (source M I) f B) (outer M I a)))
+  (j : M.obj) (hj : M.mem j J) (h : M.obj) (hh : Maps M (degrees M) (degrees M) h) :
+  cones M fun d => Fair M fun z => IU823FO.read M (second M (output M I a f d z)) j ≠ IU823FO.read M h d
+IU881.no_conditional_constant.{u} {M : Model} (ad : AD M) (proper : ¬Fair M fun x => False) {I J a b f : M.obj}
+  (hf : Maps M (source M I) (source M J) f)
+  (law : ∀ (B : M.obj), M.sub B (source M J) → (M.mem B (outer M J b) ↔ M.mem (pull M (source M I) f B) (outer M I a)))
+  {j : M.obj} (hj : M.mem j J) : cones M fun d => ∀ (t : M.obj), ¬Fair M fun z => coord M I a f j d z = t
+IU881.rigidity_dominating.{u} {M : Model} {I a U f : M.obj} (u : ultra M (degrees M) U)
+  (h : RK M (degrees M) (martin M) (degrees M) U) (hf : Maps M (source M I) (degrees M) f)
+  (law : ∀ (B : M.obj), M.sub B (degrees M) → (M.mem B U ↔ M.mem (pull M (source M I) f B) (outer M I a)))
+  (wins : dominates M I a f) : U = martin M
+IU881.rigidity_failure.{u} {M : Model} (ad : AD M) {I a : M.obj} (bad : ¬rigidity M I a) : BadSections M ∨ BadSlice M
+IU881.diagonal_comparison.{u} {M : Model} {I a f g : M.obj}
+  (h : cones M fun d => Fair M fun z => below M d (IU823FO.read M g (output M I a f d z))) :
+  ∃ c,
+    ∀ (r : Real M),
+      cones M (observes M I a f g r) ∧
+        ∀ (y : Real M), TLe (join c r) y → (observes M I a f g r (degree y) ↔ cones M (observes M I a f g r))
+IU881.high_stable_failure.{u} {M : Model} (proper : ¬Fair M fun x => False) {I a f g : M.obj}
+  (h : cones M fun d => Fair M fun z => below M d (IU823FO.read M g (output M I a f d z))) :
+  ∃ c, ∀ (x : Real M), TLe c x → stableAt M I a f x → BadSections M
+IU881.martin_fails.{u} {M : Model} (proper : ¬Fair M fun x => False) : ¬commutes M (degrees M) (martin M)
+IU881.commutes.push.{u} {M : Model} {X Y U V : M.obj} (u : commutes M X U) (red : RK M Y V X U) : commutes M Y V
+IU881.matching_failure.{u} {M : Model} (ad : AD M) {I a J b : M.obj} (ia : lists M I a) (jb : lists M J b)
+  (bad : ¬cancellation M I a J b) : BadMatching M
+IU881.counterexample_reduction.{u} (M : Model) (bad : ¬IU881.Printed M) :
+  AD M ∧ (¬Fair M fun x => False) ∧ (BadMatching M ∨ BadSections M ∨ BadSlice M)
+'IU881.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.graphOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.extendsWord' does not depend on any axioms
+'IU881.hit' does not depend on any axioms
+'IU881.seen' does not depend on any axioms
+'IU881.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.cones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.martin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.RK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.rd_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.maps_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.maps_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.dsub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.vpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.vcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.vgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.allR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.in_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.in_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.pull_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.rowV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.row_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.bitV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.joinV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.vectorV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.vector_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.vector_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.vector_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.extendsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.hitD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.seenD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.budgetD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.fairD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.conesD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.martinD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.coinsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.outerD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_martin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.firstV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.secondV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Fair.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.fair_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.cone_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.cone_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.fiberV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.fiber_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.fullRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_fullRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.coins_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.keepFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.keep_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.keep_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.retain_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.empty_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.tag' does not depend on any axioms
+'IU881.tag_mem' depends on axioms: [propext]
+'IU881.tag_sub' depends on axioms: [propext, Quot.sound]
+'IU881.lift_sub' depends on axioms: [propext]
+'IU881.tag_ne' depends on axioms: [propext]
+'IU881.tag_inj' depends on axioms: [propext]
+'IU881.seen_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.seen_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.cup' does not depend on any axioms
+'IU881.cup_mem' depends on axioms: [propext]
+'IU881.seen_cases' depends on axioms: [propext]
+'IU881.budget_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Fair.inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.fair_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.belowD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.below_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.below_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.below_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.below_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.coneAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_coneAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.coneAt_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.lowerIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.lowerD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.lowerV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.lower_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.lower_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.zeroTape' does not depend on any axioms
+'IU881.zero_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.leading_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.RunsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.runsAtD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.downReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.downV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.down_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.challenge_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.replyAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.replyV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.choose_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.below_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.nat_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.nat_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.slot_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.slot_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.slot_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.matchedD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.cover_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.cover_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.seen_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.witnessAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.witness_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.witnessV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.liveBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.at_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.at_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.at_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.liveD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.packV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.pack_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.pack_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.pack_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.unpack_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.pack_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.cover_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Slots.avoid_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.allowed_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.avoid_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.allowed_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.front_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.front_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.strip_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.strip_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.front_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.leading_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.cones_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.exclude_leader_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.avoid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.co' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_co' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.co_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.pull_co' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.pull_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.commEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.inside_commEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.reindex_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.reindex_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.reindex_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.commutes.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.compare_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.compare_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.compare_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.martin_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.no_false_from_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.martin_decides_from_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.escape_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.composite_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.conflictD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.conflict_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.rigidity_dominating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.tapes' does not depend on any axioms
+'IU881.twoTapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.conflictTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.mem_conflictTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.conflict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.freeze_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.freeze_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.BadSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.BadSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.bad_slice_of_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.rigidity_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.fixedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.constantAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.fixedD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.constantV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.constant_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.constant_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.coord_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.no_conditional_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.inner_if_bad_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.empty_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.empty_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.observes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.sameOnRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.stableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.sameD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.diagonal_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.stable_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.integrated_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.integrated_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.high_stable_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.hasMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.failedLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.BadMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.matching_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.counterexample_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiler exit 0
+0ffde76e6d5c81ceeec2ab6e2023d37f546d64af913e4a4069431f28c3cea1cf  src/IU881Audit.lean
+ccc2fba032a69d105a6c847e5980c4473231a6fa8aead7ccc3217a4f29b29315  objects/IU881Audit.olean

@@ -1,0 +1,3 @@
+# Checked source for §4.10.3 (not the printed conclusion)
+
+The corrected optimal ordinal construction and the internal implication from AD to countability of well-orderable sets of reals are checked. [IU4103Join.lean](IU4103Join.lean) gives `IU4103.targetOfTowerInputs`: the original theorem still requires the actual `rowMono` and `PrefixGeometry` of the same §4.10.2 tower. See the [exact original delta scope and receipts](DELTA.md). This package includes the unchanged Init-only typed §4.10.2 input but not a separately proved geometry or tower monotonicity. Neither item is credited as a complete numbered proof.

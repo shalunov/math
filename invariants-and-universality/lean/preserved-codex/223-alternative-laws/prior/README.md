@@ -1,0 +1,37 @@
+# Common lower degrees in a transitive model, §2.2.3
+
+**Checked conditional component. Whole printed credit remains open.** The source addresses the common-lower criterion itself, the determination of its pattern by the law, and the two independence implications. The transitive-model interpretation follows the public §8.2.3 modules. No model existence is claimed.
+
+## What to inspect
+
+* [Printed setup, statement and proof](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Least-Supports.tex#L220-L337) at blob `cc5914632bfe63be2cff27afa98e0d1dbfe70de7`. The corollary is at lines 301–316, proof at 317–337.
+* [Internal common-lower criterion](src/NerveInternal.lean#L58) and [conditional assembly](src/NerveInternal.lean#L90). The latter's exact elaborated telescope and dependencies are at lines 704–733 of [the compiler audit](receipts/named/NerveAudit.strict). The former works from an individual family's supports, fair-event rules and Borel accuracy. Neither takes a common-lower, nerve or independence implication as an input.
+* [Sampling and graphs](src/NerveModel.lean). Each real is a tape coded in M. The index boxes have a model-coded injection into the naturals, allowing empty, finite and countably infinite lists. The raw tapes use disjoint bit positions. Each base is joined to its row before taking the actual model degree. An output graph in M acts on every internal degree vector. Degree comparisons use actual oracle reducibility. The support membership relation itself is proved internal in [NerveSupport](src/NerveSupport.lean).
+* [Finite intersections](src/NerveCriterion.lean) and [simultaneity](src/NerveSimultaneous.lean). The argument in [NerveTrim](src/NerveTrim.lean) keeps a lower real with positive conditional probability, then resamples outside a second output's support. Only the countably many reals computable from that second output need to be considered. [NerveSections](src/NerveSections.lean) derives this countable step via finite oracle stages and a single coded sequence. At empty intersection the probability is unconditional. A shared joined input gives the converse by the explicit coded row-fiber null test in [NerveDiffuse](src/NerveDiffuse.lean). Bounded internal subsets and one more coded sequence give a single exception code for all finite questions.
+* [Numerical probabilities](src/NerveProbability.lean) are infima of fair Haar measures of Borel covers whose codes belong to M. Full means one Borel null exception with code in M. A Borel sandwich, finite-flip reflection and the public finite-flip zero-one theorem connect these definitions on the invariant tests used here. [NerveRates](src/NerveRates.lean) gives the strictly positive test and literal equality of numerical laws. The model quantifier in [NerveLaw](src/NerveLaw.lean) ranges over all internal tests. No inference from finite marginals is used.
+* [Pair comparison](src/NervePair.lean), [disjoint sampling](src/NerveCopies.lean) and [representative comparison](src/NerveSamples.lean). Two independent inputs are sampled on rows 0 and 1. Joint copies use distinct rows for every output. The proof constructs an explicit coded injection of bit positions. It compares all internal vector events, including for any given simultaneous model-coded representatives correct almost surely on the original input. Existence of such lifts and invariance under arbitrary alternative raw presentations known only to have the same marginal degree laws are outside this checked component.
+
+## Required joins
+
+The conditional theorem takes `IU823.TransitiveZF M`, `IU823.AD M` and the following three unresolved implications for that very model.
+
+1. `IU823.AD M → IU223.InternalProbability Z`. The exact fields in [NerveSamples](src/NerveSamples.lean#L22) are properness, a model code for the full-event family, closure under internal sequences, the change of variables for internal bit injections and the two-row Fubini equivalence. They concern arbitrary internally coded events of reals. The conversion to the section, exchange and finite-block resampling rules is proved.
+2. `IU823.AD M → IU223.BorelAccuracy Z`. [NerveProbability](src/NerveProbability.lean#L33) requires equal-mass inner and outer Borel codes for model tests and reflection of inclusion under each finite flip for two Borel codes. This is the missing regularity and absoluteness step. It is not ambient AD.
+3. `IU823.AD M → IU223.Singletons Z`. [NerveSupport](src/NerveSupport.lean#L49) requires the singleton case of §2.2.2 for actual internal output graphs. Each output must factor almost surely through a finite degree subtuple by a functional graph in M, with that same support decoded exactly by the input degrees computed by the output. A simultaneous choice of those graphs in M is not assumed.
+
+The published graph-coupling and raw-product modules supply none of these transfers. They are unchanged and absent from the new import closure. The relative endpoint has no hidden local theorem provider. It makes no unrestricted ambient-AD assumption.
+
+## Verification and dependencies
+
+Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. [Exact public providers](providers.tsv) are in build order with repository paths at [20c85d49](https://github.com/shalunov/math/tree/20c85d4946d403a572a096174cfb6f3b859b6839/invariants-and-universality/lean), Git blobs and SHA-256. The 55 provider sources are already public and referenced by identity. The immediate donor is `IU823Degrees`, blob `180e469b7bb98147f8d3130e2c62e2e3898baa2e`. The 43 earlier public objects were reused. The four ground providers and eight IU823 modules through IU823Degrees were compiled from those exact public sources. The [provider receipt](receipts/providers-objects.tsv) lists the objects used and all direct imports. [Pin checks](receipts/pins.log) include the seven unchanged public coupling sources.
+
+[Delta](delta.tsv) binds each added source to its object and ordered direct imports. [Named logs](receipts/named/) contain the trust-zero compiler and separate stock kernel replay for each of 15 new modules and one audit module. [NerveAudit](src/NerveAudit.lean) checks the types and prints axiom dependencies of all 172 explicit declarations from [the declaration index](declarations.tsv). Only propext, Classical.choice and Quot.sound occur. Explicit hypotheses remain in force irrespective of that audit.
+
+Run `python3 verify-receipts.py` from the unpacked directory to compare the included sources, import order, hashes and archived reports. This is an evidence check only. For Lean replay use a clean working directory with the pinned package environment. Materialize the provider paths from the exact Git revision, each as MODULE.lean, and check both hashes in providers.tsv. Put their build directory and the delta source directory on LEAN_PATH ahead of the stock package paths. Build providers in listed order with stock Lean. In the delta source directory run the following for each module in order.txt and lastly NerveAudit.
+
+```sh
+lean -j2 -t0 -DwarningAsError=true -DautoImplicit=false -o "$m.olean" "$m.lean"
+leanchecker -v "$m"
+```
+
+The command file verify-module.sh records the original procedure and writes to receipts/named. The archive omits compiled objects and contains all newly introduced source text, with the original named reports.
