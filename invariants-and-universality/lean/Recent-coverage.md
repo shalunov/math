@@ -504,3 +504,4 @@ These modules are published separately from the complete numbered results. They 
 | §15.12.1 | [IU15121CanonicalCategoricity](verified/components/IU15121CanonicalCategoricity.lean) | Countable categoricity and nontrivial countably infinite existence for the two original canonical theories; not the host minima assembly. |
 | §A.1.1 | [IUGHForestBandsA11](verified/components/IUGHForestBandsA11.lean) | Printed ambient diameter bound for monochromatic forest components; explicitly corrected whole-ball variants. |
 | §A.1.1 | [IUGHForestBandsA11Countable](verified/components/IUGHForestBandsA11Countable.lean) | Countable standard Borel specialization of the forest bands. |
+| §15.12.6 | [Group-theoretic proof package](verified/components/15126/README.md) | Uniform finite subdirectly irreducible bound and finite-group Sylow characterization; not the arbitrary-variety host-minimum receiver. |
