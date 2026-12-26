@@ -1,0 +1,93 @@
+@printed_rectangles_6_3_3 : ∀ {M : Model} {K Q A : M.obj},
+  AD M →
+    (model M).quotient M.omega M.empty (N.v 1) Q →
+      (model M).ordinal K →
+        M.mem M.omega K →
+          (∀ (a : M.obj), M.mem a K → ¬(model M).full K a) →
+            (model M).full (cart M Q K) A → (model M).rectangles M.omega Q K A
+@interval_recipient : ∀ {M : Model} {K Q A : M.obj},
+  AD M →
+    (model M).quotient M.omega M.empty (N.v 1) Q →
+      (model M).ordinal K →
+        M.mem M.omega K →
+          (∀ (a : M.obj), M.mem a K → ¬(model M).full K a) →
+            (model M).full (cart M Q K) A →
+              (model M).omegaCofinal M.omega K →
+                ∀ (P : M.obj), (model M).partition M.omega K P → ∃ T, (model M).retained Q K A P T
+@one_row : ∀ {M : Model} {G : M.obj},
+  DenseCode M G →
+    ∀ {Q : M.obj},
+      (model M).quotient M.omega M.empty (N.v 1) Q →
+        ∃ S g,
+          (model M).full Q S ∧
+            (model M).emb g Q S ∧
+              (∀ (t : M.obj), M.mem t g ↔ ∃ x, t = M.ordered (cls x) (cls (send G x))) ∧
+                (∀ (q : M.obj), M.mem q S ↔ ∃ x, q = cls (send G x)) ∧
+                  ∀ (q : M.obj), M.mem q S → ∃ x, passes G x ∧ q = cls x
+@quotient_iff : ∀ {M : Model} (Q : M.obj), (model M).quotient M.omega M.empty (N.v 1) Q ↔ QuotSet M Q
+quotient_exists : ∀ (M : Model), ∃ Q, (model M).quotient M.omega M.empty (N.v 1) Q
+@chanAD : ∀ {M : Model} {K Q : M.obj},
+  AD M →
+    (model M).ordinal K →
+      QuotSet M Q →
+        ∀ {f : M.obj → M.obj},
+          V (base M) f → (∀ (a : M.obj), M.mem a K → M.mem (f a) Q) → (model M).count M.omega (img M K f)
+@TailGame.squareAD : ∀ {M : Model}, AD M → ∀ (Q : M.obj), Square M Q
+@PerfectGame.perfectSet : ∀ {M : Model}, AD M → PSP M
+@noCoverAD : ∀ {M : Model}, AD M → NoCover M
+@arithmetic : ∀ {M : Model} {K : M.obj},
+  (model M).ordinal K → M.mem M.omega K → (∀ (a : M.obj), M.mem a K → ¬(model M).full K a) → Arithmetic M K
+@IU633.M.joint : ∀ {V : Type u_1} (m : IU633.M V) (Q K e z o : V),
+  have I := m.index K z o;
+  ∃ g,
+    (∀ (x : V), m.r x g ↔ ∃ q w, x = m.op q w ∧ m.r q Q ∧ m.vec e z o I q w) ∧
+      ∀ (q : V), m.r q Q → ∃ w, m.r (m.op q w) g ∧ ∀ (w' : V), m.r (m.op q w') g → w' = w
+@IU633.M.decode : ∀ {V : Type u_1} (m : IU633.M V) {K e z o q w a b h h' t t' : V},
+  z ≠ o →
+    m.single e →
+      m.vec e z o (m.index K z o) q w →
+        m.r a K →
+          m.r b K →
+            m.edge e q a h t →
+              m.edge e q b h' t' → (m.r (m.op z (m.op a b)) w ↔ t = b) ∧ (m.r (m.op o (m.op a b)) w ↔ h = h')
+@IU633.M.compare_vec : ∀ {V : Type u_1} (m : IU633.M V) {I x y : V} {L : V → V → Prop},
+  m.least I L → (∀ (a b : V), L a b → ¬L b a) → m.sub x I → m.sub y I → x = y ∨ m.before L x y ∨ m.before L y x
+@IU633.M.comparisons : ∀ {V : Type u_1} (m : IU633.M V) (I : V),
+  ∃ B,
+    m.sub B (m.prod (m.pow I) (m.pow I)) ∧
+      ∀ (x y : V), m.sub x I → m.sub y I → (m.r (m.op x y) B ↔ m.before m.order x y)
+def IU633.M.rectangles.{u} : {V : Type u} → IU633.M V → V → V → V → V → Prop :=
+fun {V} m N Q K A =>
+  (∃ D U,
+      m.count N D ∧
+        (∀ (x : V), m.r x D → ∃ R B, x = m.op R B ∧ m.full Q R ∧ m.sub B K ∧ m.sub (m.prod R B) A) ∧
+          (∀ (t : V), m.r t U ↔ ∃ R B, m.r (m.op R B) D ∧ m.r t B) ∧ m.full K U) ∧
+    (¬m.omegaCofinal N K → ∃ R B, m.full Q R ∧ m.full K B ∧ m.sub (m.prod R B) A) ∧
+      (m.omegaCofinal N K → ∀ (P : V), m.partition N K P → ∃ T, m.retained Q K A P T)
+def IU633.M.retained.{u} : {V : Type u} → IU633.M V → V → V → V → V → V → Prop :=
+fun {V} m Q K A P T =>
+  m.full K T ∧
+    ∀ (i : V),
+      m.r i P → (∃ t, m.r t T ∧ m.r t i) → ∃ R, m.full Q R ∧ ∀ (q t : V), m.r q R → m.r t T → m.r t i → m.r (m.op q t) A
+def IU633.M.partition.{u} : {V : Type u} → IU633.M V → V → V → V → Prop :=
+fun {V} m N K P =>
+  m.count N P ∧
+    (∀ (i : V),
+        m.r i P →
+          m.sub i K ∧ (∃ b, m.r b K ∧ m.sub i b) ∧ ∀ (a b c : V), m.r a i → m.r c i → m.r a b → m.r b c → m.r b i) ∧
+      ∀ (t : V), m.r t K → ∃ i, m.r i P ∧ m.r t i ∧ ∀ (j : V), m.r j P → m.r t j → j = i
+def IU633.M.quotient.{u} : {V : Type u} → IU633.M V → V → V → V → V → Prop :=
+fun {V} m N z o Q =>
+  ∀ (q : V),
+    m.r q Q ↔
+      ∃ x,
+        m.fn x N (m.up z o) ∧
+          ∀ (y : V),
+            m.r y q ↔
+              m.fn y N (m.up z o) ∧
+                ∃ n, m.r n N ∧ ∀ (i : V), m.r i N → ¬m.r i n → ∀ (b : V), m.r (m.op i b) x ↔ m.r (m.op i b) y
+def IU633.M.full.{u} : {V : Type u} → IU633.M V → V → V → Prop :=
+fun {V} m Y X => m.sub X Y ∧ ∃ g, m.emb g Y X ∧ ∀ (x : V), m.r x X → ∃ y, m.r y Y ∧ m.r (m.op y x) g
+def IU823FO.AD.{u} : Model → Prop :=
+fun M => ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → Wins M W True ∨ Wins M W False
+'IU633FO.any_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
