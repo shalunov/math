@@ -506,3 +506,4 @@ These modules are published separately from the complete numbered results. They 
 | §A.1.1 | [IUGHForestBandsA11](verified/components/IUGHForestBandsA11.lean) | Printed ambient diameter bound for monochromatic forest components; explicitly corrected whole-ball variants. |
 | §A.1.1 | [IUGHForestBandsA11Countable](verified/components/IUGHForestBandsA11Countable.lean) | Countable standard Borel specialization of the forest bands. |
 | §15.12.6 | [Group-theoretic proof package](verified/components/15126/README.md) | Uniform finite subdirectly irreducible bound and finite-group Sylow characterization; not the arbitrary-variety host-minimum receiver. |
+| §16.3.7 | [IU1637Cohen](verified/components/IU1637Cohen.lean) | Generalized Cohen conditions, coordinate restriction and refinement lifting, opposite-bit decisions, and support bounds for the checked host and probe names. No cardinal preservation or forcing-extension transfer. |
