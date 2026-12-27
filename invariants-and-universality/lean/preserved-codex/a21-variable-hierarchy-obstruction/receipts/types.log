@@ -1,0 +1,683 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+8b65eb8dc41d3afbe1cc4af6d79d1658d02147d722f1a1ab781026cdb8a11ffe  source.sha256
+e1e0d01637b13bb17742d311116742431e6a8a743c7cf922173dbe87aa0fb0fa  objects.sha256
+a5e7df42d458612bc082fa57826267bc0c9b87fc9b3b3b630466efa4ed4c5457  checks/order
+6989495112f07f345903e581e2aa4a910b79cd5a940692d57b5946b2da15877b  frozen.sha256
+14b21231e946da2c722784f6695e5b10768a399260423117cfd333897846abab  modules-order
+0468b36a3f48a970423018bf8d481f436ea2beb16ecce509cf70c1b40962876a  checks/Types.lean
+lean --trust=0 -j2 -DwarningAsError=true checks/Types.lean
+rank_mono : ∀ (T : Trees), Monotone (rank T)
+label_bound : ∀ (T : Trees) {i n : ℕ}, i < n → (label T i).length ≤ rank T n
+rank_step : ∀ (T : Trees) (n : ℕ), rank T (n + 1) = rank T n ∨ rank T (n + 1) = rank T n + 1
+label_level : ∀ (T : Trees) (n t : ℕ), 0 < t → (t ≤ rank T n ↔ ∃ i < n, (label T i).length = t)
+covers : ∀ (T : Trees) (t : ℕ), ∃ n, t ≤ rank T n
+active_level : ∀ (T : Trees) (n t : ℕ),
+  (Symbolic.Branch.seen (cut (bits T) (History.active T n + 1)) t).Nonempty ↔ t + 1 ≤ rank T n
+room : ∀ (n : ℕ), n < dim n
+capacity : ∀ (n : ℕ), dim (n + 1) ≤ slotsN n
+@slot_complete : ∀ {n : ℕ} (x y : Vec (n + 1)), (∀ (l : Fin (slotsN n)), encodeSlot l x = encodeSlot l y) → x = y
+@unseen : ∀ {T : Trees} {n t : ℕ} {g : Symbolic.Branch.Vector}, present T n t g → ∀ {i : ℕ}, n ≤ i → g (label T i) = 0
+@slot_shift : ∀ {T : Trees} {n t : ℕ} {g : Symbolic.Branch.Vector},
+  present T n t g →
+    ∀ (l : Fin (slotsN n)) (x : Vec (n + 1)), encodeSlot l (x + sample T (n + 1) g) = encodeSlot l x + sample T n g
+@rho_same : ∀ {T : Trees} {n t : ℕ} {g : Symbolic.Branch.Vector}, present T n t g → Symbolic.Branch.rho t g = g
+@sample_free : ∀ {T : Trees} {n t : ℕ} {g : Symbolic.Branch.Vector}, present T n t g → sample T n g = 0 → g = 0
+act_zero : ∀ (T : Trees) (n d : ℕ) (x : Code n d), (act T n d 0) x = x
+act_add : ∀ (T : Trees) (n d : ℕ) (g h : Symbolic.Branch.Vector) (x : Code n d),
+  (act T n d (g + h)) x = (act T n d g) ((act T n d h) x)
+@act_free : ∀ {T : Trees} {n t : ℕ} {g : Symbolic.Branch.Vector},
+  present T n t g → ∀ (x : Code n (t + 1)), (act T n (t + 1) g) x = x → g = 0
+@subordinate : ∀ {t : ℕ} (T : Trees) (n d : ℕ) (hd : d + 1 ≤ t) (g : Symbolic.Branch.Vector) (x : Code n t),
+  trim hd ((act T n t g) x) = (act T n (d + 1) (Symbolic.Branch.rho d g)) (trim hd x)
+@include_old : ∀ {T : Trees} {n t : ℕ} {g : Symbolic.Branch.Vector}, present T n t g → present T (n + 1) t g
+@project_group : ∀ {T : Trees} {n t : ℕ} {g : Symbolic.Branch.Vector} {d : ℕ},
+  d ≤ t → present T n t g → present T n d (Symbolic.Branch.rho d g)
+@Frame.output : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s), ↑s * ↑F.grid.ratio = Scale.rows (n + 1) F.u
+@Frame.read_at : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (d : Fin (Twist.blocks n a.q))
+  (g : Fin ↑F.groups) (v : F.Block) (l : Fin (slotsN n)) (x y : Fin ↑s),
+  F.read j (F.whereAt d g v l x y) = (F.perm j v l) (F.base d v x y)
+@Frame.read_code : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (d : Fin (Twist.blocks n a.q))
+  (g : Fin ↑F.groups) (v : F.Block) (l : Fin (slotsN n)) (x y : Fin ↑s) (i : Fin (F.r + 1)),
+  F.oldCode (F.read j (F.whereAt d g v l x y)) i =
+    F.oldCode (F.base d v x y) i + encodeSlot (F.slot v l) (F.newCode j (F.grid.visible v i))
+@Frame.exhaust : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (z : F.Col), ∃ d g v l x y, z = F.whereAt d g v l x y
+@Frame.base_flat : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (d : Fin (Twist.blocks n a.q)) (v : F.Block),
+  Symbolic.Flat fun z => F.base d v z.1 z.2
+@Frame.slot_flat : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (d : Fin (Twist.blocks n a.q))
+  (v : F.Block) (l : F.grid.Slot), Symbolic.Flat (F.oneSlot j d v l)
+@Frame.block_flat : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (d : Fin (Twist.blocks n a.q))
+  (v : F.Block), Symbolic.Flat (F.oneBlock j d v)
+@Frame.group_flat : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (g : Fin F.grid.J),
+  Symbolic.Flat (F.oneGroup j g)
+@Frame.raw_flat : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New), Symbolic.Flat (F.raw j)
+@Frame.reads : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (past : List (Pos × Pos × Pos)) (w : Word Bits (n + 1))
+  (i : F.Col) (j : F.New), rowLabel (((F.words past).instruction.perm w) (i, j)) = F.read j i
+stripe_even : ∀ (n : ℕ) (a : Angle), Even (Twist.blocks n a.q)
+@rotate_swap : ∀ {m : ℕ}, Even m → ∀ (i : Fin m), ↑((finRotate m) i) % 2 = 0 ↔ ¬↑i % 2 = 0
+@Frame.joint_base : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (d : Fin (Twist.blocks n a.q)) (v : F.Block),
+  Symbolic.Flat fun z => (F.base d v z.1 z.2, F.base ((finRotate (Twist.blocks n a.q)) d) v z.1 z.2)
+@Frame.joint_flat : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (d : Fin (Twist.blocks n a.q))
+  (v : F.Block) (l : F.grid.Slot), Symbolic.Flat (F.joint j d v l)
+@Frame.stripe_pair : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (d : Fin (Twist.blocks n a.q)),
+  Symbolic.Flat (F.pairRead j d)
+@Frame.cyclic_count : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (d : Fin (Twist.blocks n a.q))
+  (x y : Fin ↑s), Fintype.card { i // F.pairRead j d i = (x, y) } = ↑F.grid.c / ↑s ^ 2
+@rev_swap : ∀ {m : ℕ}, Even m → ∀ (i : Fin m), ↑i.rev % 2 = 0 ↔ ¬↑i % 2 = 0
+@Frame.rev_base : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (d : Fin (Twist.blocks n a.q)) (v : F.Block)
+  (x y : Fin ↑s), F.base d.rev (Fin.rev v) x.rev y.rev = F.base d v x y
+@Frame.rev_slot : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (v : F.Block) (l : Fin (slotsN n)),
+  F.slot (Fin.rev v) l.rev = F.slot v l
+@Frame.rev_middle : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (v : F.Block),
+  F.grid.middle (Fin.rev v) ↔ F.grid.middle v
+@Frame.rev_visible : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (v : F.Block) (i : Fin (F.r + 1)),
+  F.grid.visible (Fin.rev v) i = F.grid.visible v i
+@Frame.rev_at : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (d : Fin (Twist.blocks n a.q)) (g : Fin ↑F.groups)
+  (v : F.Block) (l : Fin (slotsN n)) (x y : Fin ↑s),
+  Fin.rev (F.whereAt d g v l x y) = F.whereAt d.rev g.rev (Fin.rev v) l.rev x.rev y.rev
+@Frame.unmarked_rev : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (z : F.Col),
+  F.read j (Fin.rev z) = F.read j z
+@Frame.letter_flat : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New), Symbolic.Flat (F.letter j)
+@Frame.letter_at : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (d : Fin (Twist.blocks n a.q))
+  (c : Fin ↑F.grid.c), F.letter j (finProdFinEquiv (d, c)) = (F.stamp d) (F.read j (finProdFinEquiv (d, c)))
+@Frame.inherited_read : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (z : F.Col) (i : Fin (F.r + 1)),
+  ↑i < F.r → F.oldCode (F.letter j z) i = F.oldCode (F.read j z) i
+@Frame.exact_pairs : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (past : List (Pos × Pos × Pos))
+  (w : Word Bits (n + 1)) (j : F.New) (d : Fin (Twist.blocks n a.q)) (x y : Fin ↑s),
+  let W := F.entry past;
+  Fintype.card
+      { i //
+        (W.letters w (finProdFinEquiv (d, i), j),
+            W.letters w (finProdFinEquiv ((finRotate (Twist.blocks n a.q)) d, i), j)) =
+          (x, y) } =
+    ↑W.c / ↑s ^ 2
+@Frame.inherited_code : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New) (d : Fin (Twist.blocks n a.q))
+  (h : Fin ↑F.groups) (v : F.Block) (l : Fin (slotsN n)) (x y : Fin ↑s) (i : Fin (F.r + 1)),
+  ↑i < F.r →
+    F.oldCode (F.letter j (F.whereAt d h v l x y)) i =
+      F.oldCode (F.base d v x y) i + encodeSlot (F.slot v l) (F.newCode j (Fin.castLE ⋯ i))
+@Frame.skew : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) {t : ℕ} (T : Trees) (ht : t + 1 ≤ F.r)
+  {g : Symbolic.Branch.Vector},
+  present T n t g →
+    ∀ (j k : F.New),
+      trim ⋯ (F.newCode k) = (act T (n + 1) (t + 1) g) (trim ⋯ (F.newCode j)) →
+        ∀ (z : F.Col),
+          trim ⋯ (F.oldCode (F.letter k z)) =
+            (act T n (t + 1) g) (trim ⋯ (F.oldCode (F.letter j ((toggle (Symbolic.Branch.parity g)) z))))
+@Frame.slot_onto : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (v : F.Block), Function.Surjective (F.slot v)
+@Frame.detect : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j k : F.New) (v : F.Block) (i : Fin (F.r + 1)),
+  (∀ (d : Fin (Twist.blocks n a.q)) (h : Fin ↑F.groups) (l : Fin (slotsN n)) (x y : Fin ↑s),
+      F.oldCode (F.read j (F.whereAt d h v l x y)) i = F.oldCode (F.read k (F.whereAt d h v l x y)) i) →
+    F.newCode j (F.grid.visible v i) = F.newCode k (F.grid.visible v i)
+@Frame.middle_iff : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (d : Fin (Twist.blocks n a.q)) (h : Fin ↑F.groups)
+  (v : F.Block) (l : Fin (slotsN n)) (x y : Fin ↑s), F.central (F.whereAt d h v l x y) ↔ F.grid.middle v
+@Frame.letter_eq : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j k : F.New) (z : F.Col),
+  F.letter j z = F.letter k z ↔ F.read j z = F.read k z
+@Frame.center : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j k : F.New),
+  (∀ (z : F.Col), F.central z → F.letter j z = F.letter k z) ↔ trim ⋯ (F.newCode j) = trim ⋯ (F.newCode k)
+@Frame.product : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) {t : ℕ} (ht : t ≤ F.r) (j k : F.New),
+  (∀ (z : F.Col), trim ⋯ (F.oldCode (F.letter j z)) = trim ⋯ (F.oldCode (F.letter k z))) ↔
+    trim ⋯ (F.newCode j) = trim ⋯ (F.newCode k)
+@Frame.letter_inj : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s), Function.Injective F.letter
+groups_large : ∀ (T : Trees) (n : ℕ), 2 * Scale.R (n + 1) ^ 2 < ↑(config T n).groups
+config_injective : ∀ (T U : Trees) (n : ℕ), config T n = config U n → history T (n + 1) = history U (n + 1)
+Config.used : ∀ (C : Config) (n : ℕ) (a : Angle) (s : Pos) (l : List (Pos × Pos × Pos)) (h : ↑s = Scale.rows n C.r),
+  C.stepWords n a s l = (C.frame n a s h).entry l
+height_next : ∀ (T : Trees) (e : Tolerances) (n : ℕ), height T e (n + 1) = height T e n * ↑(actual T e n).ratio
+height_eq : ∀ (T : Trees) (e : Tolerances) (n : ℕ), height T e n = Scale.rows n (rank T n)
+realized : ∀ (T : Trees) (e : Tolerances) (n : ℕ), actual T e n = (frame T e n).entry (phase T e n).past
+k_eq : ∀ (T : Trees) (e : Tolerances) (n : ℕ), ↑((run T e).step e n).k = (frame T e n).grid.k
+late : ∀ (T : Trees) (e : Tolerances) (n : ℕ),
+  max (4 * Scale.R (n + 2) ^ 2) (9 * Symbolic.Rows.prevEll (phase T e n).past ^ 2) + 2 ≤ ell T e n
+through_local : ∀ (T : Trees) (n : ℕ), ∀ᶠ (S : Trees) in nhds T, through S T n
+@through.before : ∀ {S T : Trees} {n : ℕ}, through S T (n + 1) → through S T n
+@through.rank_eq : ∀ {S T : Trees} {n : ℕ}, through S T n → rank S n = rank T n
+@through.same : ∀ {S T : Trees} {n : ℕ}, through S T (n + 1) → config S n = config T n
+phase_step : ∀ (T : Trees) (e : Tolerances) (n : ℕ), phase T e (n + 1) = advance (config T n) e n (phase T e n)
+@through.phase_eq : ∀ {S T : Trees} {n : ℕ}, through S T n → ∀ (e : Tolerances), phase S e n = phase T e n
+local_stage : ∀ (T : Trees) (e : Tolerances) (n : ℕ),
+  ∀ᶠ (S : Trees) in nhds T, (run S e).T e (bits S) n = (run T e).T e (bits T) n
+limit_continuous : ∀ (e : Tolerances), Continuous (limit e)
+smooth_realization : ∀ (e : Tolerances),
+  Continuous (limit e) ∧
+    ∀ (T : Trees),
+      have f := limit e T;
+      ContDiff ℝ (↑⊤) f.up ∧
+        ContDiff ℝ (↑⊤) f.rev ∧
+          Function.LeftInverse f.rev f.up ∧
+            Function.LeftInverse f.up f.rev ∧
+              MeasureTheory.MeasurePreserving (⇑f.torus) area area ∧
+                MeasureTheory.MeasurePreserving (⇑f.torus.symm) area area ∧
+                  ∀ (n : ℕ), Both (e.K n) (tail e.d n) ((run T e).T e (bits T) n) f
+old_code : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (j : Fin (height T e n)),
+  (code T n) ((fromOld T e n) j) = (frame T e n).oldCode j
+new_code : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (j : Row T (n + 1)),
+  (frame T e n).newCode ((toNext T e n) j) = (code T (n + 1)) j
+old_inj : ∀ (T : Trees) (e : Tolerances) (n : ℕ), Function.Injective (old T e n)
+physical_read : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (j : Row T (n + 1)) (z : Column T e n) (w : Word Bits (n + 1)),
+  (fromOld T e n) ((actual T e n).letters w ((nativeCol T e n) z, (nativeRow T e n) j)) = old T e n j z
+instruction_read : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (j : Row T (n + 1)) (z : Column T e n)
+  (w : Word Bits (n + 1)),
+  let D := actual T e n;
+  (fromOld T e n) (rowLabel ((D.instruction.perm w) ((nativeCol T e n) z, (nativeRow T e n) j))) = old T e n j z
+native_pairs : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (w : Word Bits (n + 1)),
+  have W := actual T e n;
+  ∀ (j : Graded.RowOf W) (d : Fin (Twist.blocks n ((book T).program.phase e n).a.q))
+    (x y : Fin ↑((book T).program.phase e n).s),
+    Fintype.card
+        { i //
+          (W.letters w (finProdFinEquiv (d, i), j),
+              W.letters w (finProdFinEquiv ((finRotate (Twist.blocks n ((book T).program.phase e n).a.q)) d, i), j)) =
+            (x, y) } =
+      ↑W.c / ↑((book T).program.phase e n).s ^ 2
+inc : ∀ (T : Trees) (n : ℕ), rank T n ≤ rank T (n + 1)
+expose_row : ∀ (T : Trees) {n t : ℕ} (h : t ≤ rank T n) (j : Row T n), (expose T h) (π T h j) = trim ⋯ ((code T n) j)
+lower_row : ∀ (T : Trees) {n t u : ℕ} (h : t ≤ u) (k : u ≤ rank T n) (x : Row T n), lower T h k (π T k x) = π T ⋯ x
+lower_view : ∀ (T : Trees) {n t u : ℕ} (h : t ≤ u) (k : u ≤ rank T n) (x : Q T k),
+  (expose T ⋯) (lower T h k x) = trim h ((expose T k) x)
+refine_count : ∀ (T : Trees) {n t u : ℕ} (h : t ≤ u) (k : u ≤ rank T n) (q : Q T ⋯),
+  Nat.card { y // lower T h k y = q } = Scale.size n ^ (u - t)
+adjacent : ∀ (T : Trees) {n t : ℕ} (k : t + 1 ≤ rank T n) (q : Q T ⋯),
+  Nat.card { y // lower T ⋯ k y = q } = 2 ^ (4 * Scale.E n)
+nclasses : ∀ (T : Trees) {n t : ℕ} (h : t ≤ rank T n), Nat.card (Q T h) = Scale.size n ^ t
+q0 : ∀ (T : Trees) {n : ℕ} (x y : Row T n), π T ⋯ x = π T ⋯ y
+product_equivalence : ∀ (T : Trees) (e : Tolerances) {n t : ℕ} (h : t ≤ rank T n) (j k : Row T (n + 1)),
+  π T ⋯ j = π T ⋯ k ↔ ∀ (z : Column T e n), π T h (old T e n j z) = π T h (old T e n k z)
+central_equivalence : ∀ (T : Trees) (e : Tolerances) {n : ℕ} (h : rank T n + 1 ≤ rank T (n + 1)) (j k : Row T (n + 1)),
+  π T h j = π T h k ↔ ∀ (z : (frame T e n).Col), (frame T e n).central z → old T e n j z = old T e n k z
+move_view : ∀ (T : Trees) {n t : ℕ} (h : t ≤ rank T n) (g : Symbolic.Branch.Vector) (q : Q T h),
+  (expose T h) ((move T h g) q) = (act T n t g) ((expose T h) q)
+move_zero : ∀ (T : Trees) {n t : ℕ} (h : t ≤ rank T n) (q : Q T h), (move T h 0) q = q
+move_add : ∀ (T : Trees) {n t : ℕ} (h : t ≤ rank T n) (g f : Symbolic.Branch.Vector) (q : Q T h),
+  (move T h (g + f)) q = (move T h g) ((move T h f) q)
+free : ∀ (T : Trees) {n t : ℕ} (h : t + 1 ≤ rank T n) {g : Symbolic.Branch.Vector},
+  present T n t g → ∀ (q : Q T h), (move T h g) q = q → g = 0
+predecessor : ∀ (T : Trees) {n t u : ℕ} (h : t + 1 ≤ u) (k : u ≤ rank T n) (g : Symbolic.Branch.Vector) (q : Q T k),
+  lower T h k ((move T k g) q) = (move T ⋯ (Symbolic.Branch.rho t g)) (lower T h k q)
+quotient_onto : ∀ (T : Trees) {n t : ℕ} (h : t ≤ rank T n), Function.Surjective (π T h)
+skew_old : ∀ (T : Trees) (e : Tolerances) {n t : ℕ} (ht : t + 1 ≤ rank T n) {g : Symbolic.Branch.Vector},
+  present T n t g →
+    ∀ (j k : Row T (n + 1)),
+      π T ⋯ k = (move T ⋯ g) (π T ⋯ j) →
+        ∀ (z : Column T e n),
+          π T ht (old T e n k z) = (move T ht g) (π T ht (old T e n j ((toggle (Symbolic.Branch.parity g)) z)))
+skew_closed : ∀ (T : Trees) (e : Tolerances) {n t : ℕ} (ht : t + 1 ≤ rank T n) {g : Symbolic.Branch.Vector},
+  present T n t g →
+    ∀ (j : Row T (n + 1)),
+      ∃ k,
+        π T ⋯ k = (move T ⋯ g) (π T ⋯ j) ∧
+          ∀ (z : Column T e n),
+            π T ht (old T e n k z) = (move T ht g) (π T ht (old T e n j ((toggle (Symbolic.Branch.parity g)) z)))
+distinct_orbit : ∀ (T : Trees) (e : Tolerances) {n t : ℕ} (ht : t + 1 ≤ rank T n) {g : Symbolic.Branch.Vector},
+  present T n t g →
+    g ≠ 0 →
+      ∀ (j : Row T (n + 1)),
+        ∃ k,
+          π T ⋯ k ≠ π T ⋯ j ∧
+            ∀ (z : Column T e n),
+              π T ht (old T e n k z) = (move T ht g) (π T ht (old T e n j ((toggle (Symbolic.Branch.parity g)) z)))
+recurrence : ∀ (T : Trees) (e : Tolerances) (n : ℕ),
+  (angle T e (n + 1)).q = (frame T e n).grid.k * ell T e n * (angle T e n).q * (angle T e n).q
+two : ∀ (T : Trees) (e : Tolerances) (n : ℕ), 2 ≤ ell T e n
+decorated_length : ∀ (T : Trees) (e : Tolerances) (n : ℕ), wordLength T e true n = (angle T e n).q
+name_length : ∀ (T : Trees) (e : Tolerances) (tw : Bool) (n : ℕ) (j : Row T n),
+  (name T e tw n j).length = wordLength T e tw n
+join_injective : ∀ (T : Trees) (e : Tolerances) (tw : Bool) (n : ℕ)
+  {f g : Column T e n → List Symbolic.Decoration.Letter},
+  (∀ (i : Column T e n), (f i).length = wordLength T e tw n) →
+    (∀ (i : Column T e n), (g i).length = wordLength T e tw n) → join T e tw n f = join T e tw n g → f = g
+name_inj : ∀ (T : Trees) (e : Tolerances) (tw : Bool) (n : ℕ), Function.Injective (name T e tw n)
+κ_read : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (x : Row T n), (κ T e n) ((index T e false n) x) = (index T e true n) x
+word_count : ∀ (T : Trees) (e : Tolerances) (tw : Bool) (n : ℕ),
+  Nat.card ↑(language T e tw n) = 2 ^ (4 * Scale.E n * (rank T n + 1))
+occurrence_length : ∀ (T : Trees) (e : Tolerances) (m i : ℕ) (j : Row T (m + i)),
+  (occurrences T e m i j).length = copies T e m i
+reblocking : ∀ (T : Trees) (e : Tolerances) (m i : ℕ) (j : Row T (m + i)),
+  (List.map (name T e false m) (occurrences T e m i j)).flatten = name T e false (m + i) j
+trace_length : ∀ (T : Trees) (e : Tolerances) {m t : ℕ} (h : t ≤ rank T m) (i : ℕ) (j : Row T (m + i)),
+  (trace T e h i j).length = copies T e m i
+trace_next : ∀ (T : Trees) (e : Tolerances) {m t : ℕ} (h : t ≤ rank T m) (i : ℕ) (j : Row T (m + i + 1)),
+  trace T e h (i + 1) j = Symbolic.Decoration.cat fun z => trace T e h i (old T e (m + i) j z)
+propagated : ∀ (T : Trees) (e : Tolerances) {m t : ℕ} (h : t ≤ rank T m) (i : ℕ) (j k : Row T (m + i)),
+  π T ⋯ j = π T ⋯ k ↔ trace T e h i j = trace T e h i k
+born_ge : ∀ (T : Trees) (t : ℕ), t ≤ rank T (born T t)
+born_iff : ∀ (T : Trees) (t n : ℕ), born T t ≤ n ↔ t ≤ rank T n
+birth_step : ∀ (T : Trees) (t : ℕ), ∃ n, born T (t + 1) = n + 1 ∧ rank T n = t ∧ rank T (n + 1) = t + 1
+birth_test : ∀ (T : Trees) (e : Tolerances) (t : ℕ),
+  ∃ n,
+    born T (t + 1) = n + 1 ∧
+      rank T n = t ∧
+        2 * (frame T e n).grid.J * Scale.p (n + 1) ^ 2 ∣ ↑((run T e).step e n).k ∧
+          ∃ (h : t + 1 ≤ rank T (n + 1)),
+            ∀ (j k : Row T (n + 1)),
+              π T h j = π T h k ↔
+                ∀ (z : Column T e n),
+                  Window.central (Scale.p (n + 1)) (frame T e n).grid.J ↑((run T e).step e n).k ↑z →
+                    name T e false n (old T e n j z) = name T e false n (old T e n k z)
+birth_product : ∀ (T : Trees) (e : Tolerances) {t n : ℕ},
+  t ≤ rank T n →
+    ∃ i, n = born T t + i ∧ ∀ (j k : Row T (born T t + i)), π T ⋯ j = π T ⋯ k ↔ trace T e ⋯ i j = trace T e ⋯ i k
+language_fiber : ∀ (T : Trees) (e : Tolerances) {t n : ℕ} (ht : t ≤ rank T n) (q : Q T ht),
+  Nat.card { x // π T ht ((index T e false n).symm x) = q } = Scale.size n ^ (rank T n + 1 - t)
+@Sparse.fixed : ∀ {α ι : Type} (u : List α), Sparse u fun x => u
+@Sparse.append : ∀ {α ι : Type} {x y : List α} {f g : ι → List α},
+  Sparse x f → Sparse y g → Sparse (x ++ y) fun i => f i ++ g i
+@Sparse.concatenate : ∀ {α ι : Type} {m : ℕ} {u : Fin m → List α} {v : ι → Fin m → List α},
+  (∀ (i : Fin m), Sparse (u i) fun j => v j i) →
+    Sparse (Symbolic.Decoration.cat u) fun j => Symbolic.Decoration.cat (v j)
+@Sparse.copies : ∀ {α ι : Type} {x : List α} {f : ι → List α},
+  Sparse x f → ∀ (m : ℕ), Sparse (Symbolic.Decoration.repeatWord m x) fun i => Symbolic.Decoration.repeatWord m (f i)
+@Sparse.decorated : ∀ {ι : Type} {n c : ℕ} {a : Angle} {l : ℕ}
+  {u : Fin (Twist.blocks n a.q * c) → List Symbolic.Decoration.Letter}
+  {v : ι → Fin (Twist.blocks n a.q * c) → List Symbolic.Decoration.Letter},
+  (∀ (i : Fin (Twist.blocks n a.q * c)), Sparse (u i) fun j => v j i) →
+    Sparse (Symbolic.Decoration.twist n a c l u) fun j => Symbolic.Decoration.twist n a c l (v j)
+@same_positions : ∀ {α : Type} [inst : DecidableEq α] {x y : List α},
+  y.length = x.length → x.length ≤ Symbolic.Spacer.best x y + (changed x y).card
+@fbar_upper : ∀ {α : Type} [inst : DecidableEq α] {x y : List α},
+  y.length = x.length → 0 < x.length → Symbolic.Spacer.fbar x y ≤ ↑(changed x y).card / ↑x.length
+@Sparse.total_changes : ∀ {α : Type} [inst : DecidableEq α] {x : List α} {m : ℕ} {f : Fin m → List α},
+  Sparse x f → ∑ j, (changed x (f j)).card ≤ x.length
+@Sparse.small : ∀ {α : Type} [DecidableEq α] {x : List α} {m : ℕ} {f : Fin m → List α},
+  Sparse x f → 0 < m → 0 < x.length → ∃ j, Symbolic.Spacer.fbar x (f j) ≤ 1 / ↑m
+dim_big : ∀ (n : ℕ), 2 * n + 1 < dim (n + 1)
+@missed : ∀ {n : ℕ} (i : Fin (n + 1)) (l : Fin (slotsN n)),
+  max n (↑l % dim (n + 1)) ≠ n + 1 + ↑i → ∀ {d : ℕ} (k : Fin d), encodeSlot l (trial n d i k) = encodeSlot l 0
+@Frame.sparse_slot : ∀ {n : ℕ} {a : Angle} {s : Pos} (F : Frame n a s) (j : F.New),
+  F.newCode j = 0 →
+    ∀ (f : Fin (n + 1) → F.New),
+      (∀ (i : Fin (n + 1)), F.newCode (f i) = trial n (F.u + 1) i) →
+        ∀ (z : F.Col) (i k : Fin (n + 1)), F.letter (f i) z ≠ F.letter j z → F.letter (f k) z ≠ F.letter j z → i = k
+distinct_level : ∀ (T : Trees) (n : ℕ) (h : 1 ≤ rank T (n + 1)) (i : Fin (n + 1)),
+  π T h (origin T n) ≠ π T h (probe T n i)
+old_sparse : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (z : Column T e n) (i k : Fin (n + 1)),
+  old T e n (probe T n i) z ≠ old T e n (origin T n) z → old T e n (probe T n k) z ≠ old T e n (origin T n) z → i = k
+sparse_words : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (tw : Bool),
+  Sparse (name T e tw (n + 1) (origin T n)) fun i => name T e tw (n + 1) (probe T n i)
+level_one : ∀ (T : Trees) (n : ℕ), 1 ≤ rank T (n + 1)
+small_decoration : ∀ (T : Trees) (e : Tolerances) (n : ℕ),
+  ∃ j k, π T ⋯ j ≠ π T ⋯ k ∧ Symbolic.Spacer.fbar (name T e true (n + 1) j) (name T e true (n + 1) k) ≤ 1 / ↑(n + 1)
+no_uniform_separation : ∀ (T : Trees) (e : Tolerances) {α : ℝ},
+  0 < α →
+    ∀ (N : ℕ),
+      ∃ n ≥ N, ∃ j k, π T ⋯ j ≠ π T ⋯ k ∧ Symbolic.Spacer.fbar (name T e true (n + 1) j) (name T e true (n + 1) k) < α
+collapse_iff : ∀ (T : Trees) {n t d : ℕ} (hd : d ≤ t) (ht : t + 1 ≤ rank T n) {g : Symbolic.Branch.Vector},
+  present T n t g → ∀ (q : Q T ht), lower T ⋯ ht ((move T ht g) q) = lower T ⋯ ht q ↔ Symbolic.Branch.rho d g = 0
+even_column_iff : ∀ (T : Trees) (e : Tolerances) {n t d : ℕ} (hd : d ≤ t) (ht : t + 1 ≤ rank T n)
+  {g : Symbolic.Branch.Vector},
+  present T n t g →
+    Symbolic.Branch.parity g = 0 →
+      ∀ (j k : Row T (n + 1)),
+        π T ⋯ k = (move T ⋯ g) (π T ⋯ j) →
+          ∀ (z : Column T e n), π T ⋯ (old T e n k z) = π T ⋯ (old T e n j z) ↔ Symbolic.Branch.rho d g = 0
+outside_orbit : ∀ (T : Trees) (n : ℕ) (i : Fin (n + 1)) (g : Symbolic.Branch.Vector),
+  (move T ⋯ g) (π T ⋯ (origin T n)) ≠ π T ⋯ (probe T n i)
+small_outside_orbit : ∀ (T : Trees) (e : Tolerances) (n : ℕ),
+  ∃ j k,
+    π T ⋯ j ≠ π T ⋯ k ∧
+      (∀ (g : Symbolic.Branch.Vector), (move T ⋯ g) (π T ⋯ j) ≠ π T ⋯ k) ∧
+        Symbolic.Spacer.fbar (name T e true (n + 1) j) (name T e true (n + 1) k) ≤ 1 / ↑(n + 1)
+body_length : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (j : Row T (n + 1)) (z : Column T e n),
+  (bodies T e n j z).length = (angle T e n).q
+read_twist : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (j : Row T (n + 1)),
+  name T e true (n + 1) j =
+    Symbolic.Decoration.twist n (angle T e n) (↑(frame T e n).grid.c) (ell T e n) (bodies T e n j)
+retained : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (j : Row T (n + 1)) {o L : ℕ},
+  o + L ≤ (angle T e (n + 1)).q →
+    (core T e n j o L).Sublist (Symbolic.Spacer.crop (name T e true (n + 1) j) o L) ∧
+      L - (core T e n j o L).length ≤ Symbolic.Spacer.allowance (angle T e n).q (ell T e n) L
+crop_loss : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (j k : Row T (n + 1)) {o L p K : ℕ},
+  o + L ≤ (angle T e (n + 1)).q →
+    p + K ≤ (angle T e (n + 1)).q →
+      Symbolic.Spacer.fbar (core T e n j o L) (core T e n k p K) -
+          Symbolic.Spacer.penalty (angle T e n).q (ell T e n) L K ≤
+        Symbolic.Spacer.fbar (Symbolic.Spacer.crop (name T e true (n + 1) j) o L)
+          (Symbolic.Spacer.crop (name T e true (n + 1) k) p K)
+eventual_level : ∀ (T : Trees) (t : ℕ) (g : Symbolic.Branch.Vector),
+  Symbolic.Branch.Level T t g ↔ ∀ᶠ (n : ℕ) in Filter.atTop, present T n t g
+eventual_rank : ∀ (T : Trees) (d : ℕ), ∀ᶠ (n : ℕ) in Filter.atTop, d ≤ rank T n
+group_inj : ∀ (T : Trees) (n t : ℕ), Function.Injective (groupVector T n t)
+group_bound : ∀ (T : Trees) (n t : ℕ),
+  Finite { g // present T n t g } ∧ Nat.card { g // present T n t g } < 2 ^ Scale.E n
+detect_move : ∀ (T : Trees) {n t : ℕ} (h : t + 1 ≤ rank T n) {g f : Symbolic.Branch.Vector},
+  present T n t g → present T n t f → ∀ (q : Q T h), (move T h g) q = (move T h f) q → g = f
+read_compatible : ∀ (T : Trees) (g : ℕ → Symbolic.Branch.Vector),
+  (∀ (t : ℕ), ∀ᶠ (n : ℕ) in Filter.atTop, present T n t (g t)) →
+    Compatible T g → ∀ (d t : ℕ), d ≤ t → Symbolic.Branch.rho d (g t) = g d
+odd_actions_iff : ∀ (T : Trees) (e : Tolerances), OddActions T e ↔ Symbolic.Branch.HasBranch T
+Variable.multiplicity : ∀ (T : Trees) (e : Tolerances) (n : ℕ),
+  countAt (book T) e n = 2 ^ exponent T n * (angle T e n).q * Scale.p (n + 1) ^ 2
+uniform_physical : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (w : Word Bits (n + 1)),
+  have W := actual T e n;
+  ∀ (j : Fin (↑((book T).program.phase e n).s * ↑W.ratio)) (x : Fin ↑((book T).program.phase e n).s),
+    Fintype.card { i // W.letters w (i, j) = x } = 2 ^ exponent T n * (angle T e n).q * Scale.p (n + 1) ^ 2
+uniform_language : ∀ (T : Trees) (e : Tolerances) (n : ℕ) (j : Row T (n + 1)) (x : Row T n),
+  Fintype.card { z // old T e n j z = x } = 2 ^ exponent T n * (angle T e n).q * Scale.p (n + 1) ^ 2
+variable_hierarchy : ∀ (e : Tolerances),
+  Continuous (limit e) ∧
+    ∀ (T : Trees),
+      (ContDiff ℝ (↑⊤) (limit e T).up ∧
+          ContDiff ℝ (↑⊤) (limit e T).rev ∧
+            MeasureTheory.MeasurePreserving (⇑(limit e T).torus) area area ∧
+              MeasureTheory.MeasurePreserving (⇑(limit e T).torus.symm) area area) ∧
+        (∀ (n : ℕ),
+            height T e n = Scale.rows n (rank T n) ∧
+              actual T e n = (frame T e n).entry (phase T e n).past ∧
+                ∀ (j : Row T (n + 1)) (x : Row T n),
+                  Fintype.card { z // old T e n j z = x } = 2 ^ exponent T n * (angle T e n).q * Scale.p (n + 1) ^ 2) ∧
+          (∀ (t : ℕ),
+              ∃ n,
+                born T (t + 1) = n + 1 ∧
+                  rank T n = t ∧
+                    ∃ (h : t + 1 ≤ rank T (n + 1)),
+                      ∀ (j k : Row T (n + 1)),
+                        π T h j = π T h k ↔
+                          ∀ (z : Column T e n),
+                            Window.central (Scale.p (n + 1)) (frame T e n).grid.J ↑((run T e).step e n).k ↑z →
+                              name T e false n (old T e n j z) = name T e false n (old T e n k z)) ∧
+            (∀ (n t : ℕ) (h : t ≤ rank T n) (i : ℕ) (j k : Row T (n + i)),
+                π T ⋯ j = π T ⋯ k ↔ trace T e h i j = trace T e h i k) ∧
+              (∀ (n t : ℕ) (h : t + 1 ≤ rank T n) (q : Q T ⋯),
+                  Nat.card { y // lower T ⋯ h y = q } = 2 ^ (4 * Scale.E n)) ∧
+                (OddActions T e ↔ Symbolic.Branch.HasBranch T) ∧
+                  ∀ (n : ℕ),
+                    ∃ j k,
+                      π T ⋯ j ≠ π T ⋯ k ∧
+                        (∀ (g : Symbolic.Branch.Vector), (move T ⋯ g) (π T ⋯ j) ≠ π T ⋯ k) ∧
+                          Symbolic.Spacer.fbar (name T e true (n + 1) j) (name T e true (n + 1) k) ≤ 1 / ↑(n + 1)
+def ToralAbC.Nested.Variable.label : Trees → ℕ → List ℕ :=
+fun T i => node (History.active T (i + 1))
+def ToralAbC.Nested.Variable.rank : Trees → ℕ → ℕ :=
+fun T x => Nat.brecOn x (rank._f T)
+def ToralAbC.Nested.Variable.dim : ℕ → ℕ :=
+fun n => 4 * Scale.E n
+@[reducible] def ToralAbC.Nested.Variable.Vec : ℕ → Type :=
+fun n => Fin (dim n) → ZMod 2
+@[reducible] def ToralAbC.Nested.Variable.Code : ℕ → ℕ → Type :=
+fun n d => Fin d → Vec n
+def ToralAbC.Nested.Variable.vector : (n : ℕ) → Fin (Scale.size n) ≃ Vec n :=
+fun n => Fintype.equivOfCardEq ⋯
+def ToralAbC.Nested.Variable.vecCode : (n d : ℕ) → Graded.Digits (Scale.size n) d ≃ Code n d :=
+fun n d => Equiv.piCongrRight fun x => vector n
+@[reducible] def ToralAbC.Nested.Variable.slotsN : ℕ → ℕ :=
+fun n => Scale.size (n + 1)
+def ToralAbC.Nested.Variable.total : ℕ → Pos :=
+fun n => ⟨slotsN n, ⋯⟩
+def ToralAbC.Nested.Variable.pick : {n : ℕ} → Fin (slotsN n) → Fin (dim n) → Fin (dim (n + 1)) :=
+fun {n} l i => if hi : ↑i < n then ⟨↑i, ⋯⟩ else ⟨max n (↑l % dim (n + 1)), ⋯⟩
+def ToralAbC.Nested.Variable.encodeSlot : {n : ℕ} → Fin (slotsN n) → Vec (n + 1) → Vec n :=
+fun {n} l x i => x (pick l i)
+def ToralAbC.Nested.Variable.sample : Trees → (n : ℕ) → Symbolic.Branch.Vector → Vec n :=
+fun T n g i => if ↑i < n then g (label T ↑i) else 0
+def ToralAbC.Nested.Variable.present : Trees → ℕ → ℕ → Symbolic.Branch.Vector → Prop :=
+fun T n t g => Symbolic.Branch.Visible (cut (bits T) (History.active T n + 1)) t g
+def ToralAbC.Nested.Variable.mask : Trees → (n d : ℕ) → Symbolic.Branch.Vector → Code n d :=
+fun T n d g i => sample T n (Symbolic.Branch.rho (↑i) g)
+def ToralAbC.Nested.Variable.act : Trees → (n d : ℕ) → Symbolic.Branch.Vector → Equiv.Perm (Code n d) :=
+fun T n d g => Equiv.addRight (mask T n d g)
+def ToralAbC.Nested.Variable.trim : {n d u : ℕ} → d ≤ u → Code n u → Code n d :=
+fun {n d u} h x i => x (Fin.castLE h i)
+structure ToralAbC.Nested.Variable.Frame (n : ℕ) (a : Angle) (s : Pos) : Type
+number of parameters: 3
+fields:
+  ToralAbC.Nested.Variable.Frame.r : ℕ
+  ToralAbC.Nested.Variable.Frame.u : ℕ
+  ToralAbC.Nested.Variable.Frame.step : self.u = self.r ∨ self.u = self.r + 1
+  ToralAbC.Nested.Variable.Frame.oldEq : ↑s = Scale.rows n self.r
+  ToralAbC.Nested.Variable.Frame.groups : Pos
+constructor:
+  ToralAbC.Nested.Variable.Frame.mk {n : ℕ} {a : Angle} {s : Pos} (r u : ℕ) (step : u = r ∨ u = r + 1)
+    (oldEq : ↑s = Scale.rows n r) (groups : Pos) : Frame n a s
+def ToralAbC.Nested.Variable.Frame.grid : {n : ℕ} → {a : Angle} → {s : Pos} → Frame n a s → Scheduled.Stage n a s :=
+fun {n} {a} {s} F =>
+  let __src := Scheduled.scheduled a s ⋯ ⋯ F.groups;
+  { r := __src.r, u := __src.u, step := ⋯, b := __src.b, B := __src.B, hb := ⋯, hB := ⋯, evenB := ⋯,
+    ratio := __src.ratio, oldEq := ⋯, newEq := ⋯, J₀ := __src.J₀, p := __src.p, hp := ⋯, L := total n,
+    digit := Scheduled.digitCode ⋯ }
+@[reducible] def ToralAbC.Nested.Variable.Frame.New : {n : ℕ} → {a : Angle} → {s : Pos} → Frame n a s → Type :=
+fun {n} {a} {s} F => F.grid.Row
+@[reducible] def ToralAbC.Nested.Variable.Frame.Col : {n : ℕ} → {a : Angle} → {s : Pos} → Frame n a s → Type :=
+fun {n} {a} {s} F => Fin F.grid.k
+@[reducible] def ToralAbC.Nested.Variable.Frame.Block : {n : ℕ} → {a : Angle} → {s : Pos} → Frame n a s → Type :=
+fun {n} {a} {s} F => F.grid.Block
+def ToralAbC.Nested.Variable.Frame.oldCode : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → Fin ↑s ≃ Code n (F.r + 1) :=
+fun {n} {a} {s} F => F.grid.old.code.trans (vecCode n (F.grid.r + 1))
+def ToralAbC.Nested.Variable.Frame.newCode : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.New ≃ Code (n + 1) (F.u + 1) :=
+fun {n} {a} {s} F => F.grid.nextRows.code.trans (vecCode (n + 1) (F.grid.u + 1))
+def ToralAbC.Nested.Variable.Frame.slot : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.Block → Fin (slotsN n) → Fin (slotsN n) :=
+fun {n} {a} {s} F v l => if ↑v % 2 = 0 then l else l.rev
+def ToralAbC.Nested.Variable.Frame.base : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → Fin (Twist.blocks n a.q) → F.Block → Fin ↑s → Fin ↑s → Fin ↑s :=
+fun {n} {a} {s} F d v x y => if ↑v % 2 = 0 then if ↑d % 2 = 0 then x else y else if ↑d % 2 = 0 then y.rev else x.rev
+def ToralAbC.Nested.Variable.Frame.delta : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.New → F.Block → Fin (slotsN n) → Code n (F.r + 1) :=
+fun {n} {a} {s} F j v l i => encodeSlot (F.slot v l) (F.newCode j (F.grid.visible v i))
+def ToralAbC.Nested.Variable.Frame.perm : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.New → F.Block → Fin (slotsN n) → Equiv.Perm (Fin ↑s) :=
+fun {n} {a} {s} F j v l => (F.oldCode.trans (Equiv.addRight (F.delta j v l))).trans F.oldCode.symm
+def ToralAbC.Nested.Variable.Frame.whereAt : {n : ℕ} →
+  {a : Angle} →
+    {s : Pos} →
+      (F : Frame n a s) →
+        Fin (Twist.blocks n a.q) → Fin ↑F.groups → F.Block → Fin (slotsN n) → Fin ↑s → Fin ↑s → F.Col :=
+fun {n} {a} {s} F d g v l x y => F.grid.place (finProdFinEquiv (d, g)) v l x y
+def ToralAbC.Nested.Variable.Frame.raw : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.New → F.grid.Address → Fin ↑s :=
+fun {n} {a} {s} F j z =>
+  (F.perm j z.2.1 z.2.2.1)
+    (F.base
+      (finProdFinEquiv.symm
+          (have this := z.1;
+          this)).1
+      z.2.1 z.2.2.2.1 z.2.2.2.2)
+def ToralAbC.Nested.Variable.Frame.read : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.New → F.Col → Fin ↑s :=
+fun {n} {a} {s} F j i => F.raw j (F.grid.pack.symm i)
+def ToralAbC.Nested.Variable.Frame.oneSlot : {n : ℕ} →
+  {a : Angle} →
+    {s : Pos} →
+      (F : Frame n a s) → F.New → Fin (Twist.blocks n a.q) → F.Block → F.grid.Slot → Fin ↑s × Fin ↑s → Fin ↑s :=
+fun {n} {a} {s} F j d v l z => (F.perm j v l) (F.base d v z.1 z.2)
+def ToralAbC.Nested.Variable.Frame.oneBlock : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.New → Fin (Twist.blocks n a.q) → F.Block → F.grid.Tail → Fin ↑s :=
+fun {n} {a} {s} F j d v z => F.oneSlot j d v z.1 z.2
+def ToralAbC.Nested.Variable.Frame.oneGroup : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.New → Fin F.grid.J → F.Block × F.grid.Tail → Fin ↑s :=
+fun {n} {a} {s} F j g z =>
+  F.oneBlock j
+    (finProdFinEquiv.symm
+        (have this := g;
+        this)).1
+    z.1 z.2
+def ToralAbC.Nested.Variable.Frame.floorEll : ℕ → List (Pos × Pos × Pos) → ℕ :=
+fun n past => max (4 * Scale.R (n + 2) ^ 2) (9 * Symbolic.Rows.prevEll past ^ 2) + 2
+def ToralAbC.Nested.Variable.Frame.words : {n : ℕ} →
+  {a : Angle} → {s : Pos} → Frame n a s → List (Pos × Pos × Pos) → Words Bits n a s :=
+fun {n} {a} {s} F past =>
+  { c := F.grid.c, mult := ⋯, ratio := F.grid.ratio, even := ⋯, lower := Frame.floorEll n past,
+    divisor := ⟨1, Frame.words._proof_3⟩, letters := fun x z => F.read z.2 z.1, uniform := ⋯ }
+def ToralAbC.Nested.Variable.Frame.joint : {n : ℕ} →
+  {a : Angle} →
+    {s : Pos} →
+      (F : Frame n a s) →
+        F.New → Fin (Twist.blocks n a.q) → F.Block → F.grid.Slot → Fin ↑s × Fin ↑s → Fin ↑s × Fin ↑s :=
+fun {n} {a} {s} F j d v l z => (F.oneSlot j d v l z, F.oneSlot j ((finRotate (Twist.blocks n a.q)) d) v l z)
+def ToralAbC.Nested.Variable.Frame.pairRead : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.New → Fin (Twist.blocks n a.q) → Fin ↑F.grid.c → Fin ↑s × Fin ↑s :=
+fun {n} {a} {s} F j d i =>
+  (F.read j (finProdFinEquiv (d, i)), F.read j (finProdFinEquiv ((finRotate (Twist.blocks n a.q)) d, i)))
+def ToralAbC.Nested.Variable.Frame.stripe : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → Fin F.grid.J → Fin (Twist.blocks n a.q) :=
+fun {n} {a} {s} F g =>
+  (finProdFinEquiv.symm
+      (have this := g;
+      this)).1
+def ToralAbC.Nested.Variable.Frame.tag : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → Fin (Twist.blocks n a.q) → Code n (F.r + 1) :=
+fun {n} {a} {s} F d i x => if ↑i = F.r ∧ ↑d = 0 then 1 else 0
+def ToralAbC.Nested.Variable.Frame.stamp : {n : ℕ} →
+  {a : Angle} → {s : Pos} → Frame n a s → Fin (Twist.blocks n a.q) → Equiv.Perm (Fin ↑s) :=
+fun {n} {a} {s} F d => (F.oldCode.trans (Equiv.addRight (F.tag d))).trans F.oldCode.symm
+def ToralAbC.Nested.Variable.Frame.letter : {n : ℕ} →
+  {a : Angle} → {s : Pos} → (F : Frame n a s) → F.New → F.Col → Fin ↑s :=
+fun {n} {a} {s} F j z => (F.stamp (F.stripe (F.grid.pack.symm z).1)) (F.read j z)
+def ToralAbC.Nested.Variable.Frame.entry : {n : ℕ} →
+  {a : Angle} → {s : Pos} → Frame n a s → List (Pos × Pos × Pos) → Words Bits n a s :=
+fun {n} {a} {s} F past =>
+  { c := F.grid.c, mult := ⋯, ratio := F.grid.ratio, even := ⋯, lower := Frame.floorEll n past,
+    divisor := ⟨1, Frame.entry._proof_3⟩, letters := fun x z => F.letter z.2 z.1, uniform := ⋯ }
+def ToralAbC.Nested.Variable.Frame.central : {n : ℕ} → {a : Angle} → {s : Pos} → (F : Frame n a s) → F.Col → Prop :=
+fun {n} {a} {s} F z => Window.central F.grid.p F.grid.J F.grid.k ↑z
+structure ToralAbC.Nested.Variable.Config : Type
+number of parameters: 0
+fields:
+  ToralAbC.Nested.Variable.Config.r : ℕ
+  ToralAbC.Nested.Variable.Config.u : ℕ
+  ToralAbC.Nested.Variable.Config.step : self.u = self.r ∨ self.u = self.r + 1
+  ToralAbC.Nested.Variable.Config.groups : Pos
+constructor:
+  ToralAbC.Nested.Variable.Config.mk (r u : ℕ) (step : u = r ∨ u = r + 1) (groups : Pos) : Config
+def ToralAbC.Nested.Variable.history : Trees → ℕ → List (List ℕ) :=
+fun T n => List.ofFn fun i => label T ↑i
+def ToralAbC.Nested.Variable.budget : Trees → ℕ → Pos :=
+fun T n => ⟨2 ^ (2 * Scale.R (n + 1) ^ 2 + 1 + Encodable.encode (history T (n + 1))), ⋯⟩
+def ToralAbC.Nested.Variable.config : Trees → ℕ → Config :=
+fun T n => { r := rank T n, u := rank T (n + 1), step := ⋯, groups := budget T n }
+def ToralAbC.Nested.Variable.Config.frame : (C : Config) →
+  (n : ℕ) → (a : Angle) → (s : Pos) → ↑s = Scale.rows n C.r → Frame n a s :=
+fun C n a s h => { r := C.r, u := C.u, step := ⋯, oldEq := h, groups := C.groups }
+def ToralAbC.Nested.Variable.Config.stepWords : Config →
+  (n : ℕ) → (a : Angle) → (s : Pos) → List (Pos × Pos × Pos) → Words Bits n a s :=
+fun C n a s l => if h : ↑s = Scale.rows n C.r then (C.frame n a s h).entry l else Symbolic.Rows.nextWords n a s l
+def ToralAbC.Nested.Variable.book : Trees → Book Bits :=
+fun T => { initial := Plan.start, rows := Plan.base, words := fun n => (config T n).stepWords n }
+@[reducible] def ToralAbC.Nested.Variable.run : Trees → Tolerances → Recipe Bits :=
+fun T e => (book T).path e
+@[reducible] def ToralAbC.Nested.Variable.phase : Trees → Tolerances → (n : ℕ) → Phase Bits n :=
+fun T e n => (run T e).phase e n
+@[reducible] def ToralAbC.Nested.Variable.height : Trees → Tolerances → ℕ → ℕ :=
+fun T e n => ↑(phase T e n).s
+@[reducible] def ToralAbC.Nested.Variable.actual : (T : Trees) →
+  (e : Tolerances) → (n : ℕ) → Words Bits n ((book T).program.phase e n).a ((book T).program.phase e n).s :=
+fun T e n => (book T).entry e n
+@[reducible] def ToralAbC.Nested.Variable.angle : Trees → Tolerances → ℕ → Angle :=
+fun T e n => (phase T e n).a
+def ToralAbC.Nested.Variable.frame : (T : Trees) → (e : Tolerances) → (n : ℕ) → Frame n (angle T e n) (phase T e n).s :=
+fun T e n => (config T n).frame n (angle T e n) (phase T e n).s ⋯
+@[reducible] def ToralAbC.Nested.Variable.ell : Trees → Tolerances → ℕ → ℕ :=
+fun T e n => ↑((run T e).ell e n)
+def ToralAbC.Nested.Variable.through : Trees → Trees → ℕ → Prop :=
+fun S T n => ∀ i < n, label S i = label T i
+def ToralAbC.Nested.Variable.advance : Config → Tolerances → (n : ℕ) → Phase Bits n → Phase Bits (n + 1) :=
+fun C e n P =>
+  have W := C.stepWords n P.a P.s P.past;
+  have m := Instruction.move P W.instruction e;
+  m.nextPhase (m.late e)
+def ToralAbC.Nested.Variable.limit : Tolerances → Trees → Lift :=
+fun e T => family (book T) e T
+@[reducible] def ToralAbC.Nested.Variable.Row : Trees → ℕ → Type :=
+fun T n => Fin (Scale.rows n (rank T n))
+@[reducible] def ToralAbC.Nested.Variable.Column : Trees → Tolerances → ℕ → Type :=
+fun T e n => (frame T e n).Col
+def ToralAbC.Nested.Variable.code : (T : Trees) → (n : ℕ) → Row T n ≃ Code n (rank T n + 1) :=
+fun T n => (Graded.numerical n (rank T n)).code.trans (vecCode n (rank T n + 1))
+def ToralAbC.Nested.Variable.toNext : (T : Trees) → (e : Tolerances) → (n : ℕ) → Row T (n + 1) ≃ (frame T e n).New :=
+fun T e n => (finCongr ⋯).symm
+def ToralAbC.Nested.Variable.fromOld : (T : Trees) → (e : Tolerances) → (n : ℕ) → Fin (height T e n) ≃ Row T n :=
+fun T e n => finCongr ⋯
+def ToralAbC.Nested.Variable.old : (T : Trees) → (e : Tolerances) → (n : ℕ) → Row T (n + 1) → Column T e n → Row T n :=
+fun T e n j z => (fromOld T e n) ((frame T e n).letter ((toNext T e n) j) z)
+def ToralAbC.Nested.Variable.nativeRow : (T : Trees) →
+  (e : Tolerances) → (n : ℕ) → Row T (n + 1) ≃ Graded.RowOf (actual T e n) :=
+fun T e n => (toNext T e n).trans (Graded.rowMap ⋯).symm
+def ToralAbC.Nested.Variable.nativeCol : (T : Trees) →
+  (e : Tolerances) → (n : ℕ) → Column T e n ≃ Graded.ColOf (actual T e n) :=
+fun T e n => Graded.colMap ⋯
+@[reducible] def ToralAbC.Nested.Variable.roster : (T : Trees) →
+  (n : ℕ) → Graded.Roster (Fin (Scale.rows n (rank T n))) (Scale.size n) (rank T n + 1) :=
+fun T n => Graded.numerical n (rank T n)
+@[reducible] def ToralAbC.Nested.Variable.Q : (T : Trees) → {n t : ℕ} → t ≤ rank T n → Type :=
+fun T {n t} h => (roster T n).Level ⋯
+def ToralAbC.Nested.Variable.π : (T : Trees) → {n t : ℕ} → (h : t ≤ rank T n) → Row T n → Q T h :=
+fun T {n t} h j => (roster T n).project ⋯ j
+def ToralAbC.Nested.Variable.expose : (T : Trees) → {n t : ℕ} → (h : t ≤ rank T n) → Q T h ≃ Code n t :=
+fun T {n t} h => ((roster T n).display ⋯).trans (vecCode n t)
+def ToralAbC.Nested.Variable.lower : (T : Trees) → {n t u : ℕ} → (h : t ≤ u) → (k : u ≤ rank T n) → Q T k → Q T ⋯ :=
+fun T {n t u} h k => (roster T n).truncate h ⋯
+def ToralAbC.Nested.Variable.move : (T : Trees) →
+  {n t : ℕ} → (h : t ≤ rank T n) → Symbolic.Branch.Vector → Equiv.Perm (Q T h) :=
+fun T {n t} h g => ((expose T h).trans (act T n t g)).trans (expose T h).symm
+def ToralAbC.Nested.Variable.wordLength : Trees → Tolerances → Bool → ℕ → ℕ :=
+fun T e tw x => Nat.brecOn x (wordLength._f T e tw)
+def ToralAbC.Nested.Variable.join : (T : Trees) →
+  (e : Tolerances) →
+    Bool → (n : ℕ) → (Column T e n → List Symbolic.Decoration.Letter) → List Symbolic.Decoration.Letter :=
+fun T e tw n f =>
+  if tw = true then Symbolic.Decoration.twist n (angle T e n) (↑(frame T e n).grid.c) (ell T e n) f
+  else Symbolic.Decoration.cat f
+def ToralAbC.Nested.Variable.name : (T : Trees) →
+  Tolerances → Bool → (n : ℕ) → Row T n → List Symbolic.Decoration.Letter :=
+fun T e tw x x_1 => Nat.brecOn (motive := fun x => Row T x → List Symbolic.Decoration.Letter) x (name._f T e tw) x_1
+def ToralAbC.Nested.Variable.language : Trees → Tolerances → Bool → ℕ → Set (List Symbolic.Decoration.Letter) :=
+fun T e tw n => Set.range (name T e tw n)
+def ToralAbC.Nested.Variable.index : (T : Trees) →
+  (e : Tolerances) → (tw : Bool) → (n : ℕ) → Row T n ≃ ↑(language T e tw n) :=
+fun T e tw n => Equiv.ofInjective (name T e tw n) ⋯
+def ToralAbC.Nested.Variable.κ : (T : Trees) →
+  (e : Tolerances) → (n : ℕ) → ↑(language T e false n) ≃ ↑(language T e true n) :=
+fun T e n => (index T e false n).symm.trans (index T e true n)
+def ToralAbC.Nested.Variable.occurrences : (T : Trees) → Tolerances → (m i : ℕ) → Row T (m + i) → List (Row T m) :=
+fun T e m x x_1 => Nat.brecOn (motive := fun x => Row T (m + x) → List (Row T m)) x (occurrences._f T e m) x_1
+def ToralAbC.Nested.Variable.copies : Trees → Tolerances → ℕ → ℕ → ℕ :=
+fun T e m x => Nat.brecOn x (copies._f T e m)
+def ToralAbC.Nested.Variable.trace : (T : Trees) →
+  Tolerances → {m t : ℕ} → (h : t ≤ rank T m) → (i : ℕ) → Row T (m + i) → List (Q T h) :=
+fun T e {m t} h i j => List.map (π T h) (occurrences T e m i j)
+def ToralAbC.Nested.Variable.born : Trees → ℕ → ℕ :=
+fun T t => Nat.find ⋯
+def ToralAbC.Nested.Variable.Sparse : {α ι : Type} → List α → (ι → List α) → Prop :=
+fun {α ι} x f =>
+  (∀ (i : ι), (f i).length = x.length) ∧ ∀ (p : ℕ) (i j : ι), (f i)[p]? ≠ x[p]? → (f j)[p]? ≠ x[p]? → i = j
+def ToralAbC.Nested.Variable.changed : {α : Type} → [DecidableEq α] → (x : List α) → List α → Finset (Fin x.length) :=
+fun {α} [DecidableEq α] x y => {i | y[↑i]? ≠ x[↑i]?}
+def ToralAbC.Nested.Variable.spare : (n : ℕ) → Fin (n + 1) → Fin (dim (n + 1)) :=
+fun n i => ⟨n + 1 + ↑i, ⋯⟩
+def ToralAbC.Nested.Variable.trial : (n d : ℕ) → Fin (n + 1) → Code (n + 1) d :=
+fun n d i x p => if p = spare n i then 1 else 0
+def ToralAbC.Nested.Variable.origin : (T : Trees) → (n : ℕ) → Row T (n + 1) :=
+fun T n => (code T (n + 1)).symm 0
+def ToralAbC.Nested.Variable.probe : (T : Trees) → (n : ℕ) → Fin (n + 1) → Row T (n + 1) :=
+fun T n i => (code T (n + 1)).symm (trial n (rank T (n + 1) + 1) i)
+def ToralAbC.Nested.Variable.bodies : (T : Trees) →
+  (e : Tolerances) → (n : ℕ) → Row T (n + 1) → Column T e n → List Symbolic.Decoration.Letter :=
+fun T e n j z => name T e true n (old T e n j z)
+def ToralAbC.Nested.Variable.core : (T : Trees) →
+  Tolerances → (n : ℕ) → Row T (n + 1) → ℕ → ℕ → List Symbolic.Decoration.Letter :=
+fun T e n j o L => Symbolic.Spacer.twistCore n (angle T e n) (↑(frame T e n).grid.c) (ell T e n) (bodies T e n j) o L
+def ToralAbC.Nested.Variable.groupVector : (T : Trees) → (n t : ℕ) → { g // present T n t g } → Fin n → ZMod 2 :=
+fun T n t g i => ↑g (label T ↑i)
+def ToralAbC.Nested.Variable.Compatible : Trees → (ℕ → Symbolic.Branch.Vector) → Prop :=
+fun T g =>
+  ∀ (d t : ℕ) (hd : d ≤ t),
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ (ht : t + 1 ≤ rank T n) (q : Q T ht), lower T ⋯ ht ((move T ht (g t)) q) = (move T ⋯ (g d)) (lower T ⋯ ht q)
+def ToralAbC.Nested.Variable.Reverses : Trees → Tolerances → (ℕ → Symbolic.Branch.Vector) → Prop :=
+fun T e g =>
+  ∀ (t : ℕ),
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ (ht : t + 1 ≤ rank T n) (j : Row T (n + 1)),
+        ∃ k,
+          π T ⋯ k = (move T ⋯ (g t)) (π T ⋯ j) ∧
+            ∀ (z : Column T e n), π T ht (old T e n k z) = (move T ht (g t)) (π T ht (old T e n j (Fin.rev z)))
+def ToralAbC.Nested.Variable.OddActions : Trees → Tolerances → Prop :=
+fun T e =>
+  ∃ g,
+    (∀ (t : ℕ), Symbolic.Branch.parity (g t) = 1) ∧
+      (∀ (t : ℕ), ∀ᶠ (n : ℕ) in Filter.atTop, present T n t (g t)) ∧ Compatible T g ∧ Reverses T e g
+def ToralAbC.Nested.Variable.exponent : Trees → ℕ → ℕ :=
+fun T n =>
+  n + 2 + (2 * Scale.R (n + 1) ^ 2 + 1 + Encodable.encode (history T (n + 1))) + 1 + dim (n + 1) +
+    dim n * (rank T n + 1)
+PASS checked types exit 0
