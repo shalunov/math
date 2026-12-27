@@ -1,0 +1,9 @@
+import DouchaBaseReturn16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+open IU16410.DouchaMixed
+#check @signed_contiguous_base_return
+#check @signed_contiguous_return_from_identity
+#print axioms IU16410.DouchaMixed.signed_contiguous_base_return
+#print axioms IU16410.DouchaMixed.signed_contiguous_return_from_identity

@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| Appendix A.2.1 | [Actual configured two-stage graded rosters](preserved-codex/a21-graded-configured-roster/README.md) | Exact original depth-two birth and no-birth labels/quotients; no all-depth Q6 or whole. |
+| §16.4.10 | [Actual contiguous signed base-return](preserved-codex/16410-doucha-base-return/README.md) | Literal contiguous original base-return subword over actual signed factors, not the metric host. |
+| §4.10.1 | [Actual early ranks of original physical addresses](preserved-codex/4101-first-address-ranks/README.md) | First actual higher physical address ranks and the possible rank-six parent. |
 | §4.10.1 | [Actual internal third-cut output graph](preserved-codex/4101-three-sort-output/README.md) | One genuine internal graph with complete three-sort output readback. |
 | §4.10.1 | [Actual Borel three-sort transition](preserved-codex/4101-three-sort-stage-borel/README.md) | Exact actual transition with genuine top and middle roster targets. |
 | §4.10.1 | [Actual original third-positive-prefix Borel range map](preserved-codex/4101-third-prefix-range/README.md) | Actual RangeInto at the third positive original cut: one Borel graph, preserve and reflect, no whole. |

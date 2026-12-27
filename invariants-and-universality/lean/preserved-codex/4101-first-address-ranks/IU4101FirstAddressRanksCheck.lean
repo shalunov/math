@@ -1,0 +1,11 @@
+import IU4101FirstAddressRanks
+#check IU4101FirstAddressRanks.previous_triple_shape
+#print axioms IU4101FirstAddressRanks.previous_triple_shape
+#check IU4101FirstAddressRanks.no_parent_zero_through_third
+#print axioms IU4101FirstAddressRanks.no_parent_zero_through_third
+#check IU4101FirstAddressRanks.fourth_rank_not_scheduled
+#print axioms IU4101FirstAddressRanks.fourth_rank_not_scheduled
+#check IU4101FirstAddressRanks.fifth_rank_not_scheduled
+#print axioms IU4101FirstAddressRanks.fifth_rank_not_scheduled
+#check IU4101FirstAddressRanks.sixth_parent_rank
+#print axioms IU4101FirstAddressRanks.sixth_parent_rank

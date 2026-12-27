@@ -1,0 +1,1 @@
+Genuine next address-boundary arithmetic for original triple-spaced physical layout: rank three may be scheduled as root but has no parent; fourth/fifth ranks cannot be scheduled; any real rank-six parent must be exactly rank three. Existing exact raw parent provider is reused, no parent value transport or higher RangeInto claim.
