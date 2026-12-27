@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual full Borel physical successor record restriction](preserved-codex/4101-physical-record-restriction/README.md) | Actual full original Borel record restriction b|U, with exact retained fields and no Core placement. |
 | §16.4.10 | [Actual descending-depth sweep with identity at every node](preserved-codex/16410-doucha-descending-depths/README.md) | Actual all-depth sweep on the original signed-tree instance, preserving the paired data; no norm or whole. |
 | §4.10.1 | [Actual canonical successor rendering primitives](preserved-codex/4101-successor-render-primitives/README.md) | Exact canonical alias and genuine three-sort successor rho. |
 | §4.10.1 | [Actual Borel physical key positions and ordered filtering](preserved-codex/4101-physical-key-borel/README.md) | True semantic U key positions and exact ordered key filtering. |

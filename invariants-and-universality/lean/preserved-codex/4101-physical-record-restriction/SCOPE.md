@@ -1,0 +1,1 @@
+§4.10.1 actual full original-basis physical Borel successor record restriction b|U. Includes visible m, optional same original parent label and canonically lifted separate parent word, separate main word, exactly retained triples in original order with every key position, retained integer and rendered word. No discarded fields or whole Core claim.
