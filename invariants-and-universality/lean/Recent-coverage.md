@@ -1,6 +1,6 @@
 # Partial formalization: new checked results
 
-Edition X has checked Lean proofs for **391 of 425** numbered results. This includes 390 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
+Edition X has checked Lean proofs for **392 of 425** numbered results. This includes 391 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
 
 The statement references below use the [published manuscript](https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf). The theorem labels and statements in this batch are unchanged from the source revision used for formalization. This is partial coverage, not a proof of every result in a listed section. Each row uses stock Lean 4.35.0 and pinned Mathlib with no nonstandard axioms. This is local Lean verification, not a hosted Palomar verdict.
 
@@ -184,6 +184,7 @@ Run `bash verified/replay.sh algebra-followup` to rebuild this lane from source 
 | 16.4.9 | [OmittedMetrizableGroupsExact](verified/followup/OmittedMetrizableGroupsExact.lean) |
 | 17.6.5 | [HolyQuestionFourOneExact](verified/followup/HolyQuestionFourOneExact.lean) |
 | 17.9.3 | [An additional range of host cardinals](group/AdditionalHosts.lean#L724) | One host for each printed tensor and group class when 2^&lt;κ = κ, including singular countable-cofinality strong limits. [Verification notes](preserved-codex/1793/README.md) |
+| 17.9.4 | [Missing face tables](preserved-codex/1794-whole-missing-face-tables/src/IUOrdinaryFaces1794.lean#L15), [verification](preserved-codex/1794-whole-missing-face-tables/README.md) | In arbitrary represented transitive grounds, the exact tagged-face universality number for every finite arity in both Cohen regimes and the general guarded Boolean regime, on the whole ordinary hereditary-name valuation. |
 | 17.14.1 | [Bounded-degree planar hosts](preserved-codex/17141/KoebeWork/Theorem17141.lean#L12-L19) | One countable connected induced host of finite degree for all countable planar guests of each finite degree bound; arbitrary ordinary-host conversion with cubic and subcubic quadratic bounds. Actual marked finite circle packing and continuous-arc planarity translation are proved. [Verification](preserved-codex/17141/README.md) |
 | 17.10.1 | [Metric hosts](preserved-codex/17101/Endpoint.lean#L53-L57) | A common compact host iff uniform total boundedness; exact compact joint number 𝔡 and separable locally compact joint number 𝔠, all for the original isometric arrows. [Verification](preserved-codex/17101/README.md) |
 | 17.9.7 | [ShkarinProblemSixExact](verified/followup/ShkarinProblemSixExact.lean) |
