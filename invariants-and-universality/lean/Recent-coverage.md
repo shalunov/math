@@ -606,6 +606,7 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 2.3.4 | [IU234Whole](preserved-codex/234-whole/src/IU234Whole.lean) | Both original simultaneous separation readings and both directed harmonic primeness implications. [Exact verification](preserved-codex/234-whole/README.md). |
 | 8.11.3 | [IU8113Whole](preserved-codex/8113-whole/next/src/IU8113Whole.lean#L73) | The actual four-way internal equivalence, with all degree events and moving rather than fixed oracles for the positive-closed and Schnorr tests. [Exact verification](preserved-codex/8113-whole/README.md). |
+| 8.11.4 | [Borel tests for relative randomness](preserved-codex/8114-whole-relative-randomness-equivalence/src/YuEquivalence8114.lean#L21) | Under only the original model's DC, proves pairwise equivalence of Borel cone-law transfer, a degree-invariant Borel relative-random map, and Borel uniform selection for arbitrary countable Borel equivalence relations and positive Borel sections. The fixed original board is decided via the already checked same-model §8.11.1 transfer, not assumed. [Exact verification](preserved-codex/8114-whole-relative-randomness-equivalence/README.md). |
 
 | 8.5.1 | [IU851Representation](preserved-codex/851-whole/src/IU851Representation.lean#L35) | Printed representation for arbitrary internal countable-fiber surjections, with actual completed indicator law and the canonical fair probability in the same AD model. [Exact verification](preserved-codex/851-whole/README.md). |
 
