@@ -1,0 +1,15 @@
+# Fixed-cardinal independence (§17.9.6)
+
+[Lean theorem](src/Shkarin1796.lean#L18) · [Printed statement](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Boundary-of-Universality.tex#L5803-L5817) · [Original named kernel check](logs/Shkarin1796.kernel) · [Original proof notes](original/README.md)
+
+In the same internal cardinal $\aleph_{\omega_1}$, the proof gives a GCH ground with positive universal hosts and an actual cardinal-preserving Cohen extension with no such single hosts. The four group conclusions concern metrizable groups, metrizable abelian groups, arbitrary Hausdorff abelian topological groups, and metrizable groups in each fixed nontrivial group variety. At every internal real $p>2$, it gives the corresponding Clarkson Banach conclusions for real-linear isomorphisms onto subspaces. The internal covering lists in the negative model have minimum size $2^\kappa$. The unconditional ordinary $p=2$ clause gives a real-linear isometric Hilbert-space host at every infinite density bound.
+
+The relative consistency statements use [the formalization's set-sized first-order membership model convention](https://github.com/shalunov/math/blob/cfacdbc92e354d4e8bb69b31e30f2c812b5ec7af/invariants-and-universality/lean/preserved-codex/16410-scoped/CohenModel.lean): no external countability, transitivity, well-foundedness or cardinal-arithmetic strengthening is assumed. The source states both equivalences to model existence; it does not claim a separate Lean theorem about syntactic ZFC proof consistency.
+
+## Original checks and inputs
+
+The original stock Lean 4.35.0 checks covered 94 proof modules and 15 audit modules, each with trust-zero compilation and a separate named kernel check, and 319 named reports using only stock axioms or none. See the [check table](receipts/checks.tsv), [axiom reports](receipts/axioms.tsv), [audit coverage](receipts/coverage.tsv) and [replay guide](REPLAY.md). The complete 5,553-row original import order and provider ledger are in the delivery table below.
+
+The already published [Histories and Positive predecessors](https://github.com/shalunov/math/tree/e0c361f6f1b8f34d0400939fad27a4171aa4ed8a/invariants-and-universality/lean/preserved-codex/1796-histories-and-upper-bounds) are not recopied. The [immutable provider map](IMMUTABLE-PROVIDERS.tsv.part-001) continues through IMMUTABLE-PROVIDERS.tsv.part-003. It identifies 550 nonplatform dependencies, including the three original analytic imports, by commit, path and original content and object fingerprints. The [Histories evidence pins](HISTORIES-EVIDENCE-PINS.tsv) identify the sixteen exact input ledgers.
+
+[ARCHIVE-DELIVERY.tsv](ARCHIVE-DELIVERY.tsv) preserves all 362 original normal files, with byte counts, SHA-256 and Git blobs. Concatenate pieces in their listed order. Restore each historical root only where indicated: `@ORIGINAL_WORKSPACE_ROOT@/` to `/workspace/`, `@ORIGINAL_TMP_ROOT@/` to `/tmp/`, and `@ORIGINAL_SHARED_MEMORY_ROOT@/` to `/dev/shm/`. No source body is changed and no compiled objects are included. [SHA256SUMS](SHA256SUMS) is the original manifest.

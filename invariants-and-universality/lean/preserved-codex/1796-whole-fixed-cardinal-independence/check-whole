@@ -1,0 +1,31 @@
+#!/bin/bash
+set -eu
+umask 077
+cd @ORIGINAL_WORKSPACE_ROOT@/Lower1796
+source ./env-whole
+root="$PWD"
+mod="$1"
+dir=${2:-src}
+cc="$root/logs/$mod.log"
+kc="$root/logs/$mod.kernel"
+test -f "$dir/$mod.lean"
+if [ -f "$cc" ] && [ "$(tail -1 "$cc")" = "exit 0" ]; then exit 3; fi
+run_log () {
+  logfile="$1"
+  shift
+  echo "+ $*" > "$logfile"
+  result=0
+  "$@" >> "$logfile" 2>&1 || result="$?"
+  echo "exit $result" >> "$logfile"
+  if [ "$result" != "0" ]; then
+    head -55 "$logfile"
+    exit "$result"
+  fi
+}
+cd "$dir"
+run_log "$cc" lean --trust=0 -j2 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$root/objects/$mod.olean" "$mod.lean"
+if [ "$dir" = "src" ]; then
+  cd "$root/objects"
+  run_log "$kc" leanchecker -v "$mod"
+  tail -2 "$kc"
+fi
