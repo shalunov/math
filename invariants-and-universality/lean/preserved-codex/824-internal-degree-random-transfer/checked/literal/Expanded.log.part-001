@@ -1,0 +1,817 @@
+LEAN_PATH=original-workspace/IU824/degree/checked/obj:original-workspace/IU824/relative/checked/obj:original-workspace/IU824/selector/checked/obj:original-workspace/IU824/ordinary/final/obj:original-workspace/IU824/ordinary/check/obj:original-workspace/IU824/clean/obj:original-workspace/scratch/brief/obj
+$ ['lean', '-t0', '-j1', '-DwarningAsError=true', 'original-workspace/IU824/degree/checked/literal/Expanded.lean']
+structure IU16410.Sets.{u} : Type (u + 1)
+number of parameters: 0
+fields:
+  IU16410.Sets.obj.{u} : Type u
+  IU16410.Sets.mem.{u} : IU16410.Sets.obj.{u} self → IU16410.Sets.obj.{u} self → Prop
+  IU16410.Sets.empty.{u} : IU16410.Sets.obj.{u} self
+  IU16410.Sets.pair.{u} : IU16410.Sets.obj.{u} self → IU16410.Sets.obj.{u} self → IU16410.Sets.obj.{u} self
+  IU16410.Sets.sUnion.{u} : IU16410.Sets.obj.{u} self → IU16410.Sets.obj.{u} self
+  IU16410.Sets.power.{u} : IU16410.Sets.obj.{u} self → IU16410.Sets.obj.{u} self
+  IU16410.Sets.app.{u} : IU16410.Sets.obj.{u} self → IU16410.Sets.obj.{u} self → IU16410.Sets.obj.{u} self
+  IU16410.Sets.omega.{u} : IU16410.Sets.obj.{u} self
+  IU16410.Sets.omegaOne.{u} : IU16410.Sets.obj.{u} self
+  IU16410.Sets.omegaTwo.{u} : IU16410.Sets.obj.{u} self
+  IU16410.Sets.K.{u} : IU16410.Sets.obj.{u} self
+constructor:
+  IU16410.Sets.mk.{u} (obj : Type u) (mem : obj → obj → Prop) (empty : obj) (pair : obj → obj → obj)
+    (sUnion power : obj → obj) (app : obj → obj → obj) (omega omegaOne omegaTwo K : obj) : IU16410.Sets.{u}
+def IU16410.Sets.Map.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M f a b =>
+  And
+    (∀ (t : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.mem.{u} M t f →
+        @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun x =>
+          And (IU16410.Sets.mem.{u} M x a)
+            (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) t (IU16410.Sets.ordered.{u} M x (IU16410.Sets.app.{u} M f x))))
+    (∀ (x : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.mem.{u} M x a →
+        And (IU16410.Sets.mem.{u} M (IU16410.Sets.app.{u} M f x) b)
+          (IU16410.Sets.atPair.{u} M f x (IU16410.Sets.app.{u} M f x)))
+def IU16410.Sets.Equinum.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M a b =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun f =>
+    And (IU16410.Sets.Map.{u} M f a b) (And (IU16410.Sets.InjOn.{u} M f a) (IU16410.Sets.Onto.{u} M f a b))
+def IU16410.Sets.Ordinal.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → Prop :=
+fun M a =>
+  And (IU16410.Sets.isTrans.{u} M a)
+    (And (∀ (x : IU16410.Sets.obj.{u} M), IU16410.Sets.mem.{u} M x a → IU16410.Sets.isTrans.{u} M x)
+      (∀ (x y : IU16410.Sets.obj.{u} M),
+        IU16410.Sets.mem.{u} M x a →
+          IU16410.Sets.mem.{u} M y a →
+            Or (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) x y)
+              (Or (IU16410.Sets.mem.{u} M x y) (IU16410.Sets.mem.{u} M y x))))
+inductive IU16410.Formula : Type
+number of parameters: 0
+constructors:
+IU16410.Formula.eq : Nat → Nat → IU16410.Formula
+IU16410.Formula.mem : Nat → Nat → IU16410.Formula
+IU16410.Formula.bot : IU16410.Formula
+IU16410.Formula.imp : IU16410.Formula → IU16410.Formula → IU16410.Formula
+IU16410.Formula.all : IU16410.Formula → IU16410.Formula
+def IU16410.Formula.holds.{u} : {X : Type u} → (X → X → Prop) → (Nat → X) → IU16410.Formula → Prop :=
+fun {X} e s x => @IU16410.Formula.brecOn.{u + 1} (fun x => (Nat → X) → Prop) x (@IU16410.Formula.holds._f.{u} X e) s
+def IU16410.push.{u} : {X : Type u} → X → (Nat → X) → Nat → X :=
+fun {X} x s x_1 => IU16410.push.match_1.{u + 1} (fun x => X) x_1 (fun _ => x) fun n => s n
+@[reducible] def Brief824.Indexed.O.{u} : IU16410.Sets.{u} → Type (max 0 u) :=
+fun M => @Subtype.{u + 1} (IU16410.Sets.obj.{u} M) fun i => Brief824.nat.{u} M i
+def Brief824.Indexed.pair.{u} : {M : IU16410.Sets.{u}} →
+  Brief824.ZF.{u} M → Brief824.Indexed.O.{u} M → Brief824.Indexed.O.{u} M → Brief824.Indexed.O.{u} M :=
+fun {M} h i k =>
+  have t := @Brief824.Indexed.pair._proof_1.{u} M h i k;
+  @Subtype.mk.{u + 1} (IU16410.Sets.obj.{u} M) (fun i => Brief824.nat.{u} M i)
+    (@Classical.choose.{u + 1} (IU16410.Sets.obj.{u} M)
+      (Brief824.idx.{u} M (@Subtype.val.{u + 1} (IU16410.Sets.obj.{u} M) (fun i => Brief824.nat.{u} M i) i)
+        (@Subtype.val.{u + 1} (IU16410.Sets.obj.{u} M) (fun i => Brief824.nat.{u} M i) k))
+      t)
+    (@Brief824.Indexed.pair._proof_2.{u} M h i k)
+def Brief824.Indexed.zero.{u} : {M : IU16410.Sets.{u}} → Brief824.ZF.{u} M → Brief824.Indexed.O.{u} M :=
+fun {M} h =>
+  @Subtype.mk.{u + 1} (IU16410.Sets.obj.{u} M) (fun i => Brief824.nat.{u} M i) (IU16410.Sets.empty.{u} M)
+    (@Brief824.ZF.zero_nat.{u} M h)
+def Brief824.Indexed.one.{u} : {M : IU16410.Sets.{u}} → Brief824.ZF.{u} M → Brief824.Indexed.O.{u} M :=
+fun {M} h => @Brief824.Indexed.next.{u} M h (@Brief824.Indexed.zero.{u} M h)
+def Brief824.Indexed.two.{u} : {M : IU16410.Sets.{u}} → Brief824.ZF.{u} M → Brief824.Indexed.O.{u} M :=
+fun {M} h => @Brief824.Indexed.next.{u} M h (@Brief824.Indexed.one.{u} M h)
+def Brief824.Relative.pureZFC.{u} : IU16410.Sets.{u} → Prop :=
+fun M => And (Brief824.ZF.{u} M) (Brief824.Relative.choice.{u} M)
+def Brief824.Relative.choice.{u} : IU16410.Sets.{u} → Prop :=
+fun M =>
+  ∀ (A : IU16410.Sets.obj.{u} M),
+    @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun R =>
+      And (IU16410.Sets.Ordinal.{u} M R) (IU16410.Sets.Equinum.{u} M A R)
+def Brief824.Relative.inside.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M p x =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun a =>
+    @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun X =>
+      And (IU16410.Sets.Ordinal.{u} M a) (And (Brief824.Relative.level.{u} M p a X) (IU16410.Sets.mem.{u} M x X))
+def Brief824.Relative.sharesOrdinals.{u, v} : {M : IU16410.Sets.{u}} →
+  {N : IU16410.Sets.{v}} → Brief824.Inner.{v, u} N M → Prop :=
+fun {M} {N} j =>
+  ∀ (a : IU16410.Sets.obj.{u} M),
+    IU16410.Sets.Ordinal.{u} M a →
+      @Exists.{v + 1} (IU16410.Sets.obj.{v} N) fun i =>
+        And (IU16410.Sets.Ordinal.{v} N i) (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) (@Brief824.Inner.i.{v, u} N M j i) a)
+def Brief824.Relative.wellOrder.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M A E =>
+  And (Brief824.Rank.wf.{u} M A E)
+    (And
+      (∀ (x y : IU16410.Sets.obj.{u} M),
+        IU16410.Sets.mem.{u} M x A →
+          IU16410.Sets.mem.{u} M y A →
+            Or (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) x y)
+              (Or (IU16410.Sets.atPair.{u} M E x y) (IU16410.Sets.atPair.{u} M E y x)))
+      (∀ (x y z : IU16410.Sets.obj.{u} M),
+        IU16410.Sets.mem.{u} M x A →
+          IU16410.Sets.mem.{u} M y A →
+            IU16410.Sets.mem.{u} M z A →
+              IU16410.Sets.atPair.{u} M E x y → IU16410.Sets.atPair.{u} M E y z → IU16410.Sets.atPair.{u} M E x z))
+def Brief824.UnionCode.Borel.{u} : {M : IU16410.Sets.{u}} → Brief824.ZF.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun {M} h q =>
+  And (@Brief824.UnionCode.ordinary.{u} M h q) (@Brief824.UnionCode.plain.{u} M (@Brief824.UnionCode.decode.{u} M h q))
+def Brief824.UnionCode.plain.{u} : {M : IU16410.Sets.{u}} → Brief824.UnionCode.Lists.{u} M → Prop :=
+fun {M} L =>
+  ∀ (i : Brief824.Indexed.O.{u} M),
+    Or
+      (∀ (j : Brief824.Indexed.O.{u} M),
+        And (Not (@Brief824.UnionCode.Lists.X.{u} M L i j))
+          (And (Not (@Brief824.UnionCode.Lists.Y.{u} M L i j)) (Not (@Brief824.UnionCode.Lists.neg.{u} M L i j))))
+      (Or
+        (@Exists.{u + 1} (Brief824.Indexed.O.{u} M) fun a =>
+          ∀ (j : Brief824.Indexed.O.{u} M),
+            And (Not (@Brief824.UnionCode.Lists.X.{u} M L i j))
+              (And (Not (@Brief824.UnionCode.Lists.Y.{u} M L i j))
+                (And (Not (@Brief824.UnionCode.Lists.pos.{u} M L i j))
+                  (Iff (@Brief824.UnionCode.Lists.neg.{u} M L i j) (@Eq.{u + 1} (Brief824.Indexed.O.{u} M) j a)))))
+        (Or
+          (@Exists.{u + 1} (Brief824.Indexed.O.{u} M) fun a =>
+            ∀ (j : Brief824.Indexed.O.{u} M),
+              And (Iff (@Brief824.UnionCode.Lists.X.{u} M L i j) (@Eq.{u + 1} (Brief824.Indexed.O.{u} M) j a))
+                (And (Not (@Brief824.UnionCode.Lists.Y.{u} M L i j))
+                  (And (Not (@Brief824.UnionCode.Lists.pos.{u} M L i j))
+                    (Not (@Brief824.UnionCode.Lists.neg.{u} M L i j)))))
+          (@Exists.{u + 1} (Brief824.Indexed.O.{u} M) fun a =>
+            ∀ (j : Brief824.Indexed.O.{u} M),
+              And (Not (@Brief824.UnionCode.Lists.X.{u} M L i j))
+                (And (Iff (@Brief824.UnionCode.Lists.Y.{u} M L i j) (@Eq.{u + 1} (Brief824.Indexed.O.{u} M) j a))
+                  (And (Not (@Brief824.UnionCode.Lists.pos.{u} M L i j))
+                    (Not (@Brief824.UnionCode.Lists.neg.{u} M L i j)))))))
+def Brief824.UnionCode.accepts.{u} : {M : IU16410.Sets.{u}} →
+  Brief824.UnionCode.Lists.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Brief824.Indexed.O.{u} M → Prop :=
+fun {M} L x y k =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun V =>
+    And (@Brief824.UnionCode.solves.{u} M L x y V)
+      (@Exists.{u + 1} (Brief824.Indexed.O.{u} M) fun i =>
+        And (@Brief824.UnionCode.Lists.out.{u} M L k i) (Brief824.Indexed.Holds.{u} M V i))
+def Brief824.Ordinary.test.{u} : {M : IU16410.Sets.{u}} →
+  Brief824.ZF.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun {M} h q x r =>
+  @Brief824.UnionCode.accepts.{u} M (@Brief824.UnionCode.decode.{u} M h q) x r (@Brief824.Indexed.zero.{u} M h)
+def Brief824.Abacus.computes.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M x y =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun l =>
+    @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun p =>
+      And (Brief824.nat.{u} M l)
+        (And (IU16410.Sets.Map.{u} M p l (IU16410.Sets.omega.{u} M))
+          (∀ (n : IU16410.Sets.obj.{u} M),
+            Brief824.nat.{u} M n → Brief824.Abacus.run.{u} M y l p n (IU16410.Sets.app.{u} M x n)))
+def Brief824.Circuit.correct.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M p x r V =>
+  And (IU16410.Sets.sub.{u} M V (IU16410.Sets.omega.{u} M))
+    (∀ (a k i : IU16410.Sets.obj.{u} M),
+      Brief824.idx.{u} M a k i →
+        Iff (IU16410.Sets.mem.{u} M i V)
+          (Or
+            (And (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) a (IU16410.Sets.empty.{u} M))
+              (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M x k) (IU16410.Sets.one.{u} M)))
+            (Or
+              (And (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) a (IU16410.Sets.one.{u} M))
+                (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M r k) (IU16410.Sets.one.{u} M)))
+              (And (Not (IU16410.Sets.mem.{u} M a (IU16410.Sets.two.{u} M)))
+                (∀ (l : IU16410.Sets.obj.{u} M), Brief824.edge.{u} M p i l → Not (IU16410.Sets.mem.{u} M l V))))))
+def Brief824.Game.strategy.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → Prop :=
+fun M S =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun H =>
+    And (Brief824.Game.words.{u} M H) (IU16410.Sets.Map.{u} M S H (IU16410.Sets.two.{u} M))
+def Brief824.Game.describes.{u} : {M : IU16410.Sets.{u}} →
+  Brief824.ZF.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun {M} h W s S =>
+  ∀ (t : IU16410.Sets.obj.{u} M) (i : Brief824.Indexed.O.{u} M),
+    @Brief824.Game.key.{u} M h W t i →
+      @Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M S t)
+        (IU16410.Sets.app.{u} M s (@Subtype.val.{u + 1} (IU16410.Sets.obj.{u} M) (fun i => Brief824.nat.{u} M i) i))
+def Brief824.Game.turns.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → Prop :=
+fun M E =>
+  And (IU16410.Sets.sub.{u} M E (IU16410.Sets.omega.{u} M))
+    (And (IU16410.Sets.mem.{u} M (IU16410.Sets.empty.{u} M) E)
+      (∀ (n : IU16410.Sets.obj.{u} M),
+        Brief824.nat.{u} M n →
+          Iff (IU16410.Sets.mem.{u} M (IU16410.Sets.succ.{u} M n) E) (Not (IU16410.Sets.mem.{u} M n E))))
+def Brief824.Game.defeat.{u} : {M : IU16410.Sets.{u}} →
+  Brief824.ZF.{u} M →
+    IU16410.Sets.obj.{u} M →
+      IU16410.Sets.obj.{u} M →
+        IU16410.Sets.obj.{u} M →
+          IU16410.Sets.obj.{u} M →
+            IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Bool → Prop :=
+fun {M} h W E p d x r s side =>
+  And (Brief824.I.{u} M d r r)
+    (And (Iff (Brief824.I.{u} M p x r) (@Eq.{1} Bool (Bool.not side) Bool.true))
+      (And (Iff (Brief824.UnionCode.onBit.{u} M s (@Brief824.Indexed.zero.{u} M h)) (@Eq.{1} Bool side Bool.true))
+        (@Brief824.Game.follows.{u} M h W E s x side)))
+def Brief824.Game.testCode.{u} : {M : IU16410.Sets.{u}} →
+  Brief824.ZF.{u} M →
+    IU16410.Sets.obj.{u} M →
+      IU16410.Sets.obj.{u} M →
+        IU16410.Sets.obj.{u} M →
+          IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Bool → IU16410.Sets.obj.{u} M → Prop :=
+fun {M} h W E p d f side c =>
+  And (@Brief824.UnionCode.Borel.{u} M h c)
+    (∀ (x r : IU16410.Sets.obj.{u} M),
+      Brief824.real.{u} M x →
+        Brief824.real.{u} M r →
+          Iff
+            (@Brief824.UnionCode.accepts.{u} M (@Brief824.UnionCode.decode.{u} M h c) x r
+              (@Brief824.Indexed.zero.{u} M h))
+            (@Brief824.Game.defeat.{u} M h W E p d x r (IU16410.Sets.app.{u} M f r) side))
+def Brief824.Run.run.{u} : {M : IU16410.Sets.{u}} →
+  Brief824.Run.Program.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun {M} q b y n =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun k =>
+    @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun pc =>
+      @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun R =>
+        @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun B =>
+          And (Brief824.nat.{u} M k)
+            (And (IU16410.Sets.Map.{u} M pc (IU16410.Sets.succ.{u} M k) (IU16410.Sets.omega.{u} M))
+              (And (IU16410.Sets.Map.{u} M R (IU16410.Sets.succ.{u} M k) B)
+                (Brief824.Oracle.trace.{u} M b y (@Brief824.Run.Program.len.{u} M q) (@Brief824.Run.Program.op.{u} M q)
+                  (@Brief824.Run.Program.reg.{u} M q) (@Brief824.Run.Program.yes.{u} M q)
+                  (@Brief824.Run.Program.no.{u} M q) n k pc R)))
+def Brief824.Oracle.trace.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M →
+    IU16410.Sets.obj.{u} M →
+      IU16410.Sets.obj.{u} M →
+        IU16410.Sets.obj.{u} M →
+          IU16410.Sets.obj.{u} M →
+            IU16410.Sets.obj.{u} M →
+              IU16410.Sets.obj.{u} M →
+                IU16410.Sets.obj.{u} M →
+                  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M x y l op reg yes no n h pc R =>
+  And
+    (∀ (i : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.mem.{u} M i (IU16410.Sets.succ.{u} M h) →
+        IU16410.Sets.Map.{u} M (IU16410.Sets.app.{u} M R i) (IU16410.Sets.omega.{u} M) (IU16410.Sets.omega.{u} M))
+    (And
+      (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M pc (IU16410.Sets.empty.{u} M))
+        (IU16410.Sets.empty.{u} M))
+      (And
+        (@Eq.{u + 1} (IU16410.Sets.obj.{u} M)
+          (IU16410.Sets.app.{u} M (IU16410.Sets.app.{u} M R (IU16410.Sets.empty.{u} M)) (IU16410.Sets.empty.{u} M)) n)
+        (And
+          (∀ (a : IU16410.Sets.obj.{u} M),
+            Brief824.nat.{u} M a →
+              @Ne.{u + 1} (IU16410.Sets.obj.{u} M) a (IU16410.Sets.empty.{u} M) →
+                @Eq.{u + 1} (IU16410.Sets.obj.{u} M)
+                  (IU16410.Sets.app.{u} M (IU16410.Sets.app.{u} M R (IU16410.Sets.empty.{u} M)) a)
+                  (IU16410.Sets.empty.{u} M))
+          (And
+            (∀ (i : IU16410.Sets.obj.{u} M),
+              IU16410.Sets.mem.{u} M i h →
+                And (IU16410.Sets.mem.{u} M (IU16410.Sets.app.{u} M pc i) l)
+                  (Brief824.step.{u} M y op reg yes no (IU16410.Sets.app.{u} M pc i) (IU16410.Sets.app.{u} M R i)
+                    (IU16410.Sets.app.{u} M pc (IU16410.Sets.succ.{u} M i))
+                    (IU16410.Sets.app.{u} M R (IU16410.Sets.succ.{u} M i))))
+            (And (Not (IU16410.Sets.mem.{u} M (IU16410.Sets.app.{u} M pc h) l))
+              (@Eq.{u + 1} (IU16410.Sets.obj.{u} M)
+                (IU16410.Sets.app.{u} M (IU16410.Sets.app.{u} M R h) (IU16410.Sets.empty.{u} M))
+                (IU16410.Sets.app.{u} M x n)))))))
+structure Brief824.ZF.{u} (M : IU16410.Sets.{u}) : Prop
+number of parameters: 1
+fields:
+  Brief824.ZF.ext.{u} : ∀ (a b : IU16410.Sets.obj.{u} M),
+      (∀ (x : IU16410.Sets.obj.{u} M), Iff (IU16410.Sets.mem.{u} M x a) (IU16410.Sets.mem.{u} M x b)) →
+        @Eq.{u + 1} (IU16410.Sets.obj.{u} M) a b
+  Brief824.ZF.empty_spec.{u} : ∀ (x : IU16410.Sets.obj.{u} M), Not (IU16410.Sets.mem.{u} M x (IU16410.Sets.empty.{u} M))
+  Brief824.ZF.pair_spec.{u} : ∀ (a b x : IU16410.Sets.obj.{u} M),
+      Iff (IU16410.Sets.mem.{u} M x (IU16410.Sets.pair.{u} M a b))
+        (Or (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) x a) (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) x b))
+  Brief824.ZF.union_spec.{u} : ∀ (a x : IU16410.Sets.obj.{u} M),
+      Iff (IU16410.Sets.mem.{u} M x (IU16410.Sets.sUnion.{u} M a))
+        (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+          And (IU16410.Sets.mem.{u} M b a) (IU16410.Sets.mem.{u} M x b))
+  Brief824.ZF.power_spec.{u} : ∀ (a x : IU16410.Sets.obj.{u} M),
+      Iff (IU16410.Sets.mem.{u} M x (IU16410.Sets.power.{u} M a)) (IU16410.Sets.sub.{u} M x a)
+  Brief824.ZF.infinity.{u} : And (IU16410.Sets.inductiveSet.{u} M (IU16410.Sets.omega.{u} M))
+      (∀ (a : IU16410.Sets.obj.{u} M),
+        IU16410.Sets.inductiveSet.{u} M a → IU16410.Sets.sub.{u} M (IU16410.Sets.omega.{u} M) a)
+  Brief824.ZF.foundation.{u} : ∀ (a : IU16410.Sets.obj.{u} M),
+      @Ne.{u + 1} (IU16410.Sets.obj.{u} M) a (IU16410.Sets.empty.{u} M) →
+        @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+          And (IU16410.Sets.mem.{u} M b a)
+            (∀ (x : IU16410.Sets.obj.{u} M), IU16410.Sets.mem.{u} M x b → Not (IU16410.Sets.mem.{u} M x a))
+  Brief824.ZF.separation.{u} : ∀ (p : IU16410.Formula) (s : Nat → IU16410.Sets.obj.{u} M) (a : IU16410.Sets.obj.{u} M),
+      @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+        ∀ (x : IU16410.Sets.obj.{u} M),
+          Iff (IU16410.Sets.mem.{u} M x b)
+            (And (IU16410.Sets.mem.{u} M x a)
+              (@IU16410.Formula.holds.{u} (IU16410.Sets.obj.{u} M) (IU16410.Sets.mem.{u} M)
+                (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) x s) p))
+  Brief824.ZF.replacement.{u} : ∀ (p : IU16410.Formula) (s : Nat → IU16410.Sets.obj.{u} M) (a : IU16410.Sets.obj.{u} M),
+      (∀ (x : IU16410.Sets.obj.{u} M),
+          IU16410.Sets.mem.{u} M x a →
+            @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun y =>
+              And
+                (@IU16410.Formula.holds.{u} (IU16410.Sets.obj.{u} M) (IU16410.Sets.mem.{u} M)
+                  (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) y (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) x s)) p)
+                (∀ (z : IU16410.Sets.obj.{u} M),
+                  @IU16410.Formula.holds.{u} (IU16410.Sets.obj.{u} M) (IU16410.Sets.mem.{u} M)
+                      (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) z (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) x s))
+                      p →
+                    @Eq.{u + 1} (IU16410.Sets.obj.{u} M) z y)) →
+        @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+          ∀ (y : IU16410.Sets.obj.{u} M),
+            Iff (IU16410.Sets.mem.{u} M y b)
+              (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun x =>
+                And (IU16410.Sets.mem.{u} M x a)
+                  (@IU16410.Formula.holds.{u} (IU16410.Sets.obj.{u} M) (IU16410.Sets.mem.{u} M)
+                    (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) y (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) x s)) p))
+  Brief824.ZF.application.{u} : ∀ (f x y : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.atPair.{u} M f x y →
+        (∀ (z : IU16410.Sets.obj.{u} M), IU16410.Sets.atPair.{u} M f x z → @Eq.{u + 1} (IU16410.Sets.obj.{u} M) z y) →
+          @Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M f x) y
+constructor:
+  Brief824.ZF.mk.{u} {M : IU16410.Sets.{u}}
+    (ext :
+      ∀ (a b : IU16410.Sets.obj.{u} M),
+        (∀ (x : IU16410.Sets.obj.{u} M), Iff (IU16410.Sets.mem.{u} M x a) (IU16410.Sets.mem.{u} M x b)) →
+          @Eq.{u + 1} (IU16410.Sets.obj.{u} M) a b)
+    (empty_spec : ∀ (x : IU16410.Sets.obj.{u} M), Not (IU16410.Sets.mem.{u} M x (IU16410.Sets.empty.{u} M)))
+    (pair_spec :
+      ∀ (a b x : IU16410.Sets.obj.{u} M),
+        Iff (IU16410.Sets.mem.{u} M x (IU16410.Sets.pair.{u} M a b))
+          (Or (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) x a) (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) x b)))
+    (union_spec :
+      ∀ (a x : IU16410.Sets.obj.{u} M),
+        Iff (IU16410.Sets.mem.{u} M x (IU16410.Sets.sUnion.{u} M a))
+          (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+            And (IU16410.Sets.mem.{u} M b a) (IU16410.Sets.mem.{u} M x b)))
+    (power_spec :
+      ∀ (a x : IU16410.Sets.obj.{u} M),
+        Iff (IU16410.Sets.mem.{u} M x (IU16410.Sets.power.{u} M a)) (IU16410.Sets.sub.{u} M x a))
+    (infinity :
+      And (IU16410.Sets.inductiveSet.{u} M (IU16410.Sets.omega.{u} M))
+        (∀ (a : IU16410.Sets.obj.{u} M),
+          IU16410.Sets.inductiveSet.{u} M a → IU16410.Sets.sub.{u} M (IU16410.Sets.omega.{u} M) a))
+    (foundation :
+      ∀ (a : IU16410.Sets.obj.{u} M),
+        @Ne.{u + 1} (IU16410.Sets.obj.{u} M) a (IU16410.Sets.empty.{u} M) →
+          @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+            And (IU16410.Sets.mem.{u} M b a)
+              (∀ (x : IU16410.Sets.obj.{u} M), IU16410.Sets.mem.{u} M x b → Not (IU16410.Sets.mem.{u} M x a)))
+    (separation :
+      ∀ (p : IU16410.Formula) (s : Nat → IU16410.Sets.obj.{u} M) (a : IU16410.Sets.obj.{u} M),
+        @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+          ∀ (x : IU16410.Sets.obj.{u} M),
+            Iff (IU16410.Sets.mem.{u} M x b)
+              (And (IU16410.Sets.mem.{u} M x a)
+                (@IU16410.Formula.holds.{u} (IU16410.Sets.obj.{u} M) (IU16410.Sets.mem.{u} M)
+                  (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) x s) p)))
+    (replacement :
+      ∀ (p : IU16410.Formula) (s : Nat → IU16410.Sets.obj.{u} M) (a : IU16410.Sets.obj.{u} M),
+        (∀ (x : IU16410.Sets.obj.{u} M),
+            IU16410.Sets.mem.{u} M x a →
+              @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun y =>
+                And
+                  (@IU16410.Formula.holds.{u} (IU16410.Sets.obj.{u} M) (IU16410.Sets.mem.{u} M)
+                    (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) y (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) x s)) p)
+                  (∀ (z : IU16410.Sets.obj.{u} M),
+                    @IU16410.Formula.holds.{u} (IU16410.Sets.obj.{u} M) (IU16410.Sets.mem.{u} M)
+                        (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) z (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) x s))
+                        p →
+                      @Eq.{u + 1} (IU16410.Sets.obj.{u} M) z y)) →
+          @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+            ∀ (y : IU16410.Sets.obj.{u} M),
+              Iff (IU16410.Sets.mem.{u} M y b)
+                (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun x =>
+                  And (IU16410.Sets.mem.{u} M x a)
+                    (@IU16410.Formula.holds.{u} (IU16410.Sets.obj.{u} M) (IU16410.Sets.mem.{u} M)
+                      (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) y (@IU16410.push.{u} (IU16410.Sets.obj.{u} M) x s))
+                      p)))
+    (application :
+      ∀ (f x y : IU16410.Sets.obj.{u} M),
+        IU16410.Sets.atPair.{u} M f x y →
+          (∀ (z : IU16410.Sets.obj.{u} M), IU16410.Sets.atPair.{u} M f x z → @Eq.{u + 1} (IU16410.Sets.obj.{u} M) z y) →
+            @Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M f x) y) :
+    Brief824.ZF.{u} M
+structure Brief824.Inner.{u, v} (N : IU16410.Sets.{u}) (M : IU16410.Sets.{v}) : Type (max u v)
+number of parameters: 2
+fields:
+  Brief824.Inner.inside.{u, v} : Brief824.ZF.{u} N
+  Brief824.Inner.outside.{u, v} : Brief824.ZF.{v} M
+  Brief824.Inner.i.{u, v} : IU16410.Sets.obj.{u} N → IU16410.Sets.obj.{v} M
+  Brief824.Inner.mem.{u,
+    v} : ∀ (x y : IU16410.Sets.obj.{u} N),
+      Iff (IU16410.Sets.mem.{v} M (@Brief824.Inner.i.{u, v} N M self x) (@Brief824.Inner.i.{u, v} N M self y))
+        (IU16410.Sets.mem.{u} N x y)
+  Brief824.Inner.back.{u,
+    v} : ∀ (y : IU16410.Sets.obj.{u} N) (t : IU16410.Sets.obj.{v} M),
+      IU16410.Sets.mem.{v} M t (@Brief824.Inner.i.{u, v} N M self y) →
+        @Exists.{u + 1} (IU16410.Sets.obj.{u} N) fun x =>
+          @Eq.{v + 1} (IU16410.Sets.obj.{v} M) (@Brief824.Inner.i.{u, v} N M self x) t
+constructor:
+  Brief824.Inner.mk.{u, v} {N : IU16410.Sets.{u}} {M : IU16410.Sets.{v}} (inside : Brief824.ZF.{u} N)
+    (outside : Brief824.ZF.{v} M) (i : IU16410.Sets.obj.{u} N → IU16410.Sets.obj.{v} M)
+    (mem : ∀ (x y : IU16410.Sets.obj.{u} N), Iff (IU16410.Sets.mem.{v} M (i x) (i y)) (IU16410.Sets.mem.{u} N x y))
+    (back :
+      ∀ (y : IU16410.Sets.obj.{u} N) (t : IU16410.Sets.obj.{v} M),
+        IU16410.Sets.mem.{v} M t (i y) →
+          @Exists.{u + 1} (IU16410.Sets.obj.{u} N) fun x => @Eq.{v + 1} (IU16410.Sets.obj.{v} M) (i x) t) :
+    Brief824.Inner.{u, v} N M
+def Brief824.real.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → Prop :=
+fun M x => IU16410.Sets.Map.{u} M x (IU16410.Sets.omega.{u} M) (IU16410.Sets.two.{u} M)
+def Brief824.code.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → Prop :=
+fun M p =>
+  And (Brief824.real.{u} M p)
+    (∀ (S : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.sub.{u} M S (IU16410.Sets.omega.{u} M) →
+        @Ne.{u + 1} (IU16410.Sets.obj.{u} M) S (IU16410.Sets.empty.{u} M) →
+          @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun i =>
+            And (IU16410.Sets.mem.{u} M i S)
+              (∀ (j : IU16410.Sets.obj.{u} M), IU16410.Sets.mem.{u} M j S → Not (Brief824.edge.{u} M p i j)))
+def Brief824.eval.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M p x r h =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun V =>
+    @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun t =>
+      And (IU16410.Sets.sub.{u} M V (IU16410.Sets.omega.{u} M))
+        (And (Brief824.idx.{u} M (IU16410.Sets.two.{u} M) h t)
+          (And (IU16410.Sets.mem.{u} M t V)
+            (∀ (a k i : IU16410.Sets.obj.{u} M),
+              Brief824.idx.{u} M a k i →
+                Iff (IU16410.Sets.mem.{u} M i V)
+                  (Or
+                    (And (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) a (IU16410.Sets.empty.{u} M))
+                      (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M x k) (IU16410.Sets.one.{u} M)))
+                    (Or
+                      (And (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) a (IU16410.Sets.one.{u} M))
+                        (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M r k) (IU16410.Sets.one.{u} M)))
+                      (And (Not (IU16410.Sets.mem.{u} M a (IU16410.Sets.two.{u} M)))
+                        (∀ (j : IU16410.Sets.obj.{u} M),
+                          Brief824.edge.{u} M p i j → Not (IU16410.Sets.mem.{u} M j V))))))))
+def Brief824.I.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M p x r => Brief824.eval.{u} M p x r (IU16410.Sets.empty.{u} M)
+def Brief824.cone.{u} : (M : IU16410.Sets.{u}) → (IU16410.Sets.obj.{u} M → Prop) → Prop :=
+fun M P =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+    And (Brief824.real.{u} M b) (∀ (x : IU16410.Sets.obj.{u} M), Brief824.real.{u} M x → Brief824.tle.{u} M b x → P x)
+def Brief824.ideal.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M p x =>
+  And (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun r => And (Brief824.real.{u} M r) (Brief824.I.{u} M p x r))
+    (And
+      (∀ (r s : IU16410.Sets.obj.{u} M),
+        Brief824.real.{u} M r →
+          Brief824.real.{u} M s → Brief824.tle.{u} M r s → Brief824.I.{u} M p x s → Brief824.I.{u} M p x r)
+      (∀ (r s : IU16410.Sets.obj.{u} M),
+        Brief824.real.{u} M r →
+          Brief824.real.{u} M s →
+            Brief824.I.{u} M p x r →
+              Brief824.I.{u} M p x s →
+                @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun t =>
+                  And (Brief824.real.{u} M t)
+                    (And (Brief824.I.{u} M p x t) (And (Brief824.tle.{u} M r t) (Brief824.tle.{u} M s t)))))
+def Brief824.tle.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M x y =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun l =>
+    @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun op =>
+      @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun reg =>
+        @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun yes =>
+          @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun no =>
+            And (Brief824.nat.{u} M l)
+              (And (IU16410.Sets.Map.{u} M op l (IU16410.Sets.omega.{u} M))
+                (And (IU16410.Sets.Map.{u} M reg l (IU16410.Sets.omega.{u} M))
+                  (And (IU16410.Sets.Map.{u} M yes l (IU16410.Sets.omega.{u} M))
+                    (And (IU16410.Sets.Map.{u} M no l (IU16410.Sets.omega.{u} M))
+                      (∀ (n : IU16410.Sets.obj.{u} M),
+                        Brief824.nat.{u} M n →
+                          @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun h =>
+                            @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun pc =>
+                              @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun R =>
+                                @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun B =>
+                                  And (Brief824.nat.{u} M h)
+                                    (And
+                                      (IU16410.Sets.Map.{u} M pc (IU16410.Sets.succ.{u} M h) (IU16410.Sets.omega.{u} M))
+                                      (And (IU16410.Sets.Map.{u} M R (IU16410.Sets.succ.{u} M h) B)
+                                        (And
+                                          (∀ (i : IU16410.Sets.obj.{u} M),
+                                            IU16410.Sets.mem.{u} M i (IU16410.Sets.succ.{u} M h) →
+                                              IU16410.Sets.Map.{u} M (IU16410.Sets.app.{u} M R i)
+                                                (IU16410.Sets.omega.{u} M) (IU16410.Sets.omega.{u} M))
+                                          (And
+                                            (@Eq.{u + 1} (IU16410.Sets.obj.{u} M)
+                                              (IU16410.Sets.app.{u} M pc (IU16410.Sets.empty.{u} M))
+                                              (IU16410.Sets.empty.{u} M))
+                                            (And
+                                              (@Eq.{u + 1} (IU16410.Sets.obj.{u} M)
+                                                (IU16410.Sets.app.{u} M
+                                                  (IU16410.Sets.app.{u} M R (IU16410.Sets.empty.{u} M))
+                                                  (IU16410.Sets.empty.{u} M))
+                                                n)
+                                              (And
+                                                (∀ (a : IU16410.Sets.obj.{u} M),
+                                                  Brief824.nat.{u} M a →
+                                                    @Ne.{u + 1} (IU16410.Sets.obj.{u} M) a (IU16410.Sets.empty.{u} M) →
+                                                      @Eq.{u + 1} (IU16410.Sets.obj.{u} M)
+                                                        (IU16410.Sets.app.{u} M
+                                                          (IU16410.Sets.app.{u} M R (IU16410.Sets.empty.{u} M)) a)
+                                                        (IU16410.Sets.empty.{u} M))
+                                                (And
+                                                  (∀ (i : IU16410.Sets.obj.{u} M),
+                                                    IU16410.Sets.mem.{u} M i h →
+                                                      And (IU16410.Sets.mem.{u} M (IU16410.Sets.app.{u} M pc i) l)
+                                                        (Brief824.step.{u} M y op reg yes no
+                                                          (IU16410.Sets.app.{u} M pc i) (IU16410.Sets.app.{u} M R i)
+                                                          (IU16410.Sets.app.{u} M pc (IU16410.Sets.succ.{u} M i))
+                                                          (IU16410.Sets.app.{u} M R (IU16410.Sets.succ.{u} M i))))
+                                                  (And (Not (IU16410.Sets.mem.{u} M (IU16410.Sets.app.{u} M pc h) l))
+                                                    (@Eq.{u + 1} (IU16410.Sets.obj.{u} M)
+                                                      (IU16410.Sets.app.{u} M (IU16410.Sets.app.{u} M R h)
+                                                        (IU16410.Sets.empty.{u} M))
+                                                      (IU16410.Sets.app.{u} M x n)))))))))))))))
+def Brief824.codedMap.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → Prop :=
+fun M f =>
+  And
+    (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun C =>
+      And (∀ (x : IU16410.Sets.obj.{u} M), Iff (IU16410.Sets.mem.{u} M x C) (Brief824.real.{u} M x))
+        (IU16410.Sets.Map.{u} M f C C))
+    (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun p =>
+      And (Brief824.code.{u} M p)
+        (∀ (x i : IU16410.Sets.obj.{u} M),
+          Brief824.real.{u} M x →
+            Brief824.nat.{u} M i →
+              Iff
+                (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M (IU16410.Sets.app.{u} M f x) i)
+                  (IU16410.Sets.one.{u} M))
+                (Brief824.eval.{u} M p x x i)))
+def Brief824.Corollary824.{u} : Prop :=
+∀ (A : IU16410.Sets.{u}),
+  Brief824.ZF.{u} A →
+    And
+      (∀ (p : IU16410.Sets.obj.{u} A),
+        Brief824.code.{u} A p →
+          (∀ (x : IU16410.Sets.obj.{u} A), Brief824.real.{u} A x → Brief824.ideal.{u} A p x) →
+            (∀ (r : IU16410.Sets.obj.{u} A),
+                Brief824.real.{u} A r → Brief824.cone.{u} A fun x => Brief824.I.{u} A p x r) →
+              Brief824.cone.{u} A fun x => Brief824.I.{u} A p x x)
+      (∀ (f : IU16410.Sets.obj.{u} A),
+        Brief824.codedMap.{u} A f →
+          (∀ (r : IU16410.Sets.obj.{u} A),
+              Brief824.real.{u} A r → Brief824.cone.{u} A fun x => Brief824.tle.{u} A r (IU16410.Sets.app.{u} A f x)) →
+            Brief824.cone.{u} A fun x => Brief824.tle.{u} A x (IU16410.Sets.app.{u} A f x))
+def Brief824.represented.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M p f =>
+  And
+    (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun C =>
+      And (∀ (x : IU16410.Sets.obj.{u} M), Iff (IU16410.Sets.mem.{u} M x C) (Brief824.real.{u} M x))
+        (IU16410.Sets.Map.{u} M f C C))
+    (And (Brief824.code.{u} M p)
+      (∀ (x i : IU16410.Sets.obj.{u} M),
+        Brief824.real.{u} M x →
+          Brief824.nat.{u} M i →
+            Iff
+              (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M (IU16410.Sets.app.{u} M f x) i)
+                (IU16410.Sets.one.{u} M))
+              (Brief824.eval.{u} M p x x i)))
+def Brief824.Word.allBasic.{u} : {M : IU16410.Sets.{u}} → Brief824.ZF.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun {M} h f =>
+  And (Brief824.Word.realMap.{u} M f)
+    (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun q =>
+      And (@Brief824.UnionCode.unary.{u} M h q)
+        (∀ (x : IU16410.Sets.obj.{u} M),
+          Brief824.real.{u} M x →
+            ∀ (i : Brief824.Indexed.O.{u} M),
+              Iff
+                (@Brief824.UnionCode.accepts.{u} M (@Brief824.UnionCode.decode.{u} M h q) x (IU16410.Sets.empty.{u} M)
+                  i)
+                (@Brief824.Word.cylinder.{u} M h (IU16410.Sets.app.{u} M f x) i)))
+def Brief824.Game.wins.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Bool → Prop :=
+fun M E p r S side =>
+  ∀ (x : IU16410.Sets.obj.{u} M),
+    Brief824.real.{u} M x →
+      Brief824.Game.obeys.{u} M E S x side → Iff (Brief824.I.{u} M p x r) (@Eq.{1} Bool side Bool.true)
+def Brief824.Game.chooses.{u} : {M : IU16410.Sets.{u}} →
+  Brief824.ZF.{u} M →
+    IU16410.Sets.obj.{u} M →
+      IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun {M} h W E p d f =>
+  ∀ (r : IU16410.Sets.obj.{u} M),
+    Brief824.real.{u} M r →
+      Brief824.I.{u} M d r r →
+        @Exists.{1} Bool fun side =>
+          @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun S =>
+            And
+              (Iff (Brief824.UnionCode.onBit.{u} M (IU16410.Sets.app.{u} M f r) (@Brief824.Indexed.zero.{u} M h))
+                (@Eq.{1} Bool side Bool.true))
+              (And (Brief824.Game.strategy.{u} M S)
+                (And (@Brief824.Game.describes.{u} M h W (IU16410.Sets.app.{u} M f r) S)
+                  (Brief824.Game.wins.{u} M E p r S side)))
+def Brief824.Game.counter.{u} : {M : IU16410.Sets.{u}} →
+  Brief824.ZF.{u} M →
+    IU16410.Sets.obj.{u} M →
+      IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Bool → Prop :=
+fun {M} h W E p d f side =>
+  @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun x =>
+    @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun r =>
+      And (Brief824.real.{u} M x)
+        (And (Brief824.real.{u} M r) (@Brief824.Game.defeat.{u} M h W E p d x r (IU16410.Sets.app.{u} M f r) side))
+def Brief824.Game.rankedSearch.{u, v} : {M : IU16410.Sets.{u}} →
+  {N : IU16410.Sets.{v}} →
+    Brief824.Inner.{v, u} N M →
+      IU16410.Sets.obj.{v} N →
+        IU16410.Sets.obj.{v} N →
+          IU16410.Sets.obj.{v} N →
+            IU16410.Sets.obj.{v} N → IU16410.Sets.obj.{v} N → IU16410.Sets.obj.{u} M → Bool → Prop :=
+fun {M} {N} j W E p d f F side =>
+  @Exists.{v + 1} (IU16410.Sets.obj.{v} N) fun g =>
+    And (Brief824.real.{v} N g)
+      (And
+        (Iff (@Exists.{v + 1} (IU16410.Sets.obj.{v} N) fun x => Brief824.Tree.projection.{v} N g x)
+          (@Brief824.Game.counter.{v} N (@Brief824.Inner.inside.{v, u} N M j) W E p d f side))
+        (And
+          (Iff
+            (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun x =>
+              Brief824.Tree.projection.{u} M (@Brief824.Inner.i.{v, u} N M j g) x)
+            (@Brief824.Game.counter.{u} M (@Brief824.Inner.outside.{v, u} N M j) (@Brief824.Inner.i.{v, u} N M j W)
+              (@Brief824.Inner.i.{v, u} N M j E) (@Brief824.Inner.i.{v, u} N M j p) (@Brief824.Inner.i.{v, u} N M j d) F
+              side))
+          (@Brief824.Approx.certificate.{v, u} N M j
+            (Not (@Brief824.Game.counter.{v} N (@Brief824.Inner.inside.{v, u} N M j) W E p d f side)) g)))
+def Brief824.Tree.projection.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M p x =>
+  And (Brief824.real.{u} M p)
+    (And (Brief824.real.{u} M x)
+      (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun y =>
+        @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun b =>
+          And (Brief824.regVec.{u} M y)
+            (And (Brief824.regVec.{u} M b)
+              (∀ (n : IU16410.Sets.obj.{u} M),
+                Brief824.nat.{u} M n →
+                  And
+                    (Brief824.edge.{u} M p (IU16410.Sets.app.{u} M b n)
+                      (IU16410.Sets.app.{u} M b (IU16410.Sets.succ.{u} M n)))
+                    (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun a =>
+                      And (Brief824.Tree.label.{u} M (IU16410.Sets.app.{u} M b n) a (IU16410.Sets.app.{u} M y n))
+                        (Iff
+                          (@Eq.{u + 1} (IU16410.Sets.obj.{u} M) (IU16410.Sets.app.{u} M x n) (IU16410.Sets.one.{u} M))
+                          (@Ne.{u + 1} (IU16410.Sets.obj.{u} M) a (IU16410.Sets.empty.{u} M))))))))
+def Brief824.Rank.ranking.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M X E G =>
+  And
+    (∀ (x : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.mem.{u} M x X → @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun r => IU16410.Sets.atPair.{u} M G x r)
+    (And
+      (∀ (x r : IU16410.Sets.obj.{u} M),
+        IU16410.Sets.mem.{u} M x X → IU16410.Sets.atPair.{u} M G x r → IU16410.Sets.Ordinal.{u} M r)
+      (And
+        (∀ (x r s : IU16410.Sets.obj.{u} M),
+          IU16410.Sets.mem.{u} M x X →
+            IU16410.Sets.atPair.{u} M G x r →
+              IU16410.Sets.atPair.{u} M G x s → @Eq.{u + 1} (IU16410.Sets.obj.{u} M) r s)
+        (∀ (x y r s : IU16410.Sets.obj.{u} M),
+          IU16410.Sets.mem.{u} M x X →
+            IU16410.Sets.mem.{u} M y X →
+              IU16410.Sets.atPair.{u} M E x y →
+                IU16410.Sets.atPair.{u} M G x r → IU16410.Sets.atPair.{u} M G y s → IU16410.Sets.mem.{u} M s r)))
+Brief824.internal_transfer.{u, v} {N : IU16410.Sets.{u}} {M : IU16410.Sets.{v}} (j : Brief824.Inner.{u, v} N M) :
+  And
+    (@Eq.{v + 1} (IU16410.Sets.obj.{v} M) (@Brief824.Inner.i.{u, v} N M j (IU16410.Sets.omega.{u} N))
+      (IU16410.Sets.omega.{v} M))
+    (And
+      (∀ (x y : IU16410.Sets.obj.{u} N),
+        Brief824.real.{u} N x →
+          Brief824.real.{u} N y →
+            Iff (Brief824.tle.{v} M (@Brief824.Inner.i.{u, v} N M j x) (@Brief824.Inner.i.{u, v} N M j y))
+              (Brief824.tle.{u} N x y))
+      (And
+        (∀ (p : IU16410.Sets.obj.{u} N),
+          Brief824.real.{u} N p →
+            And
+              (Iff
+                (Not
+                  (@Exists.{v + 1} (IU16410.Sets.obj.{v} M) fun x =>
+                    Brief824.Tree.projection.{v} M (@Brief824.Inner.i.{u, v} N M j p) x))
+                (Not (@Exists.{u + 1} (IU16410.Sets.obj.{u} N) fun x => Brief824.Tree.projection.{u} N p x)))
+              (Not (@Exists.{u + 1} (IU16410.Sets.obj.{u} N) fun x => Brief824.Tree.projection.{u} N p x) →
+                @Exists.{u + 1} (IU16410.Sets.obj.{u} N) fun E =>
+                  @Exists.{u + 1} (IU16410.Sets.obj.{u} N) fun G =>
+                    And (Brief824.records.{u} N p E)
+                      (And
+                        (Brief824.records.{v} M (@Brief824.Inner.i.{u, v} N M j p) (@Brief824.Inner.i.{u, v} N M j E))
+                        (And (Brief824.Rank.ranking.{u} N (IU16410.Sets.omega.{u} N) E G)
+                          (Brief824.Rank.ranking.{v} M (IU16410.Sets.omega.{v} M) (@Brief824.Inner.i.{u, v} N M j E)
+                            (@Brief824.Inner.i.{u, v} N M j G))))))
+        (And
+          (∀ (p : IU16410.Sets.obj.{u} N),
+            Iff (Brief824.code.{v} M (@Brief824.Inner.i.{u, v} N M j p)) (Brief824.code.{u} N p))
+          (∀ (p : IU16410.Sets.obj.{u} N),
+            Brief824.code.{u} N p →
+              And
+                (∀ (x r : IU16410.Sets.obj.{u} N),
+                  Brief824.real.{u} N x →
+                    Brief824.real.{u} N r →
+                      Iff
+                        (Brief824.I.{v} M (@Brief824.Inner.i.{u, v} N M j p) (@Brief824.Inner.i.{u, v} N M j x)
+                          (@Brief824.Inner.i.{u, v} N M j r))
+                        (Brief824.I.{u} N p x r))
+                (And
+                  (@Exists.{u + 1} (IU16410.Sets.obj.{u} N) fun f =>
+                    And (Brief824.represented.{u} N p f)
+                      (∀ (g : IU16410.Sets.obj.{u} N),
+                        Brief824.represented.{u} N p g → @Eq.{u + 1} (IU16410.Sets.obj.{u} N) g f))
+                  (∀ (F : IU16410.Sets.obj.{v} M),
+                    Brief824.represented.{v} M (@Brief824.Inner.i.{u, v} N M j p) F →
+                      @Exists.{u + 1} (IU16410.Sets.obj.{u} N) fun f =>
+                        And (Brief824.represented.{u} N p f)
+                          (∀ (x : IU16410.Sets.obj.{u} N),
+                            Brief824.real.{u} N x →
+                              And
+                                (@Eq.{v + 1} (IU16410.Sets.obj.{v} M)
+                                  (IU16410.Sets.app.{v} M F (@Brief824.Inner.i.{u, v} N M j x))
+                                  (@Brief824.Inner.i.{u, v} N M j (IU16410.Sets.app.{u} N f x)))
+                                (∀ (r : IU16410.Sets.obj.{u} N),
+                                  Brief824.real.{u} N r →
+                                    Iff
+                                      (Brief824.tle.{v} M (@Brief824.Inner.i.{u, v} N M j r)
+                                        (IU16410.Sets.app.{v} M F (@Brief824.Inner.i.{u, v} N M j x)))
+                                      (Brief824.tle.{u} N r (IU16410.Sets.app.{u} N f x))))))))))
+Brief824.ideal_transfer.{u, v} {N : IU16410.Sets.{u}} {M : IU16410.Sets.{v}} (j : Brief824.Inner.{u, v} N M)
+  {p : IU16410.Sets.obj.{u} N} (cp : Brief824.code.{u} N p) :
+  And
+    ((∀ (x : IU16410.Sets.obj.{v} M),
+        Brief824.real.{v} M x → Brief824.ideal.{v} M (@Brief824.Inner.i.{u, v} N M j p) x) →
+      ∀ (x : IU16410.Sets.obj.{u} N), Brief824.real.{u} N x → Brief824.ideal.{u} N p x)
+    (And
+      (∀ (b r : IU16410.Sets.obj.{u} N),
+        Brief824.real.{u} N b →
+          Brief824.real.{u} N r →
+            And
+              (Iff
+                (∀ (x : IU16410.Sets.obj.{v} M),
+                  Brief824.real.{v} M x →
+                    Brief824.tle.{v} M (@Brief824.Inner.i.{u, v} N M j b) x →
+                      Brief824.I.{v} M (@Brief824.Inner.i.{u, v} N M j p) x (@Brief824.Inner.i.{u, v} N M j r))
+                (∀ (x : IU16410.Sets.obj.{u} N),
+                  Brief824.real.{u} N x → Brief824.tle.{u} N b x → Brief824.I.{u} N p x r))
+              (Iff
+                (∀ (x : IU16410.Sets.obj.{v} M),
+                  Brief824.real.{v} M x →
+                    Brief824.tle.{v} M (@Brief824.Inner.i.{u, v} N M j b) x →
+                      Not (Brief824.I.{v} M (@Brief824.Inner.i.{u, v} N M j p) x (@Brief824.Inner.i.{u, v} N M j r)))
+                (∀ (x : IU16410.Sets.obj.{u} N),
+                  Brief824.real.{u} N x → Brief824.tle.{u} N b x → Not (Brief824.I.{u} N p x r))))
+      (And
+        (∀ (b : IU16410.Sets.obj.{u} N),
+          Brief824.real.{u} N b →
+            Iff
+              (∀ (x : IU16410.Sets.obj.{v} M),
+                Brief824.real.{v} M x →
+                  Brief824.tle.{v} M (@Brief824.Inner.i.{u, v} N M j b) x →
+                    Brief824.I.{v} M (@Brief824.Inner.i.{u, v} N M j p) x x)
+              (∀ (x : IU16410.Sets.obj.{u} N), Brief824.real.{u} N x → Brief824.tle.{u} N b x → Brief824.I.{u} N p x x))
+        ((Brief824.cone.{u} N fun x => Brief824.I.{u} N p x x) →
+          Brief824.cone.{v} M fun x => Brief824.I.{v} M (@Brief824.Inner.i.{u, v} N M j p) x x)))
+Brief824.Game.coded_selector_transfer.{u, v} {M : IU16410.Sets.{u}} {N : IU16410.Sets.{v}}
+  (j : Brief824.Inner.{v, u} N M) {p q d : IU16410.Sets.obj.{v} N} (cp : Brief824.code.{v} N p)
+  (cq : Brief824.code.{v} N q) (cd : Brief824.code.{v} N d) :
+  @Exists.{v + 1} (IU16410.Sets.obj.{v} N) fun W =>
+    @Exists.{v + 1} (IU16410.Sets.obj.{v} N) fun E =>
+      @Exists.{v + 1} (IU16410.Sets.obj.{v} N) fun f =>
+        @Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun F =>
+          And (Brief824.Approx.works.{v} N W)
+            (And (Brief824.Approx.works.{u} M (@Brief824.Inner.i.{v, u} N M j W))
+              (And (Brief824.Game.turns.{v} N E)
+                (And (Brief824.Game.turns.{u} M (@Brief824.Inner.i.{v, u} N M j E))
+                  (And (Brief824.represented.{v} N q f)
+                    (And (Brief824.represented.{u} M (@Brief824.Inner.i.{v, u} N M j q) F)
+                      (And (@Brief824.Word.allBasic.{v} N (@Brief824.Inner.inside.{v, u} N M j) f)
+                        (And (@Brief824.Word.allBasic.{u} M (@Brief824.Inner.outside.{v, u} N M j) F)
+                          (And
+                            (∀ (r : IU16410.Sets.obj.{v} N),
+                              Brief824.real.{v} N r →
+                                @Eq.{u + 1} (IU16410.Sets.obj.{u} M)
+                                  (IU16410.Sets.app.{u} M F (@Brief824.Inner.i.{v, u} N M j r))
+                                  (@Brief824.Inner.i.{v, u} N M j (IU16410.Sets.app.{v} N f r)))
+                            (And
+                              (∀ (r S : IU16410.Sets.obj.{v} N),
+                                Brief824.real.{v} N r →
+                                  Brief824.Game.strategy.{v} N S →
+                                    @Brief824.Game.describes.{v} N (@Brief824.Inner.inside.{v, u} N M j) W
+                                        (IU16410.Sets.app.{v} N f r) S →
+                                      And (Brief824.Game.strategy.{u} M (@Brief824.Inner.i.{v, u} N M j S))
+                                        (And
+                                          (@Brief824.Game.describes.{u} M (@Brief824.Inner.outside.{v, u} N M j)
+                                            (@Brief824.Inner.i.{v, u} N M j W)
+                                            (IU16410.Sets.app.{u} M F (@Brief824.Inner.i.{v, u} N M j r))
+                                            (@Brief824.Inner.i.{v, u} N M j S))
+                                          (∀ (side : Bool),
+                                            Iff
+                                              (Brief824.Game.wins.{u} M (@Brief824.Inner.i.{v, u} N M j E)
+                                                (@Brief824.Inner.i.{v, u} N M j p) (@Brief824.Inner.i.{v, u} N M j r)
+                                                (@Brief824.Inner.i.{v, u} N M j S) side)
+                                              (Brief824.Game.wins.{v} N E p r S side))))
+                              (And
+                                (∀ (side : Bool),
+                                  And
+                                    (@Exists.{v + 1} (IU16410.Sets.obj.{v} N) fun c =>
+                                      @Brief824.Game.testCode.{v} N (@Brief824.Inner.inside.{v, u} N M j) W E p d f side
+                                        c)
+                                    (And
+                                      (@Exists.{u + 1} (IU16410.Sets.obj.{u} M) fun C =>
+                                        @Brief824.Game.testCode.{u} M (@Brief824.Inner.outside.{v, u} N M j)
+                                          (@Brief824.Inner.i.{v, u} N M j W) (@Brief824.Inner.i.{v, u} N M j E)

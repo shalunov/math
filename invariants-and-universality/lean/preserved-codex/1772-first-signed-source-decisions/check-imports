@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+export LEAN_PATH="$PWD:$LEAN_PATH"
+export LEAN_NUM_THREADS=2
+sha256sum -c logs/binding.sha256
+while read -r m; do
+  sha256sum "$m.olean"
+done < order
+# The endpoint is checked by the separate invocation recorded in checks.
+mapfile -t deps < <(head -n -1 order)
+leanchecker --verbose "${deps[@]}"
+sha256sum -c logs/binding.sha256
+echo "leanchecker imports PASS exit 0"

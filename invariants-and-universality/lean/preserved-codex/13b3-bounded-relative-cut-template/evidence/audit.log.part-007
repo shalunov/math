@@ -1,0 +1,810 @@
+          IU.CardinalFoundation.CutTemplate.Found.{u} M (R M v) (i M v) (y M v) :=
+fun {I} {R i y} hr hi hy =>
+  have g := IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inr.{0, 0} 0);
+  IU.CardinalFoundation.Relative.Internal.DP.ex.{u}
+    (IU.CardinalFoundation.Relative.Internal.DP.and.{u}
+      (IU.CardinalFoundation.CutTemplate.match_def.{u} (IU.CardinalFoundation.Relative.Internal.DF.up.{u} hr) g)
+      (IU.CardinalFoundation.Relative.Internal.DF.mem.{u}
+        (IU.CardinalFoundation.Relative.Internal.DF.pair.{u} (IU.CardinalFoundation.Relative.Internal.DF.up.{u} hi)
+          (IU.CardinalFoundation.Relative.Internal.DF.up.{u} hy))
+        g))
+theorem IU.CardinalFoundation.CutTemplate.index_of_mem.{u} : ∀ {d : Ordinal.{u}} {x : ZFSet.{u}},
+  Membership.mem.{u + 1, u + 1} (Ordinal.toZFSet.{u} d) x →
+    ∃ i, Eq.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i)) x :=
+fun {d} {x} h =>
+  ZFSet.mem_range.{u, u}.mp
+    (have this :=
+      Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{u + 2, 1} (fun _a => Membership.mem.{u + 1, u + 1} _a x)
+            (IU.CardinalFoundation.Inside.ord_domain.{u} d)))
+        h;
+    this)
+theorem IU.CardinalFoundation.CutTemplate.code_in.{u} : ∀ {d : Ordinal.{u}}
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}),
+  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W) (Ordinal.toZFSet.{u} d) →
+    ∀ (i : Ordinal.ToType.{u} d),
+      Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W)
+        (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i)) :=
+fun {d} W hd i =>
+  ZFSet.IsTransitive.mem_trans.{u} (IU.CardinalFoundation.Relative.Internal.World.tr.{u} W)
+    (Ordinal.toZFSet_mem_toZFSet_iff.{u}.mpr (Subtype.property.{u + 2} (Ordinal.ToType.toOrd.{u} i))) hd
+theorem IU.CardinalFoundation.CutTemplate.matches_correct.{u} : ∀ {d : Ordinal.{u}}
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}) {T : ZFSet.{u}}
+  (f : Equiv.{u + 1, u + 2} (Ordinal.ToType.{u} d) ↥T) (R : Ordinal.ToType.{u} d → Ordinal.ToType.{u} d → Prop),
+  ZFSet.IsTransitive.{u} T →
+    (∀ (i j : Ordinal.ToType.{u} d), R i j ↔ Membership.mem.{u + 1, u + 1} ↑(f j) ↑(f i)) →
+      Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W) (Ordinal.toZFSet.{u} d) →
+        ∀ (i : Ordinal.ToType.{u} d) (y : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+          IU.CardinalFoundation.CutTemplate.Found.{u} W (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+              (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i)) ↑y →
+            Eq.{u + 2} ↑y ↑(f i) :=
+fun {d} W {T} f R ht hr hd i y hy =>
+  (fun x_0 => WellFounded.induction.{u + 1} (InvImage.wf.{u + 1, u + 2} (fun j => ↑(f j)) ZFSet.mem_wf.{u}))
+    (fun i =>
+      ∀ (y : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+        IU.CardinalFoundation.CutTemplate.Found.{u} W (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+            (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i)) ↑y →
+          Eq.{u + 2} ↑y ↑(f i))
+    i
+    (fun i ih y hy =>
+      Exists.casesOn.{u + 2} hy fun g h =>
+        And.casesOn.{0} h fun hg hp =>
+          And.casesOn.{0}
+            (hg
+              (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i))
+                (IU.CardinalFoundation.CutTemplate.code_in.{u} W hd i))
+              y hp)
+            fun left right =>
+            ZFSet.ext.{u} fun z =>
+              {
+                mp := fun hz =>
+                  let w :=
+                    Subtype.mk.{u + 2} z
+                      (ZFSet.IsTransitive.mem_trans.{u} (IU.CardinalFoundation.Relative.Internal.World.tr.{u} W) hz
+                        (Subtype.property.{u + 2} y));
+                  Exists.casesOn.{u + 2} (right w hz) fun k h =>
+                    And.casesOn.{0} h fun hk hw =>
+                      Exists.casesOn.{u + 1}
+                        (IU.CardinalFoundation.CutTemplate.index_of_mem.{u}
+                          (ZFSet.pair_mem_prod.{u}.mp (IU.CardinalFoundation.Inside.ordRelation_subset.{u} R hk)).left)
+                        fun j hj =>
+                        have m :=
+                          (hr j i).mp
+                            ((IU.CardinalFoundation.Inside.pair_mem_ordRelation.{u} R j i).mp
+                              (Eq.mp.{0}
+                                (congrArg.{u + 2, 1}
+                                  (fun _a =>
+                                    Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                                      (ZFSet.pair.{u} _a
+                                        ↑(Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i))
+                                            (IU.CardinalFoundation.CutTemplate.code_in.{u} W hd i))))
+                                  (Eq.symm.{u + 2} hj))
+                                hk));
+                        Eq.rec.{0, u + 2} m
+                          (Eq.symm.{u + 2}
+                            (have this :=
+                              ih j m w
+                                (Exists.intro.{u + 2} g
+                                  ⟨hg,
+                                    Eq.mp.{0}
+                                      (congrArg.{u + 2, 1}
+                                        (fun _a => Membership.mem.{u + 1, u + 1} (↑g) (ZFSet.pair.{u} _a ↑w))
+                                        (Eq.symm.{u + 2} hj))
+                                      hw⟩);
+                            this)),
+                mpr := fun hz =>
+                  Exists.casesOn.{u + 1}
+                    (Equiv.surjective.{u + 1, u + 2} f
+                      (Subtype.mk.{u + 2} z (ZFSet.IsTransitive.mem_trans.{u} ht hz (Subtype.property.{u + 2} (f i)))))
+                    fun j hj =>
+                    have m :=
+                      Eq.mpr.{0} (id.{0} (congrArg.{u + 2, 1} (fun _a => Membership.mem.{u + 1, u + 1} ↑(f i) ↑_a) hj))
+                        hz;
+                    Exists.casesOn.{u + 2}
+                      (left
+                        (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} j))
+                          (IU.CardinalFoundation.CutTemplate.code_in.{u} W hd j))
+                        ((IU.CardinalFoundation.Inside.pair_mem_ordRelation.{u} R j i).mpr ((hr j i).mpr m)))
+                      fun w h =>
+                      And.casesOn.{0} h fun hw hjw =>
+                        Eq.mp.{0} (congrArg.{u + 2, 1} (fun _a => Membership.mem.{u + 1, u + 1} ↑y ↑_a) hj)
+                          (Eq.mp.{0}
+                            (congrArg.{u + 2, 1} (fun _a => Membership.mem.{u + 1, u + 1} (↑y) _a)
+                              (ih j m w (Exists.intro.{u + 2} g ⟨hg, hjw⟩)))
+                            hw) })
+    y hy
+theorem IU.CardinalFoundation.CutTemplate.collect_found.{u} : ∀ {d : Ordinal.{u}}
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}) {T : ZFSet.{u}}
+  (f : Equiv.{u + 1, u + 2} (Ordinal.ToType.{u} d) ↥T) (R : Ordinal.ToType.{u} d → Ordinal.ToType.{u} d → Prop),
+  ZFSet.IsTransitive.{u} T →
+    (∀ (i j : Ordinal.ToType.{u} d), R i j ↔ Membership.mem.{u + 1, u + 1} ↑(f j) ↑(f i)) →
+      Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W) (Ordinal.toZFSet.{u} d) →
+        Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W)
+            (IU.CardinalFoundation.Inside.ordRelation.{u} R) →
+          ∃ g,
+            (∀ (p : ZFSet.{u}), Membership.mem.{u + 1, u + 1} (↑g) p → ∃ i y, Eq.{u + 2} p (ZFSet.pair.{u} ↑i ↑y)) ∧
+              ∀ (i y : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+                Membership.mem.{u + 1, u + 1} (↑g) (ZFSet.pair.{u} ↑i ↑y) ↔
+                  Membership.mem.{u + 1, u + 1} (Ordinal.toZFSet.{u} d) ↑i ∧
+                    IU.CardinalFoundation.CutTemplate.Found.{u} W (IU.CardinalFoundation.Inside.ordRelation.{u} R) ↑i
+                      ↑y :=
+fun {d} W {T} f R ht' hr' hd' he' =>
+  let E := Subtype.mk.{u + 2} (IU.CardinalFoundation.Inside.ordRelation.{u} R) he';
+  have z := IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inr.{0, 0} 0);
+  Exists.casesOn.{1}
+    (IU.CardinalFoundation.Relative.Internal.DP.ex.{u}
+      (IU.CardinalFoundation.CutTemplate.found_def.{u}
+        (IU.CardinalFoundation.Relative.Internal.DF.up.{u} (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 1))
+        (IU.CardinalFoundation.Relative.Internal.DF.up.{u} (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 0)) z))
+    fun σ hσ =>
+    Exists.casesOn.{u + 2}
+      (IU.CardinalFoundation.Relative.LevelObservation.separation.{u}
+        (IU.CardinalFoundation.Relative.Internal.World.H.{u} W)
+        (IU.CardinalFoundation.Relative.Internal.World.inc.{u} W)
+        (IU.CardinalFoundation.Relative.Internal.World.good.{u} W)
+        (IU.CardinalFoundation.Relative.Internal.World.bound.{u} W)
+        (IU.CardinalFoundation.Relative.Internal.World.small.{u} W) (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} d) hd')
+        (Matrix.vecCons.{u + 1} E Matrix.vecEmpty.{u + 1}) σ)
+      fun s hs =>
+      have dom := fun i =>
+        Iff.trans (hs i)
+          (and_congr_right fun x => hσ W (Fin.cons.{u + 2} i (Matrix.vecCons.{u + 1} E Matrix.vecEmpty.{u + 1})));
+      have v := IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inr.{0, 0} 0);
+      have k :=
+        IU.CardinalFoundation.Relative.Internal.DF.up.{u} (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 1);
+      Exists.casesOn.{1}
+        (IU.CardinalFoundation.Relative.Internal.DP.ex.{u}
+          (IU.CardinalFoundation.Relative.Internal.DP.and.{u}
+            (IU.CardinalFoundation.CutTemplate.found_def.{u}
+              (IU.CardinalFoundation.Relative.Internal.DF.up.{u} (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 2))
+              k v)
+            (IU.CardinalFoundation.Relative.Internal.DF.eq.{u}
+              (IU.CardinalFoundation.Relative.Internal.DF.up.{u} (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 0))
+              (IU.CardinalFoundation.Relative.Internal.DF.pair.{u} k v))))
+        fun φ hφ =>
+        have test := fun p i =>
+          hφ W (Fin.cons.{u + 2} p (Fin.cons.{u + 2} i (Matrix.vecCons.{u + 1} E Matrix.vecEmpty.{u + 1})));
+        have total := fun i hi =>
+          And.casesOn.{0} ((dom i).mp hi) fun h right =>
+            Exists.casesOn.{u + 2} right fun y hy =>
+              Exists.casesOn.{u + 1} (IU.CardinalFoundation.CutTemplate.index_of_mem.{u} h) fun j hj =>
+                have correct := fun b hb =>
+                  IU.CardinalFoundation.CutTemplate.matches_correct.{u} W f R ht' hr' hd' j b
+                    (Eq.mpr.{0}
+                      (id.{0}
+                        (congrArg.{u + 2, 1}
+                          (fun _a =>
+                            IU.CardinalFoundation.CutTemplate.Found.{u} W
+                              (IU.CardinalFoundation.Inside.ordRelation.{u} R) _a ↑b)
+                          hj))
+                      hb);
+                Exists.intro.{u + 2}
+                  (Subtype.mk.{u + 2} (ZFSet.pair.{u} ↑i ↑y)
+                    (IU.CardinalFoundation.Relative.Internal.World.pair.{u} W (Subtype.property.{u + 2} i)
+                      (Subtype.property.{u + 2} y)))
+                  ⟨(test
+                          (Subtype.mk.{u + 2} (ZFSet.pair.{u} ↑i ↑y)
+                            (IU.CardinalFoundation.Relative.Internal.World.pair.{u} W (Subtype.property.{u + 2} i)
+                              (Subtype.property.{u + 2} y)))
+                          i).mpr
+                      (Exists.intro.{u + 2} y ⟨hy, rfl.{u + 2}⟩),
+                    fun p hp =>
+                    Exists.casesOn.{u + 2} ((test p i).mp hp) fun b h =>
+                      And.casesOn.{0} h fun hb hp' =>
+                        Subtype.ext.{u + 2}
+                          (Eq.trans.{u + 2} hp'
+                            (congrArg.{u + 2, u + 2} (ZFSet.pair.{u} ↑i)
+                              (Eq.trans.{u + 2} (correct b hb) (Eq.symm.{u + 2} (correct y hy)))))⟩;
+        Exists.casesOn.{u + 2}
+          (IU.CardinalFoundation.Relative.LevelObservation.functional_replacement.{u}
+            (IU.CardinalFoundation.Relative.Internal.World.H.{u} W)
+            (IU.CardinalFoundation.Relative.Internal.World.inc.{u} W)
+            (IU.CardinalFoundation.Relative.Internal.World.good.{u} W)
+            (IU.CardinalFoundation.Relative.Internal.World.bound.{u} W)
+            (IU.CardinalFoundation.Relative.Internal.World.small.{u} W) s
+            (Matrix.vecCons.{u + 1} E Matrix.vecEmpty.{u + 1}) φ total)
+          fun g hg =>
+          have rows := fun p hp =>
+            let w :=
+              Subtype.mk.{u + 2} p
+                (ZFSet.IsTransitive.mem_trans.{u} (IU.CardinalFoundation.Relative.Internal.World.tr.{u} W) hp
+                  (Subtype.property.{u + 2} g));
+            Exists.casesOn.{u + 2} ((hg w).mp hp) fun i h =>
+              And.casesOn.{0} h fun left hi =>
+                Exists.casesOn.{u + 2} ((test w i).mp hi) fun y h =>
+                  And.casesOn.{0} h fun left hy => Exists.intro.{u + 2} i (Exists.intro.{u + 2} y hy);
+          Exists.intro.{u + 2} g
+            ⟨rows, fun i y =>
+              let p :=
+                Subtype.mk.{u + 2} (ZFSet.pair.{u} ↑i ↑y)
+                  (IU.CardinalFoundation.Relative.Internal.World.pair.{u} W (Subtype.property.{u + 2} i)
+                    (Subtype.property.{u + 2} y));
+              {
+                mp := fun h =>
+                  Exists.casesOn.{u + 2} ((hg p).mp h) fun k h =>
+                    And.casesOn.{0} h fun hk hp =>
+                      Exists.casesOn.{u + 2} ((test p k).mp hp) fun w h =>
+                        And.casesOn.{0} h fun hw eq =>
+                          And.casesOn.{0} (ZFSet.pair_inj.{u}.mp eq) fun ei ey =>
+                            Eq.mpr.{0}
+                              (id.{0}
+                                (congrArg.{u + 2, 1}
+                                  (fun _a =>
+                                    Membership.mem.{u + 1, u + 1} (Ordinal.toZFSet.{u} d) _a ∧
+                                      IU.CardinalFoundation.CutTemplate.Found.{u} W
+                                        (IU.CardinalFoundation.Inside.ordRelation.{u} R) _a ↑y)
+                                  ei))
+                              (Eq.mpr.{0}
+                                (id.{0}
+                                  (congrArg.{u + 2, 1}
+                                    (fun _a =>
+                                      Membership.mem.{u + 1, u + 1} (Ordinal.toZFSet.{u} d) ↑k ∧
+                                        IU.CardinalFoundation.CutTemplate.Found.{u} W
+                                          (IU.CardinalFoundation.Inside.ordRelation.{u} R) (↑k) _a)
+                                    ey))
+                                ⟨((dom k).mp hk).left, hw⟩),
+                mpr := fun a =>
+                  And.casesOn.{0} a fun h hy =>
+                    (hg p).mpr
+                      (Exists.intro.{u + 2} i
+                        ⟨(dom i).mpr ⟨h, Exists.intro.{u + 2} y hy⟩,
+                          (test p i).mpr (Exists.intro.{u + 2} y ⟨hy, rfl.{u + 2}⟩)⟩) }⟩
+theorem IU.CardinalFoundation.CutTemplate.collected_match.{u} : ∀ {d : Ordinal.{u}}
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}) (R : Ordinal.ToType.{u} d → Ordinal.ToType.{u} d → Prop)
+  (g : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+  (∀ (i y : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+      Membership.mem.{u + 1, u + 1} (↑g) (ZFSet.pair.{u} ↑i ↑y) ↔
+        Membership.mem.{u + 1, u + 1} (Ordinal.toZFSet.{u} d) ↑i ∧
+          IU.CardinalFoundation.CutTemplate.Found.{u} W (IU.CardinalFoundation.Inside.ordRelation.{u} R) ↑i ↑y) →
+    IU.CardinalFoundation.CutTemplate.Match.{u} W (IU.CardinalFoundation.Inside.ordRelation.{u} R) ↑g :=
+fun {d} W R g hg i y h =>
+  And.casesOn.{0} ((hg i y).mp h) fun left right =>
+    Exists.casesOn.{u + 2} right fun w h =>
+      And.casesOn.{0} h fun hw p =>
+        And.casesOn.{0} (hw i y p) fun l r =>
+          have step := fun j z a b =>
+            (hg j z).mpr
+              ⟨(ZFSet.pair_mem_prod.{u}.mp (IU.CardinalFoundation.Inside.ordRelation_subset.{u} R a)).left,
+                Exists.intro.{u + 2} w ⟨hw, b⟩⟩;
+          ⟨fun j hj =>
+            Exists.casesOn.{u + 2} (l j hj) fun z h =>
+              And.casesOn.{0} h fun hz pz => Exists.intro.{u + 2} z ⟨hz, step j z hj pz⟩,
+            fun z hz =>
+            Exists.casesOn.{u + 2} (r z hz) fun j h =>
+              And.casesOn.{0} h fun hj pz => Exists.intro.{u + 2} j ⟨hj, step j z hj pz⟩⟩
+theorem IU.CardinalFoundation.CutTemplate.next_image.{u} : ∀ (W : IU.CardinalFoundation.Relative.Internal.World.{u})
+  (E g i : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+  ∃ y,
+    ∀ (z : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+      Membership.mem.{u + 1, u + 1} ↑y ↑z ↔
+        ∃ j,
+          Membership.mem.{u + 1, u + 1} (↑E) (ZFSet.pair.{u} ↑j ↑i) ∧
+            Membership.mem.{u + 1, u + 1} (↑g) (ZFSet.pair.{u} ↑j ↑z) :=
+fun W E g i =>
+  Exists.casesOn.{u + 2} (IU.CardinalFoundation.Relative.Internal.World.historyRange.{u} W g) fun a ha =>
+    have j := IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inr.{0, 0} 0);
+    Exists.casesOn.{1}
+      (IU.CardinalFoundation.Relative.Internal.DP.ex.{u}
+        (IU.CardinalFoundation.Relative.Internal.DP.and.{u}
+          (IU.CardinalFoundation.Relative.Internal.DF.mem.{u}
+            (IU.CardinalFoundation.Relative.Internal.DF.pair.{u} j
+              (IU.CardinalFoundation.Relative.Internal.DF.up.{u}
+                (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 3)))
+            (IU.CardinalFoundation.Relative.Internal.DF.up.{u} (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 1)))
+          (IU.CardinalFoundation.Relative.Internal.DF.mem.{u}
+            (IU.CardinalFoundation.Relative.Internal.DF.pair.{u} j
+              (IU.CardinalFoundation.Relative.Internal.DF.up.{u}
+                (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 0)))
+            (IU.CardinalFoundation.Relative.Internal.DF.up.{u}
+              (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 2)))))
+      fun φ hφ =>
+      Exists.casesOn.{u + 2}
+        (IU.CardinalFoundation.Relative.LevelObservation.separation.{u}
+          (IU.CardinalFoundation.Relative.Internal.World.H.{u} W)
+          (IU.CardinalFoundation.Relative.Internal.World.inc.{u} W)
+          (IU.CardinalFoundation.Relative.Internal.World.good.{u} W)
+          (IU.CardinalFoundation.Relative.Internal.World.bound.{u} W)
+          (IU.CardinalFoundation.Relative.Internal.World.small.{u} W) a
+          (Matrix.vecCons.{u + 1} E (Matrix.vecCons.{u + 1} g (Matrix.vecCons.{u + 1} i Matrix.vecEmpty.{u + 1}))) φ)
+        fun y hy =>
+        Exists.intro.{u + 2} y fun z =>
+          have test :=
+            hφ W
+              (Fin.cons.{u + 2} z
+                (Matrix.vecCons.{u + 1} E
+                  (Matrix.vecCons.{u + 1} g (Matrix.vecCons.{u + 1} i Matrix.vecEmpty.{u + 1}))));
+          Iff.trans (hy z)
+            (Iff.trans (and_congr_right fun x => test)
+              { mp := And.right,
+                mpr := fun h =>
+                  ⟨Exists.casesOn.{u + 2} h fun j h =>
+                      And.casesOn.{0} h fun left hj => (ha ↑z).mpr (Exists.intro.{u + 2} (↑j) hj),
+                    h⟩ })
+theorem IU.CardinalFoundation.CutTemplate.all_found.{u} : ∀ {d : Ordinal.{u}}
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}) {T : ZFSet.{u}}
+  (f : Equiv.{u + 1, u + 2} (Ordinal.ToType.{u} d) ↥T) (R : Ordinal.ToType.{u} d → Ordinal.ToType.{u} d → Prop),
+  ZFSet.IsTransitive.{u} T →
+    (∀ (i j : Ordinal.ToType.{u} d), R i j ↔ Membership.mem.{u + 1, u + 1} ↑(f j) ↑(f i)) →
+      Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W) (Ordinal.toZFSet.{u} d) →
+        Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W)
+            (IU.CardinalFoundation.Inside.ordRelation.{u} R) →
+          ∀ (i : Ordinal.ToType.{u} d),
+            ∃ y,
+              IU.CardinalFoundation.CutTemplate.Found.{u} W (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i)) ↑y :=
+fun {d} W {T} f R ht hr hd he i =>
+  Exists.casesOn.{u + 2} (IU.CardinalFoundation.CutTemplate.collect_found.{u} W f R ht hr hd he) fun g h =>
+    And.casesOn.{0} h fun left hg =>
+      have cert := IU.CardinalFoundation.CutTemplate.collected_match.{u} W R g hg;
+      (fun x_0 => WellFounded.induction.{u + 1} (InvImage.wf.{u + 1, u + 2} (fun j => ↑(f j)) ZFSet.mem_wf.{u}))
+        (fun i =>
+          ∃ y,
+            IU.CardinalFoundation.CutTemplate.Found.{u} W (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+              (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i)) ↑y)
+        i fun i ih =>
+        let k :=
+          Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i))
+            (IU.CardinalFoundation.CutTemplate.code_in.{u} W hd i);
+        Exists.casesOn.{u + 2}
+          (IU.CardinalFoundation.CutTemplate.next_image.{u} W
+            (Subtype.mk.{u + 2} (IU.CardinalFoundation.Inside.ordRelation.{u} R) he) g k)
+          fun y hy =>
+          let g' :=
+            Subtype.mk.{u + 2} (insert.{u + 1, u + 1} (ZFSet.pair.{u} ↑k ↑y) ↑g)
+              (IU.CardinalFoundation.Relative.Internal.World.ins.{u} W
+                (IU.CardinalFoundation.Relative.Internal.World.pair.{u} W (Subtype.property.{u + 2} k)
+                  (Subtype.property.{u + 2} y))
+                (Subtype.property.{u + 2} g));
+          have lift := fun {j z} h => ZFSet.mem_insert_iff.{u}.mpr (Or.inr h);
+          Exists.intro.{u + 2} y
+            (Exists.intro.{u + 2} g'
+              ⟨fun j z h =>
+                Or.casesOn (ZFSet.mem_insert_iff.{u}.mp h)
+                  (fun eq =>
+                    And.casesOn.{0} (ZFSet.pair_inj.{u}.mp eq) fun hj hz =>
+                      Eq.ndrec.{0, u + 2} (motive := fun j =>
+                        Membership.mem.{u + 1, u + 1} (↑g') (ZFSet.pair.{u} ↑j ↑z) →
+                          Eq.{u + 2} (ZFSet.pair.{u} ↑j ↑z) (ZFSet.pair.{u} ↑k ↑y) →
+                            Eq.{u + 2} ↑j ↑k →
+                              (∀ (j_1 : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+                                  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                                      (ZFSet.pair.{u} ↑j_1 ↑j) →
+                                    ∃ z_1,
+                                      Membership.mem.{u + 1, u + 1} ↑z ↑z_1 ∧
+                                        Membership.mem.{u + 1, u + 1} (↑g') (ZFSet.pair.{u} ↑j_1 ↑z_1)) ∧
+                                ∀ (z_1 : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+                                  Membership.mem.{u + 1, u + 1} ↑z ↑z_1 →
+                                    ∃ j_1,
+                                      Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                                          (ZFSet.pair.{u} ↑j_1 ↑j) ∧
+                                        Membership.mem.{u + 1, u + 1} (↑g') (ZFSet.pair.{u} ↑j_1 ↑z_1))
+                        (fun h eq hj =>
+                          Eq.ndrec.{0, u + 2} (motive := fun y =>
+                            (∀ (z : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+                                Membership.mem.{u + 1, u + 1} ↑y ↑z ↔
+                                  ∃ j,
+                                    Membership.mem.{u + 1, u + 1}
+                                        (↑(Subtype.mk.{u + 2} (IU.CardinalFoundation.Inside.ordRelation.{u} R) he))
+                                        (ZFSet.pair.{u} ↑j ↑k) ∧
+                                      Membership.mem.{u + 1, u + 1} (↑g) (ZFSet.pair.{u} ↑j ↑z)) →
+                              let g' :=
+                                Subtype.mk.{u + 2} (insert.{u + 1, u + 1} (ZFSet.pair.{u} ↑k ↑y) ↑g)
+                                  (IU.CardinalFoundation.Relative.Internal.World.ins.{u} W
+                                    (IU.CardinalFoundation.Relative.Internal.World.pair.{u} W
+                                      (Subtype.property.{u + 2} k) (Subtype.property.{u + 2} y))
+                                    (Subtype.property.{u + 2} g));
+                              (∀ {j z : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)},
+                                  Membership.mem.{u + 1, u + 1} (↑g) (ZFSet.pair.{u} ↑j ↑z) →
+                                    Membership.mem.{u + 1, u + 1} (↑g') (ZFSet.pair.{u} ↑j ↑z)) →
+                                Eq.{u + 2} ↑z ↑y →
+                                  Membership.mem.{u + 1, u + 1} (↑g') (ZFSet.pair.{u} ↑k ↑z) →
+                                    Eq.{u + 2} (ZFSet.pair.{u} ↑k ↑z) (ZFSet.pair.{u} ↑k ↑y) →
+                                      (∀ (j : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+                                          Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                                              (ZFSet.pair.{u} ↑j ↑k) →
+                                            ∃ z_1,
+                                              Membership.mem.{u + 1, u + 1} ↑z ↑z_1 ∧
+                                                Membership.mem.{u + 1, u + 1} (↑g') (ZFSet.pair.{u} ↑j ↑z_1)) ∧
+                                        ∀ (z_1 : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+                                          Membership.mem.{u + 1, u + 1} ↑z ↑z_1 →
+                                            ∃ j,
+                                              Membership.mem.{u + 1, u + 1}
+                                                  (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                                                  (ZFSet.pair.{u} ↑j ↑k) ∧
+                                                Membership.mem.{u + 1, u + 1} (↑g') (ZFSet.pair.{u} ↑j ↑z_1))
+                            (fun hy =>
+                              let g' :=
+                                Subtype.mk.{u + 2} (insert.{u + 1, u + 1} (ZFSet.pair.{u} ↑k ↑z) ↑g)
+                                  (IU.CardinalFoundation.Relative.Internal.World.ins.{u} W
+                                    (IU.CardinalFoundation.Relative.Internal.World.pair.{u} W
+                                      (Subtype.property.{u + 2} k) (Subtype.property.{u + 2} z))
+                                    (Subtype.property.{u + 2} g));
+                              fun lift hz h eq =>
+                              ⟨fun b hb =>
+                                Exists.casesOn.{u + 1}
+                                  (IU.CardinalFoundation.CutTemplate.index_of_mem.{u}
+                                    (ZFSet.pair_mem_prod.{u}.mp
+                                        (IU.CardinalFoundation.Inside.ordRelation_subset.{u} R hb)).left)
+                                  fun c hc =>
+                                  have edge :=
+                                    (IU.CardinalFoundation.Inside.pair_mem_ordRelation.{u} R c i).mp
+                                      (Eq.mpr.{0}
+                                        (id.{0}
+                                          (congrArg.{u + 2, 1}
+                                            (fun _a =>
+                                              Membership.mem.{u + 1, u + 1}
+                                                (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                                                (ZFSet.pair.{u} _a (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i))))
+                                            hc))
+                                        hb);
+                                  Exists.casesOn.{u + 2} (ih c ((hr c i).mp edge)) fun w hw =>
+                                    have hw' :=
+                                      (hg b w).mpr
+                                        ⟨(ZFSet.pair_mem_prod.{u}.mp
+                                              (IU.CardinalFoundation.Inside.ordRelation_subset.{u} R hb)).left,
+                                          Eq.mpr.{0}
+                                            (id.{0}
+                                              (congrArg.{u + 2, 1}
+                                                (fun _a =>
+                                                  IU.CardinalFoundation.CutTemplate.Found.{u} W
+                                                    (IU.CardinalFoundation.Inside.ordRelation.{u} R) _a ↑w)
+                                                (Eq.symm.{u + 2} hc)))
+                                            hw⟩;
+                                    Exists.intro.{u + 2} w ⟨(hy w).mpr (Exists.intro.{u + 2} b ⟨hb, hw'⟩), lift hw'⟩,
+                                fun w hw =>
+                                Exists.casesOn.{u + 2} ((hy w).mp hw) fun b h =>
+                                  And.casesOn.{0} h fun hb hg' => Exists.intro.{u + 2} b ⟨hb, lift hg'⟩⟩)
+                            (Subtype.ext.{u + 2} hz) hy lift hz h eq)
+                        (Eq.symm.{u + 2} (Subtype.ext.{u + 2} hj)) h eq hj)
+                  fun old =>
+                  And.casesOn.{0} (cert j z old) fun l r =>
+                    ⟨fun b hb =>
+                      Exists.casesOn.{u + 2} (l b hb) fun w h =>
+                        And.casesOn.{0} h fun hw hw' => Exists.intro.{u + 2} w ⟨hw, lift hw'⟩,
+                      fun w hw =>
+                      Exists.casesOn.{u + 2} (r w hw) fun b h =>
+                        And.casesOn.{0} h fun hb hg' => Exists.intro.{u + 2} b ⟨hb, lift hg'⟩⟩,
+                ZFSet.mem_insert.{u} (ZFSet.pair.{u} ↑k ↑y) ↑g⟩)
+theorem IU.CardinalFoundation.CutTemplate.full_graph.{u} : ∀ {d : Ordinal.{u}}
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}) {T : ZFSet.{u}}
+  (f : Equiv.{u + 1, u + 2} (Ordinal.ToType.{u} d) ↥T) (R : Ordinal.ToType.{u} d → Ordinal.ToType.{u} d → Prop),
+  ZFSet.IsTransitive.{u} T →
+    (∀ (i j : Ordinal.ToType.{u} d), R i j ↔ Membership.mem.{u + 1, u + 1} ↑(f j) ↑(f i)) →
+      Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W) (Ordinal.toZFSet.{u} d) →
+        Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W)
+            (IU.CardinalFoundation.Inside.ordRelation.{u} R) →
+          Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W)
+              (IU.CardinalFoundation.Inside.ordGraph.{u} fun i => ↑(f i)) ∧
+            Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W) T ∧
+              ∀ (i : Ordinal.ToType.{u} d) (y : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+                IU.CardinalFoundation.CutTemplate.Found.{u} W (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                    (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} i)) ↑y ↔
+                  Eq.{u + 2} ↑y ↑(f i) :=
+fun {d} W {T} f R ht hr hd he =>
+  Exists.casesOn.{u + 2} (IU.CardinalFoundation.CutTemplate.collect_found.{u} W f R ht hr hd he) fun g h =>
+    And.casesOn.{0} h fun rows hg =>
+      have present := IU.CardinalFoundation.CutTemplate.all_found.{u} W f R ht hr hd he;
+      have sound := IU.CardinalFoundation.CutTemplate.matches_correct.{u} W f R ht hr hd;
+      have eq :=
+        ZFSet.ext.{u} fun p =>
+          {
+            mp := fun h =>
+              Exists.casesOn.{u + 2} (rows p h) fun i h_1 =>
+                Exists.casesOn.{u + 2} h_1 fun y h_2 =>
+                  Eq.ndrec.{0, u + 2} (motive := fun p =>
+                    Membership.mem.{u + 1, u + 1} (↑g) p →
+                      Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Inside.ordGraph.{u} fun i => ↑(f i)) p)
+                    (fun h =>
+                      And.casesOn.{0} ((hg i y).mp h) fun hi hy =>
+                        Exists.casesOn.{u + 1} (IU.CardinalFoundation.CutTemplate.index_of_mem.{u} hi) fun j hj =>
+                          Eq.mpr.{0}
+                            (id.{0}
+                              (congrArg.{u + 2, 1}
+                                (fun _a =>
+                                  Membership.mem.{u + 1, u + 1}
+                                    (IU.CardinalFoundation.Inside.ordGraph.{u} fun i => ↑(f i)) (ZFSet.pair.{u} _a ↑y))
+                                (Eq.symm.{u + 2} hj)))
+                            ((IU.CardinalFoundation.Inside.pair_mem_ordGraph.{u} (fun i => ↑(f i)) j ↑y).mpr
+                              (Eq.symm.{u + 2}
+                                (sound j y
+                                  (Eq.mp.{0}
+                                    (congrArg.{u + 2, 1}
+                                      (fun _a =>
+                                        IU.CardinalFoundation.CutTemplate.Found.{u} W
+                                          (IU.CardinalFoundation.Inside.ordRelation.{u} R) _a ↑y)
+                                      (Eq.symm.{u + 2} hj))
+                                    hy)))))
+                    (Eq.symm.{u + 2} h_2) h,
+            mpr := fun h =>
+              Exists.casesOn.{u + 1} (IU.CardinalFoundation.Inside.mem_graph.{u, u}.mp h) fun j h_1 =>
+                Eq.ndrec.{0, u + 2} (motive := fun p =>
+                  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Inside.ordGraph.{u} fun i => ↑(f i)) p →
+                    Membership.mem.{u + 1, u + 1} (↑g) p)
+                  (fun h =>
+                    Exists.casesOn.{u + 2} (present j) fun y hy =>
+                      have p :=
+                        (hg
+                              (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} j))
+                                (IU.CardinalFoundation.CutTemplate.code_in.{u} W hd j))
+                              y).mpr
+                          ⟨Ordinal.toZFSet_mem_toZFSet_iff.{u}.mpr
+                              (Subtype.property.{u + 2} (Ordinal.ToType.toOrd.{u} j)),
+                            hy⟩;
+                      Eq.mp.{0}
+                        (congrArg.{u + 2, 1}
+                          (fun _a =>
+                            Membership.mem.{u + 1, u + 1} (↑g)
+                              (ZFSet.pair.{u}
+                                (↑(Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} j))
+                                    (IU.CardinalFoundation.CutTemplate.code_in.{u} W hd j)))
+                                _a))
+                          (sound j y hy))
+                        p)
+                  h_1 h };
+      have hm := Eq.rec.{0, u + 2} (Subtype.property.{u + 2} g) eq;
+      Exists.casesOn.{u + 2}
+        (IU.CardinalFoundation.Relative.Internal.World.historyRange.{u} W
+          (Subtype.mk.{u + 2} (IU.CardinalFoundation.Inside.ordGraph.{u} fun i => ↑(f i)) hm))
+        fun b hb =>
+        have eqT :=
+          ZFSet.ext.{u} fun z =>
+            Eq.mpr.{0} (id.{0} (congrArg.{1, 1} (fun _a => _a ↔ Membership.mem.{u + 1, u + 1} T z) (propext (hb z))))
+              {
+                mp := fun a =>
+                  Exists.casesOn.{u + 2} a fun w h =>
+                    Exists.casesOn.{u + 1} (IU.CardinalFoundation.Inside.pair_mem_graph.{u, u}.mp h) fun j h =>
+                      And.casesOn.{0} h fun left hj => Eq.rec.{0, u + 2} (Subtype.property.{u + 2} (f j)) hj,
+                mpr := fun hz =>
+                  Exists.casesOn.{u + 1} (Equiv.surjective.{u + 1, u + 2} f (Subtype.mk.{u + 2} z hz)) fun j hj =>
+                    Exists.intro.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} j))
+                      ((IU.CardinalFoundation.Inside.pair_mem_ordGraph.{u} (fun i => ↑(f i)) j z).mpr
+                        (congrArg.{max 1 (u + 2), u + 2} Subtype.val.{u + 2} hj)) };
+        ⟨hm,
+          ⟨Eq.rec.{0, u + 2} (Subtype.property.{u + 2} b) eqT, fun j y =>
+            { mp := sound j y,
+              mpr := fun h =>
+                Exists.casesOn.{u + 2} (present j) fun w hw =>
+                  Eq.mpr.{0}
+                    (id.{0}
+                      (congrArg.{u + 2, 1}
+                        (fun _a =>
+                          IU.CardinalFoundation.CutTemplate.Found.{u} W (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                            (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} j)) _a)
+                        h))
+                    (Eq.mpr.{0}
+                      (id.{0}
+                        (congrArg.{u + 2, 1}
+                          (fun _a =>
+                            IU.CardinalFoundation.CutTemplate.Found.{u} W
+                              (IU.CardinalFoundation.Inside.ordRelation.{u} R)
+                              (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} j)) _a)
+                          (Eq.symm.{u + 2} (sound j w hw))))
+                      hw) }⟩⟩
+theorem IU.CardinalFoundation.CutTemplate.root_def.{u} : IU.CardinalFoundation.Relative.Internal.DP.{u} fun M v =>
+  ∃ s i,
+    FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} IU.CardinalFoundation.Relative.Internal.singleTrackFormula.{u}
+        (Matrix.vecCons.{u + 1} (Subtype.mk.{u + 2} (IU.CardinalFoundation.Relative.Internal.World.A.{u} M) ⋯)
+          (Matrix.vecCons.{u + 1} s (Matrix.vecCons.{u + 1} i Matrix.vecEmpty.{u + 1}))) ∧
+      IU.CardinalFoundation.CutTemplate.Found.{u} M ↑s ↑i ↑(v 0) :=
+have p := fun j => IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inr.{0, 0} j);
+have x := IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inl.{0, 0} 0);
+have t :=
+  have u := IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inr.{0, 0} 0);
+  have f :=
+    Exists.intro.{1}
+      (FirstOrder.Language.Formula.relabel.{0, 0, 0, 0}
+        (Matrix.vecCons.{0} (Sum.inr.{0, 0} 0)
+          (Matrix.vecCons.{0} (Sum.inl.{0, 0} (Sum.inr.{0, 0} 0))
+            (Matrix.vecCons.{0} (Sum.inl.{0, 0} (Sum.inr.{0, 0} 1)) Matrix.vecEmpty.{0})))
+        IU.CardinalFoundation.Relative.Internal.singleTrackFormula.{u})
+      fun x v =>
+      Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{1, 1}
+            (fun _a =>
+              _a ↔
+                (fun x v =>
+                    FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0}
+                      IU.CardinalFoundation.Relative.Internal.singleTrackFormula.{u}
+                      (Matrix.vecCons.{u + 1} (v (Sum.inr.{0, 0} 0))
+                        (Matrix.vecCons.{u + 1} (v (Sum.inl.{0, 0} (Sum.inr.{0, 0} 0)))
+                          (Matrix.vecCons.{u + 1} (v (Sum.inl.{0, 0} (Sum.inr.{0, 0} 1))) Matrix.vecEmpty.{u + 1}))))
+                  x v)
+            (propext FirstOrder.Language.Formula.realize_relabel.{0, 0, u + 1, 0, 0})))
+        (Eq.mpr.{0}
+          (id.{0}
+            (congrArg.{u + 2, 1}
+              (fun _a =>
+                FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0}
+                    IU.CardinalFoundation.Relative.Internal.singleTrackFormula.{u} _a ↔
+                  (fun x v =>
+                      FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0}
+                        IU.CardinalFoundation.Relative.Internal.singleTrackFormula.{u}
+                        (Matrix.vecCons.{u + 1} (v (Sum.inr.{0, 0} 0))
+                          (Matrix.vecCons.{u + 1} (v (Sum.inl.{0, 0} (Sum.inr.{0, 0} 0)))
+                            (Matrix.vecCons.{u + 1} (v (Sum.inl.{0, 0} (Sum.inr.{0, 0} 1))) Matrix.vecEmpty.{u + 1}))))
+                    x v)
+              (IU.CardinalFoundation.Relative.Internal.map_three.{0, u + 1} v (Sum.inr.{0, 0} 0)
+                (Sum.inl.{0, 0} (Sum.inr.{0, 0} 0)) (Sum.inl.{0, 0} (Sum.inr.{0, 0} 1)))))
+          Iff.rfl);
+  IU.CardinalFoundation.Relative.Internal.DP.congr.{u}
+    (IU.CardinalFoundation.Relative.Internal.DP.ex.{u}
+      (IU.CardinalFoundation.Relative.Internal.DP.and.{u}
+        (IU.CardinalFoundation.Relative.Internal.DF.eq.{u} u IU.CardinalFoundation.Relative.Internal.DF.pred.{u}) f))
+    fun M v =>
+    id.{0}
+      {
+        mp := fun a =>
+          Exists.casesOn.{u + 2} a fun a h =>
+            And.casesOn.{0} h fun h ha =>
+              Eq.mp.{0}
+                (congrArg.{u + 2, 1}
+                  (fun _a =>
+                    FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0}
+                      IU.CardinalFoundation.Relative.Internal.singleTrackFormula.{u}
+                      (Matrix.vecCons.{u + 1} _a
+                        (Matrix.vecCons.{u + 1} (v (Sum.inr.{0, 0} 0))
+                          (Matrix.vecCons.{u + 1} (v (Sum.inr.{0, 0} 1)) Matrix.vecEmpty.{u + 1}))))
+                  (have this := Subtype.ext.{u + 2} h;
+                  this))
+                ha,
+        mpr := fun h =>
+          Exists.intro.{u + 2}
+            (Subtype.mk.{u + 2} (IU.CardinalFoundation.Relative.Internal.World.A.{u} M)
+              (IU.CardinalFoundation.Relative.Internal.World.pred.{u} M))
+            ⟨rfl.{u + 2}, h⟩ };
+IU.CardinalFoundation.Relative.Internal.DP.congr.{u}
+  (IU.CardinalFoundation.Relative.Internal.DP.exs.{u}
+    (IU.CardinalFoundation.Relative.Internal.DP.and.{u} t
+      (IU.CardinalFoundation.CutTemplate.found_def.{u} (p 0) (p 1) x)))
+  fun M v =>
+  {
+    mp := fun x =>
+      match x with
+      | Exists.intro.{u + 2} w h => Exists.intro.{u + 2} (w 0) (Exists.intro.{u + 2} (w 1) h),
+    mpr := fun x =>
+      match x with
+      | Exists.intro.{u + 2} s (Exists.intro.{u + 2} i h) =>
+        Exists.intro.{u + 2} (Matrix.vecCons.{u + 1} s (Matrix.vecCons.{u + 1} i Matrix.vecEmpty.{u + 1})) h }
+def IU.CardinalFoundation.CutTemplate.rootTest.{u} : FirstOrder.Language.Formula.{0, 0, 0}
+  IU.CardinalFoundation.Relative.language (Fin 1) :=
+Exists.choose.{1} IU.CardinalFoundation.CutTemplate.root_def.{u}
+theorem IU.CardinalFoundation.CutTemplate.actual_root.{u} : ∀ {d : Ordinal.{u}}
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}) {T : ZFSet.{u}}
+  (f : Equiv.{u + 1, u + 2} (Ordinal.ToType.{u} d) ↥T) (R : Ordinal.ToType.{u} d → Ordinal.ToType.{u} d → Prop),
+  ZFSet.IsTransitive.{u} T →
+    (∀ (i j : Ordinal.ToType.{u} d), R i j ↔ Membership.mem.{u + 1, u + 1} ↑(f j) ↑(f i)) →
+      ∀ (r : Ordinal.ToType.{u} d),
+        Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)
+            (IU.CardinalFoundation.Presentation.ordinalTrack.{u} R r) →
+          Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W)
+              (IU.CardinalFoundation.Inside.ordGraph.{u} fun i => ↑(f i)) ∧
+            Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W) T ∧
+              Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W) ↑(f r) ∧
+                ∀ (y : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+                  FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} IU.CardinalFoundation.CutTemplate.rootTest.{u}
+                      (Matrix.vecCons.{u + 1} y Matrix.vecEmpty.{u + 1}) ↔
+                    Eq.{u + 2} ↑y ↑(f r) :=
+fun {d} W {T} f R ht hr r track =>
+  let t :=
+    Subtype.mk.{u + 2} (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)
+      (IU.CardinalFoundation.Relative.Internal.World.pred.{u} W);
+  And.casesOn.{0} (IU.CardinalFoundation.Relative.Internal.World.read_singleTrack.{u} W R r track) fun left right =>
+    And.casesOn.{0} right fun hd' right =>
+      And.casesOn.{0} right fun he' right =>
+        And.casesOn.{0} right fun hi right =>
+          And.casesOn.{0} right fun left right =>
+            And.casesOn.{0} right fun left right =>
+              And.casesOn.{0} right fun read right =>
+                And.casesOn.{0} (IU.CardinalFoundation.CutTemplate.full_graph.{u} W f R ht hr hd' he') fun g right =>
+                  And.casesOn.{0} right fun b h =>
+                    ⟨g,
+                      ⟨b,
+                        ⟨ZFSet.IsTransitive.mem_trans.{u} (IU.CardinalFoundation.Relative.Internal.World.tr.{u} W)
+                            (Subtype.property.{u + 2} (f r)) b,
+                          fun y =>
+                          Iff.trans
+                            (Exists.choose_spec.{1} IU.CardinalFoundation.CutTemplate.root_def.{u} W
+                              (Matrix.vecCons.{u + 1} y Matrix.vecEmpty.{u + 1}))
+                            {
+                              mp := fun a =>
+                                Exists.casesOn.{u + 2} a fun s h_1 =>
+                                  Exists.casesOn.{u + 2} h_1 fun i h_2 =>
+                                    And.casesOn.{0} h_2 fun hs hy =>
+                                      And.casesOn.{0} ((read s i).mp hs) fun eqs eqi =>
+                                        (h r y).mp
+                                          (Eq.mp.{0}
+                                            (congrArg.{u + 2, 1}
+                                              (fun _a =>
+                                                IU.CardinalFoundation.CutTemplate.Found.{u} W
+                                                  (IU.CardinalFoundation.Inside.ordRelation.{u} R) _a
+                                                  ↑(Matrix.vecCons.{u + 1} y Matrix.vecEmpty.{u + 1} 0))
+                                              eqi)
+                                            (Eq.mp.{0}
+                                              (congrArg.{u + 2, 1}
+                                                (fun _a =>
+                                                  IU.CardinalFoundation.CutTemplate.Found.{u} W _a ↑i
+                                                    ↑(Matrix.vecCons.{u + 1} y Matrix.vecEmpty.{u + 1} 0))
+                                                eqs)
+                                              hy)),
+                              mpr := fun hy =>
+                                Exists.intro.{u + 2}
+                                  (Subtype.mk.{u + 2} (IU.CardinalFoundation.Inside.ordRelation.{u} R) he')
+                                  (Exists.intro.{u + 2}
+                                    (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} r)) hi)
+                                    ⟨(read (Subtype.mk.{u + 2} (IU.CardinalFoundation.Inside.ordRelation.{u} R) he')
+                                            (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} ↑(Ordinal.ToType.toOrd.{u} r))
+                                              hi)).mpr
+                                        ⟨rfl.{u + 2}, rfl.{u + 2}⟩,
+                                      (h r y).mpr hy⟩) }⟩⟩⟩
+theorem IU.CardinalFoundation.CutTemplate.lower_root.{u} : ∀ {d : Ordinal.{u}}
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}) {T : ZFSet.{u}}
+  (f : Equiv.{u + 1, u + 2} (Ordinal.ToType.{u} d) ↥T) (R : Ordinal.ToType.{u} d → Ordinal.ToType.{u} d → Prop),
+  ZFSet.IsTransitive.{u} T →
+    (∀ (i j : Ordinal.ToType.{u} d), R i j ↔ Membership.mem.{u + 1, u + 1} ↑(f j) ↑(f i)) →
+      ∀ (r : Ordinal.ToType.{u} d),
+        Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)
+            (IU.CardinalFoundation.Presentation.ordinalTrack.{u} R r) →
+          ∀ {i : Ordinal.{u}},
+            IU.CardinalFoundation.Relative.Elementary.{u} (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)
+                (IU.CardinalFoundation.Relative.Internal.World.level.{u} W
+                  (IU.CardinalFoundation.Relative.Internal.World.A.{u} W) i)
+                (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)
+                (IU.CardinalFoundation.Relative.Internal.World.X.{u} W) →
+              Membership.mem.{u + 1, u + 1}
+                  (IU.CardinalFoundation.Relative.Internal.World.level.{u} W
+                    (IU.CardinalFoundation.Relative.Internal.World.A.{u} W) i)
+                  ↑(f r) ∧
+                ∀
+                  (y :
+                    ↥(IU.CardinalFoundation.Relative.Internal.World.level.{u} W
+                        (IU.CardinalFoundation.Relative.Internal.World.A.{u} W) i)),
+                  FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} IU.CardinalFoundation.CutTemplate.rootTest.{u}
+                      (Matrix.vecCons.{u + 1} y Matrix.vecEmpty.{u + 1}) ↔
+                    Eq.{u + 2} ↑y ↑(f r) :=
+fun {d} W {T} f R ht hr r track {i} el =>
+  And.casesOn.{0} (IU.CardinalFoundation.CutTemplate.actual_root.{u} W f R ht hr r track) fun left right =>
+    And.casesOn.{0} right fun left right =>
+      And.casesOn.{0} right fun hm h =>
+        have read := fun y =>
+          Iff.symm
+            (Exists.choose_spec.{0} el IU.CardinalFoundation.CutTemplate.rootTest.{u}
+              (Matrix.vecCons.{u + 1} y Matrix.vecEmpty.{u + 1}));
+        have eq := fun y =>
+          Eq.mpr.{0} (id.{0} (congrArg.{1, 1} (fun _a => _a ↔ Eq.{u + 2} ↑y ↑(f r)) (propext (read y))))
+            (Eq.mpr.{0}
+              (id.{0}
+                (congrArg.{u + 2, 1}
+                  (fun _a =>
+                    FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} IU.CardinalFoundation.CutTemplate.rootTest.{u}
+                        _a ↔
+                      Eq.{u + 2} ↑y ↑(f r))
+                  (IU.CardinalFoundation.Relative.Internal.map_one.{u + 1, u + 1}
+                    (IU.CardinalFoundation.Mark.inclusion.{u} (Exists.choose.{0} el)) y)))
+              (Eq.mpr.{0}
+                (id.{0}
+                  (congrArg.{1, 1} (fun _a => _a ↔ Eq.{u + 2} ↑y ↑(f r))
+                    (propext (h (IU.CardinalFoundation.Mark.inclusion.{u} (Exists.choose.{0} el) y)))))
+                Iff.rfl));
+        let x := Subtype.mk.{u + 2} (↑(f r)) hm;
+        Exists.casesOn.{u + 2}
+          ((IU.CardinalFoundation.Relative.Internal.World.reflect_block.{u} W el
+                IU.CardinalFoundation.CutTemplate.rootTest.{u}).mp
+            (Exists.intro.{u + 2} (Matrix.vecCons.{u + 1} x Matrix.vecEmpty.{u + 1}) ((h x).mpr rfl.{u + 2})))
+          fun v hv =>
+          have hv' :=
+            funext.{1, u + 2} fun j =>
+              Eq.mpr.{0}
+                (id.{0}
+                  (congrArg.{1, 1}
+                    (fun _a => Eq.{u + 2} (Matrix.vecCons.{u + 1} (v 0) Matrix.vecEmpty.{u + 1} _a) (v _a))
+                    (Fin.eq_zero j)))
+                (Eq.refl.{u + 2} (Matrix.vecCons.{u + 1} (v 0) Matrix.vecEmpty.{u + 1} 0));
+          ⟨Eq.rec.{0, u + 2} (Subtype.property.{u + 2} (v 0))
+              ((eq (v 0)).mp
+                (Eq.mpr.{0}
+                  (id.{0}
+                    (congrArg.{u + 2, 1}
+                      (fun _a =>
+                        FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0}
