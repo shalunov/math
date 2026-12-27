@@ -1,0 +1,11 @@
+import IU4101TwoSortPhysical
+#check IU4101TwoSortPhysical.patch_successor_raw
+#print axioms IU4101TwoSortPhysical.patch_successor_raw
+#check IU4101TwoSortPhysical.mask_bank_good
+#print axioms IU4101TwoSortPhysical.mask_bank_good
+#check IU4101TwoSortPhysical.bottom_array_reads
+#print axioms IU4101TwoSortPhysical.bottom_array_reads
+#check IU4101TwoSortPhysical.render_code
+#print axioms IU4101TwoSortPhysical.render_code
+#check IU4101TwoSortPhysical.render_actual
+#print axioms IU4101TwoSortPhysical.render_actual

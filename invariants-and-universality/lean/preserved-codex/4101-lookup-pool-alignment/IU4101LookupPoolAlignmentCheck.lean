@@ -1,0 +1,11 @@
+import IU4101LookupPoolAlignment
+#check IU4101LookupPoolAlignment.reserve_actual
+#print axioms IU4101LookupPoolAlignment.reserve_actual
+#check IU4101LookupPoolAlignment.source_label_inj
+#print axioms IU4101LookupPoolAlignment.source_label_inj
+#check IU4101LookupPoolAlignment.aligned_raw
+#print axioms IU4101LookupPoolAlignment.aligned_raw
+#check IU4101LookupPoolAlignment.payload_fits_its_part
+#print axioms IU4101LookupPoolAlignment.payload_fits_its_part
+#check IU4101LookupPoolAlignment.actual_bottom_placement_in_physical_cylinder
+#print axioms IU4101LookupPoolAlignment.actual_bottom_placement_in_physical_cylinder

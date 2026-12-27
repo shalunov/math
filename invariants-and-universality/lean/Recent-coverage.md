@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| Appendix A.2.1 | [Fresh-spacer loss estimate](preserved-codex/a21-fresh-spacer/README.md) | Actual fresh crop/twist name bound with fixed finite penalty. No inherited replacement or whole result. |
+| §4.10.1 | [Dual first-successor placement](preserved-codex/4101-dual-successor-placement/README.md), [physical alignment](preserved-codex/4101-lookup-pool-alignment/README.md) and [two-sort rendering](preserved-codex/4101-two-sort-physical/README.md) | Actual finite placements under one lookup, and the literal two-sort raw rendering. No arbitrary-Core fusion or second RangeInto. |
+| §2.2.2 / §8.2.4 | [Actual relative open cut and evaluation](preserved-codex/222-actual-relative-open/README.md) | Same-parameter genuine L[p] open dyadic cut, open evaluation and bounds for represented reals; not arbitrary Borel measure transfer. |
 | §2.2.2 / §8.2.4 | [Actual nominal relative model bind](preserved-codex/222-actual-relative-bind/README.md) | Same-parameter genuine L[p] and exact compact cut/count agreement, not arbitrary Borel or probability transfer. |
 | §13.B.2 | [Valid second stem and ground roster](preserved-codex/13b2-valid-stem-ground-roster/README.md) | Actual same-model second stem countability and code recovery for the stated valid stems. No forcing predensity or whole. |
 | §13.B.3 | [Coherent relative level graph, order and selectors](preserved-codex/13b3-coherent-relative-order/README.md) | Actual same-carrier level graph, order and selectors with stages on the bounded-predicate hierarchy. Not a global forcing/sharp theorem. |

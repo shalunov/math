@@ -1,0 +1,21 @@
+import IU222ActualRelativeOpen
+#print axioms IU222FO.SharedOpenCut.hit_level_stage
+#print axioms IU222FO.SharedOpenCut.scaled_charge_mono
+#print axioms IU222FO.SharedOpenCut.Below
+#print axioms IU222FO.SharedOpenCut.Upper
+#print axioms IU222FO.SharedOpenCut.not_below_iff_upper
+#print axioms IU222FO.SharedOpenCut.fair_open_budget
+#print axioms IU222FO.SharedOpenCut.belowD
+#print axioms IU222FO.SharedOpenCut.coded_below
+#print axioms IU222FO.SharedOpenCut.hit_iff
+#print axioms IU222FO.SharedOpenCut.old_open_eval
+#print axioms IU222FO.SharedOpenCut.open_charge_eq
+#print axioms IU222FO.SharedOpenCut.below_iff
+#print axioms IU222FO.SharedOpenCut.upper_iff
+#print axioms IU222FO.SharedOpenCut.bound_iff_between
+#print axioms IU222FO.SharedOpenCut.small_iff_between
+#print axioms IU222FO.SharedOpenCut.shared_open_code
+#print axioms IU222FO.ActualRelative.open_parameter_eval
+#print axioms IU222FO.ActualRelative.open_parameter_charge
+#print axioms IU222FO.ActualRelative.open_parameter_code
+#print axioms IU222FO.ActualRelative.open_parameter_small
