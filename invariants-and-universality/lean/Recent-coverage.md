@@ -625,6 +625,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §2.2.2 / §8.2.4 | [Actual nominal relative model bind](preserved-codex/222-actual-relative-bind/README.md) | Same-parameter genuine L[p] and exact compact cut/count agreement, not arbitrary Borel or probability transfer. |
+| §13.B.2 | [Valid second stem and ground roster](preserved-codex/13b2-valid-stem-ground-roster/README.md) | Actual same-model second stem countability and code recovery for the stated valid stems. No forcing predensity or whole. |
+| §13.B.3 | [Coherent relative level graph, order and selectors](preserved-codex/13b3-coherent-relative-order/README.md) | Actual same-carrier level graph, order and selectors with stages on the bounded-predicate hierarchy. Not a global forcing/sharp theorem. |
+| §8.9.1 | [Reverse membership syntax and ZF transfer](preserved-codex/891-reverse-zf/README.md) | Actual same-carrier Separation and Replacement via the native syntax compiler; not AD or the full reverse claim. |
 | §4.10.2 | [Internal reference-tail disagreement](preserved-codex/4102-reference-tail/README.md) | Genuine residual disagreement and final split coverage; the nonfinal three-test case remains unresolved. |
 | §4.10.1 | [First-successor prefixes and finite records](preserved-codex/4101-first-successor-records/README.md), [membership circuit](preserved-codex/4101-successor-membership-circuit/README.md) | Exact theory of the actual next prefix, selected alphabets, membership circuit, finite record bijection finite restriction/lookup, and actual finite placement against bottom points. No second range map. |
 | §8.2.4 | [The actual relative inner model](preserved-codex/824-relative-inner-model/README.md) | Same original model, internal L[p] with ZFC and shared ordinals/naturals, and fixed old-code/base transport. Not the selection theorem or probability absoluteness. |
