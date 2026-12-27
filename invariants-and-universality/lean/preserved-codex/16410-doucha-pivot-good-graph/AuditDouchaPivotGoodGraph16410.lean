@@ -1,0 +1,20 @@
+import DouchaPivotGoodGraph16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.dRawPivotCore
+#print axioms IU16410.DouchaMixed.raw_pivot_core_iff
+#print axioms IU16410.DouchaMixed.dRawLocalSimpleAt
+#print axioms IU16410.DouchaMixed.raw_local_simple_at_iff
+#print axioms IU16410.DouchaMixed.dRawFutureSimple
+#print axioms IU16410.DouchaMixed.raw_future_simple_iff
+#print axioms IU16410.DouchaMixed.pivot_box_exists
+#print axioms IU16410.DouchaMixed.PivotBox.covers
+#print axioms IU16410.DouchaMixed.dRawPivotStage
+#print axioms IU16410.DouchaMixed.raw_pivot_stage_iff
+#print axioms IU16410.DouchaMixed.successor_raw_future_simple
+#print axioms IU16410.DouchaMixed.pivot_raw_stage_graph
+#print axioms IU16410.DouchaMixed.pivot_good_graph_exists
+#print axioms IU16410.DouchaMixed.PivotGoodGraph.publish_readback
+#print axioms IU16410.DouchaMixed.PivotGoodGraph.initial
+#print axioms IU16410.DouchaMixed.PivotGoodGraph.read_successor

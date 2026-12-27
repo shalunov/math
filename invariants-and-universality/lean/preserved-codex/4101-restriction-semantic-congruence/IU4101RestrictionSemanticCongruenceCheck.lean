@@ -1,0 +1,7 @@
+import IU4101RestrictionSemanticCongruence
+#check IU4101RestrictionSemanticCongruence.positions_congr_inside
+#print axioms IU4101RestrictionSemanticCongruence.positions_congr_inside
+#check IU4101RestrictionSemanticCongruence.kept_congr
+#print axioms IU4101RestrictionSemanticCongruence.kept_congr
+#check IU4101RestrictionSemanticCongruence.restriction_congr
+#print axioms IU4101RestrictionSemanticCongruence.restriction_congr

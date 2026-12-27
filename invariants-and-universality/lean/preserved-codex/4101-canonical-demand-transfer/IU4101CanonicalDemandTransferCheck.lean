@@ -1,0 +1,5 @@
+import IU4101CanonicalDemandTransfer
+#check IU4101CanonicalDemandTransfer.compiled_congr
+#print axioms IU4101CanonicalDemandTransfer.compiled_congr
+#check IU4101CanonicalDemandTransfer.actual_canonical_template
+#print axioms IU4101CanonicalDemandTransfer.actual_canonical_template

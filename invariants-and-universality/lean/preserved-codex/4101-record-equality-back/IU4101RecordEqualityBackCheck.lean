@@ -1,0 +1,5 @@
+import IU4101RecordEqualityBack
+#check IU4101RecordEqualityBack.semantic_word_entry
+#print axioms IU4101RecordEqualityBack.semantic_word_entry
+#check IU4101RecordEqualityBack.realized_records_equal
+#print axioms IU4101RecordEqualityBack.realized_records_equal

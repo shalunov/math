@@ -1,0 +1,5 @@
+import IU4101PhysicalWordSemantics
+#check IU4101PhysicalWordSemantics.append_semantic
+#print axioms IU4101PhysicalWordSemantics.append_semantic
+#check IU4101PhysicalWordSemantics.word_of_record_semantic
+#print axioms IU4101PhysicalWordSemantics.word_of_record_semantic
