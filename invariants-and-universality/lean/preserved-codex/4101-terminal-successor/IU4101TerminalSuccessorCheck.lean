@@ -1,0 +1,7 @@
+import IU4101TerminalSuccessor
+#check IU4101TerminalSuccessor.terminal_request_read
+#print axioms IU4101TerminalSuccessor.terminal_request_read
+#check IU4101TerminalSuccessor.terminal_lower_separation
+#print axioms IU4101TerminalSuccessor.terminal_lower_separation
+#check IU4101TerminalSuccessor.actual_terminal_vertex
+#print axioms IU4101TerminalSuccessor.actual_terminal_vertex

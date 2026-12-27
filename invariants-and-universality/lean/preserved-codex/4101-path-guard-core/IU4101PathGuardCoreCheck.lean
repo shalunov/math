@@ -1,0 +1,9 @@
+import IU4101PathGuardCore
+#check IU4101PathGuardCore.row_append
+#print axioms IU4101PathGuardCore.row_append
+#check IU4101PathGuardCore.guard_solves
+#print axioms IU4101PathGuardCore.guard_solves
+#check IU4101PathGuardCore.actual_core_bank
+#print axioms IU4101PathGuardCore.actual_core_bank
+#check IU4101PathGuardCore.refine_core_preserving_paths
+#print axioms IU4101PathGuardCore.refine_core_preserving_paths

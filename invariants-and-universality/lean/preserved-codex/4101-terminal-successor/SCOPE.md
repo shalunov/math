@@ -1,0 +1,1 @@
+§4.10.1 scoped actual terminal successor (or successor with no demanded upper neighbors). Exact original lower finite lookup, arbitrary fresh genuine typed record, preserved parent; no upper rank or supplied nonexistent plane. No repeat of interior theorem.
