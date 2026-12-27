@@ -1,0 +1,222 @@
+IU225.Avoid.escape.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} (h : IU225.Full P) (y : IU823FO.N M)
+  (f : IU823FO.Fn M) (coded : IU823FO.Inside f) :
+  ∃ r, P r ∧ ∀ (j : IU823FO.N M), ¬∀ (i : IU823FO.N M), IU823FO.bit (IU225.row r y) i = f (IU823FO.cp j i)
+IU225.Avoid.lowerEscape.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} (h : IU225.Full P) (y : IU823FO.N M)
+  (z : IU823FO.Real M) : ∃ r, P r ∧ ¬IU823FO.TLe (IU225.row r y) z
+IU225.Avoid.noAtom.{u} {M : IU823FO.Model} (B : IU225.ListCode M) (y : IU823FO.N M) (z : IU823FO.Real M) :
+  ¬IU225.Full fun r => IU225.sample B r y = IU823FO.degree z
+IU225.Avoid.noHit.{u} {M : IU823FO.Model} (B : IU225.ListCode M) (y : IU823FO.N M) (a : M.obj) (n : IU823FO.N M) :
+  ¬IU225.Full (IU225.Hit B y a n)
+IU225.Avoid.marked.{u} {M : IU823FO.Model} {B : IU225.ListCode M} {K : M.obj} (h : IU225.PrincipalOld B K)
+  (y : IU823FO.N M) (hy : B.Pos y) : IU225.Has K y
+IU225.Avoid.finish.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {U K d : M.obj} (h : IU225.Marked A B U K d) :
+  IU225.Match A B U d
+IU225.Avoid.necessary.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} (e : IU225.PrincipalExtraction A B)
+  (h : IU225.RKImage A B) : ∃ d v, IU225.Numeric A B d v
+IU225.Shuffle.transfer.{u} {M : IU823FO.Model} {g : M.obj} {P Q : IU823FO.Real M → Prop}
+  (inj : IU225.Shuffle.Inject M g) (h : ∀ (x y : IU823FO.Real M), IU225.Shuffle.Reads g x y → P y → Q x)
+  (u : IU225.Full P) : IU225.Full Q
+IU225.Shuffle.weave_le.{u} {M : IU823FO.Model} (r : IU823FO.Real M) (f : M.obj) (n : IU823FO.N M) (p : 0 < n)
+  (s : IU823FO.Real M) (u : IU225.Shuffle.Weave r s f n) (z : IU823FO.Real M) :
+  IU823FO.TLe s z ↔ ∀ (i : IU823FO.N M), i < n → IU823FO.TLe (IU225.row r (IU823FO.val M f i)) z
+IU225.Shuffle.full_link.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {U d : M.obj}
+  (m : IU225.Shuffle.Routing A B U d) {P Q : IU823FO.Real M → Prop}
+  (h : ∀ (r s : IU823FO.Real M), IU225.Shuffle.Linked U d r s → (P r ↔ Q s)) : IU225.Full P ↔ IU225.Full Q
+IU225.Shuffle.realize.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {U d a b : M.obj} {r s : IU823FO.Real M}
+  (m : IU225.Shuffle.Routing A B U d) (h : IU225.Shuffle.Linked U d r s) (u : IU225.Draw A r a) (v : IU225.Draw B s b) :
+  IU225.Decodes B U d a b
+IU225.Shuffle.transport.{u} {M : IU823FO.Model} (A B : IU225.ListCode M) : IU225.ProductTransport A B
+IU225.Shuffle.sufficient_numeric.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} (h : ∃ d v, IU225.Numeric A B d v) :
+  IU225.RKImage A B
+IU225.Shuffle.numeric_of_extraction.{u} {M : IU823FO.Model} {A B : IU225.ListCode M}
+  (e : IU225.PrincipalExtraction A B) : IU225.RKImage A B ↔ ∃ d v, IU225.Numeric A B d v
+IU225.Shuffle.conditional.{u} (M : IU823FO.Model)
+  (e : IU823FO.AD M → ∀ (A B : IU225.ListCode M), IU225.PrincipalExtraction A B) : IU225.PrintedNumeric M
+def IU225.PrintedNumeric.{u} : IU823FO.Model → Prop :=
+fun M => IU823FO.AD M → ∀ (A B : IU225.ListCode M), IU225.RKImage A B ↔ ∃ d v, IU225.Numeric A B d v
+def IU225.Numeric.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → M.obj → M.obj → Prop :=
+fun {M} A B d v =>
+  (∀ (p : IU823FO.N M),
+      IU225.Has A.dom p →
+        IU823FO.val M v p = 0 ∨
+          IU225.Has B.dom (IU823FO.val M d p) ∧
+            IU225.Legal A B p (IU823FO.val M d p) ∧ (IU823FO.val M v p = 1 ∨ IU823FO.val M v p = A.len p)) ∧
+    ∀ (q : IU823FO.N M), IU225.Has B.dom q → IU225.Count (IU225.summands A d v q) (B.len q)
+def IU225.RKImage.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → Prop :=
+fun {M} A B => ∃ F, IU225.Arrow A B F ∧ IU225.Pushes A B F
+def IU225.Full.{u} : {M : IU823FO.Model} → (IU823FO.Real M → Prop) → Prop :=
+fun {M} P =>
+  ∀ (k : IU823FO.N M),
+    ∃ onSet lens bits, IU225.Budget onSet lens k ∧ ∀ (r : IU823FO.Real M), ¬P r → IU225.Covers onSet lens bits r
+def IU225.ProductTransport.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → Prop :=
+fun {M} A B =>
+  ∀ (U d : M.obj),
+    (∀ (i : IU823FO.N M), IU225.Has U i → A.Pos i) →
+      (∀ (i : IU823FO.N M), IU225.Has U i → B.Pos (IU823FO.val M d i)) →
+        (∀ (i : IU823FO.N M), IU225.Has U i → IU225.Legal A B (IU823FO.lo i) (IU823FO.lo (IU823FO.val M d i))) →
+          (∀ (y : IU823FO.N M), B.Pos y → ∃ i, IU225.Fibre U d y i) →
+            (∀ (y : IU823FO.N M), B.Pos y → IU225.Small (IU225.Fibre U d y)) →
+              ∀ (T : M.obj), IU225.Full (IU225.Joined A B U d T) ↔ IU225.Full (IU225.Ordered B T)
+def IU225.PrincipalExtraction.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → Prop :=
+fun {M} A B => ∀ (F : M.obj), IU225.Arrow A B F → IU225.Pushes A B F → ∃ U K d, IU225.Marked A B U K d
+structure IU225.Marked.{u} {M : IU823FO.Model} (A B : IU225.ListCode M) (U K d : M.obj) : Prop
+number of parameters: 6
+fields:
+  IU225.Marked.sub : ∀ (x : IU823FO.N M), IU225.Has U x → A.Pos x
+  IU225.Marked.target : ∀ (y : IU823FO.N M), IU225.Has K y → B.Pos y
+  IU225.Marked.stable : ∀ (g : IU823FO.Fn M), IU225.Perm A g → ∀ (x : IU823FO.N M), IU225.Has U x → IU225.Has U (g x)
+  IU225.Marked.maps : ∀ (x : IU823FO.N M), IU225.Has U x → IU225.Has K (IU823FO.val M d x)
+  IU225.Marked.legal : ∀ (x : IU823FO.N M),
+      IU225.Has U x → IU225.Legal A B (IU823FO.lo x) (IU823FO.lo (IU823FO.val M d x))
+  IU225.Marked.onto : ∀ (y : IU823FO.N M), IU225.Has K y → ∃ x, IU225.Has U x ∧ IU823FO.val M d x = y
+  IU225.Marked.finite : ∀ (y : IU823FO.N M), IU225.Has K y → IU225.Small (IU225.Fibre U d y)
+  IU225.Marked.equiv : ∀ (g : IU823FO.Fn M),
+      IU225.Perm A g →
+        ∃ h,
+          IU225.Perm B h ∧
+            (∀ (y : IU823FO.N M), B.Pos y → ¬IU225.Has K y → h y = y) ∧
+              ∀ (x : IU823FO.N M), IU225.Has U x → IU823FO.val M d (g x) = h (IU823FO.val M d x)
+  IU225.Marked.residual : IU225.PrincipalOld B K
+constructor:
+  IU225.Marked.mk.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {U K d : M.obj}
+    (sub : ∀ (x : IU823FO.N M), IU225.Has U x → A.Pos x) (target : ∀ (y : IU823FO.N M), IU225.Has K y → B.Pos y)
+    (stable : ∀ (g : IU823FO.Fn M), IU225.Perm A g → ∀ (x : IU823FO.N M), IU225.Has U x → IU225.Has U (g x))
+    (maps : ∀ (x : IU823FO.N M), IU225.Has U x → IU225.Has K (IU823FO.val M d x))
+    (legal : ∀ (x : IU823FO.N M), IU225.Has U x → IU225.Legal A B (IU823FO.lo x) (IU823FO.lo (IU823FO.val M d x)))
+    (onto : ∀ (y : IU823FO.N M), IU225.Has K y → ∃ x, IU225.Has U x ∧ IU823FO.val M d x = y)
+    (finite : ∀ (y : IU823FO.N M), IU225.Has K y → IU225.Small (IU225.Fibre U d y))
+    (equiv :
+      ∀ (g : IU823FO.Fn M),
+        IU225.Perm A g →
+          ∃ h,
+            IU225.Perm B h ∧
+              (∀ (y : IU823FO.N M), B.Pos y → ¬IU225.Has K y → h y = y) ∧
+                ∀ (x : IU823FO.N M), IU225.Has U x → IU823FO.val M d (g x) = h (IU823FO.val M d x))
+    (residual : IU225.PrincipalOld B K) : IU225.Marked A B U K d
+def IU225.PrincipalOld.{u} : {M : IU823FO.Model} → IU225.ListCode M → M.obj → Prop :=
+fun {M} B K =>
+  ∃ old,
+    (∀ (y : IU823FO.N M), B.Pos y → ¬IU225.Has K y → ∃ x, IU225.get old y = IU823FO.degree x) ∧
+      IU225.Full fun r =>
+        ∃ h,
+          IU225.Perm B h ∧
+            (∀ (y : IU823FO.N M), IU225.Has K y → h y = y) ∧
+              ∀ (y : IU823FO.N M), B.Pos y → ¬IU225.Has K y → IU225.sample B r y = IU225.get old (h y)
+'IU225.Avoid.tw_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.monot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.tmon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.power0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.powerS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.liftCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.strictHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.costZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.costS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.raiseBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Agree.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Agree.symm' does not depend on any axioms
+'IU225.Avoid.Watch.stakeV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.bookV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.stakeZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.stakeS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.bookStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.bookZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.bookS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.book_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.stake_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.stake_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.book_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.stake_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.book_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Watch.wins_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.safeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.agreeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Safe.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Safe.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.pathD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.prefer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.choosePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.chooseSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.earn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.against' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.cannot_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.Safe.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.begin_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.lowerEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.boundRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.noHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.noAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.iff_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Avoid.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.first_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.First.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.dropZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.dropS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.dropH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.fillD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.reach_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.firstZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.firstS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.tile_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.tile_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.blockCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.largeBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.prefixCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.Packed.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.sizeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.tileD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.makePacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.reads_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.addrN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.addrS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.addrOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.addrOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.addrNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.addr_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.addr_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.bitN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.weaveD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.splitReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.weave_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.countSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.bundle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.bundleV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.widthN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.placeN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.sendD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.send_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.send_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.spare_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.extendWire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.full_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.tape_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.uniqueDecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.sufficient_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.numeric_of_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Shuffle.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

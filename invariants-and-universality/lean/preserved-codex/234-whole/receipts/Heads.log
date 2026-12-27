@@ -1,0 +1,223 @@
+4d7786c201b7886f354b9de9d40a1a239f17f560868b4134af2706e9786c32d3  checks/Heads.lean
+c5e2e1e34c2330071a09cc6f901058626e94b23080fe29d17f86cfdb7c739fb8  obj/IU234ClipStep.olean
+6cf01cccc5dfd762b3132e121db98fc70ce6ecbc2d17d6df15c7bb19cebade94  obj/IU234DensityIdeal.olean
+0202e786f094dc97d529f15fbd28e88ffe90f6d592c88539662918fbb7ca4aa3  obj/IU234Graph.olean
+f13e090c81cc38afba7eec6e611d829b96de8add10d27bf7bb5b8670cf1c9ca1  obj/IU234Nested.olean
+e8fb7e6a35465c1c673ab43125c7f373c4ac1c75a3a69500f939f2ec757508e6  obj/IU234RankSlice.olean
+9e75644b9e274aabde9ea1baddc8125cb06ca16a3536bb174a6cef81207bbfe6  obj/IU234ResidueCount.olean
+de35b3236f976bf3930bc0ccf1635951b3e8a8254123522885c063e47f953979  obj/IU234Rows.olean
+1d5a40b66718fb1ec9d1a507103a09646ff07573b7fa163ce13e0fe9a483ea65  obj/IU234Whole.olean
+52a26b7eb029aff65e9ed97e1c41a0422559d994669e3aff8b6128483762be1d  obj/IU234Witness.olean
+lean -j1 --trust=0 -DwarningAsError=true -DautoImplicit=false checks/Heads.lean
+structure IU234.Weights : Type
+number of parameters: 0
+fields:
+  IU234.Weights.w : ℕ → ℝ
+  IU234.Weights.pos : ∀ (k : ℕ), 0 < self.w k
+  IU234.Weights.small : Filter.Tendsto self.w Filter.atTop (nhds 0)
+  IU234.Weights.large : Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, self.w i) Filter.atTop Filter.atTop
+constructor:
+  IU234.Weights.mk (w : ℕ → ℝ) (pos : ∀ (k : ℕ), 0 < w k) (small : Filter.Tendsto w Filter.atTop (nhds 0))
+    (large : Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, w i) Filter.atTop Filter.atTop) : Weights
+def IU234.Ew : Weights → Tape → Tape → Prop :=
+fun w x y => Summable (cost w x y)
+def IU234.Ed : Tape → Tape → Prop :=
+fun x y => densityZero {i | x i ≠ y i}
+def IU234.VSpec.V.{u_1} : (D : VSpec) → ((n : ℕ) → D.Y n) → ((n : ℕ) → D.Y n) → Prop :=
+fun D x y => Filter.Tendsto (fun n => dist (x n) (y n)) Filter.atTop (nhds 0)
+structure IU234.SigmaProduct.{u} (F : ER) : Type (u + 1)
+number of parameters: 1
+fields:
+  IU234.SigmaProduct.K : Type u
+  IU234.SigmaProduct.count : Countable self.K
+  IU234.SigmaProduct.D : self.K → ER
+  IU234.SigmaProduct.rank : ∀ (k : self.K),
+      InvariantsUniversality.PrimeExtension.PrimeSigma 3 {p | (self.D k).rel p.1 p.2}
+  IU234.SigmaProduct.q : F.X → (k : self.K) → (self.D k).X
+  IU234.SigmaProduct.borel : Measurable self.q
+  IU234.SigmaProduct.red : InvariantsUniversality.ThirdPower.Red F.rel
+      (fun x y => ∀ (k : self.K), (self.D k).rel (x k) (y k)) self.q
+constructor:
+  IU234.SigmaProduct.mk.{u} {F : ER} (K : Type u) [count : Countable K] (D : K → ER)
+    (rank : ∀ (k : K), InvariantsUniversality.PrimeExtension.PrimeSigma 3 {p | (D k).rel p.1 p.2})
+    (q : F.X → (k : K) → (D k).X) (borel : Measurable q)
+    (red : InvariantsUniversality.ThirdPower.Red F.rel (fun x y => ∀ (k : K), (D k).rel (x k) (y k)) q) : SigmaProduct F
+structure IU234.VProduct.{u} (F : ER) : Type (u + 1)
+number of parameters: 1
+fields:
+  IU234.VProduct.K : Type u
+  IU234.VProduct.count : Countable self.K
+  IU234.VProduct.D : self.K → VSpec
+  IU234.VProduct.q : F.X → (k : self.K) → (n : ℕ) → (self.D k).Y n
+  IU234.VProduct.borel : Measurable self.q
+  IU234.VProduct.red : InvariantsUniversality.ThirdPower.Red F.rel (fun x y => ∀ (k : self.K), (self.D k).V (x k) (y k))
+      self.q
+constructor:
+  IU234.VProduct.mk.{u} {F : ER} (K : Type u) [count : Countable K] (D : K → VSpec)
+    (q : F.X → (k : K) → (n : ℕ) → (D k).Y n) (borel : Measurable q)
+    (red : InvariantsUniversality.ThirdPower.Red F.rel (fun x y => ∀ (k : K), (D k).V (x k) (y k)) q) : VProduct F
+structure IU234.Row.{u} (E : Tape → Tape → Prop) (P : ER → Type (u + 1)) : Type (u + 1)
+number of parameters: 2
+fields:
+  IU234.Row.R : ER
+  IU234.Row.f : Tape → self.R.X
+  IU234.Row.mf : Measurable self.f
+  IU234.Row.hom : InvariantsUniversality.ThirdPower.Hom E self.R.rel self.f
+  IU234.Row.J : Type u
+  IU234.Row.count : Countable self.J
+  IU234.Row.F : self.J → ER
+  IU234.Row.g : (j : self.J) → (self.F j).X → self.R.X
+  IU234.Row.mg : ∀ (j : self.J), Measurable (self.g j)
+  IU234.Row.red : ∀ (j : self.J), InvariantsUniversality.ThirdPower.Red (self.F j).rel self.R.rel (self.g j)
+  IU234.Row.prod : (j : self.J) → P (self.F j)
+constructor:
+  IU234.Row.mk.{u} {E : Tape → Tape → Prop} {P : ER → Type (u + 1)} (R : ER) (f : Tape → R.X) (mf : Measurable f)
+    (hom : InvariantsUniversality.ThirdPower.Hom E R.rel f) (J : Type u) [count : Countable J] (F : J → ER)
+    (g : (j : J) → (F j).X → R.X) (mg : ∀ (j : J), Measurable (g j))
+    (red : ∀ (j : J), InvariantsUniversality.ThirdPower.Red (F j).rel R.rel (g j)) (prod : (j : J) → P (F j)) : Row E P
+def IU234.Row.result.{u} : {E : Tape → Tape → Prop} → {P : ER → Type (u + 1)} → Row E P → (Tape → Tape) → Prop :=
+fun {E} {P} o h =>
+  (∃ z, ∀ (x : Tape), o.R.rel (o.f (h x)) z) ∨ ∀ (x : Tape) (j : o.J) (y : (o.F j).X), ¬o.R.rel (o.f (h x)) (o.g j y)
+def IU234.Copy : (Tape → Tape → Prop) → Set Tape → (Tape → Tape) → Prop :=
+fun E C h => Continuous h ∧ Function.Injective h ∧ InvariantsUniversality.ThirdPower.Red E E h ∧ ∀ (x : Tape), h x ∈ C
+def IU234.Simultaneous.{u, v} : (Tape → Tape → Prop) → (ER → Type (u + 1)) → Prop :=
+fun E P =>
+  ∀ (I : Type v) [Countable I] (o : I → Row E P), ∀ C ∈ residual Tape, ∃ h, Copy E C h ∧ ∀ (i : I), (o i).result h
+def InvariantsUniversality.ThirdPower.Perp.{u, v} : {X : Type u} →
+  {Y : Type v} → [MeasurableSpace X] → [MeasurableSpace Y] → (X → X → Prop) → (Y → Y → Prop) → Prop :=
+fun {X} {Y} [MeasurableSpace X] [MeasurableSpace Y] P H =>
+  ∀ (f : X → Y),
+    Measurable f →
+      InvariantsUniversality.ThirdPower.Hom P H f →
+        ∃ r, Measurable r ∧ InvariantsUniversality.ThirdPower.Red P P r ∧ ∀ (x y : X), H (f (r x)) (f (r y))
+def InvariantsUniversality.Resampling.NoProperExtension : InvariantsUniversality.PrimeExtension.BitIdeal ℕ →
+  InvariantsUniversality.Resampling.RankClass → Ordinal.{0} → Prop :=
+fun I Γ α => ¬∃ K, I.sets ⊆ K.sets ∧ InvariantsUniversality.Resampling.HasRank Γ α K.codes ∧ K.Proper
+InvariantsUniversality.Resampling.restricted_codes_meagre (K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ)
+  (mk : K.Borel) (fin : K.ContainsFinite) {a : Set ℕ} (ha : a ∉ K.sets) :
+  IsMeagre (InvariantsUniversality.Resampling.maskExtend a ⁻¹' K.codes)
+InvariantsUniversality.Resampling.Collision.printed_collapse_or_avoidance_2_3_3.{u, v}
+  (I : InvariantsUniversality.PrimeExtension.BitIdeal ℕ) (proper : I.Proper) (fin : I.ContainsFinite) (α : Ordinal.{0})
+  (_pos : 1 ≤ α) (_cnt : α < Ordinal.omega 1) (Γ : InvariantsUniversality.Resampling.RankClass) (X : ℕ → Type u)
+  [(i : ℕ) → TopologicalSpace (X i)] [∀ (i : ℕ), PolishSpace (X i)] [(i : ℕ) → MeasurableSpace (X i)]
+  [∀ (i : ℕ), BorelSpace (X i)] [∀ (i : ℕ), Nonempty (X i)] :
+  ((∀ (i : ℕ), Nontrivial (X i)) →
+      InvariantsUniversality.Resampling.Collision.CollapseOrAvoidance X I Γ α
+        (residual (InvariantsUniversality.Resampling.Bank X))) ∧
+    ∀ (μ : (i : ℕ) → MeasureTheory.Measure (X i)) [∀ (i : ℕ), MeasureTheory.IsProbabilityMeasure (μ i)],
+      InvariantsUniversality.Resampling.Separated μ →
+        InvariantsUniversality.Resampling.Collision.CollapseOrAvoidance X I Γ α
+          (MeasureTheory.ae (MeasureTheory.Measure.infinitePi μ))
+InvariantsUniversality.Resampling.Collision.select_on_projection.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+  [TopologicalSpace X] [T2Space X] [MeasurableSpace X] [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y]
+  (ma : ∀ (s : Set X), MeasureTheory.AnalyticSet s → MeasurableSet s) {S : Set (X × Y)}
+  (a : MeasureTheory.AnalyticSet S) (hn : S.Nonempty) :
+  ∃ w,
+    Measurable w ∧ (∀ x ∈ Prod.fst '' S, (x, w x) ∈ S) ∧ ∀ (x y : X), x ∉ Prod.fst '' S → y ∉ Prod.fst '' S → w x = w y
+IU234.Placement.transport.{u, v} {I : Type v} [Countable I] (o : I → Row Ed SigmaProduct) (C : Set Tape)
+  (hc : C ∈ residual Tape) :
+  ∃ U s,
+    (∀ (k : ℕ), IsOpen (U k) ∧ Dense (U k)) ∧
+      Copy Ed C s.map ∧
+        (∀ (i : I) (x : Tape), Placement.Keep (o i) (s.map x)) ∧
+          ∀ (i : I), ((∃ z, Placement.ClassAt (o i) z) ∨ ∀ (j : (o i).J), IsMeagre ((o i).A j)) → (o i).result s.map
+IU234.weighted_products.{u, v} (w : Weights) : Erases (Ew w) VProduct
+IU234.directed (d : DensityDock) (g : GraphDock) :
+  InvariantsUniversality.ThirdPower.Perp Ed E2 ∧ InvariantsUniversality.ThirdPower.Perp E2 Ed
+IU234.Direct.piTwo {A : Set Tape} (h : InvariantsUniversality.PrimeExtension.PrimeSigma 2 A) : IsGδ Aᶜ
+IU234.Direct.sigmaThree {A : Set Tape}
+  (h : InvariantsUniversality.Resampling.HasRank InvariantsUniversality.Resampling.RankClass.sigma 3 A) :
+  ∃ G, (∀ (k : ℕ), IsGδ (G k)) ∧ A = ⋃ k, G k
+IU234.Direct.thin {A : Set Tape} (h : IsGδ A) (m : IsMeagre A) : IsNowhereDense A
+IU234.Direct.clip_cont (p : Tape) (m : ℕ) (S : Set ℕ) : Continuous (Direct.clip p m S)
+IU234.Direct.support_clip (p : Tape) (m : ℕ) {S : Set ℕ} (hs : S ⊆ Set.Ici m) (z : ↑S → Bool) :
+  InvariantsUniversality.PrimeExtension.bitsSupport (Direct.clip p m S z) =
+    Direct.head p m ∪
+      InvariantsUniversality.PrimeExtension.bitsSupport (InvariantsUniversality.Resampling.maskExtend S z)
+IU234.Direct.prefix_irrelevant (K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ) (fin : K.ContainsFinite)
+  (p : Tape) (m : ℕ) {S : Set ℕ} (hs : S ⊆ Set.Ici m) :
+  Direct.clip p m S ⁻¹' K.codes = InvariantsUniversality.Resampling.maskExtend S ⁻¹' K.codes
+IU234.Direct.enumTail {S : Set ℕ} (h : S.Infinite) : ℕ ≃ ↑S
+IU234.Direct.reindex {S : Set ℕ} (e : ℕ ≃ ↑S) : Tape ≃ₜ (↑S → Bool)
+IU234.Direct.slice_meagre (K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ) (mk : K.Borel) (fin : K.ContainsFinite)
+  (p : Tape) (m : ℕ) {S : Set ℕ} (hs : S ⊆ Set.Ici m) (pos : S ∉ K.sets) (e : ℕ ≃ ↑S) :
+  IsMeagre (Direct.clip p m S ∘ ⇑(Direct.reindex e) ⁻¹' K.codes)
+IU234.Direct.positive_tail (K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ) (fin : K.ContainsFinite) {S : Set ℕ}
+  (pos : S ∉ K.sets) (m : ℕ) : S ∩ Set.Ici m ∉ K.sets
+IU234.Direct.clip_allowed (p : Tape) (m : ℕ) (S : Set ℕ) (z : ↑S → Bool) : Direct.Allowed p m S (Direct.clip p m S z)
+IU234.Direct.clip_recover (p : Tape) (m : ℕ) (S : Set ℕ) (x : Tape) (hx : Direct.Allowed p m S x) :
+  (Direct.clip p m S fun i => x ↑i) = x
+IU234.Direct.cylinder_step (K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ) (mk : K.Borel)
+  (fin : K.ContainsFinite) (p : Tape) (m : ℕ) {S : Set ℕ} (pos : S ∉ K.sets) {G : Set Tape} (g : IsGδ G)
+  (sub : G ⊆ K.codes) : ∃ n q, m < n ∧ Direct.Allowed p m S q ∧ ∀ (x : Tape), Direct.Allowed p m S x → Ag n x q → x ∉ G
+IU234.Direct.children (k r : ℕ) (hr : r < 2 ^ k) :
+  Direct.residue k r = Direct.residue (k + 1) r ∪ Direct.residue (k + 1) (r + 2 ^ k)
+IU234.Direct.step {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} (mk : K.Borel) (fin : K.ContainsFinite) {k : ℕ}
+  (a : Direct.Node K k) {G : Set Tape} (g : IsGδ G) (sub : G ⊆ K.codes) : ∃ b, Direct.Link a b G
+IU234.Direct.build {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} (mk : K.Borel) (fin : K.ContainsFinite)
+  (proper : K.Proper) {G : ℕ → Set Tape} (g : ∀ (k : ℕ), IsGδ (G k)) (sub : ∀ (k : ℕ), G k ⊆ K.codes) :
+  Direct.Branch K G
+IU234.Direct.Branch.growth {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} {G : ℕ → Set Tape}
+  (b : Direct.Branch K G) : StrictMono b.len
+IU234.Direct.Branch.descend {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} {G : ℕ → Set Tape}
+  (b : Direct.Branch K G) {k l : ℕ} (h : k ≤ l) : Direct.residue l (b.a l).r ⊆ Direct.residue k (b.a k).r
+IU234.Direct.Branch.fixed {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} {G : ℕ → Set Tape}
+  (b : Direct.Branch K G) {k l i : ℕ} (h : k ≤ l) (hi : i < b.len k) : (b.a l).p i = (b.a k).p i
+IU234.Direct.Branch.limit_agrees {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} {G : ℕ → Set Tape}
+  (b : Direct.Branch K G) (k : ℕ) : Ag (b.len k) b.point (b.a k).p
+IU234.Direct.Branch.tail {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} {G : ℕ → Set Tape}
+  (b : Direct.Branch K G) (k i : ℕ) (lo : b.len k ≤ i) (hi : b.point i = true) : i ∈ Direct.residue k (b.a k).r
+IU234.Direct.Branch.misses {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} {G : ℕ → Set Tape}
+  (b : Direct.Branch K G) (k : ℕ) : b.point ∉ G k
+IU234.Direct.residue_count (n k r : ℕ) (hr : r < 2 ^ k) :
+  (Direct.cut (Direct.residue k r) n).card = n / 2 ^ k + if r < n % 2 ^ k then 1 else 0
+IU234.Direct.support_bound {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} {G : ℕ → Set Tape}
+  (b : Direct.Branch K G) (k n : ℕ) :
+  (Direct.cut (InvariantsUniversality.PrimeExtension.bitsSupport b.point) n).card ≤ b.len k + 1 + n / 2 ^ k
+IU234.Direct.support_density {K : InvariantsUniversality.PrimeExtension.BitIdeal ℕ} {G : ℕ → Set Tape}
+  (b : Direct.Branch K G) : densityZero (InvariantsUniversality.PrimeExtension.bitsSupport b.point)
+IU234.Direct.freq_nonneg (A : Set ℕ) (n : ℕ) : 0 ≤ Direct.freq A n
+IU234.Direct.finite_zero {A : Set ℕ} (h : A.Finite) : densityZero A
+IU234.Direct.sub_zero {A B : Set ℕ} (h : A ⊆ B) (hb : densityZero B) : densityZero A
+IU234.Direct.union_zero {A B : Set ℕ} (ha : densityZero A) (hb : densityZero B) : densityZero (A ∪ B)
+IU234.Direct.ideal : InvariantsUniversality.PrimeExtension.BitIdeal ℕ
+IU234.Direct.ideal_fin : Direct.ideal.ContainsFinite
+IU234.Direct.ideal_proper : Direct.ideal.Proper
+IU234.Direct.no_extension (I : InvariantsUniversality.PrimeExtension.BitIdeal ℕ)
+  (mem : ∀ (A : Set ℕ), A ∈ I.sets ↔ densityZero A) :
+  InvariantsUniversality.Resampling.NoProperExtension I InvariantsUniversality.Resampling.RankClass.sigma 3
+IU234.Direct.inputs : Placement.IdealInputs
+IU234.Direct.rival.{u} (o : Row Ed SigmaProduct) (j : o.J) :
+  InvariantsUniversality.Resampling.Collision.Competitor o.R.rel InvariantsUniversality.Resampling.RankClass.sigma 3
+IU234.Direct.trial.{u} (o : Row Ed SigmaProduct) :
+  InvariantsUniversality.Resampling.Collision.Trial (fun x => Bool) Direct.ideal
+    InvariantsUniversality.Resampling.RankClass.sigma 3
+IU234.Direct.density_alternative.{u} (o : Row Ed SigmaProduct) :
+  (∃ z, Placement.ClassAt o z) ∨ ∀ (j : o.J), IsMeagre (o.A j)
+IU234.Direct.density_scheduled.{u, v} {I : Type v} [Countable I] (o : I → Row Ed SigmaProduct) (C : Set Tape)
+  (hc : C ∈ residual Tape) : ∃ U s, Copy Ed C s.map ∧ ∀ (i : I), (o i).result s.map
+IU234.Direct.density.{u, v} : Simultaneous Ed SigmaProduct
+IU234.Direct.local_provider.{u} (E : Tape → Tape → Prop) (fin : ∀ (x y : Tape), {i | x i ≠ y i}.Finite → E x y) :
+  Forwarded E
+IU234.Direct.density_provider.{u} : Forwarded Ed
+IU234.Direct.weighted_provider.{u} (w : Weights) : Forwarded (Ew w)
+IU234.Direct.weighted.{u, v} (w : Weights) : Simultaneous (Ew w) VProduct
+IU234.Direct.cost_pos (w : Weights) (x y : Tape) (i : ℕ) : 0 ≤ cost w x y i
+IU234.Direct.weight_equiv (w : Weights) : Equivalence (Ew w)
+IU234.Direct.closed_level (w : Weights) (m : ℕ) : IsClosed (Direct.level w m)
+IU234.Direct.weight_sigma (w : Weights) : InvariantsUniversality.PrimeExtension.PrimeSigma 2 {p | Ew w p.1 p.2}
+IU234.Direct.measurable_blocks : Measurable blocks
+IU234.Direct.density_borel : MeasurableSet {p | Ed p.1 p.2}
+IU234.Direct.gap (k : ℕ) (x y : Word k) (ne : x ≠ y) : 1 / 2 ^ k ≤ hamming k x y
+IU234.Direct.triangle (k : ℕ) (x y z : Word k) : hamming k x z ≤ hamming k x y + hamming k y z
+IU234.Direct.metric (k : ℕ) : MetricSpace (Word k)
+IU234.Direct.graphs : Placement.GraphInputs
+IU234.Direct.printed_simultaneous_separation_2_3_4.{u, v} :
+  Simultaneous Ed SigmaProduct ∧
+    (∀ (w : Weights), Simultaneous (Ew w) VProduct) ∧
+      InvariantsUniversality.ThirdPower.Perp Ed (Ew harmonic) ∧ InvariantsUniversality.ThirdPower.Perp (Ew harmonic) Ed
+theorem IU234.Direct.printed_simultaneous_separation_2_3_4.{u, v} : Simultaneous Ed SigmaProduct ∧
+  (∀ (w : Weights), Simultaneous (Ew w) VProduct) ∧
+    InvariantsUniversality.ThirdPower.Perp Ed (Ew harmonic) ∧ InvariantsUniversality.ThirdPower.Perp (Ew harmonic) Ed :=
+⟨Direct.density, ⟨Direct.weighted, directed Direct.inputs.dock Direct.graphs.dock⟩⟩
+PASS Heads

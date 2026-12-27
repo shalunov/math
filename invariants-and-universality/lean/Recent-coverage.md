@@ -596,12 +596,17 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 16.4.12 | [WholeSpectrum16412](preserved-codex/16412-whole/src/WholeSpectrum16412.lean) | Exact attained 1/K⁺ spectrum for every infinite λ≤K, for abstract and all prime-restricted guests with arbitrary hosts, on the actual same Cohen extension. [Exact verification](preserved-codex/16412-whole/README.md). |
 
+| 2.3.4 | [IU234Whole](preserved-codex/234-whole/src/IU234Whole.lean) | Both original simultaneous separation readings and both directed harmonic primeness implications. [Exact verification](preserved-codex/234-whole/README.md). |
+| 8.11.3 | [IU8113Whole](preserved-codex/8113-whole/next/src/IU8113Whole.lean#L73) | The actual four-way internal equivalence, with all degree events and moving rather than fixed oracles for the positive-closed and Schnorr tests. [Exact verification](preserved-codex/8113-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §2.2.5 | [Fair transport](preserved-codex/225-fair-transport/src/IU225Transport.lean), [fixed-cone avoidance](preserved-codex/225-fair-transport/fixed-cone/IU225FixedCone.lean) | The exact numerical sufficiency theorem and the full-sample fixed-cone result in the original internal law. General principal extraction remains open. [Original checks](preserved-codex/225-fair-transport/README.md). |
+| §6.3.1 | [Ordered ω products and unordered triples](preserved-codex/631-omega-witness/IU631OmegaWitness.lean) | Actual same-model witnesses for every ordered internal n≥3 and for unordered triples, and the exact fixed rectangle readout. Higher unordered arities and the uncountable-height result remain separate. [Original checks](preserved-codex/631-omega-witness/README.md). |
 | §3.1.1 | [Actual least finite support](preserved-codex/311-native-finite-symbols/src/IU311ActualSupport.lean) · [Complete ordinary ZFC reading](preserved-codex/311-native-finite-symbols/src/IU311LiteralOrdinary.lean) | One ordinary copy, with literal least finite support, infinitely many output labels per finite block, actual Borel Boolean cells, literal nullary lists and arbitrary-universe ordinal tests. The separate internal ZF+AD theorem is not claimed. [Original receipts](preserved-codex/311-native-finite-symbols/ORDINARY-SUPPORT-AND-ASSEMBLY.md) |
 | §3.1.1 | [Actual internal marked sections](preserved-codex/311-internal-conditional/src/IU311InternalSections.lean) | Forward residual sections on every internally numbered split and the actual reverse for a finite internal mark, discharging nominal FromSlices. Differently placed ToSlices and well-ordered Unite remain. [Original receipts](preserved-codex/311-internal-conditional/receipts/internal-sections-binding.tsv) |
 | §16.4.10 | [Internal basic entourages](preserved-codex/16410-native-quotient-truth/SINEntourages16410.lean) · [Actual finite radius sums](preserved-codex/16410-native-quotient-truth/SINRadius16410.lean) | Genuine coded same-carrier entourages, translation invariance, triple shrink, exact open sections and separation, and internal finite products and tagged sums of original radii. Not yet a metric, universal group or whole theorem. [Original receipts](preserved-codex/16410-native-quotient-truth/sin-entourages-and-radius-binding.tsv) |

@@ -1,0 +1,183 @@
+34dda18560c3aa572ff006050be564c877b4c20c1f02a1b76b825098c678f14b  checks/Heads.lean
+f1e32c4f7349244ca356059629255e702c4bded1f93a2a8ecc7f49e45a4ef544  obj/IU234BlockCounts.olean
+12ef62789e31f04e14077d0a213575f2d40dc693a5ec306586e95bfefe97f030  obj/IU234Carry.olean
+425cd218ba91e7c9f38da74faa4b4c45cacca9c3f1de08423956c42cc4bb0946  obj/IU234FirstFree.olean
+dd74b65c9fb3af216b53a6b6853dd052d22e61786f98550890ed18cc885af12c  obj/IU234Placement.olean
+58c82c25fa353e82a06e5c416b28c1f6b64e7a1173cb4cbdfcf9bcc0f41cdc25  obj/IU234PlacementJoin.olean
+e93af0683a3614a048d979204b3944ef2a1e2f5a642bc28bd7d27a223ac0d633  obj/IU234Repeat.olean
+lean -j1 --trust=0 -DwarningAsError=true -DautoImplicit=false checks/Heads.lean
+def IU234.Ed : Tape → Tape → Prop :=
+fun x y => densityZero {i | x i ≠ y i}
+def IU234.densityZero : Set ℕ → Prop :=
+fun S => Filter.Tendsto (fun n => ↑{i ∈ Finset.range n | i ∈ S}.card / ↑n) Filter.atTop (nhds 0)
+def IU234.hamming : (k : ℕ) → Word k → Word k → ℝ :=
+fun k x y => ↑{i | x i ≠ y i}.card / 2 ^ k
+def IU234.blocks : Tape → (k : ℕ) → Word k :=
+fun x k i => x (2 ^ k - 1 + ↑i)
+def IU234.Copy : (Tape → Tape → Prop) → Set Tape → (Tape → Tape) → Prop :=
+fun E C h => Continuous h ∧ Function.Injective h ∧ InvariantsUniversality.ThirdPower.Red E E h ∧ ∀ (x : Tape), h x ∈ C
+def IU234.Row.result.{u} : {E : Tape → Tape → Prop} → {P : ER → Type (u + 1)} → Row E P → (Tape → Tape) → Prop :=
+fun {E} {P} o h =>
+  (∃ z, ∀ (x : Tape), o.R.rel (o.f (h x)) z) ∨ ∀ (x : Tape) (j : o.J) (y : (o.F j).X), ¬o.R.rel (o.f (h x)) (o.g j y)
+def IU234.Forwarded.{u} : (Tape → Tape → Prop) → Prop :=
+fun E =>
+  ∀ (R F : ER) (f : Tape → R.X) (g : F.X → R.X),
+    Measurable f →
+      InvariantsUniversality.ThirdPower.Hom E R.rel f →
+        Measurable g → InvariantsUniversality.ThirdPower.Red F.rel R.rel g → Local E R F f g
+def IU234.Local.{u} : (Tape → Tape → Prop) → (R F : ER) → (Tape → R.X) → (F.X → R.X) → Prop :=
+fun E R F f g =>
+  have A := collision R F f g;
+  ¬IsMeagre A →
+    MeasureTheory.AnalyticSet A ∧
+      (∀ (x y : Tape), {i | x i ≠ y i}.Finite → (x ∈ A ↔ y ∈ A)) ∧
+        ∃ a,
+          InvariantsUniversality.Resampling.BaireMap a ∧
+            InvariantsUniversality.ThirdPower.Hom E F.rel a ∧ ∀ x ∈ A, R.rel (f x) (g (a x))
+def IU234.Simultaneous.{u, v} : (Tape → Tape → Prop) → (ER → Type (u + 1)) → Prop :=
+fun E P =>
+  ∀ (I : Type v) [Countable I] (o : I → Row E P), ∀ C ∈ residual Tape, ∃ h, Copy E C h ∧ ∀ (i : I), (o i).result h
+structure IU234.Placement.IdealInputs : Type
+number of parameters: 0
+fields:
+  IU234.Placement.IdealInputs.I : InvariantsUniversality.PrimeExtension.BitIdeal ℕ
+  IU234.Placement.IdealInputs.membership : ∀ (S : Set ℕ), S ∈ self.I.sets ↔ densityZero S
+  IU234.Placement.IdealInputs.finite : self.I.ContainsFinite
+  IU234.Placement.IdealInputs.noExtension : InvariantsUniversality.Resampling.NoProperExtension self.I
+      InvariantsUniversality.Resampling.RankClass.sigma 3
+constructor:
+  IU234.Placement.IdealInputs.mk (I : InvariantsUniversality.PrimeExtension.BitIdeal ℕ)
+    (membership : ∀ (S : Set ℕ), S ∈ I.sets ↔ densityZero S) (finite : I.ContainsFinite)
+    (noExtension :
+      InvariantsUniversality.Resampling.NoProperExtension I InvariantsUniversality.Resampling.RankClass.sigma 3) :
+    IdealInputs
+structure IU234.Placement.GraphInputs : Type
+number of parameters: 0
+fields:
+  IU234.Placement.GraphInputs.harmonicEquivalence : Equivalence E2
+  IU234.Placement.GraphInputs.harmonicRank : InvariantsUniversality.PrimeExtension.PrimeSigma 2 {p | E2 p.1 p.2}
+  IU234.Placement.GraphInputs.densityBorel : MeasurableSet {p | Ed p.1 p.2}
+  IU234.Placement.GraphInputs.met : (k : ℕ) → MetricSpace (Word k)
+  IU234.Placement.GraphInputs.normalized : ∀ (k : ℕ) (x y : Word k), dist x y = hamming k x y
+  IU234.Placement.GraphInputs.polish : ∀ (k : ℕ), PolishSpace (Word k)
+  IU234.Placement.GraphInputs.borel : ∀ (k : ℕ), BorelSpace (Word k)
+  IU234.Placement.GraphInputs.measurable : Measurable blocks
+constructor:
+  IU234.Placement.GraphInputs.mk (harmonicEquivalence : Equivalence E2)
+    (harmonicRank : InvariantsUniversality.PrimeExtension.PrimeSigma 2 {p | E2 p.1 p.2})
+    (densityBorel : MeasurableSet {p | Ed p.1 p.2}) (met : (k : ℕ) → MetricSpace (Word k))
+    (normalized : ∀ (k : ℕ) (x y : Word k), dist x y = hamming k x y) (polish : ∀ (k : ℕ), PolishSpace (Word k))
+    (borel : ∀ (k : ℕ), BorelSpace (Word k)) (measurable : Measurable blocks) : GraphInputs
+def IU234.Placement.Keep.{u} : Row Ed SigmaProduct → Tape → Prop :=
+fun o x =>
+  (∀ (z : o.R.X), ClassAt o z → o.R.rel (o.f x) z) ∧
+    ∀ (j : o.J), IsMeagre (o.A j) → ∀ (y : (o.F j).X), ¬o.R.rel (o.f x) (o.g j y)
+def IU234.Placement.Schedule.map : {U : ℕ → Set Tape} → Schedule U → Tape → Tape :=
+fun {U} s x i => s.render (s.stage i) x i
+structure IU234.Placement.Layout (h : Tape → Tape) : Type
+number of parameters: 1
+fields:
+  IU234.Placement.Layout.slot : ℕ → ℕ
+  IU234.Placement.Layout.ordered : StrictMono self.slot
+  IU234.Placement.Layout.encode : ∀ (k : ℕ) (x : Tape), blocks (h x) (self.slot k) = stretch ⋯ (blocks x k)
+  IU234.Placement.Layout.idle : ∀ j ∉ Set.range self.slot, ∀ (x y : Tape), blocks (h x) j = blocks (h y) j
+constructor:
+  IU234.Placement.Layout.mk {h : Tape → Tape} (slot : ℕ → ℕ) (ordered : StrictMono slot)
+    (encode : ∀ (k : ℕ) (x : Tape), blocks (h x) (slot k) = stretch ⋯ (blocks x k))
+    (idle : ∀ j ∉ Set.range slot, ∀ (x y : Tape), blocks (h x) j = blocks (h y) j) : Layout h
+IU234.filler.{u_1} {w : Weights} (u : ℕ → Reading w) (G U : Set Tape) (hG : IsGδ G) (dG : Dense G) (hU : IsOpen U)
+  (dU : Dense U) (hg : Good u G) (k m : ℕ) (a : Tape → Tape) (ha : (Set.range a).Finite) (B : ℕ) :
+  ∃ L N t, B < L ∧ m ≤ N ∧ Fit u G U k m a L N t
+IU234.Fusion.Stage.fin {k : ℕ} (s : Fusion.Stage k) : (Set.range s.a).Finite
+IU234.weighted_common_copy.{u, v} {w : Weights} {I : Type u} [Countable I] (u : I → Reading w)
+  (hu : ∀ (r : I), Regular (u r)) (C : Set Tape) (hC : C ∈ residual Tape) :
+  ∃ h, Copy (Ew w) C h ∧ ∀ (r : I) (x y : Tape), Filter.Tendsto (fun n => (u r).d n (h x) (h y)) Filter.atTop (nhds 0)
+IU234.weighted_products.{u, v} (w : Weights) : Erases (Ew w) VProduct
+IU234.density_products.{u, v} (d : DensityDock) : Erases Ed SigmaProduct
+IU234.assemble.{u, v} {E : Tape → Tape → Prop} {P : ER → Type (u + 1)} (erase : Erases E P) {I : Type v} [Countable I]
+  (o : I → Row E P) (old : ∀ (i : I) (j : (o i).J), Local E (o i).R ((o i).F j) (o i).f ((o i).g j)) (C : Set Tape)
+  (hC : C ∈ residual Tape) : ∃ h, Copy E C h ∧ ∀ (i : I), (o i).result h
+InvariantsUniversality.Resampling.category_criterion.{u, v} {I : InvariantsUniversality.PrimeExtension.BitIdeal ℕ}
+  {Γ : InvariantsUniversality.Resampling.RankClass} {α : Ordinal.{0}} (X : ℕ → Type u)
+  [(i : ℕ) → TopologicalSpace (X i)] [∀ (i : ℕ), PolishSpace (X i)] [(i : ℕ) → MeasurableSpace (X i)]
+  [∀ (i : ℕ), BorelSpace (X i)] [∀ (i : ℕ), Nontrivial (X i)] (fin : I.ContainsFinite) :
+  (∀ (Y : Type v) [inst : TopologicalSpace Y] [PolishSpace Y] [inst_2 : MeasurableSpace Y] [BorelSpace Y]
+      (f : InvariantsUniversality.Resampling.Bank X → Y) (F : Y → Y → Prop),
+      InvariantsUniversality.Resampling.BaireMap f →
+        InvariantsUniversality.Resampling.Observes I f F →
+          Equivalence F →
+            InvariantsUniversality.Resampling.HasRank Γ α {p | F p.1 p.2} →
+              InvariantsUniversality.Resampling.OneClass (residual (InvariantsUniversality.Resampling.Bank X)) f F) ↔
+    InvariantsUniversality.Resampling.NoProperExtension I Γ α
+InvariantsUniversality.ThirdPower.Perp.{u, v} {X : Type u} {Y : Type v} [MeasurableSpace X] [MeasurableSpace Y]
+  (P : X → X → Prop) (H : Y → Y → Prop) : Prop
+IU234.Placement.edge_succ (k : ℕ) : edge (k + 1) = edge k + 2 ^ k
+IU234.Placement.edge_strict : StrictMono edge
+IU234.Placement.cell {b : ℕ → ℕ} (hb : StrictMono b) (h0 : b 0 = 0) (n : ℕ) : ∃ k, b k ≤ n ∧ n < b (k + 1)
+IU234.Placement.to_word (n : ℕ) : ∃ k i, n = edge k + ↑i
+IU234.Placement.Ed_tally (x y : Tape) : Ed x y ↔ Filter.Tendsto (fun n => tally x y n / ↑n) Filter.atTop (nhds 0)
+IU234.Placement.tally_nonneg (x y : Tape) (n : ℕ) : 0 ≤ tally x y n
+IU234.Placement.tally_mono (x y : Tape) : Monotone (tally x y)
+IU234.Placement.ratio_nonneg (x y : Tape) (k : ℕ) : 0 ≤ ratio x y k
+IU234.Placement.tally_succ (x y : Tape) (k : ℕ) : tally x y (edge (k + 1)) = tally x y (edge k) + ratio x y k * 2 ^ k
+IU234.Placement.endpoint_bound (x y : Tape) (k : ℕ) : ratio x y k * 2 ^ k ≤ tally x y (edge (k + 1))
+IU234.Placement.full_bound (x y : Tape) {δ : ℝ} (hd : 0 ≤ δ) {K : ℕ} (h : ∀ k ≥ K, ratio x y k ≤ δ) {j : ℕ}
+  (hj : K ≤ j) : tally x y (edge j) ≤ tally x y (edge K) + δ * ↑(edge j)
+IU234.Placement.partial_bound (x y : Tape) {δ : ℝ} (hd : 0 ≤ δ) {K : ℕ} (h : ∀ k ≥ K, ratio x y k ≤ δ) {n : ℕ}
+  (hn : 0 < n) (hk : edge K ≤ n) : tally x y n ≤ tally x y (edge K) + δ * (3 * ↑n)
+IU234.Placement.dyadic (x y : Tape) : Ed x y ↔ Filter.Tendsto (ratio x y) Filter.atTop (nhds 0)
+IU234.Placement.rectangle_index {k j : ℕ} (le : k ≤ j) (a : Fin (2 ^ k)) (b : Fin (2 ^ (j - k))) :
+  ↑((rectangle le).symm (a, b)) = ↑b + 2 ^ (j - k) * ↑a
+IU234.Placement.stretch_at {k j : ℕ} (le : k ≤ j) (u : Word k) (a : Fin (2 ^ k)) (b : Fin (2 ^ (j - k))) :
+  stretch le u ((rectangle le).symm (a, b)) = u a
+IU234.Placement.stretch_inj {k j : ℕ} (le : k ≤ j) : Function.Injective (stretch le)
+IU234.Placement.stretch_count {k j : ℕ} (le : k ≤ j) (u v : Word k) :
+  ↑{i | stretch le u i ≠ stretch le v i}.card = ↑{a | u a ≠ v a}.card * 2 ^ (j - k)
+IU234.Placement.stretch_ratio {k j : ℕ} (le : k ≤ j) (u v : Word k) :
+  hamming j (stretch le u) (stretch le v) = hamming k u v
+IU234.Placement.Layout.injective {h : Tape → Tape} (p : Layout h) : Function.Injective h
+IU234.Placement.Layout.slot_ratio {h : Tape → Tape} (p : Layout h) (x y : Tape) (k : ℕ) :
+  ratio (h x) (h y) (p.slot k) = ratio x y k
+IU234.Placement.Layout.idle_ratio {h : Tape → Tape} (p : Layout h) (x y : Tape) (j : ℕ) (hj : j ∉ Set.range p.slot) :
+  ratio (h x) (h y) j = 0
+IU234.Placement.Layout.reduction {h : Tape → Tape} (p : Layout h) (x y : Tape) : Ed x y ↔ Ed (h x) (h y)
+IU234.Placement.synchronize {U : Set Tape} (op : IsOpen U) (d : Dense U) (m : ℕ) : ∃ N t, Covers U m N t
+IU234.Placement.free_spec (k N : ℕ) : k ≤ free k N ∧ N ≤ edge (free k N)
+IU234.Placement.free_min {k N j : ℕ} (h : k ≤ j) (b : N ≤ edge j) : free k N ≤ j
+IU234.Placement.Schedule.free_first {U : ℕ → Set Tape} (s : Schedule U) (k : ℕ) :
+  k ≤ s.slot k ∧ (s.f k).N ≤ edge (s.slot k) ∧ ∀ (j : ℕ), k ≤ j → (s.f k).N ≤ edge j → s.slot k ≤ j
+IU234.Placement.Schedule.next_edge {U : ℕ → Set Tape} (s : Schedule U) (k : ℕ) : s.m (k + 1) = edge (s.slot k + 1)
+IU234.Placement.Schedule.before {U : ℕ → Set Tape} (s : Schedule U) (k : ℕ) : s.m k ≤ edge (s.slot k)
+IU234.Placement.Schedule.increase {U : ℕ → Set Tape} (s : Schedule U) : StrictMono s.m
+IU234.Placement.Schedule.ordered {U : ℕ → Set Tape} (s : Schedule U) : StrictMono s.slot
+IU234.Placement.Schedule.stage_eq {U : ℕ → Set Tape} (s : Schedule U) {i k : ℕ} (lo : s.m k ≤ i)
+  (hi : i < s.m (k + 1)) : s.stage i = k
+IU234.Placement.Schedule.continuous_map {U : ℕ → Set Tape} (s : Schedule U) : Continuous s.map
+IU234.Placement.Schedule.filler_interval {U : ℕ → Set Tape} (s : Schedule U) (x : Tape) {k i : ℕ} (lo : s.m k ≤ i)
+  (hi : i < edge (s.slot k)) : s.map x i = (s.f k).t i
+IU234.Placement.Schedule.inside {U : ℕ → Set Tape} (s : Schedule U) (k : ℕ) (x : Tape) : s.map x ∈ U k
+IU234.Placement.Schedule.encode {U : ℕ → Set Tape} (s : Schedule U) (k : ℕ) (x : Tape) :
+  blocks (s.map x) (s.slot k) = stretch ⋯ (blocks x k)
+IU234.Placement.Schedule.idle {U : ℕ → Set Tape} (s : Schedule U) (j : ℕ) (hj : j ∉ Set.range s.slot) (x y : Tape) :
+  blocks (s.map x) j = blocks (s.map y) j
+IU234.Placement.Schedule.copy {U : ℕ → Set Tape} (s : Schedule U) {C : Set Tape} (h : ⋂ k, U k ⊆ C) : Copy Ed C s.map
+IU234.Placement.first_free_copy (C : Set Tape) (hc : C ∈ residual Tape) :
+  ∃ U s, (∀ (k : ℕ), IsOpen (U k) ∧ Dense (U k)) ∧ ⋂ k, U k ⊆ C ∧ Copy Ed C s.map
+IU234.Placement.embedding (C : Set Tape) (hc : C ∈ residual Tape) : ∃ h, Copy Ed C h
+IU234.Placement.keep_residual.{u} (o : Row Ed SigmaProduct) : ∀ᶠ (x : Tape) in residual Tape, Keep o x
+IU234.Placement.transport.{u, v} {I : Type v} [Countable I] (o : I → Row Ed SigmaProduct) (C : Set Tape)
+  (hc : C ∈ residual Tape) :
+  ∃ U s,
+    (∀ (k : ℕ), IsOpen (U k) ∧ Dense (U k)) ∧
+      Copy Ed C s.map ∧
+        (∀ (i : I) (x : Tape), Keep (o i) (s.map x)) ∧
+          ∀ (i : I), ((∃ z, ClassAt (o i) z) ∨ ∀ (j : (o i).J), IsMeagre ((o i).A j)) → (o i).result s.map
+IU234.Placement.IdealInputs.dock (d : IdealInputs) : DensityDock
+IU234.Placement.GraphInputs.dock (g : GraphInputs) : GraphDock
+IU234.Placement.density_from_inputs.{u, v} (d : IdealInputs) (localD : Forwarded Ed) : Simultaneous Ed SigmaProduct
+IU234.Placement.conditional_separation.{u, v} (d : IdealInputs) (g : GraphInputs) (localD : Forwarded Ed)
+  (localW : ∀ (w : Weights), Forwarded (Ew w)) :
+  Simultaneous Ed SigmaProduct ∧
+    (∀ (w : Weights), Simultaneous (Ew w) VProduct) ∧
+      InvariantsUniversality.ThirdPower.Perp Ed (Ew harmonic) ∧ InvariantsUniversality.ThirdPower.Perp (Ew harmonic) Ed
+PASS Heads

@@ -1,0 +1,161 @@
+LEAN_PATH=$PWD/obj
+162c1ab303766d1a5da2deb19723bdb01f845d4606b77055df28ad693cd0b6ae  src/IU8113Images.lean
+11272736fa5be7314bf370a70980fedc02601df6112bfbe6dd7978a14eb654a2  obj/IU8113Images.olean
+9f8c95ae861c06b406c2206a9bf2a441128341ca245ad57ad9c1cd7161f5bd86  src/Audit8113.lean
+$ lean -t0 -j2 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -R src src/Audit8113.lean
+images_of_martin_1_2 : ∀ (M : Model),
+  RawAD M →
+    ∀ (F : M.obj),
+      Maps M (Deg M) (Deg M) F →
+        ∃ U V L,
+          Ultra M (Deg M) U ∧
+            Martin M U ∧
+              Ultra M (Deg M) V ∧
+                (∀ (A : M.obj), M.sub A (Deg M) → (M.mem A V ↔ M.mem (inv M (Deg M) F A) U)) ∧
+                  (∀ (A : M.obj), M.mem A L ↔ M.sub A (Deg M) ∧ Fair fun r => M.mem (degree r) A) ∧
+                    (∀ (a : Real M),
+                        TLe a (blank M) →
+                          ∀ (A : M.obj), M.sub A (Deg M) → (M.mem A L ↔ Fair fun r => M.mem (degree (join a r)) A)) ∧
+                      (V = L ↔ ∀ (c : M.obj), M.mem c (Deg M) → Fair fun r => M.mem r.v (M.sUnion (coneImage M F c))) ∧
+                        (V = L →
+                          ∀ (a : Real M),
+                            ∃ b,
+                              TLe a b ∧
+                                ∀ (x : Real M),
+                                  TLe b x →
+                                    ∀ (z : Real M),
+                                      TLe z a →
+                                        (¬Fair fun r => ¬Avoids z r) →
+                                          ∃ r, M.mem r.v (IU823FO.read M F (degree x)) ∧ Avoids z r)
+fun {M} {F} =>
+  push_iff_images : ∀ {M : Model} {F : M.obj}, AD M → Maps M (Deg M) (Deg M) F → (PushCoin M F ↔ FullImages M F)
+IU8113.image_spec.{u} {M : Model} {F : M.obj} (hf : Maps M (Deg M) (Deg M) F) (c e : M.obj) :
+  M.mem e (coneImage M F c) ↔ ∃ d, M.mem d (Deg M) ∧ Above M c d ∧ e = IU823FO.read M F d
+IU8113.image_real.{u} {M : Model} {F : M.obj} (hf : Maps M (Deg M) (Deg M) F) (a : Real M) (e : M.obj) :
+  M.mem e (coneImage M F (degree a)) ↔ ∃ x, TLe a x ∧ e = IU823FO.read M F (degree x)
+IU8113.union_iff.{u} {M : Model} {F : M.obj} (hf : Maps M (Deg M) (Deg M) F) (c : M.obj) (r : Real M) :
+  M.mem r.v (M.sUnion (coneImage M F c)) ↔ M.mem (degree r) (coneImage M F c)
+IU8113.internal_laws.{u} (M : Model) (ad : AD M) (F : M.obj) (hf : Maps M (Deg M) (Deg M) F) :
+  ∃ U V L, Ultra M (Deg M) U ∧ Martin M U ∧ Ultra M (Deg M) V ∧ PushLaw M F U V ∧ CoinLaw M L ∧ (V = L ↔ FullImages M F)
+IU8113.images_iff_hits.{u} {M : Model} {F : M.obj} (ad : AD M) (hf : Maps M (Deg M) (Deg M) F) :
+  FullImages M F ↔ FixedHits M F
+IU8113.push_iff_bank.{u} {M : Model} {F : M.obj} (ad : AD M) (hf : Maps M (Deg M) (Deg M) F) :
+  PushCoin M F ↔ BankHits M F
+IU8113.push_iff_oracle.{u} {M : Model} {F : M.obj} (ad : AD M) (hf : Maps M (Deg M) (Deg M) F) :
+  PushCoin M F ↔ OracleHits M F
+IU8113.fixed_oracle_closed.{u} {M : Model} {F : M.obj} (ad : AD M) (hf : Maps M (Deg M) (Deg M) F) (h : FullImages M F)
+  (a : Real M) :
+  ∃ b,
+    TLe a b ∧
+      ∀ (x : Real M),
+        TLe b x →
+          ∀ (z : Real M),
+            TLe z a → (¬Fair fun r => ¬Avoids z r) → ∃ r, M.mem r.v (IU823FO.read M F (degree x)) ∧ Avoids z r
+def IU8113.Fair.{u} : {M : Model} → (Real M → Prop) → Prop :=
+fun {M} P =>
+  ∀ (k : N M),
+    ∃ A L W T X,
+      IU222FO.Budget M A L W k ∧
+        (∀ (j : N M),
+            M.mem j.v A → ∀ (t u : N M), t < val M L j → u < val M L j → val M T (cp j t) = val M T (cp j u) → t = u) ∧
+          ∀ (r : Real M),
+            ¬P r →
+              ∃ j, M.mem j.v A ∧ ∀ (t : N M), t < val M L j → bit r (val M T (cp j t)) = bit (IU222FO.row M X j.v) t
+def IU222FO.Budget.{u} : (M : Model) → M.obj → M.obj → M.obj → N M → Prop :=
+fun M A L W k =>
+  (∀ (j : N M), M.mem j.v A → k ≤ val M L j ∧ ∀ (t : N M), t < k → ¬M.mem t.v (IU823FO.read M W j.v)) ∧
+    ∀ (j l : N M),
+      M.mem j.v A →
+        M.mem l.v A →
+          j < l →
+            ∃ t, t < val M L j ∧ t < val M L l ∧ ¬(M.mem t.v (IU823FO.read M W j.v) ↔ M.mem t.v (IU823FO.read M W l.v))
+def IU8113.Avoids.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} z r => ∀ (w t : N M), M.mem (cp w t).v z.v → ¬Cylinder w r
+def IU8113.OracleHits.{u} : (M : Model) → M.obj → Prop :=
+fun M F =>
+  ∀ (H : M.obj),
+    Maps M (C M) (M.power (C M)) H →
+      ∀ (a : Real M),
+        ∃ b,
+          TLe a b ∧
+            ∀ (x : Real M),
+              TLe b x →
+                ∀ (z : Real M), TLe z a → Pos M (IU823FO.read M H z.v) → Meets M F (IU823FO.read M H z.v) (degree x)
+def IU8113.BankHits.{u} : (M : Model) → M.obj → Prop :=
+fun M F =>
+  ∀ (G : M.obj),
+    Maps M M.omega (M.power (C M)) G →
+      ∃ b,
+        ∀ (x : Real M),
+          TLe b x → ∀ (n : N M), Pos M (IU823FO.read M G n.v) → Meets M F (IU823FO.read M G n.v) (degree x)
+def IU8113.FixedHits.{u} : (M : Model) → M.obj → Prop :=
+fun M F => ∀ (B : M.obj), Pos M B → ∃ b, ∀ (x : Real M), TLe b x → Meets M F B (degree x)
+def IU8113.Pos.{u} : (M : Model) → M.obj → Prop :=
+fun M B => M.sub B (C M) ∧ ¬Fair fun r => ¬M.mem r.v B
+def IU8113.Meets.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M F B d => ∃ r, M.mem r.v B ∧ M.mem r.v (IU823FO.read M F d)
+def IU8113.Above.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M c d => ∃ a b, c = degree a ∧ d = degree b ∧ TLe a b
+def IU8113.coneImage.{u} : (M : Model) → M.obj → M.obj → M.obj :=
+fun M F c => collect M fun e => ∃ d, M.mem d (Deg M) ∧ Above M c d ∧ e = IU823FO.read M F d
+def IU882.Maps.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M X Y g => GraphOn M X g (IU823FO.read M g) ∧ ∀ (x : M.obj), M.mem x X → M.mem (IU823FO.read M g x) Y
+def IU882.Martin.{u} : (M : Model) → M.obj → Prop :=
+fun M U => ∀ (A : M.obj), M.sub A (Deg M) → (M.mem A U ↔ ∃ b, ∀ (x : Real M), TLe b x → M.mem (degree x) A)
+def IU823FO.AD.{u} : Model → Prop :=
+fun M => ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → Wins M W True ∨ Wins M W False
+def IU823FO.RawAD.{u} : Model → Prop :=
+fun M => ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → RawWins M W True ∨ RawWins M W False
+'IU8113.Fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.fair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.Fair.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.Fair.inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.Fair.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.blank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.prefix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.CoinLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.coin_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.coin_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.Above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.above_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.coneImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.image_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.image_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.on_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.image_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.member_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.union_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.PushCoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.FullImages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.push_to_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.full_on_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.images_to_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.push_iff_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.PushLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.push_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.eq_iff_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.internal_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.Pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.Meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.FixedHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.images_to_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.hits_to_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.images_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.joined_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.BankHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.hits_to_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.bank_to_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.push_iff_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.OracleHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.bank_to_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.oracle_to_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.push_iff_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.Avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.closedSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.dAvoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.closed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.closed_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.fixed_oracle_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8113.images_of_martin_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

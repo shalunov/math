@@ -1,0 +1,5 @@
+# §2.2.5 — Internal fair transport and fixed-cone avoidance (scope only)
+
+[Fair transport](src/IU225Transport.lean) proves the sufficient numerical criterion on the original internal fair law, including internally countable rosters and arbitrary internal finite sizes. For necessity, `IU225.PrincipalExtraction` remains open. The separately checked [fixed-cone result](fixed-cone/IU225FixedCone.lean) proves that full rows, their joined samples, and the full sample are not below a given fixed degree on the same literal `IU225.Full` objects. This does not settle general principal extraction or the numbered corollary.
+
+The [transport source order](source-order.tsv), [immutable dependencies](dependencies.tsv), [original transport checks](receipts/), and [source-bound fixed-cone checks](fixed-cone/) retain the authentic source and evidence. The enclosing original transport archive also contains earlier public dependencies and their historical checks; the identical public pins are linked rather than copied. Machine path prefixes only were redacted from affected auxiliary texts; original digests are in the crosswalk.

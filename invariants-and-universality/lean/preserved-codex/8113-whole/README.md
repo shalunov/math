@@ -1,0 +1,5 @@
+# §8.11.3 — Images of Martin measure
+
+The checked theorem [`IU8113.images_of_martin_8_11_3`](next/src/IU8113Whole.lean#L73) gives all four equivalent conditions in an arbitrary original internal membership model with AD. It keeps the actual internal measures and all internal degree events, every cone image, and the moving-oracle positive-closed and Schnorr tests. The moving oracle is not replaced by a single fixed oracle.
+
+[Original source/dependency order](next/receipts/dependencies.tsv), [strict compilation](next/receipts/strict.log), [named kernel replay](next/receipts/kernel.log), and [142 standard-only axiom checks](next/receipts/axioms.log) accompany the new modules. The independently checked frozen [source and predecessor receipts](IU8113/) are included; duplicate predecessor provider sources are available at their original [immutable public paths](IU8113/pin/public.tsv). Machine path prefixes alone are redacted in auxiliary logs with original digests preserved in the crosswalk. No compiler or kernel replay was repeated for publication.
