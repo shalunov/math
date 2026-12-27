@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §16.4.10 | [Actual execution of one native depth sweep](preserved-codex/16410-doucha-execute-one-depth/README.md) | Actual internally executed one-depth sweep with identity and preserved deeper state. |
 | §11.12.2 | [Actual same-model normalized atomless restriction](preserved-codex/11122-normalized-atomless-restriction/README.md) | Measurable atom complement, zero branch and genuine positive normalization with exact restriction-null equivalence; no preservation or whole. |
 | §13.B.3 | [Actual ordinal multiplication in the original relative carrier](preserved-codex/13b3-relative-ordinal-multiplication/README.md) | Actual same-W.X multiplication history, formula and unique value; no track, transfer or whole. |
 | §4.10.1 | [Actual exhaustive native successor-alphabet cases](preserved-codex/4101-successor-alphabet/README.md) | Original successor alphabet cases, aliases and exact rho separation. |
