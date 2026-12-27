@@ -1,0 +1,1 @@
+Actual model-founded Borel legal-stage, starting signed row and all exact three-sort numbered transitions over actual original basis. Validity and all semantic occurrence targets proved from their authentic Borel inputs. Not a final Borel graph/RangeInto until least-run observation assembly.

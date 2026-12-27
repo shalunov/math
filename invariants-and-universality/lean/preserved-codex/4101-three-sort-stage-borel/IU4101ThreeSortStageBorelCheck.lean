@@ -1,0 +1,7 @@
+import IU4101ThreeSortStageBorel
+#check IU4101ThreeSortStageBorel.actual_legal
+#print axioms IU4101ThreeSortStageBorel.actual_legal
+#check IU4101ThreeSortStageBorel.actual_start
+#print axioms IU4101ThreeSortStageBorel.actual_start
+#check IU4101ThreeSortStageBorel.actual_step
+#print axioms IU4101ThreeSortStageBorel.actual_step

@@ -1,0 +1,1 @@
+Uniform actual internal graph on the original whole raw carrier into an arbitrary Core, using least start and complete three-frontier witnesses; genuine raw signed rows of each final point agree with a fixed computed finite stage. No external Borel certification claimed by this module.

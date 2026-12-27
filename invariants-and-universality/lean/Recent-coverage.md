@@ -625,6 +625,12 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual internal third-cut output graph](preserved-codex/4101-three-sort-output/README.md) | One genuine internal graph with complete three-sort output readback. |
+| §4.10.1 | [Actual Borel three-sort transition](preserved-codex/4101-three-sort-stage-borel/README.md) | Exact actual transition with genuine top and middle roster targets. |
+| §4.10.1 | [Actual original third-positive-prefix Borel range map](preserved-codex/4101-third-prefix-range/README.md) | Actual RangeInto at the third positive original cut: one Borel graph, preserve and reflect, no whole. |
+| §10.7.7 | [Actual ordered stem-bank side pairing](preserved-codex/1077-caprace-ordered-bank/README.md) | Original two noncrossing matchings and unique bounded odd mate path; no disk, hyperbolicity or whole. |
+| §16.4.10 | [Actual factor-window products and canonical block cuts](preserved-codex/16410-doucha-factor-window/README.md) | Internal signed factor scan and actual canonical colour-change cuts, before block compression. |
+| §16.4.10 | [Actual contiguous factor-block compression](preserved-codex/16410-doucha-factor-compression/README.md) | True alternating compression of the original tagged product before base return. |
 | §8.9.1 | [Uniform selection at one actual fixed prefix](preserved-codex/891-fixed-prefix-uniform/README.md) | One fixed length gives the native ManyThin and bank-witness conclusion across every Fair avoidance event; no branch exclusion or whole. |
 | §4.10.1 | [Borel rank-two letter profiles](preserved-codex/4101-third-digit-borel/README.md) | Actual original-basis rank-two three-valued profile. |
 | §4.10.1 | [Exact numeric third-cut lookup addresses](preserved-codex/4101-third-address-arithmetic/README.md) | Actual internal finite trace computes exact lookup address. |

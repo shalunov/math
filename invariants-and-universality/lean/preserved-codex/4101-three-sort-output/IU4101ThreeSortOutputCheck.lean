@@ -1,0 +1,11 @@
+import IU4101ThreeSortOutput
+#check IU4101ThreeSortOutput.rendered_row_iff_limit
+#print axioms IU4101ThreeSortOutput.rendered_row_iff_limit
+#check IU4101ThreeSortOutput.limit_row_at
+#print axioms IU4101ThreeSortOutput.limit_row_at
+#check IU4101ThreeSortOutput.result_code
+#print axioms IU4101ThreeSortOutput.result_code
+#check IU4101ThreeSortOutput.actual_result
+#print axioms IU4101ThreeSortOutput.actual_result
+#check IU4101ThreeSortOutput.actual_model_graph
+#print axioms IU4101ThreeSortOutput.actual_model_graph

@@ -1,0 +1,71 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true BankHeads.lean
+def IU1077.Cap.Development.Incidence.Sewing.MarkedFace.contour : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} → {x : IU1077.Cap.Development.Incidence.Node f} → MarkedFace f x → List (Port f) :=
+fun {G} [Group G] {f} {x} a => a.front ++ a.rim ++ turn a.rear
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.ports : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → Pattern P → List (Port f) :=
+fun {G} [Group G] {f} {x} {r} {P} D => List.flatMap MarkedFace.contour D.faces ++ turn D.boundary
+@Pattern.ports_noncrossing : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (i j k l : Fin D.ports.length),
+  i < j → j < k → k < l → ¬(D.ports[k] = mate D.ports[i] ∧ D.ports[l] = mate D.ports[j])
+@Pattern.functional : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) {a : Port f} {b c : Option (Port f)},
+  (a, b) ∈ D.entries → (a, c) ∈ D.entries → b = c
+@Pattern.atSide_injective : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P), Function.Injective D.atSide
+@Pattern.pair_read : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : Pattern P) (a : D.Address), D.atSide (D.pair a) = D.reverseArrow (D.atSide a)
+@Pattern.front_entry : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P} {a b : Port f},
+  D.Bank a b → (a, some b) ∈ D.entries
+@Pattern.rear_entry : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P} {a b : Port f},
+  D.Bank a b → (mate b, some (mate a)) ∈ D.entries
+@Pattern.end_entry : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : Pattern P) {a : Port f}, a ∈ D.ends → (a, none) ∈ D.entries
+@Pattern.Weld.parallel : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P} {a b : Port f}, D.Bank a b → D.Weld a b
+List.take_succ_eq_append_getElem.{u_1} {α : Type u_1} {i : ℕ} {l : List α} (h : i < l.length) :
+  List.take (i + 1) l = List.take i l ++ [l[i]]
+List.take_append_drop.{u_1} {α : Type u_1} (i : ℕ) (l : List α) : List.take i l ++ List.drop i l = l
+List.getElem_reverse.{u_1} {α : Type u_1} {l : List α} {i : ℕ} (h : i < l.reverse.length) :
+  l.reverse[i] = l[l.length - 1 - i]
+List.getElem_zip.{u_1, u_2} {α : Type u_1} {β : Type u_2} {l : List α} {l' : List β} {i : ℕ}
+  {h : i < (l.zip l').length} : (l.zip l')[i] = (l[i], l'[i])
+List.getElem?_append_right.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : ℕ} :
+  l₁.length ≤ i → (l₁ ++ l₂)[i]? = l₂[i - l₁.length]?
+List.getElem?_append_left.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : ℕ} (hn : i < l₁.length) : (l₁ ++ l₂)[i]? = l₁[i]?
+List.getElem?_eq_some_iff.{u_1} {α : Type u_1} {i : ℕ} {a : α} {l : List α} :
+  l[i]? = some a ↔ ∃ (h : i < l.length), l[i] = a
+Finite.surjective_of_injective.{u_1} {α : Type u_1} [Finite α] {f : α → α} (hinj : Function.Injective f) :
+  Function.Surjective f
+Finite.injective_iff_surjective.{u_1} {α : Type u_1} [Finite α] {f : α → α} :
+  Function.Injective f ↔ Function.Surjective f
+List.Nodup.length_le_card.{u_3} {α : Type u_3} [Fintype α] {l : List α} (h : l.Nodup) : l.length ≤ Fintype.card α
+List.getElem_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} (f : α → β) {l : List α} {i : ℕ}
+  {h : i < (List.map f l).length} : (List.map f l)[i] = f l[i]
+List.getElem_reverse.{u_1} {α : Type u_1} {l : List α} {i : ℕ} (h : i < l.reverse.length) :
+  l.reverse[i] = l[l.length - 1 - i]
+List.getElem_mem.{u_1} {α : Type u_1} {l : List α} {n : ℕ} (h : n < l.length) : l[n] ∈ l
+List.get_of_mem.{u_1} {α : Type u_1} {a : α} {l : List α} (h : a ∈ l) : ∃ n, l.get n = a
+List.getElem?_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {l : List α} {i : ℕ} :
+  (List.map f l)[i]? = Option.map f l[i]?
+Fin.rev {n : ℕ} (i : Fin n) : Fin n
+Fin.rev_rev {n : ℕ} (i : Fin n) : i.rev.rev = i
++ sha256sum BankHeads.lean
+f965cd8714cdafc3c4f63d51e6559f04b9393f09e8e91962bb8663cb565f8533  BankHeads.lean
++ echo 'lean exit=0'
+lean exit=0

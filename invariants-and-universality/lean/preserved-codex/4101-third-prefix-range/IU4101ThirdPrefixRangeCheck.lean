@@ -1,0 +1,9 @@
+import IU4101ThirdPrefixRange
+#check IU4101ThirdPrefixRange.actual_run_value
+#print axioms IU4101ThirdPrefixRange.actual_run_value
+#check IU4101ThirdPrefixRange.actual_result_presented
+#print axioms IU4101ThirdPrefixRange.actual_result_presented
+#check IU4101ThirdPrefixRange.actual_third_prefix_graph
+#print axioms IU4101ThirdPrefixRange.actual_third_prefix_graph
+#check IU4101ThirdPrefixRange.actual_third_prefix_range_into
+#print axioms IU4101ThirdPrefixRange.actual_third_prefix_range_into
