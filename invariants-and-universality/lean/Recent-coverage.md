@@ -625,6 +625,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual finite word separating chosen upper classes](preserved-codex/4101-upper-separation-word/README.md) | Actual finite lower-word separation of chosen genuine upper classes. |
+| §4.10.1 | [Actual native deleted-key restriction step](preserved-codex/4101-record-key-filter/README.md) | Actual native deleted-key filtering for the original triples. |
 | §8.11.1 | [Actual same-ω relative model and coded-board transfer](preserved-codex/8111-relative-board-transfer/README.md) | One genuine L[p] for the coded board family; any existing winner transfers. No inner determinacy, lower inequality or whole. |
 | §4.10.1 | [Actual original-basis Borel successor rho](preserved-codex/4101-successor-digit-borel/README.md) | Actual uniform original-basis Borel successor digit, before record restriction. |
 | §4.10.1 | [Actual finite singleton marker separation](preserved-codex/4101-singleton-restriction/README.md) | Actual internal finite singleton tester separation with repeats. |

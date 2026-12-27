@@ -1,0 +1,1 @@
+§4.10.1 scope: exact deleted-key step of printed b|U in original native logical records. Actual internal filter retains exactly all and only triples whose genuine key appears in U, in original order, preserves distinct keys. No unimplemented full rendered record test, no original Core placement, no numbered claim.

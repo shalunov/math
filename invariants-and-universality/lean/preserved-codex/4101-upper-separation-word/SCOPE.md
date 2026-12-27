@@ -1,0 +1,1 @@
+§4.10.1 scope: one actual internally finite lower witness word separates every unequal actual upper class in an arbitrary native finite upper roster, using each pair's least literal rho difference and one exact finite concatenation. Handles single-diagram actual successor alphabet only, not full upper record restrictions, forced pair class, or Core placement.

@@ -1,0 +1,13 @@
+import IU4101RecordKeyFilter
+#check IU4101RecordKeyFilter.member_positions
+#print axioms IU4101RecordKeyFilter.member_positions
+#check IU4101RecordKeyFilter.increasing_positions
+#print axioms IU4101RecordKeyFilter.increasing_positions
+#check IU4101RecordKeyFilter.filter_index_code
+#print axioms IU4101RecordKeyFilter.filter_index_code
+#check IU4101RecordKeyFilter.restrict_keys_code
+#print axioms IU4101RecordKeyFilter.restrict_keys_code
+#check IU4101RecordKeyFilter.restrict_key_read
+#print axioms IU4101RecordKeyFilter.restrict_key_read
+#check IU4101RecordKeyFilter.exact_key_filter
+#print axioms IU4101RecordKeyFilter.exact_key_filter

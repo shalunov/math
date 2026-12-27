@@ -1,0 +1,9 @@
+import IU4101UpperSeparationWord
+#check IU4101UpperSeparationWord.first_split_spec
+#print axioms IU4101UpperSeparationWord.first_split_spec
+#check IU4101UpperSeparationWord.collect_initial
+#print axioms IU4101UpperSeparationWord.collect_initial
+#check IU4101UpperSeparationWord.collect_read
+#print axioms IU4101UpperSeparationWord.collect_read
+#check IU4101UpperSeparationWord.chosen_upper_neighbors_separated
+#print axioms IU4101UpperSeparationWord.chosen_upper_neighbors_separated
