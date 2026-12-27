@@ -1,0 +1,1 @@
+Exact actual original successor evaluator value split into selected-neighbor set and checked earlier parent option from the fixed parent plane, at any successor with one earlier nominal parent rank. Supports root, non-root and mixed cases; no masked replacement topology, no pair comparison, no Borel RangeInto yet.

@@ -625,6 +625,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.11.4 | [Actual native DC relative tests and closed recurrence](preserved-codex/8114-native-dc-tests/README.md) | Exact original internal-DC relative-test, jump mass and recurrence tools, not the three-way equivalence or whole. |
+| §4.10.1 | [Exact actual parented successor readout](preserved-codex/4101-parented-successor-readout/README.md) | Literal original physical successor value equality iff the selected neighbor sets and actual earlier parent option agree. |
 | §11.12.2 | [Actual same-model rational interval pushforward](preserved-codex/11122-rational-interval-pushforward/README.md) | Literal rational half-open pullback and signed-cut interval law; no old agreement/thinning or whole. |
 | §16.4.10 | [Actual maximal zero-label padding of a base return](preserved-codex/16410-doucha-zero-padding/README.md) | Actual internal maximal zero padding preserves the original same-factor base-return product. |
 | §4.10.1 | [Actual early semantic comparisons of the original evaluator](preserved-codex/4101-early-semantic-chain/README.md) | Exact original evaluator comparison at actual ranks 2–5. |

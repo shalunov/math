@@ -1,0 +1,9 @@
+import IU4101ParentedSuccessorReadout
+#check IU4101ParentedSuccessorReadout.parentIndex_none
+#print axioms IU4101ParentedSuccessorReadout.parentIndex_none
+#check IU4101ParentedSuccessorReadout.parentIndex_some
+#print axioms IU4101ParentedSuccessorReadout.parentIndex_some
+#check IU4101ParentedSuccessorReadout.parent_kernel_semantic
+#print axioms IU4101ParentedSuccessorReadout.parent_kernel_semantic
+#check IU4101ParentedSuccessorReadout.compare_with_parent
+#print axioms IU4101ParentedSuccessorReadout.compare_with_parent
