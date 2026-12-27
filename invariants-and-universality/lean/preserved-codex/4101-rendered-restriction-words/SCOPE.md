@@ -1,0 +1,1 @@
+§4.10.1 original b|U: physical rendered finite word, with each genuine original old letter represented by its exact successor tag and entire ordered rho vector on the actual lower test word; one original-basis uniform graph. No ancestry matching or dense Core yet.

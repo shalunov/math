@@ -1,0 +1,1 @@
+Original physical Borel restriction: one exact compiler for all positions of a given true key in an ordered test word and original finite triple filtering by semantic keys, on the original basis. No Core or pair claim.

@@ -1,0 +1,13 @@
+import IU4101PhysicalKeyBorel
+#check IU4101PhysicalKeyBorel.eq_key_borel
+#print axioms IU4101PhysicalKeyBorel.eq_key_borel
+#check IU4101PhysicalKeyBorel.key_positions_graph
+#print axioms IU4101PhysicalKeyBorel.key_positions_graph
+#check IU4101PhysicalKeyBorel.key_positions_exact
+#print axioms IU4101PhysicalKeyBorel.key_positions_exact
+#check IU4101PhysicalKeyBorel.kept_hit_borel
+#print axioms IU4101PhysicalKeyBorel.kept_hit_borel
+#check IU4101PhysicalKeyBorel.retained_graph
+#print axioms IU4101PhysicalKeyBorel.retained_graph
+#check IU4101PhysicalKeyBorel.retained_exact
+#print axioms IU4101PhysicalKeyBorel.retained_exact

@@ -1,0 +1,15 @@
+import IU4101RenderedRestrictionWords
+#check IU4101RenderedRestrictionWords.letter_render_code
+#print axioms IU4101RenderedRestrictionWords.letter_render_code
+#check IU4101RenderedRestrictionWords.letter_render_graph
+#print axioms IU4101RenderedRestrictionWords.letter_render_graph
+#check IU4101RenderedRestrictionWords.alias_owns
+#print axioms IU4101RenderedRestrictionWords.alias_owns
+#check IU4101RenderedRestrictionWords.letter_render_exact
+#print axioms IU4101RenderedRestrictionWords.letter_render_exact
+#check IU4101RenderedRestrictionWords.word_render_code
+#print axioms IU4101RenderedRestrictionWords.word_render_code
+#check IU4101RenderedRestrictionWords.word_render_graph
+#print axioms IU4101RenderedRestrictionWords.word_render_graph
+#check IU4101RenderedRestrictionWords.word_render_read
+#print axioms IU4101RenderedRestrictionWords.word_render_read

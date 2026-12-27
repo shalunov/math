@@ -1,0 +1,9 @@
+import IU4101RenderVectors
+#check IU4101RenderVectors.collect_code
+#print axioms IU4101RenderVectors.collect_code
+#check IU4101RenderVectors.collect_length
+#print axioms IU4101RenderVectors.collect_length
+#check IU4101RenderVectors.collect_read
+#print axioms IU4101RenderVectors.collect_read
+#check IU4101RenderVectors.collect_graph
+#print axioms IU4101RenderVectors.collect_graph

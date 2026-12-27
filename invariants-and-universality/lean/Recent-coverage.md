@@ -625,6 +625,11 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §16.4.10 | [Actual descending-depth sweep with identity at every node](preserved-codex/16410-doucha-descending-depths/README.md) | Actual all-depth sweep on the original signed-tree instance, preserving the paired data; no norm or whole. |
+| §4.10.1 | [Actual canonical successor rendering primitives](preserved-codex/4101-successor-render-primitives/README.md) | Exact canonical alias and genuine three-sort successor rho. |
+| §4.10.1 | [Actual Borel physical key positions and ordered filtering](preserved-codex/4101-physical-key-borel/README.md) | True semantic U key positions and exact ordered key filtering. |
+| §4.10.1 | [Actual Borel rendering vectors with internal trace](preserved-codex/4101-render-vectors/README.md) | Actual rendering vectors, nominal readback and Borel internal trace. |
+| §4.10.1 | [Actual rendered restriction word tags and ordered rho](preserved-codex/4101-rendered-restriction-words/README.md) | True physical restriction-word tags and exact ordered rho. |
 | §16.4.10 | [Actual execution of one native depth sweep](preserved-codex/16410-doucha-execute-one-depth/README.md) | Actual internally executed one-depth sweep with identity and preserved deeper state. |
 | §11.12.2 | [Actual same-model normalized atomless restriction](preserved-codex/11122-normalized-atomless-restriction/README.md) | Measurable atom complement, zero branch and genuine positive normalization with exact restriction-null equivalence; no preservation or whole. |
 | §13.B.3 | [Actual ordinal multiplication in the original relative carrier](preserved-codex/13b3-relative-ordinal-multiplication/README.md) | Actual same-W.X multiplication history, formula and unique value; no track, transfer or whole. |

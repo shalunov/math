@@ -1,0 +1,13 @@
+import IU4101SuccessorRenderPrimitives
+#check IU4101SuccessorRenderPrimitives.qualify_code
+#print axioms IU4101SuccessorRenderPrimitives.qualify_code
+#check IU4101SuccessorRenderPrimitives.qualify_graph
+#print axioms IU4101SuccessorRenderPrimitives.qualify_graph
+#check IU4101SuccessorRenderPrimitives.eval_code
+#print axioms IU4101SuccessorRenderPrimitives.eval_code
+#check IU4101SuccessorRenderPrimitives.eval_actual_graph
+#print axioms IU4101SuccessorRenderPrimitives.eval_actual_graph
+#check IU4101SuccessorRenderPrimitives.eval_marker_graph
+#print axioms IU4101SuccessorRenderPrimitives.eval_marker_graph
+#check IU4101SuccessorRenderPrimitives.eval_graph
+#print axioms IU4101SuccessorRenderPrimitives.eval_graph

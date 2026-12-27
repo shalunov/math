@@ -1,0 +1,1 @@
+Original physical restriction: exact uniform Borel graph of least true successor alias and full three-branch rho input at every original exact successor. Arbitrary valid rank and genuine old lower names, not a record or range assembly.
