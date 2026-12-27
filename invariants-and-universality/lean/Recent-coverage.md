@@ -625,6 +625,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.2.4 | [The actual relative inner model](preserved-codex/824-relative-inner-model/README.md) | Same original model, internal L[p] with ZFC and shared ordinals/naturals, and fixed old-code/base transport. Not the selection theorem or probability absoluteness. |
+| §11.12.2 | [Normalized finite-pattern reader](preserved-codex/11122-finite-pattern-reader/README.md) | Actual same-condition finite readback from the fixed ground table, conditional on normalized FiniteReadback. Not the whole theorem. |
 | §17.9.6 | [Internal selectors](preserved-codex/1796-selector-evidence/README.md) and [represented completions and embeddings](preserved-codex/1796-represented-embeddings/README.md) | Actual same-generic selectors, rational Clarkson completions and named embeddings for represented inputs, not arbitrary internal-family realization or full relative consistency. |
 | §4.10.1 | [Actual first-cut RangeInto](preserved-codex/4101-first-prefix-range/README.md) | The original Borel physical map both preserves and reflects the designated prefix family at the first positive cut. No higher-rank range result. |
 | §2.2.2 | [Certified Borel index](preserved-codex/222-certified-borel-index/README.md) | Exact same-bank certified recognition and Borel recovery, not arbitrary observation change or FiniteSlices. |

@@ -1,0 +1,5 @@
+# §8.2.4: the actual relative inner model L[p] (scoped)
+
+[Checked endpoint](src/Relative824.lean#L37): `Brief824.Relative.real_code_inner_model` supplies genuine internal L[p], ZFC, the shared ordinals and internal natural numbers, and fixed old-code and old-base transport. No Borel determinacy, almost-everywhere selection, arbitrary outer cone-base reflection, or probability absoluteness is claimed. This is not the whole numbered result.
+
+47 exact original sources, strict trust-zero and separate named kernel checks, 364 named standard-only or axiom-free reports, and 109 checked immutable prior source identities (plus the original stock Init binding) are preserved. See [source delivery](SOURCE-DELIVERY.tsv) and [original scope](ORIGINAL-README.md). The original expanded endpoint transcript (lines 3775–3912 of the original raw log) is preserved with all original strict, named kernel and axiom evidence. The wider type-expansion dump is not needed for the checked source closure and remains originally retained until its separate receipt deposit.
