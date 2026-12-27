@@ -1,0 +1,11 @@
+import IU4101NumericStages
+#check IU4101NumericStages.witnessed_stage_iff_numeric
+#print axioms IU4101NumericStages.witnessed_stage_iff_numeric
+#check IU4101NumericStages.num_captures_iff
+#print axioms IU4101NumericStages.num_captures_iff
+#check IU4101NumericStages.record_mark_numeric_iff
+#print axioms IU4101NumericStages.record_mark_numeric_iff
+#check IU4101NumericStages.extends_names_iff
+#print axioms IU4101NumericStages.extends_names_iff
+#check IU4101NumericStages.values_on_mark_iff
+#print axioms IU4101NumericStages.values_on_mark_iff

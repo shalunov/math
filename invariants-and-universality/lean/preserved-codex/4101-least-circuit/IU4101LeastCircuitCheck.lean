@@ -1,0 +1,13 @@
+import IU4101LeastCircuit
+#check IU4101LeastCircuit.lift_foundation
+#print axioms IU4101LeastCircuit.lift_foundation
+#check IU4101LeastCircuit.actual_least_trace_circuit
+#print axioms IU4101LeastCircuit.actual_least_trace_circuit
+#check IU4101LeastCircuit.choose_witness_code
+#print axioms IU4101LeastCircuit.choose_witness_code
+#check IU4101LeastCircuit.witnessed_plan_actual
+#print axioms IU4101LeastCircuit.witnessed_plan_actual
+#check IU4101LeastCircuit.trace_word_exists
+#print axioms IU4101LeastCircuit.trace_word_exists
+#check IU4101LeastCircuit.trace_word_exact
+#print axioms IU4101LeastCircuit.trace_word_exact

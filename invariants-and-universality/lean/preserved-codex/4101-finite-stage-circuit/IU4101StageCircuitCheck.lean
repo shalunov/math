@@ -1,0 +1,15 @@
+import IU4101StageCircuit
+#check IU4101StageCircuit.capture_split
+#print axioms IU4101StageCircuit.capture_split
+#check IU4101StageCircuit.numeric_stage_split
+#print axioms IU4101StageCircuit.numeric_stage_split
+#check IU4101StageCircuit.edges_code
+#print axioms IU4101StageCircuit.edges_code
+#check IU4101StageCircuit.edges_down
+#print axioms IU4101StageCircuit.edges_down
+#check IU4101StageCircuit.actual_foundation
+#print axioms IU4101StageCircuit.actual_foundation
+#check IU4101StageCircuit.read_semantics
+#print axioms IU4101StageCircuit.read_semantics
+#check IU4101StageCircuit.actual_finite_stage_circuit
+#print axioms IU4101StageCircuit.actual_finite_stage_circuit

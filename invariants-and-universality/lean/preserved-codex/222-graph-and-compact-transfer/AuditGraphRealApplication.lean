@@ -1,0 +1,14 @@
+import IU222GraphRealApplication
+open IU222FO.GraphRealFacade
+#check withRead_is_lawful
+#print axioms withRead_is_lawful
+#check pair_value_unique
+#print axioms pair_value_unique
+#check original_app_eq_read_of_map
+#print axioms original_app_eq_read_of_map
+#check original_app_eq_read_of_facade_map
+#print axioms original_app_eq_read_of_facade_map
+#check original_map_iff_facade_map
+#print axioms original_map_iff_facade_map
+#check original_binaryMap_iff_characteristic
+#print axioms original_binaryMap_iff_characteristic

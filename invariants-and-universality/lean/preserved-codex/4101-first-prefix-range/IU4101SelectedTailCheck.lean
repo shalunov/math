@@ -1,0 +1,11 @@
+import IU4101SelectedTail
+#check IU4101SelectedTail.actual_selected_tail_good
+#print axioms IU4101SelectedTail.actual_selected_tail_good
+#check IU4101SelectedTail.physical_output_rows
+#print axioms IU4101SelectedTail.physical_output_rows
+#check IU4101SelectedTail.retag_bottom_output
+#print axioms IU4101SelectedTail.retag_bottom_output
+#check IU4101SelectedTail.actual_borel_bottom_image
+#print axioms IU4101SelectedTail.actual_borel_bottom_image
+#check IU4101SelectedTail.actual_borel_bottom_image_certified
+#print axioms IU4101SelectedTail.actual_borel_bottom_image_certified

@@ -1,0 +1,15 @@
+import IU4101ZeroPrefix
+#check IU4101ZeroPrefix.letters_iff_same_roster
+#print axioms IU4101ZeroPrefix.letters_iff_same_roster
+#check IU4101ZeroPrefix.zero_eval_read
+#print axioms IU4101ZeroPrefix.zero_eval_read
+#check IU4101ZeroPrefix.genuine_evaluated_zero
+#print axioms IU4101ZeroPrefix.genuine_evaluated_zero
+#check IU4101ZeroPrefix.meet_zero_iff_roster
+#print axioms IU4101ZeroPrefix.meet_zero_iff_roster
+#check IU4101ZeroPrefix.witnessed_image_same_roster
+#print axioms IU4101ZeroPrefix.witnessed_image_same_roster
+#check IU4101ZeroPrefix.range_into_of_certified_bottom_image
+#print axioms IU4101ZeroPrefix.range_into_of_certified_bottom_image
+#check IU4101ZeroPrefix.actual_first_prefix_range_into
+#print axioms IU4101ZeroPrefix.actual_first_prefix_range_into

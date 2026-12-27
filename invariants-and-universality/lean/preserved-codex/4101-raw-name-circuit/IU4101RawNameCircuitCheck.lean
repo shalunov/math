@@ -1,0 +1,11 @@
+import IU4101RawNameCircuit
+#check IU4101RawNameCircuit.actual_raw_bit
+#print axioms IU4101RawNameCircuit.actual_raw_bit
+#check IU4101RawNameCircuit.actual_negated_union_circuit
+#print axioms IU4101RawNameCircuit.actual_negated_union_circuit
+#check IU4101RawNameCircuit.actual_raw_name_equality_circuit
+#print axioms IU4101RawNameCircuit.actual_raw_name_equality_circuit
+#check IU4101RawNameCircuit.payload_equal_exact
+#print axioms IU4101RawNameCircuit.payload_equal_exact
+#check IU4101RawNameCircuit.actual_bottom_payload_equality_circuit
+#print axioms IU4101RawNameCircuit.actual_bottom_payload_equality_circuit

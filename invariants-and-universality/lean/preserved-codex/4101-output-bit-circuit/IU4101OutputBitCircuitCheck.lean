@@ -1,0 +1,9 @@
+import IU4101OutputBitCircuit
+#check IU4101OutputBitCircuit.trace_record_code
+#print axioms IU4101OutputBitCircuit.trace_record_code
+#check IU4101OutputBitCircuit.actual_foundation
+#print axioms IU4101OutputBitCircuit.actual_foundation
+#check IU4101OutputBitCircuit.semantics
+#print axioms IU4101OutputBitCircuit.semantics
+#check IU4101OutputBitCircuit.actual_selected_bottom_bits
+#print axioms IU4101OutputBitCircuit.actual_selected_bottom_bits

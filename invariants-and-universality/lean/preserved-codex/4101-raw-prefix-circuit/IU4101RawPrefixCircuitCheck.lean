@@ -1,0 +1,11 @@
+import IU4101RawPrefixCircuit
+#check IU4101RawPrefixCircuit.actual_word_prefix_basis
+#print axioms IU4101RawPrefixCircuit.actual_word_prefix_basis
+#check IU4101RawPrefixCircuit.pool_table_exact
+#print axioms IU4101RawPrefixCircuit.pool_table_exact
+#check IU4101RawPrefixCircuit.pool_witness_complete
+#print axioms IU4101RawPrefixCircuit.pool_witness_complete
+#check IU4101RawPrefixCircuit.actual_wrong_pool_prefix
+#print axioms IU4101RawPrefixCircuit.actual_wrong_pool_prefix
+#check IU4101RawPrefixCircuit.actual_bottom_payload_bit_circuit
+#print axioms IU4101RawPrefixCircuit.actual_bottom_payload_bit_circuit
