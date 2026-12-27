@@ -1,0 +1,3 @@
+# §4.10.1 — Internal paired-play recoding (scope only)
+
+[Checked exact source](IU4101ADRecoding.lean) proves the original graph-to-paired-play recoding, correct internal finite history numbers and parity, and exact equivalence of the original histories with the two players' actual information keys, including the current first move in the second player's key. This module itself supplies no payoff or winning-strategy transfer. [Original exits](check-exits.tsv), [named kernel replay](named-kernel.log) and [16 fresh standard axiom audits](fresh-import.log) are included. Serialized working objects are represented by exact hashes only.

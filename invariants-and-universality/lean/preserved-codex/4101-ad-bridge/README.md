@@ -1,0 +1,3 @@
+# §4.10.1 — Same-model paired AD bridge (scope only)
+
+[`IU4101ADBridge.paired_AD_of_literal`](IU4101ADBridge.lean) constructs actual numerical paired-game strategies from the older literal formulation of AD in the same `IU823FO.Model`, transferring both winner branches and actual legal history rules. It consumes the [unchanged checked recoding](../4101-ad-recoding/IU4101ADRecoding.lean). It does not prove the reverse transfer, the raw-chart applications or the numbered theorem. [Original checks](check-exits.tsv), [kernel results](named-kernel.log), and [18 fresh axiom checks](fresh-import.log) are included. The original object is identified by hash, not released.

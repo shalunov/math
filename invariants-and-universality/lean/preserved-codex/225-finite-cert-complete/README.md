@@ -1,0 +1,3 @@
+# §2.2.5 — Completeness of internal finite program certificates (scope only)
+
+[Exact native source](IU225FiniteCertComplete.lean) constructs a finite certificate for arbitrary genuine total numeric results in the original model. Its completeness theorem and the previously checked soundness give equivalence on the original result domain. The proof uses real internal recursion and least-witness rows, including arbitrary internal finite sizes. It does not give measure-nullity, arbitrary principal extraction, or the numbered result. [Reused exact earlier files](PREDECESSORS.tsv), [source order](SOURCE-ORDER.tsv), strict/named kernel logs and [13 standard-only axiom checks](Audit.log) document the original proof.
