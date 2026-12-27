@@ -1,0 +1,12 @@
+import DouchaLocalPivotTotal16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.dRawCertifiedPivotEdge
+#print axioms IU16410.DouchaMixed.raw_certified_pivot_edge_graph
+#print axioms IU16410.DouchaMixed.RawCertifiedPivotEdge.nextCap
+#print axioms IU16410.DouchaMixed.LocalCertifiedPivotOutput.good
+#print axioms IU16410.DouchaMixed.LocalCertifiedPivotOutput.atStage
+#print axioms IU16410.DouchaMixed.LocalCertifiedPivotOutput.prior
+#print axioms IU16410.DouchaMixed.LocalCertifiedPivotOutput.future
+#print axioms IU16410.DouchaMixed.local_certified_pivot_total

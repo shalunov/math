@@ -1,0 +1,751 @@
+@IU1795.Ordinary.Canonical.Positions.atKey : ∀ {M : IU1794.Extension.Hull} {V O : IU1795.Ordinary.S}
+  {N : IU1795.Ordinary.Clock O} {I : Type u_1} {n ord : IU1795.Ordinary.S} {k : ℕ} {p : Fin k ≃ I},
+  IU1795.Ordinary.Canonical.Positions V N n (IU1794.Extension.Internal.Ordinary.axisSet M I) ord
+      (IU1795.Ordinary.orderKeys M p) →
+    ∀ (i : Fin k), IU1794.Extension.Internal.pairSet (N.tick ↑i) (IU1794.Extension.Internal.Ordinary.key M (p i)) ∈ ord
+@IU1795.Ordinary.Canonical.labelAtKey : ∀ {M : IU1794.Extension.Hull} {V O K : IU1795.Ordinary.S}
+  {N : IU1795.Ordinary.Clock O} {I : Type u_1} {n ord arg old : IU1795.Ordinary.S} {k : ℕ} {p : Fin k ≃ I},
+  IU1795.Ordinary.Canonical.Positions V N n (IU1794.Extension.Internal.Ordinary.axisSet M I) ord
+      (IU1795.Ordinary.orderKeys M p) →
+    IU1794.Extension.Internal.SetFunction (IU1794.Extension.Internal.Ordinary.axisSet M I) K old →
+      IU1794.Extension.Internal.SetFunction n K arg →
+        IU1795.Ordinary.Canonical.Reindexed n (IU1794.Extension.Internal.Ordinary.axisSet M I) K ord old arg →
+          ∀ (i : Fin k) (b : IU1795.Ordinary.S),
+            IU1794.Extension.Internal.pairSet (IU1794.Extension.Internal.Ordinary.key M (p i)) b ∈ old ↔
+              IU1794.Extension.Internal.pairSet (N.tick ↑i) b ∈ arg
+@IU1795.Ordinary.Canonical.zeroOrder : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ},
+  IU1795.Ordinary.Frame V m →
+    O ∈ V →
+      ∀ (N : IU1795.Ordinary.Clock O),
+        (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+          ∃ ord, IU1795.Ordinary.Canonical.Positions V N (N.tick 0) (N.tick 0) ord []
+def IU1795.Ordinary.Canonical.AllSlots.{u} : {V O K Rl : IU1795.Ordinary.S} →
+  IU1795.Ordinary.Hosts V →
+    IU1795.Ordinary.Coding V O K Rl →
+      IU1795.Ordinary.S →
+        IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → Prop :=
+fun {V O K Rl} H C P h j s a t =>
+  H.test O K h j s ∧ C.label j s a ∧ ∀ l ∈ P, ∀ k ∈ O, ∃ x ∈ H.pool, H.atSlot C h j s a t l k x
+def IU1795.Ordinary.Canonical.TraceRead.{u} : {V O K Rl : IU1795.Ordinary.S} →
+  IU1795.Ordinary.Hosts V →
+    IU1795.Ordinary.Coding V O K Rl →
+      IU1795.Ordinary.Clock O →
+        IU1795.Ordinary.S →
+          IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → Prop :=
+fun {V O K Rl} H C N n P ord h t k =>
+  ∃ j ∈ K,
+    ∃ s ∈ C.streams,
+      ∃ a ∈ K,
+        IU1795.Ordinary.Canonical.AllSlots H C P h j s a t ∧
+          ∃ u ∈ H.pool, IU1795.Ordinary.Canonical.RawWordTrace H C N n P ord h j s a t k u ∧ H.accepts O K h j s u
+def IU1795.Ordinary.Canonical.RawBit.{u} : {V O K Rl : IU1795.Ordinary.S} →
+  IU1795.Ordinary.Hosts V →
+    IU1795.Ordinary.Coding V O K Rl →
+      IU1795.Ordinary.Clock O →
+        IU1795.Ordinary.S →
+          IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → Prop :=
+fun {V O K Rl} H C N n P ord h arg k =>
+  IU1794.Extension.Internal.SetFunction n K arg ∧
+    ∃ t ∈ V,
+      IU1794.Extension.Internal.SetFunction P K t ∧
+        IU1795.Ordinary.Canonical.Reindexed n P K ord t arg ∧ IU1795.Ordinary.Canonical.TraceRead H C N n P ord h t k
+@IU1795.Ordinary.Canonical.allSlotsD : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {c : IU1795.Ordinary.Frame V m} {A : Type (u_1 + 2)}
+  {R : IU1795.Ordinary.Env B → A → Prop} {P h j s a t : A → IU1795.Ordinary.S} (H : IU1795.Ordinary.Hosts V)
+  (C : IU1795.Ordinary.Coding V O K Rl),
+  IU1795.Ordinary.T c R P →
+    IU1795.Ordinary.T c R h →
+      IU1795.Ordinary.T c R j →
+        IU1795.Ordinary.T c R s →
+          IU1795.Ordinary.T c R a →
+            IU1795.Ordinary.T c R t →
+              IU1795.Ordinary.D c R fun r => IU1795.Ordinary.Canonical.AllSlots H C (P r) (h r) (j r) (s r) (a r) (t r)
+@IU1795.Ordinary.Canonical.traceReadD : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {c : IU1795.Ordinary.Frame V m} {A : Type (u_1 + 2)}
+  {R : IU1795.Ordinary.Env B → A → Prop} {n P ord h t k : A → IU1795.Ordinary.S} (H : IU1795.Ordinary.Hosts V)
+  (C : IU1795.Ordinary.Coding V O K Rl) (N : IU1795.Ordinary.Clock O),
+  IU1795.Ordinary.T c R n →
+    IU1795.Ordinary.T c R P →
+      IU1795.Ordinary.T c R ord →
+        IU1795.Ordinary.T c R h →
+          IU1795.Ordinary.T c R t →
+            IU1795.Ordinary.T c R k →
+              IU1795.Ordinary.D c R fun r =>
+                IU1795.Ordinary.Canonical.TraceRead H C N (n r) (P r) (ord r) (h r) (t r) (k r)
+@IU1795.Ordinary.Canonical.rawBitD : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {c : IU1795.Ordinary.Frame V m} {A : Type (u_1 + 2)}
+  {R : IU1795.Ordinary.Env B → A → Prop} {n P ord h t k : A → IU1795.Ordinary.S} (H : IU1795.Ordinary.Hosts V)
+  (C : IU1795.Ordinary.Coding V O K Rl) (N : IU1795.Ordinary.Clock O),
+  IU1795.Ordinary.T c R n →
+    IU1795.Ordinary.T c R P →
+      IU1795.Ordinary.T c R ord →
+        IU1795.Ordinary.T c R h →
+          IU1795.Ordinary.T c R t →
+            IU1795.Ordinary.T c R k →
+              IU1795.Ordinary.D c R fun r =>
+                IU1795.Ordinary.Canonical.RawBit H C N (n r) (P r) (ord r) (h r) (t r) (k r)
+def IU1795.Ordinary.Canonical.RawOutput.{u} : {V O K Rl : IU1795.Ordinary.S} →
+  IU1795.Ordinary.Hosts V →
+    IU1795.Ordinary.Coding V O K Rl →
+      IU1795.Ordinary.Clock O →
+        IU1795.Ordinary.S →
+          IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → Prop :=
+fun {V O K Rl} H C N n P ord h arg y => ∀ k ∈ O, k ∈ y ↔ IU1795.Ordinary.Canonical.RawBit H C N n P ord h arg k
+@IU1795.Ordinary.Canonical.rawOutputD : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {c : IU1795.Ordinary.Frame V m} {A : Type (u_1 + 2)}
+  {R : IU1795.Ordinary.Env B → A → Prop} {y n P ord h t : A → IU1795.Ordinary.S} (H : IU1795.Ordinary.Hosts V)
+  (C : IU1795.Ordinary.Coding V O K Rl) (N : IU1795.Ordinary.Clock O),
+  IU1795.Ordinary.T c R n →
+    IU1795.Ordinary.T c R P →
+      IU1795.Ordinary.T c R ord →
+        IU1795.Ordinary.T c R h →
+          IU1795.Ordinary.T c R t →
+            IU1795.Ordinary.T c R y →
+              IU1795.Ordinary.D c R fun r =>
+                IU1795.Ordinary.Canonical.RawOutput H C N (n r) (P r) (ord r) (h r) (t r) (y r)
+@IU1795.Ordinary.Canonical.allSlotsIff : ∀ {V O K Rl : IU1795.Ordinary.S} {H : IU1795.Ordinary.Hosts V}
+  {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {n P ord h j s a t : IU1795.Ordinary.S}
+  {keys : List IU1795.Ordinary.S},
+  (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+    IU1795.Ordinary.Canonical.Positions V N n P ord keys →
+      (IU1795.Ordinary.Canonical.AllSlots H C P h j s a t ↔ H.compatibleAt C keys h j s a t)
+@IU1795.Ordinary.Canonical.traceReadIff : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {H : IU1795.Ordinary.Hosts V}
+  {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {n P ord h t k : IU1795.Ordinary.S}
+  {keys : List IU1795.Ordinary.S},
+  IU1795.Ordinary.Frame V m →
+    (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+      IU1795.Ordinary.Canonical.Positions V N n P ord keys →
+        (IU1795.Ordinary.Canonical.TraceRead H C N n P ord h t k ↔ H.read C keys h t k)
+@IU1795.Ordinary.Canonical.rawBitIff : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {H : IU1795.Ordinary.Hosts V}
+  {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {n P ord h t k : IU1795.Ordinary.S}
+  {keys : List IU1795.Ordinary.S} {arg : IU1795.Ordinary.S},
+  IU1795.Ordinary.Frame V m →
+    (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+      IU1795.Ordinary.Canonical.Positions V N n P ord keys →
+        P ∈ V →
+          h ∈ V →
+            t ∈ V →
+              IU1794.Extension.Internal.SetFunction P K t →
+                IU1794.Extension.Internal.SetFunction n K arg →
+                  IU1795.Ordinary.Canonical.Reindexed n P K ord t arg →
+                    k ∈ O → (IU1795.Ordinary.Canonical.RawBit H C N n P ord h arg k ↔ H.read C keys h t k)
+@IU1795.Ordinary.Canonical.rawOutputIff : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {H : IU1795.Ordinary.Hosts V}
+  {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {n P ord h t : IU1795.Ordinary.S}
+  {keys : List IU1795.Ordinary.S} {arg y : IU1795.Ordinary.S},
+  IU1795.Ordinary.Frame V m →
+    (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+      IU1795.Ordinary.Canonical.Positions V N n P ord keys →
+        P ∈ V →
+          h ∈ V →
+            t ∈ V →
+              IU1794.Extension.Internal.SetFunction P K t →
+                IU1794.Extension.Internal.SetFunction n K arg →
+                  IU1795.Ordinary.Canonical.Reindexed n P K ord t arg →
+                    (IU1795.Ordinary.Canonical.RawOutput H C N n P ord h arg y ↔ H.output C keys h t y)
+@IU1795.Ordinary.Canonical.defaultZero : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {H : IU1795.Ordinary.Hosts V}
+  {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {n P ord h t : IU1795.Ordinary.S}
+  {keys : List IU1795.Ordinary.S} {arg y : IU1795.Ordinary.S},
+  IU1795.Ordinary.Frame V m →
+    (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+      IU1795.Ordinary.Canonical.Positions V N n P ord keys →
+        P ∈ V →
+          h ∈ V →
+            t ∈ V →
+              IU1794.Extension.Internal.SetFunction P K t →
+                IU1794.Extension.Internal.SetFunction n K arg →
+                  IU1795.Ordinary.Canonical.Reindexed n P K ord t arg →
+                    y ∈ Rl →
+                      IU1795.Ordinary.Canonical.RawOutput H C N n P ord h arg y →
+                        ¬H.compatible C keys h t → ∀ (z : PSet.{u_1 + 1}), z ∉ y
+def IU1795.Ordinary.Canonical.request.{u} : IU1795.Ordinary.S →
+  IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1794.Extension.Internal.SetObj :=
+fun n P ord h arg =>
+  IU1794.Extension.Internal.pairSet (IU1794.Extension.Internal.pairSet n P)
+    (IU1794.Extension.Internal.pairSet ord (IU1794.Extension.Internal.pairSet h arg))
+def IU1795.Ordinary.Canonical.OnOrder.{u} : {V O K Rl : IU1795.Ordinary.S} →
+  IU1795.Ordinary.Hosts V →
+    IU1795.Ordinary.Coding V O K Rl →
+      IU1795.Ordinary.Clock O →
+        IU1795.Ordinary.S →
+          IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → Prop :=
+fun {V O K Rl} H C N n P ord h arg y =>
+  IU1795.Ordinary.Canonical.OrderGraph n P ord ∧
+    IU1794.Extension.Internal.SetFunction n K arg ∧ IU1795.Ordinary.Canonical.RawOutput H C N n P ord h arg y
+def IU1795.Ordinary.Canonical.Answer.{u} : {V O K Rl : IU1795.Ordinary.S} →
+  IU1795.Ordinary.Hosts V →
+    IU1795.Ordinary.Coding V O K Rl → IU1795.Ordinary.Clock O → IU1795.Ordinary.S → IU1795.Ordinary.S → Prop :=
+fun {V O K Rl} H C N z y =>
+  ∃ n ∈ V,
+    ∃ P ∈ V,
+      ∃ ord ∈ V,
+        ∃ h ∈ V,
+          ∃ arg ∈ V,
+            PSet.Equiv z (IU1795.Ordinary.Canonical.request n P ord h arg) ∧
+              IU1795.Ordinary.Canonical.OnOrder H C N n P ord h arg y
+@IU1795.Ordinary.Canonical.onOrderD : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {c : IU1795.Ordinary.Frame V m} {A : Type (u_1 + 2)}
+  {R : IU1795.Ordinary.Env B → A → Prop} {y : A → IU1795.Ordinary.S} (H : IU1795.Ordinary.Hosts V)
+  (C : IU1795.Ordinary.Coding V O K Rl) (N : IU1795.Ordinary.Clock O) {n P ord h t : A → IU1795.Ordinary.S},
+  IU1795.Ordinary.T c R n →
+    IU1795.Ordinary.T c R P →
+      IU1795.Ordinary.T c R ord →
+        IU1795.Ordinary.T c R h →
+          IU1795.Ordinary.T c R t →
+            IU1795.Ordinary.T c R y →
+              IU1795.Ordinary.D c R fun r =>
+                IU1795.Ordinary.Canonical.OnOrder H C N (n r) (P r) (ord r) (h r) (t r) (y r)
+@IU1795.Ordinary.Canonical.answerD : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} (H : IU1795.Ordinary.Hosts V)
+  (C : IU1795.Ordinary.Coding V O K Rl) (N : IU1795.Ordinary.Clock O) (c : IU1795.Ordinary.Frame V m),
+  IU1795.Ordinary.Relation c (IU1795.Ordinary.Canonical.Answer H C N)
+@IU1795.Ordinary.Canonical.answerIff : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} (H : IU1795.Ordinary.Hosts V)
+  (C : IU1795.Ordinary.Coding V O K Rl) (N : IU1795.Ordinary.Clock O),
+  IU1795.Ordinary.Frame V m →
+    ∀ {n P ord h arg y : IU1795.Ordinary.S},
+      n ∈ V →
+        P ∈ V →
+          ord ∈ V →
+            h ∈ V →
+              arg ∈ V →
+                y ∈ V →
+                  (IU1795.Ordinary.Canonical.Answer H C N (IU1795.Ordinary.Canonical.request n P ord h arg) y ↔
+                    IU1795.Ordinary.Canonical.OnOrder H C N n P ord h arg y)
+structure IU1795.Ordinary.Canonical.Answers.{u} {V O K Rl : IU1795.Ordinary.S} (H : IU1795.Ordinary.Hosts V)
+  (C : IU1795.Ordinary.Coding V O K Rl) (N : IU1795.Ordinary.Clock O) (X J W : IU1795.Ordinary.S) : Prop
+number of parameters: 10
+fields:
+  IU1795.Ordinary.Canonical.Answers.inside : W ∈ V
+  IU1795.Ordinary.Canonical.Answers.read : ∀ n ∈ O,
+      ∀ P ∈ V,
+        IU1795.Ordinary.Normalize.sub P X →
+          ∀ ord ∈ V,
+            ∀ h ∈ J,
+              ∀ arg ∈ V,
+                ∀ y ∈ Rl,
+                  IU1794.Extension.Internal.pairSet (IU1795.Ordinary.Canonical.request n P ord h arg) y ∈ W ↔
+                    IU1795.Ordinary.Canonical.OnOrder H C N n P ord h arg y
+constructor:
+  IU1795.Ordinary.Canonical.Answers.mk.{u} {V O K Rl : IU1795.Ordinary.S} {H : IU1795.Ordinary.Hosts V}
+    {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {X J W : IU1795.Ordinary.S} (inside : W ∈ V)
+    (read :
+      ∀ n ∈ O,
+        ∀ P ∈ V,
+          IU1795.Ordinary.Normalize.sub P X →
+            ∀ ord ∈ V,
+              ∀ h ∈ J,
+                ∀ arg ∈ V,
+                  ∀ y ∈ Rl,
+                    IU1794.Extension.Internal.pairSet (IU1795.Ordinary.Canonical.request n P ord h arg) y ∈ W ↔
+                      IU1795.Ordinary.Canonical.OnOrder H C N n P ord h arg y) :
+    IU1795.Ordinary.Canonical.Answers H C N X J W
+@IU1795.Ordinary.Canonical.boundedAnswers : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B]
+  {M : IU1794.Extension.Hull} {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}}
+  {V O K Θ J Rl : IU1795.Ordinary.S} {m : IU1794.Extension.Internal.Interpretation G κ θ},
+  IU1795.Ordinary.Frame V m →
+    (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+      ∀ (D₀ : IU1795.Ordinary.Canonical.DomainsOn V O Θ K) (H : IU1795.Ordinary.Hosts V)
+        (C : IU1795.Ordinary.Coding V O K Rl) (N : IU1795.Ordinary.Clock O) {X : IU1795.Ordinary.S},
+        X ∈ V → J ∈ V → ∃ W, IU1795.Ordinary.Canonical.Answers H C N X J W
+@IU1795.Ordinary.Canonical.Answers.output : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B]
+  {M : IU1794.Extension.Hull} {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K J Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {H : IU1795.Ordinary.Hosts V}
+  {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {n P ord h arg t y W X : IU1795.Ordinary.S}
+  {keys : List IU1795.Ordinary.S},
+  IU1795.Ordinary.Canonical.Answers H C N X J W →
+    IU1795.Ordinary.Frame V m →
+      (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+        J ∈ V →
+          IU1795.Ordinary.Canonical.Positions V N n P ord keys →
+            P ∈ V →
+              IU1795.Ordinary.Normalize.sub P X →
+                h ∈ J →
+                  t ∈ V →
+                    IU1794.Extension.Internal.SetFunction P K t →
+                      arg ∈ V →
+                        IU1794.Extension.Internal.SetFunction n K arg →
+                          IU1795.Ordinary.Canonical.Reindexed n P K ord t arg →
+                            y ∈ Rl →
+                              (IU1794.Extension.Internal.pairSet (IU1795.Ordinary.Canonical.request n P ord h arg) y ∈
+                                  W ↔
+                                H.output C keys h t y)
+@IU1795.Ordinary.Canonical.Answers.real : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K J Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {H : IU1795.Ordinary.Hosts V}
+  {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {n P ord h arg W X : IU1795.Ordinary.S}
+  {keys : List IU1795.Ordinary.S},
+  IU1795.Ordinary.Canonical.Answers H C N X J W →
+    IU1795.Ordinary.Frame V m →
+      (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+        J ∈ V →
+          IU1795.Ordinary.Canonical.Positions V N n P ord keys →
+            P ∈ V →
+              IU1795.Ordinary.Normalize.sub P X →
+                h ∈ J →
+                  arg ∈ V →
+                    IU1794.Extension.Internal.SetFunction n K arg →
+                      ∃ y ∈ Rl,
+                        IU1794.Extension.Internal.pairSet (IU1795.Ordinary.Canonical.request n P ord h arg) y ∈ W ∧
+                          ∀ z ∈ Rl,
+                            IU1794.Extension.Internal.pairSet (IU1795.Ordinary.Canonical.request n P ord h arg) z ∈ W →
+                              y.Equiv z
+@IU1795.Ordinary.Canonical.forwardGraph : ∀ {K n P ord old arg : IU1795.Ordinary.S},
+  IU1795.Ordinary.Canonical.OrderGraph n P ord →
+    IU1794.Extension.Internal.SetFunction n K arg →
+      IU1795.Ordinary.Canonical.Reindexed n P K ord old arg →
+        IU1795.Ordinary.Graph n K arg (IU1795.Ordinary.Weight.alongList P ord old)
+structure IU1795.Ordinary.Canonical.Arguments.{u} (V n P K ord source target f : IU1795.Ordinary.S) : Prop
+number of parameters: 8
+fields:
+  IU1795.Ordinary.Canonical.Arguments.sourceIn : source ∈ V
+  IU1795.Ordinary.Canonical.Arguments.targetIn : target ∈ V
+  IU1795.Ordinary.Canonical.Arguments.sourceSpec : IU1794.Extension.Internal.FullFunctions V P K source
+  IU1795.Ordinary.Canonical.Arguments.targetSpec : IU1794.Extension.Internal.FullFunctions V n K target
+  IU1795.Ordinary.Canonical.Arguments.inside : f ∈ V
+  IU1795.Ordinary.Canonical.Arguments.bij : IU1795.Ordinary.Canonical.OrderGraph source target f
+  IU1795.Ordinary.Canonical.Arguments.read : ∀ t ∈ source,
+      ∀ arg ∈ target, IU1794.Extension.Internal.pairSet t arg ∈ f ↔ IU1795.Ordinary.Canonical.Reindexed n P K ord t arg
+constructor:
+  IU1795.Ordinary.Canonical.Arguments.mk.{u} {V n P K ord source target f : IU1795.Ordinary.S} (sourceIn : source ∈ V)
+    (targetIn : target ∈ V) (sourceSpec : IU1794.Extension.Internal.FullFunctions V P K source)
+    (targetSpec : IU1794.Extension.Internal.FullFunctions V n K target) (inside : f ∈ V)
+    (bij : IU1795.Ordinary.Canonical.OrderGraph source target f)
+    (read :
+      ∀ t ∈ source,
+        ∀ arg ∈ target,
+          IU1794.Extension.Internal.pairSet t arg ∈ f ↔ IU1795.Ordinary.Canonical.Reindexed n P K ord t arg) :
+    IU1795.Ordinary.Canonical.Arguments V n P K ord source target f
+@IU1795.Ordinary.Canonical.arguments : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K Θ J : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {N : IU1795.Ordinary.Clock O} {n P ord : IU1795.Ordinary.S}
+  {keys : List IU1795.Ordinary.S},
+  IU1795.Ordinary.Frame V m →
+    ∀ (D₀ : IU1795.Ordinary.Canonical.DomainsOn V O Θ K),
+      IU1795.Ordinary.Canonical.Positions V N n P ord keys →
+        O ∈ V →
+          P ∈ V →
+            K ∈ V →
+              J ∈ V →
+                IU1794.Extension.Internal.FullFunctions V P K J →
+                  ∃ target f,
+                    IU1795.Ordinary.Canonical.Arguments V n P K ord J target f ∧
+                      ∀ (a : PSet.{u_1 + 1}), a ∈ target ↔ IU1794.Extension.Internal.pairSet n a ∈ D₀.args
+structure IU1795.Ordinary.Canonical.BankAgreement.{u} {V O K Rl : IU1795.Ordinary.S} (H : IU1795.Ordinary.Hosts V)
+  (C : IU1795.Ordinary.Coding V O K Rl) (N : IU1795.Ordinary.Clock O) (keys : List IU1795.Ordinary.S)
+  (n P ord J source rules W r Z f : IU1795.Ordinary.S) : Prop
+number of parameters: 18
+fields:
+  IU1795.Ordinary.Canonical.BankAgreement.positions : IU1795.Ordinary.Canonical.Positions V N n P ord keys
+  IU1795.Ordinary.Canonical.BankAgreement.args : IU1795.Ordinary.Canonical.Arguments V n P K ord source Z f
+  IU1795.Ordinary.Canonical.BankAgreement.labels : ∀ t ∈ source,
+      ∀ arg ∈ Z,
+        IU1794.Extension.Internal.pairSet t arg ∈ f →
+          ∀ (i l : IU1794.Extension.Internal.SetObj),
+            IU1794.Extension.Internal.pairSet i l ∈ ord →
+              ∀ (b : IU1794.Extension.Internal.SetObj),
+                IU1794.Extension.Internal.pairSet l b ∈ t ↔ IU1794.Extension.Internal.pairSet i b ∈ arg
+  IU1795.Ordinary.Canonical.BankAgreement.bits : ∀ h ∈ J,
+      ∀ t ∈ source,
+        ∀ arg ∈ Z,
+          IU1794.Extension.Internal.pairSet t arg ∈ f →
+            ∀ k ∈ O, IU1795.Ordinary.Canonical.RawBit H C N n P ord h arg k ↔ H.read C keys h t k
+  IU1795.Ordinary.Canonical.BankAgreement.apply : ∀ h ∈ J,
+      ∀ g ∈ rules,
+        IU1794.Extension.Internal.pairSet h g ∈ W →
+          ∀ t ∈ source,
+            ∀ arg ∈ Z,
+              IU1794.Extension.Internal.pairSet t arg ∈ f →
+                ∀ y ∈ Rl,
+                  IU1794.Extension.Internal.pairSet (IU1795.Ordinary.Canonical.request n P ord h arg) y ∈ r ↔
+                    IU1794.Extension.Internal.pairSet t y ∈ g
+  IU1795.Ordinary.Canonical.BankAgreement.zero : ∀ h ∈ J,
+      ∀ t ∈ source,
+        ∀ arg ∈ Z,
+          IU1794.Extension.Internal.pairSet t arg ∈ f →
+            ∀ y ∈ Rl,
+              IU1794.Extension.Internal.pairSet (IU1795.Ordinary.Canonical.request n P ord h arg) y ∈ r →
+                ¬H.compatible C keys h t → ∀ (z : PSet.{u + 1}), z ∉ y
+constructor:
+  IU1795.Ordinary.Canonical.BankAgreement.mk.{u} {V O K Rl : IU1795.Ordinary.S} {H : IU1795.Ordinary.Hosts V}
+    {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {keys : List IU1795.Ordinary.S}
+    {n P ord J source rules W r Z f : IU1795.Ordinary.S}
+    (positions : IU1795.Ordinary.Canonical.Positions V N n P ord keys)
+    (args : IU1795.Ordinary.Canonical.Arguments V n P K ord source Z f)
+    (labels :
+      ∀ t ∈ source,
+        ∀ arg ∈ Z,
+          IU1794.Extension.Internal.pairSet t arg ∈ f →
+            ∀ (i l : IU1794.Extension.Internal.SetObj),
+              IU1794.Extension.Internal.pairSet i l ∈ ord →
+                ∀ (b : IU1794.Extension.Internal.SetObj),
+                  IU1794.Extension.Internal.pairSet l b ∈ t ↔ IU1794.Extension.Internal.pairSet i b ∈ arg)
+    (bits :
+      ∀ h ∈ J,
+        ∀ t ∈ source,
+          ∀ arg ∈ Z,
+            IU1794.Extension.Internal.pairSet t arg ∈ f →
+              ∀ k ∈ O, IU1795.Ordinary.Canonical.RawBit H C N n P ord h arg k ↔ H.read C keys h t k)
+    (apply :
+      ∀ h ∈ J,
+        ∀ g ∈ rules,
+          IU1794.Extension.Internal.pairSet h g ∈ W →
+            ∀ t ∈ source,
+              ∀ arg ∈ Z,
+                IU1794.Extension.Internal.pairSet t arg ∈ f →
+                  ∀ y ∈ Rl,
+                    IU1794.Extension.Internal.pairSet (IU1795.Ordinary.Canonical.request n P ord h arg) y ∈ r ↔
+                      IU1794.Extension.Internal.pairSet t y ∈ g)
+    (zero :
+      ∀ h ∈ J,
+        ∀ t ∈ source,
+          ∀ arg ∈ Z,
+            IU1794.Extension.Internal.pairSet t arg ∈ f →
+              ∀ y ∈ Rl,
+                IU1794.Extension.Internal.pairSet (IU1795.Ordinary.Canonical.request n P ord h arg) y ∈ r →
+                  ¬H.compatible C keys h t → ∀ (z : PSet.{u + 1}), z ∉ y) :
+    IU1795.Ordinary.Canonical.BankAgreement H C N keys n P ord J source rules W r Z f
+@IU1795.Ordinary.Canonical.bankAgreement : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B]
+  {M : IU1794.Extension.Hull} {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V O K J Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {H : IU1795.Ordinary.Hosts V}
+  {C : IU1795.Ordinary.Coding V O K Rl} {N : IU1795.Ordinary.Clock O} {n P ord W r Z f : IU1795.Ordinary.S}
+  {keys : List IU1795.Ordinary.S} {source rules : IU1795.Ordinary.S},
+  IU1795.Ordinary.Frame V m →
+    (∀ n ∈ O, IU1795.Ordinary.Normalize.sub n O) →
+      J ∈ V →
+        P ∈ V →
+          IU1795.Ordinary.Canonical.Positions V N n P ord keys →
+            IU1795.Ordinary.Canonical.Arguments V n P K ord source Z f →
+              H.Bank C keys J source rules W →
+                IU1795.Ordinary.Canonical.Answers H C N P J r →
+                  IU1795.Ordinary.Canonical.BankAgreement H C N keys n P ord J source rules W r Z f
+@IU1795.Ordinary.Canonical.slotLabels : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {n ord Z f : IU1795.Ordinary.S} {I : Type u_1}
+  [inst_1 : Nontrivial I] [Fintype I] {X : I → Type u_1} {v : IU1794.Extension.Internal.Ordinary.View M X κ}
+  {clock : IU1795.Ordinary.Clock (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0)} {k : ℕ} {p : Fin k ≃ I}
+  {F : IU1795.Ordinary.S},
+  IU1795.Ordinary.Frame V m →
+    IU1794.Extension.Internal.Ordinary.segment M κ ∈ V →
+      IU1795.Ordinary.DomainsIn V θ v →
+        IU1795.Ordinary.Canonical.Positions V clock n (IU1794.Extension.Internal.Ordinary.axisSet M I) ord
+            (IU1795.Ordinary.orderKeys M p) →
+          IU1795.Ordinary.Canonical.Arguments V n (IU1794.Extension.Internal.Ordinary.axisSet M I)
+              (IU1794.Extension.Internal.Ordinary.segment M κ) ord v.args Z f →
+            F ∈ V →
+              IU1794.Extension.Internal.SetFunction (IU1794.Extension.Internal.Ordinary.axisSet M (IU1794.TaggedFace X))
+                  (IU1794.Extension.Internal.Ordinary.segment M κ) F →
+                ∀ (x : IU1794.Tuple (IU1794.Extension.Axes X M)),
+                  ∃ t ∈ v.args,
+                    ∃ arg ∈ Z,
+                      IU1794.Extension.Internal.pairSet t arg ∈ f ∧
+                        IU1795.Ordinary.Hosts.linked X M κ F t (IU1794.Extension.forget X x) ∧
+                          ∀ (i : Fin k) (b : IU1794.Extension.Internal.SetObj),
+                            IU1794.Extension.Internal.pairSet (IU1795.Ordinary.slot X M x (p i)) b ∈ F ↔
+                              IU1794.Extension.Internal.pairSet (clock.tick ↑i) b ∈ arg
+structure IU1795.Ordinary.Canonical.Match.{u} {M : IU1794.Extension.Hull} {κ θ : Cardinal.{u}}
+  {V Rl : IU1795.Ordinary.S} {I : Type u} {X : I → Type u} {k : ℕ}
+  (D₀ :
+    IU1795.Ordinary.Canonical.DomainsOn V (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0)
+      (IU1794.Extension.Internal.Ordinary.segment M θ) (IU1794.Extension.Internal.Ordinary.segment M κ))
+  (H : IU1795.Ordinary.Hosts V) (code : IU1795.Ordinary.ResultCode M V κ Rl)
+  (clock : IU1795.Ordinary.Clock (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0))
+  (v : IU1794.Extension.Internal.Ordinary.View M X κ) (p : Fin k ≃ I) (n ord J W r : IU1795.Ordinary.S) : Prop
+number of parameters: 19
+fields:
+  IU1795.Ordinary.Canonical.Match.trace : ∀ (h j s a t b u : IU1795.Ordinary.S),
+      IU1795.Ordinary.Canonical.RawWordTrace H code clock n (IU1794.Extension.Internal.Ordinary.axisSet M I) ord h j s a
+          t b u ↔
+        u ∈ H.pool ∧ H.word code h j s a t b (IU1795.Ordinary.orderKeys M p) u
+  IU1795.Ordinary.Canonical.Match.transport : ∃ Z f,
+      IU1795.Ordinary.Canonical.BankAgreement H code clock (IU1795.Ordinary.orderKeys M p) n
+          (IU1794.Extension.Internal.Ordinary.axisSet M I) ord J v.args v.rules W r Z f ∧
+        (∀ (arg : PSet.{u + 1}), arg ∈ Z ↔ IU1794.Extension.Internal.pairSet n arg ∈ D₀.args) ∧
+          ∀ F ∈ V,
+            IU1794.Extension.Internal.SetFunction (IU1794.Extension.Internal.Ordinary.axisSet M (IU1794.TaggedFace X))
+                (IU1794.Extension.Internal.Ordinary.segment M κ) F →
+              ∀ (x : IU1794.Tuple (IU1794.Extension.Axes X M)),
+                ∃ t ∈ v.args,
+                  ∃ arg ∈ Z,
+                    IU1794.Extension.Internal.pairSet t arg ∈ f ∧
+                      IU1795.Ordinary.Hosts.linked X M κ F t (IU1794.Extension.forget X x) ∧
+                        ∀ (i : Fin k) (b : IU1794.Extension.Internal.SetObj),
+                          IU1794.Extension.Internal.pairSet (IU1795.Ordinary.slot X M x (p i)) b ∈ F ↔
+                            IU1794.Extension.Internal.pairSet (clock.tick ↑i) b ∈ arg
+constructor:
+  IU1795.Ordinary.Canonical.Match.mk.{u} {M : IU1794.Extension.Hull} {κ θ : Cardinal.{u}} {V Rl : IU1795.Ordinary.S}
+    {I : Type u} {X : I → Type u} {k : ℕ}
+    {D₀ :
+      IU1795.Ordinary.Canonical.DomainsOn V (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0)
+        (IU1794.Extension.Internal.Ordinary.segment M θ) (IU1794.Extension.Internal.Ordinary.segment M κ)}
+    {H : IU1795.Ordinary.Hosts V} {code : IU1795.Ordinary.ResultCode M V κ Rl}
+    {clock : IU1795.Ordinary.Clock (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0)}
+    {v : IU1794.Extension.Internal.Ordinary.View M X κ} {p : Fin k ≃ I} {n ord J W r : IU1795.Ordinary.S}
+    (trace :
+      ∀ (h j s a t b u : IU1795.Ordinary.S),
+        IU1795.Ordinary.Canonical.RawWordTrace H code clock n (IU1794.Extension.Internal.Ordinary.axisSet M I) ord h j s
+            a t b u ↔
+          u ∈ H.pool ∧ H.word code h j s a t b (IU1795.Ordinary.orderKeys M p) u)
+    (transport :
+      ∃ Z f,
+        IU1795.Ordinary.Canonical.BankAgreement H code clock (IU1795.Ordinary.orderKeys M p) n
+            (IU1794.Extension.Internal.Ordinary.axisSet M I) ord J v.args v.rules W r Z f ∧
+          (∀ (arg : PSet.{u + 1}), arg ∈ Z ↔ IU1794.Extension.Internal.pairSet n arg ∈ D₀.args) ∧
+            ∀ F ∈ V,
+              IU1794.Extension.Internal.SetFunction (IU1794.Extension.Internal.Ordinary.axisSet M (IU1794.TaggedFace X))
+                  (IU1794.Extension.Internal.Ordinary.segment M κ) F →
+                ∀ (x : IU1794.Tuple (IU1794.Extension.Axes X M)),
+                  ∃ t ∈ v.args,
+                    ∃ arg ∈ Z,
+                      IU1794.Extension.Internal.pairSet t arg ∈ f ∧
+                        IU1795.Ordinary.Hosts.linked X M κ F t (IU1794.Extension.forget X x) ∧
+                          ∀ (i : Fin k) (b : IU1794.Extension.Internal.SetObj),
+                            IU1794.Extension.Internal.pairSet (IU1795.Ordinary.slot X M x (p i)) b ∈ F ↔
+                              IU1794.Extension.Internal.pairSet (clock.tick ↑i) b ∈ arg) :
+    IU1795.Ordinary.Canonical.Match D₀ H code clock v p n ord J W r
+@IU1795.Ordinary.Canonical.matchChart : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {M : IU1794.Extension.Hull}
+  {G : IU1794.Extension.Generic M B} {κ θ : Cardinal.{u_1}} {V J Rl : IU1795.Ordinary.S}
+  {m : IU1794.Extension.Internal.Interpretation G κ θ} {H : IU1795.Ordinary.Hosts V} {I : Type u_1}
+  [inst_1 : Nontrivial I] [Fintype I] {X : I → Type u_1} {v : IU1794.Extension.Internal.Ordinary.View M X κ}
+  {clock : IU1795.Ordinary.Clock (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0)}
+  {code : IU1795.Ordinary.ResultCode M V κ Rl} {k : ℕ} {p : Fin k ≃ I} {n ord W r table : IU1795.Ordinary.S}
+  {D₀ :
+    IU1795.Ordinary.Canonical.DomainsOn V (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0)
+      (IU1794.Extension.Internal.Ordinary.segment M θ) (IU1794.Extension.Internal.Ordinary.segment M κ)},
+  IU1795.Ordinary.Frame V m →
+    (∀ n ∈ IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0,
+        IU1795.Ordinary.Normalize.sub n (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0)) →
+      J ∈ V →
+        IU1795.Ordinary.DomainsIn V θ v →
+          IU1795.Ordinary.Canonical.Positions V clock n (IU1794.Extension.Internal.Ordinary.axisSet M I) ord
+              (IU1795.Ordinary.orderKeys M p) →
+            H.Miss code (IU1795.Ordinary.orderKeys M p) v J W table →
+              IU1795.Ordinary.Canonical.Answers H code clock (IU1794.Extension.Internal.Ordinary.axisSet M I) J r →
+                IU1795.Ordinary.Canonical.Match D₀ H code clock v p n ord J W r
+def IU1795.Ordinary.Canonical.AtAxes.{u} : {M : IU1794.Extension.Hull} →
+  {κ θ : Cardinal.{u}} →
+    {V Rl : IU1795.Ordinary.S} →
+      {I : Type u} →
+        [Nontrivial I] →
+          {X : I → Type u} →
+            IU1795.Ordinary.Canonical.DomainsOn V (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0)
+                (IU1794.Extension.Internal.Ordinary.segment M θ) (IU1794.Extension.Internal.Ordinary.segment M κ) →
+              IU1795.Ordinary.Hosts V →
+                IU1795.Ordinary.ResultCode M V κ Rl →
+                  IU1795.Ordinary.Clock (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0) →
+                    IU1794.Extension.Internal.Ordinary.View M X κ →
+                      ℕ →
+                        IU1795.Ordinary.S →
+                          IU1795.Ordinary.S →
+                            IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → IU1795.Ordinary.S → Prop :=
+fun {M} {κ θ} {V Rl} {I} [Nontrivial I] {X} D₀ H code clock v k T J mapping L Y f =>
+  ∃ r,
+    IU1795.Ordinary.Canonical.Answers H code clock (IU1794.Extension.Internal.Ordinary.axisSet M I) J r ∧
+      (∀ (n : IU1795.Ordinary.S),
+          PSet.Equiv n (clock.tick k) →
+            ∀ ord ∈ V,
+              IU1795.Ordinary.Canonical.OrderGraph n (IU1794.Extension.Internal.Ordinary.axisSet M I) ord →
+                ∃ p,
+                  IU1795.Ordinary.Canonical.Positions V clock n (IU1794.Extension.Internal.Ordinary.axisSet M I) ord
+                    (IU1795.Ordinary.orderKeys M p)) ∧
+        ∀ (p : Fin k ≃ I),
+          ∃ W table,
+            H.Miss code (IU1795.Ordinary.orderKeys M p) v J W table ∧
+              IU1795.Ordinary.Normalize.excludes code H J L Y f table X p ∧
+                IU1795.Ordinary.Images.Comparison code H clock T J mapping L Y f table X p ∧
+                  ∀ (n : IU1795.Ordinary.S),
+                    PSet.Equiv n (clock.tick k) →
+                      (∃ ord,
+                          IU1795.Ordinary.Canonical.Positions V clock n (IU1794.Extension.Internal.Ordinary.axisSet M I)
+                            ord (IU1795.Ordinary.orderKeys M p)) ∧
+                        ∀ (ord : IU1795.Ordinary.S),
+                          IU1795.Ordinary.Canonical.Positions V clock n (IU1794.Extension.Internal.Ordinary.axisSet M I)
+                              ord (IU1795.Ordinary.orderKeys M p) →
+                            IU1795.Ordinary.Canonical.Match D₀ H code clock v p n ord J W r
+def IU1795.Ordinary.Canonical.AtArity.{u} : IU1794.Extension.Hull →
+  IU1795.Ordinary.S → Cardinal.{u} → Cardinal.{u} → ℕ → Prop :=
+fun M V κ θ k =>
+  Nonempty (IU1795.Ordinary.Clock (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0)) ∧
+    ∃ D₀,
+      ∃ Rl ∈ V,
+        IU1794.Extension.Internal.FullSubsets V (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0) Rl ∧
+          IU1794.Extension.Internal.SetBijection V (IU1794.Extension.Internal.Ordinary.segment M κ) Rl ∧
+            ∃ code,
+              ∀ (clock : IU1795.Ordinary.Clock (IU1794.Extension.Internal.Ordinary.segment M Cardinal.aleph0))
+                (T : IU1795.Ordinary.S),
+                IU1795.Ordinary.Weight.Family V clock (IU1794.Extension.Internal.Ordinary.segment M κ) T →
+                  IU1795.Ordinary.Weight.shorter V T (IU1794.Extension.Internal.Ordinary.segment M (2 ^ κ)) →
+                    ∃ J ∈ IU1794.Extension.Internal.Ordinary.segment M (2 ^ κ),
+                      ∃ mapping L Y,
+                        IU1795.Ordinary.Weight.Prepared V clock (IU1794.Extension.Internal.Ordinary.segment M κ) T J
+                            mapping L Y ∧
+                          ∃ H,
+                            IU1795.Ordinary.Normalize.Normalized code J L Y H ∧
+                              ∃ f,
+                                H.testGraph code J f ∧
+                                  IU1795.Ordinary.Normalize.cofinalTests code H J L Y f ∧
+                                    ∃ I x,
+                                      ∃ (x_1 : Nontrivial I),
+                                        ∃ X v,
+                                          Fintype.card I = k ∧
+                                            IU1794.Ground X κ θ ∧
+                                              (∀ (i : I),
+                                                  IU1794.Extension.Internal.Ordinary.axisSet M (X i) ∈
+                                                    IU1794.Extension.Internal.Ordinary.base M) ∧
+                                                v.reals = Rl ∧
+                                                  IU1795.Ordinary.DomainsIn V θ v ∧
+                                                    IU1795.Ordinary.Canonical.AtAxes D₀ H code clock v k T J mapping L Y
+                                                      f
+@IU1795.Ordinary.Canonical.fromImages : ∀ {M : IU1794.Extension.Hull} {κ θ : Cardinal.{u_1}} {V : IU1795.Ordinary.S}
+  {k : ℕ},
+  IU1795.Ordinary.Weight.WeightResult M V κ θ →
+    IU1795.Ordinary.Images.AtArity M V κ θ k → IU1795.Ordinary.Canonical.AtArity M V κ θ k
+def IU1795.Ordinary.Canonical.TraceBySets.{u} : {B : Type u} →
+  [inst : CompleteBooleanAlgebra B] →
+    {Poset : Type u} →
+      [inst_1 : Preorder Poset] →
+        IU1794.Extension.Presentation Poset B → Cardinal.{u} → Cardinal.{u} → Bool → ℕ → Prop :=
+fun {B} [CompleteBooleanAlgebra B] {Poset} [Preorder Poset] e κ θ flag k =>
+  ∀ᶠ (M : IU1794.Extension.Hull) in IU1794.Extension.club,
+    (Set.Countable M → ∃ g, IU1794.Extension.Internal.Ordinary.GenericSet M Poset g) ∧
+      ∀ (g : IU1794.Extension.Internal.SetObj),
+        IU1794.Extension.Internal.Ordinary.GenericSet M Poset g →
+          IU1794.Extension.Internal.Ordinary.Bridge e κ θ M g ∧
+            (flag = true →
+                IU1794.Extension.Internal.Ordinary.HasContinuum M (IU1794.Extension.Internal.Ordinary.U M Poset g) κ ∧
+                  IU1794.Extension.Internal.SetInitial (IU1794.Extension.Internal.Ordinary.U M Poset g)
+                    (IU1794.Extension.Internal.Ordinary.segment M θ)) ∧
+              (flag = true ∨
+                  IU1794.Extension.Internal.Ordinary.HasContinuum M (IU1794.Extension.Internal.Ordinary.U M Poset g) κ →
+                IU1795.Ordinary.Weight.WeightResult M (IU1794.Extension.Internal.Ordinary.U M Poset g) κ θ ∧
+                  IU1795.Ordinary.Canonical.AtArity M (IU1794.Extension.Internal.Ordinary.U M Poset g) κ θ k)
+@IU1795.Ordinary.Canonical.traceBySets : ∀ {B : Type u_1} [inst : CompleteBooleanAlgebra B] {κ θ : Cardinal.{u_1}}
+  {Poset : Type u_1} [inst_1 : Preorder Poset] {e : IU1794.Extension.Presentation Poset B} {flag : Bool} {k : ℕ},
+  IU1795.Ordinary.Images.ImagesBySets e κ θ flag k → IU1795.Ordinary.Canonical.TraceBySets e κ θ flag k
+IU1795.Ordinary.Canonical.canonical_fold_17_9_5 : ∀ (k : ℕ),
+  2 ≤ k →
+    ((∀ (a : Cardinal.{u_1}), Cardinal.aleph0 ≤ a → 2 ^ a = Order.succ a) →
+        have b := Cardinal.aleph (Ordinal.omega 1);
+        IU1794.Extension.Internal.Ordinary.CohenCase b (Cardinal.aleph Ordinal.omega0) ∧
+          IU1795.Ordinary.Canonical.TraceBySets (IU1794.Extension.regular (IU1794.Extension.Add b)) b
+            (Cardinal.aleph Ordinal.omega0) true k) ∧
+      ∀ (κ : Cardinal.{u_1}),
+        κ.IsSingular →
+          κ.IsStrongLimit →
+            Cardinal.aleph0 < κ.ord.cof →
+              have t := IU1794.theta κ.ord.cof;
+              (∀ (B : Type u_1) [inst : CompleteBooleanAlgebra B],
+                  Cardinal.mk (IU1632.Index B (IU1631.Color κ)) = κ →
+                    IU1794.Extension.Internal.Ordinary.BooleanCase B κ t ∧
+                      IU1795.Ordinary.Canonical.TraceBySets (IU1794.Extension.positive B) κ t false k) ∧
+                IU1794.Extension.Internal.Ordinary.CohenCase κ t ∧
+                  IU1795.Ordinary.Canonical.TraceBySets (IU1794.Extension.regular (IU1794.Extension.Add κ)) κ t true k
+'IU1795.Ordinary.Canonical.Deleted' does not depend on any axioms
+'IU1795.Ordinary.Canonical.FaceAt' does not depend on any axioms
+'IU1795.Ordinary.Canonical.deletedD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.faceD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.deleteOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.deletedIff' does not depend on any axioms
+'IU1795.Ordinary.Canonical.facePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Bounds' does not depend on any axioms
+'IU1795.Ordinary.Canonical.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Bounds.contains' does not depend on any axioms
+'IU1795.Ordinary.Canonical.DomainsOn' does not depend on any axioms
+'IU1795.Ordinary.Canonical.functionRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.canonicalDomains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.sectionIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.tickEq' does not depend on any axioms
+'IU1795.Ordinary.Canonical.ticks' depends on axioms: [propext]
+'IU1795.Ordinary.Canonical.successor' does not depend on any axioms
+'IU1795.Ordinary.Canonical.existsFinD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.clockGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.OrderGraph' does not depend on any axioms
+'IU1795.Ordinary.Canonical.orderD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Positions' does not depend on any axioms
+'IU1795.Ordinary.Canonical.Positions.enum' does not depend on any axioms
+'IU1795.Ordinary.Canonical.Positions.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.makePositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.originalOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Reindexed' does not depend on any axioms
+'IU1795.Ordinary.Canonical.reindexedD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.toCanonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.back' does not depend on any axioms
+'IU1795.Ordinary.Canonical.backGraph' does not depend on any axioms
+'IU1795.Ordinary.Canonical.fromCanonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.application' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.ProductAt' does not depend on any axioms
+'IU1795.Ordinary.Canonical.productAtD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.TraceStep' does not depend on any axioms
+'IU1795.Ordinary.Canonical.stepD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.TraceBody' does not depend on any axioms
+'IU1795.Ordinary.Canonical.RawWordTrace' does not depend on any axioms
+'IU1795.Ordinary.Canonical.traceBodyD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.rawWordTraceD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Suffixes' does not depend on any axioms
+'IU1795.Ordinary.Canonical.suffixesOfWord' does not depend on any axioms
+'IU1795.Ordinary.Canonical.wordOfSuffixes' does not depend on any axioms
+'IU1795.Ordinary.Canonical.traceOfWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.slotCongr' depends on axioms: [propext]
+'IU1795.Ordinary.Canonical.readSuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.wordOfTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.traceIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.traceZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.readOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Positions.atKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.labelAtKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.zeroOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.AllSlots' does not depend on any axioms
+'IU1795.Ordinary.Canonical.TraceRead' does not depend on any axioms
+'IU1795.Ordinary.Canonical.RawBit' does not depend on any axioms
+'IU1795.Ordinary.Canonical.allSlotsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.traceReadD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.rawBitD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.RawOutput' does not depend on any axioms
+'IU1795.Ordinary.Canonical.rawOutputD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.allSlotsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.traceReadIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.rawBitIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.rawOutputIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.defaultZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.request' does not depend on any axioms
+'IU1795.Ordinary.Canonical.OnOrder' does not depend on any axioms
+'IU1795.Ordinary.Canonical.Answer' does not depend on any axioms
+'IU1795.Ordinary.Canonical.onOrderD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.answerD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.answerIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Answers' does not depend on any axioms
+'IU1795.Ordinary.Canonical.boundedAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Answers.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Answers.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.forwardGraph' does not depend on any axioms
+'IU1795.Ordinary.Canonical.Arguments' does not depend on any axioms
+'IU1795.Ordinary.Canonical.arguments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.BankAgreement' does not depend on any axioms
+'IU1795.Ordinary.Canonical.bankAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.slotLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.Match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.matchChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.AtAxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.AtArity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.fromImages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.TraceBySets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.traceBySets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU1795.Ordinary.Canonical.canonical_fold_17_9_5' depends on axioms: [propext, Classical.choice, Quot.sound]
++ echo 'exit 0'
+exit 0

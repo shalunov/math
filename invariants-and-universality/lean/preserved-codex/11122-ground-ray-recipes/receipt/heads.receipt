@@ -1,0 +1,156 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/heads.stdin
+LEAN_PATH original-workspace/rayrecipes/obj:original-workspace/depthtwo/obj:original-workspace/opentrace/obj:original-workspace/retainedbits/obj:original-workspace/indices/obj:original-workspace/groundjoin/obj:original-workspace/symbols/obj:original-workspace/thinning/obj:original-workspace/residual/obj:original-workspace/atomroster/obj:original-workspace/atomtier/obj:original-workspace/intervalprice/obj:original-workspace/coverlower/obj:original-workspace/openprice/obj:original-workspace/rational/obj:original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/heads.stdin 40c61d9fc4869b93ce9b917d977acd66faf83e7be60b83886e5d09bab0ce326a
+input obj/IU11122GroundRayRecipes.olean b5ef565a316b464eb2355ab1c9c9c858052ea2235f2f8cffae2272ceade7b265
+def IU11122.CatalogEntry : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V f u a =>
+  ∃ i j l r,
+    u = V.ordered i j ∧
+      V.atPair f i l ∧
+        V.atPair f j r ∧
+          (IU11122.LessQ V l r ∧ a = IU11122.openPair V l r ∨ ¬IU11122.LessQ V l r ∧ a = IU11122.openPad V)
+IU11122.dCatalogEntry : ∀ (V : IU16410.ZFCModel) (f u a : ℕ), V.D fun z => IU11122.CatalogEntry V (z f) (z u) (z a)
+@IU11122.open_catalog_enumeration : ∀ {V : IU16410.ZFCModel} {Q K : V.obj},
+  (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) → IU11122.OpenCatalog V K → IU11122.Enumerated V K
+def IU11122.LocalRayBasis : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V X Q g =>
+  ∀ (q : V.obj),
+    V.mem q Q →
+      ∀ (x : V.obj),
+        V.mem x X →
+          V.mem q (V.app g x) →
+            ∃ l r,
+              V.mem l Q ∧
+                V.mem r Q ∧
+                  IU11122.LessQ V l r ∧
+                    IU11122.OpenTest V l r x ∧ ∀ (y : V.obj), V.mem y X → IU11122.OpenTest V l r y → V.mem q (V.app g y)
+def IU11122.RaySafe : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V X g q i =>
+  ∃ l r,
+    i = IU11122.openPair V l r ∧
+      IU11122.LessQ V l r ∧ ∀ (y : V.obj), V.mem y X → IU11122.OpenTest V l r y → ∃ u, V.atPair g y u ∧ V.mem q u
+IU11122.dRaySafe : ∀ (V : IU16410.ZFCModel) (X g q i : ℕ), V.D fun z => IU11122.RaySafe V (z X) (z g) (z q) (z i)
+@IU11122.safe_pair_iff : ∀ {V : IU16410.ZFCModel} {X S g q l r : V.obj},
+  V.Map g X S →
+    (IU11122.RaySafe V X g q (IU11122.openPair V l r) ↔
+      IU11122.LessQ V l r ∧ ∀ (y : V.obj), V.mem y X → IU11122.OpenTest V l r y → V.mem q (V.app g y))
+IU11122.pad_ne_open_pair : ∀ (V : IU16410.ZFCModel) (l r : V.obj), IU11122.openPad V ≠ IU11122.openPair V l r
+def IU11122.RayChoice : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V X g q i a => IU11122.RaySafe V X g q i ∧ a = i ∨ ¬IU11122.RaySafe V X g q i ∧ a = IU11122.openPad V
+IU11122.dRayChoice : ∀ (V : IU16410.ZFCModel) (X g q i a : ℕ),
+  V.D fun z => IU11122.RayChoice V (z X) (z g) (z q) (z i) (z a)
+@IU11122.ray_choice_pair : ∀ {V : IU16410.ZFCModel} {X S g q i l r a : V.obj},
+  IU11122.RayChoice V X g q i a →
+    V.Map g X S →
+      (a = IU11122.openPair V l r ↔
+        i = IU11122.openPair V l r ∧
+          IU11122.LessQ V l r ∧ ∀ (y : V.obj), V.mem y X → IU11122.OpenTest V l r y → V.mem q (V.app g y))
+@IU11122.ray_choice_unique : ∀ {V : IU16410.ZFCModel} {X g q i a d : V.obj},
+  IU11122.RayChoice V X g q i a → IU11122.RayChoice V X g q i d → a = d
+@IU11122.ray_choice_pad : ∀ {V : IU16410.ZFCModel} {X g q a : V.obj},
+  IU11122.RayChoice V X g q (IU11122.openPad V) a → a = IU11122.openPad V
+def IU11122.RecipeAt : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V X g e q p =>
+  ∀ (n : V.obj), V.mem n V.omega → ∃ i a, V.atPair e n i ∧ V.atPair p n a ∧ IU11122.RayChoice V X g q i a
+IU11122.dRecipeAt : ∀ (V : IU16410.ZFCModel) (X g e q p : ℕ),
+  V.D fun z => IU11122.RecipeAt V (z X) (z g) (z e) (z q) (z p)
+@IU11122.single_ray_recipe : ∀ {V : IU16410.ZFCModel} {K e : V.obj},
+  IU11122.OpenCatalog V K → V.Map e V.omega K → ∀ (X g q : V.obj), ∃ p, V.Map p V.omega K ∧ IU11122.RecipeAt V X g e q p
+@IU11122.ray_recipe_roster : ∀ {V : IU16410.ZFCModel} {K R e : V.obj},
+  IU11122.OpenCatalog V K →
+    V.Map e V.omega K →
+      IU11122.RecipeSpace V K R →
+        ∀ (X g Q : V.obj), ∃ A, V.Map A Q R ∧ ∀ (q : V.obj), V.mem q Q → IU11122.RecipeAt V X g e q (V.app A q)
+@IU11122.recipe_at_choice : ∀ {V : IU16410.ZFCModel} {X g K e n q p : V.obj},
+  V.Map e V.omega K →
+    V.Map p V.omega K →
+      IU11122.RecipeAt V X g e q p → V.mem n V.omega → IU11122.RayChoice V X g q (V.app e n) (V.app p n)
+@IU11122.ray_recipe_exact : ∀ {V : IU16410.ZFCModel} {X b S g Q K H L U e q p : V.obj},
+  V.Map g X S →
+    IU11122.LocalRayBasis V X Q g →
+      V.mem q Q →
+        IU11122.OpenCatalog V K →
+          V.Map e V.omega K →
+            V.Onto e V.omega K →
+              IU11122.RecipeAt V X g e q p →
+                IU11122.OpenRecipeRun V X b K H p L U → ∀ (x : V.obj), V.mem x U ↔ V.mem x X ∧ V.mem q (V.app g x)
+structure IU11122.GroundRayRecipes (V : IU16410.ZFCModel) (X b S c Q g K H e R A t B : V.obj) : Prop
+number of parameters: 14
+fields:
+  IU11122.GroundRayRecipes.book : IU11122.OpenBook V X b K H
+  IU11122.GroundRayRecipes.enumeration : V.Map e V.omega K
+  IU11122.GroundRayRecipes.onto : V.Onto e V.omega K
+  IU11122.GroundRayRecipes.evaluator : IU11122.RecipeEvaluator V X b K H R t
+  IU11122.GroundRayRecipes.family : V.Map A Q R
+  IU11122.GroundRayRecipes.guarded : ∀ (q : V.obj), V.mem q Q → IU11122.RecipeAt V X g e q (V.app A q)
+  IU11122.GroundRayRecipes.choice : ∀ (q : V.obj),
+      V.mem q Q → ∀ (n : V.obj), V.mem n V.omega → IU11122.RayChoice V X g q (V.app e n) (V.app (V.app A q) n)
+  IU11122.GroundRayRecipes.intervals : ∀ (q : V.obj),
+      V.mem q Q →
+        ∀ (n : V.obj),
+          V.mem n V.omega →
+            ∀ (l r : V.obj),
+              V.app (V.app A q) n = IU11122.openPair V l r ↔
+                V.app e n = IU11122.openPair V l r ∧
+                  IU11122.LessQ V l r ∧ ∀ (y : V.obj), V.mem y X → IU11122.OpenTest V l r y → V.mem q (V.app g y)
+  IU11122.GroundRayRecipes.repeated : ∀ (q : V.obj),
+      V.mem q Q →
+        ∀ (n m : V.obj),
+          V.mem n V.omega → V.mem m V.omega → V.app e n = V.app e m → V.app (V.app A q) n = V.app (V.app A q) m
+  IU11122.GroundRayRecipes.padding : ∀ (q : V.obj),
+      V.mem q Q →
+        ∀ (n : V.obj), V.mem n V.omega → V.app e n = IU11122.openPad V → V.app (V.app A q) n = IU11122.openPad V
+  IU11122.GroundRayRecipes.events : V.Map B Q b
+  IU11122.GroundRayRecipes.evaluated : ∀ (q : V.obj), V.mem q Q → V.app B q = V.app t (V.app A q)
+  IU11122.GroundRayRecipes.run : ∀ (q : V.obj),
+      V.mem q Q → ∃ L, IU11122.OpenRecipeRun V X b K H (V.app A q) L (V.app B q)
+  IU11122.GroundRayRecipes.exactRay : ∀ (q : V.obj),
+      V.mem q Q → ∀ (x : V.obj), V.mem x (V.app B q) ↔ V.mem x X ∧ V.mem q (V.app g x)
+  IU11122.GroundRayRecipes.signedRay : ∀ (q : V.obj),
+      IU11122.SignedQ V q → ∀ (x : V.obj), V.mem x (V.app B q) ↔ IU11122.SignedCut V x ∧ V.mem q (V.app g x)
+  IU11122.GroundRayRecipes.emptyRay : ∀ (q : V.obj),
+      V.mem q Q → (∀ (x : V.obj), V.mem x X → ¬V.mem q (V.app g x)) → V.app B q = V.empty
+  IU11122.GroundRayRecipes.measurable : IU11121.Meas V.toSets X b S c g
+constructor:
+  IU11122.GroundRayRecipes.mk {V : IU16410.ZFCModel} {X b S c Q g K H e R A t B : V.obj}
+    (book : IU11122.OpenBook V X b K H) (enumeration : V.Map e V.omega K) (onto : V.Onto e V.omega K)
+    (evaluator : IU11122.RecipeEvaluator V X b K H R t) (family : V.Map A Q R)
+    (guarded : ∀ (q : V.obj), V.mem q Q → IU11122.RecipeAt V X g e q (V.app A q))
+    (choice :
+      ∀ (q : V.obj),
+        V.mem q Q → ∀ (n : V.obj), V.mem n V.omega → IU11122.RayChoice V X g q (V.app e n) (V.app (V.app A q) n))
+    (intervals :
+      ∀ (q : V.obj),
+        V.mem q Q →
+          ∀ (n : V.obj),
+            V.mem n V.omega →
+              ∀ (l r : V.obj),
+                V.app (V.app A q) n = IU11122.openPair V l r ↔
+                  V.app e n = IU11122.openPair V l r ∧
+                    IU11122.LessQ V l r ∧ ∀ (y : V.obj), V.mem y X → IU11122.OpenTest V l r y → V.mem q (V.app g y))
+    (repeated :
+      ∀ (q : V.obj),
+        V.mem q Q →
+          ∀ (n m : V.obj),
+            V.mem n V.omega → V.mem m V.omega → V.app e n = V.app e m → V.app (V.app A q) n = V.app (V.app A q) m)
+    (padding :
+      ∀ (q : V.obj),
+        V.mem q Q →
+          ∀ (n : V.obj), V.mem n V.omega → V.app e n = IU11122.openPad V → V.app (V.app A q) n = IU11122.openPad V)
+    (events : V.Map B Q b) (evaluated : ∀ (q : V.obj), V.mem q Q → V.app B q = V.app t (V.app A q))
+    (run : ∀ (q : V.obj), V.mem q Q → ∃ L, IU11122.OpenRecipeRun V X b K H (V.app A q) L (V.app B q))
+    (exactRay : ∀ (q : V.obj), V.mem q Q → ∀ (x : V.obj), V.mem x (V.app B q) ↔ V.mem x X ∧ V.mem q (V.app g x))
+    (signedRay :
+      ∀ (q : V.obj),
+        IU11122.SignedQ V q → ∀ (x : V.obj), V.mem x (V.app B q) ↔ IU11122.SignedCut V x ∧ V.mem q (V.app g x))
+    (emptyRay : ∀ (q : V.obj), V.mem q Q → (∀ (x : V.obj), V.mem x X → ¬V.mem q (V.app g x)) → V.app B q = V.empty)
+    (measurable : IU11121.Meas V.toSets X b S c g) : IU11122.GroundRayRecipes V X b S c Q g K H e R A t B
+@IU11122.ground_ray_recipes : ∀ {V : IU16410.ZFCModel} {X b S c g Q : V.obj},
+  (∀ (x : V.obj), V.mem x X ↔ IU11122.SignedCut V x) →
+    IU11122.Rays V X b →
+      (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) →
+        IU11122.Rays V S c →
+          (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) →
+            V.Map g X S →
+              IU11122.LocalRayBasis V X Q g → ∃ K H e R A t B, IU11122.GroundRayRecipes V X b S c Q g K H e R A t B
+exit 0

@@ -1,0 +1,5 @@
+import IU4101DistinctOldMatches
+#check IU4101DistinctOldMatches.old_match_cover
+#print axioms IU4101DistinctOldMatches.old_match_cover
+#check IU4101DistinctOldMatches.distinct_pairs_neq
+#print axioms IU4101DistinctOldMatches.distinct_pairs_neq
