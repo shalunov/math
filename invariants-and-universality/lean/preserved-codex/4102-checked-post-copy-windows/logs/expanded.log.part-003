@@ -1,0 +1,612 @@
+  IU4102.Native.ExchangeAction.beyond : ∀ (j r t d : V),
+      ¬j ∈ i → j ≠ i → IU4102.rel U j r t → IU4102.Native.FreeSlot a L W j r d → IU4102.Native.FreeSlot a L W j t d
+constructor:
+  IU4102.Native.ExchangeAction.mk.{u} {V : Type u} [Membership V V] {w a L W i m n U : V}
+    (act : IU4102.Native.TreeAction w a L W U) (before : ∀ (j r t : V), j ∈ i → IU4102.rel U j r t → r = t)
+    (swap : ∀ (r t : V), IU4102.rel U i r t → IU4102.Native.Exchange m n r t)
+    (beyond :
+      ∀ (j r t d : V),
+        ¬j ∈ i → j ≠ i → IU4102.rel U j r t → IU4102.Native.FreeSlot a L W j r d → IU4102.Native.FreeSlot a L W j t d) :
+    IU4102.Native.ExchangeAction w a L W i m n U
+def IU4102.Native.MovesMarked.{u} : {V : Type u} → [Membership V V] → V → V → V → Prop :=
+fun {V} [Membership V V] S U j => ∃ m n, IU4102.row S j m ∧ IU4102.rel U j m n ∧ m ≠ n
+def IU4102.Native.movesMarkedF : Nat → Nat → Nat → IU4102.F :=
+fun S U j =>
+  IU4103.Form.ex
+    (IU4103.Form.ex
+      (IU4103.Form.both (IU4103.rowF (S + 2) (j + 2) 1)
+        (IU4103.Form.both (IU4103.Form.relF (U + 2) (j + 2) 1 0) ((IU4102.F.eq 1 0).imp IU4102.F.bot))))
+def IU4102.Native.MarkedTarget.{u} : {V : Type u} → [Membership V V] → V → V → V → V → Prop :=
+fun {V} [Membership V V] S U i n => ∃ m, IU4102.row S i m ∧ IU4102.rel U i m n
+def IU4102.Native.MarkedPathDigit.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w L W S i p n => ∀ (r m : V), IU4102.Native.PhysicalLocation w L W i p n r m → IU4102.row S r m
+def IU4102.Native.RecordedCell.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w L W S U D i t n =>
+  ∃ m,
+    IU4102.row S i m ∧
+      IU4102.rel U i m t ∧
+        (∀ (k : V), IU4102.succ k i → IU4102.Native.MarkedTarget S U k n) ∧
+          (IU4102.lim i → ∀ (p : V), IU4102.rel D i m p → IU4102.Native.MarkedPathDigit w L W S i p n)
+def IU4102.Native.RecordedWindow.{u} : {V : Type u} →
+  [Membership V V] → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w L W I z o N S U D b =>
+  ∀ (l i t n : V), l ∈ b → IU4102.Native.CellPosition w I z o N l i t n → IU4102.Native.RecordedCell w L W S U D i t n
+structure IU4102.Native.PairWindow.{u} {V : Type u} [Membership V V]
+  (w a L W I z o N k p₄ p₅ D₀ D₁ S₀ S₁ U₀ U₁ Y₀ Y₁ r b : V) : Prop
+number of parameters: 23
+fields:
+  IU4102.Native.PairWindow.code₀ : IU4102.val p₄ r Y₀
+  IU4102.Native.PairWindow.code₁ : IU4102.val p₅ r Y₁
+  IU4102.Native.PairWindow.move₀ : IU4102.Native.DiagramMove w a L W U₀ D₀ Y₀
+  IU4102.Native.PairWindow.move₁ : IU4102.Native.DiagramMove w a L W U₁ D₁ Y₁
+  IU4102.Native.PairWindow.prefixEq : IU4102.Native.BankBelow U₀ U₁ k
+  IU4102.Native.PairWindow.closed₀ : IU4102.Native.ParentsClosed w a L W S₀
+  IU4102.Native.PairWindow.closed₁ : IU4102.Native.ParentsClosed w a L W S₁
+  IU4102.Native.PairWindow.length : b ∈ w
+  IU4102.Native.PairWindow.win₀ : IU4102.Native.RecordedWindow w L W I z o N S₀ U₀ D₀ b
+  IU4102.Native.PairWindow.win₁ : IU4102.Native.RecordedWindow w L W I z o N S₁ U₁ D₁ b
+constructor:
+  IU4102.Native.PairWindow.mk.{u} {V : Type u} [Membership V V]
+    {w a L W I z o N k p₄ p₅ D₀ D₁ S₀ S₁ U₀ U₁ Y₀ Y₁ r b : V} (code₀ : IU4102.val p₄ r Y₀) (code₁ : IU4102.val p₅ r Y₁)
+    (move₀ : IU4102.Native.DiagramMove w a L W U₀ D₀ Y₀) (move₁ : IU4102.Native.DiagramMove w a L W U₁ D₁ Y₁)
+    (prefixEq : IU4102.Native.BankBelow U₀ U₁ k) (closed₀ : IU4102.Native.ParentsClosed w a L W S₀)
+    (closed₁ : IU4102.Native.ParentsClosed w a L W S₁) (length : b ∈ w)
+    (win₀ : IU4102.Native.RecordedWindow w L W I z o N S₀ U₀ D₀ b)
+    (win₁ : IU4102.Native.RecordedWindow w L W I z o N S₁ U₁ D₁ b) :
+    IU4102.Native.PairWindow w a L W I z o N k p₄ p₅ D₀ D₁ S₀ S₁ U₀ U₁ Y₀ Y₁ r b
+structure IU4102.Native.Revision.{u} {V : Type u} [Membership V V] (w a L W k S U V' : V) : Prop
+number of parameters: 10
+fields:
+  IU4102.Native.Revision.per : IU4102.Native.TreeAction w a L W V'
+  IU4102.Native.Revision.keep : IU4102.Native.KeepsAssignments S U V'
+  IU4102.Native.Revision.before : IU4102.Native.BankBelow U V' k
+constructor:
+  IU4102.Native.Revision.mk.{u} {V : Type u} [Membership V V] {w a L W k S U V' : V}
+    (per : IU4102.Native.TreeAction w a L W V') (keep : IU4102.Native.KeepsAssignments S U V')
+    (before : IU4102.Native.BankBelow U V' k) : IU4102.Native.Revision w a L W k S U V'
+def IU4102.Native.MarkBank.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W S =>
+  IU4102.Native.ParentsClosed w a L W S ∧ ∃ b, b ∈ w ∧ ∀ (i : V), IU4102.Native.BoundsAt S i b
+def IU4102.Native.IncludesMarks.{u} : {V : Type u} → [Membership V V] → V → V → Prop :=
+fun {V} [Membership V V] S T => ∀ (i m : V), IU4102.row S i m → IU4102.row T i m
+def IU4102.Native.markBankF : Nat → Nat → Nat → Nat → Nat → IU4102.F :=
+fun w a L W S =>
+  IU4103.Form.both
+    ((IU4103.rowF (S + 4) 3 2).imp
+              ((IU4102.Native.physicalParentF (w + 4) (a + 4) (L + 4) (W + 4) 3 2 1 0).imp
+                (IU4103.rowF (S + 4) 1 0))).all.all.all.all
+    (IU4103.Form.ex
+      (IU4103.Form.both (IU4102.F.mem 0 (w + 1)) ((IU4103.rowF (S + 3) 1 0).imp (IU4102.F.mem 0 2)).all.all))
+def IU4102.Native.includesMarksF : Nat → Nat → IU4102.F :=
+fun S T => ((IU4103.rowF (S + 2) 1 0).imp (IU4103.rowF (T + 2) 1 0)).all.all
+def IU4102.Native.CanMark.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W S i =>
+  ∀ (m : V), m ∈ w → ∃ T, IU4102.Native.MarkBank w a L W T ∧ IU4102.Native.IncludesMarks S T ∧ IU4102.row T i m
+def IU4102.Native.canMarkF : Nat → Nat → Nat → Nat → Nat → Nat → IU4102.F :=
+fun w a L W S i =>
+  ((IU4102.F.mem 0 (w + 1)).imp
+      (IU4103.Form.ex
+        (IU4103.Form.both (IU4102.Native.markBankF (w + 2) (a + 2) (L + 2) (W + 2) 0)
+          (IU4103.Form.both (IU4102.Native.includesMarksF (S + 2) 0) (IU4103.rowF 0 (i + 2) 1))))).all
+def IU4102.Native.recordedCellF : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → IU4102.F :=
+fun w L W S U D i t n =>
+  IU4103.Form.ex
+    (IU4103.Form.both (IU4103.rowF (S + 1) (i + 1) 0)
+      (IU4103.Form.both (IU4103.Form.relF (U + 1) (i + 1) 0 (t + 1))
+        (IU4103.Form.both
+          ((IU4103.succF 0 (i + 2)).imp
+              (IU4103.Form.ex (IU4103.Form.both (IU4103.rowF (S + 3) 1 0) (IU4103.Form.relF (U + 3) 1 0 (n + 3))))).all
+          ((IU4103.limF (i + 1)).imp
+            ((IU4103.Form.relF (D + 2) (i + 2) 1 0).imp
+                ((IU4102.Native.treeLocationF (w + 4) (L + 4) (W + 4) (i + 4) 2 (n + 4) 1 0).imp
+                      (IU4103.rowF (S + 4) 1 0)).all.all).all))))
+def IU4102.Native.recordedWindowF : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → IU4102.F :=
+fun w L W I z o N S U D b =>
+  ((IU4102.F.mem 3 (b + 4)).imp
+            ((IU4102.Native.cellPositionF (w + 4) (I + 4) (z + 4) (o + 4) (N + 4) 3 2 1 0).imp
+              (IU4102.Native.recordedCellF (w + 4) (L + 4) (W + 4) (S + 4) (U + 4) (D + 4) 2 1 0))).all.all.all.all
+def IU4102.Native.PulledBits.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] U i d h b g =>
+  ∀ (m t v : V), IU4102.rel U i m t → t ∈ d → IU4102.val h t v → m ∈ b ∧ IU4102.val g m v
+def IU4102.Native.MarkedUp.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] Y j t S U d g =>
+  ∀ (n v : V),
+    n ∈ d → IU4102.val g n v → IU4102.Native.MarkedTarget S U j n → (IU4102.Native.LinkBit Y j n t ↔ IU4102.void v)
+def IU4102.Native.CanChangeRow.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W i j D p S U =>
+  ∀ (t b d h g : V),
+    t ∈ w →
+      ¬IU4102.Native.MarkedTarget S U i t →
+        b ∈ w →
+          d ∈ w →
+            IU4103.maps h w w →
+              IU4103.maps g w w →
+                ∃ U' m r,
+                  IU4102.Native.Revision w a L W i S U U' ∧
+                    IU4102.rel U' i m t ∧
+                      ¬m ∈ b ∧
+                        IU4102.val p m r ∧
+                          ¬r ∈ b ∧
+                            ∀ (Y : V),
+                              IU4102.Native.DiagramMove w a L W U' D Y →
+                                IU4102.Native.ReadsDown Y i t d h ∧ (j ∈ a → IU4102.Native.MarkedUp Y j t S U d g)
+def IU4102.Native.LiftsPayload.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W U k d h b f =>
+  ∀ (U' x y : V),
+    IU4102.Native.TreeAction w a L W U' →
+      IU4102.Native.BankBelow U U' k →
+        IU4102.Native.MovedCell w L W U' k x y →
+          IU4102.Native.PayloadRequest k b f x → IU4102.Native.PayloadRequest k d h y
+def IU4102.Native.CanChangePayload.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W k i D S U =>
+  ∀ (t b d h g : V),
+    t ∈ w →
+      ¬IU4102.Native.MarkedTarget S U k t →
+        b ∈ w →
+          d ∈ w →
+            IU4103.maps h w w →
+              IU4103.maps g w w →
+                ∃ U' m,
+                  IU4102.Native.Revision w a L W k S U U' ∧
+                    IU4102.rel U' k m t ∧
+                      ¬m ∈ b ∧
+                        ∀ (Y : V),
+                          IU4102.Native.DiagramMove w a L W U' D Y →
+                            (∃ y, IU4102.rel Y k t y ∧ IU4102.Native.PayloadRequest k d h y) ∧
+                              IU4102.Native.MarkedUp Y i t S U d g
+def IU4102.Native.CanChange.{u} : {V : Type u} →
+  [Membership V V] → V → V → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W k i j l p e D S U =>
+  IU4102.Native.CanChangePayload w a L W k i D S U ∧
+    IU4102.Native.CanChangeRow w a L W i j D p S U ∧ (j ∈ a → IU4102.Native.CanChangeRow w a L W j l D e S U)
+def IU4102.Native.HoldsClass.{u} : {V : Type u} → [Membership V V] → V → V → V → V → Prop :=
+fun {V} [Membership V V] i p U U' =>
+  ∀ (x y : V), IU4102.rel U' i x y → ∃ v, IU4102.rel U i v y ∧ ∀ (l : V), IU4102.val p x l ↔ IU4102.val p v l
+def IU4102.Native.MiddleRead.{u} : {V : Type u} →
+  [Membership V V] → V → V → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w Y Y' i j t c S U d h g a =>
+  (∀ (r v : V),
+      r ∈ d → IU4102.val h r v → ¬IU4102.Native.Incident c r → (IU4102.Native.LinkBit Y' i t r ↔ IU4102.void v)) ∧
+    (∀ (r : V), r ∈ w → IU4102.Native.Incident c r → (IU4102.Native.LinkBit Y' i t r ↔ IU4102.Native.LinkBit Y i t r)) ∧
+      (j ∈ a → IU4102.Native.MarkedUp Y' j t S U d g)
+def IU4102.Native.MarksThrough.{u} : {V : Type u} → [Membership V V] → V → V → V → V → Prop :=
+fun {V} [Membership V V] S U j d => ∀ (t : V), t ∈ d → IU4102.Native.MarkedTarget S U j t
+def IU4102.Native.IncidentLevel.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] a k i j l x y => x = k ∧ y = i ∨ x = i ∧ y = j ∨ x = j ∧ y = l ∧ j ∈ a
+def IU4102.Native.Fits.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] a k x y t d h g Y =>
+  (x = k → ∃ v, IU4102.rel Y k t v ∧ IU4102.Native.PayloadRequest k d h v) ∧
+    (x ≠ k → IU4102.Native.ReadsDown Y x t d h) ∧ (y ∈ a → IU4102.Native.ReadsUp Y y t d g)
+def IU4102.Native.FreshAt.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] p e k i x m b =>
+  ¬m ∈ b ∧ (x ≠ k → ∃ r, ¬r ∈ b ∧ (x = i → IU4102.val p m r) ∧ (x ≠ i → IU4102.val e m r))
+def IU4102.Native.TailChoices.{u} : {V : Type u} →
+  [Membership V V] → V → V → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W k i j l p e D S U =>
+  ∀ (x y d : V),
+    IU4102.Native.IncidentLevel a k i j l x y →
+      d ∈ w →
+        ∃ bound,
+          bound ∈ w ∧
+            ∀ (t b h g : V),
+              t ∈ w →
+                ¬t ∈ bound →
+                  b ∈ w →
+                    IU4103.maps h w w →
+                      IU4103.maps g w w →
+                        ∃ U' m,
+                          IU4102.Native.Revision w a L W k S U U' ∧
+                            IU4102.rel U' x m t ∧
+                              IU4102.Native.FreshAt p e k i x m b ∧
+                                ∀ (Y : V),
+                                  IU4102.Native.DiagramMove w a L W U' D Y → IU4102.Native.Fits a k x y t d h g Y
+def IU4102.Native.OuterWindows.{u} : {V : Type u} →
+  [Membership V V] → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W I z o N k i j l p₂ p₃ e₂ e₃ p₄ p₅ D₀ D₁ =>
+  ∀ (S₀ S₁ U₀ U₁ Y₀ Y₁ r b : V),
+    IU4102.Native.PairWindow w a L W I z o N k p₄ p₅ D₀ D₁ S₀ S₁ U₀ U₁ Y₀ Y₁ r b →
+      IU4102.Native.MarkBank w a L W S₀ →
+        IU4102.Native.MarkBank w a L W S₁ →
+          ∀ (x y x' y' d : V),
+            IU4102.Native.IncidentLevel a k i j l x y →
+              IU4102.Native.IncidentLevel a k i j l x' y' →
+                d ∈ w →
+                  ∃ b₀ b₁,
+                    b₀ ∈ w ∧
+                      b₁ ∈ w ∧
+                        ∀ (t₀ t₁ c h₀ h₁ g₀ g₁ : V),
+                          t₀ ∈ w →
+                            t₁ ∈ w →
+                              ¬t₀ ∈ b₀ →
+                                ¬t₁ ∈ b₁ →
+                                  c ∈ w →
+                                    IU4103.maps h₀ w w →
+                                      IU4103.maps h₁ w w →
+                                        IU4103.maps g₀ w w →
+                                          IU4103.maps g₁ w w →
+                                            ∃ U₂ U₃ m₀ m₁ Y₂ Y₃ s,
+                                              IU4102.Native.PairWindow w a L W I z o N k p₄ p₅ D₀ D₁ S₀ S₁ U₂ U₃ Y₂ Y₃ s
+                                                  b ∧
+                                                IU4103.maps s w w ∧
+                                                  IU4102.Native.SameWord r s b ∧
+                                                    IU4102.Native.Revision w a L W k S₀ U₀ U₂ ∧
+                                                      IU4102.Native.Revision w a L W k S₁ U₁ U₃ ∧
+                                                        IU4102.rel U₂ x m₀ t₀ ∧
+                                                          IU4102.rel U₃ x' m₁ t₁ ∧
+                                                            IU4102.Native.FreshAt p₂ e₂ k i x m₀ c ∧
+                                                              IU4102.Native.FreshAt p₃ e₃ k i x' m₁ c ∧
+                                                                IU4102.Native.Fits a k x y t₀ d h₀ g₀ Y₂ ∧
+                                                                  IU4102.Native.Fits a k x' y' t₁ d h₁ g₁ Y₃
+def IU4102.Native.MiddleWindows.{u} : {V : Type u} →
+  [Membership V V] →
+    V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W I z o N k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ p₁ p₃ q₃ q₁ p₄ p₅ D₀ D₂ =>
+  ∀ (S₀ S₁ U₀ U₁ Y₀ Y₁ r b : V),
+    IU4102.Native.PairWindow w a L W I z o N k p₄ p₅ D₀ D₂ S₀ S₁ U₀ U₁ Y₀ Y₁ r b →
+      IU4102.Native.JointBanks w a L W k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ U₀ U₁ →
+        IU4102.Native.MarkBank w a L W S₁ →
+          ∀ (d : V),
+            d ∈ w →
+              ∃ bound,
+                bound ∈ w ∧
+                  ∀ (t c h g : V),
+                    t ∈ w →
+                      ¬t ∈ bound →
+                        c ∈ w →
+                          IU4103.maps h w w →
+                            IU4103.maps g w w →
+                              ∃ U₂ m l n Y₂ Y₃ s,
+                                IU4102.Native.PairWindow w a L W I z o N k p₄ p₅ D₀ D₂ S₀ S₁ U₀ U₂ Y₂ Y₃ s b ∧
+                                  IU4103.maps s w w ∧
+                                    IU4102.Native.SameWord r s b ∧
+                                      IU4102.Native.JointBanks w a L W k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ U₀ U₂ ∧
+                                        IU4102.Native.TypedPair k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ Y₂ Y₃ ∧
+                                          IU4102.Native.Revision w a L W i S₁ U₁ U₂ ∧
+                                            IU4102.Native.HoldsClass i p₀ U₁ U₂ ∧
+                                              IU4102.rel U₂ i m t ∧
+                                                ¬m ∈ c ∧
+                                                  ¬l ∈ c ∧
+                                                    ¬n ∈ c ∧
+                                                      IU4102.val p₁ m l ∧
+                                                        IU4102.Native.MemberPair p₃ p₁ q₃ q₁ n m ∧
+                                                          (∀ (r' v : V),
+                                                              r' ∈ d →
+                                                                IU4102.val h r' v →
+                                                                  ¬IU4102.Native.Incident c₀ r' →
+                                                                    (IU4102.Native.LinkBit Y₃ i t r' ↔ IU4102.void v)) ∧
+                                                            (∀ (r' : V),
+                                                                r' ∈ w →
+                                                                  IU4102.Native.Incident c₀ r' →
+                                                                    (IU4102.Native.LinkBit Y₃ i t r' ↔
+                                                                      IU4102.Native.LinkBit Y₁ i t r')) ∧
+                                                              (j ∈ a → IU4102.Native.ReadsUp Y₃ j t d g)
+def IU4102.Native.StartsWith.{u} : {V : Type u} →
+  [Membership V V] → V → V → V → V → V → V → V → V → V → V → V → V → V → (V → V → V → Prop) → Prop :=
+fun {V} [Membership V V] w a L W I z o N k p₄ p₅ D₀ D₁ Accept =>
+  ∀ (b : V),
+    b ∈ w →
+      ∃ S₀ S₁ U Y₀ Y₁ r,
+        IU4102.Native.MarkBank w a L W S₀ ∧
+          IU4102.Native.MarkBank w a L W S₁ ∧
+            IU4102.Native.PairWindow w a L W I z o N k p₄ p₅ D₀ D₁ S₀ S₁ U U Y₀ Y₁ r b ∧
+              IU4103.maps r w w ∧ Accept U Y₀ Y₁
+def IU4102.Native.TypedWindows.{u} : {V : Type u} →
+  [Membership V V] →
+    V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W I z o N k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ p₁ p₃ q₃ q₁ p₄ p₅ D₀ D₂ =>
+  (IU4102.Native.StartsWith w a L W I z o N k p₄ p₅ D₀ D₂ fun U Y₀ Y₁ =>
+      IU4102.Native.JointBanks w a L W k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ U U ∧
+        IU4102.Native.TypedPair k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ Y₀ Y₁) ∧
+    IU4102.Native.MiddleWindows w a L W I z o N k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ p₁ p₃ q₃ q₁ p₄ p₅ D₀ D₂
+structure IU4102.Native.TripleWindows.{u} {V : Type u} [Membership V V]
+  (w a L W X B E I z o N k i j l c₀ c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ p₄ p₅ D₀ D₁ D₂ : V) : Prop
+number of parameters: 38
+fields:
+  IU4102.Native.TripleWindows.seed : IU4102.Native.TripleSeed X B E k i j c₀ c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂
+      e₃ D₀ D₁ D₂
+  IU4102.Native.TripleWindows.first : IU4102.Native.PostCopy w a L W k i j l p₂ e₂ D₀
+  IU4102.Native.TripleWindows.second : IU4102.Native.PostCopy w a L W k i j l p₃ e₃ D₁
+  IU4102.Native.TripleWindows.bothSides : IU4102.Native.BothExtensions w a L W i j c₀ c₁ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ D₂
+  IU4102.Native.TripleWindows.beginOuter : IU4102.Native.StartsWith w a L W I z o N k p₄ p₅ D₀ D₁ fun x Y₀ Y₁ =>
+      IU4102.Native.RawBelow Y₀ Y₁ k
+  IU4102.Native.TripleWindows.outer : IU4102.Native.OuterWindows w a L W I z o N k i j l p₂ p₃ e₂ e₃ p₄ p₅ D₀ D₁
+  IU4102.Native.TripleWindows.firstMiddle : IU4102.Native.TypedWindows w a L W I z o N k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ p₁
+      p₃ q₃ q₁ p₄ p₅ D₀ D₂
+  IU4102.Native.TripleWindows.secondMiddle : IU4102.Native.TypedWindows w a L W I z o N k i j c₄ c₁ p₃ p₁ q₃ q₁ e₃ e₁ p₀
+      p₂ q₂ q₀ p₄ p₅ D₁ D₂
+constructor:
+  IU4102.Native.TripleWindows.mk.{u} {V : Type u} [Membership V V]
+    {w a L W X B E I z o N k i j l c₀ c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ p₄ p₅ D₀ D₁ D₂ : V}
+    (seed : IU4102.Native.TripleSeed X B E k i j c₀ c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ D₀ D₁ D₂)
+    (first : IU4102.Native.PostCopy w a L W k i j l p₂ e₂ D₀) (second : IU4102.Native.PostCopy w a L W k i j l p₃ e₃ D₁)
+    (bothSides : IU4102.Native.BothExtensions w a L W i j c₀ c₁ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ D₂)
+    (beginOuter : IU4102.Native.StartsWith w a L W I z o N k p₄ p₅ D₀ D₁ fun x Y₀ Y₁ => IU4102.Native.RawBelow Y₀ Y₁ k)
+    (outer : IU4102.Native.OuterWindows w a L W I z o N k i j l p₂ p₃ e₂ e₃ p₄ p₅ D₀ D₁)
+    (firstMiddle : IU4102.Native.TypedWindows w a L W I z o N k i j c₃ c₀ p₂ p₀ q₂ q₀ e₂ e₀ p₁ p₃ q₃ q₁ p₄ p₅ D₀ D₂)
+    (secondMiddle : IU4102.Native.TypedWindows w a L W I z o N k i j c₄ c₁ p₃ p₁ q₃ q₁ e₃ e₁ p₀ p₂ q₂ q₀ p₄ p₅ D₁ D₂) :
+    IU4102.Native.TripleWindows w a L W X B E I z o N k i j l c₀ c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ p₄ p₅ D₀
+      D₁ D₂
+def IU4102.Native.WindowSupply.{u} : {V : Type u} →
+  [Membership V V] →
+    V →
+      V →
+        V →
+          V →
+            V →
+              V →
+                V →
+                  V →
+                    V →
+                      V →
+                        V →
+                          V →
+                            V →
+                              V →
+                                V →
+                                  V →
+                                    V →
+                                      V →
+                                        V →
+                                          V →
+                                            V →
+                                              V →
+                                                V →
+                                                  V →
+                                                    V →
+                                                      V →
+                                                        V →
+                                                          V →
+                                                            V →
+                                                              V →
+                                                                V →
+                                                                  V →
+                                                                    V →
+                                                                      V →
+                                                                        V →
+                                                                          V →
+                                                                            V →
+                                                                              V →
+                                                                                V →
+                                                                                  V → V → V → V → Prop → Prop → Prop :=
+fun {V} [Membership V V] w a L W X O R B E I z o N θ F₀ t T S k i j c₀ c₁ c₂ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃
+    p₄ p₅ f D p priv₀ priv₁ =>
+  ∀ (U₀ U₁ : V),
+    IU4102.Native.RealTests w U₀ →
+      IU4102.Native.RealTests w U₁ →
+        ∃ r b Y₀ Y₁ Z l A G D₀ D₁ D₂,
+          IU4103.maps r w w ∧
+            IU4103.maps b w w ∧
+              IU4102.Native.Passes w U₀ r ∧
+                IU4102.Native.Passes w U₁ b ∧
+                  IU4102.Native.Passes w D r ∧
+                    IU4102.val p₄ r Y₀ ∧
+                      IU4102.val p₅ r Y₁ ∧
+                        (∃ Y, IU4102.val p b Y ∧ IU4102.Native.RawAfter a Y Z k) ∧
+                          IU4102.succ j l ∧
+                            IU4102.Native.PreparedSide w a L W k i j l c₃ p₂ q₂ e₂ Y₀ A D₀ ∧
+                              IU4102.Native.PreparedSide w a L W k i j l c₄ p₃ q₃ e₃ Y₁ G D₁ ∧
+                                IU4102.Native.MiddleRealization w a k c₂ D₀ D₁ Z i c₀ c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃
+                                    D₂ ∧
+                                  IU4102.Native.TripleSeed X B E k i j c₀ c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃
+                                      D₀ D₁ D₂ ∧
+                                    IU4102.Native.BothExtensions w a L W i j c₀ c₁ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ D₂ ∧
+                                      IU4102.Native.PartTrials w a L W k i D₂ (IU4102.Native.Incident c₂) ∧
+                                        (priv₀ →
+                                            IU4102.Native.PartTrials w a L W k i D₀ fun m =>
+                                              ¬IU4102.Native.Incident c₃ m) ∧
+                                          (priv₁ →
+                                              IU4102.Native.PartTrials w a L W k i D₁ fun m =>
+                                                ¬IU4102.Native.Incident c₄ m) ∧
+                                            IU4102.Native.TripleWindows w a L W X B E I z o N k i j l c₀ c₁ c₃ c₄ p₀ p₁
+                                                p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ p₄ p₅ D₀ D₁ D₂ ∧
+                                              ∃ f₀ g₀ g₁ h₀ h₁ u₀ u₁ u₂ m₀ m₁ m₂,
+                                                IU4102.Native.ThreeCharts w I z o a X k c₀ c₁ c₃ c₄ D₀ D₁ D₂ f₀ g₀ g₁ h₀
+                                                    h₁ u₀ u₁ u₂ ∧
+                                                  IU4102.Native.ThreeTestObstruction w a L W X O R B E I z o k i j c₀ c₁
+                                                      c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ D₀ D₁ D₂ θ F₀ t T u₀ u₁
+                                                      u₂ S p₄ p₅ m₀ m₁ m₂ f D priv₀ priv₁ ∧
+                                                    ∀ (x y : V),
+                                                      IU4102.val u₂ x y →
+                                                        IU4102.Native.BothExtensions w a L W i j c₀ c₁ p₀ p₁ p₂ p₃ q₀ q₁
+                                                          q₂ q₃ y
+def IU4102.Native.ObserverWindows.{u} : {V : Type u} →
+  [Membership V V] → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W X O R B E I z o N θ F₀ t T S p u v J =>
+  ∀ (k : V),
+    k ∈ a →
+      ∃ S' g p₄ p₅,
+        (∀ (j : V), j ∈ S' ↔ j ∈ w ∧ IU4102.Native.HeadMask w I z o N k j) ∧
+          IU4102.Native.IndependentChart w X p u v S' g p₄ p₅ ∧
+            ∀ (n f b : V),
+              IU4102.val F₀ n f →
+                IU4102.val J n b →
+                  k ∈ b →
+                    ∃ D,
+                      IU4102.Native.SplitTests w a L W X O R B E I z o θ F₀ t T S k p₄ p₅ f D ∧
+                        ∀ (priv₀ priv₁ local₀ local₁ local₂ local₃ : Prop),
+                          ∃ i j c₀ c₁ c₂ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃,
+                            IU4102.succ k i ∧
+                              IU4102.succ i j ∧
+                                IU4102.Native.PatternComparison w a L W X O R B E I z o θ F₀ t T S k i j c₀ c₁ c₂ c₃ c₄
+                                    p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ priv₀ priv₁ local₀ local₁ local₂ local₃ ∧
+                                  (i ∈ a →
+                                      IU4102.Native.WindowSupply w a L W X O R B E I z o N θ F₀ t T S k i j c₀ c₁ c₂ c₃
+                                        c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ p₄ p₅ f D p priv₀ priv₁) ∧
+                                    (i ∈ a →
+                                      ¬priv₀ →
+                                        ¬priv₁ →
+                                          (local₀ → ¬j ∈ a) →
+                                            (local₁ → ¬j ∈ a) →
+                                              IU4102.Native.IncidentSections w a L W X O R B E I z o θ F₀ t T S k i j c₀
+                                                c₁ c₂ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ p₄ p₅ f D p)
+def IU4102.Native.Passage.{u} : {V : Type u} →
+  [Membership V V] → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W I z o N k i j l p₂ p₃ e₂ e₃ p₄ p₅ D₀ D₁ D t f =>
+  ∀ (S₀ S₁ U₀ U₁ Y₀ Y₁ r b : V),
+    IU4102.Native.PairWindow w a L W I z o N k p₄ p₅ D₀ D₁ S₀ S₁ U₀ U₁ Y₀ Y₁ r b →
+      IU4102.Native.MarkBank w a L W S₀ →
+        IU4102.Native.MarkBank w a L W S₁ →
+          ∀ (x y x' y' d : V),
+            IU4102.Native.IncidentLevel a k i j l x y →
+              IU4102.Native.IncidentLevel a k i j l x' y' →
+                d ∈ w →
+                  ∃ b₀ b₁,
+                    b₀ ∈ w ∧
+                      b₁ ∈ w ∧
+                        ∀ (t₀ t₁ c h₀ h₁ g₀ g₁ : V),
+                          t₀ ∈ w →
+                            t₁ ∈ w →
+                              ¬t₀ ∈ b₀ →
+                                ¬t₁ ∈ b₁ →
+                                  c ∈ w →
+                                    IU4103.maps h₀ w w →
+                                      IU4103.maps h₁ w w →
+                                        IU4103.maps g₀ w w →
+                                          IU4103.maps g₁ w w →
+                                            ∃ U₂ U₃ m₀ m₁ Y₂ Y₃ s,
+                                              IU4102.Native.PairWindow w a L W I z o N k p₄ p₅ D₀ D₁ S₀ S₁ U₂ U₃ Y₂ Y₃ s
+                                                  b ∧
+                                                IU4103.maps s w w ∧
+                                                  IU4102.Native.SameWord r s b ∧
+                                                    IU4102.Native.Revision w a L W k S₀ U₀ U₂ ∧
+                                                      IU4102.Native.Revision w a L W k S₁ U₁ U₃ ∧
+                                                        IU4102.rel U₂ x m₀ t₀ ∧
+                                                          IU4102.rel U₃ x' m₁ t₁ ∧
+                                                            IU4102.Native.FreshAt p₂ e₂ k i x m₀ c ∧
+                                                              IU4102.Native.FreshAt p₃ e₃ k i x' m₁ c ∧
+                                                                IU4102.Native.Fits a k x y t₀ d h₀ g₀ Y₂ ∧
+                                                                  IU4102.Native.Fits a k x' y' t₁ d h₁ g₁ Y₃ ∧
+                                                                    ∀ (b' : V),
+                                                                      b' ∈ w →
+                                                                        ∃ z' Z₀ Z₁,
+                                                                          IU4103.maps z' w w ∧
+                                                                            IU4102.Native.Passes w D z' ∧
+                                                                              IU4102.Native.SameWord r z' b ∧
+                                                                                IU4102.Native.SameWord s z' b' ∧
+                                                                                  IU4102.val p₄ z' Z₀ ∧
+                                                                                    IU4102.val p₅ z' Z₁ ∧
+                                                                                      IU4102.Native.Near w I z o N b' Y₂
+                                                                                          Z₀ ∧
+                                                                                        IU4102.Native.Near w I z o N b'
+                                                                                            Y₃ Z₁ ∧
+                                                                                          IU4102.Native.Fits a k x y t₀
+                                                                                              d h₀ g₀ Z₀ ∧
+                                                                                            IU4102.Native.Fits a k x' y'
+                                                                                                t₁ d h₁ g₁ Z₁ ∧
+                                                                                              ¬IU4102.Native.Observed t
+                                                                                                  f Z₀ Z₁
+def IU4102.Native.PassingSupply.{u} : {V : Type u} →
+  [Membership V V] →
+    V →
+      V →
+        V →
+          V →
+            V →
+              V →
+                V →
+                  V →
+                    V →
+                      V →
+                        V →
+                          V →
+                            V →
+                              V →
+                                V →
+                                  V →
+                                    V →
+                                      V →
+                                        V →
+                                          V →
+                                            V →
+                                              V →
+                                                V →
+                                                  V →
+                                                    V →
+                                                      V →
+                                                        V →
+                                                          V →
+                                                            V →
+                                                              V →
+                                                                V →
+                                                                  V →
+                                                                    V →
+                                                                      V →
+                                                                        V →
+                                                                          V →
+                                                                            V →
+                                                                              V →
+                                                                                V →
+                                                                                  V → V → V → V → Prop → Prop → Prop :=
+fun {V} [Membership V V] w a L W X O R B E I z o N θ F₀ t T S k i j c₀ c₁ c₂ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃
+    p₄ p₅ f D p priv₀ priv₁ =>
+  ∀ (U₀ U₁ : V),
+    IU4102.Native.RealTests w U₀ →
+      IU4102.Native.RealTests w U₁ →
+        ∃ r b Y₀ Y₁ Z l A G D₀ D₁ D₂,
+          IU4103.maps r w w ∧
+            IU4103.maps b w w ∧
+              IU4102.Native.Passes w U₀ r ∧
+                IU4102.Native.Passes w U₁ b ∧
+                  IU4102.Native.Passes w D r ∧
+                    IU4102.val p₄ r Y₀ ∧
+                      IU4102.val p₅ r Y₁ ∧
+                        (∃ Y, IU4102.val p b Y ∧ IU4102.Native.RawAfter a Y Z k) ∧
+                          IU4102.succ j l ∧
+                            IU4102.Native.PreparedSide w a L W k i j l c₃ p₂ q₂ e₂ Y₀ A D₀ ∧
+                              IU4102.Native.PreparedSide w a L W k i j l c₄ p₃ q₃ e₃ Y₁ G D₁ ∧
+                                IU4102.Native.MiddleRealization w a k c₂ D₀ D₁ Z i c₀ c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃
+                                    D₂ ∧
+                                  IU4102.Native.TripleSeed X B E k i j c₀ c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃
+                                      D₀ D₁ D₂ ∧
+                                    IU4102.Native.BothExtensions w a L W i j c₀ c₁ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ D₂ ∧
+                                      IU4102.Native.PartTrials w a L W k i D₂ (IU4102.Native.Incident c₂) ∧
+                                        (priv₀ →
+                                            IU4102.Native.PartTrials w a L W k i D₀ fun m =>
+                                              ¬IU4102.Native.Incident c₃ m) ∧
+                                          (priv₁ →
+                                              IU4102.Native.PartTrials w a L W k i D₁ fun m =>
+                                                ¬IU4102.Native.Incident c₄ m) ∧
+                                            IU4102.Native.TripleWindows w a L W X B E I z o N k i j l c₀ c₁ c₃ c₄ p₀ p₁
+                                                p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ p₄ p₅ D₀ D₁ D₂ ∧
+                                              IU4102.Native.Passage w a L W I z o N k i j l p₂ p₃ e₂ e₃ p₄ p₅ D₀ D₁ D t
+                                                  f ∧
+                                                ∃ f₀ g₀ g₁ h₀ h₁ u₀ u₁ u₂ m₀ m₁ m₂,
+                                                  IU4102.Native.ThreeCharts w I z o a X k c₀ c₁ c₃ c₄ D₀ D₁ D₂ f₀ g₀ g₁
+                                                      h₀ h₁ u₀ u₁ u₂ ∧
+                                                    IU4102.Native.ThreeTestObstruction w a L W X O R B E I z o k i j c₀
+                                                        c₁ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ D₀ D₁ D₂ θ F₀ t T
+                                                        u₀ u₁ u₂ S p₄ p₅ m₀ m₁ m₂ f D priv₀ priv₁ ∧
+                                                      ∀ (x y : V),
+                                                        IU4102.val u₂ x y →
+                                                          IU4102.Native.BothExtensions w a L W i j c₀ c₁ p₀ p₁ p₂ p₃ q₀
+                                                            q₁ q₂ q₃ y
+def IU4102.Native.ObserverPassages.{u} : {V : Type u} →
+  [Membership V V] → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] w a L W X O R B E I z o N θ F₀ t T S p u v J =>
+  ∀ (k : V),
+    k ∈ a →
+      ∃ S' g p₄ p₅,
+        (∀ (j : V), j ∈ S' ↔ j ∈ w ∧ IU4102.Native.HeadMask w I z o N k j) ∧
+          IU4102.Native.IndependentChart w X p u v S' g p₄ p₅ ∧
+            ∀ (n f b : V),
+              IU4102.val F₀ n f →
+                IU4102.val J n b →
+                  k ∈ b →
+                    ∃ D,
+                      IU4102.Native.SplitTests w a L W X O R B E I z o θ F₀ t T S k p₄ p₅ f D ∧
+                        ∀ (priv₀ priv₁ local₀ local₁ local₂ local₃ : Prop),
+                          ∃ i j c₀ c₁ c₂ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃,
+                            IU4102.succ k i ∧
+                              IU4102.succ i j ∧
+                                IU4102.Native.PatternComparison w a L W X O R B E I z o θ F₀ t T S k i j c₀ c₁ c₂ c₃ c₄
+                                    p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ priv₀ priv₁ local₀ local₁ local₂ local₃ ∧
+                                  (i ∈ a →
+                                      IU4102.Native.PassingSupply w a L W X O R B E I z o N θ F₀ t T S k i j c₀ c₁ c₂ c₃
+                                        c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ p₄ p₅ f D p priv₀ priv₁) ∧
+                                    (i ∈ a →
+                                      ¬priv₀ →
+                                        ¬priv₁ →
+                                          (local₀ → ¬j ∈ a) →
+                                            (local₁ → ¬j ∈ a) →
+                                              IU4102.Native.IncidentSections w a L W X O R B E I z o θ F₀ t T S k i j c₀
+                                                c₁ c₂ c₃ c₄ p₀ p₁ p₂ p₃ q₀ q₁ q₂ q₃ e₀ e₁ e₂ e₃ p₄ p₅ f D p)
