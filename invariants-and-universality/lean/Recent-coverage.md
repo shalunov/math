@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Actual same-model binary dyadic pushforward](preserved-codex/11122-binary-dyadic-pushforward/README.md) | Literal signed real evaluation and dyadic pushforward law; no old agreement/thinning or whole. |
 | §4.10.1 | [Actual founded Borel equality of all tagged rank-two symbols](preserved-codex/4101-third-symbol-borel/README.md) | Actual tagged rank-two Borel symbol equality; range remains. |
 | §4.10.1 | [Actual founded Borel validity and equality of original top records](preserved-codex/4101-third-record-borel/README.md) | Actual original-record equality and validity; no third-cut range. |
 | §4.10.1 | [Actual common raw rank-two carrier for two semantic record banks](preserved-codex/4101-third-merge/README.md) | Actual common-carrier record merge, not a global range theorem. |

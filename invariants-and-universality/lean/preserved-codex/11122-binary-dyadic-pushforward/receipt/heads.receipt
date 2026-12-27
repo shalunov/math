@@ -1,0 +1,594 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/heads.stdin
+LEAN_PATH original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/heads.stdin d1165945dcd0003e0446fee6848fca0fe7d9ed066fcdccf8e469e73702f1dbc4
+input obj/IU11122BinaryPushforward.olean 0ed5f8a623e3093cf6621b6c45ef6ac7c3a7a0312a9e919fc8d2237665c7ae4d
+def IU11122.Dig : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V x i => ∃ j, j = V.ordered V.empty i ∧ V.atPair x j V.one
+IU11122.dDig : ∀ (V : IU16410.ZFCModel) (x i : ℕ), V.D fun z => IU11122.Dig V (z x) (z i)
+def IU11122.TwoStep : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V b i a c => ∃ u, IU11121.NatAdd V.toSets a a u ∧ (IU11122.Dig V b i ∧ c = V.succ u ∨ ¬IU11122.Dig V b i ∧ c = u)
+IU11122.dTwoStep : ∀ (V : IU16410.ZFCModel) (b i a c : ℕ), V.D fun z => IU11122.TwoStep V (z b) (z i) (z a) (z c)
+@IU11122.two_on : ∀ {V : IU16410.ZFCModel} (b : V.obj) (i a : IU11121.ProductSpace.N V),
+  IU11122.Dig V b i.val → IU11122.TwoStep V b i.val a.val (a + a + 1).val
+@IU11122.two_off : ∀ {V : IU16410.ZFCModel} (b : V.obj) (i a : IU11121.ProductSpace.N V),
+  ¬IU11122.Dig V b i.val → IU11122.TwoStep V b i.val a.val (a + a).val
+def IU11122.Path2 : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V ω nul one' b f =>
+  V.Map f ω ω ∧
+    V.atPair f nul one' ∧
+      ∀ (i : V.obj), V.mem i ω → ∃ j a c, j = V.succ i ∧ V.atPair f i a ∧ V.atPair f j c ∧ IU11122.TwoStep V b i a c
+IU11122.dPath2 : ∀ (V : IU16410.ZFCModel) (ω nul one' b f : ℕ),
+  V.D fun z => IU11122.Path2 V (z ω) (z nul) (z one') (z b) (z f)
+def IU11122.BinaryRun : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V b f => IU11122.Path2 V V.omega V.empty V.empty b f
+def IU11122.Advance2 : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V b x y => ∃ i j a c, x = V.ordered i a ∧ y = V.ordered j c ∧ j = V.succ i ∧ IU11122.TwoStep V b i a c
+IU11122.binary_run : ∀ (V : IU16410.ZFCModel) (b : V.obj), ∃ f, IU11122.BinaryRun V b f
+def IU11122.digitNum : {V : IU16410.ZFCModel} →
+  {x f : V.obj} → IU11122.BinaryRun V x f → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V :=
+fun {V} {x f} hf i => ⟨V.app f i.val, ⋯⟩
+@IU11122.digit_start : ∀ {V : IU16410.ZFCModel} {x f : V.obj} (hf : IU11122.BinaryRun V x f), IU11122.digitNum hf 0 = 0
+@IU11122.digit_step : ∀ {V : IU16410.ZFCModel} {x f : V.obj} (hf : IU11122.BinaryRun V x f)
+  (i : IU11121.ProductSpace.N V),
+  IU11122.Dig V x i.val ∧ IU11122.digitNum hf (i + 1) = IU11122.digitNum hf i + IU11122.digitNum hf i + 1 ∨
+    ¬IU11122.Dig V x i.val ∧ IU11122.digitNum hf (i + 1) = IU11122.digitNum hf i + IU11122.digitNum hf i
+def IU11122.Match2 : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V x y n => ∀ (i : V.obj), V.mem i n → (IU11122.Dig V x i ↔ IU11122.Dig V y i)
+IU11122.dMatch2 : ∀ (V : IU16410.ZFCModel) (x y n : ℕ), V.D fun z => IU11122.Match2 V (z x) (z y) (z n)
+IU11122.match_next : ∀ (V : IU16410.ZFCModel) (x y i : V.obj),
+  IU11122.Match2 V x y (V.succ i) ↔ IU11122.Match2 V x y i ∧ (IU11122.Dig V x i ↔ IU11122.Dig V y i)
+@IU11122.child_lt : ∀ {V : IU16410.ZFCModel} {A₀ B₀ : IU11121.ProductSpace.N V}, A₀ < B₀ → A₀ + A₀ + 1 < B₀ + B₀
+@IU11122.digit_le : ∀ {V : IU16410.ZFCModel} {x f : V.obj} (hf : IU11122.BinaryRun V x f)
+  (i : IU11121.ProductSpace.N V),
+  IU11122.digitNum hf i + IU11122.digitNum hf i ≤ IU11122.digitNum hf (i + 1) ∧
+    IU11122.digitNum hf (i + 1) ≤ IU11122.digitNum hf i + IU11122.digitNum hf i + 1
+@IU11122.digit_compare : ∀ {V : IU16410.ZFCModel} {x y f g : V.obj} (hf : IU11122.BinaryRun V x f)
+  (hg : IU11122.BinaryRun V y g) (i : IU11121.ProductSpace.N V),
+  IU11122.digitNum hf i < IU11122.digitNum hg i → IU11122.digitNum hf (i + 1) < IU11122.digitNum hg (i + 1)
+@IU11122.digit_next_eq : ∀ {V : IU16410.ZFCModel} {x y f g : V.obj} (hf : IU11122.BinaryRun V x f)
+  (hg : IU11122.BinaryRun V y g) (i : IU11121.ProductSpace.N V),
+  IU11122.digitNum hf (i + 1) = IU11122.digitNum hg (i + 1) ↔
+    IU11122.digitNum hf i = IU11122.digitNum hg i ∧ (IU11122.Dig V x i.val ↔ IU11122.Dig V y i.val)
+@IU11122.prefix_iff : ∀ {V : IU16410.ZFCModel} {x y f g : V.obj} (hf : IU11122.BinaryRun V x f)
+  (hg : IU11122.BinaryRun V y g) (i : IU11121.ProductSpace.N V),
+  IU11122.Match2 V x y i.val ↔ IU11122.digitNum hf i = IU11122.digitNum hg i
+@IU11122.digit_bound : ∀ {V : IU16410.ZFCModel} {x d f : V.obj} (hf : IU11122.BinaryRun V x f) (hd : IU11122.Dyadic V d)
+  (i : IU11121.ProductSpace.N V), IU11122.digitNum hf i < hd.width i
+def IU11122.Branch : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V x u n e => ∀ (v : V.obj), V.mem v e ↔ V.mem v x ∧ IU11122.Match2 V v u n
+IU11122.dBranch : ∀ (V : IU16410.ZFCModel) (x u n e : ℕ), V.D fun z => IU11122.Branch V (z x) (z u) (z n) (z e)
+def IU11122.Tail : (V : IU16410.ZFCModel) → V.obj → V.obj → Bool → Prop :=
+fun V x n yes => ∀ (i : V.obj), V.mem i V.omega → ¬V.mem i n → (IU11122.Dig V x i ↔ yes = true)
+@IU11122.coord : ∀ {V : IU16410.ZFCModel} {j x b i μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ → V.mem i V.omega → V.mem (V.ordered V.empty i) j
+@IU11122.dig_iff : ∀ {V : IU16410.ZFCModel} {j x b u i μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    V.mem u x → V.mem i V.omega → (IU11122.Dig V u i ↔ V.app u (V.ordered V.empty i) = V.one)
+@IU11122.bit_equality : ∀ {V : IU16410.ZFCModel} {j x b u v i μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    V.mem u x →
+      V.mem v x →
+        V.mem i V.omega →
+          ((IU11122.Dig V u i ↔ IU11122.Dig V v i) ↔ V.app u (V.ordered V.empty i) = V.app v (V.ordered V.empty i))
+@IU11122.all_bits : ∀ {V : IU16410.ZFCModel} {j x b u v μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ → V.mem u x → V.mem v x → IU11122.Match2 V u v V.omega → u = v
+@IU11122.splice : ∀ {V : IU16410.ZFCModel} {j x b u μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    V.mem u x → ∀ (n : V.obj) (yes : Bool), ∃ v, V.mem v x ∧ IU11122.Match2 V v u n ∧ IU11122.Tail V v n yes
+@IU11122.branch_fin : ∀ {V : IU16410.ZFCModel} {j x b s n μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ → V.mem n V.omega → V.Product V.one n s → IU11121.FiniteSubset V.toSets s j
+@IU11122.branch_cylinder : ∀ {V : IU16410.ZFCModel} {j x b u s n μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    V.mem u x →
+      V.mem n V.omega →
+        V.Product V.one n s →
+          ∃ a, V.Map a s V.two ∧ ∀ (e : V.obj), IU11122.Branch V x u n e ↔ IU11121.Cylinder V.toSets x s a e
+@IU11122.branch_event : ∀ {V : IU16410.ZFCModel} {j x b u n μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ → V.mem u x → V.mem n V.omega → ∃ e, V.mem e b ∧ IU11122.Branch V x u n e
+@IU11122.double_unique : ∀ {V : IU16410.ZFCModel} {x y z : V.obj},
+  IU11121.Cut V.toSets x →
+    IU11121.Cut V.toSets y → IU11121.Cut V.toSets z → IU11121.Add V.toSets x x z → IU11121.Add V.toSets y y z → x = y
+@IU11122.half_mass : ∀ {V : IU16410.ZFCModel} {x y : V.obj} {D₀ : IU11121.ProductSpace.N V},
+  IU11121.Cut V.toSets x →
+    IU11121.Add V.toSets x x y → 0 < D₀ → IU11121.ProductSpace.Weight 1 D₀ y → IU11121.ProductSpace.Weight 1 (D₀ + D₀) x
+@IU11122.equal_branches : ∀ {V : IU16410.ZFCModel} {j x b u v e t n μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    V.mem u x →
+      V.mem v x → V.mem n V.omega → IU11122.Branch V x u n e → IU11122.Branch V x v n t → V.app μ e = V.app μ t
+@IU11122.branch_split : ∀ {V : IU16410.ZFCModel} {j x b u e t n μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    V.mem u x →
+      V.mem n V.omega →
+        IU11122.Branch V x u n e →
+          IU11122.Branch V x u (V.succ n) t → V.mem t b → IU11121.Add V.toSets (V.app μ t) (V.app μ t) (V.app μ e)
+@IU11122.branch_weight : ∀ {V : IU16410.ZFCModel} {j x b u d e μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (hd : IU11122.Dyadic V d),
+      V.mem u x →
+        ∀ (i : IU11121.ProductSpace.N V),
+          V.mem e b → IU11122.Branch V x u i.val e → IU11121.ProductSpace.Weight 1 (hd.width i) (V.app μ e)
+def IU11122.BranchLimit : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V x b μ u P t =>
+  V.Map P V.omega b ∧
+    IU11121.Inc V.toSets P ∧
+      (∀ (n : V.obj), V.mem n V.omega → ∀ (v : V.obj), V.mem v (V.app P n) ↔ V.mem v x ∧ ¬IU11122.Match2 V v u n) ∧
+        V.mem t b ∧
+          IU11121.Diff V.toSets x (V.singleton u) t ∧
+            IU11121.UnionSeq V.toSets P t ∧
+              ∀ (q : V.obj), V.mem q (V.app μ t) ↔ ∃ n, V.mem n V.omega ∧ V.mem q (V.app μ (V.app P n))
+@IU11122.branch_continuity : ∀ {V : IU16410.ZFCModel} {j x b u μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ → V.mem u x → ∃ P t, IU11122.BranchLimit V x b μ u P t
+@IU11122.branch_null : ∀ {V : IU16410.ZFCModel} {j x b u d μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    IU11122.Dyadic V d →
+      V.mem u x → V.mem (V.singleton u) b ∧ V.app μ (V.singleton u) = V.empty ∧ ∃ P t, IU11122.BranchLimit V x b μ u P t
+def IU11122.edge2 : {V : IU16410.ZFCModel} →
+  {x f : V.obj} → IU11122.BinaryRun V x f → Bool → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V :=
+fun {V} {x f} hf hi n => if hi = true then IU11122.digitNum hf n + 1 else IU11122.digitNum hf n
+def IU11122.Track : (V : IU16410.ZFCModel) → Bool → Bool → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V hi rev a b f d n =>
+  ∃ t v w p q,
+    V.atPair f n t ∧
+      (if hi = true then v = V.succ t else v = t) ∧
+        V.atPair d n w ∧
+          IU11121.NatMul V.toSets a w p ∧ IU11121.NatMul V.toSets v b q ∧ if rev = true then V.sub q p else V.sub p q
+IU11122.dTrack : ∀ (V : IU16410.ZFCModel) (hi rev : Bool) (a b f d n : ℕ),
+  V.D fun z => IU11122.Track V hi rev (z a) (z b) (z f) (z d) (z n)
+@IU11122.track_iff : ∀ {V : IU16410.ZFCModel} {x d f : V.obj} (hf : IU11122.BinaryRun V x f) (hd : IU11122.Dyadic V d)
+  (hi rev : Bool) (a b n : IU11121.ProductSpace.N V),
+  IU11122.Track V hi rev a.val b.val f d n.val ↔
+    if rev = true then IU11122.edge2 hf hi n * b ≤ a * hd.width n else a * hd.width n ≤ IU11122.edge2 hf hi n * b
+@IU11122.track_induct : ∀ {V : IU16410.ZFCModel} {x d f : V.obj} (hf : IU11122.BinaryRun V x f)
+  (hd : IU11122.Dyadic V d) (hi rev : Bool) (i j : IU11121.ProductSpace.N V),
+  i ≤ j →
+    (∀ (n : IU11121.ProductSpace.N V),
+        i ≤ n →
+          if rev = true then IU11122.edge2 hf hi (n + 1) ≤ IU11122.edge2 hf hi n + IU11122.edge2 hf hi n
+          else IU11122.edge2 hf hi n + IU11122.edge2 hf hi n ≤ IU11122.edge2 hf hi (n + 1)) →
+      if rev = true then IU11122.edge2 hf hi j * hd.width i ≤ IU11122.edge2 hf hi i * hd.width j
+      else IU11122.edge2 hf hi i * hd.width j ≤ IU11122.edge2 hf hi j * hd.width i
+@IU11122.nested2 : ∀ {V : IU16410.ZFCModel} {x d f : V.obj} (hf : IU11122.BinaryRun V x f) (hd : IU11122.Dyadic V d)
+  {i j : IU11121.ProductSpace.N V},
+  i ≤ j →
+    IU11122.digitNum hf i * hd.width j ≤ IU11122.digitNum hf j * hd.width i ∧
+      (IU11122.digitNum hf j + 1) * hd.width i ≤ (IU11122.digitNum hf i + 1) * hd.width j
+def IU11122.LessQ : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V p q => ∃ u v, IU11122.Rise V p u ∧ IU11122.Rise V q v ∧ IU11121.RatLT V.toSets u v
+IU11122.dLessQ : ∀ (V : IU16410.ZFCModel) (p q : ℕ), V.D fun z => IU11122.LessQ V (z p) (z q)
+@IU11122.lessQ_iff : ∀ {V : IU16410.ZFCModel} {p q : V.obj},
+  IU11122.LessQ V p q ↔ IU11122.SignedQ V p ∧ IU11122.SignedQ V q ∧ IU11122.SignedLT V p q
+@IU11122.lessQ_trans : ∀ {V : IU16410.ZFCModel} {p q r : V.obj},
+  IU11122.LessQ V p q → IU11122.LessQ V q r → IU11122.LessQ V p r
+@IU11122.lessQ_between : ∀ {V : IU16410.ZFCModel} {p q : V.obj},
+  IU11122.LessQ V p q → ∃ r, IU11122.LessQ V p r ∧ IU11122.LessQ V r q
+@IU11122.lessQ_pp : ∀ {V : IU16410.ZFCModel} {A₀ B₀ C₀ D₀ : IU11121.ProductSpace.N V},
+  0 < B₀ → 0 < D₀ → (IU11122.LessQ V (IU11122.plusQ A₀ B₀) (IU11122.plusQ C₀ D₀) ↔ A₀ * D₀ < C₀ * B₀)
+@IU11122.lessQ_mono : ∀ {V : IU16410.ZFCModel} {p : V.obj} {A₀ B₀ C₀ D₀ : IU11121.ProductSpace.N V},
+  0 < B₀ →
+    0 < D₀ → A₀ * D₀ ≤ C₀ * B₀ → IU11122.LessQ V p (IU11122.plusQ A₀ B₀) → IU11122.LessQ V p (IU11122.plusQ C₀ D₀)
+def IU11122.Principal : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V r y => ∀ (q : V.obj), V.mem q y ↔ IU11122.LessQ V q r
+@IU11122.principal_unique : ∀ {V : IU16410.ZFCModel} {x y r : V.obj},
+  IU11122.Principal V r y → IU11122.Principal V r x → y = x
+@IU11122.principal_zero : ∀ {V : IU16410.ZFCModel} {x : V.obj},
+  IU11122.Principal V (IU11122.plusQ 0 1) x → IU11122.ZeroCut V x
+@IU11122.principal_equal : ∀ {V : IU16410.ZFCModel} {x : V.obj} {A₀ B₀ C₀ D₀ : IU11121.ProductSpace.N V},
+  0 < B₀ →
+    0 < D₀ →
+      A₀ * D₀ = C₀ * B₀ → IU11122.Principal V (IU11122.plusQ A₀ B₀) x → IU11122.Principal V (IU11122.plusQ C₀ D₀) x
+def IU11122.DyadHit : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V d f n p =>
+  ∃ a w r t, V.atPair f n a ∧ V.atPair d n w ∧ r = V.ordered a w ∧ t = V.ordered V.empty r ∧ IU11122.LessQ V p t
+IU11122.dDyadHit : ∀ (V : IU16410.ZFCModel) (d f n p : ℕ), V.D fun z => IU11122.DyadHit V (z d) (z f) (z n) (z p)
+@IU11122.hit_iff : ∀ {V : IU16410.ZFCModel} {x d f p : V.obj} (hd : IU11122.Dyadic V d) (hf : IU11122.BinaryRun V x f)
+  (n : IU11121.ProductSpace.N V),
+  IU11122.DyadHit V d f n.val p ↔ IU11122.LessQ V p (IU11122.plusQ (IU11122.digitNum hf n) (hd.width n))
+def IU11122.BinaryLimit : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V d f y => ∀ (p : V.obj), V.mem p y ↔ ∃ n, V.mem n V.omega ∧ IU11122.DyadHit V d f n p
+IU11122.dBinaryLimit : ∀ (V : IU16410.ZFCModel) (d f y : ℕ), V.D fun z => IU11122.BinaryLimit V (z d) (z f) (z y)
+@IU11122.binary_spec : ∀ {V : IU16410.ZFCModel} {x y d f p : V.obj} (hd : IU11122.Dyadic V d)
+  (hf : IU11122.BinaryRun V x f),
+  IU11122.BinaryLimit V d f y →
+    (V.mem p y ↔ ∃ n, IU11122.LessQ V p (IU11122.plusQ (IU11122.digitNum hf n) (hd.width n)))
+IU11122.binary_limit : ∀ (V : IU16410.ZFCModel) (d f : V.obj), ∃ y, IU11122.BinaryLimit V d f y
+@IU11122.binary_upper : ∀ {V : IU16410.ZFCModel} {x y d f p : V.obj} (hd : IU11122.Dyadic V d)
+  (hf : IU11122.BinaryRun V x f),
+  IU11122.BinaryLimit V d f y →
+    V.mem p y →
+      ∀ (i : IU11121.ProductSpace.N V), IU11122.LessQ V p (IU11122.plusQ (IU11122.digitNum hf i + 1) (hd.width i))
+@IU11122.binary_unit : ∀ {V : IU16410.ZFCModel} {x y d f : V.obj},
+  IU11122.Dyadic V d →
+    IU11122.BinaryRun V x f →
+      IU11122.BinaryLimit V d f y →
+        (∀ (p : V.obj), IU11122.LessQ V p (IU11122.plusQ 0 1) → V.mem p y) ∧
+          ∀ (p : V.obj), V.mem p y → IU11122.LessQ V p (IU11122.plusQ 1 1)
+@IU11122.binary_signed : ∀ {V : IU16410.ZFCModel} {x y d f : V.obj},
+  IU11122.Dyadic V d → IU11122.BinaryRun V x f → IU11122.BinaryLimit V d f y → IU11122.SignedCut V y
+structure IU11122.BinaryEval (V : IU16410.ZFCModel) (x d S F : V.obj) : Prop
+number of parameters: 5
+fields:
+  IU11122.BinaryEval.dy : IU11122.Dyadic V d
+  IU11122.BinaryEval.signed : ∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z
+  IU11122.BinaryEval.graph : V.Map F x S
+  IU11122.BinaryEval.reads : ∀ (u : V.obj),
+      V.mem u x → ∃ f, IU11122.BinaryRun V u f ∧ IU11122.BinaryLimit V d f (V.app F u)
+constructor:
+  IU11122.BinaryEval.mk {V : IU16410.ZFCModel} {x d S F : V.obj} (dy : IU11122.Dyadic V d)
+    (signed : ∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) (graph : V.Map F x S)
+    (reads : ∀ (u : V.obj), V.mem u x → ∃ f, IU11122.BinaryRun V u f ∧ IU11122.BinaryLimit V d f (V.app F u)) :
+    IU11122.BinaryEval V x d S F
+@IU11122.build_binary : ∀ {V : IU16410.ZFCModel} {d S : V.obj},
+  IU11122.Dyadic V d →
+    (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) → ∀ (x : V.obj), ∃ F, IU11122.BinaryEval V x d S F
+@IU11122.binary_value_unique : ∀ {V : IU16410.ZFCModel} {x y d f g z : V.obj},
+  IU11122.Dyadic V d →
+    IU11122.BinaryRun V x f →
+      IU11122.BinaryLimit V d f y → IU11122.BinaryRun V x g → IU11122.BinaryLimit V d g z → y = z
+def IU11122.BinaryStage : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V d ω nul q n u => ∃ f, IU11122.Path2 V ω nul nul u f ∧ IU11122.DyadHit V d f n q
+IU11122.dBinaryStage : ∀ (V : IU16410.ZFCModel) (d ω nul q n u : ℕ),
+  V.D fun z => IU11122.BinaryStage V (z d) (z ω) (z nul) (z q) (z n) (z u)
+@IU11122.stage_iff : ∀ {V : IU16410.ZFCModel} {u d f q : V.obj} (hd : IU11122.Dyadic V d) (hf : IU11122.BinaryRun V u f)
+  (n : IU11121.ProductSpace.N V),
+  IU11122.BinaryStage V d V.omega V.empty q n.val u ↔
+    IU11122.LessQ V q (IU11122.plusQ (IU11122.digitNum hf n) (hd.width n))
+@IU11122.stage_local : ∀ {V : IU16410.ZFCModel} {j x b d n μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    IU11122.Dyadic V d →
+      ∀ (q : V.obj),
+        V.mem n V.omega →
+          ∃ e,
+            IU11121.ProductSpace.Local V j x e ∧
+              ∀ (u : V.obj), V.mem u e ↔ V.mem u x ∧ IU11122.BinaryStage V d V.omega V.empty q n u
+@IU11122.binary_ray : ∀ {V : IU16410.ZFCModel} {j x b d μ F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    IU11122.BinaryEval V x d S F → ∀ (q : V.obj), IU11122.Observed V x b fun u => V.mem q (V.app F u)
+@IU11122.binary_meas : ∀ {V : IU16410.ZFCModel} {j x b c d μ F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    IU11122.BinaryEval V x d S F → IU11122.Rays V S c → IU11121.Meas V.toSets x b S c F
+@IU11122.binary_push : ∀ {V : IU16410.ZFCModel} {j x b c d μ F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    IU11122.BinaryEval V x d S F →
+      IU11122.Rays V S c → ∃ ν, IU11121.Probability V.toSets S c ν ∧ IU11122.PushLaw V x b μ c F ν
+@IU11122.binary_half : ∀ {V : IU16410.ZFCModel} {A₀ B₀ : IU11121.ProductSpace.N V},
+  A₀ < B₀ + B₀ → ∃ a < B₀, A₀ = a + a ∨ A₀ = a + a + 1
+def IU11122.RealizedPrefix : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V x d ω nul n =>
+  ∀ (w : V.obj),
+    V.atPair d n w → ∀ (a : V.obj), V.mem a w → ∃ u f, V.mem u x ∧ IU11122.Path2 V ω nul nul u f ∧ V.atPair f n a
+IU11122.dRealizedPrefix : ∀ (V : IU16410.ZFCModel) (x d ω nul n : ℕ),
+  V.D fun z => IU11122.RealizedPrefix V (z x) (z d) (z ω) (z nul) (z n)
+@IU11122.realized_iff : ∀ {V : IU16410.ZFCModel} {d : V.obj} (hd : IU11122.Dyadic V d) (x : V.obj)
+  (n : IU11121.ProductSpace.N V),
+  IU11122.RealizedPrefix V x d V.omega V.empty n.val ↔
+    ∀ a < hd.width n, ∃ u f, V.mem u x ∧ ∃ (hf : IU11122.BinaryRun V u f), IU11122.digitNum hf n = a
+@IU11122.binary_every : ∀ {V : IU16410.ZFCModel} {j x b d μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (hd : IU11122.Dyadic V d) (i a : IU11121.ProductSpace.N V),
+      a < hd.width i → ∃ u f, V.mem u x ∧ ∃ (hf : IU11122.BinaryRun V u f), IU11122.digitNum hf i = a
+@IU11122.low_tail : ∀ {V : IU16410.ZFCModel} {y u d f : V.obj} (hd : IU11122.Dyadic V d) (hf : IU11122.BinaryRun V u f),
+  IU11122.BinaryLimit V d f y →
+    ∀ (n : IU11121.ProductSpace.N V),
+      IU11122.Tail V u n.val false → IU11122.Principal V (IU11122.plusQ (IU11122.digitNum hf n) (hd.width n)) y
+@IU11122.rise_after : ∀ {V : IU16410.ZFCModel} {y u d f : V.obj} (hd : IU11122.Dyadic V d)
+  (hf : IU11122.BinaryRun V u f),
+  IU11122.BinaryLimit V d f y →
+    ∀ {n m : IU11121.ProductSpace.N V},
+      n ≤ m → IU11122.Dig V u m.val → V.mem (IU11122.plusQ (IU11122.digitNum hf n) (hd.width n)) y
+@IU11122.low_end : ∀ {V : IU16410.ZFCModel} {y u d f : V.obj} (hd : IU11122.Dyadic V d) (hf : IU11122.BinaryRun V u f),
+  IU11122.BinaryLimit V d f y →
+    ∀ (n : IU11121.ProductSpace.N V),
+      ¬V.mem (IU11122.plusQ (IU11122.digitNum hf n) (hd.width n)) y ↔ IU11122.Tail V u n.val false
+@IU11122.prefix_ray : ∀ {V : IU16410.ZFCModel} {y u d f : V.obj} (hd : IU11122.Dyadic V d)
+  (hf : IU11122.BinaryRun V u f),
+  IU11122.BinaryLimit V d f y →
+    ∀ (n a : IU11121.ProductSpace.N V),
+      V.mem (IU11122.plusQ a (hd.width n)) y ↔
+        a < IU11122.digitNum hf n ∨ a = IU11122.digitNum hf n ∧ ¬IU11122.Tail V u n.val false
+@IU11122.low_canonical : ∀ {V : IU16410.ZFCModel} {y u d f : V.obj} (hd : IU11122.Dyadic V d)
+  (hf : IU11122.BinaryRun V u f),
+  IU11122.BinaryLimit V d f y →
+    ∀ (n : IU11121.ProductSpace.N V),
+      IU11122.Principal V (IU11122.plusQ (IU11122.digitNum hf n) (hd.width n)) y ↔ IU11122.Tail V u n.val false
+@IU11122.upper_mesh : ∀ {V : IU16410.ZFCModel} {A₀ B₀ D₀ M₀ k l : IU11121.ProductSpace.N V},
+  A₀ * D₀ < k * B₀ → D₀ * B₀ < M₀ → k * M₀ ≤ (l + 1) * D₀ → A₀ * M₀ < l * B₀
+@IU11122.high_tail : ∀ {V : IU16410.ZFCModel} {y u d f : V.obj} (hd : IU11122.Dyadic V d)
+  (hf : IU11122.BinaryRun V u f),
+  IU11122.BinaryLimit V d f y →
+    ∀ (n : IU11121.ProductSpace.N V),
+      IU11122.Tail V u n.val true → IU11122.Principal V (IU11122.plusQ (IU11122.digitNum hf n + 1) (hd.width n)) y
+@IU11122.high_canonical : ∀ {V : IU16410.ZFCModel} {y u d f : V.obj} (hd : IU11122.Dyadic V d)
+  (hf : IU11122.BinaryRun V u f),
+  IU11122.BinaryLimit V d f y →
+    ∀ (n : IU11121.ProductSpace.N V),
+      IU11122.Principal V (IU11122.plusQ (IU11122.digitNum hf n + 1) (hd.width n)) y ↔ IU11122.Tail V u n.val true
+def IU11122.PrefixValue : (V : IU16410.ZFCModel) → V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → Prop :=
+fun V u n a => ∃ f, ∃ (hf : IU11122.BinaryRun V u f), IU11122.digitNum hf n = a
+def IU11122.TailCode : (V : IU16410.ZFCModel) →
+  V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → Bool → V.obj → Prop :=
+fun V x n a bit u => V.mem u x ∧ IU11122.PrefixValue V u n a ∧ IU11122.Tail V u n.val bit
+@IU11122.prefix_value_iff : ∀ {V : IU16410.ZFCModel} {u f : V.obj} (hf : IU11122.BinaryRun V u f)
+  (n a : IU11121.ProductSpace.N V), IU11122.PrefixValue V u n a ↔ IU11122.digitNum hf n = a
+@IU11122.canonical_class : ∀ {V : IU16410.ZFCModel} {x u d F S : V.obj} (ev : IU11122.BinaryEval V x d S F),
+  V.mem u x →
+    ∀ (n k : IU11121.ProductSpace.N V),
+      IU11122.Principal V (IU11122.plusQ k (⋯.width n)) (V.app F u) ↔
+        IU11122.TailCode V x n k false u ∨ ∃ a, k = a + 1 ∧ IU11122.TailCode V x n a true u
+@IU11122.extreme_iff : ∀ {V : IU16410.ZFCModel} {x u d F S : V.obj},
+  IU11122.BinaryEval V x d S F →
+    V.mem u x →
+      (IU11122.ZeroCut V (V.app F u) ↔ IU11122.Tail V u V.empty false) ∧
+        (IU11122.Principal V (IU11122.plusQ 1 1) (V.app F u) ↔ IU11122.Tail V u V.empty true)
+@IU11122.tail_unique : ∀ {V : IU16410.ZFCModel} {j x b u v μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ {n a : IU11121.ProductSpace.N V} {bit : Bool},
+      IU11122.TailCode V x n a bit u → IU11122.TailCode V x n a bit v → u = v
+@IU11122.tail_exists : ∀ {V : IU16410.ZFCModel} {j x b d μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (hd : IU11122.Dyadic V d) (n a : IU11121.ProductSpace.N V),
+      a < hd.width n →
+        ∀ (bit : Bool),
+          ∃ u,
+            IU11122.TailCode V x n a bit u ∧
+              V.mem (V.singleton u) b ∧ V.app μ (V.singleton u) = V.empty ∧ ∃ P t, IU11122.BranchLimit V x b μ u P t
+def IU11122.NullPath : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V x b μ u =>
+  V.mem u x ∧ V.mem (V.singleton u) b ∧ V.app μ (V.singleton u) = V.empty ∧ ∃ P t, IU11122.BranchLimit V x b μ u P t
+def IU11122.Extremes : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V x b μ F =>
+  ∃ u v,
+    u ≠ v ∧
+      IU11122.NullPath V x b μ u ∧
+        IU11122.NullPath V x b μ v ∧
+          IU11122.Tail V u V.empty false ∧
+            IU11122.Tail V v V.empty true ∧
+              ∀ (t : V.obj),
+                V.mem t x →
+                  (IU11122.ZeroCut V (V.app F t) ↔ t = u) ∧
+                    (IU11122.Principal V (IU11122.plusQ 1 1) (V.app F t) ↔ t = v)
+def IU11122.SharedBoundary : (V : IU16410.ZFCModel) →
+  V.obj →
+    V.obj → V.obj → V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → Prop :=
+fun V x b μ F n a D =>
+  ∃ u v,
+    u ≠ v ∧
+      IU11122.NullPath V x b μ u ∧
+        IU11122.NullPath V x b μ v ∧
+          IU11122.TailCode V x n a true u ∧
+            IU11122.TailCode V x n (a + 1) false v ∧
+              V.app F u = V.app F v ∧
+                ∀ (t : V.obj), V.mem t x → (IU11122.Principal V (IU11122.plusQ (a + 1) D) (V.app F t) ↔ t = u ∨ t = v)
+@IU11122.different_tails : ∀ {V : IU16410.ZFCModel} {u v : V.obj} {n : IU11121.ProductSpace.N V},
+  IU11122.Tail V u n.val false → IU11122.Tail V v n.val true → u ≠ v
+@IU11122.next_injective : ∀ {V : IU16410.ZFCModel} {a b : IU11121.ProductSpace.N V}, a + 1 = b + 1 → a = b
+@IU11122.extreme_codes : ∀ {V : IU16410.ZFCModel} {j x b d μ F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ → IU11122.BinaryEval V x d S F → IU11122.Extremes V x b μ F
+@IU11122.boundary_codes : ∀ {V : IU16410.ZFCModel} {j x b d μ F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (ev : IU11122.BinaryEval V x d S F) (n a : IU11121.ProductSpace.N V),
+      a + 1 < ⋯.width n → IU11122.SharedBoundary V x b μ F n a (⋯.width n)
+def IU11122.Cell : (V : IU16410.ZFCModel) →
+  V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj → Prop :=
+fun V S a D e => ∀ (y : V.obj), V.mem y e ↔ V.mem y S ∧ V.mem (IU11122.plusQ a D) y ∧ ¬V.mem (IU11122.plusQ (a + 1) D) y
+@IU11122.realize_observed : ∀ {V : IU16410.ZFCModel} {c S : V.obj} {P : V.obj → Prop},
+  IU11121.Sigma V.toSets S c → IU11122.Observed V S c P → ∃ e, V.mem e c ∧ ∀ (y : V.obj), V.mem y e ↔ V.mem y S ∧ P y
+@IU11122.cell_event : ∀ {V : IU16410.ZFCModel} {c S : V.obj},
+  IU11122.Rays V S c → ∀ (a D : IU11121.ProductSpace.N V), ∃ e, V.mem e c ∧ IU11122.Cell V S a D e
+@IU11122.cell_test : ∀ {V : IU16410.ZFCModel} {x u d e F S : V.obj} (ev : IU11122.BinaryEval V x d S F),
+  V.mem u x →
+    ∀ {a n : IU11121.ProductSpace.N V},
+      IU11122.Cell V S a (⋯.width n) e →
+        (V.mem (V.app F u) e ↔
+          IU11122.PrefixValue V u n a ∧ ¬IU11122.Tail V u n.val false ∨ IU11122.TailCode V x n (a + 1) false u)
+@IU11122.prefix_mismatch : ∀ {V : IU16410.ZFCModel} {v : V.obj} {n a : IU11121.ProductSpace.N V},
+  IU11122.PrefixValue V v n a → ¬IU11122.PrefixValue V v n (a + 1)
+@IU11122.cell_delta : ∀ {V : IU16410.ZFCModel} {x u d e r t F S : V.obj} (ev : IU11122.BinaryEval V x d S F)
+  {a n : IU11121.ProductSpace.N V},
+  IU11122.PrefixValue V u n a →
+    IU11122.Cell V S a (⋯.width n) e →
+      IU11121.Pre V.toSets x F e t →
+        IU11122.Branch V x u n.val r →
+          ∀ (v : V.obj),
+            (V.mem v r ∧ ¬V.mem v t ↔ IU11122.TailCode V x n a false v) ∧
+              (V.mem v t ∧ ¬V.mem v r ↔ IU11122.TailCode V x n (a + 1) false v)
+@IU11122.measure_remove : ∀ {V : IU16410.ZFCModel} {x b c a μ : V.obj},
+  IU11121.Probability V.toSets x b μ →
+    V.mem a b → V.mem c b → IU11121.Stronger V.toSets μ a c → V.sub (V.app μ a) (V.app μ c)
+@IU11122.measure_same : ∀ {V : IU16410.ZFCModel} {x b c a μ : V.obj},
+  IU11121.Probability V.toSets x b μ →
+    V.mem a b → V.mem c b → IU11121.Stronger V.toSets μ a c → IU11121.Stronger V.toSets μ c a → V.app μ a = V.app μ c
+def IU11122.BoundaryAdjustment : (V : IU16410.ZFCModel) →
+  V.obj →
+    V.obj →
+      V.obj →
+        IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj → V.obj → V.obj → Prop :=
+fun V x b μ n a D u r t =>
+  IU11122.NullPath V x b μ u ∧
+    IU11122.TailCode V x n a false u ∧
+      IU11121.Diff V.toSets r t (V.singleton u) ∧
+        (a + 1 < D →
+            ∃ v,
+              IU11122.NullPath V x b μ v ∧
+                IU11122.TailCode V x n (a + 1) false v ∧ IU11121.Diff V.toSets t r (V.singleton v)) ∧
+          (a + 1 = D → IU11121.Diff V.toSets t r V.empty)
+def IU11122.CellLaw : (V : IU16410.ZFCModel) →
+  V.obj →
+    V.obj →
+      V.obj →
+        V.obj →
+          V.obj →
+            V.obj →
+              V.obj → V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → Prop :=
+fun V j x b μ S c F ν n a D =>
+  ∃ e t r u s z,
+    V.mem e c ∧
+      IU11122.Cell V S a D e ∧
+        V.mem t b ∧
+          IU11121.Pre V.toSets x F e t ∧
+            V.mem r b ∧
+              IU11122.Branch V x u n.val r ∧
+                V.Product V.one n.val s ∧
+                  IU11121.FiniteSubset V.toSets s j ∧
+                    V.Map z s V.two ∧
+                      IU11121.Cylinder V.toSets x s z r ∧
+                        IU11122.BoundaryAdjustment V x b μ n a D u r t ∧
+                          V.app ν e = V.app μ t ∧ V.app μ t = V.app μ r ∧ IU11121.ProductSpace.Weight 1 D (V.app ν e)
+@IU11122.boundary_adjust : ∀ {V : IU16410.ZFCModel} {j x b u d e r t μ F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (ev : IU11122.BinaryEval V x d S F) {a n : IU11121.ProductSpace.N V},
+      IU11122.TailCode V x n a false u →
+        IU11122.Cell V S a (⋯.width n) e →
+          IU11121.Pre V.toSets x F e t →
+            IU11122.Branch V x u n.val r → IU11122.BoundaryAdjustment V x b μ n a (⋯.width n) u r t
+@IU11122.dyadic_cell_law : ∀ {V : IU16410.ZFCModel} {j x b c d μ ν F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (ev : IU11122.BinaryEval V x d S F),
+      IU11122.Rays V S c →
+        IU11122.PushLaw V x b μ c F ν →
+          ∀ (n a : IU11121.ProductSpace.N V), a < ⋯.width n → IU11122.CellLaw V j x b μ S c F ν n a (⋯.width n)
+def IU11122.ClosedLower : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S a D e => ∃ r t, r = V.ordered a D ∧ t = V.ordered V.empty r ∧ ∀ (y : V.obj), V.mem y e ↔ V.mem y S ∧ ¬V.mem t y
+IU11122.dClosedLower : ∀ (V : IU16410.ZFCModel) (S a den e : ℕ),
+  V.D fun z => IU11122.ClosedLower V (z S) (z a) (z den) (z e)
+@IU11122.closed_lower_iff : ∀ {V : IU16410.ZFCModel} {e S : V.obj} {a D : IU11121.ProductSpace.N V},
+  IU11122.ClosedLower V S a.val D.val e ↔ ∀ (y : V.obj), V.mem y e ↔ V.mem y S ∧ ¬V.mem (IU11122.plusQ a D) y
+@IU11122.closed_lower_event : ∀ {V : IU16410.ZFCModel} {c S : V.obj},
+  IU11122.Rays V S c → ∀ (a D : IU11121.ProductSpace.N V), ∃ e, V.mem e c ∧ IU11122.ClosedLower V S a.val D.val e
+@IU11122.closed_lower_next : ∀ {V : IU16410.ZFCModel} {c e r t ν S : V.obj},
+  IU11121.Probability V.toSets S c ν →
+    (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+      ∀ {a D : IU11121.ProductSpace.N V},
+        0 < D →
+          V.mem e c →
+            V.mem t c →
+              V.mem r c →
+                IU11122.ClosedLower V S a.val D.val e →
+                  IU11122.ClosedLower V S (a + 1).val D.val t →
+                    IU11122.Cell V S a D r →
+                      IU11121.ProductSpace.Weight a D (V.app ν e) →
+                        IU11121.ProductSpace.Weight 1 D (V.app ν r) → IU11121.ProductSpace.Weight (a + 1) D (V.app ν t)
+@IU11122.closed_zero : ∀ {V : IU16410.ZFCModel} {j x b c d e μ ν F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    IU11122.BinaryEval V x d S F →
+      IU11122.PushLaw V x b μ c F ν →
+        ∀ {D : IU11121.ProductSpace.N V},
+          0 < D →
+            V.mem e c →
+              IU11122.ClosedLower V S (IU11121.ProductSpace.N.val 0) D.val e →
+                IU11121.ProductSpace.Weight 0 D (V.app ν e)
+def IU11122.LowerMass : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S c ν a D =>
+  V.sub a D →
+    ∃ e w,
+      V.mem e c ∧
+        IU11122.ClosedLower V S a D e ∧ V.atPair ν e w ∧ ∀ (q : V.obj), V.mem q w ↔ IU11121.ProductSpace.Low V a D q
+IU11122.dLowerMass : ∀ (V : IU16410.ZFCModel) (S c ν a den : ℕ),
+  V.D fun z => IU11122.LowerMass V (z S) (z c) (z ν) (z a) (z den)
+@IU11122.lower_mass_iff : ∀ {V : IU16410.ZFCModel} {c ν S : V.obj},
+  IU11121.Probability V.toSets S c ν →
+    ∀ (a D : IU11121.ProductSpace.N V),
+      IU11122.LowerMass V S c ν a.val D.val ↔
+        a ≤ D → ∃ e, V.mem e c ∧ IU11122.ClosedLower V S a.val D.val e ∧ IU11121.ProductSpace.Weight a D (V.app ν e)
+@IU11122.dyadic_cumulative : ∀ {V : IU16410.ZFCModel} {j x b c d μ ν F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (ev : IU11122.BinaryEval V x d S F),
+      IU11122.Rays V S c →
+        IU11121.Probability V.toSets S c ν →
+          IU11122.PushLaw V x b μ c F ν →
+            ∀ (n a : IU11121.ProductSpace.N V),
+              a ≤ ⋯.width n →
+                ∃ e t,
+                  V.mem e c ∧
+                    IU11122.ClosedLower V S a.val (⋯.width n).val e ∧
+                      V.mem t b ∧
+                        IU11121.Pre V.toSets x F e t ∧
+                          V.app ν e = V.app μ t ∧ IU11121.ProductSpace.Weight a (⋯.width n) (V.app ν e)
+@IU11122.signed_singleton : ∀ {V : IU16410.ZFCModel} {c z S : V.obj},
+  (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) → IU11122.Rays V S c → V.mem z S → V.mem (V.singleton z) c
+@IU11122.scarce_null : ∀ {V : IU16410.ZFCModel} {j x b d e μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    IU11122.Dyadic V d → V.mem e b → (∀ (u v : V.obj), V.mem u e → V.mem v e → u = v) → V.app μ e = V.empty
+@IU11122.dyadic_fiber_null : ∀ {V : IU16410.ZFCModel} {j x b d e z μ F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (ev : IU11122.BinaryEval V x d S F),
+      V.mem e b →
+        IU11121.Pre V.toSets x F (V.singleton z) e →
+          ∀ (n k : IU11121.ProductSpace.N V), IU11122.Principal V (IU11122.plusQ k (⋯.width n)) z → V.app μ e = V.empty
+def IU11122.DyadicPoint : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → Prop :=
+fun V x b μ S c F ν a D =>
+  ∃ z u e,
+    V.mem z S ∧
+      IU11122.Principal V (IU11122.plusQ a D) z ∧
+        V.mem u x ∧
+          V.app F u = z ∧
+            V.mem (V.singleton z) c ∧
+              V.mem e b ∧
+                IU11121.Pre V.toSets x F (V.singleton z) e ∧ V.app μ e = V.empty ∧ V.app ν (V.singleton z) = V.empty
+@IU11122.dyadic_point : ∀ {V : IU16410.ZFCModel} {j x b c d μ ν F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (ev : IU11122.BinaryEval V x d S F),
+      IU11122.Rays V S c →
+        IU11122.PushLaw V x b μ c F ν →
+          ∀ (n a : IU11121.ProductSpace.N V), a ≤ ⋯.width n → IU11122.DyadicPoint V x b μ S c F ν a (⋯.width n)
+structure IU11122.BinaryPushforward (V : IU16410.ZFCModel) (j x b μ d S c F ν : V.obj) : Prop
+number of parameters: 10
+fields:
+  IU11122.BinaryPushforward.product : IU11121.FairProduct V.toSets V.one j x b μ
+  IU11122.BinaryPushforward.eval : IU11122.BinaryEval V x d S F
+  IU11122.BinaryPushforward.rays : IU11122.Rays V S c
+  IU11122.BinaryPushforward.measurable : IU11121.Meas V.toSets x b S c F
+  IU11122.BinaryPushforward.prob : IU11121.Probability V.toSets S c ν
+  IU11122.BinaryPushforward.push : IU11122.PushLaw V x b μ c F ν
+  IU11122.BinaryPushforward.unit : ∀ (u : V.obj),
+      V.mem u x →
+        (∀ (p : V.obj), IU11122.LessQ V p (IU11122.plusQ 0 1) → V.mem p (V.app F u)) ∧
+          ∀ (p : V.obj), V.mem p (V.app F u) → IU11122.LessQ V p (IU11122.plusQ 1 1)
+  IU11122.BinaryPushforward.paths : ∀ (u : V.obj), V.mem u x → IU11122.NullPath V x b μ u
+  IU11122.BinaryPushforward.extremes : IU11122.Extremes V x b μ F
+  IU11122.BinaryPushforward.shared : ∀ (n a : IU11121.ProductSpace.N V),
+      a + 1 < ⋯.width n → IU11122.SharedBoundary V x b μ F n a (⋯.width n)
+  IU11122.BinaryPushforward.cells : ∀ (n a : IU11121.ProductSpace.N V),
+      a < ⋯.width n → IU11122.CellLaw V j x b μ S c F ν n a (⋯.width n)
+  IU11122.BinaryPushforward.points : ∀ (n a : IU11121.ProductSpace.N V),
+      a ≤ ⋯.width n → IU11122.DyadicPoint V x b μ S c F ν a (⋯.width n)
+  IU11122.BinaryPushforward.cumulative : ∀ (n a : IU11121.ProductSpace.N V),
+      a ≤ ⋯.width n →
+        ∃ e t,
+          V.mem e c ∧
+            IU11122.ClosedLower V S a.val (⋯.width n).val e ∧
+              V.mem t b ∧
+                IU11121.Pre V.toSets x F e t ∧
+                  V.app ν e = V.app μ t ∧ IU11121.ProductSpace.Weight a (⋯.width n) (V.app ν e)
+constructor:
+  IU11122.BinaryPushforward.mk {V : IU16410.ZFCModel} {j x b μ d S c F ν : V.obj}
+    (product : IU11121.FairProduct V.toSets V.one j x b μ) (eval : IU11122.BinaryEval V x d S F)
+    (rays : IU11122.Rays V S c) (measurable : IU11121.Meas V.toSets x b S c F)
+    (prob : IU11121.Probability V.toSets S c ν) (push : IU11122.PushLaw V x b μ c F ν)
+    (unit :
+      ∀ (u : V.obj),
+        V.mem u x →
+          (∀ (p : V.obj), IU11122.LessQ V p (IU11122.plusQ 0 1) → V.mem p (V.app F u)) ∧
+            ∀ (p : V.obj), V.mem p (V.app F u) → IU11122.LessQ V p (IU11122.plusQ 1 1))
+    (paths : ∀ (u : V.obj), V.mem u x → IU11122.NullPath V x b μ u) (extremes : IU11122.Extremes V x b μ F)
+    (shared : ∀ (n a : IU11121.ProductSpace.N V), a + 1 < ⋯.width n → IU11122.SharedBoundary V x b μ F n a (⋯.width n))
+    (cells : ∀ (n a : IU11121.ProductSpace.N V), a < ⋯.width n → IU11122.CellLaw V j x b μ S c F ν n a (⋯.width n))
+    (points : ∀ (n a : IU11121.ProductSpace.N V), a ≤ ⋯.width n → IU11122.DyadicPoint V x b μ S c F ν a (⋯.width n))
+    (cumulative :
+      ∀ (n a : IU11121.ProductSpace.N V),
+        a ≤ ⋯.width n →
+          ∃ e t,
+            V.mem e c ∧
+              IU11122.ClosedLower V S a.val (⋯.width n).val e ∧
+                V.mem t b ∧
+                  IU11121.Pre V.toSets x F e t ∧
+                    V.app ν e = V.app μ t ∧ IU11121.ProductSpace.Weight a (⋯.width n) (V.app ν e)) :
+    IU11122.BinaryPushforward V j x b μ d S c F ν
+@IU11122.binary_on_product : ∀ {V : IU16410.ZFCModel} {j x b c d μ S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    IU11122.Dyadic V d →
+      (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+        IU11122.Rays V S c → ∃ F ν, IU11122.BinaryPushforward V j x b μ d S c F ν
+IU11122.binary_dyadic_pushforward : ∀ (V : IU16410.ZFCModel),
+  ∃ j x b μ d S c F ν, IU11122.BinaryPushforward V j x b μ d S c F ν
+exit 0

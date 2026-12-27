@@ -1,0 +1,175 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/endpoint.stdin
+LEAN_PATH original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/endpoint.stdin 3f71841c7cdf0d111830e38ac54bb663cfb33f83d8b14b17fae2d1f8eb0a5ce1
+input obj/IU11122BinaryPushforward.olean 0ed5f8a623e3093cf6621b6c45ef6ac7c3a7a0312a9e919fc8d2237665c7ae4d
+structure IU11122.BinaryEval (V : IU16410.ZFCModel) (x d S F : V.obj) : Prop
+number of parameters: 5
+fields:
+  IU11122.BinaryEval.dy : IU11122.Dyadic V d
+  IU11122.BinaryEval.signed : ∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z
+  IU11122.BinaryEval.graph : V.Map F x S
+  IU11122.BinaryEval.reads : ∀ (u : V.obj),
+      V.mem u x → ∃ f, IU11122.BinaryRun V u f ∧ IU11122.BinaryLimit V d f (V.app F u)
+constructor:
+  IU11122.BinaryEval.mk {V : IU16410.ZFCModel} {x d S F : V.obj} (dy : IU11122.Dyadic V d)
+    (signed : ∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) (graph : V.Map F x S)
+    (reads : ∀ (u : V.obj), V.mem u x → ∃ f, IU11122.BinaryRun V u f ∧ IU11122.BinaryLimit V d f (V.app F u)) :
+    IU11122.BinaryEval V x d S F
+def IU11122.Cell : (V : IU16410.ZFCModel) →
+  V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj → Prop :=
+fun V S a D e => ∀ (y : V.obj), V.mem y e ↔ V.mem y S ∧ V.mem (IU11122.plusQ a D) y ∧ ¬V.mem (IU11122.plusQ (a + 1) D) y
+def IU11122.CellLaw : (V : IU16410.ZFCModel) →
+  V.obj →
+    V.obj →
+      V.obj →
+        V.obj →
+          V.obj →
+            V.obj →
+              V.obj → V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → Prop :=
+fun V j x b μ S c F ν n a D =>
+  ∃ e t r u s z,
+    V.mem e c ∧
+      IU11122.Cell V S a D e ∧
+        V.mem t b ∧
+          IU11121.Pre V.toSets x F e t ∧
+            V.mem r b ∧
+              IU11122.Branch V x u n.val r ∧
+                V.Product V.one n.val s ∧
+                  IU11121.FiniteSubset V.toSets s j ∧
+                    V.Map z s V.two ∧
+                      IU11121.Cylinder V.toSets x s z r ∧
+                        IU11122.BoundaryAdjustment V x b μ n a D u r t ∧
+                          V.app ν e = V.app μ t ∧ V.app μ t = V.app μ r ∧ IU11121.ProductSpace.Weight 1 D (V.app ν e)
+def IU11122.BoundaryAdjustment : (V : IU16410.ZFCModel) →
+  V.obj →
+    V.obj →
+      V.obj →
+        IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj → V.obj → V.obj → Prop :=
+fun V x b μ n a D u r t =>
+  IU11122.NullPath V x b μ u ∧
+    IU11122.TailCode V x n a false u ∧
+      IU11121.Diff V.toSets r t (V.singleton u) ∧
+        (a + 1 < D →
+            ∃ v,
+              IU11122.NullPath V x b μ v ∧
+                IU11122.TailCode V x n (a + 1) false v ∧ IU11121.Diff V.toSets t r (V.singleton v)) ∧
+          (a + 1 = D → IU11121.Diff V.toSets t r V.empty)
+def IU11122.Extremes : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V x b μ F =>
+  ∃ u v,
+    u ≠ v ∧
+      IU11122.NullPath V x b μ u ∧
+        IU11122.NullPath V x b μ v ∧
+          IU11122.Tail V u V.empty false ∧
+            IU11122.Tail V v V.empty true ∧
+              ∀ (t : V.obj),
+                V.mem t x →
+                  (IU11122.ZeroCut V (V.app F t) ↔ t = u) ∧
+                    (IU11122.Principal V (IU11122.plusQ 1 1) (V.app F t) ↔ t = v)
+def IU11122.SharedBoundary : (V : IU16410.ZFCModel) →
+  V.obj →
+    V.obj → V.obj → V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → Prop :=
+fun V x b μ F n a D =>
+  ∃ u v,
+    u ≠ v ∧
+      IU11122.NullPath V x b μ u ∧
+        IU11122.NullPath V x b μ v ∧
+          IU11122.TailCode V x n a true u ∧
+            IU11122.TailCode V x n (a + 1) false v ∧
+              V.app F u = V.app F v ∧
+                ∀ (t : V.obj), V.mem t x → (IU11122.Principal V (IU11122.plusQ (a + 1) D) (V.app F t) ↔ t = u ∨ t = v)
+def IU11122.BranchLimit : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V x b μ u P t =>
+  V.Map P V.omega b ∧
+    IU11121.Inc V.toSets P ∧
+      (∀ (n : V.obj), V.mem n V.omega → ∀ (v : V.obj), V.mem v (V.app P n) ↔ V.mem v x ∧ ¬IU11122.Match2 V v u n) ∧
+        V.mem t b ∧
+          IU11121.Diff V.toSets x (V.singleton u) t ∧
+            IU11121.UnionSeq V.toSets P t ∧
+              ∀ (q : V.obj), V.mem q (V.app μ t) ↔ ∃ n, V.mem n V.omega ∧ V.mem q (V.app μ (V.app P n))
+def IU11122.DyadicPoint : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → Prop :=
+fun V x b μ S c F ν a D =>
+  ∃ z u e,
+    V.mem z S ∧
+      IU11122.Principal V (IU11122.plusQ a D) z ∧
+        V.mem u x ∧
+          V.app F u = z ∧
+            V.mem (V.singleton z) c ∧
+              V.mem e b ∧
+                IU11121.Pre V.toSets x F (V.singleton z) e ∧ V.app μ e = V.empty ∧ V.app ν (V.singleton z) = V.empty
+structure IU11122.BinaryPushforward (V : IU16410.ZFCModel) (j x b μ d S c F ν : V.obj) : Prop
+number of parameters: 10
+fields:
+  IU11122.BinaryPushforward.product : IU11121.FairProduct V.toSets V.one j x b μ
+  IU11122.BinaryPushforward.eval : IU11122.BinaryEval V x d S F
+  IU11122.BinaryPushforward.rays : IU11122.Rays V S c
+  IU11122.BinaryPushforward.measurable : IU11121.Meas V.toSets x b S c F
+  IU11122.BinaryPushforward.prob : IU11121.Probability V.toSets S c ν
+  IU11122.BinaryPushforward.push : IU11122.PushLaw V x b μ c F ν
+  IU11122.BinaryPushforward.unit : ∀ (u : V.obj),
+      V.mem u x →
+        (∀ (p : V.obj), IU11122.LessQ V p (IU11122.plusQ 0 1) → V.mem p (V.app F u)) ∧
+          ∀ (p : V.obj), V.mem p (V.app F u) → IU11122.LessQ V p (IU11122.plusQ 1 1)
+  IU11122.BinaryPushforward.paths : ∀ (u : V.obj), V.mem u x → IU11122.NullPath V x b μ u
+  IU11122.BinaryPushforward.extremes : IU11122.Extremes V x b μ F
+  IU11122.BinaryPushforward.shared : ∀ (n a : IU11121.ProductSpace.N V),
+      a + 1 < ⋯.width n → IU11122.SharedBoundary V x b μ F n a (⋯.width n)
+  IU11122.BinaryPushforward.cells : ∀ (n a : IU11121.ProductSpace.N V),
+      a < ⋯.width n → IU11122.CellLaw V j x b μ S c F ν n a (⋯.width n)
+  IU11122.BinaryPushforward.points : ∀ (n a : IU11121.ProductSpace.N V),
+      a ≤ ⋯.width n → IU11122.DyadicPoint V x b μ S c F ν a (⋯.width n)
+  IU11122.BinaryPushforward.cumulative : ∀ (n a : IU11121.ProductSpace.N V),
+      a ≤ ⋯.width n →
+        ∃ e t,
+          V.mem e c ∧
+            IU11122.ClosedLower V S a.val (⋯.width n).val e ∧
+              V.mem t b ∧
+                IU11121.Pre V.toSets x F e t ∧
+                  V.app ν e = V.app μ t ∧ IU11121.ProductSpace.Weight a (⋯.width n) (V.app ν e)
+constructor:
+  IU11122.BinaryPushforward.mk {V : IU16410.ZFCModel} {j x b μ d S c F ν : V.obj}
+    (product : IU11121.FairProduct V.toSets V.one j x b μ) (eval : IU11122.BinaryEval V x d S F)
+    (rays : IU11122.Rays V S c) (measurable : IU11121.Meas V.toSets x b S c F)
+    (prob : IU11121.Probability V.toSets S c ν) (push : IU11122.PushLaw V x b μ c F ν)
+    (unit :
+      ∀ (u : V.obj),
+        V.mem u x →
+          (∀ (p : V.obj), IU11122.LessQ V p (IU11122.plusQ 0 1) → V.mem p (V.app F u)) ∧
+            ∀ (p : V.obj), V.mem p (V.app F u) → IU11122.LessQ V p (IU11122.plusQ 1 1))
+    (paths : ∀ (u : V.obj), V.mem u x → IU11122.NullPath V x b μ u) (extremes : IU11122.Extremes V x b μ F)
+    (shared : ∀ (n a : IU11121.ProductSpace.N V), a + 1 < ⋯.width n → IU11122.SharedBoundary V x b μ F n a (⋯.width n))
+    (cells : ∀ (n a : IU11121.ProductSpace.N V), a < ⋯.width n → IU11122.CellLaw V j x b μ S c F ν n a (⋯.width n))
+    (points : ∀ (n a : IU11121.ProductSpace.N V), a ≤ ⋯.width n → IU11122.DyadicPoint V x b μ S c F ν a (⋯.width n))
+    (cumulative :
+      ∀ (n a : IU11121.ProductSpace.N V),
+        a ≤ ⋯.width n →
+          ∃ e t,
+            V.mem e c ∧
+              IU11122.ClosedLower V S a.val (⋯.width n).val e ∧
+                V.mem t b ∧
+                  IU11121.Pre V.toSets x F e t ∧
+                    V.app ν e = V.app μ t ∧ IU11121.ProductSpace.Weight a (⋯.width n) (V.app ν e)) :
+    IU11122.BinaryPushforward V j x b μ d S c F ν
+@IU11122.branch_weight : ∀ {V : IU16410.ZFCModel} {j x b u d e μ : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (hd : IU11122.Dyadic V d),
+      V.mem u x →
+        ∀ (i : IU11121.ProductSpace.N V),
+          V.mem e b → IU11122.Branch V x u i.val e → IU11121.ProductSpace.Weight 1 (hd.width i) (V.app μ e)
+@IU11122.dyadic_cell_law : ∀ {V : IU16410.ZFCModel} {j x b c d μ ν F S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    ∀ (ev : IU11122.BinaryEval V x d S F),
+      IU11122.Rays V S c →
+        IU11122.PushLaw V x b μ c F ν →
+          ∀ (n a : IU11121.ProductSpace.N V), a < ⋯.width n → IU11122.CellLaw V j x b μ S c F ν n a (⋯.width n)
+@IU11122.binary_on_product : ∀ {V : IU16410.ZFCModel} {j x b c d μ S : V.obj},
+  IU11121.FairProduct V.toSets V.one j x b μ →
+    IU11122.Dyadic V d →
+      (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+        IU11122.Rays V S c → ∃ F ν, IU11122.BinaryPushforward V j x b μ d S c F ν
+IU11122.binary_dyadic_pushforward : ∀ (V : IU16410.ZFCModel),
+  ∃ j x b μ d S c F ν, IU11122.BinaryPushforward V j x b μ d S c F ν
+'IU11122.binary_on_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.binary_dyadic_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
