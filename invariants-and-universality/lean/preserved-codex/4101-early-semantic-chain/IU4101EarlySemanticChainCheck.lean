@@ -1,0 +1,11 @@
+import IU4101EarlySemanticChain
+#check IU4101EarlySemanticChain.Compare
+#print axioms IU4101EarlySemanticChain.Compare
+#check IU4101EarlySemanticChain.actual_second_compare
+#print axioms IU4101EarlySemanticChain.actual_second_compare
+#check IU4101EarlySemanticChain.compare_next_of_no_parent
+#print axioms IU4101EarlySemanticChain.compare_next_of_no_parent
+#check IU4101EarlySemanticChain.no_parent_of_unscheduled
+#print axioms IU4101EarlySemanticChain.no_parent_of_unscheduled
+#check IU4101EarlySemanticChain.first_five_semantic_compare
+#print axioms IU4101EarlySemanticChain.first_five_semantic_compare

@@ -1,0 +1,1 @@
+Identifies actual evaluator comparisons at raw ranks 2 through 5, using genuine fixed-diagram no-parent evidence, with the internal iterative selected-mask value family. No RangeInto, no assertion of a nonempty scheduled bank or of an arbitrary ordinal producer.
