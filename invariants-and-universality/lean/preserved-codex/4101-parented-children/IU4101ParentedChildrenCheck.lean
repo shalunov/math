@@ -1,0 +1,11 @@
+import IU4101ParentedChildren
+#check IU4101ParentedChildren.concat_word_code
+#print axioms IU4101ParentedChildren.concat_word_code
+#check IU4101ParentedChildren.concat_word_read
+#print axioms IU4101ParentedChildren.concat_word_read
+#check IU4101ParentedChildren.rendered_parent_whole
+#print axioms IU4101ParentedChildren.rendered_parent_whole
+#check IU4101ParentedChildren.start_label_exact
+#print axioms IU4101ParentedChildren.start_label_exact
+#check IU4101ParentedChildren.no_triple_parented_child
+#print axioms IU4101ParentedChildren.no_triple_parented_child

@@ -1,0 +1,1 @@
+§4.10.1 scope: physical concatenation for arbitrary model-finite same-rank words; at every actual known parent rank canonically lift its entire old word and append every prescribed new main word with no triples, keeping parent tag, integer and ordinary lengths. Only logical child shape/readback; no actual branch in global physical tree or dense placement.

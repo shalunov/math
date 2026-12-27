@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual all-rank no-triples child record body](preserved-codex/4101-parented-children/README.md) | Actual no-triples child record with exact lifted parent, word and labels. |
 | §4.10.1 | [Actual native stream for a limit letter](preserved-codex/4101-limit-actual-digits/README.md) | Actual limit-letter stream and exact original whole-class equivalence. |
 | §4.10.1 | [Actual first-rung marker stream at a strict limit](preserved-codex/4101-limit-marker-digits/README.md) | Actual canonical limit marker stream and exact first-rung named value. |
 | §11.12.2 | [Actual strict point-mass tier bound](preserved-codex/11122-single-point-atom-tier/README.md) | One literal same-model internal point-mass tier for every positive m, with size at most m; no all-tier union, thinning or whole. |
