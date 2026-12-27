@@ -1,0 +1,625 @@
+def IU321.OrdinalCopy.{u, w} : Prop :=
+∀ {J : Type u} [Countable J] (k : J → ℕ) (g : (j : J) → (Fin (k j) ↪ IU321.X) → Ordinal.{w}),
+  (∀ (j : J), IU321.OrdinalBorel (g j)) →
+    ∃ e,
+      IU321.BorelLift e ∧
+        IU321.PreservesShapes e ∧
+          ∀ (j : J) (x y : Fin (k j) ↪ IU321.Xh), IU321.shape ⇑x = IU321.shape ⇑y → g j (x.trans e) = g j (y.trans e)
+def IU321.OrdinalBorel.{w} : {m : ℕ} → ((Fin m ↪ IU321.X) → Ordinal.{w}) → Prop :=
+fun {m} g => (Set.range g).Countable ∧ ∀ (o : Ordinal.{w}), MeasurableSet {a | ∃ x, IU321.Presents a x ∧ g x = o}
+def IU321.BorelLift : (IU321.Xh ↪ IU321.X) → Prop :=
+fun e => ∃ L, Measurable L ∧ ∀ (a : IU321.ENum), ↑(IU321.denote (L a)) = ↑(e (IU321.denote a))
+def IU321.PreservesShapes : (IU321.Xh ↪ IU321.X) → Prop :=
+fun e => ∀ (m : ℕ) (s : Fin m → IU321.Xh), IU321.shape (IU321.forgetX ∘ ⇑e ∘ s) = IU321.shape s
+def IU321.MixedBorel.{u, v} : {I : Type u} →
+  {Y : Type v} → (n : I → ℕ) → ((i : I) → (Fin (n i) ↪ IU321.X) → Y) → Prop :=
+fun {I} {Y} n f => ∀ (i j : I), MeasurableSet (IU321.equalArrays n f i j)
+def IU321.equalArrays.{u, v} : {I : Type u} →
+  {Y : Type v} →
+    (n : I → ℕ) →
+      ((i : I) → (Fin (n i) ↪ IU321.X) → Y) → (i j : I) → Set ((Fin (n i) → IU321.ENum) × (Fin (n j) → IU321.ENum)) :=
+fun {I} {Y} n f i j => {z | ∃ s t, IU321.Presents z.1 s ∧ IU321.Presents z.2 t ∧ f i s = f j t}
+def IU321.MixedOn.{u, v} : {I : Type u} →
+  {Y : Type v} → (n : I → ℕ) → ((i : I) → (Fin (n i) ↪ IU321.X) → Y) → (IU321.Xh ↪ IU321.X) → Prop :=
+fun {I} {Y} n f e =>
+  ∀ (i j : I) (s s' : Fin (n i) ↪ IU321.Xh) (t t' : Fin (n j) ↪ IU321.Xh),
+    IU321.shape (IU321.joint s t) = IU321.shape (IU321.joint s' t') →
+      (f i (s.trans e) = f j (t.trans e) ↔ f i (s'.trans e) = f j (t'.trans e))
+@[reducible] def IU322.Pairs : Type → Type :=
+fun α => { s // s.ncard = 2 }
+@[reducible] def IU322.Rule : Type :=
+Fin 4 × Fin 3 ⊕ Fin 3
+def IU322.key : IU322.Rule → IU322.P → Bool × IU322.Datum :=
+fun r p =>
+  have a := ↑(p 0);
+  have b := ↑(p 1);
+  if a ⊆ b then (Bool.false, IU322.cData (IU322.cIndex r) a b)
+  else
+    if b ⊆ a then (Bool.false, IU322.cData (IU322.cIndex r) b a)
+    else (IU322.separate r, IU322.sData (IU322.sIndex r) a b)
+def IU322.cData : Fin 4 → Set CE.C → Set CE.C → IU322.Datum :=
+fun i a b =>
+  if i = 0 then IU322.Datum.star
+  else if i = 1 then IU322.Datum.one a else if i = 2 then IU322.Datum.one b else IU322.Datum.ordered a b
+def IU322.sData : Fin 3 → Set CE.C → Set CE.C → IU322.Datum :=
+fun j a b => if j = 0 then IU322.Datum.star else if j = 1 then IU322.Datum.one (a ∩ b) else IU322.Datum.unordered {a, b}
+def IU322.cIndex : IU322.Rule → Fin 4 :=
+fun x =>
+  match x with
+  | Sum.inl p => p.1
+  | Sum.inr i => i.castSucc
+def IU322.sIndex : IU322.Rule → Fin 3 :=
+fun x =>
+  match x with
+  | Sum.inl p => p.2
+  | Sum.inr i => if i = 0 then 0 else 1
+def IU322.separate : IU322.Rule → Bool :=
+fun x =>
+  match x with
+  | Sum.inl val => Bool.true
+  | Sum.inr val => Bool.false
+theorem IU321.common_mixed_from_ordinals.{u, v, w} : ∀ {I : Type u} {Y : Type v} (n : I → ℕ)
+  (f : (i : I) → (Fin (n i) ↪ IU321.X) → Y) [Countable I],
+  IU321.OrdinalCopy → IU321.MixedBorel n f → ∃ e, IU321.BorelLift e ∧ IU321.PreservesShapes e ∧ IU321.MixedOn n f e
+'IU321.common_mixed_from_ordinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CE.Invariant.canonical.{u_1} : ∀ {Tag : Type} {A B : CE.Shape Tag} {Y : Type u_1}
+  {f : {A : CE.Shape Tag} → CE.X A → Y} (h : CE.Invariant fun {A} => f) (x : CE.X A) (y : CE.X B),
+  f x = f y ↔ h.rule.system.matchOn x y
+'CE.Invariant.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+def IU823FO.AD.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (W : M.obj),
+    (∀ (z : M.obj), M.mem z W → ∃ p q, IU823FO.pairPlay p q z) → IU823FO.Wins M W True ∨ IU823FO.Wins M W False
+def IU322.Internal.Small.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M a =>
+  M.sub a (M.power M.omega) ∧
+    ∃ g,
+      IU322.Internal.On M g a (IU823FO.read M g) ∧
+        (∀ (x : M.obj), M.mem x a → M.mem (IU823FO.read M g x) M.omega) ∧
+          ∀ (x y : M.obj), M.mem x a → M.mem y a → IU823FO.read M g x = IU823FO.read M g y → x = y
+def IU322.Internal.Large.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M a =>
+  M.sub a (M.power M.omega) ∧
+    ∃ g,
+      IU322.Internal.On M g a (IU823FO.read M g) ∧
+        (∀ (x : M.obj), M.mem x a → M.mem (IU823FO.read M g x) M.omega) ∧
+          (∀ (x y : M.obj), M.mem x a → M.mem y a → IU823FO.read M g x = IU823FO.read M g y → x = y) ∧
+            ∀ (n : M.obj), M.mem n M.omega → ∃ x, M.mem x a ∧ IU823FO.read M g x = n
+def IU322.Internal.closed.{u} : (M : IU823FO.Model) → {ι : Type} → (ι → M.obj) → Set (Set ι) :=
+fun M {ι} t =>
+  {a |
+    ∀ (u : Set (Set ι)),
+      ∅ ∈ u →
+        Set.univ ∈ u → (∀ (i j : Set ι), i ∈ u → j ∈ u → i ∩ j ∈ u) → (∀ (w : M.obj), {i | M.mem w (t i)} ∈ u) → a ∈ u}
+def IU322.Internal.actual.{u} : (M : IU823FO.Model) → IU322.Rule → M.obj → M.obj :=
+fun M r p =>
+  if M.mem (IU322.Internal.meet M p) p then
+    IU322.Internal.cRec M (IU322.cIndex r) (IU322.Internal.meet M p) (M.sUnion p)
+      (M.ordered (IU322.Internal.meet M p) (M.sUnion p))
+  else IU322.Internal.sRec M (IU322.separate r) (IU322.sIndex r) (IU322.Internal.meet M p) p
+def IU322.Internal.injection.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → Prop :=
+fun M e A B =>
+  IU322.Internal.On M e A (IU823FO.read M e) ∧
+    (∀ (x : M.obj), M.mem x A → M.mem (IU823FO.read M e x) B) ∧
+      ∀ (x y : M.obj), M.mem x A → M.mem y A → IU823FO.read M e x = IU823FO.read M e y → x = y
+def IU322.Internal.On.{u} : (M : IU823FO.Model) → M.obj → M.obj → (M.obj → M.obj) → Prop :=
+fun M g a f => ∀ (t : M.obj), M.mem t g ↔ ∃ x, M.mem x a ∧ t = M.ordered x (f x)
+def IU322.Internal.supp.{u} : (M : IU823FO.Model) → (M.obj → M.obj) → M.obj → M.obj → Prop :=
+fun M v w z => ∀ (a : M.obj), IU322.Internal.Small M a → M.mem w (v a) → M.mem z a
+def IU322.supportOf : (IU321.Xh ↪ IU321.X) → CE.C → Set CE.C :=
+fun v w => {r | ∀ (x : IU321.Xh), w ∈ ↑(v x) → r ∈ ↑x}
+def IU322.labels : (IU321.Xh ↪ IU321.X) → Finset CE.C → Set CE.C :=
+fun v d => {w | (∃ x, w ∈ ↑(v x)) ∧ IU322.supportOf v w = ↑d}
+def IU311Internal.Printed311AD.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (I ar ops J len ord : M.obj),
+    IU311Internal.Family M I ar ops (IU311Internal.Xh M) →
+      IU311Internal.Family M J len ord M.Ordinal →
+        ∃ e l,
+          IU311Internal.Copy M e l ∧ IU311Internal.OrdinalAnswers M J len ord e ∧ IU311Internal.ListAnswers M I ar ops e
+def IU311Internal.Copy.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M e l =>
+  IU311Internal.On M (IU311Internal.SetsH M) e ∧
+    IU311Internal.Injects M (IU311Internal.SetsH M) e ∧
+      (∀ (s : M.obj), IU311Internal.Xh M s → IU311Internal.X M (IU823FO.read M e s)) ∧
+        IU311Internal.BorelLift M e l ∧
+          ∀ (n t : M.obj),
+            M.mem n M.omega → IU311Internal.Vector M n t → IU311Internal.EqualShape M n t (IU311Internal.act M e n t)
+def IU311Internal.Sections.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I ar ops e =>
+  ∀ (n a b : M.obj),
+    IU311Internal.Cell M I ar n a b →
+      (∀ (S : M.obj),
+          IU311Internal.Xh M S →
+            ∀ (w : M.obj),
+              IU311Internal.Emits M ops e n a b S w ↔
+                ∃ F, IU311Internal.Small M F ∧ M.sub F S ∧ IU311Internal.Block M I ar ops e n a b F w) ∧
+        (∀ (F G w : M.obj),
+            IU311Internal.Block M I ar ops e n a b F w → IU311Internal.Block M I ar ops e n a b G w → F = G) ∧
+          (IU311Internal.Varies M ops e n a b →
+              ∀ (F : M.obj),
+                IU311Internal.Small M F →
+                  M.sub F (IU311Internal.Cantor M) →
+                    ∃ B, IU311Internal.X M B ∧ ∀ (w : M.obj), M.mem w B ↔ IU311Internal.Block M I ar ops e n a b F w) ∧
+            (∀ (c : M.obj),
+                IU311Internal.Cell M I ar n a c →
+                  b ≠ c →
+                    ∀ (S T w : M.obj),
+                      IU311Internal.Xh M S →
+                        IU311Internal.Xh M T →
+                          IU311Internal.Emits M ops e n a b S w → ¬IU311Internal.Emits M ops e n a c T w) ∧
+              ∀ (m d c : M.obj),
+                IU311Internal.Cell M I ar m d c →
+                  ∀ (S T U : M.obj),
+                    IU311Internal.Xh M S →
+                      IU311Internal.Xh M T →
+                        (∀ (r : M.obj), M.mem r U ↔ M.mem r S ∧ M.mem r T) →
+                          ∀ (w : M.obj),
+                            IU311Internal.Emits M ops e n a b S w ∧ IU311Internal.Emits M ops e m d c T w ↔
+                              IU311Internal.Emits M ops e n a b U w ∧ IU311Internal.Emits M ops e m d c U w
+def IU311Internal.Family.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → (M.obj → Prop) → Prop :=
+fun M I ar ops answer =>
+  M.Ordinal I ∧
+    IU311Internal.On M I ar ∧
+      IU311Internal.On M I ops ∧
+        ∀ (j : M.obj),
+          M.mem j I →
+            M.mem (IU823FO.read M ar j) M.omega ∧
+              IU311Internal.On M (IU311Internal.Inputs M (IU823FO.read M ar j)) (IU823FO.read M ops j) ∧
+                ∀ (t : M.obj),
+                  IU311Internal.Input M (IU823FO.read M ar j) t → answer (IU823FO.read M (IU823FO.read M ops j) t)
+def CE321.OrdinalProjection.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (I r d c : M.obj),
+    CE321.Well M I r →
+      CE321.Binary M I d c →
+        ∃ e,
+          CE321.Copy M e ∧
+            ∀ (i : M.obj),
+              M.mem i I →
+                IU823FO.read M d i ≠ M.empty →
+                  have D := IU823FO.read M d i;
+                  ∀ (t t' : M.obj),
+                    CE321.Tuple M D t →
+                      CE321.Tuple M D t' →
+                        CE321.Distinct M D t →
+                          CE321.Distinct M D t' →
+                            CE321.shape M D t = CE321.shape M D t' →
+                              IU823FO.read M (IU823FO.read M c i) (CE321.liftTuple M e D t) =
+                                IU823FO.read M (IU823FO.read M c i) (CE321.liftTuple M e D t')
+def CE321.Uniform.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M e f g n m =>
+  ∀ (w v w' v' : M.obj),
+    CE321.Tuple M n w →
+      CE321.Tuple M m v →
+        CE321.Tuple M n w' →
+          CE321.Tuple M m v' →
+            CE321.joint M n m w v = CE321.joint M n m w' v' →
+              (CE321.agrees M e f g n m w v ↔ CE321.agrees M e f g n m w' v')
+structure CE321.Copy.{u} (M : IU823FO.Model) (e : M.obj) : Prop
+number of parameters: 2
+fields:
+  CE321.Copy.maps : ∀ (a : M.obj),
+      CE321.Listed M a → CE321.Listed M (IU823FO.read M e a) ∧ CE321.Endless M (IU823FO.read M e a)
+  CE321.Copy.injective : ∀ (x y : M.obj),
+      CE321.Listed M x → CE321.Listed M y → IU823FO.read M e x = IU823FO.read M e y → x = y
+  CE321.Copy.borel : ∃ f, CE321.BorelLift M e f
+  CE321.Copy.preserves : ∀ (n m : IU823FO.N M) (w v : M.obj),
+      CE321.Tuple M n.v w →
+        CE321.Tuple M m.v v →
+          CE321.joint M n.v m.v (CE321.liftTuple M e n.v w) (CE321.liftTuple M e m.v v) = CE321.joint M n.v m.v w v
+constructor:
+  CE321.Copy.mk.{u} {M : IU823FO.Model} {e : M.obj}
+    (maps :
+      ∀ (a : M.obj), CE321.Listed M a → CE321.Listed M (IU823FO.read M e a) ∧ CE321.Endless M (IU823FO.read M e a))
+    (injective : ∀ (x y : M.obj), CE321.Listed M x → CE321.Listed M y → IU823FO.read M e x = IU823FO.read M e y → x = y)
+    (borel : ∃ f, CE321.BorelLift M e f)
+    (preserves :
+      ∀ (n m : IU823FO.N M) (w v : M.obj),
+        CE321.Tuple M n.v w →
+          CE321.Tuple M m.v v →
+            CE321.joint M n.v m.v (CE321.liftTuple M e n.v w) (CE321.liftTuple M e m.v v) = CE321.joint M n.v m.v w v) :
+    CE321.Copy M e
+def CE321.Listed.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M a => M.sub a (M.power M.omega) ∧ ∃ L, ∀ (x : M.obj), M.mem x a ↔ M.sub x M.omega ∧ ∃ i, IU823FO.read M L i.v = x
+def CE321.Endless.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M a =>
+  ∃ L,
+    (∀ (i : IU823FO.N M), M.mem (IU823FO.read M L i.v) a) ∧
+      ∀ (i j : IU823FO.N M), IU823FO.read M L i.v = IU823FO.read M L j.v → i = j
+def CE321.Tuple.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M n w => w = CE321.graph M n (IU823FO.read M w) ∧ ∀ (i : M.obj), M.mem i n → CE321.Listed M (IU823FO.read M w i)
+def CE321.Meets.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M n m w v b =>
+  M.atPair b M.empty M.empty ∧
+    M.atPair b n m ∧
+      (∀ (x y u z : M.obj), M.atPair b x y → M.atPair b u z → M.atPair b (CE321.cap M x u) (CE321.cap M y z)) ∧
+        ∀ (r : M.obj), M.sub r M.omega → M.atPair b (CE321.col M n w r) (CE321.col M m v r)
+def CE321.joint.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → M.obj → M.obj :=
+fun M n m w v =>
+  CE321.cut M (CE321.prod M (CE321.shape M n w) (CE321.shape M m v)) fun x =>
+    ∀ (b : M.obj), CE321.Meets M n m w v b → M.mem x b
+def CE321.BorelLift.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M e f =>
+  (∀ (t a : M.obj), CE321.Names M t a → CE321.Names M (IU823FO.read M f t) (IU823FO.read M e a)) ∧
+    ∀ (U : M.obj),
+      CE321.Sigma M U →
+        ∀ (i : IU823FO.N M) (j : Option (IU823FO.N M)),
+          ∃ a, M.mem a U ∧ ∀ (x : M.obj), M.mem x a ↔ CE321.Tape M x ∧ CE321.basic M i j (IU823FO.read M f x)
+def IU311OrdinaryWhole.Core : {K : Type} →
+  {m : K → ℕ} →
+    ((k : K) → IU311Omit.ListObservation (m k)) →
+      (IU311FiniteSymbols.Xh ↪ IU311FiniteSymbols.X) →
+        InvariantsUniversality.GregoryFragment.Cantor → Set InvariantsUniversality.GregoryFragment.Cantor :=
+fun {K} {m} H e w =>
+  {r |
+    ∀ (k : K) (s : Fin (m k) ↪ IU311FiniteSymbols.Xh),
+      w ∈ IU311OrdinaryWhole.out H e k s → r ∈ IU311ActualSupport.tupleUnion ⇑s}
+Checked 2 targets, 3 constants, 3 theorems, 108 references, missing 0, unapproved axioms 0.
+def CE321.Conclusion.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (T r : M.obj),
+    CE321.Well M T r →
+      ∀ (u F : M.obj),
+        ∃ e, CE321.Copy M e ∧ CE321.Forward M T u F e ∧ CE321.Converse M T u e ∧ CE321.FiniteRules M T u F e
+def IU322.Internal.pairs.{u} : (M : IU823FO.Model) → M.obj → M.obj :=
+fun M A => ⋯.choose
+def IU322.Internal.ruleCode.{u} : (M : IU823FO.Model) → IU322.Rule → M.obj :=
+fun M r =>
+  M.ordered (IU322.Internal.bitSet M (IU322.separate r))
+    (M.ordered (IU322.Internal.num M ↑(IU322.cIndex r)) (IU322.Internal.num M ↑(IU322.sIndex r)))
+theorem IU311Internal.printed_canonical_3_1_1.{u} : ∀ (M : IU823FO.Model), IU823FO.AD M → IU311Internal.Printed311AD M
+'IU311Internal.printed_canonical_3_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CE321.ordinal_projection_311.{u} : ∀ (M : IU823FO.Model), IU823FO.AD M → CE321.OrdinalProjection M
+'CE321.ordinal_projection_311' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CE321.eqcanon_internal.{u} : ∀ (M : IU823FO.Model), IU823FO.AD M → CE321.Conclusion M
+'CE321.eqcanon_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CE321.common_copy.{u} : ∀ {M : IU823FO.Model},
+  CE321.OrdinalProjection M →
+    ∀ {T r : M.obj}, CE321.Well M T r → ∀ (u F : M.obj), ∃ e, CE321.Copy M e ∧ CE321.Coherent M T u e F
+'CE321.common_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem IU322.printed_fifteen_rules_3_2_2_ZFC.{u_1} : ∀ {Y : Type u_1} (F : IU322.Pairs IU321.X → Y),
+  (IU321.MixedBorel IU322.arity fun x p => F (IU322.pair p)) →
+    Nat.card IU322.Rule = 15 ∧
+      (∃ e,
+          IU321.BorelLift e ∧
+            IU321.PreservesShapes e ∧
+              (∃! r,
+                  ∀ (a b : IU322.Pairs IU321.Xh),
+                    F (IU322.mapPair e a) = F (IU322.mapPair e b) ↔ IU322.unorderedKey r a = IU322.unorderedKey r b) ∧
+                ∀ (s : IU322.Rule),
+                  (IU321.MixedBorel IU322.arity fun x p => IU322.output s (IU322.pair p)) ∧
+                    ∀ (a b : IU322.Pairs IU321.Xh),
+                      IU322.output s (IU322.mapPair e a) = IU322.output s (IU322.mapPair e b) ↔
+                        IU322.unorderedKey s a = IU322.unorderedKey s b) ∧
+        (∀ (r s : IU322.Rule),
+            (∀ (a b : IU322.Pairs IU321.X), IU322.output r a = IU322.output r b ↔ IU322.output s a = IU322.output s b) →
+              r = s) ∧
+          (∀ (t : IU321.X ↪ IU321.X) (L : IU321.ENum → IU321.ENum),
+              Measurable L →
+                (∀ (a : IU321.ENum) (x : IU321.X), ↑(IU321.denote a) = ↑x → ↑(IU321.denote (L a)) = ↑(t x)) →
+                  ∀ (r s : IU322.Rule),
+                    ((∀ (a b : IU322.Pairs IU321.X),
+                          IU322.output r (IU322.mapPair t a) = IU322.output r (IU322.mapPair t b) ↔
+                            IU322.output s (IU322.mapPair t a) = IU322.output s (IU322.mapPair t b)) →
+                        r = s) ∧
+                      ((∀ (a b : IU322.Pairs IU321.X),
+                          IU322.output r (IU322.mapPair t a) = IU322.output r (IU322.mapPair t b) ↔
+                            IU322.output s a = IU322.output s b) →
+                        r = s)) ∧
+            (∀ (u : IU321.Xh ↪ IU321.X),
+                IU321.BorelLift u →
+                  ∀ (r s : IU322.Rule),
+                    ((∀ (a b : IU322.Pairs IU321.Xh),
+                          IU322.output r (IU322.mapPair u a) = IU322.output r (IU322.mapPair u b) ↔
+                            IU322.output s (IU322.mapPair u a) = IU322.output s (IU322.mapPair u b)) →
+                        r = s) ∧
+                      ((∀ (a b : IU322.Pairs IU321.Xh),
+                          IU322.output r (IU322.mapPair u a) = IU322.output r (IU322.mapPair u b) ↔
+                            IU322.unorderedKey s a = IU322.unorderedKey s b) →
+                        r = s)) ∧
+              ∀ (t : IU321.Xh ↪ IU321.Xh) (L : IU321.ENum → IU321.ENum),
+                Measurable L →
+                  (∀ (a : IU321.ENum), IU321.denote (L a) = t (IU321.denote a)) →
+                    ∀ (r s : IU322.Rule),
+                      ((∀ (a b : IU322.Pairs IU321.Xh),
+                            IU322.unorderedKey r (IU322.mapPair t a) = IU322.unorderedKey r (IU322.mapPair t b) ↔
+                              IU322.unorderedKey s (IU322.mapPair t a) = IU322.unorderedKey s (IU322.mapPair t b)) →
+                          r = s) ∧
+                        ((∀ (a b : IU322.Pairs IU321.Xh),
+                            IU322.unorderedKey r (IU322.mapPair t a) = IU322.unorderedKey r (IU322.mapPair t b) ↔
+                              IU322.unorderedKey s a = IU322.unorderedKey s b) →
+                          r = s)
+'IU322.printed_fifteen_rules_3_2_2_ZFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem IU322.Internal.fifteen_of_internal_inputs.{u} : ∀ (M : IU823FO.Model),
+  CE321.OrdinalProjection M →
+    IU311Internal.Printed311AD M →
+      ∀ (g : M.obj),
+        IU322.Internal.On M g (IU322.Internal.pairs M (IU322.Internal.space M)) (IU823FO.read M g) →
+          Nat.card IU322.Rule = 15 ∧
+            Function.Injective (IU322.Internal.ruleCode M) ∧
+              (∃ T,
+                  ∀ (z : M.obj),
+                    M.mem z T ↔
+                      ∃ r f,
+                        z = M.ordered (IU322.Internal.ruleCode M r) f ∧
+                          IU322.Internal.On M f (IU322.Internal.pairs M (IU322.Internal.space M))
+                            (IU322.Internal.actual M r)) ∧
+                (∃ e,
+                    CE321.Copy M e ∧
+                      IU322.Internal.injection M e (IU322.Internal.hat M) (IU322.Internal.space M) ∧
+                        (∃ G,
+                            IU322.Internal.On M G (IU322.Internal.pairs M (IU322.Internal.hat M))
+                              (IU823FO.read M g ∘ IU322.Internal.onPair M e)) ∧
+                          (∃ Q,
+                              ∀ (p q : M.obj),
+                                M.mem (M.ordered p q) Q ↔
+                                  M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) ∧
+                                    M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) ∧
+                                      IU823FO.read M g (IU322.Internal.onPair M e p) =
+                                        IU823FO.read M g (IU322.Internal.onPair M e q)) ∧
+                            (∃! r,
+                                ∀ (p q : M.obj),
+                                  M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                    M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                      (IU823FO.read M g (IU322.Internal.onPair M e p) =
+                                          IU823FO.read M g (IU322.Internal.onPair M e q) ↔
+                                        IU322.Internal.actual M r p = IU322.Internal.actual M r q)) ∧
+                              (∀ (r : IU322.Rule),
+                                  ∃ f,
+                                    IU322.Internal.On M f (IU322.Internal.pairs M (IU322.Internal.space M))
+                                        (IU322.Internal.actual M r) ∧
+                                      ∃! s,
+                                        ∀ (p q : M.obj),
+                                          M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                            M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                              (IU823FO.read M f (IU322.Internal.onPair M e p) =
+                                                  IU823FO.read M f (IU322.Internal.onPair M e q) ↔
+                                                IU322.Internal.actual M s p = IU322.Internal.actual M s q)) ∧
+                                ∀ (r : IU322.Rule) (p q : M.obj),
+                                  M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                    M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                      (IU322.Internal.actual M r (IU322.Internal.onPair M e p) =
+                                          IU322.Internal.actual M r (IU322.Internal.onPair M e q) ↔
+                                        IU322.Internal.actual M r p = IU322.Internal.actual M r q)) ∧
+                  (∀ (r s : IU322.Rule),
+                      (∀ (p q : M.obj),
+                          M.mem p (IU322.Internal.pairs M (IU322.Internal.space M)) →
+                            M.mem q (IU322.Internal.pairs M (IU322.Internal.space M)) →
+                              (IU322.Internal.actual M r p = IU322.Internal.actual M r q ↔
+                                IU322.Internal.actual M s p = IU322.Internal.actual M s q)) →
+                        r = s) ∧
+                    ∀ (A B t : M.obj),
+                      M.sub (IU322.Internal.space M) A →
+                        M.sub B (IU322.Internal.hat M) →
+                          IU322.Internal.injection M t A B →
+                            ∀ (r s : IU322.Rule),
+                              ((∀ (p q : M.obj),
+                                    M.mem p (IU322.Internal.pairs M A) →
+                                      M.mem q (IU322.Internal.pairs M A) →
+                                        (IU322.Internal.actual M r (IU322.Internal.onPair M t p) =
+                                            IU322.Internal.actual M r (IU322.Internal.onPair M t q) ↔
+                                          IU322.Internal.actual M s (IU322.Internal.onPair M t p) =
+                                            IU322.Internal.actual M s (IU322.Internal.onPair M t q))) →
+                                  r = s) ∧
+                                ((∀ (p q : M.obj),
+                                    M.mem p (IU322.Internal.pairs M A) →
+                                      M.mem q (IU322.Internal.pairs M A) →
+                                        (IU322.Internal.actual M r (IU322.Internal.onPair M t p) =
+                                            IU322.Internal.actual M r (IU322.Internal.onPair M t q) ↔
+                                          IU322.Internal.actual M s p = IU322.Internal.actual M s q)) →
+                                  r = s)
+'IU322.Internal.fifteen_of_internal_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem IU322.Internal.contracts_on_model.{u} : ∀ (M : IU823FO.Model),
+  IU823FO.AD M → CE321.Conclusion M ∧ CE321.OrdinalProjection M ∧ IU311Internal.Printed311AD M
+'IU322.Internal.contracts_on_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem IU322.Internal.printed_fifteen_rules_3_2_2_AD.{u} : ∀ (M : IU823FO.Model),
+  IU823FO.AD M →
+    ∀ (g : M.obj),
+      IU322.Internal.On M g (IU322.Internal.pairs M (IU322.Internal.space M)) (IU823FO.read M g) →
+        Nat.card IU322.Rule = 15 ∧
+          Function.Injective (IU322.Internal.ruleCode M) ∧
+            (∃ T,
+                ∀ (z : M.obj),
+                  M.mem z T ↔
+                    ∃ r f,
+                      z = M.ordered (IU322.Internal.ruleCode M r) f ∧
+                        IU322.Internal.On M f (IU322.Internal.pairs M (IU322.Internal.space M))
+                          (IU322.Internal.actual M r)) ∧
+              (∃ e,
+                  CE321.Copy M e ∧
+                    IU322.Internal.injection M e (IU322.Internal.hat M) (IU322.Internal.space M) ∧
+                      (∃ G,
+                          IU322.Internal.On M G (IU322.Internal.pairs M (IU322.Internal.hat M))
+                            (IU823FO.read M g ∘ IU322.Internal.onPair M e)) ∧
+                        (∃ Q,
+                            ∀ (p q : M.obj),
+                              M.mem (M.ordered p q) Q ↔
+                                M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) ∧
+                                  M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) ∧
+                                    IU823FO.read M g (IU322.Internal.onPair M e p) =
+                                      IU823FO.read M g (IU322.Internal.onPair M e q)) ∧
+                          (∃! r,
+                              ∀ (p q : M.obj),
+                                M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                  M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                    (IU823FO.read M g (IU322.Internal.onPair M e p) =
+                                        IU823FO.read M g (IU322.Internal.onPair M e q) ↔
+                                      IU322.Internal.actual M r p = IU322.Internal.actual M r q)) ∧
+                            (∀ (r : IU322.Rule),
+                                ∃ f,
+                                  IU322.Internal.On M f (IU322.Internal.pairs M (IU322.Internal.space M))
+                                      (IU322.Internal.actual M r) ∧
+                                    ∃! s,
+                                      ∀ (p q : M.obj),
+                                        M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                          M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                            (IU823FO.read M f (IU322.Internal.onPair M e p) =
+                                                IU823FO.read M f (IU322.Internal.onPair M e q) ↔
+                                              IU322.Internal.actual M s p = IU322.Internal.actual M s q)) ∧
+                              ∀ (r : IU322.Rule) (p q : M.obj),
+                                M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                  M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                    (IU322.Internal.actual M r (IU322.Internal.onPair M e p) =
+                                        IU322.Internal.actual M r (IU322.Internal.onPair M e q) ↔
+                                      IU322.Internal.actual M r p = IU322.Internal.actual M r q)) ∧
+                (∀ (r s : IU322.Rule),
+                    (∀ (p q : M.obj),
+                        M.mem p (IU322.Internal.pairs M (IU322.Internal.space M)) →
+                          M.mem q (IU322.Internal.pairs M (IU322.Internal.space M)) →
+                            (IU322.Internal.actual M r p = IU322.Internal.actual M r q ↔
+                              IU322.Internal.actual M s p = IU322.Internal.actual M s q)) →
+                      r = s) ∧
+                  ∀ (A B t : M.obj),
+                    M.sub (IU322.Internal.space M) A →
+                      M.sub B (IU322.Internal.hat M) →
+                        IU322.Internal.injection M t A B →
+                          ∀ (r s : IU322.Rule),
+                            ((∀ (p q : M.obj),
+                                  M.mem p (IU322.Internal.pairs M A) →
+                                    M.mem q (IU322.Internal.pairs M A) →
+                                      (IU322.Internal.actual M r (IU322.Internal.onPair M t p) =
+                                          IU322.Internal.actual M r (IU322.Internal.onPair M t q) ↔
+                                        IU322.Internal.actual M s (IU322.Internal.onPair M t p) =
+                                          IU322.Internal.actual M s (IU322.Internal.onPair M t q))) →
+                                r = s) ∧
+                              ((∀ (p q : M.obj),
+                                  M.mem p (IU322.Internal.pairs M A) →
+                                    M.mem q (IU322.Internal.pairs M A) →
+                                      (IU322.Internal.actual M r (IU322.Internal.onPair M t p) =
+                                          IU322.Internal.actual M r (IU322.Internal.onPair M t q) ↔
+                                        IU322.Internal.actual M s p = IU322.Internal.actual M s q)) →
+                                r = s)
+'IU322.Internal.printed_fifteen_rules_3_2_2_AD' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem IU322.printed_fifteen_rules_3_2_2.{u, v} : (∀ {Y : Type v} (F : IU322.Pairs IU321.X → Y),
+    (IU321.MixedBorel IU322.arity fun x p => F (IU322.pair p)) →
+      Nat.card IU322.Rule = 15 ∧
+        (∃ e,
+            IU321.BorelLift e ∧
+              IU321.PreservesShapes e ∧
+                (∃! r,
+                    ∀ (a b : IU322.Pairs IU321.Xh),
+                      F (IU322.mapPair e a) = F (IU322.mapPair e b) ↔ IU322.unorderedKey r a = IU322.unorderedKey r b) ∧
+                  ∀ (s : IU322.Rule),
+                    (IU321.MixedBorel IU322.arity fun x p => IU322.output s (IU322.pair p)) ∧
+                      ∀ (a b : IU322.Pairs IU321.Xh),
+                        IU322.output s (IU322.mapPair e a) = IU322.output s (IU322.mapPair e b) ↔
+                          IU322.unorderedKey s a = IU322.unorderedKey s b) ∧
+          (∀ (r s : IU322.Rule),
+              (∀ (a b : IU322.Pairs IU321.X),
+                  IU322.output r a = IU322.output r b ↔ IU322.output s a = IU322.output s b) →
+                r = s) ∧
+            (∀ (t : IU321.X ↪ IU321.X) (L : IU321.ENum → IU321.ENum),
+                Measurable L →
+                  (∀ (a : IU321.ENum) (x : IU321.X), ↑(IU321.denote a) = ↑x → ↑(IU321.denote (L a)) = ↑(t x)) →
+                    ∀ (r s : IU322.Rule),
+                      ((∀ (a b : IU322.Pairs IU321.X),
+                            IU322.output r (IU322.mapPair t a) = IU322.output r (IU322.mapPair t b) ↔
+                              IU322.output s (IU322.mapPair t a) = IU322.output s (IU322.mapPair t b)) →
+                          r = s) ∧
+                        ((∀ (a b : IU322.Pairs IU321.X),
+                            IU322.output r (IU322.mapPair t a) = IU322.output r (IU322.mapPair t b) ↔
+                              IU322.output s a = IU322.output s b) →
+                          r = s)) ∧
+              (∀ (u : IU321.Xh ↪ IU321.X),
+                  IU321.BorelLift u →
+                    ∀ (r s : IU322.Rule),
+                      ((∀ (a b : IU322.Pairs IU321.Xh),
+                            IU322.output r (IU322.mapPair u a) = IU322.output r (IU322.mapPair u b) ↔
+                              IU322.output s (IU322.mapPair u a) = IU322.output s (IU322.mapPair u b)) →
+                          r = s) ∧
+                        ((∀ (a b : IU322.Pairs IU321.Xh),
+                            IU322.output r (IU322.mapPair u a) = IU322.output r (IU322.mapPair u b) ↔
+                              IU322.unorderedKey s a = IU322.unorderedKey s b) →
+                          r = s)) ∧
+                ∀ (t : IU321.Xh ↪ IU321.Xh) (L : IU321.ENum → IU321.ENum),
+                  Measurable L →
+                    (∀ (a : IU321.ENum), IU321.denote (L a) = t (IU321.denote a)) →
+                      ∀ (r s : IU322.Rule),
+                        ((∀ (a b : IU322.Pairs IU321.Xh),
+                              IU322.unorderedKey r (IU322.mapPair t a) = IU322.unorderedKey r (IU322.mapPair t b) ↔
+                                IU322.unorderedKey s (IU322.mapPair t a) = IU322.unorderedKey s (IU322.mapPair t b)) →
+                            r = s) ∧
+                          ((∀ (a b : IU322.Pairs IU321.Xh),
+                              IU322.unorderedKey r (IU322.mapPair t a) = IU322.unorderedKey r (IU322.mapPair t b) ↔
+                                IU322.unorderedKey s a = IU322.unorderedKey s b) →
+                            r = s)) ∧
+  ∀ (M : IU823FO.Model),
+    IU823FO.AD M →
+      ∀ (g : M.obj),
+        IU322.Internal.On M g (IU322.Internal.pairs M (IU322.Internal.space M)) (IU823FO.read M g) →
+          Nat.card IU322.Rule = 15 ∧
+            Function.Injective (IU322.Internal.ruleCode M) ∧
+              (∃ T,
+                  ∀ (z : M.obj),
+                    M.mem z T ↔
+                      ∃ r f,
+                        z = M.ordered (IU322.Internal.ruleCode M r) f ∧
+                          IU322.Internal.On M f (IU322.Internal.pairs M (IU322.Internal.space M))
+                            (IU322.Internal.actual M r)) ∧
+                (∃ e,
+                    CE321.Copy M e ∧
+                      IU322.Internal.injection M e (IU322.Internal.hat M) (IU322.Internal.space M) ∧
+                        (∃ G,
+                            IU322.Internal.On M G (IU322.Internal.pairs M (IU322.Internal.hat M))
+                              (IU823FO.read M g ∘ IU322.Internal.onPair M e)) ∧
+                          (∃ Q,
+                              ∀ (p q : M.obj),
+                                M.mem (M.ordered p q) Q ↔
+                                  M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) ∧
+                                    M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) ∧
+                                      IU823FO.read M g (IU322.Internal.onPair M e p) =
+                                        IU823FO.read M g (IU322.Internal.onPair M e q)) ∧
+                            (∃! r,
+                                ∀ (p q : M.obj),
+                                  M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                    M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                      (IU823FO.read M g (IU322.Internal.onPair M e p) =
+                                          IU823FO.read M g (IU322.Internal.onPair M e q) ↔
+                                        IU322.Internal.actual M r p = IU322.Internal.actual M r q)) ∧
+                              (∀ (r : IU322.Rule),
+                                  ∃ f,
+                                    IU322.Internal.On M f (IU322.Internal.pairs M (IU322.Internal.space M))
+                                        (IU322.Internal.actual M r) ∧
+                                      ∃! s,
+                                        ∀ (p q : M.obj),
+                                          M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                            M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                              (IU823FO.read M f (IU322.Internal.onPair M e p) =
+                                                  IU823FO.read M f (IU322.Internal.onPair M e q) ↔
+                                                IU322.Internal.actual M s p = IU322.Internal.actual M s q)) ∧
+                                ∀ (r : IU322.Rule) (p q : M.obj),
+                                  M.mem p (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                    M.mem q (IU322.Internal.pairs M (IU322.Internal.hat M)) →
+                                      (IU322.Internal.actual M r (IU322.Internal.onPair M e p) =
+                                          IU322.Internal.actual M r (IU322.Internal.onPair M e q) ↔
+                                        IU322.Internal.actual M r p = IU322.Internal.actual M r q)) ∧
+                  (∀ (r s : IU322.Rule),
+                      (∀ (p q : M.obj),
+                          M.mem p (IU322.Internal.pairs M (IU322.Internal.space M)) →
+                            M.mem q (IU322.Internal.pairs M (IU322.Internal.space M)) →
+                              (IU322.Internal.actual M r p = IU322.Internal.actual M r q ↔
+                                IU322.Internal.actual M s p = IU322.Internal.actual M s q)) →
+                        r = s) ∧
+                    ∀ (A B t : M.obj),
+                      M.sub (IU322.Internal.space M) A →
+                        M.sub B (IU322.Internal.hat M) →
+                          IU322.Internal.injection M t A B →
+                            ∀ (r s : IU322.Rule),
+                              ((∀ (p q : M.obj),
+                                    M.mem p (IU322.Internal.pairs M A) →
+                                      M.mem q (IU322.Internal.pairs M A) →
+                                        (IU322.Internal.actual M r (IU322.Internal.onPair M t p) =
+                                            IU322.Internal.actual M r (IU322.Internal.onPair M t q) ↔
+                                          IU322.Internal.actual M s (IU322.Internal.onPair M t p) =
+                                            IU322.Internal.actual M s (IU322.Internal.onPair M t q))) →
+                                  r = s) ∧
+                                ((∀ (p q : M.obj),
+                                    M.mem p (IU322.Internal.pairs M A) →
+                                      M.mem q (IU322.Internal.pairs M A) →
+                                        (IU322.Internal.actual M r (IU322.Internal.onPair M t p) =
+                                            IU322.Internal.actual M r (IU322.Internal.onPair M t q) ↔
+                                          IU322.Internal.actual M s p = IU322.Internal.actual M s q)) →
+                                  r = s)
+'IU322.printed_fifteen_rules_3_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched ordinary clause to full ZFC type and internal clause to AD discharge of the original receiver. Two independent universes. No other hypotheses.

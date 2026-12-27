@@ -1,0 +1,24 @@
+open Lean Meta Elab Command in
+run_cmd do
+  liftTermElabM do
+    let (.app (.app (.const `And _) left) right) := (← getConstInfo `IU322.printed_fifteen_rules_3_2_2).type
+      | throwError "expected precisely two clauses"
+    let all ← getConstInfo `IU322.printed_fifteen_rules_3_2_2
+    unless all.levelParams.length == 2 do throwError "universe count"
+    let u := Level.param `u
+    let v := Level.param `v
+    let z ← inferType (mkConst `IU322.printed_fifteen_rules_3_2_2_ZFC [v])
+    let a ← inferType (mkConst `IU322.Internal.printed_fifteen_rules_3_2_2_AD [u])
+    unless ← isDefEq z left do throwError "ordinary clause mismatch"
+    unless ← isDefEq a right do throwError "internal clause mismatch"
+    let base := mkConst `IU823FO.Model [u]
+    withLocalDeclD `M base fun M => do
+      let htype := mkApp (mkConst `IU823FO.AD [u]) M
+      withLocalDeclD `ad htype fun h => do
+        let o := mkApp2 (mkConst `CE321.ordinal_projection_311 [u]) M h
+        let l := mkApp2 (mkConst `IU311Internal.printed_canonical_3_1_1 [u]) M h
+        let full := mkApp3 (mkConst `IU322.Internal.fifteen_of_internal_inputs [u]) M o l
+        check full
+        let expected ← mkForallFVars #[M,h] (← inferType full)
+        unless ← isDefEq expected right do throwError "unexpected internal hypothesis or weakened conclusion"
+    logInfo "Matched ordinary clause to full ZFC type and internal clause to AD discharge of the original receiver. Two independent universes. No other hypotheses."

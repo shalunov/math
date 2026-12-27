@@ -1,0 +1,35 @@
+import IU322Conditional
+import CECanonical321
+import IU311Whole
+
+set_option pp.fullNames true
+set_option pp.universes true
+universe u
+#check (CE321.ordinal_projection_311 : ∀ M : IU823FO.Model.{u}, IU823FO.AD M → CE321.OrdinalProjection M)
+#check (CE321.eqcanon_internal : ∀ M : IU823FO.Model.{u}, IU823FO.AD M → CE321.Conclusion M)
+#check (IU311Internal.printed_canonical_3_1_1 : ∀ M : IU823FO.Model.{u}, IU823FO.AD M → IU311Internal.Printed311AD M)
+#check IU322.Internal.fifteen_of_internal_inputs.{u}
+#check IU322.printed_fifteen_rules_3_2_2_ZFC
+#print axioms CE321.ordinal_projection_311
+#print axioms CE321.eqcanon_internal
+#print axioms IU311Internal.printed_canonical_3_1_1
+#print axioms IU322.Internal.fifteen_of_internal_inputs
+#print axioms IU322.printed_fifteen_rules_3_2_2_ZFC
+open Lean Elab Command in
+run_cmd do
+  let e ← getEnv
+  for (decl,m) in #[(`CE321.ordinal_projection_311,`CECanonical321),
+      (`CE321.eqcanon_internal,`CECanonical321),
+      (`IU311Internal.printed_canonical_3_1_1,`IU311Whole),
+      (`IU322.Internal.fifteen_of_internal_inputs,`IU322Conditional),
+      (`IU322.printed_fifteen_rules_3_2_2_ZFC,`IU322Ordinary),
+      (`CE321.OrdinalProjection,`CECopy),
+      (`IU311Internal.Printed311AD,`IU311Printed),
+      (`IU823FO.Model,`IU823Sem)] do
+    let some i := e.getModuleIdxFor? decl | throwError "unknown declaration {decl}"
+    let actual := e.header.modules[i.toNat]!.module
+    unless actual == m do throwError "{decl} owned by {actual}, expected {m}"
+    logInfo m!"{decl} from {actual}"
+  for n in #[`IU322.printed_fifteen_rules_3_2_2,`IU322.Internal.printed_fifteen_rules_3_2_2_AD] do
+    if e.contains n then throwError "already present {n}"
+    logInfo m!"fresh {n}"
