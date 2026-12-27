@@ -1,0 +1,82 @@
+          IU222FO.CountableIn M J →
+            ∀ (P : M.obj → M.obj → Prop),
+              (IU823FO.D (IU823FO.base M).up fun t => P t.fst t.snd) →
+                (∀ (j : M.obj), M.mem j J → IU222FO.Typical M I (P j)) →
+                  IU222FO.Typical M I fun r => ∀ (j : M.obj), M.mem j J → P j r)
+    (zero_one :
+      ∀ {I : M.obj},
+        IU222FO.CountableIn M I →
+          ∀ (P : M.obj → Prop),
+            IU823FO.D (IU823FO.base M) P →
+              (∀ (r t : M.obj), IU222FO.Rows M I r → IU222FO.Rows M I t → IU222FO.FlipPair M I r t → (P r ↔ P t)) →
+                IU222FO.Typical M I P ∨ IU222FO.Null M I P) :
+    IU222FO.FairFacts M
+def IU222FO.FiniteSlices.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (H : M.obj),
+    IU222FO.unary M H →
+      ∀ (a : IU823FO.Real M) (i : M.obj),
+        ∃ K,
+          IU222FO.FiniteIn M K ∧
+            IU222FO.DegreeSet M K ∧
+              IU222FO.Typical M (IU222FO.single M i) fun t =>
+                have x := IU823FO.join a (IU222FO.row M t i);
+                have B := IU823FO.read M H (IU823FO.degree x);
+                M.sub K B ∧ ∀ (d : M.obj), M.mem d B → ¬M.mem d K → IU222FO.Cone M x d
+def IU222FO.Sections.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (I J U : M.obj),
+    IU222FO.CountableIn M I →
+      M.sub J I →
+        IU222FO.Complement M I J U →
+          ∀ (E : M.obj),
+            (IU222FO.Typical M I fun r => M.mem r E) ↔
+              IU222FO.Typical M J fun r => IU222FO.Typical M U fun t => M.mem (IU222FO.splice M I J r t) E
+def IU222FO.CaptureFor.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M I => ∀ (A : M.obj), IU222FO.RealList M I A → IU222FO.Captured M I A
+def IU222FO.Captured.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M I A =>
+  IU222FO.Typical M I fun r =>
+    ∀ (y : M.obj), M.mem y (IU823FO.read M A r) → ∃ F, IU222FO.Head M I F ∧ IU222FO.OnList M I F A r y
+def IU222FO.Unordered.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (I K a H : M.obj),
+    IU222FO.CountableIn M I →
+      IU222FO.CountableIn M K → IU222FO.Rows M I a → IU222FO.FamilyInput M I K H → IU222FO.Decomposition M I K a H
+def IU222FO.Decomposition.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I K a H =>
+  ∃ L B Z,
+    (∀ (k : M.obj), M.mem k K → IU222FO.Fixed M I (IU823FO.read M L k) (IU823FO.read M B k) (IU823FO.read M Z k)) ∧
+      IU222FO.Typical M I fun r =>
+        ∀ (k : M.obj),
+          M.mem k K →
+            IU222FO.Partition M I a (IU823FO.read M H k) (IU823FO.read M L k) (IU823FO.read M B k) (IU823FO.read M Z k)
+              r
+def IU222FO.Fixed.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I L B Z =>
+  IU222FO.FiniteIn M L ∧
+    ∀ (F : M.obj),
+      M.mem F L →
+        IU222FO.Head M I F ∧
+          IU222FO.FiniteOutput M F (IU823FO.read M B F) ∧
+            M.mem (IU823FO.read M Z F) M.omega ∧ 0 < IU823FO.asN M (IU823FO.read M Z F)
+def IU222FO.Partition.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a H L B Z r =>
+  (∀ (d : M.obj), M.mem d (IU222FO.Output M I a H r) ↔ ∃ F, M.mem F L ∧ M.mem d (IU222FO.Piece M a B r F)) ∧
+    (∀ (F G : M.obj),
+        M.mem F L →
+          M.mem G L → F ≠ G → ∀ (d : M.obj), M.mem d (IU222FO.Piece M a B r F) → ¬M.mem d (IU222FO.Piece M a B r G)) ∧
+      ∀ (F : M.obj),
+        M.mem F L →
+          IU222FO.Size M (IU222FO.Piece M a B r F) (IU823FO.asN M (IU823FO.read M Z F)) ∧
+            ∀ (d : M.obj),
+              M.mem d (IU222FO.Piece M a B r F) ↔ M.mem d (IU222FO.Output M I a H r) ∧ IU222FO.Exact M I F a r d
+def IU222FO.Singleton.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (I a Y : M.obj), IU222FO.CountableIn M I → IU222FO.Rows M I a → IU222FO.OneOutput M I Y → IU222FO.Essential M I a Y
+def IU222FO.Essential.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → Prop :=
+fun M I a Y =>
+  ∃ F,
+    IU222FO.Head M I F ∧
+      (IU222FO.Typical M I fun r => IU222FO.Exact M I F a r (IU222FO.Output M I a Y r)) ∧
+        ∀ (i : M.obj), M.mem i I → (M.mem i F ↔ IU222FO.Positive M (IU222FO.extended M I) (IU222FO.changed M I a Y i))

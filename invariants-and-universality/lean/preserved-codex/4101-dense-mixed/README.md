@@ -1,0 +1,3 @@
+# §4.10.1 — Internal noncompact dense chart (scope only)
+
+[`actual_mixed_chart`](IU4101DenseMixed.lean) constructs the original internal mixed product and its finite coordinate basis, an actual homeomorphism onto a proper dense Cantor image, and an internal coded Gδ bank for that image. Both directions and continuity are stated for the model's own lengths. No glue to full RawAddressData, range canonizer, or whole result is asserted. [Direct source and object pins](EXACT-NATIVE-PINS.tsv), [original exits](check-exits.tsv), and [25 fresh standard axiom checks](fresh-import.log) accompany the exact source. Serialized objects are not published.
