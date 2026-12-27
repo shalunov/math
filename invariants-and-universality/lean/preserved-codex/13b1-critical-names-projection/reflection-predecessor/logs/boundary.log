@@ -1,0 +1,218 @@
+def IU13B1.Large.Printed : Prop :=
+IU16410.Consistent IU13B1.Large.Premise → IU16410.Consistent IU13B.ModelBT.Conclusion
+def IU13B1.Large.Premise.{u} : IU16410.ZFCModel → Prop :=
+fun M => ∃ δ k, IU13B1.Large.Woodin M δ ∧ M.mem δ k ∧ IU13B1.Large.Measurable M k
+def IU13B1.Large.Woodin.{u} : (M : IU16410.ZFCModel) → M.obj → Prop :=
+fun M δ =>
+  IU13B1.Large.Inaccessible M δ ∧
+    ∃ H,
+      IU13B1.Large.levels M δ H ∧
+        ∀ (A : M.obj),
+          M.sub A (M.app H δ) →
+            ∃ κ,
+              M.mem κ δ ∧
+                M.Card κ ∧ M.mem M.omega κ ∧ ∀ (l : M.obj), M.mem κ l → M.mem l δ → IU13B1.Large.Strength M δ A κ l
+def IU13B1.Large.Strength.{u} : (M : IU16410.ZFCModel) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M δ A κ l =>
+  ∀ (θ : M.obj),
+    M.Ordinal θ →
+      M.mem δ θ →
+        ∃ H N j,
+          IU13B1.Large.levels M θ H ∧
+            M.isTrans N ∧
+              IU13B1.Large.Elementary M (M.app H θ) N j ∧
+                M.mem A (M.app H θ) ∧
+                  M.mem κ (M.app H θ) ∧
+                    (∀ (i : M.obj), M.mem i κ → M.app j i = i) ∧
+                      M.mem l (M.app j κ) ∧
+                        M.sub (M.app H l) N ∧ ∀ (x : M.obj), M.mem x (M.app H l) → (M.mem x A ↔ M.mem x (M.app j A))
+def IU13B.ModelBT.Conclusion.{u} : IU16410.ZFCModel → Prop :=
+fun M =>
+  IU13B.ModelBT.CantorBT M ∧
+    ∃ L,
+      L.Valid ∧
+        ∃ t b,
+          (∀ (U : M.obj), M.mem U t ↔ L.Open U) ∧
+            IU13B.ModelBT.Generated M L.X t b ∧ L.RealBT t b ∧ L.KernelBT t b ∧ L.TotalBT b
+def IU16410.Consistent : (IU16410.ZFCModel → Prop) → Prop :=
+fun P => ∃ M, P M
+IU13B.Outer.one_step_master {M : IU13B.First.Ground.Z} [Countable ↥M]
+  (down : ∀ {x y : IU13B.First.Ground.Z}, y ∈ M → x ∈ y → x ∈ M) (B : IUActualGroundForcing.ModelsGround M)
+  (U : IU13B.First.Ground.SequenceFragment M) (sep : IU13B.Arith.Separates M) (rep : IU13B.Arith.Replaces M) :
+  ∃ P,
+    ∃ (A : IU13B.First.Ground.Assigned P) (V : IU13B.First.Ground.ModelsRead M) (hc :
+      IU13B.Internal.carrier IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M) (ho :
+      IU13B.Internal.order IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M),
+      (∃ t, ↑t = IU13B.First.Ground.endpoints ∧ ∀ (p : P.Conditions), P.le p t) ∧
+        (∀ (K : Set P.Conditions),
+            IUActualGroundForcing.Generic P K →
+              ∀ x ⊆ IU13B.First.Ground.omegaSet, x ∈ IUActualGroundForcing.extension P K ↔ x ∈ M) ∧
+          (∀ (K : Set P.Conditions),
+              IUActualGroundForcing.Generic P K →
+                ∀ (F : IU13B.C → IU13B.C),
+                  IU13B.Factor.Align P K F →
+                    ∀ Y ∈ IUActualGroundForcing.extension P K,
+                      IU13B.Factor.Anti (IUActualGroundForcing.extension P K) F Y →
+                        IU13B.Factor.Predense (IUActualGroundForcing.extension P K) F Y →
+                          ∃ a, IU13B.Factor.Carries P K a ∧ IU13B.Factor.Covers a Y ∧ IU13B.Outer.Wide a Y) ∧
+            (∀ p ∈ (IU13B.Internal.stock A B U V).pool,
+                ∃ q,
+                  q.Ext p ∧
+                    q.b = p.b ∧
+                      (∀ (x : IU13B.C), q.a.val x ≠ none ↔ IU13B.First.Ground.tape x ∈ M) ∧
+                        IU13B.Outer.Master M (IU13B.Internal.stock A B U V) q) ∧
+              ∀ (p : (IU13B.Internal.poset IU13B.Tables.number P hc ho).Conditions),
+                ∃ G, IUActualGroundForcing.Generic (IU13B.Internal.poset IU13B.Tables.number P hc ho) G ∧ p ∈ G
+IU13B.Outer.trace_continuous {M : IU13B.First.Ground.Z} {P : IUActualGroundForcing.InternalForcing M} {U' : IU13B.Stock}
+  {W : IU13B.First.Ground.Z} {Q : IUActualGroundForcing.InternalForcing W}
+  {d : IU13B.Internal.carrier IU13B.Tables.number U' ∈ W} {f : IU13B.Internal.order IU13B.Tables.number U' ∈ W}
+  {G : Set (IU13B.Internal.poset IU13B.Tables.number Q d f).Conditions} {A : IU13B.First.Ground.Assigned P}
+  {B : IUActualGroundForcing.ModelsGround M} {U : IU13B.First.Ground.SequenceFragment M}
+  {V : IU13B.First.Ground.ModelsRead M}
+  {hc : IU13B.Internal.carrier IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M}
+  {ho : IU13B.Internal.order IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M} (sep : IU13B.Arith.Separates M)
+  (bg : IUActualGroundForcing.ModelsGround W) (outer : IU13B.Arith.Separates W) (sub : M ⊆ W)
+  (up : (IU13B.Internal.stock A B U V).pool ⊆ U'.pool) {p r : IU13B.R}
+  (m : IU13B.Outer.Master M (IU13B.Internal.stock A B U V) p) (hr : r ∈ (IU13B.Internal.stock A B U V).pool)
+  (e : p.Ext r) (hg : IUActualGroundForcing.Generic (IU13B.Internal.poset IU13B.Tables.number Q d f) G)
+  (hp : p ∈ IU13B.Internal.liftFilter G) :
+  have J := IU13B.Outer.trace P hc ho G;
+  have z := ⋯.stream;
+  IUActualGroundForcing.Generic (IU13B.Internal.poset IU13B.Tables.number P hc ho) J ∧
+    ⟨IU13B.Internal.code IU13B.Tables.number r, ⋯⟩ ∈ J ∧
+      (∀ q ∈ (IU13B.Internal.stock A B U V).pool,
+          ∀ (y : IU13B.C),
+            q.Codes (IU13B.codeEquiv.symm y) →
+              (q ∈ IU13B.Internal.liftFilter J ↔ IU13B.Reads (IU13B.codeEquiv.symm y) z)) ∧
+        (∀ (x : IU13B.C),
+            IU13B.First.Ground.tape x ∈ M →
+              ∃ j, x ∈ IU13B.K z j ∧ Continuous (IU13B.h z j) ∧ IU13B.h z j x = IU13B.g z x) ∧
+          (∀ (D : Set (IU13B.C × IU13B.C)),
+              (∀ (v : IU13B.C → IU13B.C), Continuous v → MeasurableSet {x | (x, v x) ∈ D}) →
+                ∃ Y,
+                  MeasurableSet Y ∧ ∀ (x : IU13B.C), IU13B.First.Ground.tape x ∈ M → (x ∈ Y ↔ (x, IU13B.g z x) ∈ D)) ∧
+            ∀ (D : Set (ℝ × ℝ)),
+              (∀ (v : ℝ → ℝ), Continuous v → MeasurableSet {x | (x, v x) ∈ D}) →
+                ∀ (i : ℕ),
+                  ∃ Y,
+                    MeasurableSet Y ∧
+                      ∀ (x : IU13B.C),
+                        IU13B.First.Ground.tape x ∈ M → (x ∈ Y ↔ (x, IU13B.g z x) ∈ IU13B.Line.realPull D i)
+structure IU16410.ZFCModel.Bank13B2.Iteration.{u} (M : IU16410.ZFCModel) (P L T D : M.obj) : Prop
+number of parameters: 5
+fields:
+  IU16410.ZFCModel.Bank13B2.Iteration.conditions : ∀ (p : M.obj),
+      M.mem p P ↔
+        IU16410.ZFCModel.Bank13B2.graphCS M p ∧
+          ∀ (x v : M.obj), M.atPair p x v → IU16410.ZFCModel.Bank13B2.allows M T p x v
+  IU16410.ZFCModel.Bank13B2.Iteration.order : ∀ (p q : M.obj),
+      M.mem p P → M.mem q P → (M.atPair L p q ↔ IU16410.ZFCModel.Bank13B2.below M D p q)
+  IU16410.ZFCModel.Bank13B2.Iteration.transitive : ∀ (p q r : M.obj),
+      M.mem p P → M.mem q P → M.mem r P → M.atPair L p q → M.atPair L q r → M.atPair L p r
+  IU16410.ZFCModel.Bank13B2.Iteration.strengthen : ∀ (x v r s : M.obj),
+      M.mem x M.omegaTwo →
+        M.mem r P →
+          M.mem s P →
+            IU16410.ZFCModel.Bank13B2.early M r x →
+              IU16410.ZFCModel.Bank13B2.early M s x →
+                M.atPair L s r → M.atPair T r (M.ordered x v) → M.atPair T s (M.ordered x v)
+constructor:
+  IU16410.ZFCModel.Bank13B2.Iteration.mk.{u} {M : IU16410.ZFCModel} {P L T D : M.obj}
+    (conditions :
+      ∀ (p : M.obj),
+        M.mem p P ↔
+          IU16410.ZFCModel.Bank13B2.graphCS M p ∧
+            ∀ (x v : M.obj), M.atPair p x v → IU16410.ZFCModel.Bank13B2.allows M T p x v)
+    (order : ∀ (p q : M.obj), M.mem p P → M.mem q P → (M.atPair L p q ↔ IU16410.ZFCModel.Bank13B2.below M D p q))
+    (transitive :
+      ∀ (p q r : M.obj), M.mem p P → M.mem q P → M.mem r P → M.atPair L p q → M.atPair L q r → M.atPair L p r)
+    (strengthen :
+      ∀ (x v r s : M.obj),
+        M.mem x M.omegaTwo →
+          M.mem r P →
+            M.mem s P →
+              IU16410.ZFCModel.Bank13B2.early M r x →
+                IU16410.ZFCModel.Bank13B2.early M s x →
+                  M.atPair L s r → M.atPair T r (M.ordered x v) → M.atPair T s (M.ordered x v)) :
+    IU16410.ZFCModel.Bank13B2.Iteration M P L T D
+IU13B1.Names.simultaneous {M : IU16410.ZFCModel} {P : IU11121.Forcing.Order M.toSets}
+  (A : IU11121.Extension.Presentation P) {G : Set M.obj} (g : IU11121.Forcing.Generic P G)
+  (e : IU16410.ZFCModel.Bank13B2.Inclusion M (IU11121.Extension.extension A g))
+  (same : ∀ (x : M.obj), e.j x = IU11121.Extension.check A g x)
+  (one : e.j M.omegaOne = (IU11121.Extension.extension A g).omegaOne) {T D : M.obj}
+  (it : IU16410.ZFCModel.Bank13B2.Iteration M A.carrier A.edges T D)
+  (cc : IU16410.ZFCModel.Bank13B2.chain M A.carrier A.edges)
+  (hg : IU16410.ZFCModel.Bank13B2.Meets M A.carrier A.edges fun p => p ∈ G)
+  (B Y C : (IU11121.Extension.extension A g).obj)
+  (z :
+    IU16410.ZFCModel.Bank13B2.output (IU11121.Extension.extension A g) (e.j M.omegaTwo) (e.j M.omegaOne)
+      (IU11121.Extension.extension A g).omega B)
+  (inc : IU16410.ZFCModel.Columns13B1.increasing e B)
+  (c :
+    (IU11121.Extension.extension A g).Map C
+      ((IU11121.Extension.extension A g).power (IU11121.Extension.extension A g).omega)
+      ((IU11121.Extension.extension A g).power (IU11121.Extension.extension A g).omega)) :
+  let F := IU11121.Extension.extension A g;
+  e.j M.omegaTwo = F.omegaTwo ∧
+    ∃ V S,
+      M.Map V M.omegaTwo M.omegaTwo ∧
+        IU13B1.Reflection.Stationary M S ∧
+          IU13B1.Reflection.Stationary F (e.j S) ∧
+            IU13B1.Names.Uniform F (e.j S) B ∧
+              (∀ (a : M.obj),
+                  M.mem a S ↔
+                    M.mem a M.omegaTwo ∧ IU16410.ZFCModel.Bank13B2.closedUnder M V a ∧ M.Cofinality M.omegaOne a) ∧
+                ∀ (a : M.obj),
+                  M.mem a S →
+                    ∀ (Q : M.obj),
+                      IU16410.ZFCModel.Bank13B2.Cut M A.carrier a Q →
+                        (IU16410.ZFCModel.Bank13B2.Meets M Q A.edges fun p => p ∈ G ∧ M.mem p Q) ∧
+                          ∀ (E : IU16410.ZFCModel) (f : IU16410.ZFCModel.Bank13B2.Inclusion M E)
+                            (j : IU16410.ZFCModel.Bank13B2.Inclusion E F),
+                            (∀ (x : M.obj), j.j (f.j x) = e.j x) →
+                              ∀ (H : E.obj),
+                                (∀ (p : M.obj), M.mem p Q → (E.mem (f.j p) H ↔ p ∈ G)) →
+                                  IU16410.ZFCModel.Columns13B1.earlier e B a j →
+                                    IU13B1.Names.Correction j C ∧
+                                      ∃ R L,
+                                        (E.Rel (E.power E.omega) (E.power E.omega) R fun v w =>
+                                            F.atPair Y (j.j v) (j.j w)) ∧
+                                          E.Map L (E.power E.omega) (E.power E.omega) ∧
+                                            ∀ (v : E.obj), E.mem v (E.power E.omega) → j.j (E.app L v) = F.app C (j.j v)
+IU13B1.Large.iteration_cardinals {M : IU16410.ZFCModel} {P : IU11121.Forcing.Order M.toSets}
+  (A : IU11121.Extension.Presentation P) {G : Set M.obj} (g : IU11121.Forcing.Generic P G) {k δ T D B : M.obj}
+  (h : IU13B1.Large.Inaccessible M δ) (lt : M.mem δ k) (hk : IU13B1.Large.Measurable M k)
+  (it : IU16410.ZFCModel.Bank13B2.Iteration M A.carrier A.edges T D) (sm : IU13B1.Large.Small M δ B)
+  (codes : ∀ (r x v : M.obj), M.atPair T r (M.ordered x v) → M.mem v B) :
+  IU13B1.Large.Inaccessible (IU11121.Extension.extension A g) (IU11121.Extension.check A g δ) ∧
+    (IU11121.Extension.extension A g).mem (IU11121.Extension.check A g δ) (IU11121.Extension.check A g k) ∧
+      IU13B1.Large.Measurable (IU11121.Extension.extension A g) (IU11121.Extension.check A g k)
+IU13B.Early.rank_of_banks {X Y : IU13B.First.Ground.Z} (s : IU13B.Arith.Ground) (sep : IU13B.Arith.Separates s.M)
+  (rep : IU13B.Arith.Replaces s.M) (m : ZFSet.range IU13B.Internal.idx ∈ s.M) {G : Set s.P.Conditions}
+  (hg : IUActualGroundForcing.Generic s.P G) (mx : X ∈ IUActualGroundForcing.extension s.P G)
+  (my : Y ∈ IUActualGroundForcing.extension s.P G) (e : List ℕ ≃ ℕ) {D : Set InvariantsUniversality.BorelWadge.Square}
+  (d : IU13B.Rank.Traces D) {f : IU13B.C → InvariantsUniversality.BorelWadge.Square} (hf : Continuous f)
+  (hx : IU13B.Early.Slots X (IU13B.Rank.x e f)) (hy : IU13B.Early.Slots Y (IU13B.Rank.y e f)) (t : IU13B.Rank.Stage)
+  (sub : IUActualGroundForcing.extension s.P G ⊆ t.M) :
+  InvariantsUniversality.BT13B.cantorWF e ≠ f ⁻¹' D ∧ InvariantsUniversality.BT13B.cantorWF e ≠ f ⁻¹' Dᶜ
+IU13B.Projective.both_games (e : List ℕ ≃ ℕ) {A : Set InvariantsUniversality.BorelWadge.Square}
+  (ha : IU13B.Projective.Delta2 A) :
+  IU13B.Projective.Delta2 (InvariantsUniversality.BorelWadge.game (InvariantsUniversality.BT13B.IF e) A).payoff ∧
+    IU13B.Projective.Delta2 (InvariantsUniversality.BorelWadge.game (InvariantsUniversality.BT13B.IF e) Aᶜ).payoff
+InvariantsUniversality.BT13B.sameStage_twoWadge_measurable (e : List ℕ ≃ ℕ)
+  (A : Set InvariantsUniversality.BorelWadge.Square) (p q : GaleStewartGame.Player)
+  (s : GaleStewartGame.Strategy InvariantsUniversality.BorelWadge.full p)
+  (t : GaleStewartGame.Strategy InvariantsUniversality.BorelWadge.full q) (hs : s.pre.IsWinning) (ht : t.pre.IsWinning)
+  (hA : ¬∃ f, Continuous f ∧ InvariantsUniversality.BT13B.cantorWF e = f ⁻¹' A)
+  (hAc : ¬∃ f, Continuous f ∧ InvariantsUniversality.BT13B.cantorWF e = f ⁻¹' Aᶜ) : MeasurableSet A
+IU13B.ModelBT.Line.kernel_of_realBT.{u} {M : IU16410.ZFCModel} {L : IU13B.ModelBT.Line M} {t b : M.obj} (l : L.Valid)
+  (top : ∀ (U : M.obj), M.mem U t ↔ L.Open U) (B : IU13B.ModelBT.Generated M L.X t b) (bt : L.RealBT t b) :
+  L.KernelBT t b
+IU13B.ModelBT.Line.graph_of_coincidences.{u} {M : IU16410.ZFCModel} {L : IU13B.ModelBT.Line M} {t b : M.obj}
+  (l : L.Valid) (top : ∀ (U : M.obj), M.mem U t ↔ L.Open U) (B : IU13B.ModelBT.Generated M L.X t b) (bt : L.RealBT t b)
+  {f P : M.obj} (hp : M.Product L.X L.X P) (hf : M.Map f L.X L.X)
+  (co :
+    ∀ (g : M.obj),
+      IU13B.ModelBT.Measurable M L.X b g →
+        ∃ T, M.mem T b ∧ ∀ (x : M.obj), M.mem x T ↔ M.mem x L.X ∧ M.app f x = M.app g x) :
+  IU13B.ModelBT.BorelSquare M P t f
