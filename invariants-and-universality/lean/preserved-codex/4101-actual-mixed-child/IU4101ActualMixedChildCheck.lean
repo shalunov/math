@@ -1,0 +1,3 @@
+import IU4101ActualMixedChild
+#check IU4101ActualMixedChild.actual_mixed_child
+#print axioms IU4101ActualMixedChild.actual_mixed_child

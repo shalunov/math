@@ -1,0 +1,5 @@
+import IU4101CanonicalObservations
+#check IU4101CanonicalObservations.words_entry
+#print axioms IU4101CanonicalObservations.words_entry
+#check IU4101CanonicalObservations.canonical_edge
+#print axioms IU4101CanonicalObservations.canonical_edge

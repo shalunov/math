@@ -1,0 +1,7 @@
+import IU4101RecordPayloadIdentity
+#check IU4101RecordPayloadIdentity.entry_word_same
+#print axioms IU4101RecordPayloadIdentity.entry_word_same
+#check IU4101RecordPayloadIdentity.record_readback
+#print axioms IU4101RecordPayloadIdentity.record_readback
+#check IU4101RecordPayloadIdentity.label_readback
+#print axioms IU4101RecordPayloadIdentity.label_readback

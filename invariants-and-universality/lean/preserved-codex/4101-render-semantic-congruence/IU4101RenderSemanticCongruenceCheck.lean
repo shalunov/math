@@ -1,0 +1,7 @@
+import IU4101RenderSemanticCongruence
+#check IU4101RenderSemanticCongruence.collect_congr
+#print axioms IU4101RenderSemanticCongruence.collect_congr
+#check IU4101RenderSemanticCongruence.letter_render_congr
+#print axioms IU4101RenderSemanticCongruence.letter_render_congr
+#check IU4101RenderSemanticCongruence.word_render_congr
+#print axioms IU4101RenderSemanticCongruence.word_render_congr
