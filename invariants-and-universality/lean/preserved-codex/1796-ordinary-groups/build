@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+cd original-workspace/OrdinaryGroups1796
+source ./env
+m="$1"
+src="${2:-src}"
+o="$PWD/objects/$m.olean"
+l="$PWD/logs/$m.log"
+cd "$src"
+flags="--trust=0 -j2 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false"
+echo "+ lean $flags -o $o $m.lean" > "$l"
+lean $flags -o "$o" "$m.lean" >> "$l" 2>&1 || { rc=$?; echo "exit $rc" >>"$l"; head -65 "$l"; exit $rc; }
+echo 'exit 0' >> "$l"
+echo "$m compiled"

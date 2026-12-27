@@ -1,0 +1,11 @@
+import IU4101AlignedCore
+#check IU4101AlignedCore.aligned_in_pool
+#print axioms IU4101AlignedCore.aligned_in_pool
+#check IU4101AlignedCore.aligned_good_sections
+#print axioms IU4101AlignedCore.aligned_good_sections
+#check IU4101AlignedCore.actual_aligned_core_pool
+#print axioms IU4101AlignedCore.actual_aligned_core_pool
+#check IU4101AlignedCore.extends_on_test
+#print axioms IU4101AlignedCore.extends_on_test
+#check IU4101AlignedCore.extends_and_certifies
+#print axioms IU4101AlignedCore.extends_and_certifies

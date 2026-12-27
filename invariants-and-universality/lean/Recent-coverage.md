@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual aligned Core pool](preserved-codex/4101-aligned-core-pool/README.md) | Actual aligned finite board extension and open certificate on the same physical Core; no second RangeInto. |
+| §17.9.6 | [Represented ordinary groups and embedding lists](preserved-codex/1796-ordinary-groups/README.md) | Both represented same-filter group/embedding-list directions, conditional on the recorded presentations; no arbitrary-host or full Banach result. |
+| §8.9.1 | [Reverse-history AD transfer](preserved-codex/891-reverse-history-ad/README.md) | Actual native-to-history AD transfer on the same lawful membership compiler. No Fair/reverse whole. |
 | §4.10.1 | [Second-prefix physical preserve/reflect](preserved-codex/4101-two-sort-separation/README.md) | Original second-prefix meet is preserved and reflected by the actual render under genuine re-enumerations. No dense re-enumeration or second RangeInto. |
 | §2.2.2 / §8.2.4 | [Same-parameter compact-to-open witness](preserved-codex/222-relative-cover-witness/README.md) | Actual original bound, normalized prefix counts and chosen finite/open cover in the same genuine parameter model. No completed measure law. |
 | Appendix A.2.1 | [Fresh-spacer loss estimate](preserved-codex/a21-fresh-spacer/README.md) | Actual fresh crop/twist name bound with fixed finite penalty. No inherited replacement or whole result. |
