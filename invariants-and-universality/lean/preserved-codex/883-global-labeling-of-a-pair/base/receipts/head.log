@@ -1,0 +1,63 @@
+$ lean -j2 -t0 -DwarningAsError=true Head.lean
+internal_obstruction_and_carrier_8_8_3 : ∀ (M : Model),
+  AD M → ∃ G L R c b, Carrier M G L R c b ∧ AllEvents M ∧ PairObstruction M ∧ AtCarrier M G R
+def IU883.Carrier.{u} : (M : Model) → M.obj → M.obj → M.obj → Real M → Real M → Prop :=
+fun M G L R u v =>
+  IU882.Coded M G u ∧
+    IU882.Coded M L v ∧
+      IU882.inj M (IU882.C M) G ∧
+        IU882.Reduces M G ∧
+          (∀ (x : Real M), IU823FO.read M L (IU823FO.read M G x.v) = x.v) ∧
+            (∀ (z : M.obj), M.mem z R ↔ ∃ x, z = IU823FO.read M G x.v) ∧
+              ClosedRange M R ∧
+                CompactRange M R ∧
+                  (∀ (x y : Real M), IU882.E0 x y → IU882.E0 (actOn G x) (actOn G y)) ∧
+                    ∀ (x y : Real M), ¬IU882.E0 x y → ¬TLe (actOn G y) (actOn G x)
+def IU882.Coded.{u} : (M : Model) → M.obj → Real M → Prop :=
+fun M g c =>
+  IU882.Maps M (IU882.C M) (IU882.C M) g ∧
+    (∀ (x : Real M) (i : N M), M.mem i.v (IU823FO.read M g x.v) ↔ ∃ w, M.mem (cp i w).v c.v ∧ IU882.Cylinder w x) ∧
+      ∀ (x : Real M) (i : N M),
+        ∃ w,
+          IU882.Cylinder w x ∧
+            ∀ (y : Real M), IU882.Cylinder w y → (M.mem i.v (IU823FO.read M g x.v) ↔ M.mem i.v (IU823FO.read M g y.v))
+def IU882.Reduces.{u} : (M : Model) → M.obj → Prop :=
+fun M g =>
+  ∀ (x y : Real M), IU882.E0 x y ↔ degree (view M (IU823FO.read M g x.v)) = degree (view M (IU823FO.read M g y.v))
+def IU883.ClosedRange.{u} : (M : Model) → M.obj → Prop :=
+fun M R => ∀ (x : Real M), (∀ (n : N M), ∃ y, M.mem y.v R ∧ Close x y n) → M.mem x.v R
+def IU883.CompactRange.{u} : (M : Model) → M.obj → Prop :=
+fun M R =>
+  ∀ (U : M.obj),
+    (∀ (x : Real M), M.mem x.v R → ∃ w, M.mem w.v U ∧ IU882.Cylinder w x) →
+      ∃ V b, M.sub V U ∧ M.sub V b.v ∧ ∀ (x : Real M), M.mem x.v R → ∃ w, M.mem w.v V ∧ IU882.Cylinder w x
+def IU883.AllEvents.{u} : Model → Prop :=
+fun M =>
+  ∀ (A : M.obj),
+    ∃ x y u v, degree x ≠ degree y ∧ IU882.E0 u y ∧ IU882.E0 v x ∧ (M.atPair A x.v y.v ↔ M.atPair A u.v v.v)
+def IU883.PairObstruction.{u} : Model → Prop :=
+fun M =>
+  ∀ (F : M.obj),
+    (∀ (x y u v : Real M), degree x ≠ degree y → IU882.E0 u y → IU882.E0 v x → value F x y = value F u v) →
+      ∃ x y, degree x ≠ degree y ∧ value F x y ≠ degree x ∧ value F x y ≠ degree y
+def IU883.AtCarrier.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M G R =>
+  ∀ (T S : M.obj),
+    (∀ (x y u v : Real M),
+        degree x ≠ degree y → IU882.E0 u y → IU882.E0 v x → IU882.E0 (view M (value T x y)) (view M (value T u v))) →
+      (∀ (w z : Real M), degree w = degree z → IU823FO.read M S w.v = IU823FO.read M S z.v) →
+        ∃ x y,
+          degree x ≠ degree y ∧
+            M.mem (testPoint G T x y).v R ∧
+              IU823FO.read M S (testPoint G T x y).v ≠ degree x ∧ IU823FO.read M S (testPoint G T x y).v ≠ degree y
+def IU883.testPoint.{u} : {M : Model} → M.obj → M.obj → Real M → Real M → Real M :=
+fun {M} G T x y => actOn G (view M (value T x y))
+def IU883.actOn.{u} : {M : Model} → M.obj → Real M → Real M :=
+fun {M} G x => view M (IU823FO.read M G x.v)
+def IU883.value.{u} : {M : Model} → M.obj → Real M → Real M → M.obj :=
+fun {M} F x y => IU823FO.read M F (M.ordered x.v y.v)
+def IU823FO.AD.{u} : Model → Prop :=
+fun M => ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → Wins M W True ∨ Wins M W False
+def IU882.E0.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} x y => ∃ n, ∀ (i : N M), n ≤ i → bit x i = bit y i
+exit 0

@@ -1,0 +1,204 @@
+$ lean -j2 -t0 -DwarningAsError=true Head.lean
+prefix_transducer_and_docking : ∀ (M : Model),
+  AD M →
+    Laws M ∧
+      ∃ T F D E I c d e,
+        Tables M T F D E I c d e ∧
+          ∃ G L R g l,
+            Carrier M G L R g l ∧
+              AllEvents M ∧ PairObstruction M ∧ AtCarrier M G R ∧ Dock M T F D E G L R ∧ Misses M T G R
+IU883.internal_obstruction_and_carrier_8_8_3.{u} (M : Model) (ad : AD M) :
+  ∃ G L R c b, Carrier M G L R c b ∧ AllEvents M ∧ PairObstruction M ∧ AtCarrier M G R
+theorem IU883.Causal.prefix_transducer_and_docking.{u} : ∀ (M : Model),
+  AD M →
+    Laws M ∧
+      ∃ T F D E I c d e,
+        Tables M T F D E I c d e ∧
+          ∃ G L R g l,
+            Carrier M G L R g l ∧
+              AllEvents M ∧ PairObstruction M ∧ AtCarrier M G R ∧ Dock M T F D E G L R ∧ Misses M T G R :=
+fun M ad =>
+  Exists.casesOn (tables M) fun T h =>
+    Exists.casesOn h fun F h =>
+      Exists.casesOn h fun D h =>
+        Exists.casesOn h fun E h =>
+          Exists.casesOn h fun I h =>
+            Exists.casesOn h fun c h =>
+              Exists.casesOn h fun d h =>
+                Exists.casesOn h fun e t =>
+                  Exists.casesOn (internal_obstruction_and_carrier_8_8_3 M ad) fun G h =>
+                    Exists.casesOn h fun L h =>
+                      Exists.casesOn h fun R h =>
+                        Exists.casesOn h fun g h =>
+                          Exists.casesOn h fun l h =>
+                            And.casesOn h fun k right =>
+                              And.casesOn right fun b right =>
+                                And.casesOn right fun p o =>
+                                  ⟨laws M,
+                                    Exists.intro T
+                                      (Exists.intro F
+                                        (Exists.intro D
+                                          (Exists.intro E
+                                            (Exists.intro I
+                                              (Exists.intro c
+                                                (Exists.intro d
+                                                  (Exists.intro e
+                                                    ⟨t,
+                                                      Exists.intro G
+                                                        (Exists.intro L
+                                                          (Exists.intro R
+                                                            (Exists.intro g
+                                                              (Exists.intro l ⟨k, ⟨b, ⟨p, ⋯⟩⟩⟩))))⟩)))))))⟩
+IU883.Causal.tables.{u} (M : Model) : ∃ T F D E I c d e, Tables M T F D E I c d e
+IU883.Causal.laws.{u} (M : Model) : Laws M
+IU883.Causal.resync.{u} {M : Model} {x y u v : Real M} {B : N M} (h : ¬E0 x y)
+  (p : ∀ (i : N M), B ≤ i → bit x i = bit u i) (q : ∀ (i : N M), B ≤ i → bit y i = bit v i) :
+  ∃ n,
+    B < n ∧
+      bit x n ≠ bit y n ∧
+        bit u n ≠ bit v n ∧
+          (∀ (j : N M), B < j → j < n → bit x j = bit y j) ∧
+            ∀ (k : N M), ev (S n) ≤ k → bit (encode x y) k = bit (encode u v) k
+IU883.Causal.propagate.{u} {M : Model} {x y u v : Real M} {n : N M} (h : ∀ (i : N M), n ≤ i → MatchAt x y u v i)
+  (p : bit x n ≠ bit y n) (e : bit x n = bit u n) (i : N M) (l : n < i) : memory x y i = memory u v i ∧ memory x y i ≠ 0
+IU883.Causal.dock.{u} {M : Model} {T F D E I G L R : M.obj} {c d e r s : Real M} (t : Tables M T F D E I c d e)
+  (g : Carrier M G L R r s) : Dock M T F D E G L R
+def IU883.Causal.Laws.{u} : Model → Prop :=
+fun M =>
+  (∀ (x y : Real M) (n : N M),
+      History x y n ∧
+        (memory x y n = 0 ∨ memory x y n = 1 ∨ memory x y n = S 1) ∧
+          (bit x n = bit y n → bit (encode x y) (ev n) = 0 ∧ bit (encode x y) (S (ev n)) = bit x n) ∧
+            (bit x n ≠ bit y n → Clear x y n → bit (encode x y) (ev n) = 1 ∧ bit (encode x y) (S (ev n)) = 0) ∧
+              ∀ (m : N M),
+                bit x n ≠ bit y n →
+                  LastAt x y n m → bit (encode x y) (ev n) = 1 ∧ bit (encode x y) (S (ev n)) = bx (bit x n) (bit x m)) ∧
+    (∀ (x y u v : Real M) (L : N M), Close x u L → Close y v L → Close (encode x y) (encode u v) (plus L L)) ∧
+      (∀ (x y : Real M), encode x y = encode y x) ∧
+        (∀ (x y u v : Real M), encode x y = encode u v ↔ x = u ∧ y = v ∨ x = v ∧ y = u) ∧
+          (∀ (x y u v : Real M), E0 (encode x y) (encode u v) ↔ SamePair x y u v) ∧
+            (∀ (x y : Real M),
+                Rows (encode x y) x y ∧
+                  Normal (rowZero (encode x y)) (rowOne (encode x y)) ∧
+                    encode (rowZero (encode x y)) (rowOne (encode x y)) = encode x y) ∧
+              (∀ (x y : Real M) (L : N M),
+                  Close x y (plus L L) → Close (rowZero x) (rowZero y) L ∧ Close (rowOne x) (rowOne y) L) ∧
+                ∀ (x y : Real M) (i : N M),
+                  (∀ (j : N M), j < i → bit (encode x y) (ev j) = 0) →
+                    bit (encode x y) (ev i) = 1 → bit (rowZero (encode x y)) i = 0 ∧ bit (rowOne (encode x y)) i = 1
+def IU883.Causal.Clear.{u} : {M : Model} → Real M → Real M → N M → Prop :=
+fun {M} x y n => ∀ (i : N M), i < n → bit x i = bit y i
+def IU883.Causal.LastAt.{u} : {M : Model} → Real M → Real M → N M → N M → Prop :=
+fun {M} x y n j => j < n ∧ bit x j ≠ bit y j ∧ ∀ (k : N M), j < k → k < n → bit x k = bit y k
+def IU883.Causal.History.{u} : {M : Model} → Real M → Real M → N M → Prop :=
+fun {M} x y n =>
+  Clear x y n ∧ memory x y n = 0 ∧ memory y x n = 0 ∨
+    ∃ j, LastAt x y n j ∧ memory x y n = S (bit x j) ∧ memory y x n = S (bit y j)
+def IU883.Causal.flag.{u} : {M : Model} → Real M → Real M → N M → N M :=
+fun {M} x y n => if bit x n = bit y n then 0 else 1
+def IU883.Causal.tick.{u} : {M : Model} → Real M → Real M → N M → N M → N M :=
+fun {M} x y n s => if bit x n = bit y n then s else S (bit x n)
+def IU883.Causal.memory.{u} : {M : Model} → Real M → Real M → N M → N M :=
+fun {M} x y => iter 0 (tick x y)
+def IU883.Causal.emit.{u} : {M : Model} → N M → N M → N M → N M :=
+fun {M} r t s => if r = t then r else if s = 0 then 0 else bx r (pred s)
+def IU883.Causal.payload.{u} : {M : Model} → Real M → Real M → N M → N M :=
+fun {M} x y n => emit (bit x n) (bit y n) (memory x y n)
+def IU883.Causal.encode.{u} : {M : Model} → Real M → Real M → Real M :=
+fun {M} x y => join (tape (flag x y)) (tape (payload x y))
+def IU883.Causal.SamePair.{u} : {M : Model} → Real M → Real M → Real M → Real M → Prop :=
+fun {M} x y u v => E0 x u ∧ E0 y v ∨ E0 x v ∧ E0 y u
+def IU883.Causal.recover.{u} : {M : Model} → N M → N M → N M → N M :=
+fun {M} f b s => if f = 0 then b else if s = 0 then 0 else bx b (pred s)
+def IU883.Causal.advance.{u} : {M : Model} → N M → N M → N M → N M :=
+fun {M} f b s => if f = 0 then s else S (recover f b s)
+def IU883.Causal.backStep.{u} : {M : Model} → Real M → N M → N M → N M :=
+fun {M} z i s => advance (bit z (ev i)) (bit z (S (ev i))) s
+def IU883.Causal.backState.{u} : {M : Model} → Real M → N M → N M :=
+fun {M} z => iter 0 (backStep z)
+def IU883.Causal.headBit.{u} : {M : Model} → Real M → N M → N M :=
+fun {M} z i => recover (bit z (ev i)) (bit z (S (ev i))) (backState z i)
+def IU883.Causal.otherBit.{u} : {M : Model} → Real M → N M → N M :=
+fun {M} z i => bx (headBit z i) (bit z (ev i))
+def IU883.Causal.rowZero.{u} : {M : Model} → Real M → Real M :=
+fun {M} z => tape (headBit z)
+def IU883.Causal.rowOne.{u} : {M : Model} → Real M → Real M :=
+fun {M} z => tape (otherBit z)
+def IU883.Causal.Rows.{u} : {M : Model} → Real M → Real M → Real M → Prop :=
+fun {M} z x y => rowZero z = x ∧ rowOne z = y ∨ rowZero z = y ∧ rowOne z = x
+def IU883.Causal.Normal.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} x y => ∀ (i : N M), Clear x y i → bit x i ≠ bit y i → bit x i = 0
+def IU883.Causal.Tables.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → M.obj → Real M → Real M → Real M → Prop :=
+fun M T F D E I c d e =>
+  Exact M T ∧
+    GraphCode M T c ∧
+      Realization M Causal.Stream F c ∧
+        Realization M rowZero D d ∧
+          Realization M rowOne E e ∧
+            (∀ (x y : Real M), value T x y = (encode x y).v ∧ IU823FO.read M F (join x y).v = value T x y) ∧
+              (∀ (q : M.obj), M.mem q I ↔ ∃ x y, q = (encode x y).v) ∧
+                ∀ (z : Real M), M.mem z.v I ↔ encode (rowZero z) (rowOne z) = z
+def IU883.Causal.Exact.{u} : (M : Model) → M.obj → Prop :=
+fun M T => ∀ (q : M.obj), M.mem q T ↔ ∃ x y, q = M.ordered (M.ordered x.v y.v) (encode x y).v
+def IU883.Causal.GraphCode.{u} : (M : Model) → M.obj → Real M → Prop :=
+fun M T c =>
+  ∀ (q : M.obj),
+    M.mem q T ↔
+      ∃ x y z,
+        q = M.ordered (M.ordered x.v y.v) z.v ∧
+          ∀ (i : N M), M.mem i.v z.v ↔ ∃ w, M.mem (cp i w).v c.v ∧ Cylinder w (join x y)
+def IU883.Causal.Stream.{u} : {M : Model} → Real M → Real M :=
+fun {M} z => encode (evenPart z) (oddPart z)
+def IU883.Causal.Realization.{u} : (M : Model) → (Real M → Real M) → M.obj → Real M → Prop :=
+fun M F G c => Coded M G c ∧ ∀ (x : Real M), IU823FO.read M G x.v = (F x).v
+def IU883.Causal.Composite.{u} : (M : Model) → M.obj → M.obj → M.obj → Real M → Prop :=
+fun M F G H c => Coded M H c ∧ ∀ (x : Real M), IU823FO.read M H x.v = IU823FO.read M G (IU823FO.read M F x.v)
+def IU883.Causal.Dock.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M T F D E G L R =>
+  ∃ H P Q h p q,
+    Composite M F G H h ∧
+      Composite M L D P p ∧
+        Composite M L E Q q ∧
+          (∀ (x y : Real M),
+              have w := testPoint G T x y;
+              IU823FO.read M H (join x y).v = w.v ∧
+                M.mem w.v R ∧ IU823FO.read M L w.v = (encode x y).v ∧ ReadPair M P Q w x y) ∧
+            ∀ (x y u v : Real M), degree (testPoint G T x y) = degree (testPoint G T u v) ↔ SamePair x y u v
+def IU883.Causal.ReadPair.{u} : (M : Model) → M.obj → M.obj → Real M → Real M → Real M → Prop :=
+fun M P Q w x y =>
+  IU823FO.read M P w.v = x.v ∧ IU823FO.read M Q w.v = y.v ∨ IU823FO.read M P w.v = y.v ∧ IU823FO.read M Q w.v = x.v
+def IU883.Causal.Misses.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M T G R =>
+  ∀ (S : M.obj),
+    (∀ (w z : Real M), degree w = degree z → IU823FO.read M S w.v = IU823FO.read M S z.v) →
+      ∃ x y,
+        degree x ≠ degree y ∧
+          M.mem (testPoint G T x y).v R ∧
+            IU823FO.read M S (testPoint G T x y).v ≠ degree x ∧ IU823FO.read M S (testPoint G T x y).v ≠ degree y
+def IU883.testPoint.{u} : {M : Model} → M.obj → M.obj → Real M → Real M → Real M :=
+fun {M} G T x y => actOn G (view M (value T x y))
+def IU883.Carrier.{u} : (M : Model) → M.obj → M.obj → M.obj → Real M → Real M → Prop :=
+fun M G L R u v =>
+  Coded M G u ∧
+    Coded M L v ∧
+      inj M (C M) G ∧
+        Reduces M G ∧
+          (∀ (x : Real M), IU823FO.read M L (IU823FO.read M G x.v) = x.v) ∧
+            (∀ (z : M.obj), M.mem z R ↔ ∃ x, z = IU823FO.read M G x.v) ∧
+              ClosedRange M R ∧
+                CompactRange M R ∧
+                  (∀ (x y : Real M), E0 x y → E0 (actOn G x) (actOn G y)) ∧
+                    ∀ (x y : Real M), ¬E0 x y → ¬TLe (actOn G y) (actOn G x)
+def IU882.Coded.{u} : (M : Model) → M.obj → Real M → Prop :=
+fun M g c =>
+  Maps M (C M) (C M) g ∧
+    (∀ (x : Real M) (i : N M), M.mem i.v (IU823FO.read M g x.v) ↔ ∃ w, M.mem (cp i w).v c.v ∧ Cylinder w x) ∧
+      ∀ (x : Real M) (i : N M),
+        ∃ w,
+          Cylinder w x ∧
+            ∀ (y : Real M), Cylinder w y → (M.mem i.v (IU823FO.read M g x.v) ↔ M.mem i.v (IU823FO.read M g y.v))
+def IU882.E0.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} x y => ∃ n, ∀ (i : N M), n ≤ i → bit x i = bit y i
+def IU823FO.AD.{u} : Model → Prop :=
+fun M => ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → Wins M W True ∨ Wins M W False
+exit 0
