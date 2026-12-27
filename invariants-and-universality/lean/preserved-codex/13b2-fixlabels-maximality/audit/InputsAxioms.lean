@@ -1,0 +1,26 @@
+import FixedSuccessor
+set_option autoImplicit false
+set_option warningAsError true
+#print axioms IU11121.Forcing.Generic.truth
+#print axioms IU11121.Extension.satisfaction
+#print axioms IU11121.Extension.interpret_iff
+#print axioms IU11121.Forcing.monotone
+#print axioms IU11121.Extension.labels_total
+#print axioms IU11121.Extension.check_eq
+#print axioms IU11121.Extension.agree
+#print axioms IU11121.Extension.match_iff
+#print axioms IU16410.ZFCModel.cover_bound
+#print axioms IU13B2.Dyadic.edge_valuation
+#print axioms IU13B2.Dyadic.edge_name
+#print axioms IU13B2.Dyadic.meet_inputs
+#print axioms IU13B2.Dyadic.f_at
+#print axioms IU13B2.Dyadic.f_members
+#print axioms IU13B2.Dyadic.union_exists
+#print axioms IU13B2.Dyadic.StemCode.ground_copy
+#print axioms IU13B2.Dyadic.StemCode.successor_roster
+#print axioms IU13B2.Dyadic.StemCode.book_exists
+#print axioms IU13B2.Dyadic.StemCode.decoder_exists
+#print axioms IU13B2.Dyadic.StemCode.decoder_graph
+#print axioms IU13B2.Dyadic.StemCode.decode_absolute
+#print axioms IU13B2.Dyadic.StemCode.lift_decoder
+#print axioms IU13B2.Dyadic.StemCode.valid_stem_ground_code

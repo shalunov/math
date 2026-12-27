@@ -1,0 +1,476 @@
+IU13B.Arith.all_tables (s : IU13B.Arith.Ground) (sep : IU13B.Arith.Separates s.M) (rep : IU13B.Arith.Replaces s.M) :
+  IU13B.Tables.lengths ∈ s.M ∧ IU13B.Tables.prefixes ∈ s.M ∧ IU13B.Tables.grid ∈ s.M
+IU13B.Arith.absolute {M : IU13B.First.Ground.Z} (P : IUActualGroundForcing.InternalForcing M) {G : Set P.Conditions}
+  (U : IU13B.First.Ground.SequenceFragment M) (B : IUActualGroundForcing.ModelsGround M) (sep : IU13B.Arith.Separates M)
+  (rep : IU13B.Arith.Replaces M) (hg : IUActualGroundForcing.Generic P G) :
+  IU13B.Arith.Readback P G IU13B.First.Ground.omegaSet ∧
+    IU13B.Arith.Readback P G IU13B.Tables.lengths ∧
+      IU13B.Arith.Readback P G IU13B.Tables.prefixes ∧
+        IU13B.Arith.Readback P G IU13B.Tables.grid ∧
+          (∀ (i : ℕ), IU13B.Arith.Readback P G (IU13B.First.Ground.digit i)) ∧
+            (∀ (t : IU13B.Stem) (z : IU13B.First.Ground.Z),
+                ZFSet.pair z (IU13B.Tables.idOf t) ∈
+                    IUActualGroundForcing.val P G (IUActualGroundForcing.checkName P IU13B.Tables.lengths) ↔
+                  z = IU13B.Internal.width t.len) ∧
+              (∀ (t u : IU13B.Stem),
+                  ZFSet.pair (IU13B.Tables.idOf t) (IU13B.Tables.idOf u) ∈
+                      IUActualGroundForcing.val P G (IUActualGroundForcing.checkName P IU13B.Tables.prefixes) ↔
+                    IU13B.Tables.More t u) ∧
+                (∀ (t u : IU13B.Stem) (x y : IU13B.C),
+                    (IU13B.Tables.Yes (IUActualGroundForcing.extension P G)
+                          (IUActualGroundForcing.val P G (IUActualGroundForcing.checkName P IU13B.Tables.grid))
+                          (IU13B.Tables.idOf t) (IU13B.Tables.idOf u) (IU13B.First.Ground.tape x)
+                          (IU13B.First.Ground.tape y) ↔
+                        IU13B.Tables.Yes M IU13B.Tables.grid (IU13B.Tables.idOf t) (IU13B.Tables.idOf u)
+                          (IU13B.First.Ground.tape x) (IU13B.First.Ground.tape y)) ∧
+                      (IU13B.Tables.Yes M IU13B.Tables.grid (IU13B.Tables.idOf t) (IU13B.Tables.idOf u)
+                          (IU13B.First.Ground.tape x) (IU13B.First.Ground.tape y) ↔
+                        IU13B.Tables.Fits t u x y)) ∧
+                  (∀ (p q : IU13B.R),
+                      IU13B.Internal.code IU13B.Tables.number p ∈ IUActualGroundForcing.extension P G →
+                        IU13B.Internal.code IU13B.Tables.number q ∈ IUActualGroundForcing.extension P G →
+                          (IU13B.Tables.Extends (IUActualGroundForcing.extension P G)
+                              (IUActualGroundForcing.val P G (IUActualGroundForcing.checkName P IU13B.Tables.prefixes))
+                              (IUActualGroundForcing.val P G (IUActualGroundForcing.checkName P IU13B.Tables.grid))
+                              (IU13B.Internal.code IU13B.Tables.number p) (IU13B.Internal.code IU13B.Tables.number q) ↔
+                            p.Ext q)) ∧
+                    ∀ (p q : IU13B.R),
+                      IU13B.Internal.code IU13B.Tables.number p ∈ M →
+                        IU13B.Internal.code IU13B.Tables.number q ∈ M →
+                          (IU13B.Tables.Extends M IU13B.Tables.prefixes IU13B.Tables.grid
+                              (IU13B.Internal.code IU13B.Tables.number p) (IU13B.Internal.code IU13B.Tables.number q) ↔
+                            IU13B.Tables.Extends (IUActualGroundForcing.extension P G) IU13B.Tables.prefixes
+                              IU13B.Tables.grid (IU13B.Internal.code IU13B.Tables.number p)
+                              (IU13B.Internal.code IU13B.Tables.number q))
+IU13B.Arith.execution_abs {M : IU13B.First.Ground.Z} (P : IUActualGroundForcing.InternalForcing M)
+  (B : IUActualGroundForcing.ModelsGround M) (U : IU13B.First.Ground.SequenceFragment M) (sep : IU13B.Arith.Separates M)
+  (rep : IU13B.Arith.Replaces M) {G : Set P.Conditions} (hg : IUActualGroundForcing.Generic P G) :
+  IU13B.Arith.Readback P G (IU13B.Arith.machine IU13B.Numeric.len) ∧
+    IU13B.Arith.Readback P G (IU13B.Arith.machine IU13B.Numeric.span) ∧
+      IU13B.Arith.Readback P G (IU13B.Arith.machine IU13B.Arith.execution) ∧
+        ∀ (t : IU13B.Stem) (n x y : ℕ),
+          n < t.len →
+            (ZFSet.pair (IU13B.First.Ground.digit (Nat.pair (IU13B.Tables.number t) (Nat.pair n x)))
+                  (IU13B.First.Ground.digit y) ∈
+                IUActualGroundForcing.val P G
+                  (IUActualGroundForcing.checkName P (IU13B.Arith.machine IU13B.Arith.execution)) ↔
+              ↑((t.pad n) (IU13B.Tables.sample x)) = y)
+IU13B.Arith.stage {M : IU13B.First.Ground.Z} (down : ∀ {x y : IU13B.First.Ground.Z}, y ∈ M → x ∈ y → x ∈ M)
+  (B : IUActualGroundForcing.ModelsGround M) (U : IU13B.First.Ground.SequenceFragment M)
+  (L : IU13B.First.Ground.Enumerated M IU13B.First.Ground.endpoints) (C₁ : IU13B.First.Ground.ModelsPoset M)
+  (C₂ : IU13B.First.Ground.ModelsSeparation M) (V : IU13B.First.Ground.ModelsRead M) (H : IU13B.Internal.ModelsCuts M)
+  (sep : IU13B.Arith.Separates M) (rep : IU13B.Arith.Replaces M)
+  (fin : IUActualGroundForcing.Membership.Formula.Realize M [] IU13B.Tables.Syntax.finiteSep)
+  (collect : IUActualGroundForcing.Membership.Formula.Realize M [] IU13B.Tables.Syntax.collect)
+  (cmp : IUActualGroundForcing.Membership.Formula.Realize M [] IU13B.Tables.Syntax.compare)
+  (rel : IUActualGroundForcing.Membership.Formula.Realize M [] IU13B.Internal.relationSep) :
+  ∃ P,
+    ∃ (A : IU13B.First.Ground.Assigned P) (hc :
+      IU13B.Internal.carrier IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M) (ho :
+      IU13B.Internal.order IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M),
+      let Q := IU13B.Internal.poset IU13B.Tables.number P hc ho;
+      (∃ e, ↑e = IU13B.First.Ground.endpoints ∧ ∀ (p : P.Conditions), P.le p e) ∧
+        (∀ (u : ℕ → P.Conditions),
+            (IU13B.First.Ground.seqCode fun n => ↑(u n)) ∈ M →
+              (∀ (n : ℕ), P.le (u (n + 1)) (u n)) →
+                ∃ q, ↑q = (ZFSet.range fun n => ↑(u n)).sUnion ∧ ∀ (n : ℕ), P.le q (u n)) ∧
+          (∀ (G : Set P.Conditions),
+              IUActualGroundForcing.Generic P G →
+                ∀ x ⊆ IU13B.First.Ground.omegaSet, x ∈ IUActualGroundForcing.extension P G ↔ x ∈ M) ∧
+            (∀ (G : Set Q.Conditions),
+                IUActualGroundForcing.Generic Q G →
+                  IUActualGroundForcing.Generic P (IU13B.Internal.project P (IU13B.Internal.liftFilter G)) ∧
+                    IU13B.Arith.Readback Q G IU13B.Tables.lengths ∧
+                      IU13B.Arith.Readback Q G IU13B.Tables.prefixes ∧
+                        IU13B.Arith.Readback Q G IU13B.Tables.grid ∧
+                          (∀ (p q : IU13B.R),
+                              IU13B.Internal.code IU13B.Tables.number p ∈ IUActualGroundForcing.extension Q G →
+                                IU13B.Internal.code IU13B.Tables.number q ∈ IUActualGroundForcing.extension Q G →
+                                  (IU13B.Tables.Extends (IUActualGroundForcing.extension Q G) IU13B.Tables.prefixes
+                                      IU13B.Tables.grid (IU13B.Internal.code IU13B.Tables.number p)
+                                      (IU13B.Internal.code IU13B.Tables.number q) ↔
+                                    p.Ext q)) ∧
+                            (∀ (e : List ℕ ≃ ℕ) (D : Set InvariantsUniversality.BorelWadge.Square),
+                                IU13B.Rank.Traces D →
+                                  ∀ (f : IU13B.C → InvariantsUniversality.BorelWadge.Square),
+                                    Continuous f →
+                                      IU13B.Rank.table e f ∈ M →
+                                        InvariantsUniversality.BT13B.cantorWF e ≠ f ⁻¹' D ∧
+                                          InvariantsUniversality.BT13B.cantorWF e ≠ f ⁻¹' Dᶜ) ∧
+                              ∃ w,
+                                have r := IU13B.streamEquiv.symm w;
+                                (∀ (p : IU13B.R) (hp : p ∈ (IU13B.Internal.stock A B U V).pool) (c : IU13B.C),
+                                    p.Codes (IU13B.codeEquiv.symm c) →
+                                      (⟨IU13B.Internal.code IU13B.Tables.number p, ⋯⟩ ∈ G ↔
+                                        IU13B.Reads (IU13B.codeEquiv.symm c) r)) ∧
+                                  (∀ (x y : IU13B.C),
+                                      ZFSet.pair (IU13B.First.Ground.tape x) (IU13B.First.Ground.tape y) ∈
+                                          (IUActualGroundForcing.filterSet P
+                                              (IU13B.Internal.project P (IU13B.Internal.liftFilter G))).sUnion ↔
+                                        IU13B.First.Ground.tape x ∈ M ∧ IU13B.g r x = y) ∧
+                                    (∀ (x : IU13B.C), IU13B.E x → IU13B.g r x = fun x => false) ∧
+                                      (∀ (x : IU13B.C),
+                                          IU13B.First.Ground.tape x ∈ M →
+                                            IU13B.First.Ground.tape (IU13B.g r x) ∈ M ∧
+                                              ∃ j, x ∈ IU13B.K r j ∧ IU13B.h r j x = IU13B.g r x) ∧
+                                        (∀ (D : Set (IU13B.C × IU13B.C)),
+                                            (∀ (v : IU13B.C → IU13B.C),
+                                                Continuous v → MeasurableSet {x | (x, v x) ∈ D}) →
+                                              ∃ T,
+                                                MeasurableSet T ∧
+                                                  ∀ (x : IU13B.C),
+                                                    IU13B.First.Ground.tape x ∈ M → (x ∈ T ↔ (x, IU13B.g r x) ∈ D)) ∧
+                                          ∀ (D : Set (ℝ × ℝ)),
+                                            (∀ (v : ℝ → ℝ), Continuous v → MeasurableSet {x | (x, v x) ∈ D}) →
+                                              ∀ (n : ℕ),
+                                                ∃ T,
+                                                  MeasurableSet T ∧
+                                                    ∀ (x : IU13B.C),
+                                                      IU13B.First.Ground.tape x ∈ M →
+                                                        (x ∈ T ↔ (x, IU13B.g r x) ∈ IU13B.Line.realPull D n)) ∧
+              (Countable ↥M →
+                (∀ (p : Q.Conditions), ∃ G, IUActualGroundForcing.Generic Q G ∧ p ∈ G) ∧
+                  ∃ test read,
+                    (∀ (p : Q.Conditions), MeasurableSet (test p)) ∧
+                      (∀ (τ : IU13B.First.Ground.Z), Measurable (read τ)) ∧
+                        ∀ (G : Set Q.Conditions) (hg : IUActualGroundForcing.Generic Q G),
+                          have w := IU13B.streamEquiv ⋯.stream;
+                          (∀ (p : Q.Conditions), w ∈ test p ↔ p ∈ G) ∧
+                            ∀ τ ∈ M,
+                              ∀ (n : ℕ),
+                                read τ w n = true ↔ IU13B.First.Ground.digit n ∈ IUActualGroundForcing.val Q G τ)
+IU13B.Factor.named_second {M : IU13B.First.Ground.Z} {P : IUActualGroundForcing.InternalForcing M}
+  (A : IU13B.First.Ground.Assigned P) (B : IUActualGroundForcing.ModelsGround M)
+  (U : IU13B.First.Ground.SequenceFragment M) (V : IU13B.First.Ground.ModelsRead M)
+  (D : IU13B.First.Ground.ModelsSeparation M) (sep : IU13B.Arith.Separates M)
+  (hc : IU13B.Internal.carrier IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M)
+  (ho : IU13B.Internal.order IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M) :
+  ∃ c ∈ M,
+    ∃ o ∈ M,
+      IUActualGroundForcing.HereditaryName P c ∧
+        IUActualGroundForcing.HereditaryName P o ∧
+          ∀ (K : Set P.Conditions),
+            IUActualGroundForcing.Generic P K →
+              ∀ (F : IU13B.C → IU13B.C),
+                IU13B.Factor.Align P K F →
+                  IUActualGroundForcing.val P K c = IU13B.Factor.seconds (IUActualGroundForcing.extension P K) ∧
+                    IUActualGroundForcing.val P K o = IU13B.Factor.comparisons (IUActualGroundForcing.extension P K) F
+IU13B.Factor.maximal {M : IU13B.First.Ground.Z} {P : IUActualGroundForcing.InternalForcing M}
+  {A : IU13B.First.Ground.Assigned P} {B : IUActualGroundForcing.ModelsGround M}
+  {U : IU13B.First.Ground.SequenceFragment M} {V : IU13B.First.Ground.ModelsRead M} {K : Set P.Conditions}
+  {F : IU13B.C → IU13B.C} (hc : IU13B.Internal.carrier IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M)
+  (ho : IU13B.Internal.order IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M)
+  (H : IU13B.First.Ground.ModelsSeparation M) (sep : IU13B.Arith.Separates M) (rep : IU13B.Arith.Replaces M)
+  (hg : IUActualGroundForcing.Generic P K) (u : IU13B.Factor.Align P K F) {Y : IU13B.First.Ground.Z}
+  (hy : Y ∈ IUActualGroundForcing.extension P K) (anti : IU13B.Factor.Anti (IUActualGroundForcing.extension P K) F Y)
+  (pred : IU13B.Factor.Predense (IUActualGroundForcing.extension P K) F Y) :
+  Y ∈ M ∧
+    ∃ v,
+      ZFSet.range (IU13B.Factor.sndCode ∘ v) = Y ∧
+        IU13B.First.Ground.seqCode (IU13B.Factor.sndCode ∘ v) ∈ M ∧
+          IU13B.First.Ground.tape (IU13B.Factor.serial v) ∈ M ∧
+            (∀ (w : ℕ → IU13B.Second), IU13B.Factor.serial w = IU13B.Factor.serial v → w = v) ∧
+              ∃ a,
+                IU13B.Factor.Carries P K a ∧
+                  IU13B.Factor.Covers a Y ∧
+                    IU13B.Factor.Safe M a Y ∧
+                      ∀ (J : Set P.Conditions),
+                        IUActualGroundForcing.Generic P J →
+                          IU13B.Factor.Carries P J a →
+                            ∀ (L : IU13B.C → IU13B.C),
+                              IU13B.Factor.Align P J L →
+                                Y ∈ IUActualGroundForcing.extension P J ∧
+                                  IU13B.Factor.Anti (IUActualGroundForcing.extension P J) L Y ∧
+                                    IU13B.Factor.Predense (IUActualGroundForcing.extension P J) L Y
+IU13B.Factor.stage_factor {M : IU13B.First.Ground.Z} (down : ∀ {x y : IU13B.First.Ground.Z}, y ∈ M → x ∈ y → x ∈ M)
+  (B : IUActualGroundForcing.ModelsGround M) (U : IU13B.First.Ground.SequenceFragment M) (sep : IU13B.Arith.Separates M)
+  (rep : IU13B.Arith.Replaces M) :
+  IU13B.First.Ground.Enumerated M IU13B.First.Ground.endpoints ∧
+    IU13B.Tables.lengths ∈ M ∧
+      IU13B.Tables.prefixes ∈ M ∧
+        IU13B.Tables.grid ∈ M ∧
+          ∃ P,
+            ∃ (A : IU13B.First.Ground.Assigned P) (V : IU13B.First.Ground.ModelsRead M) (hc :
+              IU13B.Internal.carrier IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M) (ho :
+              IU13B.Internal.order IU13B.Tables.number (IU13B.Internal.stock A B U V) ∈ M),
+              let Q := IU13B.Internal.poset IU13B.Tables.number P hc ho;
+              (∃ e, ↑e = IU13B.First.Ground.endpoints ∧ ∀ (p : P.Conditions), P.le p e) ∧
+                (∀ (K : Set P.Conditions),
+                    IUActualGroundForcing.Generic P K →
+                      ∀ x ⊆ IU13B.First.Ground.omegaSet, x ∈ IUActualGroundForcing.extension P K ↔ x ∈ M) ∧
+                  (∀ (G : Set Q.Conditions),
+                      IUActualGroundForcing.Generic Q G →
+                        have K := IU13B.Internal.project P (IU13B.Internal.liftFilter G);
+                        IUActualGroundForcing.Generic P K ∧
+                          IU13B.Factor.combineFilter K (IU13B.Factor.imageFilter (IU13B.Internal.liftFilter G)) = G ∧
+                            ∃ F,
+                              IU13B.Factor.Align P K F ∧
+                                ∃ (m :
+                                  IU13B.Factor.seconds (IUActualGroundForcing.extension P K) ∈
+                                    IUActualGroundForcing.extension P K)
+                                  (n :
+                                  IU13B.Factor.comparisons (IUActualGroundForcing.extension P K) F ∈
+                                    IUActualGroundForcing.extension P K),
+                                  IUActualGroundForcing.Generic (IU13B.Factor.quotient ⋯ m n)
+                                    (IU13B.Factor.encoded ⋯ m n
+                                      (IU13B.Factor.imageFilter (IU13B.Internal.liftFilter G)))) ∧
+                    ∃ c ∈ M,
+                      ∃ o ∈ M,
+                        IUActualGroundForcing.HereditaryName P c ∧
+                          IUActualGroundForcing.HereditaryName P o ∧
+                            ∀ (K : Set P.Conditions),
+                              IUActualGroundForcing.Generic P K →
+                                (∃ F, IU13B.Factor.Align P K F) ∧
+                                  ∀ (F : IU13B.C → IU13B.C),
+                                    IU13B.Factor.Align P K F →
+                                      IUActualGroundForcing.val P K c =
+                                          IU13B.Factor.seconds (IUActualGroundForcing.extension P K) ∧
+                                        IUActualGroundForcing.val P K o =
+                                            IU13B.Factor.comparisons (IUActualGroundForcing.extension P K) F ∧
+                                          ∃ (m :
+                                            IU13B.Factor.seconds (IUActualGroundForcing.extension P K) ∈
+                                              IUActualGroundForcing.extension P K)
+                                            (n :
+                                            IU13B.Factor.comparisons (IUActualGroundForcing.extension P K) F ∈
+                                              IUActualGroundForcing.extension P K),
+                                            let R₂ := IU13B.Factor.quotient ⋯ m n;
+                                            (∀ (J : Set R₂.Conditions),
+                                                IUActualGroundForcing.Generic R₂ J →
+                                                  have G := IU13B.Factor.combineFilter K (IU13B.Factor.decoded J);
+                                                  IUActualGroundForcing.Generic Q G ∧
+                                                    IU13B.Internal.project P (IU13B.Internal.liftFilter G) = K ∧
+                                                      IU13B.Factor.encoded ⋯ m n
+                                                          (IU13B.Factor.imageFilter (IU13B.Internal.liftFilter G)) =
+                                                        J) ∧
+                                              ∀ Y ∈ IUActualGroundForcing.extension P K,
+                                                IU13B.Factor.Anti (IUActualGroundForcing.extension P K) F Y →
+                                                  IU13B.Factor.Predense (IUActualGroundForcing.extension P K) F Y →
+                                                    Y ∈ M ∧
+                                                      ∃ v,
+                                                        ZFSet.range (IU13B.Factor.sndCode ∘ v) = Y ∧
+                                                          IU13B.First.Ground.seqCode (IU13B.Factor.sndCode ∘ v) ∈ M ∧
+                                                            IU13B.First.Ground.tape (IU13B.Factor.serial v) ∈ M ∧
+                                                              (∀ (w : ℕ → IU13B.Second),
+                                                                  IU13B.Factor.serial w = IU13B.Factor.serial v →
+                                                                    w = v) ∧
+                                                                ∃ a,
+                                                                  IU13B.Factor.Carries P K a ∧
+                                                                    IU13B.Factor.Covers a Y ∧
+                                                                      IU13B.Factor.Safe M a Y ∧
+                                                                        ∀ (J : Set P.Conditions),
+                                                                          IUActualGroundForcing.Generic P J →
+                                                                            IU13B.Factor.Carries P J a →
+                                                                              ∀ (L : IU13B.C → IU13B.C),
+                                                                                IU13B.Factor.Align P J L →
+                                                                                  Y ∈
+                                                                                      IUActualGroundForcing.extension P
+                                                                                        J ∧
+                                                                                    IU13B.Factor.Anti
+                                                                                        (IUActualGroundForcing.extension
+                                                                                          P J)
+                                                                                        L Y ∧
+                                                                                      IU13B.Factor.Predense
+                                                                                        (IUActualGroundForcing.extension
+                                                                                          P J)
+                                                                                        L Y
+'IU13B.Numeric.same_pack' depends on axioms: [propext, Quot.sound]
+'IU13B.Numeric.mod_pack' depends on axioms: [propext, Quot.sound]
+'IU13B.Numeric.sample_lookup' depends on axioms: [propext, Quot.sound]
+'IU13B.Numeric.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.row_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.depth_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.word_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.word_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.stem_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.Ground.nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.lift_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.lift_eq' depends on axioms: [propext, Quot.sound]
+'IU13B.Arith.T.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.T.n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.T.o' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.N.n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.N.o' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.N.t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.variable_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.lastN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.lastO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.om' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.T.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.T.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.T.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.D.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.N.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.N.lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.D.not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.D.and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.D.or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.D.imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.D.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.exN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.allN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.exO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.allO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.N.succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.codeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.codeRec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.predicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.prim2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.someLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.twoPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.atPR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.wordPR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.canonPR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.wordOK_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.unpack_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.valid_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.unpack_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.valid_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.len_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.access_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.span_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.longer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.result_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.agrees_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.len_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.access_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.span_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.longer_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.result_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.accepts_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.split_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Numeric.split_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.Value.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.width_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.finite_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.sample_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.lengths_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.prefixes_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.build_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.build_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.grid_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.all_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.lengths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.term_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.cons' depends on axioms: [propext, Quot.sound]
+'IU13B.Factor.interpreted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.snd_bound' depends on axioms: [propext, Quot.sound]
+'IU13B.Factor.snd_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.d_ok' does not depend on any axioms
+'IU13B.Factor.Form.p_ok' does not depend on any axioms
+'IU13B.Factor.decide_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.pull_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.slice_ok' does not depend on any axioms
+'IU13B.Factor.slice_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.sync_ok' does not depend on any axioms
+'IU13B.Factor.sync_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Align.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Align.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.cover_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.stronger' depends on axioms: [propext]
+'IU13B.Factor.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.cpair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.second_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.second_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.compare_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.legal_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.legal_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.carries_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.data_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.carrier_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.comparison_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.named_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.encoded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.encoded_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.lower_ok' does not depend on any axioms
+'IU13B.Factor.project_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.section_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.combine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.decoded_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.directed_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.reassemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.in_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.projection_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.projection_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.restore_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.schedule_ok' does not depend on any axioms
+'IU13B.Factor.Form.diagonal_ok' does not depend on any axioms
+'IU13B.Factor.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.offer_ok' does not depend on any axioms
+'IU13B.Factor.offers_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.offers_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.all_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Anti.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.restrict_ok' does not depend on any axioms
+'IU13B.Factor.true_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.old_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.enumerate_ok' does not depend on any axioms
+'IU13B.Factor.index_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.enumerate_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.meet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.bad_ok' does not depend on any axioms
+'IU13B.Factor.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.respects_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.respects_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.safe_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.nonfailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.machine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.machine_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.execution_PR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.execution_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.serial_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.serial_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.questions_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.question_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.Form.answer_ok' does not depend on any axioms
+'IU13B.Factor.answer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.serial_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.legal_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.compatible_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.poset_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.read_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.decision_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.cut_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.finite_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.collect_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.compare_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.relation_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.is_endpoint' depends on axioms: [propext]
+'IU13B.Arith.all_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.endpoint_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.endpoint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.endpoint_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Arith.enum_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.context_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Factor.stage_factor' depends on axioms: [propext, Classical.choice, Quot.sound]

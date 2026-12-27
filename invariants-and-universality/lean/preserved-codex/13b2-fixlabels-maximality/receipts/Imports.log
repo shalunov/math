@@ -1,0 +1,81 @@
+IU11121.Forcing.Generic.truth {M : Sets} {P : Order M} {G : Set M.obj} (h : Generic P G) (s : ℕ → M.obj) (φ : Formula) :
+  Formula.holds h.mem (h.name ∘ s) φ ↔ Seen G (Forces P s φ)
+IU11121.Extension.satisfaction {V : ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj}
+  (g : Generic R G) (φ : Formula) (s : ℕ → V.obj) :
+  Formula.holds g.mem (g.name ∘ s) φ ↔ ∃ p ∈ G, Interpret V A.edges s φ p
+IU11121.Extension.interpret_iff {V : ZFCModel} {R : Order V.toSets} (A : Presentation R) (φ : Formula) (s : ℕ → V.obj)
+  {p : V.obj} (hp : R.valid p) : Interpret V A.edges s φ p ↔ Forces R s φ p
+IU11121.Forcing.Forces {M : Sets} (P : Order M) (s : ℕ → M.obj) : Formula → M.obj → Prop
+IU11121.Forcing.monotone {M : Sets} (P : Order M) {p q : M.obj} (s : ℕ → M.obj) (a : Formula) (h : Forces P s a p)
+  (le : IU11121.Forcing.Refines P q p) : Forces P s a q
+IU11121.Forcing.Generic.directed {M : Sets} {P : Order M} {G : Set M.obj} (self : Generic P G) (p : M.obj) :
+  p ∈ G → ∀ q ∈ G, ∃ r ∈ G, IU11121.Forcing.Refines P r p ∧ IU11121.Forcing.Refines P r q
+IU11121.Forcing.Generic.weaker {M : Sets} {P : Order M} {G : Set M.obj} (self : Generic P G) (p : M.obj) :
+  p ∈ G → ∀ (q : M.obj), IU11121.Forcing.Refines P p q → q ∈ G
+IU11121.Extension.labels_total (V : ZFCModel) (C x : V.obj) : ∃ u, Checked V C x u
+IU11121.Extension.check_eq {V : ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj} (g : Generic R G)
+  {x a : V.obj} (ha : Checked V A.carrier x a) : check A g x = g.name a
+IU13B2.Dyadic.edge_valuation {V : ZFCModel} {G : Set V.obj} (A : Stock V) {N : V.obj} (h : EdgeName A N)
+  (g : Generic (first V) G) (a b : (Ext g).obj) :
+  (Ext g).atPair (g.name N) a b ↔ IU11121.Forcing.Refines (successor A g) a b
+IU13B2.Dyadic.successor {V : ZFCModel} {G : Set V.obj} (A : Stock V) (g : Generic (first V) G) : Order (Ext g).toSets
+IU13B2.Dyadic.StemCode.ground_copy {V : ZFCModel} {G : Set V.obj} {Q π f d : V.obj} (g : Generic (first V) G)
+  (p : Book V Q π f) (a : Decoder V Q π f d) {U L : (Ext g).obj} (s : (Ext g).sub U ((emb g).j Q))
+  (l : Roster (Ext g) U L) : GroundCopy g Q π f d U L
+IU13B2.Dyadic.StemCode.successor_ground_rosters {V : ZFCModel} {G : Set V.obj} (A : Stock V) {N π f d : V.obj}
+  (h : EdgeName A N) (p : Book V A.Q π f) (a : Decoder V A.Q π f d) (g : Generic (first V) G) {U : (Ext g).obj}
+  (u : InternalAnti (refresh A g) (g.name N) U) :
+  ∃ B T j,
+    Bank (Ext g) B ∧
+      (Ext g).sub B (refresh A g).tags ∧
+        Count (Ext g) B ∧
+          ValidStems (refresh A g) T ∧
+            (∀ (s : (Ext g).obj), (Ext g).mem s T → (Ext g).sub s B ∧ FiniteSet (Ext g) s) ∧
+              Count (Ext g) T ∧
+                Projection (Ext g) U T j ∧
+                  Count (Ext g) U ∧
+                    (∃ L, Roster (Ext g) U L) ∧ ∀ (L : (Ext g).obj), Roster (Ext g) U L → GroundCopy g A.Q π f d U L
+IU13B2.Dyadic.StemCode.decoder_graph {V : ZFCModel} {G : Set V.obj} (g : Generic (first V) G) {Q π f d : V.obj}
+  (a : Decoder V Q π f d) (u R : (Ext g).obj) :
+  (Ext g).atPair ((emb g).j d) u R ↔ ∃ r, V.mem r (C V) ∧ (emb g).j r = u ∧ (emb g).j (V.app d r) = R
+IU13B2.Dyadic.meet_inputs {V : ZFCModel} {G : Set V.obj} (g : Generic (first V) G) {A : V.obj} (ha : V.sub A (C V))
+  (sm : Count V A) : ∃ p ∈ G, ∀ (x : V.obj), V.mem x A → Has V p x
+IU13B2.Dyadic.f_at {V : ZFCModel} {G : Set V.obj} {p x y : V.obj} (g : Generic (first V) G) (hp : p ∈ G)
+  (t : V.atPair p x y) : (Ext g).app (F g) (ck g x) = ck g y
+IU13B2.Dyadic.f_bit {V : ZFCModel} {G : Set V.obj} (g : Generic (first V) G) (x y : V.obj) :
+  (Ext g).atPair (F g) (ck g x) (ck g y) ↔ ∃ p ∈ G, V.atPair p x y
+V.laws.replacement : ∀ (p : Formula) (s : ℕ → V.obj) (a : V.obj),
+  (∀ (x : V.obj),
+      V.mem x a →
+        ∃ y,
+          Formula.holds V.mem (push y (push x s)) p ∧
+            ∀ (z : V.obj), Formula.holds V.mem (push z (push x s)) p → z = y) →
+    ∃ b, ∀ (y : V.obj), V.mem y b ↔ ∃ x, V.mem x a ∧ Formula.holds V.mem (push y (push x s)) p
+V.laws.union_spec : ∀ (a x : V.obj), V.mem x (V.sUnion a) ↔ ∃ b, V.mem b a ∧ V.mem x b
+V.laws.power_spec : ∀ (a x : V.obj), V.mem x (V.power a) ↔ V.sub x a
+IU11121.Forcing.Syntax.holds_entry (M : Sets) (s : ℕ → M.obj) (laws : M.ZFC) (f i j : ℕ) :
+  Formula.holds M.mem s (entry f i j) ↔ M.atPair (s f) (s i) (s j)
+IU16410.ZFCModel.cover_bound.{u} {M : ZFCModel} {X k I r : M.obj} (hk : M.InfiniteCard k) (hi : M.AtMost I k)
+  (cover : ∀ (x : M.obj), M.mem x X → ∃ i, M.mem i I ∧ M.atPair r i x)
+  (small :
+    ∀ (i : M.obj), M.mem i I → ∀ (B : M.obj), (∀ (x : M.obj), M.mem x B ↔ M.mem x X ∧ M.atPair r i x) → M.AtMost B k) :
+  M.AtMost X k
+omega_ord V : V.Ordinal V.omega
+IU13B2.Dyadic.split_stock {V : ZFCModel} (A : Stock V) {r : V.obj} (h : V.mem r A.Q) :
+  ∃ s H, PairOK A s H ∧ r = V.ordered s H
+IU13B2.Dyadic.stock_pair {V : ZFCModel} (A : Stock V) (s H : V.obj) : V.mem (V.ordered s H) A.Q ↔ PairOK A s H
+relate
+  V : ∀ (A B : V.obj) (s : ℕ → V.obj) (P : (ℕ → V.obj) → Prop),
+  (V.D fun u => P (push (u 0) (push (u 1) fun i => u (i + 5)))) → ∃ r, V.Rel A B r fun x y => P (push x (push y s))
+IU13B2.Dyadic.StemCode.Roster.range_eq {V : ZFCModel} {D R : V.obj} (h : Roster V D R) (x : V.obj) :
+  V.mem x D ↔ ∃ i, V.mem i V.omega ∧ V.atPair R i x
+IU13B2.Dyadic.StemCode.Roster.pairs {V : ZFCModel} {D R Q : V.obj} (h : Roster V D R) (s : V.sub D Q) :
+  V.Rel V.omega Q R (V.atPair R)
+IU13B2.Dyadic.StemCode.Roster.unique {V : ZFCModel} {D R : V.obj} (h : Roster V D R) {i x y : V.obj}
+  (u : V.atPair R i x) (v : V.atPair R i y) : x = y
+def IU16410.FiniteSet.{u} : (N : ZFCModel) → N.obj → Prop :=
+fun N a => ∃ n, N.mem n N.omega ∧ N.Equinum a n
+def IU13B2.Dyadic.StemCode.Roster : (V : ZFCModel) → V.obj → V.obj → Prop :=
+fun V D R => D = V.empty ∧ R = V.empty ∨ V.Map R V.omega D ∧ V.Onto R V.omega D
+def IU13B2.Dyadic.StemCode.InternalAnti : {V : ZFCModel} → Stock V → V.obj → V.obj → Prop :=
+fun {V} A L D => V.sub D A.Q ∧ anti V A.Q L D

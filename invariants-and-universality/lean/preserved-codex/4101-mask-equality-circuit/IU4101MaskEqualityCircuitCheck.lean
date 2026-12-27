@@ -1,0 +1,9 @@
+import IU4101MaskEqualityCircuit
+#check IU4101CircuitExtension.foundation
+#print axioms IU4101CircuitExtension.foundation
+#check IU4101CircuitExtension.extend
+#print axioms IU4101CircuitExtension.extend
+#check IU4101MaskEqualityCircuit.equal_selected_letter_sets
+#print axioms IU4101MaskEqualityCircuit.equal_selected_letter_sets
+#check IU4101MaskEqualityCircuit.actual_selected_mask_equality_circuit
+#print axioms IU4101MaskEqualityCircuit.actual_selected_mask_equality_circuit

@@ -625,6 +625,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §6.1.1 | [Internal cone comparison and actual Case I family](preserved-codex/611-case-i-martin/README.md) | Represented ordinal quotient and actual Case I separation; no HCForward or whole. |
+| §13.B.1 | [Actual internal tables and stage factor](preserved-codex/13b1-internal-tables/README.md) | Actual carrier/order, second names and stability; no transfer of nonfailure to arbitrary new tapes or labels. |
+| §13.B.2 | [Forcing the enumeration and fixing labels](preserved-codex/13b2-fixlabels-maximality/README.md) | Exact internal successor maximality and fixed-label stronger condition; not ambient predensity or the whole claim. |
+| §4.10.1 | [Founded Borel circuit for selected letter-set equality](preserved-codex/4101-mask-equality-circuit/README.md) | Actual selected letter-set equality on the same original signed bases; not the Borel range. |
 | Appendix A.2.1 | [Actual block replacement with slope separation](preserved-codex/a21-block-replacement/README.md) | Genuine cropping and name replacement under the stated OldApart premises; not Q6 or the full result. |
 | §16.4.11 | [Actual dense subgroup hull](preserved-codex/16411-dense-subgroup-hull/README.md) | Actual same-model dense subgroup at bounded size from supplied centers; no universal host or whole. |
 | §4.10.1 | [Two-sort limit in the actual signed Core](preserved-codex/4101-two-sort-limit/README.md) | Fused physical limit and complete reenumerations; not Borel selection or whole. |
