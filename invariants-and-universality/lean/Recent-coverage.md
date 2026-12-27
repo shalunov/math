@@ -625,6 +625,12 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Actual same-model rational open-cover cost](preserved-codex/11122-rational-open-cover-cost/README.md) | Genuine internal rational-open catalog and bounded cover-cost cut; no ν comparison, outer preservation or whole. |
+| Appendix A.2.1 | [Actual scheduled aligned central rosters](preserved-codex/a21-scheduled-rosters/README.md) | One configured stage with exact prefix/central columns and fiber counts, not complete Q4–Q6 or whole. |
+| §4.10.1 | [Actual physical limit-path location decoder](preserved-codex/4101-limit-location/README.md) | The checked original same-model raw diagram has exact readback of the physical path slot and its genuine selected rung location. No semantic range map or whole. |
+| §4.10.1 | [Actual same-model semantic limit splice](preserved-codex/4101-limit-semantic-splice/README.md) | The checked original evaluator can splice the true lower-rung semantic values into the actual limit value from the original uniform lower family. No Borel map or full result. |
+| §4.10.1 | [Actual fixed-tower internal limit comparison](preserved-codex/4101-limit-rung-classes/README.md) | Actual original limit comparator over the fixed C/E tower. |
+| §16.4.10 | [Actual internal interval-tree insertion from a supplied old tree](preserved-codex/16410-doucha-tree-insertion/README.md) | Actual conditional tree lift through one checked replacement, with exact residue and graph readback. |
 | §8.9.1 | [Actual same-model oracle mixture law](preserved-codex/891-oracle-mixture/README.md) | Actual sampled pushforward makes the native joined-oracle outputs avoid every null Borel set; no PrefixDetection or whole. |
 | §10.7.7 | [Actual supported corner tie equivalence](preserved-codex/1077-caprace-supported-corners-tie/README.md) | Both exact supported endpoint readbacks and original root, empty and wrap/cut behavior; not planarity or whole. |
 | §8.7.4 | [Actual nonempty internal finite-row closed sections](preserved-codex/874-internal-nonempty-sections/README.md) | Positive closed alternative on the original row space; no NoClosedSplit, final matching or whole. |

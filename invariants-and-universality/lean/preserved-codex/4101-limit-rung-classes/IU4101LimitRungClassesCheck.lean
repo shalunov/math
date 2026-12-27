@@ -1,0 +1,11 @@
+import IU4101LimitRungClasses
+#check IU4101LimitRungClasses.row_cap_mem
+#print axioms IU4101LimitRungClasses.row_cap_mem
+#check IU4101LimitRungClasses.class_at_code
+#print axioms IU4101LimitRungClasses.class_at_code
+#check IU4101LimitRungClasses.class_at_eq
+#print axioms IU4101LimitRungClasses.class_at_eq
+#check IU4101LimitRungClasses.actual_rungs_correct
+#print axioms IU4101LimitRungClasses.actual_rungs_correct
+#check IU4101LimitRungClasses.actual_coded_limit_compare
+#print axioms IU4101LimitRungClasses.actual_coded_limit_compare

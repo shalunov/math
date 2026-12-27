@@ -1,0 +1,11 @@
+import IU4101LimitSemanticSplice
+#check IU4101LimitSemanticSplice.coordinate_code
+#print axioms IU4101LimitSemanticSplice.coordinate_code
+#check IU4101LimitSemanticSplice.interpretation_spec
+#print axioms IU4101LimitSemanticSplice.interpretation_spec
+#check IU4101LimitSemanticSplice.limit_eval_read
+#print axioms IU4101LimitSemanticSplice.limit_eval_read
+#check IU4101LimitSemanticSplice.path_value_original
+#print axioms IU4101LimitSemanticSplice.path_value_original
+#check IU4101LimitSemanticSplice.actual_limit_splice
+#print axioms IU4101LimitSemanticSplice.actual_limit_splice

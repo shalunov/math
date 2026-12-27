@@ -1,0 +1,11 @@
+import IU4101LimitLocation
+#check IU4101LimitLocation.word_past
+#print axioms IU4101LimitLocation.word_past
+#check IU4101LimitLocation.word_exact
+#print axioms IU4101LimitLocation.word_exact
+#check IU4101LimitLocation.word_bank_read
+#print axioms IU4101LimitLocation.word_bank_read
+#check IU4101LimitLocation.raw_path_code
+#print axioms IU4101LimitLocation.raw_path_code
+#check IU4101LimitLocation.actual_location_read
+#print axioms IU4101LimitLocation.actual_location_read

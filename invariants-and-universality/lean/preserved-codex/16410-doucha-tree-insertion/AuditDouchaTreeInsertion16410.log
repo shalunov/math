@@ -1,0 +1,62 @@
+lean -t0 -DautoImplicit=false -DwarningAsError=true AuditDouchaTreeInsertion16410.lean
+@collapse_retained_onto : ∀ {M : IU16410.ZFCModel} {n a b m s old next lift t : M.obj},
+  CollapseIndex M n a b m s old next lift →
+    M.mem t n → M.mem t a ∨ ¬M.mem t b → ∃ i, M.mem i m ∧ i ≠ a ∧ M.app lift i = t
+@append_internal_leaf : ∀ {M : IU16410.ZFCModel} {N space parent depth traces attach : M.obj},
+  InternalParentCode M N space parent depth traces →
+    M.mem attach N →
+      ∃ space' parent' depth' traces',
+        InternalParentCode M (M.succ N) space' parent' depth' traces' ∧
+          (∀ (i : M.obj),
+              M.mem i N →
+                M.app parent' i = M.app parent i ∧ M.app depth' i = M.app depth i ∧ M.app traces' i = M.app traces i) ∧
+            M.app parent' N = attach ∧
+              M.app depth' N = M.succ (M.app depth attach) ∧
+                (∀ (u v : M.obj),
+                    M.mem u N → (ProperAncestor M depth' traces' u v ↔ ProperAncestor M depth traces u v)) ∧
+                  ∀ (v : M.obj),
+                    ProperAncestor M depth' traces' N v ↔ v = attach ∨ ProperAncestor M depth traces attach v
+@ancestor_index_lt : ∀ {M : IU16410.ZFCModel} {N space parent depth traces u v : M.obj},
+  InternalParentCode M N space parent depth traces → M.mem u N → ProperAncestor M depth traces u v → M.mem v u
+@greatest_container : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B m p N space parent depth paths lo hi val a : M.obj},
+  InternalEvalTreeCode M U B m p N space parent depth paths lo hi val →
+    M.mem a m → ∃ t, M.mem t N ∧ InNode M lo hi t a ∧ ∀ (v : M.obj), M.mem v N → InNode M lo hi v a → ¬M.mem t v
+@lift_existing_interval_tree : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B L R n w tags flags p a b v colour m q tag' flag' p' lift before after N space parent depth traces lo hi val :
+    M.obj},
+  M.mem n M.omega →
+    M.mem a b →
+      M.mem b (M.succ n) →
+        M.mem v B →
+          PaddedCollapse M U B L R n w tags flags p a b v colour m q tag' flag' p' lift before after →
+            InternalEvalTreeCode M U B m p' N space parent depth traces lo hi val →
+              (∀ (s t i : M.obj),
+                  M.mem s N →
+                    M.mem t N →
+                      InNode M lo hi s i →
+                        InNode M lo hi t i →
+                          s = t ∨ ProperAncestor M depth traces s t ∨ ProperAncestor M depth traces t s) →
+                ∃ space' parent' depth' traces' lo' hi' val' attach,
+                  EvalInsertion M U B n p N space parent depth traces lo hi val space' parent' depth' traces' lo' hi'
+                    val' attach a b m lift
+@retained_residue_original_labels : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B L R n w tags flags p a b v colour m q tag' flag' p' lift before after N space parent depth traces lo hi val space'
+    parent' depth' traces' lo' hi' val' attach t i : M.obj},
+  PaddedCollapse M U B L R n w tags flags p a b v colour m q tag' flag' p' lift before after →
+    EvalInsertion M U B n p N space parent depth traces lo hi val space' parent' depth' traces' lo' hi' val' attach a b
+        m lift →
+      M.mem t N →
+        M.mem i m →
+          i ≠ a →
+            (NodeResidue M (M.succ N) depth' traces' lo' hi' t (M.app lift i) ↔
+                NodeResidue M N depth traces lo hi t i) ∧
+              M.app q i = M.app w (M.app lift i) ∧
+                M.app tag' i = M.app tags (M.app lift i) ∧ M.app flag' i = M.app flags (M.app lift i)
+'IU16410.DouchaMixed.collapse_retained_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.append_internal_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.ancestor_index_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.greatest_container' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.lift_existing_interval_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.retained_residue_original_labels' does not depend on any axioms
+exit=0

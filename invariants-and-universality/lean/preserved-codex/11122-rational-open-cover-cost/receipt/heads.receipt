@@ -1,0 +1,261 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/heads.stdin
+LEAN_PATH original-workspace/openprice/obj:original-workspace/rational/obj:original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/heads.stdin c44a9c25dc8f2873a107b9aeadd39815d2fd73e114536017c202616889d590de
+input obj/IU11122RationalCoverCost.olean e396e9b426ac1feaa882292c9a3e3449a03fe8f14a10c16266b633b3fe61f79f
+def IU11122.openPad : (V : IU16410.ZFCModel) → V.obj :=
+fun V => V.ordered V.empty V.empty
+def IU11122.openPair : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj :=
+fun V l r => V.ordered V.one (V.ordered l r)
+def IU11122.OpenMark : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V i => i = IU11122.openPad V ∨ ∃ l r, i = IU11122.openPair V l r ∧ IU11122.LessQ V l r
+def IU11122.OpenCatalog : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V K => ∀ (i : V.obj), V.mem i K ↔ IU11122.OpenMark V i
+IU11122.dOpenMark : ∀ (V : IU16410.ZFCModel) (i : ℕ), V.D fun z => IU11122.OpenMark V (z i)
+IU11122.dOpenCatalog : ∀ (V : IU16410.ZFCModel) (K : ℕ), V.D fun z => IU11122.OpenCatalog V (z K)
+IU11122.open_catalog : ∀ (V : IU16410.ZFCModel), ∃ K, IU11122.OpenCatalog V K
+@IU11122.pad_mem : ∀ {V : IU16410.ZFCModel} {K : V.obj}, IU11122.OpenCatalog V K → V.mem (IU11122.openPad V) K
+@IU11122.pair_mem_open : ∀ {V : IU16410.ZFCModel} {r l K : V.obj},
+  IU11122.OpenCatalog V K → IU11122.LessQ V l r → V.mem (IU11122.openPair V l r) K
+def IU11122.OpenTest : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V l r y => V.mem l y ∧ ∃ s, IU11122.LessQ V s r ∧ ¬V.mem s y
+IU11122.dOpenTest : ∀ (V : IU16410.ZFCModel) (l r y : ℕ), V.D fun z => IU11122.OpenTest V (z l) (z r) (z y)
+IU11122.signed_enumeration : ∀ (V : IU16410.ZFCModel),
+  ∃ Q, (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) ∧ IU11122.Enumerated V Q
+@IU11122.observed_open : ∀ {V : IU16410.ZFCModel} {S c : V.obj},
+  IU11122.Rays V S c → ∀ (l r : V.obj), IU11122.Observed V S c (IU11122.OpenTest V l r)
+@IU11122.open_event_unique : ∀ {V : IU16410.ZFCModel} {S c : V.obj},
+  IU11122.Rays V S c →
+    ∀ (l r : V.obj), ∃! e, V.mem e c ∧ ∀ (y : V.obj), V.mem y e ↔ V.mem y S ∧ IU11122.OpenTest V l r y
+def IU11122.OpenDecode : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V S i e => ∀ (y : V.obj), V.mem y e ↔ V.mem y S ∧ ∃ l r, i = IU11122.openPair V l r ∧ IU11122.OpenTest V l r y
+IU11122.dOpenDecode : ∀ (V : IU16410.ZFCModel) (S i e : ℕ), V.D fun z => IU11122.OpenDecode V (z S) (z i) (z e)
+@IU11122.decode_pad_iff : ∀ {V : IU16410.ZFCModel} {S e : V.obj},
+  IU11122.OpenDecode V S (IU11122.openPad V) e ↔ e = V.empty
+@IU11122.decode_pair_iff : ∀ {V : IU16410.ZFCModel} {S e r l : V.obj},
+  IU11122.OpenDecode V S (IU11122.openPair V l r) e ↔
+    ∀ (y : V.obj), V.mem y e ↔ V.mem y S ∧ V.mem l y ∧ ∃ s, IU11122.LessQ V s r ∧ ¬V.mem s y
+@IU11122.open_decode_unique : ∀ {V : IU16410.ZFCModel} {S e t i : V.obj},
+  IU11122.OpenDecode V S i e → IU11122.OpenDecode V S i t → e = t
+@IU11122.decode_event : ∀ {V : IU16410.ZFCModel} {S c i : V.obj},
+  IU11122.Rays V S c → IU11122.OpenMark V i → ∃! e, V.mem e c ∧ IU11122.OpenDecode V S i e
+def IU11122.OpenBook : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S c K H => IU11122.OpenCatalog V K ∧ V.Map H K c ∧ ∀ (i : V.obj), V.mem i K → IU11122.OpenDecode V S i (V.app H i)
+@IU11122.open_book : ∀ {V : IU16410.ZFCModel} {S c : V.obj}, IU11122.Rays V S c → ∃ K H, IU11122.OpenBook V S c K H
+IU11122.dOpenBook : ∀ (V : IU16410.ZFCModel) (S c K H : ℕ), V.D fun z => IU11122.OpenBook V (z S) (z c) (z K) (z H)
+def IU11122.EventList : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H c p E =>
+  V.Map p V.omega K ∧ V.Map E V.omega c ∧ ∀ (n : V.obj), V.mem n V.omega → V.app E n = V.app H (V.app p n)
+@IU11122.list_decoded : ∀ {V : IU16410.ZFCModel} {S c p n K H E : V.obj},
+  IU11122.OpenBook V S c K H →
+    IU11122.EventList V K H c p E → V.mem n V.omega → IU11122.OpenDecode V S (V.app p n) (V.app E n)
+@IU11122.make_event_list : ∀ {V : IU16410.ZFCModel} {S c p K H : V.obj},
+  IU11122.OpenBook V S c K H →
+    V.Map p V.omega K →
+      ∃ E,
+        IU11122.EventList V K H c p E ∧ ∀ (n : V.obj), V.mem n V.omega → IU11122.OpenDecode V S (V.app p n) (V.app E n)
+@IU11122.probability_totals : ∀ {V : IU16410.ZFCModel} {S c ν E : V.obj},
+  IU11121.Probability V.toSets S c ν → V.Map E V.omega c → ∃ s, IU11121.ProductSpace.Totals V ν E s
+@IU11122.charge_add_unique : ∀ {V : IU16410.ZFCModel} {u v w z : V.obj},
+  IU11121.Cut V.toSets u →
+    IU11121.Cut V.toSets v →
+      IU11121.Cut V.toSets w → IU11121.Cut V.toSets z → IU11121.Add V.toSets u v w → IU11121.Add V.toSets u v z → w = z
+@IU11122.probability_totals_unique : ∀ {V : IU16410.ZFCModel} {S c ν t s E : V.obj},
+  IU11121.Probability V.toSets S c ν →
+    V.Map E V.omega c → IU11121.ProductSpace.Totals V ν E s → IU11121.ProductSpace.Totals V ν E t → s = t
+def IU11122.RawCharges : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V ν E s =>
+  (∃ T, V.Map s V.omega T) ∧
+    V.atPair s V.empty V.empty ∧
+      ∀ (n : V.obj),
+        V.mem n V.omega →
+          ∃ a e u v,
+            V.atPair s n a ∧
+              V.atPair E n e ∧
+                V.atPair ν e u ∧ V.atPair s (V.succ n) v ∧ IU11121.Cut V.toSets a ∧ IU11121.Add V.toSets a u v
+IU11122.dRawCharges : ∀ (V : IU16410.ZFCModel) (ν E s : ℕ), V.D fun z => IU11122.RawCharges V (z ν) (z E) (z s)
+@IU11122.rawCharges_iff : ∀ {V : IU16410.ZFCModel} {S c ν s E : V.obj},
+  IU11121.Probability V.toSets S c ν →
+    V.Map E V.omega c → (IU11122.RawCharges V ν E s ↔ IU11121.ProductSpace.Totals V ν E s)
+def IU11122.RawEventList : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H c p E =>
+  V.Map p V.omega K ∧
+    V.Map E V.omega c ∧ ∀ (n : V.obj), V.mem n V.omega → ∃ i e, V.atPair p n i ∧ V.atPair H i e ∧ V.atPair E n e
+IU11122.dRawEventList : ∀ (V : IU16410.ZFCModel) (K H c p E : ℕ),
+  V.D fun z => IU11122.RawEventList V (z K) (z H) (z c) (z p) (z E)
+@IU11122.rawEventList_iff : ∀ {V : IU16410.ZFCModel} {S c p K H E : V.obj},
+  IU11122.OpenBook V S c K H → (IU11122.RawEventList V K H c p E ↔ IU11122.EventList V K H c p E)
+def IU11122.OpenCover : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H c A p E =>
+  IU11122.EventList V K H c p E ∧ ∀ (y : V.obj), V.mem y A → ∃ n, V.mem n V.omega ∧ V.mem y (V.app E n)
+def IU11122.RawOpenCover : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H c A p E => IU11122.RawEventList V K H c p E ∧ IU11121.ProductSpace.Hits V A E
+IU11122.dRawOpenCover : ∀ (V : IU16410.ZFCModel) (K H c A p E : ℕ),
+  V.D fun z => IU11122.RawOpenCover V (z K) (z H) (z c) (z A) (z p) (z E)
+@IU11122.rawOpenCover_iff : ∀ {V : IU16410.ZFCModel} {S c p A K H E : V.obj},
+  IU11122.OpenBook V S c K H → (IU11122.RawOpenCover V K H c A p E ↔ IU11122.OpenCover V K H c A p E)
+def IU11122.PriceTest : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H c ν A q =>
+  IU11121.PosRat V.toSets q ∧
+    ∃ r,
+      IU11121.PosRat V.toSets r ∧
+        IU11121.RatLT V.toSets q r ∧
+          ∀ (p E s : V.obj),
+            IU11122.OpenCover V K H c A p E →
+              IU11121.ProductSpace.Totals V ν E s → ∃ n, V.mem n V.omega ∧ V.mem r (V.app s n)
+def IU11122.RawPriceTest : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H c ν A q =>
+  IU11121.PosRat V.toSets q ∧
+    ∃ r,
+      IU11121.PosRat V.toSets r ∧
+        IU11121.RatLT V.toSets q r ∧
+          ∀ (p E s : V.obj),
+            IU11122.RawOpenCover V K H c A p E →
+              IU11122.RawCharges V ν E s → ∃ n t, V.mem n V.omega ∧ V.atPair s n t ∧ V.mem r t
+IU11122.dRawPriceTest : ∀ (V : IU16410.ZFCModel) (K H c ν A q : ℕ),
+  V.D fun z => IU11122.RawPriceTest V (z K) (z H) (z c) (z ν) (z A) (z q)
+def IU11122.OpenPrice : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H c ν A t => ∀ (q : V.obj), V.mem q t ↔ IU11122.PriceTest V K H c ν A q
+def IU11122.RawOpenPrice : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H c ν A t => ∀ (q : V.obj), V.mem q t ↔ IU11122.RawPriceTest V K H c ν A q
+IU11122.dRawOpenPrice : ∀ (V : IU16410.ZFCModel) (K H c ν A t : ℕ),
+  V.D fun z => IU11122.RawOpenPrice V (z K) (z H) (z c) (z ν) (z A) (z t)
+@IU11122.price_unique : ∀ {V : IU16410.ZFCModel} {c ν u v A K H : V.obj},
+  IU11122.OpenPrice V K H c ν A u → IU11122.OpenPrice V K H c ν A v → u = v
+@IU11122.rawPriceTest_iff : ∀ {V : IU16410.ZFCModel} {S c ν q A K H : V.obj},
+  IU11121.Probability V.toSets S c ν →
+    IU11122.OpenBook V S c K H → (IU11122.RawPriceTest V K H c ν A q ↔ IU11122.PriceTest V K H c ν A q)
+@IU11122.rawOpenPrice_iff : ∀ {V : IU16410.ZFCModel} {S c ν t A K H : V.obj},
+  IU11121.Probability V.toSets S c ν →
+    IU11122.OpenBook V S c K H → (IU11122.RawOpenPrice V K H c ν A t ↔ IU11122.OpenPrice V K H c ν A t)
+@IU11122.open_price_set : ∀ {V : IU16410.ZFCModel} {S c ν K H : V.obj},
+  IU11121.Probability V.toSets S c ν → IU11122.OpenBook V S c K H → ∀ (A : V.obj), ∃! t, IU11122.OpenPrice V K H c ν A t
+@IU11122.list_charges : ∀ {V : IU16410.ZFCModel} {S c ν p K H : V.obj},
+  IU11121.Probability V.toSets S c ν →
+    IU11122.OpenBook V S c K H →
+      V.Map p V.omega K →
+        ∃ E s,
+          IU11122.EventList V K H c p E ∧
+            IU11121.ProductSpace.Totals V ν E s ∧
+              (∀ (n : V.obj), V.mem n V.omega → IU11122.OpenDecode V S (V.app p n) (V.app E n)) ∧
+                ∀ (G t : V.obj), IU11122.EventList V K H c p G → IU11121.ProductSpace.Totals V ν G t → G = E ∧ t = s
+def IU11122.WithinUnit : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V y =>
+  (∀ (p : V.obj), IU11122.LessQ V p (IU11122.plusQ 0 1) → V.mem p y) ∧
+    ∀ (p : V.obj), V.mem p y → IU11122.LessQ V p (IU11122.plusQ 1 1)
+def IU11122.UnitSegment : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V S U => ∀ (y : V.obj), V.mem y U ↔ V.mem y S ∧ IU11122.WithinUnit V y
+IU11122.dWithinUnit : ∀ (V : IU16410.ZFCModel) (y : ℕ), V.D fun z => IU11122.WithinUnit V (z y)
+IU11122.dUnitSegment : ∀ (V : IU16410.ZFCModel) (S U : ℕ), V.D fun z => IU11122.UnitSegment V (z S) (z U)
+@IU11122.make_unit_segment : ∀ {V : IU16410.ZFCModel} {j x b μ d S c F ν : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν → ∃ U, IU11122.UnitSegment V S U ∧ IU11121.Pre V.toSets x F U x
+def IU11122.wideCode : (V : IU16410.ZFCModel) → V.obj :=
+fun V => IU11122.openPair V (IU11122.minusQ 1 1) (IU11122.plusQ (1 + 1) 1)
+@IU11122.wide_mem : ∀ {V : IU16410.ZFCModel} {K : V.obj}, IU11122.OpenCatalog V K → V.mem (IU11122.wideCode V) K
+@IU11122.within_wide : ∀ {V : IU16410.ZFCModel} {y : V.obj},
+  IU11122.WithinUnit V y → IU11122.OpenTest V (IU11122.minusQ 1 1) (IU11122.plusQ (1 + 1) 1) y
+@IU11122.wide_price : ∀ {V : IU16410.ZFCModel} {j x b μ d S c F ν U K H : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν →
+    IU11122.OpenBook V S c K H →
+      IU11122.UnitSegment V S U →
+        V.mem (V.app H (IU11122.wideCode V)) c ∧
+          V.sub U (V.app H (IU11122.wideCode V)) ∧
+            IU11121.Pre V.toSets x F (V.app H (IU11122.wideCode V)) x ∧
+              V.app ν (V.app H (IU11122.wideCode V)) = V.app μ x ∧ IU11121.UnitOne V.toSets (V.app μ x)
+@IU11122.first_then_constant : ∀ {V : IU16410.ZFCModel} {u v T : V.obj},
+  V.mem u T →
+    V.mem v T →
+      ∃ f, V.Map f V.omega T ∧ V.app f V.empty = u ∧ ∀ (n : V.obj), V.mem n V.omega → n ≠ V.empty → V.app f n = v
+def IU11122.OneInterval : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H c ν A o p E s =>
+  IU11122.OpenCover V K H c A p E ∧
+    IU11121.ProductSpace.Totals V ν E s ∧
+      V.app p V.empty = IU11122.wideCode V ∧
+        V.app E V.empty = V.app H (IU11122.wideCode V) ∧
+          V.app s V.empty = V.empty ∧
+            ∀ (n : V.obj),
+              V.mem n V.omega → n ≠ V.empty → V.app p n = IU11122.openPad V ∧ V.app E n = V.empty ∧ V.app s n = o
+@IU11122.padded_unit_cover : ∀ {V : IU16410.ZFCModel} {j x b μ d S c F ν A U K H : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν →
+    IU11122.OpenBook V S c K H →
+      IU11122.UnitSegment V S U →
+        V.sub A U → ∃ p E s, IU11122.OneInterval V K H c ν A (V.app μ x) p E s ∧ IU11121.UnitOne V.toSets (V.app μ x)
+@IU11122.open_price_bound : ∀ {V : IU16410.ZFCModel} {j x b μ d S c F ν t A U K H : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν →
+    IU11122.OpenBook V S c K H →
+      IU11122.UnitSegment V S U → V.sub A U → IU11122.OpenPrice V K H c ν A t → V.sub t (V.app μ x)
+@IU11122.open_price_cut : ∀ {V : IU16410.ZFCModel} {j x b μ d S c F ν t A U K H : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν →
+    IU11122.OpenBook V S c K H →
+      IU11122.UnitSegment V S U → V.sub A U → IU11122.OpenPrice V K H c ν A t → IU11121.Cut V.toSets t
+@IU11122.open_price_map : ∀ {V : IU16410.ZFCModel} {j x b μ d S c F ν U K H T : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν →
+    IU11122.OpenBook V S c K H →
+      IU11122.UnitSegment V S U →
+        (∀ (t : V.obj), V.mem t T ↔ IU11121.Cut V.toSets t) →
+          ∃ G, V.Map G (V.power U) T ∧ ∀ (A : V.obj), V.sub A U → IU11122.OpenPrice V K H c ν A (V.app G A)
+structure IU11122.RationalOpenPrices (V : IU16410.ZFCModel) (x b μ S c F ν U K H T G : V.obj) : Prop
+number of parameters: 13
+fields:
+  IU11122.RationalOpenPrices.segment : IU11122.UnitSegment V S U
+  IU11122.RationalOpenPrices.full : IU11121.Pre V.toSets x F U x
+  IU11122.RationalOpenPrices.book : IU11122.OpenBook V S c K H
+  IU11122.RationalOpenPrices.cuts : ∀ (t : V.obj), V.mem t T ↔ IU11121.Cut V.toSets t
+  IU11122.RationalOpenPrices.graph : V.Map G (V.power U) T
+  IU11122.RationalOpenPrices.wide : V.mem (V.app H (IU11122.wideCode V)) c ∧
+      V.sub U (V.app H (IU11122.wideCode V)) ∧
+        IU11121.Pre V.toSets x F (V.app H (IU11122.wideCode V)) x ∧
+          V.app ν (V.app H (IU11122.wideCode V)) = V.app μ x ∧ IU11121.UnitOne V.toSets (V.app μ x)
+  IU11122.RationalOpenPrices.pull : ∀ (i : V.obj),
+      V.mem i K → ∃ t, V.mem t b ∧ IU11121.Pre V.toSets x F (V.app H i) t ∧ V.app ν (V.app H i) = V.app μ t
+  IU11122.RationalOpenPrices.charges : ∀ (p : V.obj),
+      V.Map p V.omega K →
+        ∃ E s,
+          IU11122.EventList V K H c p E ∧
+            V.Map s V.omega T ∧
+              IU11121.ProductSpace.Totals V ν E s ∧
+                (∀ (n : V.obj), V.mem n V.omega → IU11122.OpenDecode V S (V.app p n) (V.app E n)) ∧
+                  ∀ (L v : V.obj), IU11122.EventList V K H c p L → IU11121.ProductSpace.Totals V ν L v → L = E ∧ v = s
+  IU11122.RationalOpenPrices.padding : ∀ (A : V.obj),
+      V.sub A U → ∃ p E s, IU11122.OneInterval V K H c ν A (V.app μ x) p E s
+  IU11122.RationalOpenPrices.price : ∀ (A : V.obj),
+      V.sub A U →
+        IU11121.Cut V.toSets (V.app G A) ∧
+          V.sub (V.app G A) (V.app μ x) ∧
+            IU11122.RawOpenPrice V K H c ν A (V.app G A) ∧ IU11122.OpenPrice V K H c ν A (V.app G A)
+constructor:
+  IU11122.RationalOpenPrices.mk {V : IU16410.ZFCModel} {x b μ S c F ν U K H T G : V.obj}
+    (segment : IU11122.UnitSegment V S U) (full : IU11121.Pre V.toSets x F U x) (book : IU11122.OpenBook V S c K H)
+    (cuts : ∀ (t : V.obj), V.mem t T ↔ IU11121.Cut V.toSets t) (graph : V.Map G (V.power U) T)
+    (wide :
+      V.mem (V.app H (IU11122.wideCode V)) c ∧
+        V.sub U (V.app H (IU11122.wideCode V)) ∧
+          IU11121.Pre V.toSets x F (V.app H (IU11122.wideCode V)) x ∧
+            V.app ν (V.app H (IU11122.wideCode V)) = V.app μ x ∧ IU11121.UnitOne V.toSets (V.app μ x))
+    (pull :
+      ∀ (i : V.obj),
+        V.mem i K → ∃ t, V.mem t b ∧ IU11121.Pre V.toSets x F (V.app H i) t ∧ V.app ν (V.app H i) = V.app μ t)
+    (charges :
+      ∀ (p : V.obj),
+        V.Map p V.omega K →
+          ∃ E s,
+            IU11122.EventList V K H c p E ∧
+              V.Map s V.omega T ∧
+                IU11121.ProductSpace.Totals V ν E s ∧
+                  (∀ (n : V.obj), V.mem n V.omega → IU11122.OpenDecode V S (V.app p n) (V.app E n)) ∧
+                    ∀ (L v : V.obj),
+                      IU11122.EventList V K H c p L → IU11121.ProductSpace.Totals V ν L v → L = E ∧ v = s)
+    (padding : ∀ (A : V.obj), V.sub A U → ∃ p E s, IU11122.OneInterval V K H c ν A (V.app μ x) p E s)
+    (price :
+      ∀ (A : V.obj),
+        V.sub A U →
+          IU11121.Cut V.toSets (V.app G A) ∧
+            V.sub (V.app G A) (V.app μ x) ∧
+              IU11122.RawOpenPrice V K H c ν A (V.app G A) ∧ IU11122.OpenPrice V K H c ν A (V.app G A)) :
+    IU11122.RationalOpenPrices V x b μ S c F ν U K H T G
+@IU11122.rational_open_cover_cost : ∀ {V : IU16410.ZFCModel} {j x b μ d S c F ν : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν → ∃ U K H T G, IU11122.RationalOpenPrices V x b μ S c F ν U K H T G
+IU11122.binary_open_prices : ∀ (V : IU16410.ZFCModel),
+  ∃ j x b μ d S c F ν U K H T G,
+    IU11122.BinaryPushforward V j x b μ d S c F ν ∧ IU11122.RationalOpenPrices V x b μ S c F ν U K H T G
+exit 0

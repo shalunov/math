@@ -1,0 +1,1 @@
+Generic actual nonzero-limit internal path splice on the unmodified fixed diagram. From one uniform internally coded/coherent semantic rung family, constructs an actual graph through physical addresses and proves the original comparison in both directions. Does not give Borel from raw input, RangeInto, or global pair charts.

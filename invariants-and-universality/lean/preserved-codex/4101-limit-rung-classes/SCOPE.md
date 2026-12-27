@@ -1,0 +1,1 @@
+Actual same-model fixed evaluator at every nonzero internal limit has an internally coded uniform semantic branch graph; every rung is read directly through its original fixed C/E relation class with a bounded common cap. No input semantic bank premise; no Borel from raw basis, no RangeInto at a limit or global pair/Simultaneous.

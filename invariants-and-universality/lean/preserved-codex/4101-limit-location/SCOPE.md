@@ -1,0 +1,1 @@
+Actual code-level finite restriction of the literal raw limit path, same physical ladder rank and addressed slot on the checked original word bank, model-first-order graphs. Distinct from old existence and relational location lemmas; no global chart, independent-pair, or limit RangeInto.
