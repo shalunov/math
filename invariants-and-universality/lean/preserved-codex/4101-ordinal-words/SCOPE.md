@@ -1,0 +1,1 @@
+§4.10.1 scope: canonical internal first numerical name of each actual tagged alphabet letter, every model-finite word (even nonstandard lengths and repeated letters) with a numerical packing, exact one all-rank internal bank. No Borel first-occurrence check, successor record bank, free limit continuation or RangeInto.

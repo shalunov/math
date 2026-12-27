@@ -1,0 +1,1 @@
+§4.10.1 scoped: actual canonically owned marked alphabet lift along every allowed original ordinal pair and its action on entire internal finite words; literal identity / successor marker / strict limit-owner equations, exact injection and word reflection. No dense placement, record families, or pair/RangeInto theorem.

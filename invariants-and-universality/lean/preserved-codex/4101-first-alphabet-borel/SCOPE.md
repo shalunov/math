@@ -1,0 +1,1 @@
+§4.10.1 scope: actual single original-basis Borel all-rank equality and first-occurrence circuits for full nested marker alphabet of one fixed source. Feeds the exhaustive local record bank, not independent-pair comparison, no range/full.

@@ -1,0 +1,13 @@
+import IU4101SuccessorRecords
+#check IU4101SuccessorRecords.triple_ordered
+#print axioms IU4101SuccessorRecords.triple_ordered
+#check IU4101SuccessorRecords.triple_table_valid
+#print axioms IU4101SuccessorRecords.triple_table_valid
+#check IU4101SuccessorRecords.triple_table_surjective
+#print axioms IU4101SuccessorRecords.triple_table_surjective
+#check IU4101SuccessorRecords.encoded_record
+#print axioms IU4101SuccessorRecords.encoded_record
+#check IU4101SuccessorRecords.actual_successor_records
+#print axioms IU4101SuccessorRecords.actual_successor_records
+#check IU4101SuccessorRecords.no_triples_record
+#print axioms IU4101SuccessorRecords.no_triples_record

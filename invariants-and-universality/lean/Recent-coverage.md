@@ -625,6 +625,11 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Actual strict point-mass tier bound](preserved-codex/11122-single-point-atom-tier/README.md) | One literal same-model internal point-mass tier for every positive m, with size at most m; no all-tier union, thinning or whole. |
+| §4.10.1 | [Actual ordinal parent-word lift](preserved-codex/4101-parent-word-lift/README.md) | Actual canonical injective parent-word lifts across original ordinal ranks. |
+| §4.10.1 | [Actual internal ordinal word bank](preserved-codex/4101-ordinal-words/README.md) | Exact ordinal word bank including repetitions and nonstandard internal lengths. |
+| §4.10.1 | [Actual Borel equality and first occurrences for ordinal alphabet names](preserved-codex/4101-first-alphabet-borel/README.md) | Exact same-source original-basis Borel equality and first occurrence of ordinal alphabet names. |
+| §4.10.1 | [Actual logical successor record bank](preserved-codex/4101-successor-records/README.md) | Actual complete internal logical successor record bank, not physical placement. |
 | §10.7.7 | [Actual marked-face local bank corner quotient](preserved-codex/1077-caprace-local-bank-corners/README.md) | Exact local quotient Fin(w+3), offsets and original reversed-bank endpoint readbacks; no global seams, planarity or whole. |
 | §16.4.10 | [Actual endpoint value update through one right transfer](preserved-codex/16410-doucha-right-endpoints/README.md) | Actual tree endpoint revaluation and exact identity readback after one right transfer. |
 | §4.10.1 | [Actual canonical ordinal marker-lift route](preserved-codex/4101-marker-lift-route/README.md) | Actual finite canonical marker route with genuine ordinal successor and limit cases. |

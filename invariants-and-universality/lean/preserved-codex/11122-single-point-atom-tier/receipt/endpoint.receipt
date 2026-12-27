@@ -1,0 +1,125 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/endpoint.stdin
+LEAN_PATH original-workspace/atomtier/obj:original-workspace/intervalprice/obj:original-workspace/coverlower/obj:original-workspace/openprice/obj:original-workspace/rational/obj:original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/endpoint.stdin 3117003385630b66956064d7a34fade78efd4aa43453c8876f8839e3e856a440
+input obj/IU11122PointAtomTier.olean 97bbf338b830b1a7ed290ea7dbade901178b4aa22536bd1daae2ea3721753ffb
+def IU11122.SignedCut : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V x =>
+  (∃ s, V.mem s x) ∧
+    (∃ t, IU11122.SignedQ V t ∧ ¬V.mem t x) ∧
+      (∀ (s : V.obj), V.mem s x → IU11122.SignedQ V s ∧ ∃ t, V.mem t x ∧ IU11122.SignedLT V s t) ∧
+        ∀ (s t : V.obj), IU11122.SignedQ V s → V.mem t x → IU11122.SignedLT V s t → V.mem s x
+def IU11122.Rays : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V X b => IU11121.Generated V.toSets X b (IU11122.SignedRay V X)
+def IU11121.Probability.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M x b μ =>
+  IU11121.Sigma M x b ∧
+    (∃ r, M.Map μ b r) ∧
+      (∀ (a : M.obj), M.mem a b → IU11121.Cut M (M.app μ a)) ∧
+        M.app μ M.empty = M.empty ∧
+          IU11121.UnitOne M (M.app μ x) ∧
+            (∀ (a c t : M.obj),
+                M.mem a b →
+                  M.mem c b →
+                    IU11121.Disjoint M a c →
+                      IU11121.UnionOf M a c t → IU11121.Add M (M.app μ a) (M.app μ c) (M.app μ t)) ∧
+              ∀ (f a : M.obj),
+                M.Map f M.omega b →
+                  IU11121.Inc M f →
+                    IU11121.UnionSeq M f a →
+                      ∀ (q : M.obj), M.mem q (M.app μ a) ↔ ∃ n, M.mem n M.omega ∧ M.mem q (M.app μ (M.app f n))
+def IU11121.ProductSpace.N : IU16410.ZFCModel → Type :=
+fun V => { a // V.mem a V.omega }
+def IU11121.ProductSpace.Weight : {V : IU16410.ZFCModel} →
+  IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj → Prop :=
+fun {V} a b x => ∀ (q : V.obj), V.mem q x ↔ IU11121.ProductSpace.Low V a.val b.val q
+def IU11121.ProductSpace.Low : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V a b q => IU11121.PosRat V.toSets q ∧ IU11121.RatLT V.toSets q (V.ordered a b)
+def IU11121.ProductSpace.Prefixes : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V b p q =>
+  V.Map q V.omega b ∧
+    V.app q V.empty = V.empty ∧
+      ∀ (n : V.obj), V.mem n V.omega → IU11121.UnionOf V.toSets (V.app q n) (V.app p n) (V.app q (V.succ n))
+def IU11121.ProductSpace.Apart : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V p => ∀ (n : V.obj), V.mem n V.omega → ∀ (i : V.obj), V.mem i n → IU11121.Disjoint V.toSets (V.app p i) (V.app p n)
+def IU16410.Sets.AtMost.{u} : (M : IU16410.Sets) → M.obj → M.obj → Prop :=
+fun M a b => ∃ f, M.Map f a b ∧ M.InjOn f a
+def IU11122.TierPrefix : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V I W U η n => V.sub n I → ∃ w a b, V.atPair W n w ∧ V.atPair U n a ∧ V.atPair η a b ∧ V.sub w b
+@IU11122.signed_singleton : ∀ {V : IU16410.ZFCModel} {c z S : V.obj},
+  (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) → IU11122.Rays V S c → V.mem z S → V.mem (V.singleton z) c
+@IU11122.measurable_prefixes : ∀ {V : IU16410.ZFCModel} {S c E : V.obj},
+  IU11121.Sigma V.toSets S c →
+    V.Map E V.omega c →
+      ∃ f,
+        IU11121.ProductSpace.Prefixes V c E f ∧
+          ∀ (n : V.obj), V.mem n V.omega → ∀ (y : V.obj), V.mem y (V.app f n) ↔ ∃ i, V.mem i n ∧ V.mem y (V.app E i)
+@IU11121.ProductSpace.Prefixes.apart : ∀ {V : IU16410.ZFCModel} {b p q n : V.obj},
+  IU11121.ProductSpace.Prefixes V b p q →
+    V.Map p V.omega b →
+      IU11121.ProductSpace.Apart V p → V.mem n V.omega → IU11121.Disjoint V.toSets (V.app q n) (V.app p n)
+IU11121.ProductSpace.num_card : ∀ (V : IU16410.ZFCModel) {n : V.obj}, V.mem n V.omega → V.Card n
+@IU16410.ZFCModel.below_cardinal : ∀ {M : IU16410.ZFCModel} {k A : M.obj},
+  M.Card k → ¬M.AtMost k A → ∃ a, M.Card a ∧ M.mem a k ∧ M.AtMost A a
+@IU11122.point_mass_set : ∀ {V : IU16410.ZFCModel} {S c η : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11121.Probability V.toSets S c η →
+        ∀ (q : V.obj), ∃ T, ∀ (z : V.obj), V.mem z T ↔ V.mem z S ∧ V.mem q (V.app η (V.singleton z))
+@IU11122.tier_singleton_list : ∀ {V : IU16410.ZFCModel} {S c T I f : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      V.sub T S →
+        V.Map f I T →
+          V.InjOn f I →
+            ∃ E,
+              V.Map E V.omega c ∧
+                IU11121.ProductSpace.Apart V E ∧
+                  ∀ (n : V.obj),
+                    V.mem n V.omega →
+                      (V.mem n I → V.app E n = V.singleton (V.app f n)) ∧ (¬V.mem n I → V.app E n = V.empty)
+@IU11122.tier_weight_graph : ∀ {V : IU16410.ZFCModel} (m : IU11121.ProductSpace.N V),
+  0 < m → ∃ C W, V.Map W V.omega C ∧ ∀ (k : IU11121.ProductSpace.N V), IU11121.ProductSpace.Weight k m (V.app W k.val)
+@IU11122.tier_mass_step : ∀ {V : IU16410.ZFCModel} {S c η E U W : V.obj} {m : IU11121.ProductSpace.N V},
+  IU11121.Probability V.toSets S c η →
+    0 < m →
+      (∀ (k : IU11121.ProductSpace.N V), IU11121.ProductSpace.Weight k m (V.app W k.val)) →
+        V.Map E V.omega c →
+          IU11121.ProductSpace.Apart V E →
+            IU11121.ProductSpace.Prefixes V c E U →
+              ∀ (k : IU11121.ProductSpace.N V),
+                V.mem (IU11121.ProductSpace.frac 1 m) (V.app η (V.app E k.val)) →
+                  V.sub (V.app W k.val) (V.app η (V.app U k.val)) →
+                    V.sub (V.app W (V.succ k.val)) (V.app η (V.app U (V.succ k.val)))
+@IU11122.tier_prefix_mass : ∀ {V : IU16410.ZFCModel} {S c η I E U W C : V.obj} {m : IU11121.ProductSpace.N V},
+  IU11121.Probability V.toSets S c η →
+    0 < m →
+      V.Map W V.omega C →
+        (∀ (k : IU11121.ProductSpace.N V), IU11121.ProductSpace.Weight k m (V.app W k.val)) →
+          V.Map E V.omega c →
+            IU11121.ProductSpace.Apart V E →
+              IU11121.ProductSpace.Prefixes V c E U →
+                (∀ (i : V.obj),
+                    V.mem i V.omega → V.mem i I → V.mem (IU11121.ProductSpace.frac 1 m) (V.app η (V.app E i))) →
+                  ∀ (n : V.obj), V.mem n V.omega → V.sub n I → V.sub (V.app W n) (V.app η (V.app U n))
+@IU11122.no_heavy_list : ∀ {V : IU16410.ZFCModel} {S c η E : V.obj},
+  IU11121.Probability V.toSets S c η →
+    ∀ (m : IU11121.ProductSpace.N V),
+      0 < m →
+        V.Map E V.omega c →
+          IU11121.ProductSpace.Apart V E →
+            (∀ (i : V.obj),
+                V.mem i V.omega →
+                  V.mem i (V.succ m.val) → V.mem (IU11121.ProductSpace.frac 1 m) (V.app η (V.app E i))) →
+              False
+@IU11122.point_atom_tier_bound : ∀ {V : IU16410.ZFCModel} {S c η : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11121.Probability V.toSets S c η →
+        ∀ (m : IU11121.ProductSpace.N V),
+          0 < m →
+            ∃ T,
+              (∀ (z : V.obj), V.mem z T ↔ V.mem z S ∧ V.mem (IU11121.ProductSpace.frac 1 m) (V.app η (V.singleton z))) ∧
+                V.AtMost T m.val
+'IU11122.no_heavy_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.point_atom_tier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

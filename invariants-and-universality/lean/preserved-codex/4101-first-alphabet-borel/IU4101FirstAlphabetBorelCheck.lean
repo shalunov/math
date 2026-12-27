@@ -1,0 +1,9 @@
+import IU4101FirstAlphabetBorel
+#check IU4101FirstAlphabetBorel.shape_leaf
+#print axioms IU4101FirstAlphabetBorel.shape_leaf
+#check IU4101FirstAlphabetBorel.leaf_spec
+#print axioms IU4101FirstAlphabetBorel.leaf_spec
+#check IU4101FirstAlphabetBorel.alphabet_eq_borel
+#print axioms IU4101FirstAlphabetBorel.alphabet_eq_borel
+#check IU4101FirstAlphabetBorel.alphabet_first_borel
+#print axioms IU4101FirstAlphabetBorel.alphabet_first_borel

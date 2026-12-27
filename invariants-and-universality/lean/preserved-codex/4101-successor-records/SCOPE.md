@@ -1,0 +1,1 @@
+§4.10.1 scope: exact exhaustive native logical successor records and all ordered distinct-key triples with internal nonstandard finite heights; every original main word and numeral has an actual no-triple record. No already-placed parent identification, U flattening, limit branch or range.

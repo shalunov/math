@@ -1,0 +1,17 @@
+import IU4101ParentWordLift
+#check IU4101ParentWordLift.carry_legal
+#print axioms IU4101ParentWordLift.carry_legal
+#check IU4101ParentWordLift.carry_same
+#print axioms IU4101ParentWordLift.carry_same
+#check IU4101ParentWordLift.lift_value_eq
+#print axioms IU4101ParentWordLift.lift_value_eq
+#check IU4101ParentWordLift.actual_lift_graph
+#print axioms IU4101ParentWordLift.actual_lift_graph
+#check IU4101ParentWordLift.lift_identity
+#print axioms IU4101ParentWordLift.lift_identity
+#check IU4101ParentWordLift.lift_successor
+#print axioms IU4101ParentWordLift.lift_successor
+#check IU4101ParentWordLift.lift_limit
+#print axioms IU4101ParentWordLift.lift_limit
+#check IU4101ParentWordLift.actual_parent_word_lift
+#print axioms IU4101ParentWordLift.actual_parent_word_lift
