@@ -1,0 +1,177 @@
+fun {M} {W} =>
+  representation_from_commutation : ∀ {M : Model} {W : M.obj},
+  AD M → Ultra M (Deg M) W → IU851.Commutes M (Deg M) W → ∃ μ, BorelProbability M μ ∧ RowRepresentsDegreeLaw M μ W
+fun {M} {L W f coin} =>
+  stable_commutes_with_coin : ∀ {M : Model} {L W f coin : M.obj},
+  AD M →
+    IU851.Fair M coin →
+      Martin M L →
+        Maps M (Deg M) (Deg M) f →
+          Pushes M (Deg M) L (Deg M) W f →
+            Stable M f →
+              ∀ (H : M.obj), IU851.Often M W fun y => IU851.AEEqual M coin (IU851.hit M (Deg M) W H) (IU851.col M H y)
+fun {M} {L} =>
+  strict_predecessor_representation : ∀ {M : Model} {L : M.obj},
+  AD M →
+    ¬IU881.Freeze.failureCode M →
+      Ultra M (Deg M) L →
+        Martin M L →
+          ∀ (W : M.obj), Strict M (Deg M) L (Deg M) W → ∃ μ, BorelProbability M μ ∧ RowRepresentsDegreeLaw M μ W
+fun {M} {L} =>
+  exclude_escape : ∀ {M : Model} {L : M.obj},
+  AD M → ¬IU881.Freeze.failureCode M → Ultra M (Deg M) L → Martin M L → ¬PredecessorEscape M L
+one_sided_absorption_of_no_failureCode : ∀ (M : Model),
+  AD M →
+    ¬IU881.Freeze.failureCode M →
+      ∃ L,
+        Ultra M (Deg M) L ∧
+          Martin M L ∧
+            (∀ (Y V : M.obj),
+                Ultra M Y V →
+                  (∀ (x : M.obj), ¬M.mem (M.pair x x) V) →
+                    ∃ T, TensorLaw M (Deg M) Y L V T ∧ Strict M (ProdObj M (Deg M) Y) T (Deg M) L) ∧
+              (∃ μ,
+                  NativeFair M μ ∧
+                    (∀ (ρ : M.obj), NativeFair M ρ → ρ = μ) ∧
+                      Maps M (Deg M) (M.power (M.power (Deg M))) (shiftFamily M μ) ∧
+                        ∀ (d : M.obj),
+                          M.mem d (Deg M) →
+                            have W := IU823FO.read M (shiftFamily M μ) d;
+                            (∀ (a : Real M), degree a = d → W = shiftedLaw a μ) ∧
+                              Ultra M (Deg M) W ∧
+                                (∃ T, TensorLaw M (Deg M) (Deg M) W L T) ∧
+                                  (∃ ν, BorelProbability M ν ∧ RowRepresentsDegreeLaw M ν W) ∧
+                                    ∀ (T ν : M.obj),
+                                      TensorLaw M (Deg M) (Deg M) W L T →
+                                        BorelProbability M ν →
+                                          RowRepresentsDegreeLaw M ν W →
+                                            Ultra M (Arrays M M.omega) (powerLaw M ν) ∧
+                                              (Projects M (Deg M) L (Deg M) W ↔
+                                                  Projects M (ProdObj M (Deg M) (Deg M)) T (Deg M) L ∧
+                                                    Projects M (Deg M) L (ProdObj M (Deg M) (Deg M)) T) ∧
+                                                (Projects M (ProdObj M (Deg M) (Deg M)) T (Deg M) L ∧
+                                                    Projects M (Deg M) L (ProdObj M (Deg M) (Deg M)) T ↔
+                                                  Projects M (Deg M) L (Arrays M M.omega) (powerLaw M ν))) ∧
+                (∀ (W : M.obj),
+                    Ultra M (Deg M) W →
+                      (∃ T, TensorLaw M (Deg M) (Deg M) W L T) ∧
+                        ∀ (T : M.obj),
+                          TensorLaw M (Deg M) (Deg M) W L T →
+                            (Strict M (Deg M) L (Deg M) W ↔
+                              Projects M (ProdObj M (Deg M) (Deg M)) T (Deg M) L ∧
+                                Projects M (Deg M) L (ProdObj M (Deg M) (Deg M)) T)) ∧
+                  ∀ (F : M.obj),
+                    WitnessBank M F →
+                      (∀ (n : N M),
+                          ∃ U, Strict M (Deg M) L (Deg M) U ∧ Pushes M (Deg M) L (Deg M) U (IU823FO.read M F n.v)) →
+                        ∃ W laws,
+                          GenuineRepresentingRows M laws W ∧
+                            (∀ (n : N M), Pushes M (Deg M) L (Deg M) (IU823FO.read M W n.v) (IU823FO.read M F n.v)) ∧
+                              Strict M (Deg M) L (Arrays M M.omega) (ActualDegreeFull M laws) ∧
+                                Maps M (Deg M) (Arrays M M.omega) (FullOutcomeGraph M F) ∧
+                                  Pushes M (Deg M) L (Arrays M M.omega) (ActualDegreeFull M laws)
+                                      (FullOutcomeGraph M F) ∧
+                                    ∀ (laws' : M.obj),
+                                      GenuineRepresentingRows M laws' W →
+                                        ActualDegreeFull M laws = ActualDegreeFull M laws'
+def IU881.Freeze.failureCode.{u} : Model → Prop :=
+fun M => ∃ p G B, IU881.Freeze.obstructs p G B
+def IU881.Freeze.obstructs.{u} : {M : Model} → Real M → M.obj → M.obj → Prop :=
+fun {M} p G B =>
+  (IU881.Fair M fun x => ∃ n, IU881.Freeze.live M G B n x) ∧
+    (∀ (n k : N M), ∃ l, IU881.Freeze.continuity G B n k l) ∧
+      IU881.Freeze.consistent p G B ∧
+        (∀ (q : Real M),
+            IU881.Fair M fun x => ∀ (n : N M), IU881.Freeze.live M G B n x → ¬TLe (IU881.Freeze.imageAt M B n x) q) ∧
+          ∀ (n : N M) (x : Real M), IU881.Freeze.live M G B n x → ¬TLe p (IU881.Freeze.imageAt M B n x)
+def IU862.Client.StableAt.{u} : {M : Model} → M.obj → Real M → Prop :=
+fun {M} f x => IU881.Fair M fun y => IU881.Freeze.obs f x y = IU823FO.read M f (degree x)
+def IU862.Client.Stable.{u} : (M : Model) → M.obj → Prop :=
+fun M f => ∃ c, ∀ (x : Real M), TLe c x → StableAt f x
+def IU851.Commutes.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M Y W =>
+  ∃ coin,
+    IU851.Fair M coin ∧
+      ∀ (H : M.obj),
+        IU851.Rel M Y H → IU851.Often M W fun y => IU851.AEEqual M coin (IU851.hit M Y W H) (IU851.col M H y)
+def IU851.Represents.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M Y q W =>
+  ∃ μ, IU851.BorelProb M μ ∧ ∀ (A : M.obj), M.sub A Y → IU851.CompletedAt M μ (IU851.pre M q A) (IU851.ind M W A)
+def IU862.Native.Arithmetic.RowRepresentsDegreeLaw.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M μ W =>
+  ∀ (A : M.obj),
+    M.sub A (Deg M) →
+      (M.mem A W ↔
+        ∃ B, M.mem B (ActualBorel M) ∧ IU823FO.read M μ B = CutOne M ∧ ∀ (x : Real M), M.mem x.v B → M.mem (degree x) A)
+def IU862.Native.Bridge.PredecessorEscape.{u} : (M : Model) → M.obj → Prop :=
+fun M L =>
+  ∃ W f,
+    Strict M (Deg M) L (Deg M) W ∧
+      PointFree M W ∧
+        Maps M (Deg M) (Deg M) f ∧
+          Pushes M (Deg M) L (Deg M) W f ∧
+            (∃ a b,
+                ∀ (x : Real M),
+                  TLe b x →
+                    ¬Below M (degree a) (IU823FO.read M f (degree x)) ∧
+                      ¬Below M (degree x) (IU823FO.read M f (degree x))) ∧
+              ClosedEscape M f
+'IU881.Freeze.slice_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Freeze.code_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Freeze.fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU881.Freeze.internal_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU851.printed_representation_8_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU851.Join.positive_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU851.Join.pair_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU851.Join.fair_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.null_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.small_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.null_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Native.Bridge.prescribed_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Native.Bridge.native_turing_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Native.Bridge.strict_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Native.Bridge.no_escape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Native.Bridge.absorption_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Native.Bridge.one_sided_absorption_scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.ultra851' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.ProjectsDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.degree_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.fibre_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.nativeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.native_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.native_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.full_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.native_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.representation_from_commutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.same_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.native_slice_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.translated_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.constant_on_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.comparison_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.StableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.stable_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.stable_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.StableDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.stable_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.stable_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.strict_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.Admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.admission_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.seen_at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.admission_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.thin_of_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.null_of_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.output_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.row_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.diagonal_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.stable_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.stable_commutes_with_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.stable_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.stable_represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.strict_predecessor_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.exclude_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU862.Client.one_sided_absorption_of_no_failureCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU842.printed_internal_raw_comparisons_8_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU844.printed_internal_positive_part_8_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU845.printed_internal_zero_one_8_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]

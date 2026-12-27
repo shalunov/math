@@ -1,0 +1,30 @@
+# One-sided absorption, strict-predecessor client
+
+## Status
+
+Conditional result for [§8.6.2, One-sided absorption](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L839-L885). The manuscript blob is 2cc034353cd9a50c6549fd7924becdadce71f143. Lines 862–863 invoke representation for a strict Martin predecessor. Lines 273–297 explain the stability and commutation argument.
+
+The checked receiver IU862.Client.one_sided_absorption_of_no_failureCode in src/C862Receiver.lean has one outstanding provider. It requires exclusion of IU881.Freeze.failureCode M in the given model. A proof that IU823FO.AD M implies this exclusion is still needed for unconditional numbered credit. No such exclusion is postulated as an axiom here. The controller records the literal receiver type, the obstruction and the independent results.
+
+Every set and graph used in the proof belongs to the original arbitrary IU823FO.Model. AD refers to that model. Indices, word lengths, injections, ordinals and oracle programs range over the model's own objects. No standardness or transitivity assumption is used.
+
+## Checked argument
+
+* C862Slice and C862Stable use the exact degree quotient and the cone of nondomination from strict_misses. The translated tape graph reads the original degree map at the join. code_equiv, which uses slice_equiv, turns absence of a singleton obstruction into constancy on each high slice. The coded two-tape comparison is full because the front tape and the interleaving have the original fair law. Internal sections of that table give stability at almost every enlarged base. The predicate on degrees is definable, so cofinality and the actual Martin law yield a cone.
+* C862Covers delays each accepted word to at least its budget index. At level k+m the subset-word injection induces an injection of numerical hits into the canonical words of length m. This proves the exact numerical charge bound. The internal cover bank and its Borel null intersection then apply to any §8.5.1 fair graph.
+* C862Diagonal codes an arbitrary test on the original first tape and the degree output, with the actual internal oracle-order equivalence. The prescribed diagonal law and fair identity give one uniform base off a null set for the given coin. The first tape is kept intact, without degree saturation of the test.
+* C862Commute combines this exceptional set with the stability exception at each fixed high base. The two Borel sets are null under the same graph. The set of good output degrees exists by Separation. The pushforward and the Martin law give the printed almost-everywhere section equality. stable_commutes_with_coin, stable_commutes and stable_represents are independent of the singleton exclusion.
+* C862Quotient constructs the actual degree projection. In one fixed fibre the least program for a tape relative to one representative gives an internal injection into omega. C862Law applies IU851.printed_representation_8_5_1 to this quotient, its countable fibres, the transported ultrafilter and the full coin commutation predicate. For the resulting arbitrary Borel probability, prob_encode, positive_probability, pair_restore, null_transport and withPairs_null identify the null sets in both presentations. A null cover of the small complement gives a full Borel subset of a large preimage. A full subset of a small preimage would lie in a null cover, which is impossible. This gives the exact native RowRepresentsDegreeLaw, including its converse.
+* The final two results of C862Commute use no_escape_iff. The receiver applies the already checked one_sided_absorption_scope and its absorption_reduction, preserving reverse strictness for arbitrary carriers, both directions of binary absorption, the representing roster for every witness bank, and all translated power equivalences.
+
+## Public inputs
+
+The 47 source and object pairs of 862-one-sided-absorption match source-order.tsv at 7c81ebe496d6902a52a2472b08c2b9717f21c9ab. Other imported source paths are pinned at a34145666cef5b56590ce3b9cddf1670a8c93d27. All paths in imports.tsv are relative to shalunov/math. Every row lists its direct imports and the original matching object hash. The 782 public modules include 687 existing objects and 95 provisioned from unchanged public sources. No prior module was selected for named replay.
+
+The §8.4.1 missing-mass endpoint uses a membership structure and graph-coded tapes. It was inspected for compatibility and is not an import. The applicable same-model result is §8.5.1, whose zero-one proof reaches the §8.4.2 raw comparisons and §8.4.4 positive part through §8.4.5. No extra missing-mass input is needed. The public degree carrier comes from IU882Statement and its native law from IU862NativeRepresentedRowImage. IU881Base and IU881Obstacle refer to the same ambient IU823FO.Model.
+
+## Verification
+
+The pinned environment uses Lean 4.35.0 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc on Linux x86_64 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. inputs.log records the import binding and selected toolchain files. imports.tsv gives the external dependency order. source-order.txt gives the eight new modules in compilation order. checked/manifest.tsv binds each source, object and raw compiler and kernel logs. run.log records all commands and exit codes. ClientAudit.lean and checked/logs/audit.log contain literal type checks and transitive axiom reports. checked/axioms.tsv is the parsed list.
+
+For an independent check place src/, ClientAudit.lean, imports.tsv, source-order.txt and verify.py together in a fresh directory. Supply the exact external objects and stock Mathlib roots on LEAN_PATH as absolute paths with no client objects there. Run python3 verify.py with the pinned lean and leanchecker on PATH. The script uses a new checked/ directory, verifies the external hashes, checks each client source under trust zero and warnings as errors, and invokes stock leanchecker separately by module name. SHA256SUMS covers the delivered files other than itself.
