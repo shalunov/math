@@ -1,0 +1,57 @@
+@A21Weak.TwoHalfTowerComponents.exhaustive : ∀ {X : Type u_1} [inst : MeasurableSpace X]
+  {T U : IUAppendixA21TowerAlgebra.Auto X X} {μ : MeasureTheory.Measure X} {S : ↑A21Weak.UnitI → ↑A21Weak.UnitI}
+  (self : A21Weak.TwoHalfTowerComponents T U μ S) {A : Set ↑A21Weak.UnitI},
+  MeasurableSet A →
+    S ⁻¹' A =ᵐ[A21Weak.intervalVol] A →
+      A =ᵐ[A21Weak.intervalVol] ∅ ∨
+        A =ᵐ[A21Weak.intervalVol] Set.univ ∨
+          A =ᵐ[A21Weak.intervalVol] self.leftSet ∨ A =ᵐ[A21Weak.intervalVol] self.rightSet
+@A21Weak.TwoHalfTowerComponents.left_tower : {X : Type u_1} →
+  [inst : MeasurableSpace X] →
+    {T U : IUAppendixA21TowerAlgebra.Auto X X} →
+      {μ : MeasureTheory.Measure X} →
+        {S : ↑A21Weak.UnitI → ↑A21Weak.UnitI} →
+          (self : A21Weak.TwoHalfTowerComponents T U μ S) →
+            A21Weak.TowerComponent (IUAppendixA21TowerAlgebra.tower T).toFun (IUAppendixA21TowerMeasure.towerLaw μ) S
+              self.leftLaw
+@A21Weak.TwoHalfTowerComponents.right_tower : {X : Type u_1} →
+  [inst : MeasurableSpace X] →
+    {T U : IUAppendixA21TowerAlgebra.Auto X X} →
+      {μ : MeasureTheory.Measure X} →
+        {S : ↑A21Weak.UnitI → ↑A21Weak.UnitI} →
+          (self : A21Weak.TwoHalfTowerComponents T U μ S) →
+            A21Weak.TowerComponent (IUAppendixA21TowerAlgebra.tower U).toFun (IUAppendixA21TowerMeasure.towerLaw μ) S
+              self.rightLaw
+@A21Weak.transported_towers_exact_components : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (T : X ≃ X) (hT : Ergodic (⇑T) μ) (hI : Ergodic (⇑T.symm) μ)
+  (e : Fin 4 × X → ↑A21Weak.UnitI) (q : ↑A21Weak.UnitI → Fin 4 × X)
+  (he : MeasureTheory.MeasurePreserving e (A21Weak.law μ) A21Weak.intervalVol)
+  (hq : MeasureTheory.MeasurePreserving q A21Weak.intervalVol (A21Weak.law μ)) (heq : Function.LeftInverse e q)
+  (hqe : (fun x => q (e x)) =ᵐ[A21Weak.law μ] id),
+  Nonempty
+    (A21Weak.TwoHalfTowerComponents (A21Weak.equivAsAuto T) (A21Weak.equivAsAuto T.symm) μ
+      ((A21Weak.tagAuto μ A21Weak.printedTag (A21Weak.printedFibres T) ⋯ ⋯).transported e q he hq heq hqe).f)
+@ToralAbC.continuous_lift_tower_group_roots_and_components : ∀ {Z : Type u_1} [inst : TopologicalSpace Z]
+  {R : Z → ToralAbC.Lift},
+  Continuous R →
+    (∀ (z : Z), Ergodic (⇑(R z).torus) ToralAbC.area) →
+      (∀ (z : Z), Ergodic (⇑(R z).torus.symm) ToralAbC.area) →
+        ∃ e q,
+          ∃ (he : MeasureTheory.MeasurePreserving e (A21Weak.law ToralAbC.area) A21Weak.intervalVol) (hq :
+            MeasureTheory.MeasurePreserving q A21Weak.intervalVol (A21Weak.law ToralAbC.area)) (heq :
+            Function.LeftInverse e q) (hqe : (fun x => q (e x)) =ᵐ[A21Weak.law ToralAbC.area] id),
+            have F := fun z =>
+              (A21Weak.tagAuto ToralAbC.area A21Weak.printedTag (A21Weak.printedFibres (R z).torus.toEquiv) ⋯
+                    ⋯).transported
+                e q he hq heq hqe;
+            (Continuous fun z => ⟦F z⟧) ∧
+              (∀ (z : Z),
+                  (∃ S, (fun x => S.f (S.f x)) =ᵐ[A21Weak.intervalVol] (F z).f) ↔
+                    IUAppendixA21MeasureSwap.AEConjugate (A21Weak.equivAsAuto (R z).torus.toEquiv)
+                      (A21Weak.equivAsAuto (R z).torus.symm) ToralAbC.area ToralAbC.area) ∧
+                ∀ (z : Z),
+                  Nonempty
+                    (A21Weak.TwoHalfTowerComponents (A21Weak.equivAsAuto (R z).torus.toEquiv)
+                      (A21Weak.equivAsAuto (R z).torus.symm) ToralAbC.area (F z).f)
+'A21Weak.transported_towers_exact_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.continuous_lift_tower_group_roots_and_components' depends on axioms: [propext, Classical.choice, Quot.sound]
