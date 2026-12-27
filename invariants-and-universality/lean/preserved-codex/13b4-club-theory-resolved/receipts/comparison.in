@@ -1,0 +1,23 @@
+import IUActualIndiscernibleClubTheoryResolved
+import Lean
+
+open Lean in
+run_cmd do
+  let a ← getConstInfo `IU.CardinalFoundation.IUActualIndiscernibleClubTheory
+  let b ← getConstInfo `IU.CardinalFoundation.IUActualIndiscernibleClubTheoryResolved
+  let reduced := a.type.replace fun e => match e with
+    | .forallE _ d (.forallE _ t body _) _ =>
+      if d.isAppOf `IU.CardinalFoundation.Relative.LevelGraph &&
+          t.isAppOf `IU.CardinalFoundation.Relative.DefinableOrder &&
+          !t.hasLooseBVar 0 && !body.hasLooseBVar 0 && !body.hasLooseBVar 1 then
+        some (body.lowerLooseBVars 2 2)
+      else none
+    | _ => none
+  unless a.levelParams == b.levelParams && reduced == b.type && !(a.type == b.type) do
+    throwError "Elaborated types differ beyond the two nondependent arrows"
+  logInfo "Elaborated type comparison passed after removing LevelGraph and DefinableOrder arrows"
+  let some v := b.value? (allowOpaque := true) | throwError "Missing proof"
+  for n in [a.name, `IU.CardinalFoundation.Relative.LevelObservation.levelGraph,
+      `IU.CardinalFoundation.Relative.LevelObservation.definableOrder] do
+    unless v.getUsedConstants.contains n do throwError "Missing direct reference {n}"
+    logInfo m!"Direct proof reference {n}"
