@@ -1,0 +1,67 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+4475d8af17ce61a1ff41e7098b5d3617f3f02d724a350287bcd3892a5722bc2b  source.sha256
+d3c14f7f1ba823b6c56062daafda71088d14a8a758f75be2538b619214fb02f7  objects.sha256
+acfc89068961c8990b6cfccf1bbd1ae03b2ee030a1e52733b864e30741b11c65  checks/order
+76f112f989dec06c0c4b09b997bd3fa3d4ec1e48635e3bbacd2639917c43362a  frozen.sha256
+ef17a10dd71f0d60cbfbf3262585ab173373671935157c7432722da14b3d3200  modules-order
+2f77cada9285b4339f05eb1a2d82bd6b4cf0b3b625ac05cc066c4d64f224ed0c  checks/Types.lean
+lean --trust=0 -j2 -DwarningAsError=true checks/Types.lean
+apart : ∀ (e : ToralAbC.Tolerances) (w v : ToralAbC.Word ToralAbC.Bits 1) (j k : ToralAbC.Symbolic.Rule.Row e 1),
+  (decoded e j).1 = (decoded e k).1 →
+    seed e w j ≠ seed e v k →
+      ToralAbC.Symbolic.Replacement.Apart (ToralAbC.Symbolic.Rule.angle e 1).q 16 (1 / 2)
+        (ToralAbC.Symbolic.Rule.name e true 1 w j) (ToralAbC.Symbolic.Rule.name e true 1 v k)
+crop_bound : ∀ (e : ToralAbC.Tolerances) (w v : ToralAbC.Word ToralAbC.Bits 1) (j k : ToralAbC.Symbolic.Rule.Row e 1),
+  (decoded e j).1 = (decoded e k).1 →
+    seed e w j ≠ seed e v k →
+      ∀ {o T p U : ℕ},
+        o + T ≤ (ToralAbC.Symbolic.Rule.angle e 1).q →
+          p + U ≤ (ToralAbC.Symbolic.Rule.angle e 1).q →
+            0 < T + U →
+              lower (ToralAbC.Symbolic.Rule.shape 0).N (period e) (scale e) (ToralAbC.Symbolic.Rule.ell e 0) (T + U) ≤
+                ToralAbC.Symbolic.Spacer.fbar
+                  (ToralAbC.Symbolic.Spacer.crop (ToralAbC.Symbolic.Rule.name e true 1 w j) o T)
+                  (ToralAbC.Symbolic.Spacer.crop (ToralAbC.Symbolic.Rule.name e true 1 v k) p U)
+realized_pair : ∀ (e : ToralAbC.Tolerances) (w v : ToralAbC.Word ToralAbC.Bits 1) (x : ToralAbC.Symbolic.Branch.Cube 0),
+  ∃ j k, (decoded e j).1 = x ∧ (decoded e k).1 = x ∧ seed e w j ≠ seed e v k
+@match_bound : ∀ {m o T p U : ℕ} (e : ToralAbC.Tolerances) {w v : ToralAbC.Word ToralAbC.Bits 1}
+  {j k : ToralAbC.Symbolic.Rule.Row e 1},
+  (decoded e j).1 = (decoded e k).1 →
+    seed e w j ≠ seed e v k →
+      o + T ≤ (ToralAbC.Symbolic.Rule.angle e 1).q →
+        p + U ≤ (ToralAbC.Symbolic.Rule.angle e 1).q →
+          ∀
+            (M :
+              ToralAbC.Symbolic.Spacer.Match
+                (ToralAbC.Symbolic.Spacer.crop (ToralAbC.Symbolic.Rule.name e true 1 w j) o T)
+                (ToralAbC.Symbolic.Spacer.crop (ToralAbC.Symbolic.Rule.name e true 1 v k) p U) m),
+            (ToralAbC.Symbolic.Rule.shape 0).N * m ≤
+              2 * (T + U) + (8 + 3 * period e) * scale e +
+                (ToralAbC.Symbolic.Rule.shape 0).N *
+                  (T / ToralAbC.Symbolic.Rule.ell e 0 + U / ToralAbC.Symbolic.Rule.ell e 0 + 4)
+q_one : ∀ (e : ToralAbC.Tolerances), (ToralAbC.Symbolic.Rule.angle e 1).q = coarseSize e * scale e
+pair_raw : ∀ (e : ToralAbC.Tolerances) {w v : ToralAbC.Word ToralAbC.Bits 1} {j k : ToralAbC.Symbolic.Rule.Row e 1},
+  (decoded e j).1 = (decoded e k).1 →
+    ∀ (i i' : ToralAbC.Symbolic.Rule.Position e 0),
+      ToralAbC.Symbolic.Rule.old e 0 w j i = ToralAbC.Symbolic.Rule.old e 0 v k i' →
+        ToralAbC.Symbolic.Feldman.raw (ToralAbC.Symbolic.Rule.shape 0).N 1 (D e) (seed e w j)
+            (orient (ToralAbC.Symbolic.Branch.flip (decoded e j).1) (coarseSize e) (↑i / copiesPer e)) =
+          ToralAbC.Symbolic.Feldman.raw (ToralAbC.Symbolic.Rule.shape 0).N 1 (D e) (seed e v k)
+            (orient (ToralAbC.Symbolic.Branch.flip (decoded e j).1) (coarseSize e) (↑i' / copiesPer e))
+literal : ∀ (e : ToralAbC.Tolerances) (w : ToralAbC.Word ToralAbC.Bits 1) (j : ToralAbC.Symbolic.Rule.Row e 1),
+  ToralAbC.Symbolic.Rule.name e true 1 w j =
+    ToralAbC.Symbolic.Decoration.cat fun i => chunk (ToralAbC.Symbolic.Rule.ell e 0) (symbol e w j i)
+@ToralAbC.Symbolic.Replacement.Apart : {B : Type} → ℕ → ℕ → ℝ → List B → List B → Prop
+@ToralAbC.Nested.Slide.rate : ∀ {s t N : ℕ},
+  8 ≤ s →
+    0 < t →
+      ∀ (r q : Fin N),
+        r ≠ q →
+          ∀ (x y : ℕ → ℕ) (m : ℕ),
+            (∀ i < m, x i < x (i + 1)) →
+              (∀ i < m, y i < y (i + 1)) →
+                (∀ i ≤ m,
+                    ToralAbC.Symbolic.Feldman.letter s (ToralAbC.Symbolic.Feldman.run s t ↑r) (x i) =
+                      ToralAbC.Symbolic.Feldman.letter s (ToralAbC.Symbolic.Feldman.run s t ↑q) (y i)) →
+                  s * (m + 1) + x 0 + y 0 ≤ x m + y m + ToralAbC.Symbolic.Feldman.span s N t
+PASS checked types exit 0

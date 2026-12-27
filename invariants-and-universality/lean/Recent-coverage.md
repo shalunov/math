@@ -625,6 +625,11 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| Appendix A.2.1 | [Distinct anchors in one actual depth-one fiber](preserved-codex/a21-depth-one-anchor/README.md) | Checked same-push restricted separation; no higher-depth or whole result. |
+| §13.B.1 | [Actual finite failure search tree](preserved-codex/13b1-grounded-finite-search/README.md) | Genuine ground search/certificate and ground-coded paths; no outer well-foundedness transfer or whole. |
+| §4.10.1 | [Founded Borel circuit for packed upper records](preserved-codex/4101-packed-equality-circuit/README.md) | Actual Borel equality and key validity for packed records; not the full range. |
+| §16.4.10 | [Finite signed runs and inverse insertion](preserved-codex/16410-native-free-run/README.md) | Actual internal run composition and final-stack invariance; not GroupCode or whole. |
+| §16.4.10 | [Finite runs from arbitrary reduced stacks](preserved-codex/16410-native-prefix-run/README.md) | Actual internal suffix trace and exact reduced-prefix readback; no group laws. |
 | §4.10.1 | [Actual same-parameter relative-model adapter](preserved-codex/4101-actual-relative-adapter/README.md) | Nominal initial model/shared omega, readback and matrix; no ladder/Pin/RangeInto or full result. |
 | §8.9.1 | [Excluding CategoryInRandom under AD](preserved-codex/891-not-category-in-random/README.md) | Actual original negative inclusion; not the full reverse classification. |
 | §4.10.1 | [Founded Borel circuit for genuine tagged symbols](preserved-codex/4101-symbol-equality-circuit/README.md) | Actual tagged-symbol equality beyond raw masks or selected-set equality; not a range theorem. |

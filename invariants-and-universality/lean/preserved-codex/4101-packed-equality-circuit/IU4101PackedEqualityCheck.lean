@@ -1,0 +1,7 @@
+import IU4101PackedEquality
+#check IU4101PackedEquality.packed_eq
+#print axioms IU4101PackedEquality.packed_eq
+#check IU4101PackedEquality.valid_iff
+#print axioms IU4101PackedEquality.valid_iff
+#check IU4101PackedEquality.actual_packed_record_circuit
+#print axioms IU4101PackedEquality.actual_packed_record_circuit

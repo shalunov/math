@@ -1,0 +1,154 @@
+IU13B.Search.entries_mem (s : IU13B.Arith.Ground) (sep : IU13B.Arith.Separates s.M) (rep : IU13B.Arith.Replaces s.M)
+  {S : IU13B.Stock} (hc : IU13B.Internal.carrier IU13B.Tables.number S ∈ s.M) {a : IU13B.Assignment} (ha : a ∈ S.A)
+  {v : ℕ → IU13B.Second} (cv : ∀ (i : ℕ), IU13B.Factor.Dom a (v i))
+  (hv : IU13B.First.Ground.tape (IU13B.Factor.serial v) ∈ s.M) :
+  IU13B.First.Ground.seqCode (IU13B.Factor.sndCode ∘ v) ∈ s.M
+IU13B.Search.certificate_iff {k : ℕ} (g : IU13B.Arith.Ground) (a : IU13B.Assignment) (s : IU13B.Stem) (b : IU13B.Second)
+  (x y : IU13B.Search.Vec k) :
+  IU13B.Search.Reject a s b x y ↔
+    ∃ p ∈ g.M,
+      ∃ q ∈ g.M,
+        IU13B.Search.Evidence s b.s (IU13B.Search.point b) (a.total ∘ IU13B.Search.point b) p ∧
+          IU13B.Search.Evidence b.s s x y q
+IU13B.Search.tree_mem {g : IU13B.Arith.Ground} {a : IU13B.Assignment} {e : IU13B.Search.Enum} {v : ℕ → IU13B.Second}
+  (l : IU13B.Search.Inputs g a e v) (sep : IU13B.Arith.Separates g.M) (rep : IU13B.Arith.Replaces g.M) :
+  ∃ T ∈ g.M, IU13B.Search.Tree a e v T
+IU13B.Search.words {a : IU13B.Assignment} {e : IU13B.Search.Enum} {v : ℕ → IU13B.Second} {T : IU13B.First.Ground.Z}
+  (tr : IU13B.Search.Tree a e v T) (z : IU13B.First.Ground.Z) :
+  z ∈ T ↔
+    ∃ l,
+      z = IU13B.Search.spell l ∧
+        (l = [] ∨
+          ∃ s k n f, l = IU13B.Search.tag s k :: List.ofFn (IU13B.Search.Frame.key ∘ f) ∧ IU13B.Search.Valid a e v s f)
+IU13B.Search.prefix_closed {a : IU13B.Assignment} {e : IU13B.Search.Enum} {v : ℕ → IU13B.Second}
+  {T : IU13B.First.Ground.Z} (tr : IU13B.Search.Tree a e v T) (l : List IU13B.First.Ground.Z)
+  (h : IU13B.Search.spell l ∈ T) (m : ℕ) : IU13B.Search.spell (List.take m l) ∈ T
+IU13B.Search.read_tapes {k : ℕ} (g : IU13B.Arith.Ground) (sep : IU13B.Arith.Separates g.M)
+  {w : ℕ → IU13B.First.Ground.Z} (mw : IU13B.First.Ground.seqCode w ∈ g.M) {f : ℕ → IU13B.Search.Frame k}
+  (h : ∀ (i : ℕ), w i = (f i).key) (j : Fin k) (b : Bool) :
+  IU13B.First.Ground.tape (if b = true then IU13B.Search.dy f j else IU13B.Search.dx f j) ∈ g.M
+IU13B.Search.old_path_exact {a : IU13B.Assignment} {e : IU13B.Search.Enum} {v : ℕ → IU13B.Second}
+  {T : IU13B.First.Ground.Z} {g : IU13B.Arith.Ground} {Y : IU13B.First.Ground.Z} (l : IU13B.Search.Inputs g a e v)
+  (sep : IU13B.Arith.Separates g.M) (rep : IU13B.Arith.Replaces g.M) (tr : IU13B.Search.Tree a e v T)
+  (eq : ZFSet.range (IU13B.Factor.sndCode ∘ v) = Y) : IU13B.Search.OldPath g.M T ↔ ¬IU13B.Factor.Safe g.M a Y
+IU13B.Search.search_tree {a : IU13B.Assignment} {v : ℕ → IU13B.Second} {g : IU13B.Arith.Ground}
+  {Y : IU13B.First.Ground.Z} (A : IU13B.First.Ground.Assigned g.P) (sep : IU13B.Arith.Separates g.M)
+  (rep : IU13B.Arith.Replaces g.M) (ha : IU13B.First.Ground.graph a ∈ g.P.carrier)
+  (hv : IU13B.First.Ground.tape (IU13B.Factor.serial v) ∈ g.M) (eq : ZFSet.range (IU13B.Factor.sndCode ∘ v) = Y)
+  (cov : IU13B.Factor.Covers a Y) :
+  IU13B.First.Ground.seqCode (IU13B.Factor.sndCode ∘ v) ∈ g.M ∧
+    ∃ e,
+      IU13B.Search.Lists e a ∧
+        IU13B.Search.graphSeq e ∈ g.M ∧
+          ∃ T ∈ g.M,
+            IU13B.Search.Tree a e v T ∧
+              IU13B.Search.spell [] ∈ T ∧
+                (∀ (l : List IU13B.First.Ground.Z),
+                    IU13B.Search.spell l ∈ T → ∀ (n : ℕ), IU13B.Search.spell (List.take n l) ∈ T) ∧
+                  (IU13B.Search.OldPath g.M T ↔ ¬IU13B.Factor.Safe g.M a Y)
+IU13B.Search.stage_search {M : IU13B.First.Ground.Z} {P : IUActualGroundForcing.InternalForcing M}
+  {Y : IU13B.First.Ground.Z} (A : IU13B.First.Ground.Assigned P) (B : IUActualGroundForcing.ModelsGround M)
+  (U : IU13B.First.Ground.SequenceFragment M) (sep : IU13B.Arith.Separates M) (rep : IU13B.Arith.Replaces M)
+  {K : Set P.Conditions} {F : IU13B.C → IU13B.C} (hg : IUActualGroundForcing.Generic P K) (u : IU13B.Factor.Align P K F)
+  (hy : Y ∈ IUActualGroundForcing.extension P K) (anti : IU13B.Factor.Anti (IUActualGroundForcing.extension P K) F Y)
+  (pred : IU13B.Factor.Predense (IUActualGroundForcing.extension P K) F Y) :
+  ∃ v a,
+    ZFSet.range (IU13B.Factor.sndCode ∘ v) = Y ∧
+      IU13B.First.Ground.tape (IU13B.Factor.serial v) ∈ M ∧
+        IU13B.Factor.Carries P K a ∧
+          IU13B.Factor.Covers a Y ∧
+            IU13B.Factor.Safe M a Y ∧
+              ∃ e,
+                IU13B.Search.Lists e a ∧
+                  IU13B.Search.graphSeq e ∈ M ∧
+                    ∃ T ∈ M,
+                      IU13B.Search.Tree a e v T ∧
+                        (∀ (l : List IU13B.First.Ground.Z),
+                            IU13B.Search.spell l ∈ T → ∀ (n : ℕ), IU13B.Search.spell (List.take n l) ∈ T) ∧
+                          ¬IU13B.Search.OldPath M T
+'IU13B.Search.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.match_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.omega_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.tab_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.tab_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.tab_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.tab_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.vector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.sub_iff' depends on axioms: [propext, Quot.sound]
+'IU13B.Search.Expr.entries_ok' does not depend on any axioms
+'IU13B.Search.decode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.entries_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.row_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.rows_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.key_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.clip_same' does not depend on any axioms
+'IU13B.Search.clip_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.pool_iff' depends on axioms: [propext, Quot.sound]
+'IU13B.Search.pool_mem' depends on axioms: [propext, Quot.sound]
+'IU13B.Search.small_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.in_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.banks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.row_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.each_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.shape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.distinct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.aligns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.candidate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.reject_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.reads_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.finite_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.sub_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.Expr.levels_ok' does not depend on any axioms
+'IU13B.Search.level_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.levels_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.overlap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.pass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.Expr.tree_ok' does not depend on any axioms
+'IU13B.Search.tree_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.pair_ne' depends on axioms: [propext, Quot.sound]
+'IU13B.Search.tab_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.node_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.branch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.diagonal' does not depend on any axioms
+'IU13B.Search.injective_of_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.fixed_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.complete_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.Expr.readBit_ok' does not depend on any axioms
+'IU13B.Search.read_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.bad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.bad_of_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.old_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.Expr.liftRel_ok' does not depend on any axioms
+'IU13B.Search.Expr.tailRel_ok' does not depend on any axioms
+'IU13B.Search.tail_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.select_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.panel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.Expr.schedule_ok' does not depend on any axioms
+'IU13B.Search.schedule_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.branch_of_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.old_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.spell_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.spell_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.take_word' depends on axioms: [propext, Quot.sound]
+'IU13B.Search.prefix_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.path_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.Expr.shift_ok' does not depend on any axioms
+'IU13B.Search.at_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.prepend_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.old_path_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.evidence_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.evidence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.level_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.old_path_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.search_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU13B.Search.stage_search' depends on axioms: [propext, Classical.choice, Quot.sound]
