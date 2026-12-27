@@ -603,12 +603,15 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 3.3.1 | [Ordinary ZFC](preserved-codex/331-whole/delta/IU331Ordinary.lean#L26), [internal ZF+AD](preserved-codex/331-whole/delta/IU331Universal.lean#L143) | Universal ordered and orbit colors in both printed readings, with realization on every original copy and simultaneous factorization on one further copy. [Exact verification](preserved-codex/331-whole/README.md). |
 
+| 8.8.2 | [IU882CommonStrict](preserved-codex/882-whole/IU882-fair/src/IU882CommonStrict.lean#L11) | One actual strict upper bound simultaneously for Martin, every category translate and all finite and internally countable random products. [Exact verification](preserved-codex/882-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §2.2.5 | [Fixed-program finite oracle cutoff](preserved-codex/225-output-locality/IU225OutputLocality.lean) | Exact same numeric output across agreeing coded oracles where the deterministic internal computation has a total result. Not a semidecision or measure assertion. [Original checks](preserved-codex/225-output-locality/README.md). |
 | §8.6.3 | [Nonempty inverse fibers](preserved-codex/863-internal-diagonal/extension/src/IU863Diagonal.lean#L79) | Complete first assertion on the original arbitrary internal AD model, with a checked conditional reduction for the second. The undecoded obstruction remains. [Original checks](preserved-codex/863-internal-diagonal/README.md). |
 | §2.2.5 | [Relative finite-prefix avoidance](preserved-codex/225-relative-prefix/IU225RelativePrefix.lean) | Exact cylinder containment criterion and low extension on each internal finite prefix, without measure-nullity or principal extraction. [Original checks](preserved-codex/225-relative-prefix/README.md). |
 | §6.3.1 | [Silent padding on each internal n≥4](preserved-codex/631-silent-padding/IU631SilentPadding.lean) | Cofinal padding separates each pair without creating singleton minorities, with exact data-column readout. Not an unordered-product conclusion. [Original checks](preserved-codex/631-silent-padding/README.md). |

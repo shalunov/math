@@ -1,0 +1,660 @@
+40a773157b7f3070c5cd54f8e2600092a2e0d1f887a831e0beaeee9997604af7  src/IU882CarrierAudit.lean
+lean -t0 -j3 -DwarningAsError=true -R src -o build/IU882CarrierAudit.olean src/IU882CarrierAudit.lean
+Statement : Prop
+def IU882.Common.{u} : Model → Prop :=
+fun M =>
+  ∃ U,
+    Ultra M (Deg M) U ∧
+      (∃ W, Martin M W ∧ Strict M (Deg M) U (Deg M) W) ∧
+        (∀ (a : Real M), ∃ W, Cat a W ∧ Strict M (Deg M) U (Deg M) W) ∧
+          ∀ (I b : M.obj), Initial M I → Maps M I (C M) b → ∃ W, ProductLaw M I b W ∧ Strict M (Deg M) U (Arrays M I) W
+def IU882.Strict.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M X U Y V => Ultra M Y V ∧ Projects M X U Y V ∧ ¬Projects M Y V X U
+def IU882.CJMST.{u} : Model → Prop :=
+fun M => ∀ (L : M.obj), Ultra M (Deg M) L → Martin M L → ∃ V₁, Ultra M (Q M) V₁ ∧ Projects M (Q M) V₁ (Deg M) L
+def IU882.RandomQ.{u} : (M : Model) → M.obj → Prop :=
+fun M R => Ultra M (Q M) R ∧ ∀ (A : M.obj), M.sub A (Q M) → (M.mem A R ↔ Conull M fun z => M.mem (cls z) A)
+def IU882.Fair.Undecided.{u} : Model → Prop :=
+fun M => ∃ A, M.sub A (Q M) ∧ ¬Fair.full M A ∧ ¬Fair.full M (diff M (Q M) A)
+def IU882.Fair.Conflict.{u} : Model → Prop :=
+fun M => ∃ H, Fair.rows M (M.atPair H) ∧ Fair.rows M fun y x => ¬M.atPair H x y
+def IU882.Fair.rows.{u} : (M : Model) → (M.obj → M.obj → Prop) → Prop :=
+fun M P => Fair.typical M fun x => Fair.typical M (P x)
+Direct.direct_embedding : ∀ (M : Model), Embedding M
+fun {M} => Ray.cjmst : ∀ {M : Model}, AD M → CJMST M
+fun {M} => Baire.category_fubini : ∀ {M : Model}, AD M → CategoryFubini M
+fun {M} =>
+  strict_martin_category : ∀ {M : Model},
+  AD M →
+    ∃ U,
+      Ultra M (Deg M) U ∧
+        (∃ L, Martin M L ∧ Strict M (Deg M) U (Deg M) L) ∧ ∀ (a : Real M), ∃ W, Cat a W ∧ Strict M (Deg M) U (Deg M) W
+fun {M} => Fair.boundary : ∀ {M : Model}, AD M → Common M ∨ Fair.Undecided M ∨ Fair.Conflict M
+IU882.Direct.dAgree.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b : Γ → Real M} {i : Γ → N M} (u : RV A a)
+  (v : RV A b) (w : Num A i) : D A fun t => Direct.Agree (a t) (b t) (i t)
+'IU882.Direct.dAgree' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.Agree.short.{u} {M : Model} {x y : Real M} {m n : N M} (h : Direct.Agree x y n) (l : m ≤ n) :
+  Direct.Agree x y m
+'IU882.Direct.Agree.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.Use.map.{u} {M : Model} {x : Real M} {p l : N M} {P Q : Real M → M.obj → Prop} (a : Direct.Use x p l P)
+  (f : ∀ (y : Real M) (G : M.obj), P y G → Q y G) : Direct.Use x p l Q
+'IU882.Direct.Use.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.Use.both.{u} {M : Model} {x : Real M} {p l : N M} {P Q : Real M → M.obj → Prop} (a : Direct.Use x p l P)
+  (b : Direct.Use x p l Q) : Direct.Use x p l fun y G => P y G ∧ Q y G
+'IU882.Direct.Use.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.smallUse.{u} {M : Model} {x : Real M} {p l : N M} {F : M.obj} {j : N M} (h : Direct.Fixed x p l F j)
+  (t n : N M) :
+  Direct.Use x p l fun x G => ∀ (i : N M), i < n → Machine.entry M F j (cp t i) = Machine.entry M G j (cp t i)
+'IU882.Direct.smallUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.tick.{u} {M : Model} (B : M.obj) (k i : N M) : Step fun a b => Machine.entry M B k (cp (lo i) (cp a b))
+'IU882.Direct.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.loopUse.{u} {M : Model} {x : Real M} {p l : N M} {F : M.obj} {j k : N M} (h : Direct.Fixed x p l F j)
+  (e : Direct.Fixed x p l F k) (i m : N M) :
+  Direct.Use x p l fun x G => Direct.counter M F j k i m = Direct.counter M G j k i m
+'IU882.Direct.loopUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.opUse.{u} {M : Model} {x : Real M} {p l : N M} {F : M.obj} {n r : N M} {f : Fn M}
+  (h : Machine.Row (bit x) F n r f) (d : ∀ (j : N M), j < n → Direct.Fixed x p l F j) (t : N M) :
+  Direct.Use x p l fun z G => f t = op z G r t
+'IU882.Direct.opUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.finite_use.{u} {M : Model} {x : Real M} {p l : N M} {F : M.obj}
+  (h : ∀ (i : N M), i < lo p → Machine.Row (bit x) F i (look p i) (Machine.entry M F i)) (l0 : l < lo p) :
+  Direct.Fixed x p l F l
+'IU882.Direct.finite_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.dComputesAt.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b : Γ → Real M} {i : Γ → N M} (h : RV A a)
+  (k : RV A b) (t : Num A i) : D A fun z => Direct.ComputesAt (a z) (b z) (i z)
+'IU882.Direct.dComputesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.continuous_cover.{u} {M : Model} {x y : Real M} (h : TLe y x) : ∃ e, Direct.ComputesAt x y e
+'IU882.Direct.continuous_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.cp_mono.{u} {M : Model} {a b c d : N M} (h : a ≤ c) (k : b ≤ d) : cp a b ≤ cp c d
+'IU882.Direct.cp_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.bitSmall.{u} {M : Model} (x : Real M) (i : N M) : bit x i ≤ 1
+'IU882.Direct.bitSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.tabBound.{u} {M : Model} (n : N M) : ∃ m, ∀ (x : Real M), tab n (bit x) ≤ m
+'IU882.Direct.tabBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.dSlice.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → Real M} {i j : Γ → N M} (h : Num A i)
+  (l : Num A j) (w : RV A a) : D A fun t => Direct.Slice (i t) (j t) (a t)
+'IU882.Direct.dSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.dProgress.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i j : Γ → N M} (h : Num A i) (l : Num A j) :
+  D A fun t => Direct.Progress (i t) (j t)
+'IU882.Direct.dProgress' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.progress0.{u} {M : Model} (n : N M) : Direct.Progress n 0
+'IU882.Direct.progress0' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.prefix_eq.{u} {M : Model} {n : N M} {x y : Real M} (e : tab n (bit x) = tab n (bit y)) : Direct.Agree x y n
+'IU882.Direct.prefix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.progress_step.{u} {M : Model} (n i : N M) (h : Direct.Progress n i) : Direct.Progress n (S i)
+'IU882.Direct.progress_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.progress.{u} {M : Model} (n k : N M) : Direct.Progress n k
+'IU882.Direct.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.good_exists.{u} {M : Model} (i n : N M) : ∃ w, Direct.Good i n w
+'IU882.Direct.good_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.dGood.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i j k : Γ → N M} (h : Num A i) (d : Num A j)
+  (e : Num A k) : D A fun z => Direct.Good (i z) (j z) (k z)
+'IU882.Direct.dGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.block_ok.{u} {M : Model} (i n : N M) : Direct.Good i n (Direct.block i n)
+'IU882.Direct.block_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.dBlock.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i j : Γ → N M} (h : Num A i) (d : Num A j) :
+  Num A fun t => Direct.block (i t) (j t)
+'IU882.Direct.dBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.more_step.{u} {M : Model} : Step Direct.more
+'IU882.Direct.more_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.pos_zero.{u} {M : Model} : Direct.pos 0 = 0
+'IU882.Direct.pos_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.pos_next.{u} {M : Model} (i : N M) : Direct.pos (S i) = lo (lo (Direct.block i (Direct.pos i)))
+'IU882.Direct.pos_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.dPos.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i : Γ → N M} (h : Num A i) :
+  Num A fun t => Direct.pos (i t)
+'IU882.Direct.dPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.dSlot.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i : Γ → N M} (h : Num A i) :
+  Num A fun t => Direct.slot (i t)
+'IU882.Direct.dSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.pos_lt.{u} {M : Model} (i : N M) : Direct.pos i < Direct.pos (S i)
+'IU882.Direct.pos_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.pos_bound.{u} {M : Model} (i : N M) : i ≤ Direct.pos i
+'IU882.Direct.pos_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.pos_mono.{u} {M : Model} {i j : N M} (h : i ≤ j) : Direct.pos i ≤ Direct.pos j
+'IU882.Direct.pos_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.slot_ok.{u} {M : Model} (t : N M) : Machine.Smallest (fun i => t < Direct.pos (S i)) (Direct.slot t)
+'IU882.Direct.slot_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.slot_low.{u} {M : Model} {t i : N M} (h : Direct.pos i ≤ t) : i ≤ Direct.slot t
+'IU882.Direct.slot_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.slot_at.{u} {M : Model} {t i : N M} (h : Direct.pos i ≤ t) (e : t < Direct.pos (S i)) : Direct.slot t = i
+'IU882.Direct.slot_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.dDigit.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → Real M} {i : Γ → N M} (h : RV A a)
+  (d : Num A i) : Num A fun t => Direct.digit (a t) (i t)
+'IU882.Direct.dDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.dEncode.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → Real M} (h : RV A a) :
+  RV A fun t => Direct.encode (a t)
+'IU882.Direct.dEncode' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.encode_bit.{u} {M : Model} (x : Real M) (t : N M) :
+  bit (Direct.encode x) t = IU823FO.bool (look (Direct.select x (Direct.slot t)) t)
+'IU882.Direct.encode_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.slice_select.{u} {M : Model} (x : Real M) (i : N M) :
+  Direct.Slice (Direct.pos i) (Direct.select x i) (Direct.encode x)
+'IU882.Direct.slice_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.one_bit.{u} {M : Model} {x y : Real M} {i : N M} (h : bit x (Direct.slot i) = bit y (Direct.slot i)) :
+  bit (Direct.encode x) i = bit (Direct.encode y) i
+'IU882.Direct.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.preserves.{u} {M : Model} {x y : Real M} (h : E0 x y) : degree (Direct.encode x) = degree (Direct.encode y)
+'IU882.Direct.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.directs.{u} {M : Model} {x y : Real M} {e i : N M}
+  (c : Direct.ComputesAt (Direct.encode x) (Direct.encode y) e) (l : e ≤ i) (a : bit x i = 0) : bit y i = 0
+'IU882.Direct.directs' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.reflects.{u} {M : Model} {x y : Real M} (h : degree (Direct.encode x) = degree (Direct.encode y)) : E0 x y
+'IU882.Direct.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.code_graph.{u} (M : Model) :
+  ∃ g, Maps M (C M) (C M) g ∧ ∀ (x : Real M), IU823FO.read M g x.v = (Direct.encode x).v
+'IU882.Direct.code_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.local_graph.{u} {M : Model} {g : M.obj} (e : ∀ (x : Real M), IU823FO.read M g x.v = (Direct.encode x).v) :
+  Local M g
+'IU882.Direct.local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.direct_embedding.{u} (M : Model) : Embedding M
+'IU882.Direct.direct_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Direct.coded_carrier.{u} (M : Model) :
+  ∃ g c j r,
+    Coded M g c ∧
+      Reduces M g ∧
+        Maps M (Q M) (Deg M) j ∧
+          inj M (Q M) j ∧
+            (∀ (z : Real M), IU823FO.read M j (cls z) = degree (view M (IU823FO.read M g z.v))) ∧
+              Maps M (Deg M) (Q M) r ∧
+                (∀ (q : M.obj), M.mem q (Q M) → IU823FO.read M r (IU823FO.read M j q) = q) ∧
+                  ∀ (d : M.obj),
+                    M.mem d (Deg M) →
+                      (¬∃ q, M.mem q (Q M) ∧ IU823FO.read M j q = d) → IU823FO.read M r d = cls (blank M)
+'IU882.Direct.coded_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.opp_ne.{u} {M : Model} (s : N M) : s ≠ Ray.opp s
+'IU882.Ray.opp_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.rotA.{u} {M : Model} (s t : N M) : Ray.turn s (cp (Ray.opp s) t) = cp s (Ray.lift 0 t)
+'IU882.Ray.rotA' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.rotB.{u} {M : Model} (s t : N M) : Ray.turn s (cp s (Ray.lift 0 t)) = cp s (Ray.lift 1 t)
+'IU882.Ray.rotB' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.rotC.{u} {M : Model} (s t : N M) : Ray.turn s (cp s (Ray.lift 1 t)) = cp (Ray.opp s) t
+'IU882.Ray.rotC' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.rot3.{u} {M : Model} (s x : N M) : Ray.turn s (Ray.turn s (Ray.turn s x)) = x
+'IU882.Ray.rot3' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.turn_inj.{u} {M : Model} {s v w : N M} (e : Ray.turn s v = Ray.turn s w) : v = w
+'IU882.Ray.turn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.ceq.{u} {M : Model} {o x y z w : Fn M} (h : Computes o x) (k : Computes o y) (l : Computes o z)
+  (m : Computes o w) : Computes o fun i => if x i = y i then z i else w i
+'IU882.Ray.ceq' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cOpp.{u} {M : Model} {o x : Fn M} (u : Computes o x) : Computes o fun i => Ray.opp (x i)
+'IU882.Ray.cOpp' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cTurn.{u} {M : Model} {o x y : Fn M} (a : Computes o x) (b : Computes o y) :
+  Computes o fun i => Ray.turn (x i) (y i)
+'IU882.Ray.cTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dTurn.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b : Γ → N M} (h : Num A a) (k : Num A b) :
+  Num A fun i => Ray.turn (a i) (b i)
+'IU882.Ray.dTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dParent.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → N M} (h : Num A a) :
+  Num A fun i => Ray.parent (a i)
+'IU882.Ray.dParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dAdjust.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b : Γ → N M} (h : Num A a) (k : Num A b) :
+  Num A fun i => Ray.adjust (a i) (b i)
+'IU882.Ray.dAdjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.stripStep.{u} {M : Model} : Step Ray.strip
+'IU882.Ray.stripStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dAdvance.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b c : Γ → N M} (d : Num A a) (e : Num A b)
+  (f : Num A c) : Num A fun i => Ray.advance (a i) (b i) (c i)
+'IU882.Ray.dAdvance' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dRel.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {b c : Γ → N M} (e : Num A b) (f : Num A c) :
+  Num A fun i => Ray.rel (b i) (c i)
+'IU882.Ray.dRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.adv0.{u} {M : Model} (x y : N M) : Ray.advance 0 x y = cp x y
+'IU882.Ray.adv0' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.advS.{u} {M : Model} (n x y : N M) : Ray.advance (S n) x y = Ray.advance n (Ray.parent x) (Ray.adjust x y)
+'IU882.Ray.advS' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.fixedAdvance.{u} {M : Model} (n x y : N M) (h : hi x = 0) : Ray.advance n x y = cp x y
+'IU882.Ray.fixedAdvance' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.parent_lt.{u} {M : Model} {x : N M} (h : hi x ≠ 0) : hi (Ray.parent x) < hi x
+'IU882.Ray.parent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.stable.{u} {M : Model} (n x y : N M) (h : hi x ≤ n) : Ray.advance n x y = Ray.advance (hi x) x y
+'IU882.Ray.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.shift_rel.{u} {M : Model} (s i t y : N M) :
+  Ray.rel (cp s (Ray.lift i t)) y =
+    Ray.rel (cp (Ray.opp s) t) (if i = 0 then Ray.turn s (Ray.turn s y) else Ray.turn s y)
+'IU882.Ray.shift_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.rel_view.{u} {M : Model} (s k t y : N M) :
+  Ray.rel (Ray.viewAt s k (cp (Ray.opp s) t)) (Ray.viewAt s k y) = Ray.rel (cp (Ray.opp s) t) y
+'IU882.Ray.rel_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.adjust_unique.{u} {M : Model} (l d : N M) : ∃ y, Ray.adjust l y = d ∧ ∀ (z : N M), Ray.adjust l z = d → z = y
+'IU882.Ray.adjust_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.inverse_unique.{u} {M : Model} (n x d : N M) :
+  ∃ y, hi (Ray.advance n x y) = d ∧ ∀ (z : N M), hi (Ray.advance n x z) = d → z = y
+'IU882.Ray.inverse_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.recovery.{u} {M : Model} (x d y : N M) : Ray.rel x y = d ↔ y = Ray.recover x d
+'IU882.Ray.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cParent.{u} {M : Model} {o x : Fn M} (u : Computes o x) : Computes o fun i => Ray.parent (x i)
+'IU882.Ray.cParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cAdjust.{u} {M : Model} {o x y : Fn M} (u : Computes o x) (v : Computes o y) :
+  Computes o fun i => Ray.adjust (x i) (y i)
+'IU882.Ray.cAdjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cRel.{u} {M : Model} {o x y : Fn M} (u : Computes o x) (v : Computes o y) :
+  Computes o fun i => Ray.rel (x i) (y i)
+'IU882.Ray.cRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cRecover.{u} {M : Model} {o x y : Fn M} (u : Computes o x) (v : Computes o y) :
+  Computes o fun i => Ray.recover (x i) (y i)
+'IU882.Ray.cRecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cEdges.{u} {M : Model} {o x : Fn M} (h : Computes o x) : Computes o (Ray.edges x)
+'IU882.Ray.cEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.reads_path.{u} {M : Model} {x : Fn M} (h : Inside x) : Computes (bit (Ray.raw x)) x
+'IU882.Ray.reads_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cap.{u} {M : Model} {x : Fn M} (h : Inside x) (n : N M) : ∃ m, ∀ (i : N M), i < n → cp i (x i) < m
+'IU882.Ray.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.code_tail.{u} {M : Model} {x y : Fn M} (h : Inside x) (k : Inside y) {n : N M}
+  (f : ∀ (i : N M), n ≤ i → x i = y i) : E0 (code x) (code y)
+'IU882.Ray.code_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dPaint.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b c : Γ → N M} (h : Num A a) (k : Num A b)
+  (l : Num A c) : Num A fun i => Ray.paint (a i) (b i) (c i)
+'IU882.Ray.dPaint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.size_paint.{u} {M : Model} (w t m : N M) : lo (Ray.paint w t m) = stop w m
+'IU882.Ray.size_paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.increase.{u} {M : Model} (w t m : N M) : lo w < lo (Ray.paint w t m)
+'IU882.Ray.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.painted.{u} {M : Model} {w t m i : N M} (h : i < lo (Ray.paint w t m)) :
+  look (Ray.paint w t m) i = if i < lo w then look w i else cp t (look m i)
+'IU882.Ray.painted' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.before.{u} {M : Model} (w t m : N M) : Pre w (Ray.paint w t m)
+'IU882.Ray.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.rStep.{u} {M : Model} {x y : Fn M} (h : Inside x) (k : Inside y) :
+  Step fun i w => Ray.paint (Ray.paint w 0 (x i)) 1 (y i)
+'IU882.Ray.rStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dRounds.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → N M} {p q : Γ → Fn M} (h : FnV A p) (k : FnV A q)
+  (e : Num A a) : Num A fun i => Ray.rounds (p i) (q i) (a i)
+'IU882.Ray.dRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dPath.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {p q : Γ → Fn M} (h : FnV A p) (k : FnV A q) :
+  FnV A fun i => Ray.path (p i) (q i)
+'IU882.Ray.dPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dResult.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {p q : Γ → Fn M} (h : FnV A p) (k : FnV A q) :
+  V A fun i => Ray.result (p i) (q i)
+'IU882.Ray.dResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.rd0.{u} {M : Model} {x y : Fn M} (h : Inside x) (k : Inside y) : Ray.rounds x y 0 = 0
+'IU882.Ray.rd0' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.rdS.{u} {M : Model} {x y : Fn M} (h : Inside x) (k : Inside y) (i : N M) :
+  Ray.rounds x y (S i) = Ray.paint (Ray.paint (Ray.rounds x y i) 0 (x i)) 1 (y i)
+'IU882.Ray.rdS' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.rdChain.{u} {M : Model} {x y : Fn M} (h : Inside x) (k : Inside y) : Chain (Ray.rounds x y)
+'IU882.Ray.rdChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.pathIn.{u} {M : Model} {x y : Fn M} (h : Inside x) (k : Inside y) : Inside (Ray.path x y)
+'IU882.Ray.pathIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dUpdate.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b c : Γ → N M} {f : Fn M} (first : Prop) (h : Inside f)
+  (l : Num A a) (k : Num A b) (r : Num A c) : Num A fun i => Ray.update first f (a i) (b i) (c i)
+'IU882.Ray.dUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.replay.{u} {M : Model} {o x : Fn M} {first : Prop} {f : Fn M} (e : Inside x) (l : Inside o)
+  (z : x 0 = Ray.start first f) (k : ∀ (i : N M), x (S i) = Ray.update first f i (x i) (o i)) :
+  ∃ p q,
+    Inside p ∧
+      Inside q ∧
+        Ray.Follows first f p q ∧
+          ∃ w,
+            Chain w ∧
+              w 0 = Ray.firstWord first f ∧
+                (∀ (i : N M),
+                    w (S i) =
+                      Ray.paint (Ray.paint (w i) (Ray.other M first) (o i)) (Ray.opp (Ray.other M first))
+                        (hi (x (S i)))) ∧
+                  ∀ (i j : N M), j < lo (w i) → Ray.path p q j = look (w i) j
+'IU882.Ray.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.two0.{u} {M : Model} : Ray.two M ≠ 0
+'IU882.Ray.two0' depends on axioms: [propext, Quot.sound]
+IU882.Ray.two1.{u} {M : Model} : Ray.two M ≠ 1
+'IU882.Ray.two1' depends on axioms: [propext, Quot.sound]
+IU882.Ray.dLens.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → N M} (s j : N M) (d : Num A a) :
+  Num A fun i => Ray.lens s j (a i)
+'IU882.Ray.dLens' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.showHue.{u} {M : Model} {j : N M} (l : Ray.legal j) (s i t : N M) : Ray.lens s i (cp j t) = Ray.hue s i j t
+'IU882.Ray.showHue' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.owned.{u} {M : Model} {j : N M} (l : Ray.legal j) (s t : N M) : Ray.lens s j (cp j t) = cp (Ray.opp s) t
+'IU882.Ray.owned' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.foreign.{u} {M : Model} {i j : N M} (l : Ray.legal j) (d : j ≠ i) (s t : N M) : lo (Ray.lens s i (cp j t)) = s
+'IU882.Ray.foreign' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.spin.{u} {M : Model} (s x : N M) :
+  Ray.turn s (Ray.lens s 1 x) = Ray.lens s 0 x ∧
+    Ray.turn s (Ray.lens s (Ray.two M) x) = Ray.lens s 1 x ∧ Ray.turn s (Ray.lens s 0 x) = Ray.lens s (Ray.two M) x
+'IU882.Ray.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.equalEdges.{u} {M : Model} (s x y : N M) :
+  Ray.rel (Ray.lens s 0 x) (Ray.lens s 0 y) = Ray.rel (Ray.lens s 1 x) (Ray.lens s 1 y) ∧
+    Ray.rel (Ray.lens s 0 x) (Ray.lens s 0 y) = Ray.rel (Ray.lens s (Ray.two M) x) (Ray.lens s (Ray.two M) y)
+'IU882.Ray.equalEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dCatch.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → N M} (s j : N M) (e : Num A a) :
+  Num A fun i => Ray.catchup s j (a i)
+'IU882.Ray.dCatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.dMatch.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b : Γ → N M} (L s j : N M) (e : Num A a) (k : Num A b) :
+  D A fun i => Ray.matchOn L s j (a i) (b i)
+'IU882.Ray.dMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.passive.{u} {M : Model} {L s j B w₀ : N M} (h : Ray.matchOn L s j w₀ B) {i : N M} (u : Ray.legal i)
+  (v : i ≠ j) (m : N M) : Ray.matchOn L s j w₀ (Ray.paint B i m) ∧ lo w₀ < lo (Ray.paint B i m)
+'IU882.Ray.passive' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.active.{u} {M : Model} {L s j B w₀ : N M} (h : Ray.matchOn L s j w₀ B) (u : Ray.legal j) (v : lo w₀ < lo B)
+  (m : N M) : Ray.matchOn L s j (Ray.paint (Ray.paint w₀ s (Ray.catchup s j B)) (Ray.opp s) m) (Ray.paint B j m)
+'IU882.Ray.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.together.{u} {M : Model} {L s B w₀ w₁ w₂ : N M} (h : Ray.Triple L s w₀ w₁ w₂ B) (a b c : N M) :
+  have B₁ := Ray.paint B 0 a;
+  have B₂ := Ray.paint B₁ 1 b;
+  have B₃ := Ray.paint B₂ (Ray.two M) c;
+  Ray.Triple L s (Ray.hop s w₀ 0 B a) (Ray.hop s w₁ 1 B₁ b) (Ray.hop s w₂ (Ray.two M) B₂ c) B₃
+'IU882.Ray.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.tickStep.{u} {M : Model} {f g h : Fn M} (first : Prop) (a : Inside f) (b : Inside g) (c : Inside h) :
+  Step (Ray.tick first f g h)
+'IU882.Ray.tickStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.inShift.{u} {M : Model} {x y : Fn M} (j : N M) (a : Inside x) (b : Inside y) : Inside (Ray.shift j x y)
+'IU882.Ray.inShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.inActions.{u} {M : Model} {x : Fn M} (s j : N M) (a : Inside x) : Inside (Ray.actions s j x)
+'IU882.Ray.inActions' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.schedule.{u} {M : Model} {f g h : Fn M} (first : Prop) (a : Inside f) (b : Inside g) (c : Inside h)
+  (L : N M) :
+  ∃ B x y z,
+    Inside B ∧
+      lo (B 0) = L ∧
+        Ray.Tracks first 0 f B x ∧
+          Ray.Tracks first 1 g (Ray.shift 0 B x) y ∧
+            Ray.Tracks first (Ray.two M) h (Ray.shift 1 (Ray.shift 0 B x) y) z ∧
+              ∀ (n : N M), B (S n) = Ray.shift (Ray.two M) (Ray.shift 1 (Ray.shift 0 B x) y) z n
+'IU882.Ray.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.initMatch.{u} {M : Model} {x B : Fn M} {L s j : N M} (e : lo (B 0) = L) (a : lo (x 0) < L) :
+  Ray.matchOn L s j (x 0) (B 0)
+'IU882.Ray.initMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.runs_match.{u} {M : Model} {x y z B U V W : Fn M} {L s : N M} (d : Inside B) (a : Inside U) (b : Inside V)
+  (c : Inside W) (a₀ : lo (U 0) < L) (b₀ : lo (V 0) < L) (c₀ : lo (W 0) < L) (d₀ : lo (B 0) = L)
+  (k : ∀ (i : N M), B (S i) = Ray.shift (Ray.two M) (Ray.shift 1 (Ray.shift 0 B x) y) z i)
+  (l : ∀ (i : N M), U (S i) = Ray.hop s (U i) 0 (B i) (hi (x (S i))))
+  (m : ∀ (i : N M), V (S i) = Ray.hop s (V i) 1 (Ray.shift 0 B x i) (hi (y (S i))))
+  (o : ∀ (i : N M), W (S i) = Ray.hop s (W i) (Ray.two M) (Ray.shift 1 (Ray.shift 0 B x) y i) (hi (z (S i))))
+  (n : N M) : Ray.Triple L s (U n) (V n) (W n) (B n)
+'IU882.Ray.runs_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.samePosition.{u} {M : Model} {B U r : Fn M} {L s j : N M} (k : ∀ (n : N M), Ray.matchOn L s j (U n) (B n))
+  (h : Chain U) (v : ∀ (n i : N M), i < lo (U n) → r i = look (U n) i) (i : N M) (e : L ≤ i) :
+  r i = Ray.lens s j (lim B i)
+'IU882.Ray.samePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.sync.{u} {M : Model} {f g h : Fn M} (first : Prop) (a : Inside f) (b : Inside g) (c : Inside h) :
+  ∃ v, M.mem v (Q M) ∧ Ray.Reach first f v ∧ Ray.Reach first g v ∧ Ray.Reach first h v
+'IU882.Ray.sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.game.{u} {M : Model} (G : M.obj) :
+  ∃ W,
+    (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) ∧
+      ∀ (p q : Fn M), Inside p → Inside q → ((∃ z, pairPlay p q z ∧ M.mem z W) ↔ ¬M.mem (Ray.result p q) G)
+'IU882.Ray.game' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.can_def.{u} (M : Model) : D (base M) (Ray.Can M)
+'IU882.Ray.can_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.determined.{u} {M : Model} (h : AD M) (A : M.obj) :
+  Ray.Can M A ∨ ∃ f, Inside f ∧ ∀ (v : M.obj), Ray.Reach True f v → ¬M.mem v A
+'IU882.Ray.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.complementary.{u} {M : Model} (h : AD M) (A : M.obj) : Ray.Can M A ∨ Ray.Can M (diff M (Q M) A)
+'IU882.Ray.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.three.{u} {M : Model} (A B C : M.obj) (a : Ray.Can M A) (b : Ray.Can M B) (c : Ray.Can M C) :
+  ∃ v, M.mem v A ∧ M.mem v B ∧ M.mem v C
+'IU882.Ray.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.law.{u} {M : Model} (ad : AD M) :
+  ∃ V, Ultra M (Q M) V ∧ ∀ (A : M.obj), M.sub A (Q M) → (M.mem A V ↔ Ray.Can M A)
+'IU882.Ray.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.respond.{u} {M : Model} {x : Fn M} (p : Fn M) (a : Inside p) (b : Inside x) :
+  ∃ q, Inside q ∧ Ray.Follows False x p q
+'IU882.Ray.respond' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.sendIn.{u} {M : Model} (r : Real M) : Inside (Ray.send r)
+'IU882.Ray.sendIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.sent.{u} {M : Model} (r : Real M) (n i : N M) : look (Ray.send r n) i = cp n (bit r n)
+'IU882.Ray.sent' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.faithful.{u} {M : Model} {y : Fn M} (r : Real M) (h : Inside y) (i : N M) :
+  Ray.valid r (Ray.path (Ray.send r) y i)
+'IU882.Ray.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.delivered.{u} {M : Model} {y : Fn M} (r : Real M) (h : Inside y) (n : N M) :
+  ∃ i, Ray.addr (Ray.path (Ray.send r) y i) = cp 0 n
+'IU882.Ray.delivered' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.payload.{u} {M : Model} {y : Fn M} (r : Real M) (h : Inside y) : TLe r (Ray.raw (Ray.path (Ray.send r) y))
+'IU882.Ray.payload' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cofinal.{u} {M : Model} {A : M.obj} (h : Ray.Can M A) (r : Real M) : ∃ t, TLe r t ∧ M.mem (cls t) A
+'IU882.Ray.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.identical.{u} {M : Model} {L W : M.obj} (h : Ultra M (Deg M) L) (l : Martin M L) (w : Ultra M (Deg M) W)
+  (dense : ∀ (A : M.obj), M.mem A W → ∀ (r : Real M), ∃ t, TLe r t ∧ M.mem (degree t) A) (A : M.obj) :
+  M.sub A (Deg M) → (M.mem A L ↔ M.mem A W)
+'IU882.Ray.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.lifted_projection.{u} (M : Model) :
+  ∃ f g c,
+    Maps M (Q M) (Deg M) f ∧
+      (∀ (x : Real M), IU823FO.read M f (cls x) = degree x) ∧
+        Coded M g c ∧
+          (∀ (x : Real M), IU823FO.read M g x.v = x.v) ∧
+            ∀ (x : Real M), IU823FO.read M f (cls x) = degree (view M (IU823FO.read M g x.v))
+'IU882.Ray.lifted_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.above_martin.{u} {M : Model} (ad : AD M) :
+  ∃ V f g c,
+    Ultra M (Q M) V ∧
+      (∀ (A : M.obj), M.sub A (Q M) → (M.mem A V ↔ Ray.Can M A)) ∧
+        Maps M (Q M) (Deg M) f ∧
+          Coded M g c ∧
+            (∀ (x : Real M), IU823FO.read M g x.v = x.v) ∧
+              (∀ (x : Real M), IU823FO.read M f (cls x) = degree (view M (IU823FO.read M g x.v))) ∧
+                ∀ (L : M.obj),
+                  Ultra M (Deg M) L →
+                    Martin M L → ∀ (A : M.obj), M.sub A (Deg M) → (M.mem A L ↔ M.mem (inv M (Q M) f A) V)
+'IU882.Ray.above_martin' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Ray.cjmst.{u} {M : Model} (ad : AD M) : CJMST M
+'IU882.Ray.cjmst' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dAgree.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → N M} {r t : Γ → Real M} (e : Num A a)
+  (h : RV A r) (k : RV A t) : D A fun u => Baire.agree (a u) (r u) (t u)
+'IU882.Baire.dAgree' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.agree.symm.{u} {M : Model} {x y : Real M} {n : N M} (h : Baire.agree n x y) : Baire.agree n y x
+'IU882.Baire.agree.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.agree.mono.{u} {M : Model} {x y : Real M} {m n : N M} (h : Baire.agree n x y) (l : m ≤ n) :
+  Baire.agree m x y
+'IU882.Baire.agree.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.agree.trans.{u} {M : Model} {x y z : Real M} {n : N M} (h : Baire.agree n x y) (k : Baire.agree n y z) :
+  Baire.agree n x z
+'IU882.Baire.agree.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.own.{u} {M : Model} (x : Real M) (k : N M) : Cylinder (Baire.cutWord x k) x
+'IU882.Baire.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.cyl_ext.{u} {M : Model} {x y : Real M} {w : N M} (h : Cylinder w x) (a : Baire.agree (lo w) x y) :
+  Cylinder w y
+'IU882.Baire.cyl_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.cyl_agree.{u} {M : Model} {x y : Real M} {w : N M} (h : Cylinder w x) (k : Cylinder w y) :
+  Baire.agree (lo w) x y
+'IU882.Baire.cyl_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.basis.{u} {M : Model} (w : N M) : Cylinder w (Baire.basePoint w)
+'IU882.Baire.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dHitsOpen.{u} {M : Model} (O : Real M) : Baire.Defined (Baire.hits O)
+'IU882.Baire.dHitsOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.openHits.{u} {M : Model} (O : Real M) : Baire.OpenTest (Baire.hits O)
+'IU882.Baire.openHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.cover.{u} {M : Model} {P : Baire.Family M} {E : Real M → Prop} (d : Baire.Defined P) (e : Baire.Dense P)
+  (u : Baire.OpenTest P) (h : ∀ (x : Real M), (∀ (n : N M), P n x) → E x) : Comeager M E
+'IU882.Baire.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.large_mono.{u} {M : Model} {E F : Real M → Prop} (h : Comeager M E) (k : ∀ (x : Real M), E x → F x) :
+  Comeager M F
+'IU882.Baire.large_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.large_and.{u} {M : Model} {E F : Real M → Prop} (h : Comeager M E) (k : Comeager M F) :
+  Comeager M fun x => E x ∧ F x
+'IU882.Baire.large_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.seekStep.{u} {M : Model} {P : N M → N M → N M → Prop} (d : Baire.Searchable P) : Step (Baire.seek P)
+'IU882.Baire.seekStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.seek_spec.{u} {M : Model} {P : N M → N M → N M → Prop} (d : Baire.Searchable P) {n w : N M}
+  (e : ∃ m, P n w m) : P n w (Baire.seek P n w)
+'IU882.Baire.seek_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.openDef.{u} {M : Model} (O : Real M) : Baire.Searchable (Baire.forceOpen O)
+'IU882.Baire.openDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.canForce.{u} {M : Model} (O : Real M) (h : Baire.Dense (Baire.hits O)) (n w : N M) :
+  ∃ m, Baire.forceOpen O n w m
+'IU882.Baire.canForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.insideIter.{u} {M : Model} {F : N M → N M → N M} (d : Step F) (i : N M) : Inside (iter i F)
+'IU882.Baire.insideIter' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.baire.{u} {M : Model} {E : Real M → Prop} (a : Comeager M E) : ∃ x, E x
+'IU882.Baire.baire' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.display_bit.{u} {M : Model} {p q : Fn M} (h : Inside p) (k : Inside q) (i : N M) :
+  bit (Baire.display p q) i = IU823FO.bool (hi (Ray.path p q i))
+'IU882.Baire.display_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dDisplay.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {p q : Γ → Fn M} (e : FnV A p) (f : FnV A q) :
+  RV A fun i => Baire.display (p i) (q i)
+'IU882.Baire.dDisplay' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dPlay.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b c : Γ → N M} {f : Fn M} (first : Prop) (h : Inside f)
+  (e : Num A a) (k : Num A b) (l : Num A c) : Num A fun i => Baire.playStep first f (a i) (b i) (c i)
+'IU882.Baire.dPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dFits.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b c : Γ → N M} {f : Fn M} {r : Γ → Real M}
+  (first : Prop) (h : Inside f) (v : RV A r) (e : Num A a) (k : Num A b) (l : Num A c) :
+  D A fun i => Baire.fits first f (r i) (a i) (b i) (c i)
+'IU882.Baire.dFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dTask.{u} {M : Model} {f : Fn M} (first : Prop) (h : Inside f) : Baire.Defined (Baire.task first f)
+'IU882.Baire.dTask' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.task_open.{u} {M : Model} (first : Prop) (f : Fn M) : Baire.OpenTest (Baire.task first f)
+'IU882.Baire.task_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.task_dense.{u} {M : Model} (first : Prop) (f : Fn M) : Baire.Dense (Baire.task first f)
+'IU882.Baire.task_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.generic_large.{u} {M : Model} {f : Fn M} (first : Prop) (h : Inside f) :
+  Comeager M (Baire.genericFor first f)
+'IU882.Baire.generic_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.eq_by_step.{u} {M : Model} {p q : Fn M} {T : N M → N M → N M} (a : Inside p) (b : Inside q) (c : p 0 = q 0)
+  (d : ∀ (i : N M), p (S i) = T i (p i)) (e : ∀ (i : N M), q (S i) = T i (q i)) : p = q
+'IU882.Baire.eq_by_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.trace_tail.{u} {M : Model} {p q f : Fn M} {x : Real M} (h : Chain f) (a : Inside p) (b : Inside q)
+  (k : ∀ (n i : N M), i < lo (f n) → Ray.path p q i = look (f n) i)
+  (u : ∀ (n i : N M), lo (f n) ≤ i → i < lo (f (S n)) → bit x i = Baire.label (f (S n)) i) : E0 x (Baire.display p q)
+'IU882.Baire.trace_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.realize_generic.{u} {M : Model} {f : Fn M} {x : Real M} {first : Prop} (h : Inside f)
+  (e : Baire.genericFor first f x) : ∃ p q, Inside p ∧ Inside q ∧ Ray.Follows first f p q ∧ E0 x (Baire.display p q)
+'IU882.Baire.realize_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.category_game.{u} {M : Model} {P : Real M → Prop} (d : Baire.Testable P) :
+  ∃ W,
+    (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) ∧
+      ∀ (p q : Fn M), Inside p → Inside q → ((∃ z, pairPlay p q z ∧ M.mem z W) ↔ P (Baire.display p q))
+'IU882.Baire.category_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dichotomy.{u} {M : Model} {P : Real M → Prop} (ad : AD M) (d : Baire.Testable P)
+  (e : ∀ (x y : Real M), E0 x y → (P x ↔ P y)) : Comeager M P ∨ Comeager M fun x => ¬P x
+'IU882.Baire.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dUsual.{u} (M : Model) : D (base M) (Baire.usual M)
+'IU882.Baire.dUsual' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.categoryLaw.{u} {M : Model} (ad : AD M) : ∃ K, CategoryQ M K
+'IU882.Baire.categoryLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.flipGood.{u} {M : Model} {P : Baire.Joint M} (h : Baire.Good P) : Baire.Good fun n x y => P n y x
+'IU882.Baire.flipGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.sections.{u} {M : Model} {P : Baire.Joint M} (h : Baire.Good P) (E : Real M → Real M → Prop)
+  (e : ∀ (x y : Real M), (∀ (n : N M), P n x y) → E x y) : Comeager M fun x => Comeager M (E x)
+'IU882.Baire.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.joinNear.{u} {M : Model} {x y : Real M} {i : N M} {u v : Real M} (a : Baire.agree i x u)
+  (b : Baire.agree i y v) : Baire.agree i (join x y) (join u v)
+'IU882.Baire.joinNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.joinGood.{u} {M : Model} {O : Real M} (d : Baire.Dense (Baire.hits O)) :
+  Baire.Good fun n x y => Baire.hits O n (join x y)
+'IU882.Baire.joinGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.parts.{u} {M : Model} (x y : Real M) : evenPart (join x y) = x ∧ oddPart (join x y) = y
+'IU882.Baire.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.bothOrders.{u} {M : Model} {E : Real M → Real M → Prop}
+  (d : Comeager M fun z => E (evenPart z) (oddPart z)) :
+  (Comeager M fun x => Comeager M (E x)) ∧ Comeager M fun y => Comeager M fun x => E x y
+'IU882.Baire.bothOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dEven.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {r : Γ → Real M} (u : RV A r) :
+  RV A fun i => evenPart (r i)
+'IU882.Baire.dEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.dOdd.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {r : Γ → Real M} (u : RV A r) : RV A fun i => oddPart (r i)
+'IU882.Baire.dOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.disjoint.{u} {M : Model} {E : Real M → Real M → Prop} (h : Comeager M fun r => Comeager M (E r))
+  (k : Comeager M fun r => Comeager M fun s => ¬E r s) : False
+'IU882.Baire.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.interchange.{u} {M : Model} (ad : AD M) (H : M.obj) :
+  (Comeager M fun x => Comeager M fun y => M.atPair H (cls x) (cls y)) ↔
+    Comeager M fun y => Comeager M fun x => M.atPair H (cls x) (cls y)
+'IU882.Baire.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.catBig.{u} {M : Model} {K : M.obj} (k : CategoryQ M K) {p : M.obj → Prop} (d : D (base M) p) :
+  Big M K p ↔ Comeager M fun x => p (cls x)
+'IU882.Baire.catBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.catTwice.{u} {M : Model} {K : M.obj} (k : CategoryQ M K) (P : M.obj → M.obj → Prop)
+  (d : ∀ {Γ : Type u} {A : Ctx M Γ} {x y : Γ → M.obj}, V A x → V A y → D A fun i => P (x i) (y i)) :
+  (Big M K fun x => Big M K fun y => P x y) ↔ Comeager M fun x => Comeager M fun y => P (cls x) (cls y)
+'IU882.Baire.catTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Baire.category_fubini.{u} {M : Model} (ad : AD M) : CategoryFubini M
+'IU882.Baire.category_fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.uniform_extension.{u} {M : Model} (ad : AD M) :
+  ∃ L K V j,
+    Ultra M (Deg M) L ∧
+      Martin M L ∧
+        CategoryQ M K ∧
+          Commutes M K ∧
+            Ultra M (Q M) V ∧
+              Projects M (Q M) V (Deg M) L ∧
+                Maps M (Q M) (Deg M) j ∧
+                  inj M (Q M) j ∧
+                    ∀ (R : M.obj),
+                      Ultra M (Q M) R →
+                        ∃ T U,
+                          Ultra M (Three M) T ∧
+                            (∀ (A : M.obj), M.sub A (Three M) → (M.mem A T ↔ Test M V K R A)) ∧
+                              Ultra M (Deg M) U ∧
+                                Projects M (Three M) T (Deg M) U ∧
+                                  Projects M (Deg M) U (Three M) T ∧
+                                    Strict M (Deg M) U (Deg M) L ∧
+                                      (∀ (a : Real M), ∃ W, Cat a W ∧ Strict M (Deg M) U (Deg M) W) ∧
+                                        Projects M (Deg M) U (Q M) R ∧
+                                          ∀ (X W : M.obj),
+                                            Ultra M X W → Commutes M W → Projects M (Q M) R X W → Strict M (Deg M) U X W
+'IU882.uniform_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.strict_martin_category.{u} {M : Model} (ad : AD M) :
+  ∃ U,
+    Ultra M (Deg M) U ∧
+      (∃ L, Martin M L ∧ Strict M (Deg M) U (Deg M) L) ∧ ∀ (a : Real M), ∃ W, Cat a W ∧ Strict M (Deg M) U (Deg M) W
+'IU882.strict_martin_category' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.dSub.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {x y : Γ → M.obj} (a : V A x) (b : V A y) :
+  D A fun i => M.sub (x i) (y i)
+'IU882.Fair.dSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.dBudget.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → N M} {r : Γ → Real M} (h : RV A r)
+  (k : Num A a) : D A fun i => Budget (r i) (a i)
+'IU882.Fair.dBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.dFull.{u} (M : Model) : D (base M) (Fair.full M)
+'IU882.Fair.dFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.trivial_full.{u} (M : Model) : Fair.full M (Q M)
+'IU882.Fair.trivial_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.mono.{u} {M : Model} {P R : M.obj → Prop} (h : Fair.typical M P)
+  (e : ∀ (x : M.obj), M.mem x (Q M) → P x → R x) : Fair.typical M R
+'IU882.Fair.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.conflict.{u} {M : Model} {P : M.obj → M.obj → Prop} (d : D (base M) fun z => P (First M z) (Second M z))
+  (a : Fair.rows M P) (b : Fair.rows M fun y x => ¬P x y) : Fair.Conflict M
+'IU882.Fair.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.triple_conflict.{u} {M : Model} {A B C : M.obj} (a : Fair.full M A) (b : Fair.full M B) (c : Fair.full M C)
+  (e : ∀ (x : M.obj), M.mem x (Q M) → M.mem x A → M.mem x B → ¬M.mem x C) : Fair.Conflict M
+'IU882.Fair.triple_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.sides.{u} {M : Model} (h : ¬Fair.Undecided M) (G : M.obj) : Fair.full M G ∨ Fair.full M (diff M (Q M) G)
+'IU882.Fair.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.full_law.{u} {M : Model} (d : ¬Fair.Undecided M) (k : ¬Fair.Conflict M) : ∃ R, RandomQ M R
+'IU882.Fair.full_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.big_full.{u} {M : Model} {R : M.obj} (r : RandomQ M R) {P : M.obj → Prop} (d : D (base M) P) :
+  Big M R P ↔ Fair.typical M P
+'IU882.Fair.big_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.test_pair.{u} {M : Model} {R : M.obj} (r : RandomQ M R) (P : M.obj → M.obj → Prop) (d : Fair.Formula2 M P)
+  (a : Big M R fun x => Big M R (P x)) : Fair.rows M P
+'IU882.Fair.test_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.reverse.{u} {M : Model} {R : M.obj} (r : RandomQ M R) (k : ¬Fair.Conflict M) (P : M.obj → M.obj → Prop)
+  (d : Fair.Formula2 M P) (a : Big M R fun x => Big M R (P x)) : Big M R fun y => Big M R fun x => P x y
+'IU882.Fair.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.fair_from_tests.{u} {M : Model} (d : ¬Fair.Undecided M) (k : ¬Fair.Conflict M) : RandomFubini M
+'IU882.Fair.fair_from_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.boundary.{u} {M : Model} (ad : AD M) : Common M ∨ Fair.Undecided M ∨ Fair.Conflict M
+'IU882.Fair.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.finitePart.{u} {M : Model} (n : N M) : M.sub n.v M.omega
+'IU882.Fair.finitePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.dSegment.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a b : Γ → N M} (h : Num A a) (l : Num A b) :
+  RV A fun i => Fair.segment (a i) (b i)
+'IU882.Fair.dSegment' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.dSpell.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {a : Γ → N M} {s : Γ → M.obj} (h : Num A a) (l : V A s) :
+  Num A fun i => Fair.spelling (a i) (s i)
+'IU882.Fair.dSpell' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.seg_spec.{u} {M : Model} (k w i : N M) : M.mem i.v (Fair.segment k w).v ↔ i < k ∧ look w i ≠ 0
+'IU882.Fair.seg_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.seg_sub.{u} {M : Model} (k w : N M) : M.sub (Fair.segment k w).v k.v
+'IU882.Fair.seg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.segAgree.{u} {M : Model} (k : N M) (x : Real M) : Baire.agree k x (Fair.segment k (IU821FO.Cyl x k))
+'IU882.Fair.segAgree' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.sameWord.{u} {M : Model} {x y : Real M} {k : N M} (h : Baire.agree k x y) : IU821FO.Cyl x k = IU821FO.Cyl y k
+'IU882.Fair.sameWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.toWord.{u} {M : Model} {k w : N M} (h : IU821FO.Level k w) : Fair.spelling k (Fair.segment k w).v = w
+'IU882.Fair.toWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.fromWord.{u} {M : Model} {k : N M} {s : M.obj} (h : M.sub s k.v) : (Fair.segment k (Fair.spelling k s)).v = s
+'IU882.Fair.fromWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.paid_hit.{u} {M : Model} {n k : N M} {s : M.obj} {B O : Real M} (a : Fair.Matches B O n)
+  (b : Fair.paid O k s) : IU821FO.Hit B n k (Fair.spelling k s)
+'IU882.Fair.paid_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.hit_paid.{u} {M : Model} {n k w : N M} {B O : Real M} (a : Fair.Matches B O n) (b : IU821FO.Hit B n k w) :
+  Fair.paid O k (Fair.segment k w).v
+'IU882.Fair.hit_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.slot_ok.{u} {M : Model} {n k : N M} {s : M.obj} {B O : Real M} {t : M.obj} (a : Fair.Matches B O n)
+  (b : Fair.paid O k s) : IU821FO.Slot B n k (Fair.indexPair n k s t)
+'IU882.Fair.slot_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.from_slot.{u} {M : Model} {n k : N M} {B : Real M} {u : N M} (b : IU821FO.Slot B n k u) :
+  IU821FO.Hit B n k (lo u) ∧ IU821FO.Level n (hi u)
+'IU882.Fair.from_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU882.Fair.unpairSlot.{u} {M : Model} {n k : N M} {B : Real M} {u : N M} (b : IU821FO.Slot B n k u) :
+  Fair.indexPair n k (Fair.segment k (lo u)).v (Fair.segment n (hi u)).v = u

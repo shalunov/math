@@ -1,0 +1,5 @@
+# §8.8.2 — Common strict upper bound
+
+[`IU882.printed_common_strict_upper_bound_8_8_2`](IU882-fair/src/IU882CommonStrict.lean#L11) constructs one original ultrafilter strictly above Martin, every category translate, and every finite or internally countable random product, in the same actual internal AD model. The fair-product argument discharges both unresolved alternatives of the earlier carrier/category reduction. The ultrafilter is chosen before the other quantified inputs.
+
+The [delivery map](SOURCE-DELIVERY.tsv) binds the 15 new and 30 original retained reachable sources. [Original strict and independent named replay logs](IU882-fair/receipts/) include the [107 standard axiom checks](IU882-fair/receipts/Axioms.log) and the endpoint type readback. The full immutable [source order, original logs, and prior receipts](ORIGINAL-CROSSWALK.tsv) are preserved; manifests split on line boundaries are recoverable by ordered concatenation. Earlier publicly identical sources are linked, not recopied. Only machine path prefixes in the auxiliary toolchain logs were redacted. No Lean replay was repeated for publication.
