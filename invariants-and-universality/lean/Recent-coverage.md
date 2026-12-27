@@ -626,6 +626,7 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §10.7.7 | [Actual pre-weld occurrence presentation](preserved-codex/1077-caprace-preweld-occurrence/README.md) | Exact RawOnly same-cut generators and occurrence quotient plus isolated root equivalent to PreWeld. No reverse rho, weld topology or whole. |
 | §13.B.3 | [Actual same-level relative Def family](preserved-codex/13b3-relative-def-family/README.md) | Actual existence and uniqueness of the family on original same W.X for D,P, formula and decoded A. No recursion/history, transfer or whole. |
 | §4.10.1 | [Actual temporary Core trial](preserved-codex/4101-temporary-core-guard/README.md) | Genuine moved same-joint-class raw point and nonempty signed row in actual chosen Core test, preserving specified observations and physical path digits. No full old data or cover. |
 | §17.9.5 | [Actual ordinary weight-to-roster construction](preserved-codex/1795-ordinary-weight-roster/README.md) | Constructs internal bounded host roster and joint witnesses from the original internal tuple set, per-host weights and shorter lists. No omitted guest, membership-bit comparison or whole. |
