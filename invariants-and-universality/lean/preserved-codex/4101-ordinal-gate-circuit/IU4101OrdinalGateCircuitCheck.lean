@@ -1,0 +1,5 @@
+import IU4101OrdinalGateCircuit
+#check IU4101OrdinalGateCircuit.truth_set_reads
+#print axioms IU4101OrdinalGateCircuit.truth_set_reads
+#check IU4101OrdinalGateCircuit.compile
+#print axioms IU4101OrdinalGateCircuit.compile

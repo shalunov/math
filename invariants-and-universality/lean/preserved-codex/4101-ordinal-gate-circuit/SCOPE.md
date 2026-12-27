@@ -1,0 +1,1 @@
+Constructs exact matrices and the original founded Borel truth presentation for a rank-labeled NOR graph with definable local equation. Supports actual higher countable ordinal gates. Scope only, next actual rank case edge/test macro still required.

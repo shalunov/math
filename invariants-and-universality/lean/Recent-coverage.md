@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual ordinal NOR circuit constructor](preserved-codex/4101-ordinal-gate-circuit/README.md) | Actual general ordinal NOR construction from its explicit local equations. |
 | §4.10.1 | [Actual limit digit family in the original Borel basis](preserved-codex/4101-limit-digit-borel/README.md) | Actual limit-coordinate digit readback on the original basis. |
 | §4.10.1 | [Actual original-basis limit-slot compiler](preserved-codex/4101-limit-slot-borel/README.md) | Actual address slot circuits and a conditional semantic equality splice. |
 | §4.10.1 | [True ordinal-rank gate foundation](preserved-codex/4101-ordinal-gate-foundation/README.md) | Actual ordinal and phase descent implies original Founded. |
