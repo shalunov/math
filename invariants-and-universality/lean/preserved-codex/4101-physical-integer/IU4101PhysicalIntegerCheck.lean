@@ -1,0 +1,9 @@
+import IU4101PhysicalInteger
+#check IU4101PhysicalInteger.vary_code
+#print axioms IU4101PhysicalInteger.vary_code
+#check IU4101PhysicalInteger.render_triple_vary
+#print axioms IU4101PhysicalInteger.render_triple_vary
+#check IU4101PhysicalInteger.rows_vary
+#print axioms IU4101PhysicalInteger.rows_vary
+#check IU4101PhysicalInteger.restriction_vary
+#print axioms IU4101PhysicalInteger.restriction_vary

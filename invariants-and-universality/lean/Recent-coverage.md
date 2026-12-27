@@ -625,6 +625,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.11.1 | [Actual internal open-board determinacy](preserved-codex/8111-internal-open-determinacy/README.md) | Actual internal winner for OpenHit/IsOpen; relative client under genuine inner openness. No general Borel decision, lower inequality or whole. |
+| §16.4.10 | [Actual maximal residue component partition and adjacent transfer](preserved-codex/16410-doucha-residue-partition/README.md) | Actual residual interval partition, last marked row and single value-preserving adjacent transfer. |
+| §4.10.1 | [Actual mixed rank-labelled lookup demands](preserved-codex/4101-rank-labelled-demands/README.md) | Actual simultaneous finite rank-labelled lookup demands in the original grammar. |
+| §4.10.1 | [Actual isolated visible integer in a physical record](preserved-codex/4101-physical-integer/README.md) | Actual visible-integer variation with all other physical packet fields unchanged. |
 | §4.10.1 | [Actual full Borel physical successor record restriction](preserved-codex/4101-physical-record-restriction/README.md) | Actual full original Borel record restriction b|U, with exact retained fields and no Core placement. |
 | §16.4.10 | [Actual descending-depth sweep with identity at every node](preserved-codex/16410-doucha-descending-depths/README.md) | Actual all-depth sweep on the original signed-tree instance, preserving the paired data; no norm or whole. |
 | §4.10.1 | [Actual canonical successor rendering primitives](preserved-codex/4101-successor-render-primitives/README.md) | Exact canonical alias and genuine three-sort successor rho. |

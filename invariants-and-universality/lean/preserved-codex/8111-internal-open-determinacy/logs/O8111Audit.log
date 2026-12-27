@@ -1,0 +1,305 @@
+IU8111DC.open_board_determined.{u} (M : IU823FO.Model) (U O : M.obj) (o : IU8111DC.OpenHit M U O) :
+  IU823FO.Wins M U True ∨ IU823FO.Wins M U False
+IU8111DC.isOpen_board_determined.{u} (M : IU823FO.Model) (U : M.obj) (o : (IU8111.plays M).IsOpen (IU8111.WinSet M U)) :
+  IU823FO.Wins M U True ∨ IU823FO.Wins M U False
+IU8111DC.open_hit_iff.{u} (M : IU823FO.Model) (U : M.obj) :
+  (IU8111.plays M).IsOpen (IU8111.WinSet M U) ↔ ∃ O, IU8111DC.OpenHit M U O
+IU8111DC.relative_open_family.{u} (M : IU823FO.Model) (dc : IU8111.DC M) (F : M.obj) (b : IU8111.BorelIncidence M F)
+  (t : IU8111.Sections M F) :
+  ∃ p G H,
+    let I := IU8111DC.Packed.relative p;
+    have E := IU8111DC.Packed.inclusion p;
+    IU8111DC.BoardSequence M F p G H ∧
+      ∃ A u K J,
+        IU8111DC.Packed.Origin E p A ∧
+          E.real u = p ∧
+            IU8111DC.Packed.Copies E G K J ∧
+              ∀ (k a : IU823FO.N M) (W : M.obj),
+                IU8111.Board M F k a W →
+                  ∃ n U,
+                    E.num n = IU823FO.cp k a ∧
+                      E.real (IU821FO.entry I K n) = IU821FO.entry M G (IU823FO.cp k a) ∧
+                        IU8111DC.IsPayoff I U ∧
+                          IU8111DC.Reads (IU821FO.entry I K n) (IU8111.WinSet I U) ∧
+                            (∀ (x : (IU8111.plays I).X),
+                                (IU8111.plays I).test (IU823FO.read I (IU823FO.read I J n.v) (IU8111DC.nilW I).v) x ↔
+                                  IU8111.WinSet I U x) ∧
+                              ((IU8111.plays I).IsOpen (IU8111.WinSet I U) →
+                                IU823FO.Wins I U True ∧ IU823FO.Wins M W True ∨
+                                  IU823FO.Wins I U False ∧ IU823FO.Wins M W False)
+IU8111DC.relative_open_boards.{u} (M : IU823FO.Model) (dc : IU8111.DC M) (F : M.obj) (b : IU8111.BorelIncidence M F)
+  (t : IU8111.Sections M F) :
+  ∃ I E p G H,
+    IU8111DC.BoardSequence M F p G H ∧
+      Brief824.Relative.choice I.toSets ∧
+        (∀ (i : IU823FO.N M), ∃ r, E.real r = IU821FO.entry M G i) ∧
+          ∀ (k a : IU823FO.N M) (W : M.obj),
+            IU8111.Board M F k a W →
+              ∃ r U,
+                E.real r = IU821FO.entry M G (IU823FO.cp k a) ∧
+                  IU8111DC.IsPayoff I U ∧
+                    IU8111DC.Reads r (IU8111.WinSet I U) ∧
+                      ∀ (O : I.obj), IU8111DC.OpenHit I U O → IU823FO.Wins M W True ∨ IU823FO.Wins M W False
+IU8111DC.transfer_open.{u} {M I : IU823FO.Model} {W : M.obj} {V : I.obj}
+  (lift : ∀ (side : Prop), IU823FO.Wins I V side → IU823FO.Wins M W side)
+  (o : (IU8111.plays I).IsOpen (IU8111.WinSet I V)) :
+  IU823FO.Wins I V True ∧ IU823FO.Wins M W True ∨ IU823FO.Wins I V False ∧ IU823FO.Wins M W False
+IU8111DC.Reach.positions.{u} {M : IU823FO.Model} (O : M.obj) :
+  ∃ X Y T,
+    M.sub X M.omega ∧
+      M.sub Y X ∧
+        M.sub T M.omega ∧
+          (∀ (x : IU823FO.N M), M.mem x.v X ↔ IU8111DC.Reach.Valid x) ∧
+            (∀ (x : IU823FO.N M), M.mem x.v Y ↔ IU8111DC.Reach.Hit O x) ∧
+              (∀ (x d y : IU823FO.N M),
+                  M.mem (IU823FO.cp (IU823FO.cp x d) y).v T ↔ IU8111DC.Reach.Valid x ∧ IU8111DC.Reach.advance x d = y) ∧
+                ∀ (x d : IU823FO.N M), M.mem x.v X → M.mem (IU8111DC.Reach.advance x d).v X
+IU8111DC.Reach.all_moves.{u} {M : IU823FO.Model} {x : IU823FO.N M} (v : IU8111DC.Reach.Valid x) (d : IU823FO.N M) :
+  IU8111DC.Reach.Valid (IU8111DC.Reach.advance x d)
+IU8111DC.Reach.left_iff.{u} {M : IU823FO.Model} (p q : IU8111.Plays M) (n m : IU823FO.N M) :
+  IU8111DC.Reach.left p n = IU8111DC.Reach.left q m ↔ n = m ∧ (IU8111.plays M).near p q n
+IU8111DC.Reach.right_iff.{u} {M : IU823FO.Model} (p q : IU8111.Plays M) (n m : IU823FO.N M) :
+  IU8111DC.Reach.right p n = IU8111DC.Reach.right q m ↔
+    (n = m ∧ (IU8111.plays M).near p q n) ∧ p.fst.val n = q.fst.val m
+IU8111DC.Reach.play_first.{u} {M : IU823FO.Model} (p : IU8111.Plays M) (n : IU823FO.N M) :
+  IU8111DC.Reach.advance (IU8111DC.Reach.left p n) (p.fst.val n) = IU8111DC.Reach.right p n
+IU8111DC.Reach.play_second.{u} {M : IU823FO.Model} (p : IU8111.Plays M) (n : IU823FO.N M) :
+  IU8111DC.Reach.advance (IU8111DC.Reach.right p n) (p.snd.val n) = IU8111DC.Reach.left p (IU823FO.S n)
+IU8111DC.Reach.recursion.{u} {M : IU823FO.Model} {α : M.obj} (o : M.Ordinal α) (O : M.obj) :
+  ∃ G, IU8111DC.Reach.TableAt O α G ∧ IU8111DC.Reach.Recurs O α G
+IU8111DC.Reach.recurs_unique.{u} {M : IU823FO.Model} {O G α β H : M.obj} (o : M.Ordinal α)
+  (g : IU8111DC.Reach.Recurs O α G) (h : IU8111DC.Reach.Recurs O α H) (e : M.mem β α) (x : IU823FO.N M) :
+  IU8111DC.Reach.Cell G β x ↔ IU8111DC.Reach.Cell H β x
+IU8111DC.Reach.zero_stage.{u} {M : IU823FO.Model} (O : M.obj) (x : IU823FO.N M) :
+  IU8111DC.Reach.Stage O M.empty x ↔ IU8111DC.Reach.Hit O x
+IU8111DC.Reach.successor.{u} {M : IU823FO.Model} {α : M.obj} (o : M.Ordinal α) (O : M.obj) (x : IU823FO.N M) :
+  IU8111DC.Reach.Stage O (M.succ α) x ↔
+    IU8111DC.Reach.Stage O α x ∨ IU8111DC.Reach.Valid x ∧ IU8111DC.Reach.Force (IU8111DC.Reach.Stage O α) x
+IU8111DC.Reach.limit_stage.{u} {M : IU823FO.Model} {α : M.obj} (o : M.Ordinal α) (z : M.mem M.empty α)
+  (s : ∀ (b : M.obj), M.mem b α → M.mem (M.succ b) α) (O : M.obj) (x : IU823FO.N M) :
+  IU8111DC.Reach.Stage O α x ↔ ∃ b, M.mem b α ∧ IU8111DC.Reach.Stage O b x
+IU8111DC.Reach.rank_spec.{u} {M : IU823FO.Model} {O : M.obj} {x : IU823FO.N M} (h : IU8111DC.Reach.Won O x) :
+  IU8111DC.Reach.Earliest O x (IU8111DC.Reach.rank O x)
+IU8111DC.Reach.rank_graph.{u} {M : IU823FO.Model} (O : M.obj) :
+  ∃ G, IU8111DC.ExactSeq M G ∧ ∀ (x : IU823FO.N M), IU823FO.read M G x.v = IU8111DC.Reach.rank O x
+IU8111DC.Reach.bound_exists.{u} {M : IU823FO.Model} (O : M.obj) :
+  ∃ B, M.Ordinal B ∧ ∀ (x : IU823FO.N M), M.mem (IU8111DC.Reach.rank O x) B
+IU8111DC.Reach.stable.{u} {M : IU823FO.Model} {O α : M.obj} (o : M.Ordinal α)
+  (e : ∀ (x : IU823FO.N M), M.mem (IU8111DC.Reach.rank O x) α) (x : IU823FO.N M) :
+  IU8111DC.Reach.Stage O (M.succ α) x ↔ IU8111DC.Reach.Stage O α x
+IU8111DC.Reach.attractor.{u} {M : IU823FO.Model} (O : M.obj) :
+  ∃ B T X G,
+    M.Ordinal B ∧
+      IU8111DC.Reach.TableAt O (M.succ (M.succ B)) T ∧
+        IU8111DC.Reach.Recurs O (M.succ (M.succ B)) T ∧
+          M.sub X M.omega ∧
+            IU8111DC.ExactSeq M G ∧
+              ∀ (x : IU823FO.N M),
+                (M.mem x.v X ↔ IU8111DC.Reach.Won O x) ∧
+                  (IU8111DC.Reach.Cell T B x ↔ M.mem x.v X) ∧
+                    (IU8111DC.Reach.Cell T (M.succ B) x ↔ IU8111DC.Reach.Cell T B x) ∧
+                      IU823FO.read M G x.v = IU8111DC.Reach.rank O x ∧
+                        M.mem (IU823FO.read M G x.v) B ∧
+                          (M.mem x.v X → IU8111DC.Reach.Earliest O x (IU823FO.read M G x.v))
+IU8111DC.Reach.force_lower.{u} {M : IU823FO.Model} {O : M.obj} {x : IU823FO.N M} (h : IU8111DC.Reach.Won O x)
+  (m : ¬IU8111DC.Reach.Hit O x) : IU8111DC.Reach.Force (IU8111DC.Reach.Lower O x) x
+IU8111DC.Reach.opener_least.{u} {M : IU823FO.Model} {O G X : M.obj} (a : IU8111DC.Reach.Data O X G) (z : IU823FO.N M)
+  (w : IU8111DC.Reach.Won O (IU823FO.cp 0 z)) (t : ¬IU8111DC.Reach.Hit O (IU823FO.cp 0 z)) :
+  IU823FO.Machine.Smallest (IU8111DC.Reach.Drop O X G z) (IU8111DC.Reach.opener O X G z)
+IU8111DC.Reach.opener_default.{u} {M : IU823FO.Model} (O X G : M.obj) (z : IU823FO.N M)
+  (h : ¬(IU8111DC.Reach.Valid (IU823FO.cp 0 z) ∧ M.mem (IU823FO.cp 0 z).v X ∧ ¬IU8111DC.Reach.Hit O (IU823FO.cp 0 z))) :
+  IU8111DC.Reach.opener O X G z = 0
+IU8111DC.Reach.blocker_least.{u} {M : IU823FO.Model} {O G X : M.obj} (a : IU8111DC.Reach.Data O X G) (z : IU823FO.N M)
+  (v : IU8111DC.Reach.Valid (IU823FO.cp 1 z)) (h : ¬IU8111DC.Reach.Won O (IU823FO.cp 1 z)) :
+  IU823FO.Machine.Smallest (IU8111DC.Reach.Stay X z) (IU8111DC.Reach.blocker X z)
+IU8111DC.Reach.blocker_default.{u} {M : IU823FO.Model} (X : M.obj) (z : IU823FO.N M)
+  (h : ¬(IU8111DC.Reach.Valid (IU823FO.cp 1 z) ∧ ¬M.mem (IU823FO.cp 1 z).v X)) : IU8111DC.Reach.blocker X z = 0
+IU8111DC.Reach.opener_in.{u} {M : IU823FO.Model} (O X G : M.obj) : IU823FO.Inside (IU8111DC.Reach.opener O X G)
+IU8111DC.Reach.blocker_in.{u} {M : IU823FO.Model} (X : M.obj) : IU823FO.Inside (IU8111DC.Reach.blocker X)
+IU8111DC.Reach.no_descent.{u} {M : IU823FO.Model} {f : IU823FO.N M → M.obj}
+  (v : IU823FO.V (IU823FO.base M) fun z => f (IU823FO.asN M z)) : ¬∀ (n : IU823FO.N M), M.mem (f (IU823FO.S n)) (f n)
+IU8111DC.Reach.eventually_hit.{u} {M : IU823FO.Model} {O G X : M.obj} {p : IU8111.Plays M}
+  (a : IU8111DC.Reach.Data O X G) (b : IU8111DC.Reach.Won O (IU8111DC.Reach.root M))
+  (f : IU8111DC.follows True (IU8111DC.Reach.opener O X G) p) : ∃ n, IU8111DC.Reach.Hit O (IU8111DC.Reach.left p n)
+IU8111DC.Reach.never_hit.{u} {M : IU823FO.Model} {O G X : M.obj} {p : IU8111.Plays M} (a : IU8111DC.Reach.Data O X G)
+  (b : ¬IU8111DC.Reach.Won O (IU8111DC.Reach.root M)) (f : IU8111DC.follows False (IU8111DC.Reach.blocker X) p)
+  (n : IU823FO.N M) : ¬IU8111DC.Reach.Hit O (IU8111DC.Reach.left p n)
+IU8111DC.Reach.open_wins.{u} {M : IU823FO.Model} {O U G X : M.obj} (o : IU8111DC.OpenHit M U O)
+  (a : IU8111DC.Reach.Data O X G) (b : IU8111DC.Reach.Won O (IU8111DC.Reach.root M)) : IU823FO.Wins M U True
+IU8111DC.Reach.avoid_wins.{u} {M : IU823FO.Model} {O U G X : M.obj} (o : IU8111DC.OpenHit M U O)
+  (a : IU8111DC.Reach.Data O X G) (b : ¬IU8111DC.Reach.Won O (IU8111DC.Reach.root M)) : IU823FO.Wins M U False
+def IU8111DC.OpenHit.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M U O =>
+  M.sub O M.omega ∧
+    ∀ (p : IU8111.Plays M),
+      IU8111.WinSet M U p ↔ ∃ n, M.mem ((IU8111DC.playBasis M).front ((IU8111.plays M).addr p) n).v O
+def IU8111DC.Reach.key.{u} : {M : IU823FO.Model} → IU8111.Plays M → IU823FO.N M → IU823FO.N M :=
+fun {M} p n => IU823FO.cp n (IU823FO.history p.fst.val p.snd.val n)
+def IU8111DC.Reach.left.{u} : {M : IU823FO.Model} → IU8111.Plays M → IU823FO.N M → IU823FO.N M :=
+fun {M} p n => IU823FO.cp 0 (IU8111DC.Reach.key p n)
+def IU8111DC.Reach.right.{u} : {M : IU823FO.Model} → IU8111.Plays M → IU823FO.N M → IU823FO.N M :=
+fun {M} p n => IU823FO.cp 1 (IU823FO.cp (IU8111DC.Reach.key p n) (p.fst.val n))
+def IU8111DC.Reach.advance.{u} : {M : IU823FO.Model} → IU823FO.N M → IU823FO.N M → IU823FO.N M :=
+fun {M} x d =>
+  if IU823FO.lo x = 0 then IU823FO.cp 1 (IU823FO.cp (IU823FO.hi x) d)
+  else
+    IU823FO.cp 0
+      (IU823FO.cp (IU823FO.S (IU823FO.lo (IU823FO.lo (IU823FO.hi x))))
+        (IU823FO.cp (IU823FO.hi (IU823FO.lo (IU823FO.hi x))) (IU823FO.cp (IU823FO.hi (IU823FO.hi x)) d)))
+def IU8111DC.Reach.Valid.{u} : {M : IU823FO.Model} → IU823FO.N M → Prop :=
+fun {M} x => ∃ p n, x = IU8111DC.Reach.left p n ∨ x = IU8111DC.Reach.right p n
+def IU8111DC.Reach.Hit.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → Prop :=
+fun {M} O x => ∃ p n, x = IU8111DC.Reach.left p n ∧ M.mem (IU8111DC.Reach.front p n).v O
+def IU8111DC.Reach.Force.{u} : {M : IU823FO.Model} → (IU823FO.N M → Prop) → IU823FO.N M → Prop :=
+fun {M} P x =>
+  (IU823FO.lo x = 0 ∧ ∃ d, P (IU8111DC.Reach.advance x d)) ∨
+    IU823FO.lo x ≠ 0 ∧ ∀ (d : IU823FO.N M), P (IU8111DC.Reach.advance x d)
+def IU8111DC.Reach.Post.{u} : {M : IU823FO.Model} → M.obj → M.obj → Prop :=
+fun {M} O G =>
+  ∀ (a : M.obj) (x : IU823FO.N M),
+    IU8111DC.Reach.Cell G a x →
+      IU8111DC.Reach.Valid x ∧
+        (IU8111DC.Reach.Hit O x ∨ ∃ b, M.mem b a ∧ IU8111DC.Reach.Force (IU8111DC.Reach.Cell G b) x)
+def IU8111DC.Reach.Stage.{u} : {M : IU823FO.Model} → M.obj → M.obj → IU823FO.N M → Prop :=
+fun {M} O a x => ∃ G, IU8111DC.Reach.Post O G ∧ IU8111DC.Reach.Cell G a x
+def IU8111DC.Reach.Recurs.{u} : {M : IU823FO.Model} → M.obj → M.obj → M.obj → Prop :=
+fun {M} O α G =>
+  ∀ (a : M.obj),
+    M.mem a α →
+      ∀ (x : IU823FO.N M),
+        IU8111DC.Reach.Cell G a x ↔
+          IU8111DC.Reach.Valid x ∧
+            (IU8111DC.Reach.Hit O x ∨ ∃ b, M.mem b a ∧ IU8111DC.Reach.Force (IU8111DC.Reach.Cell G b) x)
+def IU8111DC.Reach.Earliest.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → M.obj → Prop :=
+fun {M} O x a => M.Ordinal a ∧ IU8111DC.Reach.Stage O a x ∧ ∀ (b : M.obj), M.mem b a → ¬IU8111DC.Reach.Stage O b x
+def IU8111DC.Reach.rank.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → M.obj :=
+fun {M} O x => IU823FO.pick M.empty (IU8111DC.Reach.Earliest O x)
+def IU8111DC.Reach.Drop.{u} : {M : IU823FO.Model} → M.obj → M.obj → M.obj → IU823FO.N M → IU823FO.N M → Prop :=
+fun {M} O X G z d =>
+  have x := IU823FO.cp 0 z;
+  have y := IU8111DC.Reach.advance x d;
+  IU8111DC.Reach.Valid x ∧
+    M.mem x.v X ∧ ¬IU8111DC.Reach.Hit O x ∧ M.mem y.v X ∧ M.mem (IU823FO.read M G y.v) (IU823FO.read M G x.v)
+def IU8111DC.Reach.Stay.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → IU823FO.N M → Prop :=
+fun {M} X z d =>
+  have x := IU823FO.cp 1 z;
+  IU8111DC.Reach.Valid x ∧ ¬M.mem x.v X ∧ ¬M.mem (IU8111DC.Reach.advance x d).v X
+def IU8111DC.Reach.opener.{u} : {M : IU823FO.Model} → M.obj → M.obj → M.obj → IU823FO.N M → IU823FO.N M :=
+fun {M} O X G z => IU821FO.minim (IU8111DC.Reach.Drop O X G z)
+def IU8111DC.Reach.blocker.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → IU823FO.N M :=
+fun {M} X z => IU821FO.minim (IU8111DC.Reach.Stay X z)
+'IU8111DC.OpenHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.length_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.addr_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.cellFront' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.goodWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.goodWordD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.open_hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.key_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.left_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.right_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.advanceD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.play_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.play_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.leftD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.rightD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.validD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.reset_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.all_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.hitD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.hit_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.no_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.hit_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.force_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Cell' does not depend on any axioms
+'IU8111DC.Reach.Post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.cellD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.forcedD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.postD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.stageD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.unfold_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.TableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.table_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.TableAt.readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.stage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.below' does not depend on any axioms
+'IU8111DC.Reach.succ_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.succ_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.zero_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.stage_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.zero_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.limit_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.recurs_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.subD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.transitiveD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.ordinalD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Won' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Earliest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.wonD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.earliestD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.rankD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.rank_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.outside_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.rank_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.rank_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.rank_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.bound_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.force_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.attractor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Data.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Data.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Data.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.data_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.Stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.dropD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.stayD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.opener' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.opener_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.blocker_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.default_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.opener_default' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.blocker_default' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.opener_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.stay_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.blocker_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.fixed_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.no_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.first_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.second_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.eventually_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.never_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.open_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.Reach.avoid_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.open_board_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.isOpen_board_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.transfer_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.relative_open_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.relative_open_boards' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+§4.10.1 scoped: varying the single visible integer of the complete physical b|U leaves all other rendered data literally invariant, including the canonical whole parent lift, main rendered word and ordered retained triple table. This is the exact variable field, not a general dense extension.

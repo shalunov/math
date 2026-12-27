@@ -1,0 +1,1 @@
+§4.10.1 scoped: true internally finite lower-vs-new-rank variable T indices on the same guarded numerical address grammar. A single actual shared lookup realizes the separated mixed demands. Separation is an explicit finite visible-data hypothesis; this is not physical-word separation, extension into arbitrary Core, or whole §4.10.1.

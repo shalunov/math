@@ -1,0 +1,4 @@
+import DouchaResidueTransfer16410
+#print axioms IU16410.DouchaMixed.residue_neighbors_no_seam
+#print axioms IU16410.DouchaMixed.transfer_inside_residue
+#print axioms IU16410.DouchaMixed.zero_residue_adjacent

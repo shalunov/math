@@ -1,0 +1,10 @@
+import DouchaResiduePartition16410
+#print axioms IU16410.DouchaMixed.residue_neighbors_no_seam
+#print axioms IU16410.DouchaMixed.transfer_inside_residue
+#print axioms IU16410.DouchaMixed.zero_residue_adjacent
+#print axioms IU16410.DouchaMixed.residue_component_of_row
+#print axioms IU16410.DouchaMixed.residue_component_last_exterior
+#print axioms IU16410.DouchaMixed.residue_component_neighbors
+#print axioms IU16410.DouchaMixed.unique_residue_of_row
+#print axioms IU16410.DouchaMixed.residue_components_eq
+#print axioms IU16410.DouchaMixed.residue_rosters_unique

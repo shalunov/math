@@ -1,0 +1,11 @@
+import IU4101RankLabelledDemands
+#check IU4101RankLabelledDemands.tab_congr_inside
+#print axioms IU4101RankLabelledDemands.tab_congr_inside
+#check IU4101RankLabelledDemands.eval_below
+#print axioms IU4101RankLabelledDemands.eval_below
+#check IU4101RankLabelledDemands.eval_above
+#print axioms IU4101RankLabelledDemands.eval_above
+#check IU4101RankLabelledDemands.actual_demands_distinct
+#print axioms IU4101RankLabelledDemands.actual_demands_distinct
+#check IU4101RankLabelledDemands.common_rank_labelled_lookup
+#print axioms IU4101RankLabelledDemands.common_rank_labelled_lookup
