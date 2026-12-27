@@ -1,0 +1,238 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/endpoint.stdin
+LEAN_PATH original-workspace/residual/obj:original-workspace/atomroster/obj:original-workspace/atomtier/obj:original-workspace/intervalprice/obj:original-workspace/coverlower/obj:original-workspace/openprice/obj:original-workspace/rational/obj:original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/endpoint.stdin ea8444d28657bd97e97801578551a1a659c69a1368a5e8325f404a3718a74853
+input obj/IU11122NormalizedRestriction.olean a8d30d28cf1a8979f4cda9c51b8389b24132bb3ec5145320d2478c8e469cabc3
+def IU11122.SignedCut : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V x =>
+  (∃ s, V.mem s x) ∧
+    (∃ t, IU11122.SignedQ V t ∧ ¬V.mem t x) ∧
+      (∀ (s : V.obj), V.mem s x → IU11122.SignedQ V s ∧ ∃ t, V.mem t x ∧ IU11122.SignedLT V s t) ∧
+        ∀ (s t : V.obj), IU11122.SignedQ V s → V.mem t x → IU11122.SignedLT V s t → V.mem s x
+def IU11122.Rays : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V X b => IU11121.Generated V.toSets X b (IU11122.SignedRay V X)
+def IU11121.Probability.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M x b μ =>
+  IU11121.Sigma M x b ∧
+    (∃ r, M.Map μ b r) ∧
+      (∀ (a : M.obj), M.mem a b → IU11121.Cut M (M.app μ a)) ∧
+        M.app μ M.empty = M.empty ∧
+          IU11121.UnitOne M (M.app μ x) ∧
+            (∀ (a c t : M.obj),
+                M.mem a b →
+                  M.mem c b →
+                    IU11121.Disjoint M a c →
+                      IU11121.UnionOf M a c t → IU11121.Add M (M.app μ a) (M.app μ c) (M.app μ t)) ∧
+              ∀ (f a : M.obj),
+                M.Map f M.omega b →
+                  IU11121.Inc M f →
+                    IU11121.UnionSeq M f a →
+                      ∀ (q : M.obj), M.mem q (M.app μ a) ↔ ∃ n, M.mem n M.omega ∧ M.mem q (M.app μ (M.app f n))
+def IU11121.Atomless.{u} : (M : IU16410.Sets) → M.obj → M.obj → Prop :=
+fun M i μ => ∀ (x : M.obj), M.mem x i → M.app μ (M.singleton x) = M.empty
+def IU11121.Cut.{u} : (M : IU16410.Sets) → M.obj → Prop :=
+fun M x =>
+  (∃ b, IU11121.PosRat M b ∧ ¬M.mem b x) ∧
+    (∀ (q : M.obj), M.mem q x → IU11121.PosRat M q ∧ ∃ r, M.mem r x ∧ IU11121.RatLT M q r) ∧
+      ∀ (q r : M.obj), IU11121.PosRat M q → M.mem r x → IU11121.RatLT M q r → M.mem q x
+def IU11121.Add.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M x y z =>
+  x = M.empty ∧ y = z ∨
+    y = M.empty ∧ x = z ∨
+      x ≠ M.empty ∧
+        y ≠ M.empty ∧
+          z ≠ M.empty ∧
+            ∀ (r : M.obj),
+              M.mem r z ↔
+                IU11121.PosRat M r ∧
+                  ∃ p q t,
+                    (M.mem p x ∨ p = M.ordered M.empty M.one) ∧
+                      (M.mem q y ∨ q = M.ordered M.empty M.one) ∧ IU11121.RatSum M p q t ∧ IU11121.RatLT M r t
+def IU11121.UnitOne.{u} : (M : IU16410.Sets) → M.obj → Prop :=
+fun M o => ∀ (q : M.obj), M.mem q o ↔ IU11121.PosRat M q ∧ IU11121.RatLT M q (M.ordered M.one M.one)
+def IU11121.Forcing.Intersection : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M p a c => ∀ (z : M.obj), M.mem z c ↔ M.mem z p ∧ M.mem z a
+structure IU11122.ResidualLaw (V : IU16410.ZFCModel) (S c η B R g : V.obj) : Prop
+number of parameters: 7
+fields:
+  IU11122.ResidualLaw.atoms : ∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ V.app η (V.singleton z) ≠ V.empty
+  IU11122.ResidualLaw.small : V.AtMost B V.omega
+  IU11122.ResidualLaw.measurable : V.mem B c
+  IU11122.ResidualLaw.diff : IU11121.Diff V.toSets S B R
+  IU11122.ResidualLaw.rest : V.mem R c
+  IU11122.ResidualLaw.graph : ∃ T, (∀ (u : V.obj), V.mem u T ↔ IU11121.Cut V.toSets u) ∧ V.Map g c T
+  IU11122.ResidualLaw.value : ∀ (a : V.obj),
+      V.mem a c → ∃ t, V.mem t c ∧ IU11121.Forcing.Intersection V.toSets a R t ∧ V.app g a = V.app η t
+  IU11122.ResidualLaw.cut : ∀ (a : V.obj), V.mem a c → IU11121.Cut V.toSets (V.app g a)
+  IU11122.ResidualLaw.empty : V.app g V.empty = V.empty
+  IU11122.ResidualLaw.total : V.app g S = V.app η R
+  IU11122.ResidualLaw.bound : ∀ (a : V.obj), V.mem a c → V.sub (V.app g a) (V.app η R)
+  IU11122.ResidualLaw.add : ∀ (a b t : V.obj),
+      V.mem a c →
+        V.mem b c →
+          IU11121.Disjoint V.toSets a b →
+            IU11121.UnionOf V.toSets a b t → IU11121.Add V.toSets (V.app g a) (V.app g b) (V.app g t)
+  IU11122.ResidualLaw.cont : ∀ (f a : V.obj),
+      V.Map f V.omega c →
+        IU11121.Inc V.toSets f →
+          IU11121.UnionSeq V.toSets f a →
+            ∀ (q : V.obj), V.mem q (V.app g a) ↔ ∃ n, V.mem n V.omega ∧ V.mem q (V.app g (V.app f n))
+  IU11122.ResidualLaw.single : IU11121.Atomless V.toSets S g
+  IU11122.ResidualLaw.zero : V.app η R = V.empty → ∀ (a : V.obj), V.mem a c → V.app g a = V.empty
+constructor:
+  IU11122.ResidualLaw.mk {V : IU16410.ZFCModel} {S c η B R g : V.obj}
+    (atoms : ∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ V.app η (V.singleton z) ≠ V.empty) (small : V.AtMost B V.omega)
+    (measurable : V.mem B c) (diff : IU11121.Diff V.toSets S B R) (rest : V.mem R c)
+    (graph : ∃ T, (∀ (u : V.obj), V.mem u T ↔ IU11121.Cut V.toSets u) ∧ V.Map g c T)
+    (value :
+      ∀ (a : V.obj), V.mem a c → ∃ t, V.mem t c ∧ IU11121.Forcing.Intersection V.toSets a R t ∧ V.app g a = V.app η t)
+    (cut : ∀ (a : V.obj), V.mem a c → IU11121.Cut V.toSets (V.app g a)) (empty : V.app g V.empty = V.empty)
+    (total : V.app g S = V.app η R) (bound : ∀ (a : V.obj), V.mem a c → V.sub (V.app g a) (V.app η R))
+    (add :
+      ∀ (a b t : V.obj),
+        V.mem a c →
+          V.mem b c →
+            IU11121.Disjoint V.toSets a b →
+              IU11121.UnionOf V.toSets a b t → IU11121.Add V.toSets (V.app g a) (V.app g b) (V.app g t))
+    (cont :
+      ∀ (f a : V.obj),
+        V.Map f V.omega c →
+          IU11121.Inc V.toSets f →
+            IU11121.UnionSeq V.toSets f a →
+              ∀ (q : V.obj), V.mem q (V.app g a) ↔ ∃ n, V.mem n V.omega ∧ V.mem q (V.app g (V.app f n)))
+    (single : IU11121.Atomless V.toSets S g)
+    (zero : V.app η R = V.empty → ∀ (a : V.obj), V.mem a c → V.app g a = V.empty) : IU11122.ResidualLaw V S c η B R g
+def IU11122.RatioProduct : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V r s t =>
+  ∃ a b d e i j,
+    IU11121.Ratio V.toSets r a b ∧
+      IU11121.Ratio V.toSets s d e ∧ IU11121.NatMul V.toSets a d i ∧ IU11121.NatMul V.toSets b e j ∧ t = V.ordered i j
+def IU11122.DivideTest : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V m x r =>
+  IU11121.PosRat V.toSets r ∧ ∃ s t, IU11121.PosRat V.toSets s ∧ ¬V.mem s m ∧ IU11122.RatioProduct V r s t ∧ V.mem t x
+def IU11122.CutDivision : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V m x u => ∀ (r : V.obj), V.mem r u ↔ IU11122.DivideTest V m x r
+@IU11122.countable_point_atoms : ∀ {V : IU16410.ZFCModel} {S c η : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11121.Probability V.toSets S c η →
+        ∃ F B,
+          V.Map F V.omega (V.power S) ∧
+            V.app F V.empty = V.empty ∧
+              (∀ (m : IU11121.ProductSpace.N V),
+                  0 < m →
+                    ∀ (z : V.obj),
+                      V.mem z (V.app F m.val) ↔
+                        V.mem z S ∧ V.mem (IU11121.ProductSpace.frac 1 m) (V.app η (V.singleton z))) ∧
+                (∀ (n : V.obj), V.mem n V.omega → V.AtMost (V.app F n) n) ∧
+                  (∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ V.app η (V.singleton z) ≠ V.empty) ∧
+                    (∀ (z : V.obj), V.mem z B ↔ ∃ n, V.mem n V.omega ∧ V.mem z (V.app F n)) ∧ V.AtMost B V.omega
+@IU11122.signed_singleton : ∀ {V : IU16410.ZFCModel} {c z S : V.obj},
+  (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) → IU11122.Rays V S c → V.mem z S → V.mem (V.singleton z) c
+@IU16410.ZFCModel.onto_of_small : ∀ {M : IU16410.ZFCModel} {X k : M.obj},
+  M.AtMost X k → (∃ x, M.mem x X) → ∃ g, M.Map g k X ∧ M.Onto g k X
+@IU11122.countable_signed_event : ∀ {V : IU16410.ZFCModel} {S c B : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) → IU11122.Rays V S c → V.sub B S → V.AtMost B V.omega → V.mem B c
+@IU11122.point_atom_events : ∀ {V : IU16410.ZFCModel} {S c η : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11121.Probability V.toSets S c η →
+        ∃ B R,
+          (∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ V.app η (V.singleton z) ≠ V.empty) ∧
+            V.AtMost B V.omega ∧ V.mem B c ∧ IU11121.Diff V.toSets S B R ∧ V.mem R c
+@IU11122.intersection_chain : ∀ {V : IU16410.ZFCModel} {c R f h a : V.obj},
+  V.Map h c c →
+    (∀ (a : V.obj), V.mem a c → IU11121.Forcing.Intersection V.toSets a R (V.app h a)) →
+      V.Map f V.omega c →
+        IU11121.Inc V.toSets f →
+          IU11121.UnionSeq V.toSets f a →
+            V.mem a c →
+              ∃ g,
+                V.Map g V.omega c ∧
+                  IU11121.Inc V.toSets g ∧
+                    IU11121.UnionSeq V.toSets g (V.app h a) ∧
+                      ∀ (n : V.obj), V.mem n V.omega → V.app g n = V.app h (V.app f n)
+@IU11122.residual_measure : ∀ {V : IU16410.ZFCModel} {S c η : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c → IU11121.Probability V.toSets S c η → ∃ B R g, IU11122.ResidualLaw V S c η B R g
+@IU11122.division_frac : ∀ {V : IU16410.ZFCModel} {u x m : V.obj} {A D : IU11121.ProductSpace.N V},
+  IU11122.CutDivision V m x u →
+    0 < A →
+      0 < D →
+        (V.mem (IU11121.ProductSpace.frac A D) u ↔
+          ∃ i j,
+            0 < i ∧
+              0 < j ∧ ¬V.mem (IU11121.ProductSpace.frac i j) m ∧ V.mem (IU11121.ProductSpace.frac (A * i) (D * j)) x)
+@IU11122.division_strict : ∀ {V : IU16410.ZFCModel} {u x m : V.obj},
+  IU11121.Cut V.toSets x →
+    IU11122.CutDivision V m x u →
+      ∀ (r : V.obj),
+        V.mem r u ↔
+          IU11121.PosRat V.toSets r ∧
+            ∃ s t a,
+              IU11121.PosRat V.toSets s ∧
+                ¬V.mem s m ∧ IU11122.RatioProduct V r s t ∧ V.mem a x ∧ IU11121.RatLT V.toSets t a
+@IU11122.division_empty_iff : ∀ {V : IU16410.ZFCModel} {u x m : V.obj},
+  IU11121.Cut V.toSets m → IU11121.Cut V.toSets x → IU11122.CutDivision V m x u → (u = V.empty ↔ x = V.empty)
+@IU11122.division_cut : ∀ {V : IU16410.ZFCModel} {u x m : V.obj},
+  IU11121.Cut V.toSets x → V.sub x m → IU11122.CutDivision V m x u → IU11121.Cut V.toSets u
+@IU11122.division_bracket : ∀ {V : IU16410.ZFCModel} {m : V.obj},
+  IU11121.Cut V.toSets m →
+    m ≠ V.empty →
+      ∀ (A : IU11121.ProductSpace.N V),
+        ∃ i j, 0 < j ∧ A < i ∧ V.mem (IU11121.ProductSpace.frac i j) m ∧ ¬V.mem (IU11121.ProductSpace.frac (i + 1) j) m
+@IU11122.division_unit : ∀ {V : IU16410.ZFCModel} {u m : V.obj},
+  IU11121.Cut V.toSets m → m ≠ V.empty → IU11122.CutDivision V m m u → IU11121.UnitOne V.toSets u
+@IU11122.division_add : ∀ {V : IU16410.ZFCModel} {u v w x y z m : V.obj},
+  IU11121.Cut V.toSets m →
+    IU11121.Cut V.toSets x →
+      IU11121.Cut V.toSets y →
+        IU11121.Cut V.toSets z →
+          IU11121.Cut V.toSets u →
+            IU11121.Cut V.toSets v →
+              IU11122.CutDivision V m x u →
+                IU11122.CutDivision V m y v →
+                  IU11122.CutDivision V m z w → IU11121.Add V.toSets x y z → IU11121.Add V.toSets u v w
+@IU11122.division_continuous : ∀ {V : IU16410.ZFCModel} {g f h u x m : V.obj},
+  IU11122.CutDivision V m x u →
+    (∀ (n : V.obj), V.mem n V.omega → IU11122.CutDivision V m (V.app g (V.app f n)) (V.app h (V.app f n))) →
+      (∀ (t : V.obj), V.mem t x ↔ ∃ n, V.mem n V.omega ∧ V.mem t (V.app g (V.app f n))) →
+        ∀ (r : V.obj), V.mem r u ↔ ∃ n, V.mem n V.omega ∧ V.mem r (V.app h (V.app f n))
+@IU11122.restriction_quotient_graph : ∀ {V : IU16410.ZFCModel} {S c η B R g : V.obj},
+  IU11122.ResidualLaw V S c η B R g →
+    ∃ T h,
+      (∀ (u : V.obj), V.mem u T ↔ IU11121.Cut V.toSets u) ∧
+        V.Map h c T ∧ ∀ (a : V.obj), V.mem a c → IU11122.CutDivision V (V.app η R) (V.app g a) (V.app h a)
+@IU11122.positive_restriction : ∀ {V : IU16410.ZFCModel} {S c η B R g : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11121.Probability V.toSets S c η →
+        IU11122.ResidualLaw V S c η B R g →
+          V.app η R ≠ V.empty →
+            ∃ h,
+              IU11121.Probability V.toSets S c h ∧
+                IU11121.Atomless V.toSets S h ∧
+                  ∀ (a : V.obj),
+                    V.mem a c →
+                      IU11122.CutDivision V (V.app η R) (V.app g a) (V.app h a) ∧
+                        (V.app h a = V.empty ↔ V.app g a = V.empty)
+@IU11122.atomless_restriction : ∀ {V : IU16410.ZFCModel} {S c η : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11121.Probability V.toSets S c η →
+        ∃ B R g,
+          IU11122.ResidualLaw V S c η B R g ∧
+            ((V.app η R = V.empty ∧ ∀ (a : V.obj), V.mem a c → V.app g a = V.empty) ∨
+              V.app η R ≠ V.empty ∧
+                ∃ h,
+                  IU11121.Probability V.toSets S c h ∧
+                    IU11121.Atomless V.toSets S h ∧
+                      ∀ (a : V.obj),
+                        V.mem a c →
+                          IU11122.CutDivision V (V.app η R) (V.app g a) (V.app h a) ∧
+                            (V.app h a = V.empty ↔ V.app g a = V.empty))
+'IU11122.residual_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.division_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.division_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.positive_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.atomless_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

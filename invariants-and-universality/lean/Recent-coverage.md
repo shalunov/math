@@ -625,6 +625,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Actual same-model normalized atomless restriction](preserved-codex/11122-normalized-atomless-restriction/README.md) | Measurable atom complement, zero branch and genuine positive normalization with exact restriction-null equivalence; no preservation or whole. |
+| §13.B.3 | [Actual ordinal multiplication in the original relative carrier](preserved-codex/13b3-relative-ordinal-multiplication/README.md) | Actual same-W.X multiplication history, formula and unique value; no track, transfer or whole. |
+| §4.10.1 | [Actual exhaustive native successor-alphabet cases](preserved-codex/4101-successor-alphabet/README.md) | Original successor alphabet cases, aliases and exact rho separation. |
+| §4.10.1 | [Exact uniform Borel operations for finite rendering](preserved-codex/4101-finite-render-borel/README.md) | Uniform original-basis Borel finite rendering operators with native trace. |
 | §10.7.7 | [Actual oriented surviving occurrence chains](preserved-codex/1077-caprace-oriented-surviving-chains/README.md) | Exact finite occurrence-route intersections and degree-two complement; no topology or whole. |
 | §16.4.10 | [Actual first-order sweep state and bounded internal serial history](preserved-codex/16410-doucha-sweep-states/README.md) | Actual single-step state and bounded internal serial history, before any complete scheduler run. |
 | §4.10.1 | [Actual finite word separating chosen upper classes](preserved-codex/4101-upper-separation-word/README.md) | Actual finite lower-word separation of chosen genuine upper classes. |

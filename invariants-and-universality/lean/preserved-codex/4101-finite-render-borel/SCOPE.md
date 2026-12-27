@@ -1,0 +1,1 @@
+§4.10.1 executable record rendering foundation: closed nominal original-basis Borel graphs under native pairing, composition, conditional, and arbitrary internally finite numeral scans using a genuinely model-coded checked trace. No assumed extra Borel family or dense placement.

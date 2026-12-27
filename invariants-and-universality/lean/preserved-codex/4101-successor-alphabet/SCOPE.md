@@ -1,0 +1,1 @@
+§4.10.1 rendered restriction scope: exhaustive honest three-kind alias table at every original true successor, true earlier marker ownership, complete rho for dummy, actual and singleton marker, exact same-source alphabet equality reflection and native least alias. No whole record rendering, Core placement, or pair scope.

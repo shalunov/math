@@ -1,0 +1,11 @@
+import IU4101SuccessorAlphabet
+#check IU4101SuccessorAlphabet.successor_letters_exact
+#print axioms IU4101SuccessorAlphabet.successor_letters_exact
+#check IU4101SuccessorAlphabet.read_name_exact
+#print axioms IU4101SuccessorAlphabet.read_name_exact
+#check IU4101SuccessorAlphabet.read_name_least
+#print axioms IU4101SuccessorAlphabet.read_name_least
+#check IU4101SuccessorAlphabet.rho_code
+#print axioms IU4101SuccessorAlphabet.rho_code
+#check IU4101SuccessorAlphabet.rho_reflects
+#print axioms IU4101SuccessorAlphabet.rho_reflects
