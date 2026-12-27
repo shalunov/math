@@ -625,6 +625,12 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| Appendix A.2.1 | [Finer distinct-seed separation and actual seed apartness](preserved-codex/a21-fine-anchor/README.md) | Arbitrary push/flip unequal-seed test and restricted OldApart_seed; no projected or whole result. |
+| §4.10.1 | [Operations on founded internal Borel circuits](preserved-codex/4101-numeric-borel/README.md) | Actual internal operations on original circuits; not a range map. |
+| §4.10.1 | [Exact legal-stage decomposition](preserved-codex/4101-two-sort-stage-normal/README.md) | Exact stage decomposition only, not canonical Borel output. |
+| §4.10.1 | [Actual Borel legality and transition checks](preserved-codex/4101-two-sort-stage-borel/README.md) | Actual stage checks; not the final canonical Borel range. |
+| §4.10.1 | [Founded Borel evaluation of exact finite traces](preserved-codex/4101-numeric-borel-trace/README.md) | Exact finite traces; no full range or numbered theorem. |
+| §16.4.10 | [Actual maximal boundary cancellation normal form](preserved-codex/16410-native-max-boundary/README.md) | Exact first push, surviving words and literal group product; no metric or host. |
 | §4.10.1 | [Finite actual edge-address arithmetic](preserved-codex/4101-edge-arithmetic/README.md) | Same model and original table arithmetic; not a full evaluator. |
 | §4.10.1 | [Founded Borel circuit for exact table edge bits](preserved-codex/4101-edge-bit-circuit/README.md) | Actual edge-bit circuit on the untouched raw carrier; not RangeInto. |
 | §4.10.1 | [Exact first-order rendered row observations](preserved-codex/4101-rendered-observation/README.md) | Actual original signed-row observation; not the legal least-run selector. |

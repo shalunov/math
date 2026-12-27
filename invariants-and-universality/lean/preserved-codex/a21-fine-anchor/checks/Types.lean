@@ -1,0 +1,22 @@
+import FAAnchor
+
+open ToralAbC.Symbolic
+open ToralAbC.Symbolic.DepthOne
+#check @apart_of_seed_ne
+#check @oldApart_seed
+#check @Replacement.Apart
+#check @Replacement.OldApart
+#check @Fine.match_quarter
+#check @Fine.physical_bound
+#check @Fine.body_bound
+#check @Fine.cell_weight
+#check @Fine.encoded_rate
+#check @Fine.read_cells
+#check @Fine.surviving
+#check @Fine.actual_L
+#check @Fine.length_formula
+#check @Fine.long_enough
+#check @Expansion.translate_cells
+#check @Expansion.rank_pos
+#check @Expansion.cell_iff
+#check @Feldman.order_pattern

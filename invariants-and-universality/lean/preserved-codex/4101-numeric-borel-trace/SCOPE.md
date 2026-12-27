@@ -1,0 +1,1 @@
+Actual founded Borel certificates for least numeric choices and a whole finite computation trace, with exact trace equivalence to internal deterministic iteration at even nonstandard model naturals. Generic foundation, not claim of a particular final RangeInto.

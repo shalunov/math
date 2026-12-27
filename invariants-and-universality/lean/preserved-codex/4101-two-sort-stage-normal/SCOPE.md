@@ -1,0 +1,1 @@
+Actual exact same-model candidate legal/transition decomposition on original physical rows. The size, prefix and secure row tests are fixed model-numeric; varying leaf checks are exactly signed occupancy, semantic uniqueness/validity and the two occurrences. Not itself a Borel run or RangeInto.

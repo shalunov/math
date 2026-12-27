@@ -1,0 +1,104 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+b440dbf44ce4c1c1625fb10698976636643a7be7a6dc9199022a67144a3e8353  source.sha256
+e1e486181532741ad4ac9d30b4d0619239488bd80244cda7fbc0b8481ffbab07  objects.sha256
+740fe523417caea0700063df876a01656ed0287598d2fd1b00a7ee16456ad00f  checks/order
+d2fc0939ec1cbff16084243157d3d8d25e9e79f2dc58b01d42cf4f9ce37c3366  frozen.sha256
+7365912622e3f6292047ac287cc246705fa03612d5dd0b4f299c15c105b6049d  modules-order
+e69f04a1212657cdab6b2a24c012792c4bb8bfca80ad555a376e7e6a9599ac8f  checks/Types.lean
+lean --trust=0 -j2 -DwarningAsError=true checks/Types.lean
+apart_of_seed_ne : ∀ (e : ToralAbC.Tolerances) (w v : ToralAbC.Word ToralAbC.Bits 1) (j k : Rule.Row e 1),
+  seed e w j ≠ seed e v k →
+    Replacement.Apart (Rule.angle e 1).q 16 (1 / 2) (Rule.name e true 1 w j) (Rule.name e true 1 v k)
+oldApart_seed : ∀ (e : ToralAbC.Tolerances) (w v : ToralAbC.Word ToralAbC.Bits 2) (j k : Rule.Row e 2),
+  Replacement.OldApart e 1 (fun u i => seed e u i) w v j k 16 (1 / 8)
+@Replacement.Apart : {B : Type} → ℕ → ℕ → ℝ → List B → List B → Prop
+@Replacement.OldApart : {A : Type} →
+  (e : ToralAbC.Tolerances) →
+    (n : ℕ) →
+      (ToralAbC.Word ToralAbC.Bits n → Rule.Row e n → A) →
+        ToralAbC.Word ToralAbC.Bits (n + 1) →
+          ToralAbC.Word ToralAbC.Bits (n + 1) → Rule.Row e (n + 1) → Rule.Row e (n + 1) → ℕ → ℝ → Prop
+Fine.match_quarter : ∀ (e : ToralAbC.Tolerances) (w v : ToralAbC.Word ToralAbC.Bits 1) (j k : Rule.Row e 1)
+  {o T p U m : ℕ},
+  seed e w j ≠ seed e v k →
+    o + T ≤ (Rule.angle e 1).q →
+      p + U ≤ (Rule.angle e 1).q →
+        (Rule.angle e 1).q ≤ T * 16 →
+          (Rule.angle e 1).q ≤ U * 16 →
+            ∀
+              (M :
+                Spacer.Match (Spacer.crop (Rule.name e true 1 w j) o T) (Spacer.crop (Rule.name e true 1 v k) p U) m),
+              4 * m ≤ T + U
+Fine.physical_bound : ∀ (e : ToralAbC.Tolerances) (w v : ToralAbC.Word ToralAbC.Bits 1) (j k : Rule.Row e 1)
+  {o T p U m : ℕ},
+  seed e w j ≠ seed e v k →
+    o + T ≤ (Rule.angle e 1).q →
+      p + U ≤ (Rule.angle e 1).q →
+        ∀ (M : Spacer.Match (Spacer.crop (Rule.name e true 1 w j) o T) (Spacer.crop (Rule.name e true 1 v k) p U) m),
+          512 * m ≤
+            67 * (T + U) + 128 * Rule.ell e 0 + 9 * (Rule.ell e 0 * Fine.L e) +
+              512 * (T / Rule.ell e 0 + U / Rule.ell e 0 + 4)
+@Fine.body_bound : ∀ {m l T U n d t : ℕ} {a b : Fin n} {z z' : Bool} {A : Type} {f g : ℕ → A} (X : Track m T)
+  (Y : Track m U),
+  0 < l →
+    0 < t →
+      a ≠ b →
+        Feldman.Cells 8 t a z f d →
+          Feldman.Cells 8 t b z' g d →
+            0 < Feldman.span 8 (n * d) t →
+              (∀ (i : Fin m), X.x i < d * Feldman.span 8 (n * d) t * l) →
+                (∀ (i : Fin m), Y.x i < d * Feldman.span 8 (n * d) t * l) →
+                  ∀ (S : Finset (Fin m)),
+                    (∀ i ∈ S, f (X.x i / l) = g (Y.x i / l)) →
+                      512 * S.card ≤ 67 * (T + U) + 128 * l + 9 * (l * Feldman.span 8 (n * d) t)
+@Fine.cell_weight : ∀ {m p q T U n d t : ℕ} {a b : Fin n} {z z' : Bool} {A : Type} {f g : ℕ → A} (X : Track m T)
+  (Y : Track m U) (G : Replacement.Grid m p q),
+  0 < t →
+    a ≠ b →
+      Feldman.Cells 8 t a z f d →
+        Feldman.Cells 8 t b z' g d →
+          ∀ (hL : 0 < Feldman.span 8 (n * d) t),
+            (∀ (i : Fin m), X.x i < d * Feldman.span 8 (n * d) t) →
+              (∀ (i : Fin m), Y.x i < d * Feldman.span 8 (n * d) t) →
+                (∀ (i j : Fin m), G.cell i = G.cell j → X.bin hL i = X.bin hL j ∧ Y.bin hL i = Y.bin hL j) →
+                  (∀ (i : Fin m), f (X.x i) = g (Y.x i)) →
+                    ∀ (c : G.Used),
+                      512 * (G.group c).card + 128 ≤
+                        64 * (G.width X.localIndex c + G.width Y.localIndex c) + 3 * Feldman.span 8 (n * d) t
+@Fine.encoded_rate : ∀ {m t n : ℕ},
+  0 < t →
+    ∀ {a b : Fin n},
+      a ≠ b →
+        ∀ (x y : Fin m → ℕ),
+          0 < m →
+            StrictMono x →
+              StrictMono y →
+                (∀ (i j : Fin m),
+                    Feldman.letter 8 (Feldman.run 8 t ↑a) (x i) = Feldman.letter 8 (Feldman.run 8 t ↑a) (x j) ↔
+                      Feldman.letter 8 (Feldman.run 8 t ↑b) (y i) = Feldman.letter 8 (Feldman.run 8 t ↑b) (y j)) →
+                  ∃ i j, 512 * m + 64 * (x i + y i) ≤ 64 * (x j + y j) + 3 * Feldman.span 8 n t
+Fine.read_cells : ∀ (e : ToralAbC.Tolerances) (w : ToralAbC.Word ToralAbC.Bits 1) (j : Rule.Row e 1),
+  Feldman.Cells 8 Fine.t (seed e w j) (Fine.side e j) (Fine.read e w j) (Fine.N e)
+Fine.surviving : ∀ (e : ToralAbC.Tolerances) (w v : ToralAbC.Word ToralAbC.Bits 1) (j k : Rule.Row e 1) {x y : ℕ},
+  x < (Rule.angle e 1).q →
+    y < (Rule.angle e 1).q →
+      x % Rule.ell e 0 ≠ 0 →
+        y % Rule.ell e 0 ≠ 0 →
+          (Rule.name e true 1 w j)[x]? = (Rule.name e true 1 v k)[y]? →
+            Fine.read e w j (x / Rule.ell e 0) = Fine.read e v k (y / Rule.ell e 0)
+Fine.actual_L : ∀ (e : ToralAbC.Tolerances), Fine.L e = Expansion.L (Rule.shape 0) (D e) (K e)
+Fine.length_formula : ∀ (e : ToralAbC.Tolerances), (Rule.angle e 1).q = Fine.N e * Fine.L e * Rule.ell e 0
+@Fine.long_enough : ∀ {T U : ℕ} (e : ToralAbC.Tolerances),
+  (Rule.angle e 1).q ≤ T * 16 → (Rule.angle e 1).q ≤ U * 16 → 512 * (Rule.ell e 0 * Fine.L e) ≤ T + U
+Expansion.translate_cells : ∀ (S : Expansion.Sizes) {D K : ℕ} (a : Fin K) (b : Bool)
+  (σ : Equiv.Perm (Fin (Expansion.letters S))),
+  Feldman.Cells S.V S.scale a b (Expansion.lookup (Expansion.translate S a b σ)) (Expansion.count S D K)
+Expansion.rank_pos : ∀ (S : Expansion.Sizes) {D K : ℕ} (a : Fin K) (d : Fin D) (x : Fin (Expansion.B S D K))
+  (y : Fin (S.H * S.H)), ↑(Feldman.rank a (Expansion.flatten S d x y)) = ↑(Expansion.fineIndex S a d x y)
+Expansion.cell_iff : ∀ (S : Expansion.Sizes) {K D : ℕ} (a : Fin K) (d : Fin D) (x : Fin (Expansion.B S D K))
+  (y : Fin (S.H * S.H)) (i j : Fin (Expansion.L S D K)),
+  Expansion.row S a (Expansion.cell S d x y i) = Expansion.row S a (Expansion.cell S d x y j) ↔
+    Feldman.pattern (Expansion.fineIndex S a d x y) i = Feldman.pattern (Expansion.fineIndex S a d x y) j
+@Feldman.order_pattern : ∀ {s M T : ℕ} (r : Fin M) (b : Bool) (i : Fin (Feldman.span s M T)),
+  Feldman.pattern r ((Feldman.order b) i) = (Feldman.order b) (Feldman.pattern r i)
+PASS checked types exit 0

@@ -1,0 +1,9 @@
+import IU4101NumericBorelTrace
+#check IU4101NumericBorelTrace.least
+#print axioms IU4101NumericBorelTrace.least
+#check IU4101NumericBorelTrace.trace_presented
+#print axioms IU4101NumericBorelTrace.trace_presented
+#check IU4101NumericBorelTrace.trace_projection
+#print axioms IU4101NumericBorelTrace.trace_projection
+#check IU4101NumericBorelTrace.trace_correct
+#print axioms IU4101NumericBorelTrace.trace_correct

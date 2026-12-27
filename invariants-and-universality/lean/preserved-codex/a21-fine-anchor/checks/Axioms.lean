@@ -1,0 +1,34 @@
+import FAAnchor
+
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.repeat_step
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.step
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.run_cost
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.potential
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.fast
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.fast_rate
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.encoded_rate
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.actual_L
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.full_size
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.length_formula
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.read_cells
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.read_at
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.surviving
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.span_gap
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.cell_weight
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.double_floor
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.subgrid
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.exposure
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.stream_bound
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.clear_cost
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.color_bound
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.body_bound
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.large_crops
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.quarter
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.half_distance
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.count_min
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.fine_positive
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.long_enough
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.physical_bound
+#print axioms ToralAbC.Symbolic.DepthOne.Fine.match_quarter
+#print axioms ToralAbC.Symbolic.DepthOne.apart_of_seed_ne
+#print axioms ToralAbC.Symbolic.DepthOne.oldApart_seed

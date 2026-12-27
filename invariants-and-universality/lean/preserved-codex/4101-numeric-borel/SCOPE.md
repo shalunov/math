@@ -1,0 +1,1 @@
+Actual original-model numeric Borel certificate calculus: real uniform closure under internal fixed numerical decoding, complement and arbitrary internal countable witness relations; explicitly constructs one founded NOR matrix and its evaluation. Not a new numbered result.

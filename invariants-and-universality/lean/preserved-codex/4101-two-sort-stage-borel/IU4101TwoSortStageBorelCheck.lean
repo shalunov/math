@@ -1,0 +1,13 @@
+import IU4101TwoSortStageBorel
+#check IU4101TwoSortStageBorel.distinct_borel
+#print axioms IU4101TwoSortStageBorel.distinct_borel
+#check IU4101TwoSortStageBorel.all_entries
+#print axioms IU4101TwoSortStageBorel.all_entries
+#check IU4101TwoSortStageBorel.occurs_borel
+#print axioms IU4101TwoSortStageBorel.occurs_borel
+#check IU4101TwoSortStageBorel.actual_legal
+#print axioms IU4101TwoSortStageBorel.actual_legal
+#check IU4101TwoSortStageBorel.actual_initial
+#print axioms IU4101TwoSortStageBorel.actual_initial
+#check IU4101TwoSortStageBorel.actual_transition_at
+#print axioms IU4101TwoSortStageBorel.actual_transition_at

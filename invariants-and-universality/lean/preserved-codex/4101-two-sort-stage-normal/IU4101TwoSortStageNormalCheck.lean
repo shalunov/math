@@ -1,0 +1,11 @@
+import IU4101TwoSortStageNormal
+#check IU4101TwoSortStageNormal.legal_iff
+#print axioms IU4101TwoSortStageNormal.legal_iff
+#check IU4101TwoSortStageNormal.uniform_iff
+#print axioms IU4101TwoSortStageNormal.uniform_iff
+#check IU4101TwoSortStageNormal.transition_iff
+#print axioms IU4101TwoSortStageNormal.transition_iff
+#check IU4101TwoSortStageNormal.initial_iff
+#print axioms IU4101TwoSortStageNormal.initial_iff
+#check IU4101TwoSortStageNormal.fixed_step_code
+#print axioms IU4101TwoSortStageNormal.fixed_step_code

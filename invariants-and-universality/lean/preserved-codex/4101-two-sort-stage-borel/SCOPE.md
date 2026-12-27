@@ -1,0 +1,1 @@
+Actual original second-cut Borel numerical family for every Legal, InitialSafe, and Transition with explicit upper numerical record. Fixed secure row geometry is proved equivalent, not supplied. Canonical upper schedule and least execution trace still separate.
