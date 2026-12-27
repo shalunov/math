@@ -1,0 +1,7 @@
+import IU4101PhysicalChildFiber
+#check IU4101PhysicalChildFiber.old_word_prefix
+#print axioms IU4101PhysicalChildFiber.old_word_prefix
+#check IU4101PhysicalChildFiber.child_word_recovery
+#print axioms IU4101PhysicalChildFiber.child_word_recovery
+#check IU4101PhysicalChildFiber.actual_child_fiber
+#print axioms IU4101PhysicalChildFiber.actual_child_fiber

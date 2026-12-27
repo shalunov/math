@@ -1,0 +1,1 @@
+Original allocated rank child fiber is exactly all internal natural appended digits, with actual unchanged old physical word prefix and the original word-bank map. No temporary full action or Core claim.

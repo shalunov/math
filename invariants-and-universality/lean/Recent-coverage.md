@@ -626,6 +626,9 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.8.1 | [Actual equality of finite observation Borel laws](preserved-codex/881-observation-borel-integral/README.md) | Same original cutoff/basis and native Fair μ, equality of genuine finite observation laws on all actual Borel E. No enlarged histories, RN or failure-code exclusion. |
+| §4.10.1 | [Actual physical child-fiber enumeration](preserved-codex/4101-physical-child-fiber/README.md) | Actual fixed original parent at allocated rank, with a bijection between internal digits and precisely its extension slots and exact inverse last digit. No full tree or Core map. |
+| §4.10.1 | [Actual prefix-preserving subtree word swap](preserved-codex/4101-subtree-word-swap/README.md) | Original word involution swaps exactly two specified child digits, commuting with every lower restriction. No full TreeAction or Core map. |
 | §11.12.2 | [Actual restricted ground index roster](preserved-codex/11122-ground-index-roster/README.md) | Exact original ground bijection, list recovery on E′, old membership and countability including the zero marker. No agreement, extension measurability, forcing or whole. |
 | §4.10.1 | [Actual single-roster matching completion](preserved-codex/4101-finite-permutation/README.md) | One original internal omega permutation completes the prescribed finite same-rank matching, with exact retained pairs. No whole-tree or Core action. |
 | §16.4.10 | [Actual one-node ambient tree reconstruction and budget](preserved-codex/16410-doucha-ambient-pivot-tree/README.md) | Actual single-node tree reconstruction with both products, all row roles and full budget; unchanged old tree law iff the selected endpoint tests, not automatic. No norm or whole. |

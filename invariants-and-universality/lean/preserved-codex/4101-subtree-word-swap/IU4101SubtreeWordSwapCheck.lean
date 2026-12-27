@@ -1,0 +1,7 @@
+import IU4101SubtreeWordSwap
+#check IU4101SubtreeWordSwap.swap_word_code
+#print axioms IU4101SubtreeWordSwap.swap_word_code
+#check IU4101SubtreeWordSwap.swap_involution
+#print axioms IU4101SubtreeWordSwap.swap_involution
+#check IU4101SubtreeWordSwap.swaps_preserve_prefix
+#print axioms IU4101SubtreeWordSwap.swaps_preserve_prefix
