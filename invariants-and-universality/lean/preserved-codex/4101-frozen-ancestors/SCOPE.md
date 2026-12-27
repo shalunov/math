@@ -1,0 +1,1 @@
+§4.10.1 scoped: actual single-path matched prefix is closed under every active physical parent, not only the chosen candidate. Direct original rank/slot identities show unique actual parent and absence at zero. After finite cutoff genuinely no incidence to old ranks. Neither construction of a temporary completion nor ordinary dense Core placement.

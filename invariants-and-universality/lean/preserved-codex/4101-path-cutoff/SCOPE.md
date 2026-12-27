@@ -1,0 +1,1 @@
+§4.10.1 scoped: one actual in-model finite freezing depth simultaneously passes earlier prefix, avoids each occupied ordinal and its neighbors, and separates every genuinely distinct full path in the finite graph roster. No tree matching, class closure or Core claim.

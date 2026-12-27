@@ -1,0 +1,11 @@
+import IU4101PathCutoff
+#check IU4101PathCutoff.paths_split
+#print axioms IU4101PathCutoff.paths_split
+#check IU4101PathCutoff.first_different_exact
+#print axioms IU4101PathCutoff.first_different_exact
+#check IU4101PathCutoff.path_cutoff_code
+#print axioms IU4101PathCutoff.path_cutoff_code
+#check IU4101PathCutoff.reached_after_depth
+#print axioms IU4101PathCutoff.reached_after_depth
+#check IU4101PathCutoff.freeze_cutoff_on_ladder
+#print axioms IU4101PathCutoff.freeze_cutoff_on_ladder

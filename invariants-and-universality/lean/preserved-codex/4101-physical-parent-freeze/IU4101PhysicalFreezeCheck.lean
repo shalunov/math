@@ -1,0 +1,13 @@
+import IU4101PhysicalFreeze
+#check IU4101PhysicalFreeze.slot_locates
+#print axioms IU4101PhysicalFreeze.slot_locates
+#check IU4101PhysicalFreeze.slot_parent
+#print axioms IU4101PhysicalFreeze.slot_parent
+#check IU4101PhysicalFreeze.slot_moves
+#print axioms IU4101PhysicalFreeze.slot_moves
+#check IU4101PhysicalFreeze.freeze_code
+#print axioms IU4101PhysicalFreeze.freeze_code
+#check IU4101PhysicalFreeze.freeze_read
+#print axioms IU4101PhysicalFreeze.freeze_read
+#check IU4101PhysicalFreeze.frozen_parent_closed
+#print axioms IU4101PhysicalFreeze.frozen_parent_closed

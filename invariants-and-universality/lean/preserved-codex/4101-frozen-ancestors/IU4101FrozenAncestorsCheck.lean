@@ -1,0 +1,11 @@
+import IU4101FrozenAncestors
+#check IU4101FrozenAncestors.hit_read
+#print axioms IU4101FrozenAncestors.hit_read
+#check IU4101FrozenAncestors.active_slot
+#print axioms IU4101FrozenAncestors.active_slot
+#check IU4101FrozenAncestors.same_phys_slot
+#print axioms IU4101FrozenAncestors.same_phys_slot
+#check IU4101FrozenAncestors.every_actual_parent_frozen
+#print axioms IU4101FrozenAncestors.every_actual_parent_frozen
+#check IU4101FrozenAncestors.continuation_no_incidence
+#print axioms IU4101FrozenAncestors.continuation_no_incidence
