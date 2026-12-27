@@ -1,0 +1,63 @@
+@[reducible] def InvariantsUniversality.Palette.C : Type :=
+ℕ → Bool
+@[reducible] def InvariantsUniversality.Palette.X : Type :=
+{ S // S.Countable ∧ S.Infinite }
+@[reducible] def InvariantsUniversality.Palette.Tuple : ℕ → Type :=
+fun n => Fin n ↪ X
+@[reducible] def InvariantsUniversality.Palette.Family : ℕ → Type :=
+fun n => Set (Set (Fin n))
+def InvariantsUniversality.Palette.Good : {n : ℕ} → Family n → Prop :=
+fun {n} A => ∅ ∈ A ∧ Set.univ ∈ A ∧ (∀ s ∈ A, ∀ t ∈ A, s ∩ t ∈ A) ∧ ∀ (i j : Fin n), (∀ s ∈ A, i ∈ s ↔ j ∈ s) → i = j
+@[reducible] def InvariantsUniversality.Palette.Color : ℕ → Type :=
+fun n => { A // Good A }
+def InvariantsUniversality.Palette.col : {n : ℕ} → (Fin n → X) → C → Set (Fin n) :=
+fun {n} x r => {i | r ∈ ↑(x i)}
+def InvariantsUniversality.Palette.shape : {n : ℕ} → (Fin n → X) → Family n :=
+fun {n} x => {s | s = ∅ ∨ ∃ D, s = {i | ∀ r ∈ D, i ∈ col x r}}
+InvariantsUniversality.Palette.shape_good {n : ℕ} (x : Tuple n) : Good (shape ⇑x)
+InvariantsUniversality.Palette.Good.contains_shape {n : ℕ} {A : Family n} (h : Good A) (x : Fin n → X)
+  (hx : ∀ (r : C), col x r ∈ A) : shape x ⊆ A
+InvariantsUniversality.Palette.block_disjoint {n : ℕ} {s t : Set (Fin n)} (h : s ≠ t) : Disjoint (block s) (block t)
+InvariantsUniversality.Palette.block_infinite {n : ℕ} (s : Set (Fin n)) : (block s).Infinite
+InvariantsUniversality.Palette.realize {n : ℕ} (A : Color n) : Tuple n
+InvariantsUniversality.Palette.occurrences {n : ℕ} (A : Color n) : Set.range (col ⇑(realize A)) = ↑A
+InvariantsUniversality.Palette.fiber_eq_block {n : ℕ} (A : Color n) {s : Set (Fin n)} (hs : s ∈ ↑A) (hne : s ≠ ∅) :
+  {r | col (⇑(realize A)) r = s} = block s
+InvariantsUniversality.Palette.shape_realize {n : ℕ} (A : Color n) : shape ⇑(realize A) = ↑A
+InvariantsUniversality.Palette.shape_small {n : ℕ} (x : Tuple n) (hn : n ≤ 1) : shape ⇑x = Set.univ
+InvariantsUniversality.Palette.color_surjective (n : ℕ) : Function.Surjective color
+InvariantsUniversality.Palette.realizable_iff {n : ℕ} (A : Family n) :
+  Good A ↔
+    ∃ x,
+      shape ⇑x = A ∧
+        Set.range (col ⇑x) = A ∧ ∀ s ∈ A, s ≠ ∅ → {r | col (⇑x) r = s}.Countable ∧ {r | col (⇑x) r = s}.Infinite
+InvariantsUniversality.Palette.col_smul {n : ℕ} (σ : Equiv.Perm (Fin n)) (x : Tuple n) (r : C) :
+  col (⇑(σ • x)) r = ⇑σ '' col (⇑x) r
+InvariantsUniversality.Palette.color_smul {n : ℕ} (σ : Equiv.Perm (Fin n)) (x : Tuple n) : color (σ • x) = σ • color x
+@[reducible] def InvariantsUniversality.Palette.Orbit : ℕ → Type :=
+fun n => MulAction.orbitRel.Quotient (Equiv.Perm (Fin n)) (Color n)
+InvariantsUniversality.Palette.orbit_eq_iff {n : ℕ} (A B : Color n) :
+  orbit A = orbit B ↔ ∃ σ, ∀ (s : Set (Fin n)), s ∈ ↑A ↔ ⇑σ ⁻¹' s ∈ ↑B
+InvariantsUniversality.Palette.range_eq_iff {n : ℕ} (x y : Tuple n) : Set.range ⇑x = Set.range ⇑y ↔ ∃ σ, σ • y = x
+InvariantsUniversality.Palette.unordered {n : ℕ} (S : ↑(Set.powersetCard X n)) : Orbit n
+InvariantsUniversality.Palette.unordered_ofFinEmb {n : ℕ} (x : Tuple n) :
+  unordered (Set.powersetCard.ofFinEmb n X x) = orbit (color x)
+InvariantsUniversality.Palette.unordered_eq_iff {n : ℕ} (x y : Tuple n) :
+  unordered (Set.powersetCard.ofFinEmb n X x) = unordered (Set.powersetCard.ofFinEmb n X y) ↔
+    ∃ σ, shape ⇑x = shape ⇑(σ • y)
+InvariantsUniversality.Palette.unordered_surjective (n : ℕ) : Function.Surjective unordered
+InvariantsUniversality.Palette.pair_shape_eq (x y : Tuple 2) :
+  shape ⇑x = shape ⇑y ↔ (↑(x 0) ⊆ ↑(x 1) ↔ ↑(y 0) ⊆ ↑(y 1)) ∧ (↑(x 1) ⊆ ↑(x 0) ↔ ↑(y 1) ⊆ ↑(y 0))
+InvariantsUniversality.Palette.pair_unordered_eq (x y : Tuple 2) :
+  unordered (Set.powersetCard.ofFinEmb 2 X x) = unordered (Set.powersetCard.ofFinEmb 2 X y) ↔
+    (↑(x 0) ⊆ ↑(x 1) ∨ ↑(x 1) ⊆ ↑(x 0) ↔ ↑(y 0) ⊆ ↑(y 1) ∨ ↑(y 1) ⊆ ↑(y 0))
+InvariantsUniversality.Palette.candidate_card {n : ℕ} (hn : 0 < n) :
+  Nat.card { A // ∅ ∈ A ∧ Set.univ ∈ A } = 2 ^ (2 ^ n - 2)
+InvariantsUniversality.Palette.Count.card_ordered (n : ℕ) : Nat.card (Color n) = Count.weight (2 ^ n) (Count.ordered n)
+InvariantsUniversality.Palette.Count.card_orbit (n : ℕ) :
+  Nat.card (Orbit n) = Count.weight (2 ^ n) (Count.ordered n &&& Count.least n)
+InvariantsUniversality.Palette.palette_card :
+  (Nat.card (Color 1), Nat.card (Orbit 1)) = (1, 1) ∧
+    (Nat.card (Color 2), Nat.card (Orbit 2)) = (3, 2) ∧
+      (Nat.card (Color 3), Nat.card (Orbit 3)) = (35, 10) ∧ (Nat.card (Color 4), Nat.card (Orbit 4)) = (2039, 138)
+InvariantsUniversality.Palette.palette_card_zero : (Nat.card (Color 0), Nat.card (Orbit 0)) = (1, 1)

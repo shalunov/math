@@ -601,12 +601,17 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 8.5.1 | [IU851Representation](preserved-codex/851-whole/src/IU851Representation.lean#L35) | Printed representation for arbitrary internal countable-fiber surjections, with actual completed indicator law and the canonical fair probability in the same AD model. [Exact verification](preserved-codex/851-whole/README.md). |
 
+| 3.3.1 | [Ordinary ZFC](preserved-codex/331-whole/delta/IU331Ordinary.lean#L26), [internal ZF+AD](preserved-codex/331-whole/delta/IU331Universal.lean#L143) | Universal ordered and orbit colors in both printed readings, with realization on every original copy and simultaneous factorization on one further copy. [Exact verification](preserved-codex/331-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.6.3 | [Nonempty inverse fibers](preserved-codex/863-internal-diagonal/extension/src/IU863Diagonal.lean#L79) | Complete first assertion on the original arbitrary internal AD model, with a checked conditional reduction for the second. The undecoded obstruction remains. [Original checks](preserved-codex/863-internal-diagonal/README.md). |
+| §2.2.5 | [Relative finite-prefix avoidance](preserved-codex/225-relative-prefix/IU225RelativePrefix.lean) | Exact cylinder containment criterion and low extension on each internal finite prefix, without measure-nullity or principal extraction. [Original checks](preserved-codex/225-relative-prefix/README.md). |
+| §6.3.1 | [Silent padding on each internal n≥4](preserved-codex/631-silent-padding/IU631SilentPadding.lean) | Cofinal padding separates each pair without creating singleton minorities, with exact data-column readout. Not an unordered-product conclusion. [Original checks](preserved-codex/631-silent-padding/README.md). |
 | §2.2.2 | [Internal fair zero–one and FairFacts](preserved-codex/222-zero-one-ad/IU222ZeroOne.lean) | Arbitrary original internal AD models, actual fair graph, rowwise finite-change invariance and empty-product case. FiniteSlices and CaptureFor remain open. [Original checks](preserved-codex/222-zero-one-ad/README.md). |
 | §6.3.1 | [Unordered triples for the two open-window cases](preserved-codex/631-open-window/IU631OpenWindow.lean) | Real same-model ternary positive witnesses at uncountable cofinality and the bounded-window countable-cofinality case. Reverse and higher arities not asserted. [Original checks](preserved-codex/631-open-window/README.md). |
 | §2.2.5 | [Fair transport](preserved-codex/225-fair-transport/src/IU225Transport.lean), [fixed-cone avoidance](preserved-codex/225-fair-transport/fixed-cone/IU225FixedCone.lean) | The exact numerical sufficiency theorem and the full-sample fixed-cone result in the original internal law. General principal extraction remains open. [Original checks](preserved-codex/225-fair-transport/README.md). |

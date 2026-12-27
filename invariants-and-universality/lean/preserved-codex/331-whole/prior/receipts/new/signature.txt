@@ -1,0 +1,118 @@
+def InvariantsUniversality.Layer.Interprets : Raw → (ℕ → V) → Prop :=
+fun g f => ∀ (i : ℕ) (a : ZFSet.{0}), a ∈ f i ↔ ∃ j, g i j = true ∧ f j = a
+def InvariantsUniversality.Layer.tc : V → Set V :=
+fun y => {a | Relation.ReflTransGen (fun u v => v ∈ u) y a}
+def InvariantsUniversality.Layer.layer : V → Ordinal.{0} → Set V :=
+fun y ξ => {a | a ∈ tc y ∧ ZFSet.rank a = ξ}
+def InvariantsUniversality.Layer.TreeInterprets : InvariantsUniversality.Layer.Tree → (List ℕ → V) → Prop :=
+fun t f => ∀ (u : List ℕ), t u = true → ∀ (a : ZFSet.{0}), a ∈ f u ↔ ∃ k, t (k :: u) = true ∧ f (k :: u) = a
+InvariantsUniversality.Layer.tc_iff {β : Ordinal.{0}} (c : Code β) (a : V) :
+  a ∈ tc (root c) ↔ ∃ i, reaches (↑c) i ∧ val c i = a
+InvariantsUniversality.Layer.valid_borel (β : Ordinal.{0}) [Countable ↑(Set.Iio β)] : MeasurableSet {g | Valid β g}
+InvariantsUniversality.Layer.tree_valid_iff {t : InvariantsUniversality.Layer.Tree} {β : Ordinal.{0}} (ht : IsTree t) :
+  Valid β (treeRaw t) ↔ ∃ f, TreeInterprets t f ∧ ZFSet.rank (f []) < β
+InvariantsUniversality.Layer.hc_tree {β : Ordinal.{0}} (y : V) :
+  (∃ t, root (treeCode t) = y) ↔ ZFSet.Hereditarily (fun z => (↑z).Countable) y ∧ ZFSet.rank y < β
+InvariantsUniversality.Layer.rank_subtype {P : V → Prop} (h : ∀ (a : V), P a → ∀ b ∈ a, P b)
+  [WellFounded fun b a => ↑b ∈ ↑a] (a : Subtype P) :
+  Ordinal.lift.{1, 0} (ZFSet.rank ↑a) = WellFounded.rank (fun b a => ↑b ∈ ↑a) a
+InvariantsUniversality.Layer.closedShape_source {n : ℕ} (x : Fin n → InvariantsUniversality.Palette.X) :
+  (closedShape fun i => ↑(x i)) = InvariantsUniversality.Palette.shape x
+InvariantsUniversality.Layer.readout_of_no_difference {n : ℕ} {β : Ordinal.{0}} {x : Fin n → V}
+  (h : ∀ (ξ : ↑(Set.Iio β)) (i j : Fin n), slice x (↑ξ) i = slice x (↑ξ) j) : ↑(readout β x) = Set.univ
+InvariantsUniversality.Layer.readout_unary (β : Ordinal.{0}) (x : Fin 1 → V) : ↑(readout β x) = Set.univ
+InvariantsUniversality.Layer.readout_of_first {n : ℕ} {β : Ordinal.{0}} {x : Fin n → V} {ξ : ↑(Set.Iio β)}
+  (hd : ¬∀ (i j : Fin n), slice x (↑ξ) i = slice x (↑ξ) j)
+  (hl : ∀ η < ξ, ∀ (i j : Fin n), slice x (↑η) i = slice x (↑η) j) (hi : Function.Injective (slice x ↑ξ)) :
+  ↑(readout β x) = closedShape (slice x ↑ξ)
+InvariantsUniversality.Layer.readout_of_repetition {n : ℕ} {β : Ordinal.{0}} {x : Fin n → V} {ξ : ↑(Set.Iio β)}
+  (hd : ¬∀ (i j : Fin n), slice x (↑ξ) i = slice x (↑ξ) j)
+  (hl : ∀ η < ξ, ∀ (i j : Fin n), slice x (↑η) i = slice x (↑η) j) (hi : ¬Function.Injective (slice x ↑ξ)) :
+  ↑(readout β x) = Set.univ
+InvariantsUniversality.Layer.equality_test.{u_1} {β : Ordinal.{0}} {T : Type u_1} [MeasurableSpace T]
+  [Countable ↑(Set.Iio β)] {x y : T → Code β} (hx : Measurable x) (hy : Measurable y) (i j : ℕ) :
+  MeasurableSet {t | val (x t) i = val (y t) j}
+InvariantsUniversality.Layer.rank_test.{u_1} {β : Ordinal.{0}} {T : Type u_1} [MeasurableSpace T]
+  [Countable ↑(Set.Iio β)] {x : T → Code β} (hx : Measurable x) (ξ : ↑(Set.Iio β)) (i : ℕ) :
+  MeasurableSet {t | ZFSet.rank (val (x t) i) = ↑ξ}
+InvariantsUniversality.Layer.layer_eq_test.{u_1} {β : Ordinal.{0}} {T : Type u_1} [MeasurableSpace T]
+  [Countable ↑(Set.Iio β)] {x y : T → Code β} (hx : Measurable x) (hy : Measurable y) (ξ : ↑(Set.Iio β)) :
+  MeasurableSet {t | layer (root (x t)) ↑ξ = layer (root (y t)) ↑ξ}
+InvariantsUniversality.Layer.nonempty_column_test.{u_1} {β : Ordinal.{0}} {T : Type u_1} [MeasurableSpace T]
+  [Countable ↑(Set.Iio β)] {n : ℕ} {c : T → Fin n → Code β} (h : ∀ (i : Fin n), Measurable fun t => c t i)
+  (ξ : ↑(Set.Iio β)) (s : Set (Fin n)) (hs : s ≠ ∅) :
+  MeasurableSet {t | ∃ a, column (slice (fun i => root (c t i)) ↑ξ) a = s}
+InvariantsUniversality.Layer.codeColor_invariant {β : Ordinal.{0}} {n : ℕ} {a b : Fin n → Code β}
+  (h : ∀ (i : Fin n), root (a i) = root (b i)) : codeColor a = codeColor b
+InvariantsUniversality.Layer.codeColor_measurable {β : Ordinal.{0}} [Countable ↑(Set.Iio β)] {n : ℕ}
+  [MeasurableSpace (InvariantsUniversality.Palette.Color n)] : Measurable codeColor
+InvariantsUniversality.Layer.tree_readout.{u_1} {β : Ordinal.{0}} {T : Type u_1} [MeasurableSpace T]
+  [Countable ↑(Set.Iio β)] {n : ℕ} {t : T → Fin n → InvariantsUniversality.Layer.Tree}
+  (hm : ∀ (i : Fin n), Measurable fun p => t p i) (ht : ∀ (p : T) (i : Fin n), IsTree (t p i))
+  (f : T → Fin n → List ℕ → V) (hf : ∀ (p : T) (i : Fin n), TreeInterprets (t p i) (f p i))
+  (hb : ∀ (p : T) (i : Fin n), ZFSet.rank (f p i []) < β) (s : Set (Fin n)) :
+  MeasurableSet {p | s ∈ ↑(readout β fun i => f p i [])}
+def InvariantsUniversality.Layer.treeEvent : {n : ℕ} →
+  Ordinal.{0} → Set (Fin n) → (Fin n → InvariantsUniversality.Layer.Tree) → Prop :=
+fun {n} β s p =>
+  (∀ (i : Fin n), IsTree (p i)) ∧
+    ∃ f, (∀ (i : Fin n), TreeInterprets (p i) (f i) ∧ ZFSet.rank (f i []) < β) ∧ s ∈ ↑(readout β fun i => f i [])
+InvariantsUniversality.Layer.treeEvent_borel {n : ℕ} (β : Ordinal.{0}) [Countable ↑(Set.Iio β)] (s : Set (Fin n)) :
+  MeasurableSet {p | treeEvent β s p}
+InvariantsUniversality.Layer.readout_bound {β γ : Ordinal.{0}} {n : ℕ} (x : Fin n → V)
+  (hb : ∀ (i : Fin n), ZFSet.rank (x i) < β) (hg : ∀ (i : Fin n), ZFSet.rank (x i) < γ) : readout β x = readout γ x
+InvariantsUniversality.Layer.first_difference {β : Ordinal.{0}} {n : ℕ} {x : Fin n → Code β}
+  (h : ∃ i j, root (x i) ≠ root (x j)) : ∃ ξ, IsLeast (differing β fun i => root (x i)) ξ
+InvariantsUniversality.Layer.layer_top (y : V) : layer y (ZFSet.rank y) = {y}
+InvariantsUniversality.Layer.layer_above {y : V} {ξ : Ordinal.{0}} (h : ZFSet.rank y < ξ) : layer y ξ = ∅
+InvariantsUniversality.Layer.first_injective_layer.{u_1} {β : Ordinal.{0}} {T : Type u_1} [Nonempty T] (x : T → Code β)
+  (hx : Function.Injective fun t => root (x t))
+  (hd :
+    ∀ (ξ : ↑(Set.Iio β)),
+      (∀ (s t : T), layer (root (x s)) ↑ξ = layer (root (x t)) ↑ξ) ∨
+        Function.Injective fun t => layer (root (x t)) ↑ξ) :
+  ∃ ξ,
+    IsLeast {η | Function.Injective fun t => layer (root (x t)) ↑η} ξ ∧
+      (∀ η < ξ, ∀ (s t : T), layer (root (x s)) ↑η = layer (root (x t)) ↑η) ∧
+        ∃ P,
+          P.Countable ∧
+            (∀ (t : T), P = ⋃ η, ⋃ (_ : η < ↑ξ), layer (root (x t)) η) ∧
+              ∀ (t : T), ∀ a ∈ layer (root (x t)) ↑ξ, ∀ b ∈ a, b ∈ P
+InvariantsUniversality.Layer.some_occupied.{u_1} {β : Ordinal.{0}} {A : Type u_1} [Nontrivial A] (x : A → Code β)
+  (ξ : ↑(Set.Iio β)) (hi : Function.Injective fun t => layer (root (x t)) ↑ξ) : ∃ t, (layer (root (x t)) ↑ξ).Nonempty
+InvariantsUniversality.Layer.selected_difference.{u_1} {β : Ordinal.{0}} {n : ℕ} {A : Type u_1} (x : A → Code β)
+  {ξ : ↑(Set.Iio β)} (hl : ∀ η < ξ, ∀ (s t : A), layer (root (x s)) ↑η = layer (root (x t)) ↑η)
+  (hi : Function.Injective fun t => layer (root (x t)) ↑ξ) (hn : 2 ≤ n) (z : Fin n ↪ A) :
+  IsLeast (differing β fun i => root (x (z i))) ξ
+def InvariantsUniversality.Layer.listed : ListCode → Set InvariantsUniversality.Palette.C :=
+fun l => {r | ∃ k, (l k).1 = true ∧ (l k).2 = r}
+InvariantsUniversality.Layer.listed_nodeList {β : Ordinal.{0}} (u : Code β) (P : Set V) (ξ : ↑(Set.Iio β))
+  (c : Code β) : listed (nodeList u P ξ c) = bits u P '' layer (root c) ↑ξ
+InvariantsUniversality.Layer.nodeList_borel {β : Ordinal.{0}} [Countable ↑(Set.Iio β)] (u : Code β) (P : Set V)
+  (ξ : ↑(Set.Iio β)) : Measurable (nodeList u P ξ)
+InvariantsUniversality.Layer.first_readout.{u_2} {β : Ordinal.{0}} {A : Type u_2} [Nonempty A] [Countable ↑(Set.Iio β)]
+  (x : A → Code β) (hx : Function.Injective fun t => root (x t))
+  (hd :
+    ∀ (ξ : ↑(Set.Iio β)),
+      (∀ (s t : A), layer (root (x s)) ↑ξ = layer (root (x t)) ↑ξ) ∨
+        Function.Injective fun t => layer (root (x t)) ↑ξ) :
+  ∃ ξ,
+    IsLeast {η | Function.Injective fun t => layer (root (x t)) ↑η} ξ ∧
+      (∀ η < ξ, ∀ (s t : A), layer (root (x s)) ↑η = layer (root (x t)) ↑η) ∧
+        ∃ P,
+          P.Countable ∧
+            (∀ (t : A), P = ⋃ η, ⋃ (_ : η < ↑ξ), layer (root (x t)) η) ∧
+              (∀ (t : A), layer (root (x t)) ↑ξ ⊆ supported P) ∧
+                ∃ f h l,
+                  Set.InjOn f (supported P) ∧
+                    Function.Injective h ∧
+                      (∀ (t : A), h t = f '' layer (root (x t)) ↑ξ) ∧
+                        (∀ (t : A), (h t).Countable) ∧
+                          Measurable l ∧
+                            (∀ (t : A) (c : Code β), root c = root (x t) → listed (l c) = h t) ∧
+                              ∀ (n : ℕ) (z : Fin n ↪ A), ↑(codeColor fun i => x (z i)) = closedShape fun i => h (z i)
+InvariantsUniversality.Layer.lift_on_enumerations.{u_1, u_2} {β : Ordinal.{0}} {T : Type u_1} {A : Type u_2}
+  [MeasurableSpace T] {x : A → Code β} {h : A → Set InvariantsUniversality.Palette.C} {l : Code β → ListCode}
+  (hl : Measurable l) (he : ∀ (t : A) (c : Code β), root c = root (x t) → listed (l c) = h t) (e : T → A)
+  (c : T → Code β) (hc : Measurable c) (hr : ∀ (t : T), root (c t) = root (x (e t))) :
+  ∃ L, Measurable L ∧ ∀ (t : T), listed (L t) = h (e t)

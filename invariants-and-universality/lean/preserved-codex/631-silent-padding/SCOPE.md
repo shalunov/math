@@ -1,0 +1,1 @@
+§631 unordered omega n>3 scoped precursor. Actual arbitrary internal finite n≥4 binary padding masks never register a singleton minority, separate every distinct pair cofinally on the internal naturals, and have one internal definable schedule. The single-active data column has precisely the intended outlier. No tree/orbit graft, n-ary witness, or whole claim.

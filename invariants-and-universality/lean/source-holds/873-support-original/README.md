@@ -1,0 +1,5 @@
+# §8.7.3 source hold — not a reproducible proof package
+
+This directory preserves the authentic newer checked source and original receipts to avoid loss. It is deliberately outside the proof index and builds, cannot be replayed independently, and carries no numbered credit. The original `IUS73Sections` imports `IU873Matched`, whose source SHA-256 is `cc2bd75624c62825b65d9edccf069b4e682f84e149ce4f59e77ba8d13abee58f`. That file and the other 55 original source bodies of the earlier workspace-only proof are not present. The exact unavailable files and hashes are the final 56 rows of [DEPENDENCIES.tsv](DEPENDENCIES.tsv). No same-name reconstruction was supplied and nothing was replayed for this preservation.
+
+[Source order](SOURCE-ORDER.tsv), [original source-bound runs](CHECKS.txt) and [receipts](receipts/) accompany the exact original sources. One machine path prefix was redacted from the public copy of the check transcript only. This is a source hold, not a release of the proof or a resolution of the printed theorem.

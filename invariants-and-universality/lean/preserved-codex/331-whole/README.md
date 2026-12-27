@@ -1,0 +1,7 @@
+# §3.3.1 — Universal colors
+
+Both printed readings are checked. The [ordinary ZFC theorem](delta/IU331Ordinary.lean#L26) gives fixed Borel ordered and orbit palettes on the stipulated host, realization on every original copy, simultaneous factorization of the ordered and unordered tests and the invariant Borel enlargement. The [internal AD theorem](delta/IU331Universal.lean#L143) gives actual fixed host color rosters and every internally well-ordered family of tests on one further copy, with all internal finite arities, on an arbitrary original membership model rather than just a transitive-set receiver.
+
+The [exact delivery map](SOURCE-DELIVERY.tsv) covers nine new and seven unchanged, separately checked original source files for the ordinary receiver. The [original verification summary](receipts/verify.log) binds the strict, named and paranoid checks, the original fresh joint readback, and 148 proof plus 64 definition axiom probes. The full exact environment and project tables and original fresh check are losslessly split; use [the crosswalk](ORIGINAL-CROSSWALK.tsv) to find the pieces and their order. The crosswalk also gives original digests for four superseded raw resolution dumps; the final joint original table includes all 5,783 modules. Only machine path prefixes in auxiliary log copies were redacted. No proof or dependency was rebuilt or replayed for publication.
+
+[Author's original scope and source crosswalk](README.original.md).
