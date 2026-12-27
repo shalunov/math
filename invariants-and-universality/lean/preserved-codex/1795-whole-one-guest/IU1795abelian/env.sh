@@ -1,0 +1,3 @@
+source @ORIGINAL_BUILD_ROOT@/IU1795truth/env.sh
+cd @ORIGINAL_BUILD_ROOT@/IU1795abelian/build
+export LEAN_PATH=$PWD:$LEAN_PATH

@@ -1,0 +1,3 @@
+source @ORIGINAL_BUILD_ROOT@/IU1795parts/env.sh
+cd @ORIGINAL_BUILD_ROOT@/IU1795scalar/build
+export LEAN_PATH=$PWD:$LEAN_PATH

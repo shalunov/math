@@ -1,0 +1,23 @@
+# §17.9.5 · One guest omitted by the whole list
+
+The terminal declaration is `IU1795.Forcing.forced_one_guest_abelian_17_9_5` in `src/ForcedAbelianGuest1795.lean`, line 54. The manuscript is `invariants-and-universality/Source/Boundary-of-Universality.tex` at `6fcbf322f7427c66d562949b1380a8b2cf5c36c9`. The theorem is at lines 5721–5736, its proof continues through line 5801, and the extension hypotheses are at lines 3133–3145, 3720–3740 and 5689–5701.
+
+## Explicit abelianity
+
+The period condition by itself does not imply commutativity at odd primes. The inherited proof includes commutativity in the first conjunct of `Fml.translation` and `Here.translation` in OmissionPredicates1795, lines 210–220. Both the tagged guest and the untagged omitted guest include that condition. The original `readTranslation` in OmissionReading1795, lines 67–77, uses the commutation projection of the metric guest. InternalMetric1795, lines 27–33, proves that projection using the actual product edges and add_comm.
+
+The new `Fml.commutes` tests every edge (x,y) ↦ z on the very same graph m and requires (y,x) ↦ z. `Runs.commutes` reflects it. `readsAbelianPrime` obtains this test from w.comm on the same PrimeWithOrder witness that supplies the metric, order and omission. `Transfers.abelian` retains that witness through removal of the host tags. `removeTagsAbelian` checks the whole ordinary reading with the original list and one internal presentation for all guest choices.
+
+The new `Fml.elementaryAbelian` explicitly conjoins commutation with the period inside the existential binding of the operation graph. `Fml.abelian_eq` proves equality of formulas before the outer list quantifier. `Fml.printedAbelian_eq` propagates equality through the entire formula. `abelianStatement_eq` proves exact Boolean equality for every algebra and parameters. The final theorem therefore uses the preserved full forcing proof directly.
+
+## Printed clauses
+
+The GCH jump uses the Cohen poset at ℵ indexed by ω₁ with bound ℵ indexed by ω. The general singular strong-limit branch uses uncountable cofinality and the ground beth supremum. The arbitrary complete Boolean algebra clause retains the partition count, the full powerset and bijection continuum test and its equality with the preceding real-name count. The Cohen specialization supplies the continuum and keeps the ground bound initial.
+
+The quantifiers in `Fml.forallV` and `Fml.existsV` still take meets and joins over the entire hereditary name type. The untagged inputs are short lists of Hausdorff groups of weight at most κ with the metrizable or invariant-neighborhood alternative. The omitted guest precedes quantification over the original list members. The embedding tests both directions of the subspace topology. The Boolean and every prime branch retain completeness, small weight, small density and exact order. The real branch uses the unchanged internal Dedekind line, all internal exponents greater than two, the complete real normed space and the stated Clarkson inequality.
+
+## Check and source identities
+
+The four modules in `order` and the separate fresh import `checks/AbelianAudit1795.lean` passed strict Lean 4.35.0, trust zero, warnings as errors, and named leanchecker verification. Mathlib is pinned at `56a005855ea17e0b0958f73ec801ae140b0a1679`. No predecessor was recompiled or replayed. The fresh import prints the expanded predicates and checks the actual commutation edges at two and an arbitrary odd prime, plus the unchanged real conclusion. Its raw strict log is `receipts/AbelianAudit1795.strict.log`. The locations of the expanded declarations, telescope checks and axiom results are in `receipts/axioms.tsv`. Named replay records are in the separate kernel logs. The stock axiom set is propext, Classical.choice and Quot.sound.
+
+The master tables `manifests/ordered.tsv` and `manifests/closure.tsv` inherit the frozen dependencies of ForcedOneGuest1795, Git blob `0e4dcb5f4467615ee95801babfaef321b9173a34`, and replace the previous audit leaf by the new proof chain and client. `manifests/delta-imports.tsv` records the actual newly observed object imports and the joining object. `manifests/inherited.tsv` binds the inherited evidence to the original manifests. Paths describe the compilation workspace. The two earlier deliveries have SHA-256 `654b0a3ed057664c5fb5d63476fea53c45b2507b9d2a7fe621f210803342fe90` and `f3fa8afb0dae2979a8838b30ef52eccca3d9b99ddb932997c8e0abf98a671827`. This delta contains only the new normal sources, audit, verification tools, manifests and receipts. It excludes compiler objects and prior deliveries.

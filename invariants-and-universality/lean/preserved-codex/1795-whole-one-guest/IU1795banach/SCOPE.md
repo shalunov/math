@@ -1,0 +1,5 @@
+# Internal real completion and Clarkson
+
+The new finite real action lifts to the actual quotient of ordinary internal Cauchy sequences. The action graph is obtained by bounded formulas on representatives. The completed norm in the internal line is recovered by a strict rational lower cut from the distances. CodedClarkson expresses both half sums, four norms and their powers, addition, multiplication and comparison using those internal graphs. The completed numerical inequality uses IU179.clarksonCompletion from the additional exact public numerical donor ClarksonCompletion. Internal completeness is quantified on the original ordinary sequence domain. The ambient completion supplies faithful values and limits, never the carrier of the ordinary guest.
+
+The terminal construction takes the finite-support omission proved in IU1795norm, and produces the completed omitted model with a dense map from the finite supports. Density cardinality and the final quantifiers remain to join. See order, checks, manifests, receipts. No publication.
