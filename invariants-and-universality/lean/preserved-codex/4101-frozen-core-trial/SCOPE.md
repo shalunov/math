@@ -1,0 +1,1 @@
+Actual arbitrary Core pre-placement: construct temporary completion, whole old path roster and common cutoff, frozen ancestor closure, and a nonempty signed next Core guard retaining every old path prefix.

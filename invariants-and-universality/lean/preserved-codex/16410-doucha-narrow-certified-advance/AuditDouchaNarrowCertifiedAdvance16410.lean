@@ -1,0 +1,6 @@
+import DouchaNarrowCertifiedAdvance16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.narrow_core_of_certified_splice
+#print axioms IU16410.DouchaMixed.narrow_selected_certified_advance

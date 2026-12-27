@@ -1,0 +1,7 @@
+import IU4101ClosedShapeCode
+#check IU4101ClosedShapeCode.descends_code
+#print axioms IU4101ClosedShapeCode.descends_code
+#check IU4101ClosedShapeCode.target_closed_code
+#print axioms IU4101ClosedShapeCode.target_closed_code
+#check IU4101ClosedShapeCode.closed_shape_code
+#print axioms IU4101ClosedShapeCode.closed_shape_code

@@ -1,0 +1,3 @@
+import IU4101FrozenCoreTrial
+#check IU4101FrozenCoreTrial.actual_frozen_core_trial
+#print axioms IU4101FrozenCoreTrial.actual_frozen_core_trial

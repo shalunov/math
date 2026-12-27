@@ -1,0 +1,5 @@
+import IU4101LateSlotsFresh
+#check IU4101LateSlotsFresh.overlapping_path_slot_depth
+#print axioms IU4101LateSlotsFresh.overlapping_path_slot_depth
+#check IU4101LateSlotsFresh.fresh_after_closed_freeze
+#print axioms IU4101LateSlotsFresh.fresh_after_closed_freeze

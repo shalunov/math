@@ -1,0 +1,1 @@
+Actual arbitrary internally finite requested suffix of one old path; no assumed global action after the path changes. Old matches and true ancestor closure persist, exact model-internal stock induction.

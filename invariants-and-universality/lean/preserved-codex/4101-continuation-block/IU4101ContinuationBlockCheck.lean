@@ -1,0 +1,7 @@
+import IU4101ContinuationBlock
+#check IU4101ContinuationBlock.extend_target_closed
+#print axioms IU4101ContinuationBlock.extend_target_closed
+#check IU4101ContinuationBlock.no_next_conflict
+#print axioms IU4101ContinuationBlock.no_next_conflict
+#check IU4101ContinuationBlock.actual_continuation_block
+#print axioms IU4101ContinuationBlock.actual_continuation_block
