@@ -1,0 +1,9 @@
+import IU4101TwoSortOpenStep
+#check IU4101TwoSortOpenStep.slots_iff
+#print axioms IU4101TwoSortOpenStep.slots_iff
+#check IU4101TwoSortOpenStep.Exact.matches
+#print axioms IU4101TwoSortOpenStep.Exact.matches
+#check IU4101TwoSortOpenStep.exact_from_render
+#print axioms IU4101TwoSortOpenStep.exact_from_render
+#check IU4101TwoSortOpenStep.next_open_step
+#print axioms IU4101TwoSortOpenStep.next_open_step

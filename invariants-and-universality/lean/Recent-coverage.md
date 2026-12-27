@@ -625,6 +625,12 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §6.1.1 | [Inner model, ordinal decoding and obstruction analysis](preserved-codex/611-ordinal-decoder/README.md) | Actual inner-model and quotient-kernel transport, ordinal definitions, and two explicit remaining alternatives for (1) ⇒ (2). Not a whole result. |
+| §11.12.2 | [Same-condition signed pattern reader](preserved-codex/11122-signed-pattern-reader/README.md) | Actual signed readback for the fixed ground NormalName and the same p. Not a uniform old-family theorem or the whole claim. |
+| §4.10.1 | [Actual finite matching and rectangle preservation](preserved-codex/4101-two-sort-stage/README.md) | Exact original-range local scope; not the full theorem. |
+| §4.10.1 | [Original signed raw row completion](preserved-codex/4101-rectangle-rows/README.md) | Exact original-range local scope; not the full theorem. |
+| §4.10.1 | [Signed guard and genuine Core certificate](preserved-codex/4101-rectangle-guard/README.md) | Exact original-range local scope; not the full theorem. |
+| §4.10.1 | [One actual coupled open step](preserved-codex/4101-two-sort-open-step/README.md) | Exact original-range local scope; not the full theorem. |
 | §4.10.1 | [Actual aligned Core pool](preserved-codex/4101-aligned-core-pool/README.md) | Actual aligned finite board extension and open certificate on the same physical Core; no second RangeInto. |
 | §17.9.6 | [Represented ordinary groups and embedding lists](preserved-codex/1796-ordinary-groups/README.md) | Both represented same-filter group/embedding-list directions, conditional on the recorded presentations; no arbitrary-host or full Banach result. |
 | §8.9.1 | [Reverse-history AD transfer](preserved-codex/891-reverse-history-ad/README.md) | Actual native-to-history AD transfer on the same lawful membership compiler. No Fair/reverse whole. |

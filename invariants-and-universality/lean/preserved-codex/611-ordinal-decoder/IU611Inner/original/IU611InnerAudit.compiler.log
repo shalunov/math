@@ -1,0 +1,562 @@
+@sharpHC : ∀ {M : Sets} [zm : ZF M],
+  ADPlus M →
+    ∀ {C : M.obj},
+      Cantor M C →
+        ∃ T ht,
+          let L := model ⋯;
+          have k := inc ⋯;
+          ZF L ∧
+            ADPlus L ∧
+              Formula.holds L.mem (F.params L) F.positiveDeterminacy ∧
+                ∃ c,
+                  k.up c = C ∧
+                    Shared k c ∧
+                      k.up (L.power c) = M.power C ∧
+                        k.up L.omegaOne = M.omegaOne ∧
+                          (∃ θ, IsTheta L c θ ∧ IsTheta M C (k.up θ)) ∧
+                            (∃ b,
+                                AllHC L b ∧
+                                  AllHC M (k.up b) ∧
+                                    k.Full b ∧ ∀ (R : M.obj), Square M R (k.up b) → ∃ r, Square L r b ∧ k.up r = R) ∧
+                              ∃ q,
+                                IU611.Quotient L c q ∧
+                                  IU611.Quotient M C (k.up q) ∧
+                                    (∀ (δ : L.obj), L.Ordinal δ → ¬L.AtMost q (L.power δ)) ∧
+                                      ∀ (S : M.obj),
+                                        SubHC M S →
+                                          ¬M.AtMost (k.up q) S →
+                                            ∃ s,
+                                              k.up s = S ∧
+                                                SubHC L s ∧
+                                                  ¬L.AtMost q s ∧
+                                                    (Simultaneous L s → Simultaneous M S) ∧
+                                                      (Simultaneous M S ∨
+                                                        ∃ p r,
+                                                          L.Map p c s ∧
+                                                            L.Onto p c s ∧
+                                                              Kernel L c p r ∧ EquivalenceOn L c r ∧ ¬Reduction L c r)
+@modelZF : ∀ {M : Sets} [z : ZF M] {a : M.obj} (ha : M.isTrans a), ZF (model ha)
+@localCode : ∀ {M : Sets} [z : ZF M] {a c : M.obj}, Cantor M c → InfinityBorel M a → BoundedCode M a c
+@Shared.positive : ∀ {M : Sets} [z : ZF M] {N : Sets} [zn : ZF N] {j : Inclusion N M} {C : N.obj},
+  Shared j C → ADPlus M → ADPlus N
+@Shared.family : ∀ {M N : Sets} [zm : ZF M] [zn : ZF N] {j : Inclusion N M} {c : N.obj},
+  Shared j c → ∀ {S : M.obj}, SubHC M S → ∃ s, SubHC N s ∧ j.up s = S
+@Shared.determined : ∀ {M N : Sets} [zm : ZF M] [zn : ZF N] {j : Inclusion N M} {c d : N.obj},
+  Shared j c →
+    AD N →
+      RealImage N c d →
+        ∀ {P : M.obj → Prop} {Q : N.obj → Prop},
+          (∀ (x : N.obj), N.Map x N.omega d → (P (j.up x) ↔ Q x)) → Determined M (j.up d) P → Determined N d Q
+@Shared.surjection : ∀ {M N : Sets} [zm : ZF M] [zn : ZF N] {j : Inclusion N M} {c d : N.obj},
+  Shared j c →
+    N.Ordinal d →
+      ∀ {F : M.obj},
+        M.Map F (j.up c) (j.up d) → M.Onto F (j.up c) (j.up d) → ∃ f, N.Map f c d ∧ N.Onto f c d ∧ j.up f = F
+@printedSurjection : ∀ {M : Sets} [z : ZF M] {c s : M.obj},
+  Cantor M c → SubHC M s → s ≠ M.empty → ∃ p, M.Map p c s ∧ M.Onto p c s
+@Kernel.pattern : ∀ {M : Sets} [z : ZF M] {c d f p s r : M.obj},
+  Kernel M c p r →
+    M.Map p c s →
+      M.Onto p c s →
+        Separates M c r d f →
+          ∃ b,
+            M.Map b s (M.power d) ∧
+              M.InjOn b s ∧
+                ∀ (x : M.obj),
+                  M.mem x c → ∀ (i : M.obj), M.mem i d → (M.mem i (M.app b (M.app p x)) ↔ M.mem x (M.app f i))
+@model : {M : Sets} → [z : ZF M] → {a : M.obj} → M.isTrans a → Sets
+@Derives.unique : ∀ {M : Sets} [z : ZF M] {a b p v w : M.obj}, Derives M a b p v → Derives M a b p w → v = w
+@internalTruth : ∀ {M : Sets} [z : ZF M] {a b v : M.obj},
+  Stacks M a b →
+    ∀ (φ : Formula),
+      Derives M a b (code M φ) v → ∀ (s : M.obj), M.mem s v ↔ M.mem s b ∧ Holds M (fun x => M.mem x a) (stackView M s) φ
+@levelZero : ∀ {M : Sets} [z : ZF M] (a : M.obj), Level M a M.empty a
+@Level.successor : ∀ {M : Sets} [z : ZF M] {a i t v : M.obj},
+  Level M a i t → Level M a (M.succ i) v → M.isTrans a → DefStage M t v
+@Level.limit : ∀ {M : Sets} [z : ZF M] {a i t : M.obj},
+  Level M a i t →
+    i ≠ M.empty →
+      (∀ (j : M.obj), M.mem j i → M.mem (M.succ j) i) →
+        ∀ (x : M.obj), M.mem x t ↔ ∃ j v, M.mem j i ∧ Level M a j v ∧ M.mem x v
+@Closed.reflect : ∀ {M : Sets} [z : ZF M] {a t δ : M.obj} {φ : Formula},
+  Closed M a δ t φ →
+    ∀ {r : Nat → M.obj}, (∀ (i : Nat), M.mem (r i) t) → (InL M a φ r ↔ Holds M (fun x => M.mem x t) r φ)
+InL : (M : Sets) → [ZF M] → M.obj → Formula → (Nat → M.obj) → Prop
+@separateL : ∀ {M : Sets} [z : ZF M] {a b : M.obj} {r : Nat → M.obj},
+  M.isTrans a →
+    Inner M a b →
+      ∀ (φ : Formula),
+        (∀ (k : Nat), Inner M a (r k)) → ∃ w, Inner M a w ∧ ∀ (x : M.obj), M.mem x w ↔ M.mem x b ∧ InL M a φ (push x r)
+@replaceL : ∀ {M : Sets} [z : ZF M] {a b : M.obj} {r : Nat → M.obj},
+  M.isTrans a →
+    Inner M a b →
+      ∀ (φ : Formula),
+        (∀ (k : Nat), Inner M a (r k)) →
+          (∀ (x : M.obj),
+              M.mem x b →
+                ∃ y,
+                  (Inner M a y ∧ InL M a φ (push y (push x r))) ∧
+                    ∀ (v : M.obj), Inner M a v ∧ InL M a φ (push v (push x r)) → v = y) →
+            ∃ w, Inner M a w ∧ ∀ (y : M.obj), M.mem y w ↔ ∃ x, M.mem x b ∧ Inner M a y ∧ InL M a φ (push y (push x r))
+@canonical : ∀ {M : Sets} [zm : ZF M] {C T : M.obj},
+  Cantor M C → ∀ (h : TC M (M.power C) T), ∃ c, Shared (inc ⋯) c ∧ (inc ⋯).up c = C
+@prune : ∀ {M : Sets} [z : ZF M] {a c d f t l n : M.obj},
+  Cantor M c → CodeFor M a d t l f n → ∃ u b g m, RealImage M c u ∧ CodeFor M a d u b g m
+@wordsReal : ∀ {M : Sets} [z : ZF M] {c d u : M.obj},
+  Cantor M c → AD M → RealImage M c d → Words M d u → RealImage M c u
+@foldExists : ∀ {M : Sets} [z : ZF M] {b r : M.obj}, WF M b r → ∃ f, Fold M b r f
+@foldDown : ∀ {M N : Sets} [zm : ZF M] [zn : ZF N] (j : Inclusion N M) {d r : N.obj} {u : M.obj},
+  Fold M (j.up d) (j.up r) u → ∃ f, Fold N d r f ∧ j.up f = u
+@presentationDown : ∀ {M N : Sets} [zm : ZF M] [zn : ZF N] (j : Inclusion N M),
+  j.Full N.omega →
+    ∀ {D R F : M.obj}, Presentation M D R F → ∃ d r f, Presentation N d r f ∧ j.up d = D ∧ j.up r = R ∧ j.up f = F
+@qhc_verified : ∀ {M : Sets} [z : ZF M],
+  AD M →
+    ∃ c q w,
+      Cantor M c ∧
+        IU611.Quotient M c q ∧
+          IsW M w ∧
+            SubHC M w ∧
+              ¬M.AtMost q w ∧
+                Simultaneous M w ∧
+                  M.AtMost w w ∧
+                    ∀ (s : M.obj), SubHC M s → (Simultaneous M s → M.AtMost s w) ∧ (M.AtMost s w → ¬M.AtMost q s)
+F.adPlusH : ∀ (M : Sets) [Z : ZF M], Formula.holds M.mem (F.params M) F.positiveDeterminacy ↔ ADPlus M
+F.statementH : ∀ (M : Sets) [Z : ZF M], Formula.holds M.mem (F.qhcParams M) F.qhc ↔ QHC M
+@Inclusion.noInjectionDown : ∀ {N : Sets} {M : Sets} [zn : ZF N] [zm : ZF M] (j : Inclusion N M) {s c q : N.obj}
+  {Q : M.obj}, Cantor N c → IU611.Quotient N c q → IU611.Quotient M (j.up c) Q → ¬M.AtMost Q (j.up s) → ¬N.AtMost q s
+@Inclusion.assignmentUp : ∀ {N : Sets} {M : Sets} [zn : ZF N] [zm : ZF M] (j : Inclusion N M) {s c : N.obj},
+  Cantor N c → Cantor M (j.up c) → SubHC N s → Simultaneous N s → Simultaneous M (j.up s)
+def IU611.L.Inner.{u} : (M : Sets) → [ZF M] → M.obj → M.obj → Prop :=
+fun M [ZF M] a x => ∃ i t, Level M a i t ∧ M.mem x t
+def IU611.L.Level.{u} : (M : Sets) → [ZF M] → M.obj → M.obj → M.obj → Prop :=
+fun M [ZF M] a i t => M.Ordinal i ∧ (hierarchy M a).Value i t
+def IU611.L.Grow.{u} : (M : Sets) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M a i f t => ∀ (x : M.obj), M.mem x t ↔ M.mem x a ∨ ∃ j y, M.mem j i ∧ M.atPair f j y ∧ Defined M y x
+def IU611.L.Defined.{u} : (M : Sets) → M.obj → M.obj → Prop :=
+fun M a w => w = M.empty ∨ ∃ b p v s, Stacks M a b ∧ Derives M a b p v ∧ M.mem s b ∧ Slice M a b s v w
+def IU611.L.Derives.{u} : (M : Sets) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M a b p v => ∃ t, M.atPair t p v ∧ ∀ (u : M.obj), M.sub u t → ClosedIn M a b t u → M.atPair u p v
+def IU611.L.Step.{u} : (M : Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M a b u p v =>
+  Atom M b p v ∨
+    (∃ q w k h, M.atPair u q w ∧ M.atPair u k h ∧ Impl M b p v q w k h) ∨ ∃ q w, M.atPair u q w ∧ ForallN M a b p v q w
+def IU611.L.model.{u} : {M : Sets} → [z : ZF M] → {a : M.obj} → M.isTrans a → Sets :=
+fun {M} [ZF M] {a} ha =>
+  { obj := Obj M a, mem := fun x y => M.mem x.val y.val, empty := ⟨M.empty, ⋯⟩,
+    pair := fun x y => ⟨M.pair x.val y.val, ⋯⟩, sUnion := fun x => ⟨M.sUnion x.val, ⋯⟩,
+    power := fun x => ⟨Classical.choose ⋯, ⋯⟩, app := fun f x => ⟨IU611.get M f.val x.val, ⋯⟩, omega := ⟨M.omega, ⋯⟩,
+    omegaOne := ⟨Classical.choose ⋯, ⋯⟩, omegaTwo := ⟨M.empty, ⋯⟩, K := ⟨M.empty, ⋯⟩ }
+def IU611.L.inc.{u} : {M : Sets} → [z : ZF M] → {a : M.obj} → (ha : M.isTrans a) → Inclusion (model ha) M :=
+fun {M} [ZF M] {a} ha => { up := fun x => x.val, injective := ⋯, members := ⋯ }
+def IU611.L.Presentation.{u} : (M : Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M d r f => M.sub d M.omega ∧ Square M r d ∧ Fold M d r f ∧ M.InjOn f d
+def IU611.L.RealImage.{u} : (M : Sets) → M.obj → M.obj → Prop :=
+fun M c b => ∃ d f, M.AtMost d c ∧ M.Map f d b ∧ M.Onto f d b
+structure IU611.L.Shared.{u} {M N : Sets} (j : Inclusion N M) (c : N.obj) : Prop
+number of parameters: 4
+fields:
+  IU611.L.Shared.cantor : Cantor N c
+  IU611.L.Shared.same : Cantor M (j.up c)
+  IU611.L.Shared.full : j.Full c
+  IU611.L.Shared.ordinals : ∀ (x : M.obj), M.Ordinal x → ∃ i, N.Ordinal i ∧ j.up i = x
+constructor:
+  IU611.L.Shared.mk.{u} {M N : Sets} {j : Inclusion N M} {c : N.obj} (cantor : Cantor N c) (same : Cantor M (j.up c))
+    (full : j.Full c) (ordinals : ∀ (x : M.obj), M.Ordinal x → ∃ i, N.Ordinal i ∧ j.up i = x) : Shared j c
+def IU611.L.CodeFor.{u} : (M : Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M a d t l f n =>
+  SyntaxTree M d t l f n ∧ ∀ (x : M.obj), Baire M x → ∃ v, Evaluation M d t l f n x v ∧ (M.mem M.empty v ↔ M.mem x a)
+def IU611.L.BoundedCode.{u} : (M : Sets) → M.obj → M.obj → Prop :=
+fun M a c => ∃ d t l f n, RealImage M c d ∧ CodeFor M a d t l f n
+def IU611.L.Kernel.{u} : (M : Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M c p r => Square M r c ∧ ∀ (x y : M.obj), M.mem x c → M.mem y c → (M.atPair r x y ↔ M.app p x = M.app p y)
+def IU611.L.Reduction.{u} : (M : Sets) → M.obj → M.obj → Prop :=
+fun M c r => ∃ f, M.Map f c c ∧ ∀ (x y : M.obj), M.mem x c → M.mem y c → (E0 M x y ↔ M.atPair r (M.app f x) (M.app f y))
+def IU611.L.Separates.{u} : (M : Sets) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M c r d f =>
+  M.Ordinal d ∧
+    M.Map f d (M.power c) ∧
+      (∀ (i : M.obj), M.mem i d → M.app f i ≠ M.empty) ∧
+        ∀ (x y : M.obj),
+          M.mem x c →
+            M.mem y c → (M.atPair r x y ↔ ∀ (i : M.obj), M.mem i d → (M.mem x (M.app f i) ↔ M.mem y (M.app f i)))
+'IU611.L.Context' does not depend on any axioms
+'IU611.L.Context.base' does not depend on any axioms
+'IU611.L.Context.plus' does not depend on any axioms
+'IU611.L.D' does not depend on any axioms
+'IU611.L.root' does not depend on any axioms
+'IU611.L.here' does not depend on any axioms
+'IU611.L.there' does not depend on any axioms
+'IU611.L.D.congr' depends on axioms: [propext, Quot.sound]
+'IU611.L.zipEnv' does not depend on any axioms
+'IU611.L.D.combine' depends on axioms: [propext, Quot.sound]
+'IU611.L.D.and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.imp' depends on axioms: [propext, Quot.sound]
+'IU611.L.D.not' does not depend on any axioms
+'IU611.L.lower' depends on axioms: [propext, Classical.choice]
+'IU611.L.D.all' depends on axioms: [propext, Classical.choice]
+'IU611.L.D.ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.unary' depends on axioms: [propext, Classical.choice]
+'IU611.L.D.binary' depends on axioms: [propext, Classical.choice]
+'IU611.L.A1' does not depend on any axioms
+'IU611.L.A2' does not depend on any axioms
+'IU611.L.one' does not depend on any axioms
+'IU611.L.two' does not depend on any axioms
+'IU611.L.D.eq' does not depend on any axioms
+'IU611.L.D.mem' does not depend on any axioms
+'IU611.L.D.sub' depends on axioms: [propext, Quot.sound]
+'IU611.L.D.trans' depends on axioms: [propext, Quot.sound]
+'IU611.L.D.ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.prev' depends on axioms: [Quot.sound]
+'IU611.L.separate' depends on axioms: [propext, Classical.choice]
+'IU611.L.replace' depends on axioms: [propext, Classical.choice]
+'IU611.L.buildGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.leastOrd' depends on axioms: [propext, Classical.choice]
+'IU611.L.graphExt' does not depend on any axioms
+'IU611.L.restrictFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.restricted' depends on axioms: [propext]
+'IU611.L.Rule' does not depend on any axioms
+'IU611.L.Rule.Run' does not depend on any axioms
+'IU611.L.Rule.Value' does not depend on any axioms
+'IU611.L.Rule.runD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Rule.valueD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Rule.runRestrict' depends on axioms: [propext]
+'IU611.L.Rule.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Rule.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Rule.past' depends on axioms: [propext]
+'IU611.L.Rule.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Rule.existsRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Rule.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Stacks' does not depend on any axioms
+'IU611.L.Pushes' does not depend on any axioms
+'IU611.L.D.stacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.pushes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.num' does not depend on any axioms
+'IU611.L.numMem' does not depend on any axioms
+'IU611.L.constStack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.stackView' does not depend on any axioms
+'IU611.L.pushView' depends on axioms: [propext, Quot.sound]
+'IU611.L.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Node' does not depend on any axioms
+'IU611.L.Atom' does not depend on any axioms
+'IU611.L.Impl' does not depend on any axioms
+'IU611.L.ForallN' does not depend on any axioms
+'IU611.L.Step' does not depend on any axioms
+'IU611.L.ClosedIn' does not depend on any axioms
+'IU611.L.Derives' does not depend on any axioms
+'IU611.L.D.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.impl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.forallN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.derives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.join' does not depend on any axioms
+'IU611.L.adjoin' does not depend on any axioms
+'IU611.L.joinH' depends on axioms: [propext]
+'IU611.L.adjoinH' depends on axioms: [propext]
+'IU611.L.stepMono' does not depend on any axioms
+'IU611.L.subproof' depends on axioms: [propext, Classical.choice]
+'IU611.L.derivesAtom' depends on axioms: [propext]
+'IU611.L.derivesImpl' depends on axioms: [propext, Classical.choice]
+'IU611.L.derivesAll' depends on axioms: [propext, Classical.choice]
+'IU611.L.Holds' does not depend on any axioms
+'IU611.L.width' does not depend on any axioms
+'IU611.L.finiteSupport' depends on axioms: [propext, Quot.sound]
+'IU611.L.node' does not depend on any axioms
+'IU611.L.code' does not depend on any axioms
+'IU611.L.isNode' does not depend on any axioms
+'IU611.L.satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Slice' does not depend on any axioms
+'IU611.L.Defined' does not depend on any axioms
+'IU611.L.DefStage' does not depend on any axioms
+'IU611.L.D.defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.defStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.defExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.definedBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.conjH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.disjH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.exH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.subH' does not depend on any axioms
+'IU611.L.transH' does not depend on any axioms
+'IU611.L.ordH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.definedSub' does not depend on any axioms
+'IU611.L.selfDefined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.oldDefined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.ordDefined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.defUnique' does not depend on any axioms
+'IU611.L.powerTrans' does not depend on any axioms
+'IU611.L.tcInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.cantorTC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Grow' does not depend on any axioms
+'IU611.L.D.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.growExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.levelExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level.lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.levelZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Level.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.innerOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Inner.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.compareSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.unionOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.leastUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.boundSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.InL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.probeMonoAux' does not depend on any axioms
+'IU611.L.probeMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.probeExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.probeApply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.trueH' depends on axioms: [propext, Quot.sound]
+'IU611.L.D.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.boundsMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.boundsExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Roof' does not depend on any axioms
+'IU611.L.D.roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.roofExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.nextD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.nextExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.stepRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.closedExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Closed.lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Closed.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Closed.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.finiteParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.comprehension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.renH' depends on axioms: [propext]
+'IU611.L.separateL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.replaceL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.pairL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.unionL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.powerL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.pickDomain' does not depend on any axioms
+'IU611.L.domainH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Short.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.firstL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.edgeDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.getL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.upHolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.upPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.innerMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.innerShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.innerOrdinalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.upOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.upTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.modelZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.WF' does not depend on any axioms
+'IU611.L.Fold' does not depend on any axioms
+'IU611.L.Partial' does not depend on any axioms
+'IU611.L.D.wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.partialD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Fold.step' depends on axioms: [propext]
+'IU611.L.foldCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.foldUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.foldMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.foldExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.rangeExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Fold.wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Fold.trans' depends on axioms: [propext]
+'IU611.L.Presentation' does not depend on any axioms
+'IU611.L.inverseOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Presentation.hc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.pres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Product' does not depend on any axioms
+'IU611.L.Small' does not depend on any axioms
+'IU611.L.productExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.powersMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.omegaSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.smallProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.powerToCantor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Reads' does not depend on any axioms
+'IU611.L.D.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.readsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.readsHC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.codeDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.RealImage' does not depend on any axioms
+'IU611.L.AllHC' does not depend on any axioms
+'IU611.L.allHCExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.RealImage.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.subHCRealImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.RealImage.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.printedSurjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.wfDown' depends on axioms: [propext]
+'IU611.L.foldUp' depends on axioms: [propext]
+'IU611.L.foldDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.productUp' depends on axioms: [propext]
+'IU611.L.squareDown' depends on axioms: [propext]
+'IU611.L.presentationDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.hcDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.hcUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.allHCUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.imageFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.subHCDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.streamsSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.twoSub' depends on axioms: [propext, Quot.sound]
+'IU611.L.cantorBaire' depends on axioms: [propext, Quot.sound]
+'IU611.L.cantorSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.realSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Small.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.RealImage.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared' does not depend on any axioms
+'IU611.L.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.naturals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.ontoDown' depends on axioms: [propext]
+'IU611.L.ontoUp' depends on axioms: [propext]
+'IU611.L.Shared.surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.belowImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.squareUp' depends on axioms: [propext]
+'IU611.L.causalDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.dc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.sequencesSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.liftSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Words' does not depend on any axioms
+'IU611.L.wordsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.wordsReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.oneUp' depends on axioms: [propext]
+'IU611.L.twoUp' depends on axioms: [propext]
+'IU611.L.natSuccSub' depends on axioms: [propext, Quot.sound]
+'IU611.L.Shared.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.plays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.through' depends on axioms: [propext, Quot.sound]
+'IU611.L.Shared.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.CodeFor' does not depend on any axioms
+'IU611.L.BoundedCode' does not depend on any axioms
+'IU611.L.D.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.treeEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.mapDom' depends on axioms: [propext]
+'IU611.L.subDom' depends on axioms: [propext]
+'IU611.L.mapSub' does not depend on any axioms
+'IU611.L.restrictMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.mapEmpty' does not depend on any axioms
+'IU611.L.childLength' depends on axioms: [propext]
+'IU611.L.childEq' depends on axioms: [propext]
+'IU611.L.wordIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.childIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.treeDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.evaluationDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.realImageDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.truthIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Witness' does not depend on any axioms
+'IU611.L.Pick' does not depend on any axioms
+'IU611.L.D.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.D.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.pickExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.pickUnique' depends on axioms: [propext]
+'IU611.L.Trace' does not depend on any axioms
+'IU611.L.D.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Trace.sub' does not depend on any axioms
+'IU611.L.Trace.empty' depends on axioms: [propext]
+'IU611.L.subExtMap' depends on axioms: [propext]
+'IU611.L.prefixIn' depends on axioms: [propext]
+'IU611.L.succBelow' depends on axioms: [propext]
+'IU611.L.Trace.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.updateStream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Retained' does not depend on any axioms
+'IU611.L.retainedExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.traceExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.partialRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Retained.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Retained.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.intersect' depends on axioms: [propext, Classical.choice]
+'IU611.L.cantorPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Alphabet' does not depend on any axioms
+'IU611.L.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.rankSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.RealImage.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Renaming' does not depend on any axioms
+'IU611.L.renameExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Renaming.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Renaming.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Renaming.root' does not depend on any axioms
+'IU611.L.Renaming.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Renaming.eval' depends on axioms: [propext]
+'IU611.L.Renaming.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.localCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Kernel' does not depend on any axioms
+'IU611.L.EquivalenceOn' does not depend on any axioms
+'IU611.L.Reduction' does not depend on any axioms
+'IU611.L.Separates' does not depend on any axioms
+'IU611.L.kernelExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Kernel.equiv' does not depend on any axioms
+'IU611.L.Kernel.noReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Kernel.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.power' depends on axioms: [propext]
+'IU611.L.Shared.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.sharpHC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Shared.problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.sharpHC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.filterTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.derivesStep' depends on axioms: [propext, Classical.choice]
+'IU611.L.Derives.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Derives.induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.Node.inj' depends on axioms: [propext]
+'IU611.L.Node.ne' does not depend on any axioms
+'IU611.L.Atom.tags' depends on axioms: [propext]
+'IU611.L.Atom.unique' depends on axioms: [propext]
+'IU611.L.notOneTwo' depends on axioms: [propext]
+'IU611.L.notThreeTwo' depends on axioms: [propext]
+'IU611.L.notThreeOne' depends on axioms: [propext]
+'IU611.L.Atom.notImpl' depends on axioms: [propext]
+'IU611.L.Atom.notAll' depends on axioms: [propext]
+'IU611.L.Derives.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.L.internalTruth' depends on axioms: [propext, Classical.choice, Quot.sound]

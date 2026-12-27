@@ -1,0 +1,505 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/heads.stdin
+LEAN_PATH original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/heads.stdin 9a5d5a1cc17aa8a493d8ee81367d89f323c0b5bf998a99e1074b9cf6150a9990
+input obj/IU11122SignedReadout.olean cba628fd164834cdd26abdf875cf5d55525c3824df9abe8d1fe2e76fef4e461c
+def IU11122.plusQ : {V : IU16410.ZFCModel} → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj :=
+fun {V} a b => V.ordered V.empty (IU11121.ProductSpace.frac a b)
+def IU11122.minusQ : {V : IU16410.ZFCModel} → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj :=
+fun {V} a b => V.ordered V.one (IU11121.ProductSpace.frac a b)
+def IU11122.SignedQ : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V s => ∃ a b, 0 < b ∧ (s = IU11122.plusQ a b ∨ 0 < a ∧ s = IU11122.minusQ a b)
+def IU11122.SignedLT : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V s t =>
+  ∃ q r,
+    s = V.ordered V.empty q ∧ t = V.ordered V.empty r ∧ IU11121.RatLT V.toSets q r ∨
+      s = V.ordered V.one q ∧ t = V.ordered V.empty r ∨
+        s = V.ordered V.one q ∧ t = V.ordered V.one r ∧ IU11121.RatLT V.toSets r q
+IU11122.tag_neq : ∀ (V : IU16410.ZFCModel), V.empty ≠ V.one
+@IU11122.tag_pair : ∀ {V : IU16410.ZFCModel} (x y u v : V.obj), V.ordered x y = V.ordered u v ↔ x = u ∧ y = v
+@IU11122.lt_pp : ∀ {V : IU16410.ZFCModel} {A B C D : IU11121.ProductSpace.N V},
+  0 < B → 0 < D → (IU11122.SignedLT V (IU11122.plusQ A B) (IU11122.plusQ C D) ↔ A * D < C * B)
+@IU11122.lt_mm : ∀ {V : IU16410.ZFCModel} {A B C D : IU11121.ProductSpace.N V},
+  0 < B → 0 < D → (IU11122.SignedLT V (IU11122.minusQ A B) (IU11122.minusQ C D) ↔ C * B < A * D)
+@IU11122.lt_mp : ∀ {V : IU16410.ZFCModel} (a b c d : IU11121.ProductSpace.N V),
+  IU11122.SignedLT V (IU11122.minusQ a b) (IU11122.plusQ c d)
+@IU11122.not_lt_pm : ∀ {V : IU16410.ZFCModel} (a b c d : IU11121.ProductSpace.N V),
+  ¬IU11122.SignedLT V (IU11122.plusQ a b) (IU11122.minusQ c d)
+def IU11122.SignedCut : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V x =>
+  (∃ s, V.mem s x) ∧
+    (∃ t, IU11122.SignedQ V t ∧ ¬V.mem t x) ∧
+      (∀ (s : V.obj), V.mem s x → IU11122.SignedQ V s ∧ ∃ t, V.mem t x ∧ IU11122.SignedLT V s t) ∧
+        ∀ (s t : V.obj), IU11122.SignedQ V s → V.mem t x → IU11122.SignedLT V s t → V.mem s x
+@IU11122.sign_plus : ∀ {V : IU16410.ZFCModel} {B : IU11121.ProductSpace.N V} (a : IU11121.ProductSpace.N V),
+  0 < B → IU11122.SignedQ V (IU11122.plusQ a B)
+@IU11122.sign_minus : ∀ {V : IU16410.ZFCModel} {A B : IU11121.ProductSpace.N V},
+  0 < A → 0 < B → IU11122.SignedQ V (IU11122.minusQ A B)
+def IU11122.denomQ : {V : IU16410.ZFCModel} →
+  IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V :=
+fun {V} a b => b + a + (b + a)
+def IU11122.highQ : {V : IU16410.ZFCModel} → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj :=
+fun {V} a b => IU11121.ProductSpace.frac (b + a + a) (IU11122.denomQ a b)
+def IU11122.lowQ : {V : IU16410.ZFCModel} → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj :=
+fun {V} a b => IU11121.ProductSpace.frac b (IU11122.denomQ a b)
+def IU11122.Interior : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V q => IU11121.PosRat V.toSets q ∧ IU11121.RatLT V.toSets q (IU11121.ProductSpace.frac 1 1)
+@IU11122.pos_den : ∀ {V : IU16410.ZFCModel} {B : IU11121.ProductSpace.N V} (a : IU11121.ProductSpace.N V),
+  0 < B → 0 < IU11122.denomQ a B
+@IU11122.inside_frac : ∀ {V : IU16410.ZFCModel} {A B : IU11121.ProductSpace.N V},
+  0 < B → (IU11122.Interior V (IU11121.ProductSpace.frac A B) ↔ 0 < A ∧ A < B)
+@IU11122.high_in : ∀ {V : IU16410.ZFCModel} {B : IU11121.ProductSpace.N V} (a : IU11121.ProductSpace.N V),
+  0 < B → IU11122.Interior V (IU11122.highQ a B)
+@IU11122.low_in : ∀ {V : IU16410.ZFCModel} {B : IU11121.ProductSpace.N V} (a : IU11121.ProductSpace.N V),
+  0 < B → IU11122.Interior V (IU11122.lowQ a B)
+def IU11122.Rise : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V s u =>
+  ∃ a b, 0 < b ∧ (s = IU11122.plusQ a b ∧ u = IU11122.highQ a b ∨ 0 < a ∧ s = IU11122.minusQ a b ∧ u = IU11122.lowQ a b)
+@IU11122.rise_plus : ∀ {V : IU16410.ZFCModel} {B : IU11121.ProductSpace.N V} (a : IU11121.ProductSpace.N V),
+  0 < B → IU11122.Rise V (IU11122.plusQ a B) (IU11122.highQ a B)
+@IU11122.rise_minus : ∀ {V : IU16410.ZFCModel} {A B : IU11121.ProductSpace.N V},
+  0 < A → 0 < B → IU11122.Rise V (IU11122.minusQ A B) (IU11122.lowQ A B)
+@IU11122.Rise.valid : ∀ {V : IU16410.ZFCModel} {u s : V.obj},
+  IU11122.Rise V s u → IU11122.SignedQ V s ∧ IU11122.Interior V u
+@IU11122.SignedQ.rise : ∀ {V : IU16410.ZFCModel} {s : V.obj}, IU11122.SignedQ V s → ∃ u, IU11122.Rise V s u
+@IU11122.high_high : ∀ {V : IU16410.ZFCModel} {A B C D : IU11121.ProductSpace.N V},
+  0 < B → 0 < D → (IU11121.RatLT V.toSets (IU11122.highQ A B) (IU11122.highQ C D) ↔ A * D < C * B)
+@IU11122.low_low : ∀ {V : IU16410.ZFCModel} {A B C D : IU11121.ProductSpace.N V},
+  0 < B → 0 < D → (IU11121.RatLT V.toSets (IU11122.lowQ A B) (IU11122.lowQ C D) ↔ C * B < A * D)
+@IU11122.low_high : ∀ {V : IU16410.ZFCModel} {A B D : IU11121.ProductSpace.N V},
+  0 < A →
+    0 < B → 0 < D → ∀ (c : IU11121.ProductSpace.N V), IU11121.RatLT V.toSets (IU11122.lowQ A B) (IU11122.highQ c D)
+@IU11122.rat_irrefl : ∀ {V : IU16410.ZFCModel} {q : V.obj}, IU11121.PosRat V.toSets q → ¬IU11121.RatLT V.toSets q q
+@IU11122.rise_order : ∀ {V : IU16410.ZFCModel} {u v t s : V.obj},
+  IU11122.Rise V s u → IU11122.Rise V t v → (IU11122.SignedLT V s t ↔ IU11121.RatLT V.toSets u v)
+def IU11122.SameRatio : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V u q =>
+  IU11121.PosRat V.toSets q ∧
+    ∀ (r : V.obj),
+      IU11121.PosRat V.toSets r →
+        (IU11121.RatLT V.toSets u r ↔ IU11121.RatLT V.toSets q r) ∧
+          (IU11121.RatLT V.toSets r u ↔ IU11121.RatLT V.toSets r q)
+def IU11122.Bridge : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V s q => ∃ u, IU11122.Rise V s u ∧ IU11122.SameRatio V u q
+@IU11122.Rise.bridge : ∀ {V : IU16410.ZFCModel} {u s : V.obj}, IU11122.Rise V s u → IU11122.Bridge V s u
+@IU11122.Bridge.valid : ∀ {V : IU16410.ZFCModel} {q s : V.obj},
+  IU11122.Bridge V s q → IU11122.SignedQ V s ∧ IU11122.Interior V q
+@IU11122.bridge_order : ∀ {V : IU16410.ZFCModel} {q r t s : V.obj},
+  IU11122.Bridge V s q → IU11122.Bridge V t r → (IU11122.SignedLT V s t ↔ IU11121.RatLT V.toSets q r)
+@IU11122.double_ratio : ∀ {V : IU16410.ZFCModel} {A B : IU11121.ProductSpace.N V},
+  0 < A → 0 < B → IU11122.SameRatio V (IU11121.ProductSpace.frac (A + A) (B + B)) (IU11121.ProductSpace.frac A B)
+@IU11122.inverse_plus : ∀ {V : IU16410.ZFCModel} {C : IU11121.ProductSpace.N V},
+  0 < C →
+    ∀ (k : IU11121.ProductSpace.N V),
+      IU11122.Bridge V (IU11122.plusQ k (C + C)) (IU11121.ProductSpace.frac (C + k) (C + k + C))
+@IU11122.inverse_minus : ∀ {V : IU16410.ZFCModel} {A K : IU11121.ProductSpace.N V},
+  0 < A → 0 < K → IU11122.Bridge V (IU11122.minusQ K (A + A)) (IU11121.ProductSpace.frac A (A + (A + K)))
+@IU11122.inverse_ratio : ∀ {V : IU16410.ZFCModel} {q : V.obj}, IU11122.Interior V q → ∃ s, IU11122.Bridge V s q
+@IU11122.signed_irr : ∀ {V : IU16410.ZFCModel} {s : V.obj}, IU11122.SignedQ V s → ¬IU11122.SignedLT V s s
+@IU11122.signed_cross : ∀ {V : IU16410.ZFCModel} {x t s : V.obj},
+  IU11122.SignedCut V x → V.mem s x → IU11122.SignedQ V t → ¬V.mem t x → IU11122.SignedLT V s t
+@IU11122.signed_saturated : ∀ {V : IU16410.ZFCModel} {x q t s : V.obj},
+  IU11122.SignedCut V x → IU11122.Bridge V s q → IU11122.Bridge V t q → (V.mem s x ↔ V.mem t x)
+@IU11122.image_saturated : ∀ {V : IU16410.ZFCModel} {y q r s : V.obj},
+  IU11121.Cut V.toSets y → IU11122.Bridge V s q → IU11122.Bridge V s r → (V.mem q y ↔ V.mem r y)
+def IU11122.RawRise : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V s u =>
+  ∃ a b q v d l,
+    IU11121.Ratio V.toSets q a b ∧
+      IU11121.NatAdd V.toSets b a v ∧
+        IU11121.NatAdd V.toSets v v d ∧
+          IU11121.NatAdd V.toSets v a l ∧
+            (s = V.ordered V.empty q ∧ u = V.ordered l d ∨ a ≠ V.empty ∧ s = V.ordered V.one q ∧ u = V.ordered b d)
+IU11122.dRawRise : ∀ (V : IU16410.ZFCModel) (s u : ℕ), V.D fun z => IU11122.RawRise V (z s) (z u)
+@IU11122.rawRise_iff : ∀ {V : IU16410.ZFCModel} {u s : V.obj}, IU11122.RawRise V s u ↔ IU11122.Rise V s u
+IU11122.dRise : ∀ (V : IU16410.ZFCModel) (s u : ℕ), V.D fun z => IU11122.Rise V (z s) (z u)
+IU11122.dBridge : ∀ (V : IU16410.ZFCModel) (s q : ℕ), V.D fun z => IU11122.Bridge V (z s) (z q)
+IU11122.signed_pool : ∀ (V : IU16410.ZFCModel), ∃ S, ∀ (s : V.obj), V.mem s S ↔ IU11122.SignedQ V s
+def IU11122.Thresholds : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V R => ∀ (s q : V.obj), V.atPair R s q ↔ IU11122.Bridge V s q
+IU11122.make_thresholds : ∀ (V : IU16410.ZFCModel), ∃ R, IU11122.Thresholds V R
+def IU11122.Phi : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V x y => ∀ (q : V.obj), V.mem q y ↔ ∃ s, V.mem s x ∧ IU11122.Bridge V s q
+def IU11122.Psi : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V y x => ∀ (s : V.obj), V.mem s x ↔ ∃ q, V.mem q y ∧ IU11122.Bridge V s q
+IU11122.dPhi : ∀ (V : IU16410.ZFCModel) (x y : ℕ), V.D fun z => IU11122.Phi V (z x) (z y)
+IU11122.dPsi : ∀ (V : IU16410.ZFCModel) (y x : ℕ), V.D fun z => IU11122.Psi V (z y) (z x)
+IU11122.make_phi : ∀ (V : IU16410.ZFCModel) (x : V.obj), ∃ y, IU11122.Phi V x y
+IU11122.make_psi : ∀ (V : IU16410.ZFCModel) (y : V.obj), ∃ x, IU11122.Psi V y x
+@IU11122.normal_mem : ∀ {V : IU16410.ZFCModel} {y q : V.obj}, IU11122.Normalized V y → V.mem q y → IU11122.Interior V q
+@IU11122.sub_gap : ∀ {V : IU16410.ZFCModel} {x y : V.obj}, IU11121.LT V.toSets x y → ∃ q, V.mem q y ∧ ¬V.mem q x
+@IU11122.normal_gap : ∀ {V : IU16410.ZFCModel} {y : V.obj},
+  IU11122.Normalized V y → ∃ q, IU11122.Interior V q ∧ ¬V.mem q y
+@IU11122.phi_test : ∀ {V : IU16410.ZFCModel} {x y q s : V.obj},
+  IU11122.SignedCut V x → IU11122.Phi V x y → IU11122.Bridge V s q → (V.mem q y ↔ V.mem s x)
+@IU11122.psi_test : ∀ {V : IU16410.ZFCModel} {x y q s : V.obj},
+  IU11122.Normalized V y → IU11122.Psi V y x → IU11122.Bridge V s q → (V.mem s x ↔ V.mem q y)
+@IU11122.phi_normalized : ∀ {V : IU16410.ZFCModel} {x y : V.obj},
+  IU11122.SignedCut V x → IU11122.Phi V x y → IU11122.Normalized V y
+@IU11122.psi_signed : ∀ {V : IU16410.ZFCModel} {x y : V.obj},
+  IU11122.Normalized V y → IU11122.Psi V y x → IU11122.SignedCut V x
+@IU11122.psi_phi : ∀ {V : IU16410.ZFCModel} {x y : V.obj}, IU11122.SignedCut V x → IU11122.Phi V x y → IU11122.Psi V y x
+@IU11122.phi_psi : ∀ {V : IU16410.ZFCModel} {x y : V.obj},
+  IU11122.Normalized V y → IU11122.Psi V y x → IU11122.Phi V x y
+@IU11122.psi_unique : ∀ {V : IU16410.ZFCModel} {x y z : V.obj}, IU11122.Psi V y x → IU11122.Psi V y z → x = z
+@IU11122.phi_unique : ∀ {V : IU16410.ZFCModel} {x y z : V.obj}, IU11122.Phi V x y → IU11122.Phi V x z → y = z
+@IU11122.phi_sub : ∀ {V : IU16410.ZFCModel} {x y u v : V.obj},
+  IU11122.SignedCut V x → IU11122.SignedCut V u → IU11122.Phi V x y → IU11122.Phi V u v → (V.sub x u ↔ V.sub y v)
+@IU11122.phi_lt : ∀ {V : IU16410.ZFCModel} {x y u v : V.obj},
+  IU11122.SignedCut V x →
+    IU11122.SignedCut V u → IU11122.Phi V x y → IU11122.Phi V u v → (IU11121.LT V.toSets x u ↔ IU11121.LT V.toSets y v)
+def IU11122.ZeroCut : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V z => ∀ (s : V.obj), V.mem s z ↔ IU11122.SignedQ V s ∧ IU11122.SignedLT V s (IU11122.plusQ 0 1)
+@IU11122.zero_minus : ∀ {V : IU16410.ZFCModel} {z : V.obj} {A B : IU11121.ProductSpace.N V},
+  IU11122.ZeroCut V z → 0 < A → 0 < B → V.mem (IU11122.minusQ A B) z
+@IU11122.zero_plus : ∀ {V : IU16410.ZFCModel} {z : V.obj} {B : IU11121.ProductSpace.N V},
+  IU11122.ZeroCut V z → ∀ (a : IU11121.ProductSpace.N V), 0 < B → ¬V.mem (IU11122.plusQ a B) z
+@IU11122.zero_unique : ∀ {V : IU16410.ZFCModel} {x z : V.obj}, IU11122.ZeroCut V z → IU11122.ZeroCut V x → z = x
+@IU11122.mid_half : ∀ {V : IU16410.ZFCModel}, IU11122.highQ 0 1 = IU11121.ProductSpace.frac 1 (1 + 1)
+@IU11122.half_zero : ∀ {V : IU16410.ZFCModel} {a z : V.obj},
+  IU11121.ProductSpace.Weight 1 (1 + 1) a → IU11122.Psi V a z → IU11122.ZeroCut V z
+@IU11122.middle_iff : ∀ {V : IU16410.ZFCModel} {x y a : V.obj},
+  IU11122.SignedCut V x → IU11122.Phi V x y → IU11121.ProductSpace.Weight 1 (1 + 1) a → (y = a ↔ IU11122.ZeroCut V x)
+@IU11122.signed_trichotomy : ∀ {V : IU16410.ZFCModel} {x y : V.obj},
+  IU11122.SignedCut V x → IU11122.SignedCut V y → IU11121.LT V.toSets x y ∨ x = y ∨ IU11121.LT V.toSets y x
+@IU11122.signed_duplicate : ∀ {V : IU16410.ZFCModel} {x t s : V.obj},
+  IU11122.SignedCut V x →
+    IU11122.SignedQ V s →
+      IU11122.SignedQ V t → ¬IU11122.SignedLT V s t → ¬IU11122.SignedLT V t s → (V.mem s x ↔ V.mem t x)
+@IU11122.duplicate_plus : ∀ {V : IU16410.ZFCModel} {x : V.obj} {A B C D : IU11121.ProductSpace.N V},
+  IU11122.SignedCut V x → 0 < B → 0 < D → A * D = C * B → (V.mem (IU11122.plusQ A B) x ↔ V.mem (IU11122.plusQ C D) x)
+@IU11122.duplicate_minus : ∀ {V : IU16410.ZFCModel} {x : V.obj} {A B C D : IU11121.ProductSpace.N V},
+  IU11122.SignedCut V x →
+    0 < A → 0 < B → 0 < C → 0 < D → A * D = C * B → (V.mem (IU11122.minusQ A B) x ↔ V.mem (IU11122.minusQ C D) x)
+@IU11122.excludes_endpoints : ∀ {V : IU16410.ZFCModel} {x y o : V.obj},
+  IU11122.SignedCut V x → IU11122.Phi V x y → IU11121.UnitOne V.toSets o → y ≠ V.empty ∧ IU11121.LT V.toSets y o
+def IU11122.NegativePart : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V x m =>
+  ∀ (q : V.obj),
+    V.mem q m ↔
+      IU11121.PosRat V.toSets q ∧
+        ∃ r, IU11121.PosRat V.toSets r ∧ IU11121.RatLT V.toSets q r ∧ ¬V.mem (V.ordered V.one r) x
+IU11122.make_negative_part : ∀ (V : IU16410.ZFCModel) (x : V.obj), ∃ m, IU11122.NegativePart V x m
+@IU11122.minus_signed : ∀ {V : IU16410.ZFCModel} {q : V.obj},
+  IU11121.PosRat V.toSets q → IU11122.SignedQ V (V.ordered V.one q)
+@IU11122.minus_lower : ∀ {V : IU16410.ZFCModel} {x q r : V.obj},
+  IU11122.SignedCut V x →
+    IU11121.PosRat V.toSets r → IU11121.RatLT V.toSets q r → V.mem (V.ordered V.one q) x → V.mem (V.ordered V.one r) x
+@IU11122.minus_bound : ∀ {V : IU16410.ZFCModel} {x : V.obj},
+  IU11122.SignedCut V x → ∃ q, IU11121.PosRat V.toSets q ∧ V.mem (V.ordered V.one q) x
+@IU11122.minus_rounded : ∀ {V : IU16410.ZFCModel} {x r : V.obj},
+  IU11122.SignedCut V x →
+    IU11121.PosRat V.toSets r →
+      V.mem (V.ordered V.one r) x →
+        ∃ q, IU11121.PosRat V.toSets q ∧ IU11121.RatLT V.toSets q r ∧ V.mem (V.ordered V.one q) x
+@IU11122.negative_exclusion : ∀ {V : IU16410.ZFCModel} {x y q : V.obj},
+  IU11122.SignedCut V x → IU11122.NegativePart V x y → V.mem (V.ordered V.one q) x → ¬V.mem q y
+@IU11122.negative_cut : ∀ {V : IU16410.ZFCModel} {x y : V.obj},
+  IU11122.SignedCut V x → IU11122.NegativePart V x y → IU11121.Cut V.toSets y
+@IU11122.negative_strict : ∀ {V : IU16410.ZFCModel} {x y r : V.obj},
+  IU11122.SignedCut V x →
+    IU11122.NegativePart V x y →
+      IU11121.PosRat V.toSets r →
+        (V.mem (V.ordered V.one r) x ↔ ∃ q, IU11121.PosRat V.toSets q ∧ IU11121.RatLT V.toSets q r ∧ ¬V.mem q y)
+@IU11122.phi_negative : ∀ {V : IU16410.ZFCModel} {x y z : V.obj} {A K : IU11121.ProductSpace.N V},
+  IU11122.SignedCut V x →
+    IU11122.Phi V x y →
+      IU11122.NegativePart V x z →
+        0 < A →
+          0 < K →
+            (V.mem (IU11121.ProductSpace.frac A (A + (A + K))) y ↔
+              ∃ q,
+                IU11121.PosRat V.toSets q ∧ IU11121.RatLT V.toSets q (IU11121.ProductSpace.frac K (A + A)) ∧ ¬V.mem q z)
+@IU11122.phi_nonnegative : ∀ {V : IU16410.ZFCModel} {x y : V.obj} {C : IU11121.ProductSpace.N V},
+  IU11122.SignedCut V x →
+    IU11122.Phi V x y →
+      0 < C →
+        ∀ (k : IU11121.ProductSpace.N V),
+          V.mem (IU11121.ProductSpace.frac (C + k) (C + k + C)) y ↔ V.mem (IU11122.plusQ k (C + C)) x
+@IU11122.signed_space : ∀ {V : IU16410.ZFCModel} {I : V.obj},
+  IU11121.Interval V.toSets I → ∃ S, ∀ (x : V.obj), V.mem x S ↔ IU11122.SignedCut V x
+structure IU11122.SignedMaps (V : IU16410.ZFCModel) (S I f g : V.obj) : Prop
+number of parameters: 5
+fields:
+  IU11122.SignedMaps.signed : ∀ (x : V.obj), V.mem x S ↔ IU11122.SignedCut V x
+  IU11122.SignedMaps.interval : IU11121.Interval V.toSets I
+  IU11122.SignedMaps.forward : V.Map f S I
+  IU11122.SignedMaps.inverse : V.Map g I S
+  IU11122.SignedMaps.normalize : ∀ (x : V.obj), V.mem x S → IU11122.Phi V x (V.app f x)
+  IU11122.SignedMaps.unscale : ∀ (y : V.obj), V.mem y I → IU11122.Psi V y (V.app g y)
+constructor:
+  IU11122.SignedMaps.mk {V : IU16410.ZFCModel} {S I f g : V.obj}
+    (signed : ∀ (x : V.obj), V.mem x S ↔ IU11122.SignedCut V x) (interval : IU11121.Interval V.toSets I)
+    (forward : V.Map f S I) (inverse : V.Map g I S) (normalize : ∀ (x : V.obj), V.mem x S → IU11122.Phi V x (V.app f x))
+    (unscale : ∀ (y : V.obj), V.mem y I → IU11122.Psi V y (V.app g y)) : IU11122.SignedMaps V S I f g
+@IU11122.signed_maps : ∀ {V : IU16410.ZFCModel} {I : V.obj},
+  IU11121.Interval V.toSets I → ∃ S f g, IU11122.SignedMaps V S I f g
+@IU11122.SignedMaps.left : ∀ {V : IU16410.ZFCModel} {x f g S I : V.obj},
+  IU11122.SignedMaps V S I f g → IU11122.SignedCut V x → V.app g (V.app f x) = x
+@IU11122.SignedMaps.right : ∀ {V : IU16410.ZFCModel} {y f g S I : V.obj},
+  IU11122.SignedMaps V S I f g → IU11122.Normalized V y → V.app f (V.app g y) = y
+@IU11122.SignedMaps.increasing : ∀ {V : IU16410.ZFCModel} {x y f g S I : V.obj},
+  IU11122.SignedMaps V S I f g →
+    IU11122.SignedCut V x →
+      IU11122.SignedCut V y → (IU11121.LT V.toSets x y ↔ IU11121.LT V.toSets (V.app f x) (V.app f y))
+@IU11122.SignedMaps.inverse_increasing : ∀ {V : IU16410.ZFCModel} {x y f g S I : V.obj},
+  IU11122.SignedMaps V S I f g →
+    IU11122.Normalized V x →
+      IU11122.Normalized V y → (IU11121.LT V.toSets (V.app g x) (V.app g y) ↔ IU11121.LT V.toSets x y)
+@IU11122.SignedMaps.middle : ∀ {V : IU16410.ZFCModel} {a f g S I : V.obj},
+  IU11122.SignedMaps V S I f g →
+    IU11121.ProductSpace.Weight 1 (1 + 1) a →
+      IU11122.SignedCut V (V.app g a) ∧ IU11122.ZeroCut V (V.app g a) ∧ V.app f (V.app g a) = a
+@IU11122.signed_fallback : ∀ {V : IU16410.ZFCModel} {b a f g S I Lc J W : V.obj},
+  IU11122.Decoder V b J I a Lc →
+    IU11122.SignedMaps V S I f g →
+      V.mem W J →
+        (¬∃ y, IU11122.Normalized V y ∧ IU11122.CutLimit V W y) →
+          V.app Lc W = a ∧
+            V.app g (V.app Lc W) = V.app g a ∧
+              IU11122.SignedCut V (V.app g (V.app Lc W)) ∧ IU11122.ZeroCut V (V.app g (V.app Lc W))
+@IU11122.check_tag_one : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11121.Extension.check P gen V.one = (IU11121.Extension.extension P gen).one
+@IU11122.check_plus : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  (a b : IU11121.ProductSpace.N V),
+  IU11121.Extension.check P gen (IU11122.plusQ a b) = IU11122.plusQ (IU11122.carry P gen a) (IU11122.carry P gen b)
+@IU11122.check_minus : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  (a b : IU11121.ProductSpace.N V),
+  IU11121.Extension.check P gen (IU11122.minusQ a b) = IU11122.minusQ (IU11122.carry P gen a) (IU11122.carry P gen b)
+@IU11122.check_high : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  (a b : IU11121.ProductSpace.N V),
+  IU11121.Extension.check P gen (IU11122.highQ a b) = IU11122.highQ (IU11122.carry P gen a) (IU11122.carry P gen b)
+@IU11122.check_low : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  (a b : IU11121.ProductSpace.N V),
+  IU11121.Extension.check P gen (IU11122.lowQ a b) = IU11122.lowQ (IU11122.carry P gen a) (IU11122.carry P gen b)
+@IU11122.rise_check : ∀ {V : IU16410.ZFCModel} {q s : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11122.Rise V s q →
+    IU11122.Rise (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen s) (IU11121.Extension.check P gen q)
+@IU11122.rise_from_ground : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  {s q : (IU11121.Extension.extension P gen).obj},
+  IU11122.Rise (IU11121.Extension.extension P gen) s q →
+    ∃ t u, IU11122.Rise V t u ∧ IU11121.Extension.check P gen t = s ∧ IU11121.Extension.check P gen u = q
+@IU11122.check_comparison : ∀ {V : IU16410.ZFCModel} {q r : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11121.PosRat V.toSets q →
+    IU11121.PosRat V.toSets r →
+      (IU11121.RatLT (IU11121.Extension.extension P gen).toSets (IU11121.Extension.check P gen q)
+          (IU11121.Extension.check P gen r) ↔
+        IU11121.RatLT V.toSets q r)
+@IU11122.check_same : ∀ {V : IU16410.ZFCModel} {u q : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11121.PosRat V.toSets u →
+    IU11121.PosRat V.toSets q →
+      (IU11122.SameRatio (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen u)
+          (IU11121.Extension.check P gen q) ↔
+        IU11122.SameRatio V u q)
+@IU11122.bridge_check : ∀ {V : IU16410.ZFCModel} {q s : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11122.Bridge V s q →
+    IU11122.Bridge (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen s)
+      (IU11121.Extension.check P gen q)
+@IU11122.bridge_from_ground : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  {s q : (IU11121.Extension.extension P gen).obj},
+  IU11122.Bridge (IU11121.Extension.extension P gen) s q →
+    ∃ t r, IU11122.Bridge V t r ∧ IU11121.Extension.check P gen t = s ∧ IU11121.Extension.check P gen r = q
+@IU11122.bridge_iff_check : ∀ {V : IU16410.ZFCModel} {q s : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11122.Bridge (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen s)
+      (IU11121.Extension.check P gen q) ↔
+    IU11122.Bridge V s q
+@IU11122.edge_from_ground : ∀ {V : IU16410.ZFCModel} {b : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  {s q : (IU11121.Extension.extension P gen).obj},
+  (IU11121.Extension.extension P gen).atPair (IU11121.Extension.check P gen b) s q →
+    ∃ t r, IU11121.Extension.check P gen t = s ∧ IU11121.Extension.check P gen r = q
+@IU11122.check_thresholds : ∀ {V : IU16410.ZFCModel} {b : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11122.Thresholds V b → IU11122.Thresholds (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen b)
+def IU11122.liftFormula : IU16410.Formula :=
+IU11121.Forcing.Syntax.ex (IU11121.Forcing.Syntax.both (IU16410.Formula.mem 0 2) (IU11121.Forcing.Syntax.entry 3 0 1))
+IU11122.lift_holds : ∀ (V : IU16410.ZFCModel) (env : ℕ → V.obj) (q : V.obj),
+  IU16410.Formula.holds V.mem (IU16410.push q env) IU11122.liftFormula ↔ ∃ s, V.mem s (env 0) ∧ V.atPair (env 1) s q
+def IU11122.FixedSub : {V : IU16410.ZFCModel} →
+  IU11121.Forcing.Order V.toSets → V.obj → V.obj → IU16410.Formula → (ℕ → V.obj) → Prop :=
+fun {V} R a σ φ env =>
+  ∀ (u p : V.obj), V.atPair σ u p ↔ IU11121.Forcing.Entry R p u a ∧ IU11121.Forcing.Forces R (IU16410.push u env) φ p
+@IU11122.fixed_sub_value : ∀ {V : IU16410.ZFCModel} {a : V.obj} {R : IU11121.Forcing.Order V.toSets} {G : Set V.obj}
+  (gen : IU11121.Forcing.Generic R G) {σ : V.obj} {φ : IU16410.Formula} {env : ℕ → V.obj},
+  IU11122.FixedSub R a σ φ env →
+    ∀ (z : gen.Domain),
+      gen.mem z (gen.name σ) ↔
+        gen.mem z (gen.name a) ∧ IU16410.Formula.holds gen.mem (IU16410.push z (gen.name ∘ env)) φ
+def IU11122.NormalName : {V : IU16410.ZFCModel} →
+  {R : IU11121.Forcing.Order V.toSets} → IU11121.Extension.Presentation R → V.obj → V.obj → Prop :=
+fun {V} {R} P τ σ =>
+  ∃ Q B a β T,
+    (∀ (q : V.obj), V.mem q Q ↔ IU11121.PosRat V.toSets q) ∧
+      IU11122.Thresholds V B ∧
+        IU11121.Extension.Checked V P.carrier Q a ∧
+          IU11121.Extension.Checked V P.carrier B β ∧
+            V.Product (IU16410.CohenRealization.BinaryNames.childBound V a) P.carrier T ∧
+              V.mem σ (V.power T) ∧ IU11122.FixedSub R a σ IU11122.liftFormula (IU16410.push τ (V.env β))
+@IU11122.make_normal_name : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) (τ : V.obj), ∃ σ, IU11122.NormalName P τ σ
+@IU11122.check_positive_pool : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G) {Q : V.obj},
+  (∀ (q : V.obj), V.mem q Q ↔ IU11121.PosRat V.toSets q) →
+    ∀ (q : (IU11121.Extension.extension P gen).obj),
+      (IU11121.Extension.extension P gen).mem q (IU11121.Extension.check P gen Q) ↔
+        IU11121.PosRat (IU11121.Extension.extension P gen).toSets q
+@IU11122.normal_name_value : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G) {τ σ : V.obj},
+  IU11122.NormalName P τ σ → IU11122.Phi (IU11121.Extension.extension P gen) (gen.name τ) (gen.name σ)
+@IU11122.normal_name_cut : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G) {τ σ : V.obj},
+  IU11122.NormalName P τ σ →
+    IU11122.SignedCut (IU11121.Extension.extension P gen) (gen.name τ) →
+      IU11122.Normalized (IU11121.Extension.extension P gen) (gen.name σ) ∧
+        IU11122.Psi (IU11121.Extension.extension P gen) (gen.name σ) (gen.name τ)
+def IU11122.Undo : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V J I a Lc S f g out =>
+  IU11122.SignedMaps V S I f g ∧
+    V.Map out J S ∧
+      (∀ (W : V.obj), V.mem W J → V.app out W = V.app g (V.app Lc W)) ∧
+        ∀ (W : V.obj),
+          V.mem W J →
+            (¬∃ y, IU11122.Normalized V y ∧ IU11122.CutLimit V W y) →
+              V.app Lc W = a ∧ V.app out W = V.app g a ∧ IU11122.ZeroCut V (V.app out W)
+@IU11122.make_undo : ∀ {V : IU16410.ZFCModel} {b a J I Lc : V.obj},
+  IU11122.Decoder V b J I a Lc → ∃ S f g out, IU11122.Undo V J I a Lc S f g out
+@IU11122.undo_reads : ∀ {V : IU16410.ZFCModel} {x y b a f g J I S W Lc out : V.obj},
+  IU11122.Decoder V b J I a Lc →
+    IU11122.Undo V J I a Lc S f g out →
+      IU11122.SignedCut V x →
+        IU11122.Phi V x y →
+          V.mem W J →
+            IU11122.CutLimit V W y → V.app f x = y ∧ V.app Lc W = y ∧ V.app g (V.app Lc W) = x ∧ V.app out W = x
+@IU11122.negative_boundary : ∀ {V : IU16410.ZFCModel} {x y : V.obj} {A B : IU11121.ProductSpace.N V},
+  IU11122.SignedCut V x →
+    IU11122.NegativePart V x y →
+      0 < A →
+        0 < B →
+          IU11121.ProductSpace.Weight A B y → ¬V.mem (IU11121.ProductSpace.frac A B) y ∧ ¬V.mem (IU11122.minusQ A B) x
+def IU11122.SignedBelow : {V : IU16410.ZFCModel} →
+  {j k x b μ : V.obj} →
+    (fair : IU11121.FairProduct V.toSets k j x b μ) →
+      IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯) → V.obj → V.obj → Prop :=
+fun {V} {j k x b μ} fair P p τ =>
+  ∀ {G : Set V.obj} (g : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+    p ∈ G → IU11122.SignedCut (IU11121.Extension.extension P g) (g.name τ)
+def IU11122.ReadsSigned : {V : IU16410.ZFCModel} →
+  {j k x b μ : V.obj} →
+    (fair : IU11121.FairProduct V.toSets k j x b μ) →
+      IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯) →
+        {G : Set V.obj} →
+          IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G →
+            V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun {V} {j k x b μ} fair P {G} gen p τ σ d U Z =>
+  have O := IU11121.Extension.randomOver fair P gen;
+  (IU11121.Extension.extension P gen).mem (O.old p) O.G ∧
+    (IU11121.Extension.extension P gen).Val O.G (O.old τ) (gen.name τ) ∧
+      (IU11121.Extension.extension P gen).Val O.G (O.old σ) (gen.name σ) ∧
+        IU11122.SignedCut (IU11121.Extension.extension P gen) (gen.name τ) ∧
+          IU11122.Normalized (IU11121.Extension.extension P gen) (gen.name σ) ∧
+            IU11122.Phi (IU11121.Extension.extension P gen) (gen.name τ) (gen.name σ) ∧
+              IU11122.Psi (IU11121.Extension.extension P gen) (gen.name σ) (gen.name τ) ∧
+                IU11122.Dyadic (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen d) ∧
+                  ∃ F W,
+                    IU11122.ArrayRead fair P gen F ∧
+                      (∀ (i v : V.obj),
+                          V.mem i j →
+                            V.mem v V.two →
+                              ((IU11121.Extension.extension P gen).app F (IU11121.Extension.check P gen i) =
+                                  IU11121.Extension.check P gen v ↔
+                                ∃ e ∈ G, IU11121.Forcing.BitEvent V.toSets x i v e)) ∧
+                        IU11122.Eval (IU11121.Extension.extension P gen) F (IU11121.Extension.check P gen d)
+                            (IU11121.Extension.check P gen U) (IU11121.Extension.check P gen Z) W ∧
+                          (∀ (W' : (IU11121.Extension.extension P gen).obj),
+                              IU11122.Eval (IU11121.Extension.extension P gen) F (IU11121.Extension.check P gen d)
+                                  (IU11121.Extension.check P gen U) (IU11121.Extension.check P gen Z) W' →
+                                W' = W) ∧
+                            IU11122.GridRead (IU11121.Extension.extension P gen) W (gen.name σ)
+                                (IU11121.Extension.check P gen d) ∧
+                              IU11122.CutLimit (IU11121.Extension.extension P gen) W (gen.name σ) ∧
+                                ∃ B J I a Lc S f g out,
+                                  IU11122.Decoder (IU11121.Extension.extension P gen) B J I a Lc ∧
+                                    (IU11121.Extension.extension P gen).mem W J ∧
+                                      IU11122.Undo (IU11121.Extension.extension P gen) J I a Lc S f g out ∧
+                                        (IU11121.Extension.extension P gen).app f (gen.name τ) = gen.name σ ∧
+                                          (IU11121.Extension.extension P gen).app Lc W = gen.name σ ∧
+                                            (IU11121.Extension.extension P gen).app g
+                                                  ((IU11121.Extension.extension P gen).app Lc W) =
+                                                gen.name τ ∧
+                                              (IU11121.Extension.extension P gen).app out W = gen.name τ
+@IU11122.read_signed : ∀ {V : IU16410.ZFCModel} {j k x b d p μ U Z τ σ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+  IU11122.NormalName P τ σ →
+    IU11122.SignedCut (IU11121.Extension.extension P gen) (gen.name τ) →
+      IU11122.ReadsValue fair P gen p σ d U Z → IU11122.ReadsSigned fair P gen p τ σ d U Z
+def IU11122.SignedReadback : {V : IU16410.ZFCModel} →
+  {j k x b μ : V.obj} →
+    (fair : IU11121.FairProduct V.toSets k j x b μ) →
+      IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun {V} {j k x b μ} fair P p τ σ q eMap =>
+  ∃ s y c r h v w,
+    V.sub s j ∧
+      V.AtMost s V.omega ∧
+        IU11121.ProductSpace.Algebra V s y c ∧
+          IU11121.Meas V.toSets x b y c r ∧
+            IU11121.ProductSpace.Restricts V x s r ∧
+              V.Map h V.omega c ∧
+                (∀ (n : V.obj), V.mem n V.omega → IU11121.Pre V.toSets x r (V.app h n) (V.app eMap n)) ∧
+                  V.mem v c ∧
+                    IU11121.UnionSeq V.toSets h v ∧
+                      V.mem w b ∧
+                        IU11121.UnionSeq V.toSets eMap w ∧
+                          IU11121.Pre V.toSets x r v w ∧
+                            IU11122.ListedRows V k s ∧
+                              ∃ ν d f U H Z,
+                                IU11121.Probability V.toSets y c ν ∧
+                                  IU11122.PushLaw V x b μ c r ν ∧
+                                    IU11122.Tables V s y c ν q h d f U H ∧
+                                      IU11122.Packed V d U H Z ∧
+                                        IU11122.TotalEval V d U Z ∧
+                                          (∀ (n : V.obj),
+                                              V.mem n V.omega →
+                                                IU11122.SimpleMeas V s y c (V.app U n) (V.app Z n) (V.app d n) ∧
+                                                  IU11122.SimpleMeas V j x b (V.app U n) (V.app Z n) (V.app d n)) ∧
+                                            (∃ a t,
+                                                V.mem a c ∧
+                                                  V.app ν a = V.empty ∧
+                                                    (∀ (z : V.obj),
+                                                        V.mem z a ↔ V.mem z y ∧ ¬IU11122.EventuallyOff V f z) ∧
+                                                      V.mem t b ∧ IU11121.Pre V.toSets x r a t ∧ V.app μ t = V.empty) ∧
+                                              IU11122.GoodFactor V y q h d f U Z ∧
+                                                ∀ {G : Set V.obj}
+                                                  (g : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+                                                  p ∈ G →
+                                                    IU11122.TotalEval (IU11121.Extension.extension P g)
+                                                        (IU11121.Extension.check P g d) (IU11121.Extension.check P g U)
+                                                        (IU11121.Extension.check P g Z) ∧
+                                                      IU11122.ReadsValue fair P g p σ d U Z ∧
+                                                        IU11122.ReadsSigned fair P g p τ σ d U Z
+@IU11122.signed_from_finite : ∀ {V : IU16410.ZFCModel} {j k x b p q μ τ σ eMap : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ)
+  (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)),
+  IU11122.SignedBelow fair P p τ →
+    IU11122.NormalName P τ σ → IU11122.FiniteReadback fair P p σ q eMap → IU11122.SignedReadback fair P p τ σ q eMap
+@IU11122.signed_pattern_reader : ∀ {V : IU16410.ZFCModel} {j k x b p μ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ)
+  (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)),
+  IU11121.Positive V.toSets b μ p →
+    ∀ (τ : V.obj),
+      IU11122.SignedBelow fair P p τ →
+        ∃ σ Q q eMap,
+          IU11122.NormalName P τ σ ∧
+            IU11122.RatioCodes V Q q ∧ IU11122.Bank fair P p σ q eMap ∧ IU11122.SignedReadback fair P p τ σ q eMap
+exit 0

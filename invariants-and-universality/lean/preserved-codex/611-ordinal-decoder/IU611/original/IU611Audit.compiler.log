@@ -1,0 +1,612 @@
+@qhc_verified : ∀ {M : Sets} [z : ZF M],
+  AD M →
+    ∃ c q w,
+      Cantor M c ∧
+        IU611.Quotient M c q ∧
+          IsW M w ∧
+            SubHC M w ∧
+              ¬M.AtMost q w ∧
+                Simultaneous M w ∧
+                  M.AtMost w w ∧
+                    ∀ (s : M.obj), SubHC M s → (Simultaneous M s → M.AtMost s w) ∧ (M.AtMost s w → ¬M.AtMost q s)
+@qhc_verified_in_language : ∀ {M : Sets} [z : ZF M],
+  Formula.holds M.mem (F.params M) F.positiveDeterminacy →
+    ∃ c q w,
+      Cantor M c ∧
+        IU611.Quotient M c q ∧
+          IsW M w ∧
+            SubHC M w ∧
+              ¬M.AtMost q w ∧
+                Simultaneous M w ∧
+                  M.AtMost w w ∧
+                    ∀ (s : M.obj), SubHC M s → (Simultaneous M s → M.AtMost s w) ∧ (M.AtMost s w → ¬M.AtMost q s)
+@noInjectionPower : ∀ {M : Sets} [z : ZF M] {c d q : M.obj},
+  AD M → Cantor M c → IU611.Quotient M c q → M.Ordinal d → ¬M.AtMost q (M.power d)
+@qhc_two_to_three : ∀ {M : Sets} [z : ZF M] {w s : M.obj}, IsW M w → SubHC M s → Simultaneous M s → M.AtMost s w
+@qhc_three_to_one : ∀ {M : Sets} [z : ZF M] {c q w s : M.obj},
+  AD M → Cantor M c → IU611.Quotient M c q → IsW M w → M.AtMost s w → ¬M.AtMost q s
+@qhc_sharpness : ∀ {M : Sets} [z : ZF M],
+  AD M →
+    ∃ c q w,
+      Cantor M c ∧
+        IU611.Quotient M c q ∧
+          IsW M w ∧
+            SubHC M w ∧ ¬M.AtMost q w ∧ Simultaneous M w ∧ M.AtMost w w ∧ ∀ (s : M.obj), M.AtMost s w → ¬M.AtMost q s
+@canonicalPair : ∀ {M : Sets} [z : ZF M], ∃ p, CanonicalPair M p ∧ PairOrd M p
+@codeGraph : ∀ {M : Sets} [z : ZF M] {p h w s : M.obj},
+  PairOrd M p →
+    IsW M w →
+      SubHC M s →
+        GraphOn M h s →
+          (∀ (x : M.obj), M.mem x s → ∃ t, TC M x t ∧ WellOrder M (M.app h x) t) →
+            ∃ g, M.Map g s w ∧ (∀ (a : M.obj), M.mem a s → Assigned M p h a (M.app g a)) ∧ M.InjOn g s
+@recover : ∀ {M : Sets} [z : ZF M] {f a r g t p η ξ c b u s : M.obj},
+  PairOrd M p →
+    TC M a t →
+      TC M b u →
+        WellOrder M r t →
+          WellOrder M s u →
+            Ranked M t r f →
+              Ranked M u s g → M.mem η M.omegaOne → M.mem ξ M.omegaOne → Code M p a t f η c → Code M p b u g ξ c → a = b
+@Inclusion.noInjectionDown : ∀ {N : Sets} {M : Sets} [zn : ZF N] [zm : ZF M] (j : Inclusion N M) {s c q : N.obj}
+  {Q : M.obj}, Cantor N c → IU611.Quotient N c q → IU611.Quotient M (j.up c) Q → ¬M.AtMost Q (j.up s) → ¬N.AtMost q s
+@Inclusion.assignmentUp : ∀ {N : Sets} {M : Sets} [zn : ZF N] [zm : ZF M] (j : Inclusion N M) {s c : N.obj},
+  Cantor N c → Cantor M (j.up c) → SubHC N s → Simultaneous N s → Simultaneous M (j.up s)
+@Inclusion.fullOfSurjection : ∀ {N : Sets} {M : Sets} [zn : ZF N] [zm : ZF M] (j : Inclusion N M) {a b f : N.obj},
+  j.Full a → N.Map f a b → N.Onto f a b → j.Full b
+F.adPlusH : ∀ (M : Sets) [Z : ZF M], Formula.holds M.mem (F.params M) F.positiveDeterminacy ↔ ADPlus M
+F.statementH : ∀ (M : Sets) [Z : ZF M], Formula.holds M.mem (F.qhcParams M) F.qhc ↔ QHC M
+@evaluationUnique : ∀ {M : Sets} [z : ZF M] {f x d t l n v w : M.obj},
+  SyntaxTree M d t l f n → Evaluation M d t l f n x v → Evaluation M d t l f n x w → v = w
+class IU611.ZF.{u} (M : Sets) : Prop
+number of parameters: 1
+fields:
+  IU611.ZF.ext : ∀ (a b : M.obj), (∀ (x : M.obj), M.mem x a ↔ M.mem x b) → a = b
+  IU611.ZF.empty_spec : ∀ (x : M.obj), ¬M.mem x M.empty
+  IU611.ZF.pair_spec : ∀ (a b x : M.obj), M.mem x (M.pair a b) ↔ x = a ∨ x = b
+  IU611.ZF.union_spec : ∀ (a x : M.obj), M.mem x (M.sUnion a) ↔ ∃ b, M.mem b a ∧ M.mem x b
+  IU611.ZF.power_spec : ∀ (a x : M.obj), M.mem x (M.power a) ↔ M.sub x a
+  IU611.ZF.infinity : M.inductiveSet M.omega ∧ ∀ (a : M.obj), M.inductiveSet a → M.sub M.omega a
+  IU611.ZF.foundation : ∀ (a : M.obj), a ≠ M.empty → ∃ b, M.mem b a ∧ ∀ (x : M.obj), M.mem x b → ¬M.mem x a
+  IU611.ZF.separation : ∀ (p : Formula) (s : Nat → M.obj) (a : M.obj),
+      ∃ b, ∀ (x : M.obj), M.mem x b ↔ M.mem x a ∧ Formula.holds M.mem (push x s) p
+  IU611.ZF.replacement : ∀ (p : Formula) (s : Nat → M.obj) (a : M.obj),
+      (∀ (x : M.obj),
+          M.mem x a →
+            ∃ y,
+              Formula.holds M.mem (push y (push x s)) p ∧
+                ∀ (z : M.obj), Formula.holds M.mem (push z (push x s)) p → z = y) →
+        ∃ b, ∀ (y : M.obj), M.mem y b ↔ ∃ x, M.mem x a ∧ Formula.holds M.mem (push y (push x s)) p
+  IU611.ZF.application : ∀ (f x y : M.obj), M.atPair f x y → (∀ (z : M.obj), M.atPair f x z → z = y) → M.app f x = y
+  IU611.ZF.omegaOne_spec : ∀ (a : M.obj), M.mem a M.omegaOne ↔ M.Ordinal a ∧ M.AtMost a M.omega
+constructor:
+  IU611.ZF.mk.{u} {M : Sets} (ext : ∀ (a b : M.obj), (∀ (x : M.obj), M.mem x a ↔ M.mem x b) → a = b)
+    (empty_spec : ∀ (x : M.obj), ¬M.mem x M.empty) (pair_spec : ∀ (a b x : M.obj), M.mem x (M.pair a b) ↔ x = a ∨ x = b)
+    (union_spec : ∀ (a x : M.obj), M.mem x (M.sUnion a) ↔ ∃ b, M.mem b a ∧ M.mem x b)
+    (power_spec : ∀ (a x : M.obj), M.mem x (M.power a) ↔ M.sub x a)
+    (infinity : M.inductiveSet M.omega ∧ ∀ (a : M.obj), M.inductiveSet a → M.sub M.omega a)
+    (foundation : ∀ (a : M.obj), a ≠ M.empty → ∃ b, M.mem b a ∧ ∀ (x : M.obj), M.mem x b → ¬M.mem x a)
+    (separation :
+      ∀ (p : Formula) (s : Nat → M.obj) (a : M.obj),
+        ∃ b, ∀ (x : M.obj), M.mem x b ↔ M.mem x a ∧ Formula.holds M.mem (push x s) p)
+    (replacement :
+      ∀ (p : Formula) (s : Nat → M.obj) (a : M.obj),
+        (∀ (x : M.obj),
+            M.mem x a →
+              ∃ y,
+                Formula.holds M.mem (push y (push x s)) p ∧
+                  ∀ (z : M.obj), Formula.holds M.mem (push z (push x s)) p → z = y) →
+          ∃ b, ∀ (y : M.obj), M.mem y b ↔ ∃ x, M.mem x a ∧ Formula.holds M.mem (push y (push x s)) p)
+    (application : ∀ (f x y : M.obj), M.atPair f x y → (∀ (z : M.obj), M.atPair f x z → z = y) → M.app f x = y)
+    (omegaOne_spec : ∀ (a : M.obj), M.mem a M.omegaOne ↔ M.Ordinal a ∧ M.AtMost a M.omega) : ZF M
+def IU611.QHC.{u} : Sets → Prop :=
+fun M =>
+  ∃ c q w,
+    Cantor M c ∧
+      IU611.Quotient M c q ∧
+        IsW M w ∧
+          SubHC M w ∧
+            ¬M.AtMost q w ∧
+              Simultaneous M w ∧
+                M.AtMost w w ∧
+                  ∀ (s : M.obj), SubHC M s → (¬M.AtMost q s ↔ Simultaneous M s) ∧ (Simultaneous M s ↔ M.AtMost s w)
+def IU611.AD.{u} : Sets → Prop :=
+fun M =>
+  ∀ (B : M.obj),
+    Space M B →
+      ∀ (a : M.obj),
+        Square M a B →
+          (∃ f, M.Map f B B ∧ Causal M B f true ∧ ∀ (y : M.obj), M.mem y B → M.atPair a (M.app f y) y) ∨
+            ∃ g, M.Map g B B ∧ Causal M B g false ∧ ∀ (x : M.obj), M.mem x B → ¬M.atPair a x (M.app g x)
+def IU611.Causal.{u} : (M : Sets) → M.obj → M.obj → Bool → Prop :=
+fun M B f first =>
+  ∀ (n : M.obj),
+    M.mem n M.omega →
+      ∀ (x y : M.obj),
+        M.mem x B →
+          M.mem y B →
+            (∀ (i : M.obj), M.mem i (if first = true then n else M.succ n) → M.app x i = M.app y i) →
+              M.app (M.app f x) n = M.app (M.app f y) n
+structure IU611.ADPlus.{u} (M : Sets) : Prop
+number of parameters: 1
+fields:
+  IU611.ADPlus.ad : AD M
+  IU611.ADPlus.dc : DCR M
+  IU611.ADPlus.ordinal : OrdinalAD M
+  IU611.ADPlus.borel : ∀ (a : M.obj), (∀ (x : M.obj), M.mem x a → Baire M x) → InfinityBorel M a
+constructor:
+  IU611.ADPlus.mk.{u} {M : Sets} (ad : AD M) (dc : DCR M) (ordinal : OrdinalAD M)
+    (borel : ∀ (a : M.obj), (∀ (x : M.obj), M.mem x a → Baire M x) → InfinityBorel M a) : ADPlus M
+def IU611.OrdinalAD.{u} : Sets → Prop :=
+fun M =>
+  ∃ c θ,
+    Cantor M c ∧
+      IsTheta M c θ ∧
+        ∀ (d : M.obj),
+          M.mem d θ →
+            ∀ (p : M.obj),
+              (∀ (x : M.obj), M.mem x p ↔ M.Map x M.omega d) →
+                ∀ (f : M.obj),
+                  GraphOn M f p →
+                    (∀ (x : M.obj), M.mem x p → Baire M (M.app f x)) →
+                      ContinuousReadout M d f →
+                        ∀ (a : M.obj),
+                          (∀ (y : M.obj), M.mem y a → Baire M y) → Determined M d fun x => M.mem (M.app f x) a
+def IU611.DCR.{u} : Sets → Prop :=
+fun M =>
+  ∀ (a r : M.obj),
+    (∀ (x : M.obj), M.mem x a → Baire M x) →
+      Square M r a →
+        (∀ (x : M.obj), M.mem x a → ∃ y, M.mem y a ∧ M.atPair r x y) →
+          ∀ (x : M.obj),
+            M.mem x a →
+              ∃ f,
+                M.Map f M.omega a ∧
+                  M.app f M.empty = x ∧ ∀ (n : M.obj), M.mem n M.omega → M.atPair r (M.app f n) (M.app f (M.succ n))
+def IU611.InfinityBorel.{u} : (M : Sets) → M.obj → Prop :=
+fun M a =>
+  ∃ d tree leaf labels neg,
+    SyntaxTree M d tree leaf labels neg ∧
+      ∀ (x : M.obj), Baire M x → ∃ v, Evaluation M d tree leaf labels neg x v ∧ (M.mem M.empty v ↔ M.mem x a)
+def IU611.Simultaneous.{u} : (M : Sets) → M.obj → Prop :=
+fun M s => ∃ f, GraphOn M f s ∧ ∀ (a : M.obj), M.mem a s → ∃ t, TC M a t ∧ WellOrder M (M.app f a) t
+def IU611.HC.{u} : (M : Sets) → M.obj → Prop :=
+fun M a => ∃ t, TC M a t ∧ M.AtMost t M.omega
+def IU611.TC.{u} : (M : Sets) → M.obj → M.obj → Prop :=
+fun M a t => M.mem a t ∧ M.isTrans t ∧ ∀ (b : M.obj), M.mem a b → M.isTrans b → M.sub t b
+def IU611.Cantor.{u} : (M : Sets) → M.obj → Prop :=
+fun M c => ∀ (x : M.obj), M.mem x c ↔ M.Map x M.omega M.two
+def IU611.Quotient.{u} : (M : Sets) → M.obj → M.obj → Prop :=
+fun M c q => ∀ (a : M.obj), M.mem a q ↔ ∃ x, M.mem x c ∧ Orbit M c x a
+def IU611.IsW.{u} : (M : Sets) → M.obj → Prop :=
+fun M w => ∀ (a : M.obj), M.mem a w ↔ M.sub a M.omegaOne ∧ M.AtMost a M.omega
+def IU611.E0.{u} : (M : Sets) → M.obj → M.obj → Prop :=
+fun M x y => ∃ n, M.mem n M.omega ∧ ∀ (i : M.obj), M.mem i M.omega → ¬M.mem i n → M.app x i = M.app y i
+def IU611.WellOrder.{u} : (M : Sets) → M.obj → M.obj → Prop :=
+fun M r a =>
+  Square M r a ∧
+    (∀ (x : M.obj), M.mem x a → ¬M.atPair r x x) ∧
+      (∀ (x y z : M.obj), M.mem x a → M.mem y a → M.mem z a → M.atPair r x y → M.atPair r y z → M.atPair r x z) ∧
+        (∀ (x y : M.obj), M.mem x a → M.mem y a → x = y ∨ M.atPair r x y ∨ M.atPair r y x) ∧
+          ∀ (b : M.obj), M.sub b a → b ≠ M.empty → ∃ x, M.mem x b ∧ ∀ (y : M.obj), M.mem y b → ¬M.atPair r y x
+theorem IU611.qhc_verified.{u} : ∀ {M : Sets} [z : ZF M],
+  AD M →
+    ∃ c q w,
+      Cantor M c ∧
+        IU611.Quotient M c q ∧
+          IsW M w ∧
+            SubHC M w ∧
+              ¬M.AtMost q w ∧
+                Simultaneous M w ∧
+                  M.AtMost w w ∧
+                    ∀ (s : M.obj), SubHC M s → (Simultaneous M s → M.AtMost s w) ∧ (M.AtMost s w → ¬M.AtMost q s) :=
+fun {M} [ZF M] ad =>
+  Exists.casesOn (qhc_sharpness ad) fun c h =>
+    Exists.casesOn h fun q h =>
+      Exists.casesOn h fun w h =>
+        And.casesOn h fun hc right =>
+          And.casesOn right fun hq right =>
+            And.casesOn right fun hw right =>
+              And.casesOn right fun k right =>
+                And.casesOn right fun h1 right =>
+                  And.casesOn right fun h2 right =>
+                    And.casesOn right fun h3 obstruction =>
+                      Exists.intro c
+                        (Exists.intro q
+                          (Exists.intro w
+                            ⟨hc,
+                              ⟨hq, ⟨hw, ⟨k, ⟨h1, ⟨h2, ⟨h3, fun s hs => ⟨qhc_two_to_three hw hs, obstruction s⟩⟩⟩⟩⟩⟩⟩⟩))
+theorem IU611.qhc_verified_in_language.{u} : ∀ {M : Sets} [z : ZF M],
+  Formula.holds M.mem (F.params M) F.positiveDeterminacy →
+    ∃ c q w,
+      Cantor M c ∧
+        IU611.Quotient M c q ∧
+          IsW M w ∧
+            SubHC M w ∧
+              ¬M.AtMost q w ∧
+                Simultaneous M w ∧
+                  M.AtMost w w ∧
+                    ∀ (s : M.obj), SubHC M s → (Simultaneous M s → M.AtMost s w) ∧ (M.AtMost s w → ¬M.AtMost q s) :=
+fun {M} [ZF M] h => qhc_verified ((F.adPlusH M).mp h).ad
+'IU611.ZF' does not depend on any axioms
+'IU611.GraphOn' does not depend on any axioms
+'IU611.Square' does not depend on any axioms
+'IU611.WellOrder' does not depend on any axioms
+'IU611.TC' does not depend on any axioms
+'IU611.HC' does not depend on any axioms
+'IU611.SubHC' does not depend on any axioms
+'IU611.Simultaneous' does not depend on any axioms
+'IU611.IsW' does not depend on any axioms
+'IU611.Cantor' does not depend on any axioms
+'IU611.E0' does not depend on any axioms
+'IU611.Orbit' does not depend on any axioms
+'IU611.Quotient' does not depend on any axioms
+'IU611.Baire' does not depend on any axioms
+'IU611.Word' does not depend on any axioms
+'IU611.Through' does not depend on any axioms
+'IU611.Turn' does not depend on any axioms
+'IU611.Positions' does not depend on any axioms
+'IU611.Follows' does not depend on any axioms
+'IU611.Wins' does not depend on any axioms
+'IU611.Determined' does not depend on any axioms
+'IU611.Space' does not depend on any axioms
+'IU611.Causal' does not depend on any axioms
+'IU611.AD' does not depend on any axioms
+'IU611.DCR' does not depend on any axioms
+'IU611.IsTheta' does not depend on any axioms
+'IU611.ContinuousReadout' does not depend on any axioms
+'IU611.OrdinalAD' does not depend on any axioms
+'IU611.Child' does not depend on any axioms
+'IU611.SyntaxTree' does not depend on any axioms
+'IU611.Evaluation' does not depend on any axioms
+'IU611.InfinityBorel' does not depend on any axioms
+'IU611.ADPlus' does not depend on any axioms
+'IU611.QHC' does not depend on any axioms
+'IU611.single' depends on axioms: [propext]
+'IU611.orderedMem' does not depend on any axioms
+'IU611.both' depends on axioms: [propext]
+'IU611.either' depends on axioms: [propext]
+'IU611.orderedEq' depends on axioms: [propext]
+'IU611.val' depends on axioms: [propext]
+'IU611.graph' does not depend on any axioms
+'IU611.F.neg' does not depend on any axioms
+'IU611.F.conj' does not depend on any axioms
+'IU611.F.disj' does not depend on any axioms
+'IU611.F.iffP' does not depend on any axioms
+'IU611.F.ex' does not depend on any axioms
+'IU611.F.eqH' does not depend on any axioms
+'IU611.F.memH' does not depend on any axioms
+'IU611.F.impH' does not depend on any axioms
+'IU611.F.allH' does not depend on any axioms
+'IU611.F.negH' does not depend on any axioms
+'IU611.F.conjH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.disjH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.iffH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.exH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.sub' does not depend on any axioms
+'IU611.F.pair' does not depend on any axioms
+'IU611.F.op' does not depend on any axioms
+'IU611.F.edge' does not depend on any axioms
+'IU611.F.rel' does not depend on any axioms
+'IU611.F.func' does not depend on any axioms
+'IU611.F.inj' does not depend on any axioms
+'IU611.F.le' does not depend on any axioms
+'IU611.F.subH' depends on axioms: [propext, Quot.sound]
+'IU611.F.pairH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.opH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.edgeH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.funcH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.leH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.tailEq' does not depend on any axioms
+'IU611.F.orbit' does not depend on any axioms
+'IU611.F.orbitH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.env' does not depend on any axioms
+'IU611.makeW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.joinMem' depends on axioms: [propext]
+'IU611.rect' does not depend on any axioms
+'IU611.rectMem' depends on axioms: [propext]
+'IU611.powerMaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.setsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.DefRel' does not depend on any axioms
+'IU611.F.liftRen' does not depend on any axioms
+'IU611.F.ren' does not depend on any axioms
+'IU611.F.renH' depends on axioms: [propext]
+'IU611.makeGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.subRefl' does not depend on any axioms
+'IU611.subsetTrans' does not depend on any axioms
+'IU611.subExt' does not depend on any axioms
+'IU611.succMem' depends on axioms: [propext]
+'IU611.irreflexive' depends on axioms: [propext]
+'IU611.succTrans' depends on axioms: [propext]
+'IU611.succOrdinal' depends on axioms: [propext]
+'IU611.F.trans' does not depend on any axioms
+'IU611.F.ord' does not depend on any axioms
+'IU611.F.transH' depends on axioms: [propext, Quot.sound]
+'IU611.F.ordH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.emptyOrdinal' does not depend on any axioms
+'IU611.natOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.omegaTrans' depends on axioms: [propext, Quot.sound]
+'IU611.ordinalSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.ordinalCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.omegaOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.e0Refl' does not depend on any axioms
+'IU611.e0Symm' does not depend on any axioms
+'IU611.e0Trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.orbitExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.orbitEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.subsetInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.atMostTrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.injectionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.getMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.blank' does not depend on any axioms
+'IU611.F.next' does not depend on any axioms
+'IU611.F.output' does not depend on any axioms
+'IU611.F.getAt' does not depend on any axioms
+'IU611.F.blankH' depends on axioms: [propext, Quot.sound]
+'IU611.F.nextH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.getH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.T' does not depend on any axioms
+'IU611.T.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.T.denotes' does not depend on any axioms
+'IU611.T.denotesH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.T.mem' does not depend on any axioms
+'IU611.T.eq' does not depend on any axioms
+'IU611.T.memH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.T.eqH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.T.numH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.DefPred' does not depend on any axioms
+'IU611.minimal' depends on axioms: [propext]
+'IU611.induct' depends on axioms: [propext]
+'IU611.pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.leSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.zeroSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.agreeSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.getVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.natVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.streamEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.zeroStream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.approx' does not depend on any axioms
+'IU611.approxH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.fixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.succEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.nonzero' depends on axioms: [propext]
+'IU611.tailB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.consB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.causalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.fixedBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.pairFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.pairSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.FirstWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.firstDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.firstAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.secondAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.payoffSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.race' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.hitF' does not depend on any axioms
+'IU611.codesF' does not depend on any axioms
+'IU611.rangeCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.rangeAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.tailHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.disjointRanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.rangeApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Lex' does not depend on any axioms
+'IU611.asymmetric' does not depend on any axioms
+'IU611.compareLex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.testDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.readTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.noInjectionPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.omegaOneOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.noInjectionW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.qhc_three_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Lower' does not depend on any axioms
+'IU611.closure' does not depend on any axioms
+'IU611.ByOrdinal' does not depend on any axioms
+'IU611.Ordinals' does not depend on any axioms
+'IU611.memberOrd' does not depend on any axioms
+'IU611.lowerOrd' does not depend on any axioms
+'IU611.lowerSub' does not depend on any axioms
+'IU611.notLower' depends on axioms: [propext]
+'IU611.closureMem' depends on axioms: [propext]
+'IU611.closureTC' depends on axioms: [propext]
+'IU611.ordinalOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.lower' does not depend on any axioms
+'IU611.F.inOrder' does not depend on any axioms
+'IU611.F.inOrderH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.orderFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.wAttains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.RecSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.PairNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.separatedDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.pairNatExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.binarySet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.constantStreams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.countableChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.injMap' does not depend on any axioms
+'IU611.F.injMapH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.marked' does not depend on any axioms
+'IU611.F.markedH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.records' does not depend on any axioms
+'IU611.recordExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.getInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.recordTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.recordsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.selectedRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.leastLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.defLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.labelUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.countableClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.wSubHC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.qhc_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Down' does not depend on any axioms
+'IU611.Ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Segment' does not depend on any axioms
+'IU611.Possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.down' does not depend on any axioms
+'IU611.F.ranked' does not depend on any axioms
+'IU611.F.image' does not depend on any axioms
+'IU611.F.downH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.imageH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.possibleDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.fullDown' does not depend on any axioms
+'IU611.segmentExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.downSegment' does not depend on any axioms
+'IU611.rankCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.rankInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.rankImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.maximalRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.extendRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.rankExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.countableRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Key' does not depend on any axioms
+'IU611.PairDomain' does not depend on any axioms
+'IU611.Lt3' does not depend on any axioms
+'IU611.Before' does not depend on any axioms
+'IU611.PairOrder' does not depend on any axioms
+'IU611.F.key' does not depend on any axioms
+'IU611.F.keyH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.keyExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.keyUnique' depends on axioms: [propext]
+'IU611.orderExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.orderAt' depends on axioms: [propext]
+'IU611.ordLt' does not depend on any axioms
+'IU611.keyMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.maxLexWellOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.countableSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.countableSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.pairOrderRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.PairOrd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.CanonicalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.canonicalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.tc' does not depend on any axioms
+'IU611.F.tcH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.entry' does not depend on any axioms
+'IU611.assignedDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.natBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.entryBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.codeCountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.codeExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.differentTags' depends on axioms: [propext]
+'IU611.readRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.readEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.tcUnique' does not depend on any axioms
+'IU611.assignedUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.codeGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.qhc_two_to_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.square' does not depend on any axioms
+'IU611.F.squareH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.streamSpace' does not depend on any axioms
+'IU611.F.streamH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.causal' does not depend on any axioms
+'IU611.F.causalH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.gameClause' does not depend on any axioms
+'IU611.F.gameAD' does not depend on any axioms
+'IU611.F.gameH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.hasRange' does not depend on any axioms
+'IU611.F.getGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.graphOn' does not depend on any axioms
+'IU611.F.graphOnH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.turn' does not depend on any axioms
+'IU611.F.turnH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.positions' does not depend on any axioms
+'IU611.F.posH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.follows' does not depend on any axioms
+'IU611.F.followsH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.wins' does not depend on any axioms
+'IU611.F.winsH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.pullbackGame' does not depend on any axioms
+'IU611.F.pullbackH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.onto' does not depend on any axioms
+'IU611.F.ontoMap' does not depend on any axioms
+'IU611.F.ontoMapH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.theta' does not depend on any axioms
+'IU611.F.thetaH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.continuous' does not depend on any axioms
+'IU611.F.continuousH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.reals' does not depend on any axioms
+'IU611.F.ordinalClause' does not depend on any axioms
+'IU611.F.params' does not depend on any axioms
+'IU611.F.ordinalH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.dcClause' does not depend on any axioms
+'IU611.F.dcH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.word' does not depend on any axioms
+'IU611.F.child' does not depend on any axioms
+'IU611.F.wordH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.childH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.syntaxClause' does not depend on any axioms
+'IU611.F.treeEnv' does not depend on any axioms
+'IU611.F.syntaxH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.evaluationClause' does not depend on any axioms
+'IU611.F.evaluationH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.borelClause' does not depend on any axioms
+'IU611.F.borelH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.positiveDeterminacy' does not depend on any axioms
+'IU611.F.adPlusH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.evaluationUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.wellOrder' does not depend on any axioms
+'IU611.F.wellOrderH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.simultaneous' does not depend on any axioms
+'IU611.F.simultaneousH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.subHC' does not depend on any axioms
+'IU611.F.subHCH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.quotientF' does not depend on any axioms
+'IU611.F.quotientH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.F.qhcParams' does not depend on any axioms
+'IU611.F.qhc' does not depend on any axioms
+'IU611.F.statementH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion' does not depend on any axioms
+'IU611.Inclusion.Full' does not depend on any axioms
+'IU611.Inclusion.mem' depends on axioms: [propext]
+'IU611.Inclusion.sub' depends on axioms: [propext]
+'IU611.Inclusion.trans' depends on axioms: [propext]
+'IU611.Inclusion.empty' depends on axioms: [propext]
+'IU611.Inclusion.pair' depends on axioms: [propext]
+'IU611.Inclusion.ordered' depends on axioms: [propext]
+'IU611.Inclusion.edge' depends on axioms: [propext]
+'IU611.Inclusion.evaluate' depends on axioms: [propext]
+'IU611.Inclusion.graphUp' depends on axioms: [propext]
+'IU611.Inclusion.mapUp' depends on axioms: [propext]
+'IU611.Inclusion.mapDown' depends on axioms: [propext]
+'IU611.Inclusion.atMostUp' depends on axioms: [propext]
+'IU611.Inclusion.fullOfInjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.succ' depends on axioms: [propext]
+'IU611.Inclusion.ordinal' depends on axioms: [propext]
+'IU611.Inclusion.inductiveIff' depends on axioms: [propext]
+'IU611.Inclusion.omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.tcUp' depends on axioms: [propext]
+'IU611.Inclusion.woUp' depends on axioms: [propext]
+'IU611.Inclusion.subHCUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.simultaneousUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.fullOfSurjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.fullOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.orbitUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.quotientUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.noInjectionDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.Inclusion.assignmentUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.qhc_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU611.qhc_verified_in_language' depends on axioms: [propext, Classical.choice, Quot.sound]

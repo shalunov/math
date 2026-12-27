@@ -1,0 +1,15 @@
+import IU4101RectangleGuard
+#check IU4101RectangleGuard.edge_word_code
+#print axioms IU4101RectangleGuard.edge_word_code
+#check IU4101RectangleGuard.edge_word_exact
+#print axioms IU4101RectangleGuard.edge_word_exact
+#check IU4101RectangleGuard.append_edge_guard
+#print axioms IU4101RectangleGuard.append_edge_guard
+#check IU4101RectangleGuard.restore_chart_coordinate
+#print axioms IU4101RectangleGuard.restore_chart_coordinate
+#check IU4101RectangleGuard.next_pinned_prototype
+#print axioms IU4101RectangleGuard.next_pinned_prototype
+#check IU4101RectangleGuard.actual_aligned_row_bank
+#print axioms IU4101RectangleGuard.actual_aligned_row_bank
+#check IU4101RectangleGuard.next_pinned_signed_guard
+#print axioms IU4101RectangleGuard.next_pinned_signed_guard

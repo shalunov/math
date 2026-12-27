@@ -1,0 +1,13 @@
+import IU4101RectangleRows
+#check IU4101RectangleRows.lower_of_code
+#print axioms IU4101RectangleRows.lower_of_code
+#check IU4101RectangleRows.rankzero_test
+#print axioms IU4101RectangleRows.rankzero_test
+#check IU4101RectangleRows.rankone_test
+#print axioms IU4101RectangleRows.rankone_test
+#check IU4101RectangleRows.row_of_rectangles
+#print axioms IU4101RectangleRows.row_of_rectangles
+#check IU4101RectangleRows.rendered_row
+#print axioms IU4101RectangleRows.rendered_row
+#check IU4101RectangleRows.finite_row_extension
+#print axioms IU4101RectangleRows.finite_row_extension
