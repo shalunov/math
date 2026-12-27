@@ -1,0 +1,5 @@
+# §17.9.5: actual ordinary host normalization with supplied presentations (scoped)
+
+The checked original host tuple graph on J, common carrier bound Y and indexed global bases yield ordinary same-extension Basis and Operations, normalized SIN and metric tests, and the original product obstruction under that supplied structure. The proof does not synthesize a raw carrier/basis presentation uniformly from arbitrary weights, complete the guest construction, or close the printed theorem.
+
+Fourteen proof sources and the independent audit source, strict and named receipts, remain original. All 127 previous source/object identities match the immutable preceding proof. To avoid duplicating the 1.4 MB repeated compiler inventory, [LEDGER-ASSEMBLY.tsv](LEDGER-ASSEMBLY.tsv) pins the earlier public parts plus the exact new normal-text delta for each ledger: concatenate donor paths in order, take the stated number of physical lines from the indicated side, then join the delta in the indicated order. Both reconstructed portable content hashes and the original raw hashes are given. No records removed, no compiled artifacts distributed. [Original scope](ORIGINAL-README.md).
