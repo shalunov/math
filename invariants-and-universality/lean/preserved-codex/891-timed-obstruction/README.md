@@ -1,0 +1,5 @@
+# §8.9.1: actual timed AD, fair Borel probability and ordered obstruction (scoped)
+
+[Timed AD](src/IU891TimedAD.lean), [probability](src/IU891CoinProbability.lean), [cylinder values](src/IU891CoinCylinder.lean) and [ordered obstruction](src/IU891TimedClient.lean) are on the same original carriers. The scope includes the actual coded increasing-continuity law and a realized obstruction under the literal hypotheses; it does not eliminate RandomInCategory or supply native Fair-to-OuterNull, uniform selection, reverse null, or the whole result. [Exact original crosswalk](ORIGINAL-README.md).
+
+Twenty exact new original strict/named checks and 167 audited declarations. The 407 original incoming compiler receipts are preserved in normal text shards; [the index](receipts/RETAINED-COMPILE-INDEX.tsv) gives archive names, exact UTF-8 byte offsets/lengths and both hashes, with any original build prefix normalization declared. The 607 exact pinned providers and complete original module order are recorded.

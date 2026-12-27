@@ -1,0 +1,136 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean --trust=0 -DwarningAsError=true -j2 --stdin
+import IU891TimedRealization
+import IU892BothArms
+#check @IU892Transfer.first_arm
+#print axioms IU892Transfer.first_arm
+#check @IU891.Timed.random_in_category_obstruction
+#check @IU891.Timed.realized_obstruction
+#check @IU891.Timed.random_miss
+#check @IU891.Timed.category_step
+open IU823FO (Model)
+open IU862.Native.Bridge (bits encode)
+open IU.SmallTests (OuterNull NullBorel)
+attribute [local instance] IU891.Timed.structureOf
+-- Types of the missing random-step and final NULL conversions only.
+#check (∀ (M : Model) (_ : IU823FO.AD M) (μ : M.obj), IU822Internal.fairCoin μ →
+  ∀ b : M.obj, M.sub b (bits M) →
+  IU881.Fair M (fun z => ¬ M.mem (encode z) b) → OuterNull μ b (bits M) M.omega)
+#check (∀ (M : Model) (_ : IU823FO.AD M) (μ : M.obj), IU822Internal.fairCoin μ →
+  ∀ e : M.obj, NullBorel μ e (bits M) M.omega → IU881.Fair M (fun z => ¬ M.mem (encode z) e))
+@IU892Transfer.first_arm : ∀ {X : Type u_1} [inst : IU.SmallTests.L.Structure X] {w c n t H : X},
+  IU.SmallTests.ZF X →
+    IU.SmallTests.Omega w →
+      IU.SmallTests.CantorSpace c w →
+        ∀ {P : X},
+          IU.SmallTests.AD w →
+            ∀ {D' : X},
+              IU.SmallTests.Prefix P n c w →
+                IU.SmallTests.PowerOf H n c →
+                  IU.SmallTests.ProductOf D' H c →
+                    IU.SmallTests.MapTo t D' c → IU.SmallTests.ManyThin P n t c w → IU.SmallTests.FirstArm P n t c w
+'IU892Transfer.first_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU891.Timed.random_in_category_obstruction : ∀ {M : IU823FO.Model} {W T : IU891.Ordered.Word M} {F : M.obj},
+  IU823FO.AD M →
+    IU891.Ordered.RandomInCategory W T F →
+      ∃ i t,
+        T.site i t ∧
+          have n := IU891.Ordered.randIndex W T F i t;
+          have u := T.par i t;
+          have H := IU891.Timed.histories n;
+          W.cat n ∧
+            (∀ (A : M.obj),
+                M.sub A (IU881.degrees M) →
+                  ((IU881.Fair M fun z => M.mem (IU823FO.degree (IU823FO.join u z)) A) ↔
+                    IU882.Big M (IU891.Ordered.wordLaw W.w n) fun p =>
+                      IU882.Comeager M fun z =>
+                        M.mem (IU823FO.read M (IU891.Ordered.randSection W T F i t p) (IU882.cls z)) A)) ∧
+              ∃ μ,
+                IU822Internal.fairCoin μ ∧
+                  IU.SmallTests.Probability μ (IU862.Native.Bridge.bits M) M.omega ∧
+                    IU.SmallTests.Prefix (IU891.Timed.schedule W n μ) n.v (IU862.Native.Bridge.bits M) M.omega ∧
+                      ∀ (e : M.obj),
+                        (IU881.Fair M fun z => ¬M.mem (IU862.Native.Bridge.encode z) e) →
+                          ∃ B,
+                            M.mem B (IU891.Ordered.wordLaw W.w n) ∧
+                              M.mem M.empty (IU891.Timed.passed W n B) ∧
+                                (∀ j < n,
+                                    ∀ (x : M.obj),
+                                      IU.SmallTests.MapTo x j.v (IU862.Native.Bridge.bits M) →
+                                        M.mem x (IU891.Timed.passed W n B) →
+                                          if M.mem j.v W.tags then
+                                            ∃ b,
+                                              IU.SmallTests.Miss b (IU891.Timed.passed W n B) x j.v
+                                                  (IU862.Native.Bridge.bits M) ∧
+                                                IU881.Fair M fun z => ¬M.mem (IU862.Native.Bridge.encode z) b
+                                          else
+                                            IU.SmallTests.Step (IU891.Timed.schedule W n μ) (IU891.Timed.passed W n B) x
+                                              j.v (IU862.Native.Bridge.bits M) M.omega) ∧
+                                  ∀ (x : M.obj),
+                                    M.mem x H →
+                                      M.mem x (IU891.Timed.passed W n B) →
+                                        (∃ y, IU.SmallTests.Get (IU891.Timed.eligible W T F i t) x y) ∧
+                                          ∀ (L : M.obj),
+                                            IU.SmallTests.Get (IU891.Timed.eligible W T F i t) x (IU823FO.read M L x) →
+                                              (∀ (j : IU823FO.N M),
+                                                  IU.SmallTests.Thin (IU891.Timed.test H u L j) x
+                                                    (IU862.Native.Bridge.bits M) M.omega) ∧
+                                                ∃ j v,
+                                                  IU.SmallTests.Get (IU891.Timed.bank H u L) j.v v ∧
+                                                    ¬IU.SmallTests.FirstGood v x e (IU862.Native.Bridge.bits M) M.omega
+@IU891.Timed.realized_obstruction : ∀ {M : IU823FO.Model} {W T : IU891.Ordered.Word M} {F : M.obj},
+  IU823FO.AD M →
+    IU891.Ordered.RandomInCategory W T F →
+      ∃ i t,
+        T.site i t ∧
+          have n := IU891.Ordered.randIndex W T F i t;
+          have u := T.par i t;
+          have H := IU891.Timed.histories n;
+          W.cat n ∧
+            ∀ (e : M.obj),
+              (IU881.Fair M fun z => ¬M.mem (IU862.Native.Bridge.encode z) e) →
+                ∃ B,
+                  M.mem B (IU891.Ordered.wordLaw W.w n) ∧
+                    (∃ x, M.mem x H ∧ M.mem x (IU891.Timed.passed W n B)) ∧
+                      ∀ (x : M.obj),
+                        M.mem x H →
+                          M.mem x (IU891.Timed.passed W n B) →
+                            ∃ L,
+                              IU.SmallTests.MapTo L H (IU862.Native.Bridge.bits M) ∧
+                                IU.SmallTests.Get (IU891.Timed.eligible W T F i t) x (IU823FO.read M L x) ∧
+                                  (∀ (j : IU823FO.N M),
+                                      IU.SmallTests.Thin (IU891.Timed.test H u L j) x (IU862.Native.Bridge.bits M)
+                                        M.omega) ∧
+                                    ∃ j v,
+                                      IU.SmallTests.Get (IU891.Timed.bank H u L) j.v v ∧
+                                        ¬IU.SmallTests.FirstGood v x e (IU862.Native.Bridge.bits M) M.omega
+@IU891.Timed.random_miss : ∀ {M : IU823FO.Model} {a x : M.obj} {n : IU823FO.N M} {W : IU891.Ordered.Word M} {B : M.obj}
+  {i : IU823FO.N M},
+  n ≤ W.n →
+    i < n →
+      IU.SmallTests.MapTo x i.v (IU862.Native.Bridge.bits M) →
+        M.mem i.v W.tags →
+          IU.SmallTests.Miss a (IU891.Timed.passed W n B) x i.v (IU862.Native.Bridge.bits M) →
+            (M.mem x (IU891.Timed.passed W n B) ↔ IU881.Fair M fun v => ¬M.mem (IU862.Native.Bridge.encode v) a)
+@IU891.Timed.category_step : ∀ {M : IU823FO.Model} {x : M.obj} {n : IU823FO.N M} {W : IU891.Ordered.Word M} {B : M.obj}
+  {i : IU823FO.N M},
+  n ≤ W.n →
+    i < n →
+      IU.SmallTests.MapTo x i.v (IU862.Native.Bridge.bits M) →
+        ¬M.mem i.v W.tags →
+          M.mem x (IU891.Timed.passed W n B) →
+            ∀ (μ : M.obj),
+              IU.SmallTests.Step (IU891.Timed.schedule W n μ) (IU891.Timed.passed W n B) x i.v
+                (IU862.Native.Bridge.bits M) M.omega
+∀ (M : Model),
+  IU823FO.AD M →
+    ∀ (μ : M.obj),
+      IU822Internal.fairCoin μ →
+        ∀ (b : M.obj),
+          M.sub b (bits M) → (IU881.Fair M fun z => ¬M.mem (encode z) b) → OuterNull μ b (bits M) M.omega : Prop
+∀ (M : Model),
+  IU823FO.AD M →
+    ∀ (μ : M.obj),
+      IU822Internal.fairCoin μ →
+        ∀ (e : M.obj), NullBorel μ e (bits M) M.omega → IU881.Fair M fun z => ¬M.mem (encode z) e : Prop
+exit=0
