@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.9.1 | [Actual AD excludes RandomInCategory](preserved-codex/891-not-random-in-category/README.md) | Literal original second branch excluded under AD alone; this scoped proof is not the combined numbered result. |
+| §4.10.1 | [Actual Borel semantic successor compiler](preserved-codex/4101-semantic-successor/README.md) | Exact generic successor membership and semantic equality, instantiated at rank three. |
+| §4.10.1 | [Exact actual parentless successor readout](preserved-codex/4101-rooted-successor-readout/README.md) | Exact rooted original evaluator comparison with no parent. |
 | Appendix A.2.1 | [Actual configured two-stage graded rosters](preserved-codex/a21-graded-configured-roster/README.md) | Exact original depth-two birth and no-birth labels/quotients; no all-depth Q6 or whole. |
 | §16.4.10 | [Actual contiguous signed base-return](preserved-codex/16410-doucha-base-return/README.md) | Literal contiguous original base-return subword over actual signed factors, not the metric host. |
 | §4.10.1 | [Actual early ranks of original physical addresses](preserved-codex/4101-first-address-ranks/README.md) | First actual higher physical address ranks and the possible rank-six parent. |

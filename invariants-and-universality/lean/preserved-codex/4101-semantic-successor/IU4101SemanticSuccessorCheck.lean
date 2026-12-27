@@ -1,0 +1,9 @@
+import IU4101SemanticSuccessor
+#check IU4101SemanticSuccessor.selected_membership
+#print axioms IU4101SemanticSuccessor.selected_membership
+#check IU4101SemanticSuccessor.membership_presented
+#print axioms IU4101SemanticSuccessor.membership_presented
+#check IU4101SemanticSuccessor.equality_presented
+#print axioms IU4101SemanticSuccessor.equality_presented
+#check IU4101SemanticSuccessor.actual_third_raw_value_equality
+#print axioms IU4101SemanticSuccessor.actual_third_raw_value_equality

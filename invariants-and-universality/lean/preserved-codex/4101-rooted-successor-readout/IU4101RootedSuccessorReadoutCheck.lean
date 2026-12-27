@@ -1,0 +1,7 @@
+import IU4101RootedSuccessorReadout
+#check IU4101RootedSuccessorReadout.actual_root_roster
+#print axioms IU4101RootedSuccessorReadout.actual_root_roster
+#check IU4101RootedSuccessorReadout.selected_match
+#print axioms IU4101RootedSuccessorReadout.selected_match
+#check IU4101RootedSuccessorReadout.root_value_eq
+#print axioms IU4101RootedSuccessorReadout.root_value_eq

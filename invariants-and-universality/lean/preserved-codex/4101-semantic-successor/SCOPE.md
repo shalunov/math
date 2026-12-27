@@ -1,0 +1,1 @@
+General exact selected-semantic-value successor operation: genuine internal set and source-varying founded original-basis Borel membership/equality, with no hypothesis identifying raw occurrence indices. Instantiated for the actual raw layer following the third positive cut. No parent value or fourth RangeInto claimed.

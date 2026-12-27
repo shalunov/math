@@ -1,0 +1,1 @@
+General rooted-successor evaluator bridge on the actual fixed diagram. Uses exact nominal preceding bank and independently witnessed physical no-parent boundary to recover actual root roster and equality of semantic selected values. Not instantiated as fourth RangeInto or claimed for genuinely parented nodes.
