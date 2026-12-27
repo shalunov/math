@@ -1,0 +1,12 @@
+import DouchaAmbientCertifiedPivot16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.certified_splice_rows
+#print axioms IU16410.DouchaMixed.CertifiedSpliceRows.chosenIn
+#print axioms IU16410.DouchaMixed.CertifiedSpliceRows.chosenSelected
+#print axioms IU16410.DouchaMixed.CertifiedSpliceRows.atPivot
+#print axioms IU16410.DouchaMixed.CertifiedSpliceRows.otherSelected
+#print axioms IU16410.DouchaMixed.CertifiedSpliceRows.unselected
+#print axioms IU16410.DouchaMixed.budget_of_certified_splice
+#print axioms IU16410.DouchaMixed.ambient_certified_positive_splice

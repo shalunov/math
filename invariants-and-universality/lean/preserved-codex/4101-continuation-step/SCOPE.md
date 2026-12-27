@@ -1,0 +1,1 @@
+Actual arbitrary requested new old-path digit under the correct already-matched prefix, all old matches preserved, exact newly target-closed finite physical matching. Requires the two slots genuinely fresh.
