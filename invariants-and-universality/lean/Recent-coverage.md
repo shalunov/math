@@ -587,6 +587,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 16.3.9 | [SignedThreeLevels1639](preserved-codex/1639-whole/src/SignedThreeLevels1639.lean) | One cardinal-preserving signed–Cohen extension with continuum ℵ₃ and both higher powers ℵ₄, and the exact 1/ℵ₃/ℵ₄ minima, attained and minimal for every named group variety in both host classes. Original Boolean W-name interpretation; [exact verification](preserved-codex/1639-whole/README.md). |
 
+| 3.2.1 | [Ordinary ZFC](preserved-codex/321-ordinary-complete/IU321Ordinary.lean), [internal ZF+AD](preserved-codex/321-internal-complete/proof/adapt/src/CECanonical321.lean) | Both printed one-copy classifications: same tagged finite meet quotients and permitted isomorphisms, converse, intersection observables and finite fixed-arity rules. Ordinary Borel mixed equality includes distinct-argument domains, all finite arities and nullary maps. [Exact verification](preserved-codex/321-ordinary-complete/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
