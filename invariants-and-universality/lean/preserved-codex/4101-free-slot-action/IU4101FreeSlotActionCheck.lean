@@ -1,0 +1,3 @@
+import IU4101FreeSlotAction
+#check IU4101FreeSlotAction.actual_free_transpose
+#print axioms IU4101FreeSlotAction.actual_free_transpose

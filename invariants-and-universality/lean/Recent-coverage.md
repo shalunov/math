@@ -626,6 +626,8 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §13.B.3 | [Actual same-level independent predicate truth](preserved-codex/13b3-relative-predicate-truth/README.md) | Fixed relativeDefMember and individual Def with a separate actual predicate on the same W.X, including original A. No all-Def family, hierarchy, forcing, or whole. |
+| §4.10.1 | [Actual free-rank slot action](preserved-codex/4101-free-slot-action/README.md) | Transposes two genuine physical slots at an unallocated rank and fixes every other slot. No full Core placement. |
 | §10.7.7 | [Actual raw rotation before welding](preserved-codex/1077-caprace-raw-rotation-preweld/README.md) | Forward pre-weld rho descent and exact raw/weld partition with restricted equality off weld. No reverse rho, topology or whole. |
 | §4.10.1 | [Actual physical subtree action](preserved-codex/4101-physical-cone-action/README.md) | Genuine same-carrier two-sibling swap preserves and reflects all actual parents, fixes other ladders/ranks. No global finite completion or Core placement. |
 | §4.10.1 | [Actual original TreeAction composition](preserved-codex/4101-tree-action-compose/README.md) | Real internal original TreeAction composition with exact parent preservation. No arbitrary dense range. |
