@@ -1,0 +1,5 @@
+# §8.8.5: The canonical fair quotient law
+
+[Printed statement and proof](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L1274-L1320). [The exact Lean endpoint](src/IU885Whole.lean#L16) proves the full printed internal result on the original membership structure with ZF and internal AD. It constructs the fair quotient and Lebesgue degree laws, ordinary and Borel-lift reducibility equivalences and their consequences for the degree law, representative-law extraction and minimality. The split and mass bounds are proved on the original graph, not assumed.
+
+All 52 strict and separately named kernel checks and 353 named standard-axiom audits are preserved. SOURCE-DELIVERY.tsv resolves all 652 input identities, including 50 previously verified sources in [commutation and blocks](../885-borel-and-blocks/commutation/README.md) and 550 other immutable public sources. The original archive SHA-256 is `84ae6fb744f52e14eea29940828947f4bdbabcb1680aa4ff36513e7fef4a66a6`. The crosswalk records the original identity and order for split tables and any normalized log paths. No checks were rerun.

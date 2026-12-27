@@ -418,6 +418,7 @@ See [the strict replay instructions](marked/MarkedRosterLookup943-replay.md).
 | 17.5.2 | [Lean source](sparse/TwoPositionExactTheorem.lean) | Two-position equivalence at countable cofinality and under the printed uncountable accumulation condition; exact consecutive-layer reduction. [Package notes](sparse/README.md) |
 | 17.5.3 | [Lean source](sparse/TwoPositionColorAmalgamationJoin.lean) | One colored, labeled host with the printed per-color degree caps. [Package notes](sparse/README.md) |
 | 8.5.2 | [IU852FO.printed_bounding_8_5_2](preserved-codex/852-whole/src/S852Final.lean#L12) | One eventual bound for all representatives at law-many fibers in the original internal model under AD, with the sampler constructed rather than assumed. [Exact verification](preserved-codex/852-whole/README.md). |
+| 8.8.5 | [IU885Whole](preserved-codex/885-whole/src/IU885Whole.lean#L16) | Actual same-model fair and Lebesgue laws, representation, extraction, ordinary and Borel-lift equivalences, and fair-quotient minimality under the original internal AD. [Exact verification](preserved-codex/885-whole/README.md). |
 
 ## Separately replayed source packages
 
