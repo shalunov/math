@@ -1,6 +1,6 @@
 # Exponential-algebraic closedness: existence over additive surfaces
 
-[The original statement](Solution.lean) is `EAC.ExistenceTarget`. [The proof](EACSurfaceExistence16.lean) exports `EAC.surface_exponential_algebraic_closedness : EAC.ExistenceTarget`. In any positive ambient dimension, a closed irreducible free rotund variety whose additive projection has dimension at most two meets the graph of coordinatewise complex exponentiation. This is [the paper](../README.md)’s result (i), not the separate density claims.
+[The original statement](Solution.lean) is `EAC.ExistenceTarget`. [The proof](EACSurfaceExistence16.lean) exports `EAC.surface_exponential_algebraic_closedness : EAC.ExistenceTarget`. In any positive ambient dimension, a closed irreducible free rotund variety whose additive projection has dimension at most two meets the graph of coordinatewise complex exponentiation. This is [the paper](../README.md)’s Theorem 1(i) only. It does not cover the separate density assertions, Theorem 2, or the noncylindrical quantitative refinement.
 
 ## Build from source
 

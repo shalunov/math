@@ -9,11 +9,11 @@ Standalone Lean proofs, one project per problem. Projects packaged for Palomar h
 
 ### Exponential-algebraic closedness over additive surfaces
 
-Can a system of polynomial equations in complex arguments and their exponentials have a solution when the arguments move on a surface, even if there are many exponential coordinates? Yes: under the freeness and rotundity hypotheses, a solution exists whenever the additive projection has dimension at most two.
+Can a system of polynomial equations in complex arguments and their exponentials have a solution when the arguments move on a surface, even if there are many exponential coordinates? Yes: under freeness and rotundity, Theorem 1 gives existence whenever the additive projection has dimension at most two, in any positive ambient dimension. Theorem 2 is separate: for closed irreducible free strictly rotund fourfolds in four additive and four multiplicative coordinates, if the additive image closure has dimension three, the smooth transverse exponential pairs are Zariski dense.
 
 [Paper and Lean project](exponential-algebraic-closedness-surfaces/) · [Lean theorem](exponential-algebraic-closedness-surfaces/lean/EACSurfaceExistence16.lean).
 
-**Verification:** Lean 4.35.0 and [independent stock-kernel replay](exponential-algebraic-closedness-surfaces/lean/verification/replay43/receipt.json) verify existence (result (i)). The paper's Zariski-density statements are separate and are not covered by the Lean theorem. [![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555.svg)](exponential-algebraic-closedness-surfaces/lean/verification/replay43/receipt.json)
+**Verification:** Lean 4.35.0 and [independent stock-kernel replay](exponential-algebraic-closedness-surfaces/lean/verification/replay43/receipt.json) verify only Theorem 1(i), the additive-dimension-at-most-two existence statement. The density statements, including Theorem 2, are not covered by this Lean theorem. [![Lean kernel replay passed](https://img.shields.io/badge/Lean%20kernel-replayed-555.svg)](exponential-algebraic-closedness-surfaces/lean/verification/replay43/receipt.json)
 
 ### No finite reversible currency for tripartite entanglement
 
