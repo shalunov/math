@@ -613,6 +613,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.2 | [Actual all-height interval diagrams](preserved-codex/4102-all-height-geometry/src/IU4102AllHeightDiagram.lean) | Same-model presentation, sharp upper/lower interval comparisons, prefix geometry and attainment at every positive internally countable height. Global Simultaneous and unconditional CutPullback remain. [Exact verification](preserved-codex/4102-all-height-geometry/README.md). |
 | §4.10.1 | [Internal recoding](preserved-codex/4101-ad-recoding/IU4101ADRecoding.lean), [same-model AD bridge](preserved-codex/4101-ad-bridge/IU4101ADBridge.lean) | Exact turn parity and information keys, with both strategy/winner branches transferred from the literal formulation to the paired game on the same model. No reverse or whole result. |
 | §2.2.5 | [Completeness of finite program certificates](preserved-codex/225-finite-cert-complete/IU225FiniteCertComplete.lean) | Every genuine internal numeric result admits a finite certificate, with the exact converse on the existing domain. Not a measure or extraction theorem. [Original checks](preserved-codex/225-finite-cert-complete/README.md). |
 | §4.10.1 | [Internal dense-Gδ continuous selector](preserved-codex/4101-cantor-selector/IU4101CantorSelector.lean) | Arbitrary total relations on the literal binary Cantor carrier in an original internal model with AD; raw-chart glue remains. [Original checks](preserved-codex/4101-cantor-selector/README.md). |
