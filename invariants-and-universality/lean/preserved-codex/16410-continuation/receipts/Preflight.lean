@@ -1,0 +1,18 @@
+import FixedResult16410
+import CohenConcreteExtension16410
+import InternalDouchaTopology16410
+import CentralOmission16410
+
+set_option autoImplicit false
+set_option warningAsError true
+#check IU16410.fixed_cardinal_contrast_16410
+#check IU16410.CohenRealization.concrete_extension_realization
+#check IU16410.SINMetric.original_sin_metrization
+#check IU16410.DouchaRoster.valid_bimetric_roster
+#check IU16410.internal_central_omission
+#check IU16410.internal_negative_sources
+#check IU16410.Hull.prepare
+#print axioms IU16410.CohenRealization.concrete_extension_realization
+#print axioms IU16410.SINMetric.original_sin_metrization
+#print axioms IU16410.DouchaRoster.valid_bimetric_roster
+#print axioms IU16410.internal_central_omission
