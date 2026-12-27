@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §16.4.10 | [Actual one-right transfer at a signed-tree node](preserved-codex/16410-doucha-right-transfer/README.md) | One actual budget-preserving right transfer at an internal node; no global slimness or metric result. |
 | §16.4.10 | [Actual unweighted signed-factor balanced evaluation tree](preserved-codex/16410-doucha-signed-balanced-tree/README.md) | Actual balanced unweighted tree for internally finite words on the original signed inclusions; no metric or whole. |
 | §4.10.1 | [Actual rank-local finite-block NOR closure](preserved-codex/4101-rank-local-nor/README.md) | Actual ordinal matrix closure from checked finite local gate blocks and earlier calls. |
 | §4.10.1 | [Actual ordinal queries for local NOR blocks](preserved-codex/4101-actual-rank-queries/README.md) | Exact original ordinal query and local root setup. |
