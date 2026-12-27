@@ -1,0 +1,5 @@
+# Checked Sections producer for §2.2.2
+
+[`IU222FO.sections_of_ad`](IU222SectionsAD.lean) proves the actual `IU222FO.Sections M` from internal AD alone in the same arbitrary membership model. It supplies both directions for all coded events and supported splits, including the row-deletion and omitted-row interpretations. The exact proof constructs finite comparisons and positive closed approximations internally. This is the Sections producer, not a claim that the entire numbered theorem is complete.
+
+All eight original proof sources, their strict and separate named kernel receipts, the actual fresh client and 73 standard-only audits are kept here. [Canonical source order](PORTABLE-SOURCE-ORDER.tsv) pins all 104 previously public imports. [Archive crosswalk](ORIGINAL-CROSSWALK.tsv) binds all 35 delivered files. `SHA256SUMS.original` describes the author's earlier working package, which listed six runner/support files not delivered in this source delta; `ARCHIVE.sha256` authenticates the actual delivered original. Only absolute machine prefixes in the provenance logs are neutral labels here.
