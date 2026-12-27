@@ -1,0 +1,744 @@
+def IU.CardinalFoundation.Survival.pairQuery : {n m : ℕ} →
+  FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin (HAdd.hAdd.{0, 0, 0} n 1)) →
+    FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin (HAdd.hAdd.{0, 0, 0} m 1)) →
+      FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin 2) →
+        FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin (HAdd.hAdd.{0, 0, 0} n m)) :=
+fun {n m} p q ψ =>
+  have l := Fin.cons.{1} (Sum.inr.{0, 0} 0) fun i => Sum.inl.{0, 0} (Fin.castAdd m i);
+  have r := Fin.cons.{1} (Sum.inr.{0, 0} 1) fun i => Sum.inl.{0, 0} (Fin.natAdd n i);
+  FirstOrder.Language.Formula.iExs.{0, 0, 0, 0} (Fin 2)
+    (FirstOrder.Language.Formula.relabel.{0, 0, 0, 0} l p ⊓
+      (FirstOrder.Language.Formula.relabel.{0, 0, 0, 0} r q ⊓
+        FirstOrder.Language.Formula.relabel.{0, 0, 0, 0} Sum.inr.{0, 0} ψ))
+theorem IU.CardinalFoundation.Survival.pairQuery_iff.{u} : ∀ {θ : Ordinal.{u}} {A : ZFSet.{u}} {n m : ℕ}
+  {φ : FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin (HAdd.hAdd.{0, 0, 0} n 1))}
+  {f :
+    (Fin n → ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)) → ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)}
+  {q : FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin (HAdd.hAdd.{0, 0, 0} m 1))}
+  {t :
+    (Fin m → ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)) →
+      ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)},
+  IU.CardinalFoundation.Survival.Graph.{u} A θ φ f →
+    IU.CardinalFoundation.Survival.Graph.{u} A θ q t →
+      ∀ (ψ : FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin 2))
+        (x : Fin n → ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ))
+        (y : Fin m → ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)),
+        FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} (IU.CardinalFoundation.Survival.pairQuery φ q ψ)
+            (Fin.append.{u + 2} x y) ↔
+          FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} ψ
+            (Matrix.vecCons.{u + 1} (f x) (Matrix.vecCons.{u + 1} (t y) Matrix.vecEmpty.{u + 1})) :=
+fun {θ} {A} {n m} {φ} {f} {q} {t} g h ψ x y =>
+  let l := Fin.cons.{1} (Sum.inr.{0, 0} 0) fun i => Sum.inl.{0, 0} (Fin.castAdd m i);
+  let r := Fin.cons.{1} (Sum.inr.{0, 0} 1) fun i => Sum.inl.{0, 0} (Fin.natAdd n i);
+  have el := fun w =>
+    funext.{1, u + 2} fun i =>
+      Fin.cases.{0} (motive := fun a =>
+        Eq.{1} i a →
+          Eq.{u + 2} (Function.comp.{1, 1, u + 2} (Sum.elim.{0, 0, u + 2} (Fin.append.{u + 2} x y) w) l i)
+            (Fin.cons.{u + 2} (w 0) x i))
+        (fun h =>
+          Eq.ndrec.{0, 1}
+            (of_eq_true
+              (Eq.trans.{1}
+                (congr.{u + 2, 1}
+                  (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                    (congrArg.{1, u + 2} (Sum.elim.{0, 0, u + 2} (Fin.append.{u + 2} x y) w)
+                      (Fin.cons_zero.{1} (Sum.inr.{0, 0} 0) fun i => Sum.inl.{0, 0} (Fin.castAdd m i))))
+                  (Fin.cons_zero.{u + 2} (w 0) x))
+                (eq_self.{u + 2} (w 0))))
+            (Eq.symm.{1} h))
+        (fun i_1 h =>
+          Eq.ndrec.{0, 1}
+            (of_eq_true
+              (Eq.trans.{1}
+                (congr.{u + 2, 1}
+                  (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                    (Eq.trans.{u + 2}
+                      (congrArg.{1, u + 2} (Sum.elim.{0, 0, u + 2} (Fin.append.{u + 2} x y) w)
+                        (Fin.cons_succ.{1} (Sum.inr.{0, 0} 0) (fun i => Sum.inl.{0, 0} (Fin.castAdd m i)) i_1))
+                      (Fin.append_left.{u + 2} x y i_1)))
+                  (Fin.cons_succ.{u + 2} (w 0) x i_1))
+                (eq_self.{u + 2} (x i_1))))
+            (Eq.symm.{1} h))
+        i (Eq.refl.{1} i);
+  have er := fun w =>
+    funext.{1, u + 2} fun i =>
+      Fin.cases.{0} (motive := fun a =>
+        Eq.{1} i a →
+          Eq.{u + 2} (Function.comp.{1, 1, u + 2} (Sum.elim.{0, 0, u + 2} (Fin.append.{u + 2} x y) w) r i)
+            (Fin.cons.{u + 2} (w 1) y i))
+        (fun h =>
+          Eq.ndrec.{0, 1}
+            (of_eq_true
+              (Eq.trans.{1}
+                (congr.{u + 2, 1}
+                  (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                    (congrArg.{1, u + 2} (Sum.elim.{0, 0, u + 2} (Fin.append.{u + 2} x y) w)
+                      (Fin.cons_zero.{1} (Sum.inr.{0, 0} 1) fun i => Sum.inl.{0, 0} (Fin.natAdd n i))))
+                  (Fin.cons_zero.{u + 2} (w 1) y))
+                (eq_self.{u + 2} (w 1))))
+            (Eq.symm.{1} h))
+        (fun i_1 h =>
+          Eq.ndrec.{0, 1}
+            (of_eq_true
+              (Eq.trans.{1}
+                (congr.{u + 2, 1}
+                  (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                    (Eq.trans.{u + 2}
+                      (congrArg.{1, u + 2} (Sum.elim.{0, 0, u + 2} (Fin.append.{u + 2} x y) w)
+                        (Fin.cons_succ.{1} (Sum.inr.{0, 0} 1) (fun i => Sum.inl.{0, 0} (Fin.natAdd n i)) i_1))
+                      (Fin.append_right.{u + 2} x y i_1)))
+                  (Fin.cons_succ.{u + 2} (w 1) y i_1))
+                (eq_self.{u + 2} (y i_1))))
+            (Eq.symm.{1} h))
+        i (Eq.refl.{1} i);
+  have ev := fun w => rfl.{u + 2};
+  let this := IU.CardinalFoundation.Relative.structureOn.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A θ);
+  Eq.mpr.{0}
+    (id.{0}
+      (congrArg.{1, 1}
+        (fun _a =>
+          FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} _a (Fin.append.{u + 2} x y) ↔
+            FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} ψ
+              (Matrix.vecCons.{u + 1} (f x) (Matrix.vecCons.{u + 1} (t y) Matrix.vecEmpty.{u + 1})))
+        (IU.CardinalFoundation.Survival.pairQuery.eq_1 φ q ψ)))
+    (Eq.mpr.{0}
+      (id.{0}
+        (congrArg.{1, 1}
+          (fun _a =>
+            _a ↔
+              FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} ψ
+                (Matrix.vecCons.{u + 1} (f x) (Matrix.vecCons.{u + 1} (t y) Matrix.vecEmpty.{u + 1})))
+          (propext FirstOrder.Language.Formula.realize_iExs.{0, 0, u + 1, 0, 0})))
+      (Eq.mpr.{0}
+        (id.{0}
+          (congrFun'.{1, 1}
+            (congrArg.{1, 1} Iff
+              (congrArg.{u + 2, 1} Exists.{max 1 (u + 2)}
+                (funext.{u + 2, 1} fun i =>
+                  Eq.trans.{1} IU.CardinalFoundation.Survival.pairQuery_iff._simp_1_2.{0, 0, u + 1, 0}
+                    (congr.{1, 1}
+                      (congrArg.{1, 1} And
+                        (Eq.trans.{1} IU.CardinalFoundation.Survival.pairQuery_iff._simp_1_3.{0, 0, u + 1, 0, 0}
+                          (Eq.trans.{1}
+                            (congrArg.{u + 2, 1} (FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} φ)
+                              ((fun w => el w) i))
+                            ((fun v y => propext (g v y)) x (i 0)))))
+                      (Eq.trans.{1} IU.CardinalFoundation.Survival.pairQuery_iff._simp_1_2.{0, 0, u + 1, 0}
+                        (congr.{1, 1}
+                          (congrArg.{1, 1} And
+                            (Eq.trans.{1} IU.CardinalFoundation.Survival.pairQuery_iff._simp_1_3.{0, 0, u + 1, 0, 0}
+                              (Eq.trans.{1}
+                                (congrArg.{u + 2, 1} (FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} q)
+                                  ((fun w => er w) i))
+                                ((fun v y => propext (h v y)) y (i 1)))))
+                          (Eq.trans.{1} IU.CardinalFoundation.Survival.pairQuery_iff._simp_1_3.{0, 0, u + 1, 0, 0}
+                            (congrArg.{u + 2, 1} (FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} ψ)
+                              ((fun w => ev w) i)))))))))
+            (FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} ψ
+              (Matrix.vecCons.{u + 1} (f x) (Matrix.vecCons.{u + 1} (t y) Matrix.vecEmpty.{u + 1})))))
+        {
+          mp := fun a =>
+            Exists.casesOn.{max 1 (u + 2)} a fun w h =>
+              And.casesOn.{0} h fun hw right =>
+                And.casesOn.{0} right fun ht ok =>
+                  have eq :=
+                    funext.{1, u + 2} fun i =>
+                      Fin.cases.{0} (motive := fun a =>
+                        Eq.{1} i a →
+                          Eq.{u + 2} (w i)
+                            (Matrix.vecCons.{u + 1} (f x) (Matrix.vecCons.{u + 1} (t y) Matrix.vecEmpty.{u + 1}) i))
+                        (fun h => Eq.ndrec.{0, 1} hw (Eq.symm.{1} h))
+                        (fun i_1 h =>
+                          Eq.ndrec.{0, 1}
+                            (Eq.mpr.{0}
+                              (id.{0}
+                                (congrArg.{1, 1}
+                                  (fun _a =>
+                                    Eq.{u + 2} (w _a.succ)
+                                      (Matrix.vecCons.{u + 1} (f x)
+                                        (Matrix.vecCons.{u + 1} (t y) Matrix.vecEmpty.{u + 1}) _a.succ))
+                                  (Subsingleton.elim.{1} i_1 0)))
+                              ht)
+                            (Eq.symm.{1} h))
+                        i (Eq.refl.{1} i);
+                  Eq.rec.{0, u + 2} ok eq,
+          mpr := fun ok =>
+            Exists.intro.{u + 2} (Matrix.vecCons.{u + 1} (f x) (Matrix.vecCons.{u + 1} (t y) Matrix.vecEmpty.{u + 1}))
+              ⟨rfl.{u + 2}, ⟨rfl.{u + 2}, ok⟩⟩ }))
+structure IU.CardinalFoundation.Survival.Expression.{u, v} (A : ZFSet.{u}) (θ c : Ordinal.{u}) (I : Type v) :
+  Type (max (u + 1) v)
+number of parameters: 4
+fields:
+  IU.CardinalFoundation.Survival.Expression.arity.{u, v} : ℕ
+  IU.CardinalFoundation.Survival.Expression.slots.{u,
+    v} : Fin (IU.CardinalFoundation.Survival.Expression.arity.{u, v} self) →
+      IU.CardinalFoundation.Survival.Letter.{u, v} A c I
+  IU.CardinalFoundation.Survival.Expression.graph.{u,
+    v} : FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language
+      (Fin (HAdd.hAdd.{0, 0, 0} (IU.CardinalFoundation.Survival.Expression.arity.{u, v} self) 1))
+  IU.CardinalFoundation.Survival.Expression.fn.{u,
+    v} : (Fin (IU.CardinalFoundation.Survival.Expression.arity.{u, v} self) →
+        ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)) →
+      ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)
+  IU.CardinalFoundation.Survival.Expression.valid.{u,
+    v} : IU.CardinalFoundation.Survival.Graph.{u} A θ (IU.CardinalFoundation.Survival.Expression.graph.{u, v} self)
+      (IU.CardinalFoundation.Survival.Expression.fn.{u, v} self)
+constructor:
+  IU.CardinalFoundation.Survival.Expression.mk.{u, v} {A : ZFSet.{u}} {θ c : Ordinal.{u}} {I : Type v} (arity : ℕ)
+    (slots : Fin arity → IU.CardinalFoundation.Survival.Letter.{u, v} A c I)
+    (graph :
+      FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin (HAdd.hAdd.{0, 0, 0} arity 1)))
+    (fn :
+      (Fin arity → ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)) →
+        ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ))
+    (valid : IU.CardinalFoundation.Survival.Graph.{u} A θ graph fn) :
+    IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I
+def IU.CardinalFoundation.Survival.Expression.ofTerm.{u, v} : {θ c : Ordinal.{u}} →
+  {A : ZFSet.{u}} →
+    {n : ℕ} →
+      {I : Type v} →
+        {L : FirstOrder.Language.{u, u}} →
+          [inst : FirstOrder.Language.Structure.{u, u, u + 1} L ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)] →
+            IU.CardinalFoundation.Relative.FunctionGraphs.{u} L (IU.CardinalFoundation.CutTemplate.levels.{u} A θ) A →
+              FirstOrder.Language.Term.{u, u, 0} L (Fin n) →
+                (Fin n → IU.CardinalFoundation.Survival.Letter.{u, v} A c I) →
+                  IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I :=
+fun {θ c} {A} {n} {I} {L}
+    [FirstOrder.Language.Structure.{u, u, u + 1} L ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)] G t s =>
+  IU.CardinalFoundation.Survival.Expression.mk.{u, v} n s (Exists.choose.{1} ⋯)
+    (fun v => FirstOrder.Language.Term.realize.{u, u, u + 1, 0} v t) ⋯
+def IU.CardinalFoundation.Survival.Expression.eval.{u, v} : {θ c : Ordinal.{u}} →
+  {A : ZFSet.{u}} →
+    {I : Type v} →
+      IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I →
+        (IU.CardinalFoundation.Survival.Letter.{u, v} A c I → ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ)) →
+          ↥(IU.CardinalFoundation.CutTemplate.levels.{u} A θ) :=
+fun {θ c} {A} {I} t ρ =>
+  IU.CardinalFoundation.Survival.Expression.fn.{u, v} t
+    (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t))
+def IU.CardinalFoundation.Survival.Query.{u, v} : {θ c : Ordinal.{u}} →
+  {A : ZFSet.{u}} →
+    {I : Type v} →
+      [LinearOrder.{v} I] →
+        Ordinal.{u} →
+          ZFSet.{u} →
+            ZFSet.{u} →
+              IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I →
+                IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I →
+                  FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin 2) → Prop :=
+fun {θ c} {A} {I} [LinearOrder.{v} I] b R D t s ψ =>
+  IU.CardinalFoundation.Survival.Reads.{u, v} A c b R D
+    (Fin.append.{max (u + 2) (v + 1)} (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t)
+      (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s))
+    (IU.CardinalFoundation.Survival.pairQuery (IU.CardinalFoundation.Survival.Expression.graph.{u, v} t)
+      (IU.CardinalFoundation.Survival.Expression.graph.{u, v} s) ψ)
+theorem IU.CardinalFoundation.Survival.Points.query_iff.{u, v} : ∀ {θ c b : Ordinal.{u}} {A R : ZFSet.{u}}
+  {C : ZFSet.{u} → Prop} {I : Type v} [inst : LinearOrder.{v} I] (cl : IU.CardinalFoundation.Survival.Points.{u} θ A C)
+  (rep : IU.CardinalFoundation.Silver.Representatives.{u} C c b R) {e : I → Ordinal.{u}},
+  StrictMono.{v, u + 1} e →
+    (∀ (j : I), LE.le.{u + 1} c (e j)) →
+      ∀ (pts : ∀ (j : I), C (Ordinal.toZFSet.{u} (e j)))
+        (t s : IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I)
+        (ψ : FirstOrder.Language.Formula.{0, 0, 0} IU.CardinalFoundation.Relative.language (Fin 2)),
+        IU.CardinalFoundation.Survival.Query.{u, v} b R
+            (IU.CardinalFoundation.Silver.DiagramSet.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A c) R
+              (IU.CardinalFoundation.CutTemplate.levels.{u} A b))
+            t s ψ ↔
+          FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} ψ
+            (Matrix.vecCons.{u + 1}
+              (IU.CardinalFoundation.Survival.Expression.eval.{u, v} t
+                (IU.CardinalFoundation.Survival.letterValue.{u, v} cl ⋯ pts))
+              (Matrix.vecCons.{u + 1}
+                (IU.CardinalFoundation.Survival.Expression.eval.{u, v} s
+                  (IU.CardinalFoundation.Survival.letterValue.{u, v} cl ⋯ pts))
+                Matrix.vecEmpty.{u + 1})) :=
+fun {θ c b} {A R} {C} {I} [LinearOrder.{v} I] cl rep {e} inc high pts t s ψ =>
+  let ρ := IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts;
+  have app :=
+    funext.{1, u + 2} fun i =>
+      Fin.addCases.{0} (motive := fun a =>
+        Eq.{1} i a →
+          Eq.{u + 2}
+            (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ
+              (Fin.append.{max (u + 2) (v + 1)} (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t)
+                (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s))
+              i)
+            (Fin.append.{u + 2}
+              (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ
+                (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t))
+              (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ
+                (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s))
+              i))
+        (fun i_1 h =>
+          Eq.ndrec.{0, 1}
+            (of_eq_true
+              (Eq.trans.{1}
+                (congr.{u + 2, 1}
+                  (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                    (congrArg.{max (u + 2) (v + 1), u + 2} ρ
+                      (Fin.append_left.{max (u + 2) (v + 1)} (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t)
+                        (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s) i_1)))
+                  (Fin.append_left.{u + 2}
+                    (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ
+                      (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t))
+                    (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ
+                      (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s))
+                    i_1))
+                (eq_self.{u + 2} (ρ (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t i_1)))))
+            (Eq.symm.{1} h))
+        (fun i_1 h =>
+          Eq.ndrec.{0, 1}
+            (of_eq_true
+              (Eq.trans.{1}
+                (congr.{u + 2, 1}
+                  (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                    (congrArg.{max (u + 2) (v + 1), u + 2} ρ
+                      (Fin.append_right.{max (u + 2) (v + 1)} (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t)
+                        (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s) i_1)))
+                  (Fin.append_right.{u + 2}
+                    (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ
+                      (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t))
+                    (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ
+                      (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s))
+                    i_1))
+                (eq_self.{u + 2} (ρ (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s i_1)))))
+            (Eq.symm.{1} h))
+        i (Eq.refl.{1} i);
+  Eq.mpr.{0}
+    (id.{0}
+      (congrArg.{1, 1}
+        (fun _a =>
+          _a ↔
+            FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} ψ
+              (Matrix.vecCons.{u + 1}
+                (IU.CardinalFoundation.Survival.Expression.eval.{u, v} t
+                  (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                (Matrix.vecCons.{u + 1}
+                  (IU.CardinalFoundation.Survival.Expression.eval.{u, v} s
+                    (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                  Matrix.vecEmpty.{u + 1})))
+        (IU.CardinalFoundation.Survival.Query.eq_1.{u, v} b R
+          (IU.CardinalFoundation.Silver.DiagramSet.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A c) R
+            (IU.CardinalFoundation.CutTemplate.levels.{u} A b))
+          t s ψ)))
+    (Eq.mpr.{0}
+      (id.{0}
+        (congrArg.{1, 1}
+          (fun _a =>
+            _a ↔
+              FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} ψ
+                (Matrix.vecCons.{u + 1}
+                  (IU.CardinalFoundation.Survival.Expression.eval.{u, v} t
+                    (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                  (Matrix.vecCons.{u + 1}
+                    (IU.CardinalFoundation.Survival.Expression.eval.{u, v} s
+                      (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                    Matrix.vecEmpty.{u + 1})))
+          (propext
+            (IU.CardinalFoundation.Survival.Points.reads_iff.{u, v} cl rep inc high pts
+              (Fin.append.{max (u + 2) (v + 1)} (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t)
+                (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s))
+              (IU.CardinalFoundation.Survival.pairQuery (IU.CardinalFoundation.Survival.Expression.graph.{u, v} t)
+                (IU.CardinalFoundation.Survival.Expression.graph.{u, v} s) ψ)))))
+      (Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{u + 2, 1}
+            (fun _a =>
+              FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0}
+                  (IU.CardinalFoundation.Survival.pairQuery (IU.CardinalFoundation.Survival.Expression.graph.{u, v} t)
+                    (IU.CardinalFoundation.Survival.Expression.graph.{u, v} s) ψ)
+                  _a ↔
+                FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} ψ
+                  (Matrix.vecCons.{u + 1}
+                    (IU.CardinalFoundation.Survival.Expression.eval.{u, v} t
+                      (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                    (Matrix.vecCons.{u + 1}
+                      (IU.CardinalFoundation.Survival.Expression.eval.{u, v} s
+                        (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                      Matrix.vecEmpty.{u + 1})))
+            app))
+        (IU.CardinalFoundation.Survival.pairQuery_iff.{u} (IU.CardinalFoundation.Survival.Expression.valid.{u, v} t)
+          (IU.CardinalFoundation.Survival.Expression.valid.{u, v} s) ψ
+          (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t))
+          (Function.comp.{1, max (u + 2) (v + 1), u + 2} ρ
+            (IU.CardinalFoundation.Survival.Expression.slots.{u, v} s)))))
+def IU.CardinalFoundation.Survival.Expression.skolem.{u, v} : {θ c : Ordinal.{u}} →
+  {A : ZFSet.{u}} →
+    {n : ℕ} →
+      {I : Type v} →
+        IU.CardinalFoundation.Relative.Selectors.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A θ) →
+          FirstOrder.Language.Term.{u, u, 0} IU.CardinalFoundation.Relative.skolemLanguage.{u} (Fin n) →
+            (Fin n → IU.CardinalFoundation.Survival.Letter.{u, v} A c I) →
+              IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I :=
+fun {θ c} {A} {n} {I} F t s => IU.CardinalFoundation.Survival.Expression.ofTerm.{u, v} ⋯ t s
+def IU.CardinalFoundation.Survival.membershipQuery : FirstOrder.Language.Formula.{0, 0, 0}
+  IU.CardinalFoundation.Relative.language (Fin 2) :=
+FirstOrder.Language.Relations.formula₂.{0, 0, 0} IU.CardinalFoundation.Relative.Rel.mem
+  (FirstOrder.Language.var.{0, 0, 0} 0) (FirstOrder.Language.var.{0, 0, 0} 1)
+def IU.CardinalFoundation.Survival.equalityQuery : FirstOrder.Language.Formula.{0, 0, 0}
+  IU.CardinalFoundation.Relative.language (Fin 2) :=
+FirstOrder.Language.Term.equal.{0, 0, 0} (FirstOrder.Language.var.{0, 0, 0} 0) (FirstOrder.Language.var.{0, 0, 0} 1)
+theorem IU.CardinalFoundation.Survival.Points.term_model.{u, v, u_1} : ∀ {θ c b : Ordinal.{u}} {A R : ZFSet.{u}}
+  {C : ZFSet.{u} → Prop} {I : Type v} [inst : LinearOrder.{v} I] (cl : IU.CardinalFoundation.Survival.Points.{u} θ A C)
+  (rep : IU.CardinalFoundation.Silver.Representatives.{u} C c b R) {e : I → Ordinal.{u}},
+  StrictMono.{v, u + 1} e →
+    (∀ (j : I), LE.le.{u + 1} c (e j)) →
+      ∀ (pts : ∀ (j : I), C (Ordinal.toZFSet.{u} (e j))) {J : Type u_1}
+        (family : J → IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I),
+        have D :=
+          IU.CardinalFoundation.Silver.DiagramSet.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A c) R
+            (IU.CardinalFoundation.CutTemplate.levels.{u} A b);
+        have val := fun j =>
+          ↑(IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+              (IU.CardinalFoundation.Survival.letterValue.{u, v} cl ⋯ pts));
+        (∀ (i j : J),
+            (IU.CardinalFoundation.Survival.Query.{u, v} b R D (family i) (family j)
+                  IU.CardinalFoundation.Survival.membershipQuery ↔
+                Membership.mem.{u + 1, u + 1} (val j) (val i)) ∧
+              (IU.CardinalFoundation.Survival.Query.{u, v} b R D (family i) (family j)
+                  IU.CardinalFoundation.Survival.equalityQuery ↔
+                Eq.{u + 2} (val i) (val j))) ∧
+          (WellFounded.{u_1 + 1} fun i j => Membership.mem.{u + 1, u + 1} (val j) (val i)) ∧
+            WellFounded.{u_1 + 1} fun i j =>
+              IU.CardinalFoundation.Survival.Query.{u, v} b R D (family i) (family j)
+                IU.CardinalFoundation.Survival.membershipQuery :=
+fun {θ c b} {A R} {C} {I} [LinearOrder.{v} I] cl rep {e} inc high pts {J} family =>
+  let D :=
+    IU.CardinalFoundation.Silver.DiagramSet.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A c) R
+      (IU.CardinalFoundation.CutTemplate.levels.{u} A b);
+  let val := fun j =>
+    ↑(IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+        (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts));
+  let this := IU.CardinalFoundation.Relative.structureOn.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A θ);
+  have read := fun i j =>
+    id.{0}
+      (Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{1, 1}
+            (fun _a =>
+              (_a ↔ Membership.mem.{u + 1, u + 1} (val j) (val i)) ∧
+                (IU.CardinalFoundation.Survival.Query.{u, v} b R
+                    (IU.CardinalFoundation.Silver.DiagramSet.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A c) R
+                      (IU.CardinalFoundation.CutTemplate.levels.{u} A b))
+                    (family i) (family j) IU.CardinalFoundation.Survival.equalityQuery ↔
+                  Eq.{u + 2} (val i) (val j)))
+            (propext
+              (IU.CardinalFoundation.Survival.Points.query_iff.{u, v} cl rep inc high pts (family i) (family j)
+                IU.CardinalFoundation.Survival.membershipQuery))))
+        (Eq.mpr.{0}
+          (id.{0}
+            (congrArg.{1, 1}
+              (fun _a =>
+                (FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} IU.CardinalFoundation.Survival.membershipQuery
+                      (Matrix.vecCons.{u + 1}
+                        (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family i)
+                          (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                        (Matrix.vecCons.{u + 1}
+                          (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+                            (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                          Matrix.vecEmpty.{u + 1})) ↔
+                    Membership.mem.{u + 1, u + 1} (val j) (val i)) ∧
+                  (_a ↔ Eq.{u + 2} (val i) (val j)))
+              (propext
+                (IU.CardinalFoundation.Survival.Points.query_iff.{u, v} cl rep inc high pts (family i) (family j)
+                  IU.CardinalFoundation.Survival.equalityQuery))))
+          ⟨Eq.mpr.{0}
+              (id.{0}
+                (congrArg.{1, 1}
+                  (fun _a =>
+                    FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} _a
+                        (Matrix.vecCons.{u + 1}
+                          (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family i)
+                            (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                          (Matrix.vecCons.{u + 1}
+                            (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+                              (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                            Matrix.vecEmpty.{u + 1})) ↔
+                      Membership.mem.{u + 1, u + 1} (val j) (val i))
+                  IU.CardinalFoundation.Survival.membershipQuery.eq_1))
+              (Eq.mpr.{0}
+                (id.{0}
+                  (congrArg.{1, 1} (fun _a => _a ↔ Membership.mem.{u + 1, u + 1} (val j) (val i))
+                    (propext FirstOrder.Language.Formula.realize_rel₂.{0, 0, u + 1, 0})))
+                Iff.rfl),
+            Eq.mpr.{0}
+              (id.{0}
+                (congrArg.{1, 1}
+                  (fun _a =>
+                    FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} _a
+                        (Matrix.vecCons.{u + 1}
+                          (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family i)
+                            (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                          (Matrix.vecCons.{u + 1}
+                            (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+                              (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                            Matrix.vecEmpty.{u + 1})) ↔
+                      Eq.{u + 2} (val i) (val j))
+                  IU.CardinalFoundation.Survival.equalityQuery.eq_1))
+              (Eq.mpr.{0}
+                (id.{0}
+                  (congrArg.{1, 1} (fun _a => _a ↔ Eq.{u + 2} (val i) (val j))
+                    (propext FirstOrder.Language.Formula.realize_equal.{0, 0, u + 1, 0})))
+                (Eq.mpr.{0}
+                  (id.{0}
+                    (congrArg.{u + 2, 1}
+                      (fun _a =>
+                        Eq.{u + 2} _a
+                            (FirstOrder.Language.Term.realize.{0, 0, u + 1, 0}
+                              (Matrix.vecCons.{u + 1}
+                                (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family i)
+                                  (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                                (Matrix.vecCons.{u + 1}
+                                  (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+                                    (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                                  Matrix.vecEmpty.{u + 1}))
+                              (FirstOrder.Language.var.{0, 0, 0} 1)) ↔
+                          Eq.{u + 2} (val i) (val j))
+                      (FirstOrder.Language.Term.realize_var.{0, 0, u + 1, 0}
+                        (Matrix.vecCons.{u + 1}
+                          (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family i)
+                            (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                          (Matrix.vecCons.{u + 1}
+                            (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+                              (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                            Matrix.vecEmpty.{u + 1}))
+                        0)))
+                  (Eq.mpr.{0}
+                    (id.{0}
+                      (congrArg.{u + 2, 1}
+                        (fun _a =>
+                          Eq.{u + 2}
+                              (Matrix.vecCons.{u + 1}
+                                (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family i)
+                                  (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                                (Matrix.vecCons.{u + 1}
+                                  (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+                                    (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                                  Matrix.vecEmpty.{u + 1})
+                                0)
+                              _a ↔
+                            Eq.{u + 2} (val i) (val j))
+                        (FirstOrder.Language.Term.realize_var.{0, 0, u + 1, 0}
+                          (Matrix.vecCons.{u + 1}
+                            (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family i)
+                              (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                            (Matrix.vecCons.{u + 1}
+                              (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+                                (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts))
+                              Matrix.vecEmpty.{u + 1}))
+                          1)))
+                    (Iff.symm Subtype.val_inj.{u + 2}))))⟩));
+  have wf := InvImage.wf.{u_1 + 1, u + 2} val ZFSet.mem_wf.{u};
+  ⟨read, ⟨wf, Subrelation.wf.{u_1 + 1} (fun {x y} h => (read x y).left.mp h) wf⟩⟩
+def IU.CardinalFoundation.Survival.splitLetter.{u, v} : {I : Type v} →
+  (c : Ordinal.{u}) →
+    (A : ZFSet.{u}) →
+      (e : I → Ordinal.{u}) →
+        IU.CardinalFoundation.Survival.Letter.{u, v} A c I →
+          IU.CardinalFoundation.Survival.Letter.{u, v} A c (Subtype.{v + 1} fun i => LE.le.{u + 1} c (e i)) :=
+fun {I} c A e =>
+  Sum.elim.{u + 1, v, max (u + 2) (v + 1)} Sum.inl.{u + 1, v} fun i =>
+    if h : LE.le.{u + 1} c (e i) then Sum.inr.{u + 1, v} (Subtype.mk.{v + 1} i h)
+    else Sum.inl.{u + 1, v} (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} (e i)) ⋯)
+def IU.CardinalFoundation.Survival.Expression.split.{u, v} : {θ c : Ordinal.{u}} →
+  {A : ZFSet.{u}} →
+    {I : Type v} →
+      IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I →
+        (e : I → Ordinal.{u}) →
+          IU.CardinalFoundation.Survival.Expression.{u, v} A θ c (Subtype.{v + 1} fun i => LE.le.{u + 1} c (e i)) :=
+fun {θ c} {A} {I} t e =>
+  IU.CardinalFoundation.Survival.Expression.mk.{u, v} (IU.CardinalFoundation.Survival.Expression.arity.{u, v} t)
+    (Function.comp.{1, max (u + 2) (v + 1), max (u + 2) (v + 1)}
+      (IU.CardinalFoundation.Survival.splitLetter.{u, v} c A e)
+      (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t))
+    (IU.CardinalFoundation.Survival.Expression.graph.{u, v} t) (IU.CardinalFoundation.Survival.Expression.fn.{u, v} t) ⋯
+theorem IU.CardinalFoundation.Survival.split_eval.{u, v} : ∀ {θ c b : Ordinal.{u}} {A R : ZFSet.{u}}
+  {C : ZFSet.{u} → Prop} {I : Type v} (cl : IU.CardinalFoundation.Survival.Points.{u} θ A C)
+  (rep : IU.CardinalFoundation.Silver.Representatives.{u} C c b R) {e : I → Ordinal.{u}}
+  (pts : ∀ (j : I), C (Ordinal.toZFSet.{u} (e j))) (t : IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I),
+  Eq.{u + 2}
+    (IU.CardinalFoundation.Survival.Expression.eval.{u, v} (IU.CardinalFoundation.Survival.Expression.split.{u, v} t e)
+      (IU.CardinalFoundation.Survival.letterValue.{u, v} cl ⋯ ⋯))
+    (IU.CardinalFoundation.Survival.Expression.eval.{u, v} t
+      (IU.CardinalFoundation.Survival.letterValue.{u, v} cl ⋯ pts)) :=
+fun {θ c b} {A R} {C} {I} cl rep {e} pts t =>
+  id.{0}
+    (id.{0}
+      (congrArg.{u + 2, u + 2} (IU.CardinalFoundation.Survival.Expression.fn.{u, v} t)
+        (funext.{1, u + 2} fun j =>
+          id.{0}
+            (id.{0}
+              (Sum.casesOn.{0, u + 1, v} (motive := fun t_1 =>
+                Eq.{max (u + 2) (v + 1)} (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t j) t_1 →
+                  Eq.{u + 2}
+                    (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left (fun i => pts ↑i)
+                      (Sum.elim.{u + 1, v, max (u + 2) (v + 1)} Sum.inl.{u + 1, v}
+                        (fun i =>
+                          if h : LE.le.{u + 1} c (e i) then Sum.inr.{u + 1, v} (Subtype.mk.{v + 1} i h)
+                          else
+                            Sum.inl.{u + 1, v}
+                              (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} (e i))
+                                (IU.CardinalFoundation.Survival.splitLetter._proof_1.{u, v} c A e i h)))
+                        (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t j)))
+                    (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts
+                      (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t j)))
+                (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t j)
+                (fun x h =>
+                  Eq.ndrec.{0, max (u + 2) (v + 1)}
+                    (Eq.refl.{u + 2}
+                      (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left (fun i => pts ↑i)
+                        (Sum.elim.{u + 1, v, max (u + 2) (v + 1)} Sum.inl.{u + 1, v}
+                          (fun i =>
+                            if h : LE.le.{u + 1} c (e i) then Sum.inr.{u + 1, v} (Subtype.mk.{v + 1} i h)
+                            else
+                              Sum.inl.{u + 1, v}
+                                (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} (e i))
+                                  (IU.CardinalFoundation.Survival.splitLetter._proof_1.{u, v} c A e i h)))
+                          (Sum.inl.{u + 1, v} x))))
+                    (Eq.symm.{max (u + 2) (v + 1)} h))
+                (fun i h =>
+                  Eq.ndrec.{0, max (u + 2) (v + 1)}
+                    (Eq.mpr.{0}
+                      (id.{0}
+                        (congrArg.{max (u + 2) (v + 1), 1}
+                          (fun _a =>
+                            Eq.{u + 2}
+                              (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left (fun i => pts ↑i) _a)
+                              (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts
+                                (Sum.inr.{u + 1, v} i)))
+                          (Sum.elim_inr.{u + 1, max (u + 2) (v + 1), v} Sum.inl.{u + 1, v}
+                            (fun i =>
+                              if h : LE.le.{u + 1} c (e i) then Sum.inr.{u + 1, v} (Subtype.mk.{v + 1} i h)
+                              else
+                                Sum.inl.{u + 1, v}
+                                  (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} (e i))
+                                    (IU.CardinalFoundation.Survival.splitLetter._proof_1.{u, v} c A e i h)))
+                            i)))
+                      (if h : LE.le.{u + 1} c (e i) then
+                        Eq.mpr.{0}
+                          (id.{0}
+                            (congrFun'.{u + 2, 1}
+                              (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                                (IU.CardinalFoundation.Survival.letterValue.congr_simp.{u, v} (Eq.refl.{u + 2} C) cl
+                                  rep.left (Eq.refl.{max (u + 2) (v + 1)} fun i => e ↑i) (fun i => pts ↑i)
+                                  (if h : LE.le.{u + 1} c (e i) then Sum.inr.{u + 1, v} (Subtype.mk.{v + 1} i h)
+                                  else
+                                    Sum.inl.{u + 1, v}
+                                      (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} (e i))
+                                        (IU.CardinalFoundation.Survival.splitLetter._proof_1.{u, v} c A e i h)))
+                                  (Sum.inr.{u + 1, v} (Subtype.mk.{v + 1} i h)) (dite_eq_left.{max (u + 2) (v + 1)} h)))
+                              (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts
+                                (Sum.inr.{u + 1, v} i))))
+                          (Eq.refl.{u + 2}
+                            (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left (fun i => pts ↑i)
+                              (Sum.inr.{u + 1, v} (Subtype.mk.{v + 1} i h))))
+                      else
+                        Eq.mpr.{0}
+                          (id.{0}
+                            (congrFun'.{u + 2, 1}
+                              (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                                (IU.CardinalFoundation.Survival.letterValue.congr_simp.{u, v} (Eq.refl.{u + 2} C) cl
+                                  rep.left (Eq.refl.{max (u + 2) (v + 1)} fun i => e ↑i) (fun i => pts ↑i)
+                                  (if h : LE.le.{u + 1} c (e i) then Sum.inr.{u + 1, v} (Subtype.mk.{v + 1} i h)
+                                  else
+                                    Sum.inl.{u + 1, v}
+                                      (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} (e i))
+                                        (IU.CardinalFoundation.Survival.splitLetter._proof_1.{u, v} c A e i h)))
+                                  (Sum.inl.{u + 1, v}
+                                    (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} (e i))
+                                      (IU.CardinalFoundation.Survival.splitLetter._proof_1.{u, v} c A e i h)))
+                                  (dite_eq_right.{max (u + 2) (v + 1)} h)))
+                              (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left pts
+                                (Sum.inr.{u + 1, v} i))))
+                          (Eq.refl.{u + 2}
+                            (IU.CardinalFoundation.Survival.letterValue.{u, v} cl rep.left (fun i => pts ↑i)
+                              (Sum.inl.{u + 1, v}
+                                (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} (e i))
+                                  (IU.CardinalFoundation.Survival.splitLetter._proof_1.{u, v} c A e i h)))))))
+                    (Eq.symm.{max (u + 2) (v + 1)} h))
+                (Eq.refl.{max (u + 2) (v + 1)} (IU.CardinalFoundation.Survival.Expression.slots.{u, v} t j)))))))
+theorem IU.CardinalFoundation.Survival.Points.term_model_all.{u, v, u_1} : ∀ {θ c b : Ordinal.{u}} {A R : ZFSet.{u}}
+  {C : ZFSet.{u} → Prop} {I : Type v} [inst : LinearOrder.{v} I] (cl : IU.CardinalFoundation.Survival.Points.{u} θ A C)
+  (rep : IU.CardinalFoundation.Silver.Representatives.{u} C c b R) {e : I → Ordinal.{u}},
+  StrictMono.{v, u + 1} e →
+    ∀ (pts : ∀ (j : I), C (Ordinal.toZFSet.{u} (e j))) {J : Type u_1}
+      (family : J → IU.CardinalFoundation.Survival.Expression.{u, v} A θ c I),
+      have D :=
+        IU.CardinalFoundation.Silver.DiagramSet.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A c) R
+          (IU.CardinalFoundation.CutTemplate.levels.{u} A b);
+      have val := fun j =>
+        ↑(IU.CardinalFoundation.Survival.Expression.eval.{u, v} (family j)
+            (IU.CardinalFoundation.Survival.letterValue.{u, v} cl ⋯ pts));
+      have query := fun i j =>
+        IU.CardinalFoundation.Survival.Query.{u, v} b R D
+          (IU.CardinalFoundation.Survival.Expression.split.{u, v} (family i) e)
+          (IU.CardinalFoundation.Survival.Expression.split.{u, v} (family j) e);
+      (∀ (i j : J),
+          (query i j IU.CardinalFoundation.Survival.membershipQuery ↔ Membership.mem.{u + 1, u + 1} (val j) (val i)) ∧
+            (query i j IU.CardinalFoundation.Survival.equalityQuery ↔ Eq.{u + 2} (val i) (val j))) ∧
+        (WellFounded.{u_1 + 1} fun i j => Membership.mem.{u + 1, u + 1} (val j) (val i)) ∧
+          WellFounded.{u_1 + 1} fun i j => query i j IU.CardinalFoundation.Survival.membershipQuery :=
+fun {θ c b} {A R} {C} {I} [LinearOrder.{v} I] cl rep {e} inc pts {J} family =>
+  let e' := fun i => e ↑i;
+  have inc' := fun x x_1 h => inc h;
+  have spec :=
+    IU.CardinalFoundation.Survival.Points.term_model.{u, v, u_1} cl rep inc' (fun i => Subtype.prop.{v + 1} i)
+      (fun i => pts ↑i) fun i => IU.CardinalFoundation.Survival.Expression.split.{u, v} (family i) e;
+  id.{0}
+    (Eq.mp.{0}
+      (congr.{1, 1}
+        (congrArg.{1, 1} And
+          (forall_congr.{u_1 + 1} fun i =>
+            forall_congr.{u_1 + 1} fun j =>
+              congr.{1, 1}
+                (congrArg.{1, 1} And
+                  (congrArg.{1, 1}
+                    (Iff
+                      (IU.CardinalFoundation.Survival.Query.{u, v} b R
+                        (IU.CardinalFoundation.Silver.DiagramSet.{u} A
+                          (IU.CardinalFoundation.CutTemplate.levels.{u} A c) R
+                          (IU.CardinalFoundation.CutTemplate.levels.{u} A b))
+                        (IU.CardinalFoundation.Survival.Expression.split.{u, v} (family i) e)
+                        (IU.CardinalFoundation.Survival.Expression.split.{u, v} (family j) e)
+                        IU.CardinalFoundation.Survival.membershipQuery))
+                    (congr.{u + 2, 1}
+                      (congrArg.{u + 2, u + 2} Membership.mem.{u + 1, u + 1}
+                        (congrArg.{u + 2, u + 2} Subtype.val.{u + 2}
+                          ((fun t => IU.CardinalFoundation.Survival.split_eval.{u, v} cl rep pts t) (family j))))
+                      (congrArg.{u + 2, u + 2} Subtype.val.{u + 2}
+                        ((fun t => IU.CardinalFoundation.Survival.split_eval.{u, v} cl rep pts t) (family i))))))
+                (congrArg.{1, 1}
+                  (Iff
+                    (IU.CardinalFoundation.Survival.Query.{u, v} b R
+                      (IU.CardinalFoundation.Silver.DiagramSet.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A c)
+                        R (IU.CardinalFoundation.CutTemplate.levels.{u} A b))
+                      (IU.CardinalFoundation.Survival.Expression.split.{u, v} (family i) e)
+                      (IU.CardinalFoundation.Survival.Expression.split.{u, v} (family j) e)
+                      IU.CardinalFoundation.Survival.equalityQuery))
+                  (congr.{u + 2, 1}
+                    (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                      (congrArg.{u + 2, u + 2} Subtype.val.{u + 2}
+                        ((fun t => IU.CardinalFoundation.Survival.split_eval.{u, v} cl rep pts t) (family i))))
+                    (congrArg.{u + 2, u + 2} Subtype.val.{u + 2}
+                      ((fun t => IU.CardinalFoundation.Survival.split_eval.{u, v} cl rep pts t) (family j)))))))
+        (congrFun'.{1, 1}
+          (congrArg.{1, 1} And
+            (congrArg.{u_1 + 1, 1} WellFounded.{u_1 + 1}
+              (funext.{u_1 + 1, u_1 + 1} fun i =>
+                funext.{u_1 + 1, 1} fun j =>
+                  congr.{u + 2, 1}
+                    (congrArg.{u + 2, u + 2} Membership.mem.{u + 1, u + 1}
+                      (congrArg.{u + 2, u + 2} Subtype.val.{u + 2}
+                        ((fun t => IU.CardinalFoundation.Survival.split_eval.{u, v} cl rep pts t) (family j))))
+                    (congrArg.{u + 2, u + 2} Subtype.val.{u + 2}
+                      ((fun t => IU.CardinalFoundation.Survival.split_eval.{u, v} cl rep pts t) (family i))))))
+          (WellFounded.{u_1 + 1} fun i j =>
+            IU.CardinalFoundation.Survival.Query.{u, v} b R
+              (IU.CardinalFoundation.Silver.DiagramSet.{u} A (IU.CardinalFoundation.CutTemplate.levels.{u} A c) R
+                (IU.CardinalFoundation.CutTemplate.levels.{u} A b))
+              (IU.CardinalFoundation.Survival.Expression.split.{u, v} (family i) e)
+              (IU.CardinalFoundation.Survival.Expression.split.{u, v} (family j) e)
+              IU.CardinalFoundation.Survival.membershipQuery)))
+      spec)
+exit 0
