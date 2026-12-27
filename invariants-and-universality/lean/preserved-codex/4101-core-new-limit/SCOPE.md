@@ -1,0 +1,1 @@
+Single-diagram §4.10.1 scoped proof: exact positive-limit candidate conditioned on the recorded original lower endpoint and named paired rung, full upper record and fresh raw slot; appends the actual original match. Different from global all-types finite Core or arbitrary-Core fusion.

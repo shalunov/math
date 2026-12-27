@@ -1,0 +1,3 @@
+import IU4101CoreNewAddressed
+#check IU4101CoreNewAddressed.actual_new_addressed_match
+#print axioms IU4101CoreNewAddressed.actual_new_addressed_match

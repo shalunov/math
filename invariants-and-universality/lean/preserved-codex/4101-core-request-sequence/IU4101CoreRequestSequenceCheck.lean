@@ -1,0 +1,5 @@
+import IU4101CoreRequestSequence
+#check IU4101CoreRequestSequence.request_members
+#print axioms IU4101CoreRequestSequence.request_members
+#check IU4101CoreRequestSequence.actual_guard_schedule
+#print axioms IU4101CoreRequestSequence.actual_guard_schedule

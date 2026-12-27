@@ -1,0 +1,1 @@
+An actual canonical branch whose last-start label clears the finite old-path bound occupies an unused source slot, with a genuine closed append at its requested original free limit target; no all-guard match.

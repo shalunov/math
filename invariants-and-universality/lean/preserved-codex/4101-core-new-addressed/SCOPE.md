@@ -1,0 +1,1 @@
+Single-diagram §4.10.1 scope only. Actual addressed mixed successor same-parent matching append, under explicit separated original lower/upper observations. Not arbitrary signed finite Core extension, global Borel fusion or whole result.

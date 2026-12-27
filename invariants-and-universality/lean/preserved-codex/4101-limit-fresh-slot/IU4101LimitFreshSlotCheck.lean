@@ -1,0 +1,5 @@
+import IU4101LimitFreshSlot
+#check IU4101LimitFreshSlot.fresh_limit_slot
+#print axioms IU4101LimitFreshSlot.fresh_limit_slot
+#check IU4101LimitFreshSlot.fresh_limit_append
+#print axioms IU4101LimitFreshSlot.fresh_limit_append

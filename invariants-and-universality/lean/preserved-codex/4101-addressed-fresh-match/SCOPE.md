@@ -1,0 +1,1 @@
+Actual addressed next target's original source-parent word read from earlier closed match. Any actual fresh child under that word has genuine same-carrier completion and append preserving old closed matching. No data realization assumed.

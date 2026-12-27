@@ -1,0 +1,5 @@
+import IU4101AddressedFreshMatch
+#check IU4101AddressedFreshMatch.physical_child_parent
+#print axioms IU4101AddressedFreshMatch.physical_child_parent
+#check IU4101AddressedFreshMatch.addressed_fresh_match
+#print axioms IU4101AddressedFreshMatch.addressed_fresh_match
