@@ -1,0 +1,3 @@
+import IU4101AlignedBottomPlacement
+#check IU4101AlignedBottomPlacement.aligned_bottom_vertex
+#print axioms IU4101AlignedBottomPlacement.aligned_bottom_vertex

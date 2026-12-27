@@ -1,0 +1,7 @@
+import IU4101DemandCoordinates
+#check IU4101DemandCoordinates.numeric_code
+#print axioms IU4101DemandCoordinates.numeric_code
+#check IU4101DemandCoordinates.numeric_exact
+#print axioms IU4101DemandCoordinates.numeric_exact
+#check IU4101DemandCoordinates.numeric_matches_literal
+#print axioms IU4101DemandCoordinates.numeric_matches_literal

@@ -1,0 +1,3 @@
+import IU4101AlignedBottomFresh
+#check IU4101AlignedBottomFresh.fresh_value_slot
+#print axioms IU4101AlignedBottomFresh.fresh_value_slot
