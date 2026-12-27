@@ -1,0 +1,5 @@
+import IU4101RequestedAncestors
+#check IU4101RequestedAncestors.line_code
+#print axioms IU4101RequestedAncestors.line_code
+#check IU4101RequestedAncestors.contains_ancestors
+#print axioms IU4101RequestedAncestors.contains_ancestors

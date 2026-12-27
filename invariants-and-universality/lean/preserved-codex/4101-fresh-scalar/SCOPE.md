@@ -1,0 +1,1 @@
+Definable original all-packet scalar cutoff above every occupied source record and exact same-action closed word extension once actual target ancestors were visited. Scoped new-target matching ingredients, no universal Core fusion.

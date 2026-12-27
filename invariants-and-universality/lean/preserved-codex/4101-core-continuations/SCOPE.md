@@ -1,0 +1,1 @@
+Fixed actual canonical carrier: one original dense Core refinement is chosen first, then any native finite length roster on the distinct old paths can be realized in the same window extending the closed match. No new target slot placement or universal Borel RangeInto.

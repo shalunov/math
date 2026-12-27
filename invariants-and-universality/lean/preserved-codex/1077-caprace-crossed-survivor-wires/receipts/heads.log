@@ -1,0 +1,122 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true WireHeads.lean
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.RawBank : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → (D : Pattern P) → D.Occ → D.Occ → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D i j => D.Stroke Pattern.Hue.raw i j ∨ D.Stroke Pattern.Hue.bank i j
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.routeOcc : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → (D : Pattern P) → D.Survivor → List D.Occ :=
+fun {G} [Group G] {f} {x} {r} {P} D s => D.site ↑s :: List.map Prod.snd (D.routeWord s)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.routeWord : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : Pattern P) → D.Survivor → List (Pattern.Hue × D.Occ) :=
+fun {G} [Group G] {f} {x} {r} {P} D s => ⋯.choose
+@Pattern.route_spec : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (s : D.Survivor),
+  D.Follows (D.site ↑s) (D.routeWord s) (D.site (D.pair ↑s)) ∧
+    (∃ n, List.map Prod.fst (D.routeWord s) = Pattern.colours n ∧ (D.routeWord s).length = 2 * n + 1) ∧
+      (D.routeOcc s).Nodup ∧
+        (D.routeWord s).length < D.ports.length ∧
+          (∀ i ∈ List.map Prod.snd (D.routeWord s), i ≠ D.site (D.pair ↑s) → D.StemOcc i) ∧
+            D.reading (D.site (D.pair ↑s)) = D.reverseArrow (D.reading (D.site ↑s))
+@Pattern.Follows.last_occ : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P} {i j : D.Occ}
+  {w : List (Pattern.Hue × D.Occ)}, D.Follows i w j → (i :: List.map Prod.snd w)[w.length] = j
+@Pattern.route_step_read : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (s : D.Survivor) (k : ℕ)
+  (h : k < (D.routeWord s).length),
+  have i := (D.routeOcc s)[k];
+  have letter := (D.routeWord s)[k];
+  have b := D.routePass s ⟨k + 1, ⋯⟩;
+  D.Stroke letter.1 i letter.2 ∧
+    D.passEnds b = (Sum.inl i, Sum.inl letter.2) ∧
+      ∃ e,
+        b.1 = D.arcName letter.1 e ∧
+          (↑e = (i, letter.2) ∧ b.2 = true ∧ i < letter.2 ∨ ↑e = (letter.2, i) ∧ b.2 = false ∧ letter.2 < i)
+@Pattern.route_step_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) {z y : D.Occ} (s : D.Survivor)
+  {c : Pattern.Hue}, D.Stroke c z y → (z ∈ D.routeOcc s ↔ y ∈ D.routeOcc s)
+@Pattern.Stroke.unique : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P} {i j k : D.Occ} {c : Pattern.Hue},
+  D.Stroke c i j → D.Stroke c i k → j = k
+@Pattern.Stroke.symm : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P} {i j : D.Occ} {c : Pattern.Hue},
+  D.Stroke c i j → D.Stroke c j i
+@Pattern.site_free : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : Pattern P) (a : D.Address), D.FreeOcc (D.site a)
+@Pattern.pair_orientation : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (a : D.Address), ∃! s, a = ↑s ∨ a = D.pair ↑s
+@Pattern.two_free_sites : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) {i : D.Occ} {a : D.Address},
+  D.site a ∈ D.rawBankComponent i →
+    D.site a ≠ D.site (D.pair a) ∧ {j | j ∈ D.rawBankComponent i ∧ D.FreeOcc j} = {D.site a, D.site (D.pair a)}
+@Pattern.component_sites : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (a b : D.Address),
+  D.site b ∈ D.rawBankComponent (D.site a) ↔ b = a ∨ b = D.pair a
+@Pattern.component_dichotomy : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (i : D.Occ),
+  (D.rawBankComponent i = D.jOrbit i ∧
+      ⇑D.rawMate '' D.jOrbit i = D.jOrbit i ∧
+        ∃ a,
+          D.site a ∈ D.rawBankComponent i ∧
+            D.site a ≠ D.site (D.pair a) ∧
+              {j | j ∈ D.rawBankComponent i ∧ D.FreeOcc j} = {D.site a, D.site (D.pair a)}) ∨
+    (¬∃ j ∈ D.rawBankComponent i, D.FreeOcc j) ∧
+      D.rawBankComponent i = D.jOrbit i ∪ D.jOrbit (D.rawMate i) ∧
+        Disjoint (D.jOrbit i) (D.jOrbit (D.rawMate i)) ∧
+          D.jOrbit i ≠ D.jOrbit (D.rawMate i) ∧
+            ⇑D.rawMate '' D.jOrbit i = D.jOrbit (D.rawMate i) ∧
+              ⇑D.rawMate '' D.jOrbit (D.rawMate i) = D.jOrbit i ∧ ∀ j ∈ D.rawBankComponent i, D.StemOcc j
+@Pattern.stage_read : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (a : D.Address),
+  D.rawMate (D.stage a (D.bankHops a)) = D.site (D.pair a) ∧
+    (∀ k ≤ D.bankHops a, (D.returnWord a)[2 * k]? = some (Pattern.Hue.raw, D.rawMate (D.stage a k))) ∧
+      ∀ k < D.bankHops a,
+        (D.returnWord a)[2 * k + 1]? = some (Pattern.Hue.bank, D.stage a (k + 1)) ∧
+          D.bankMate (D.rawMate (D.stage a k)) = some (D.stage a (k + 1))
+@Pattern.returnWord_read : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (a : D.Address),
+  have w := D.returnWord a;
+  D.Follows (D.site a) w (D.site (D.pair a)) ∧
+    List.map Prod.fst w = Pattern.colours (D.bankHops a) ∧
+      w.length = 2 * D.bankHops a + 1 ∧
+        (D.site a :: List.map Prod.snd w).Nodup ∧
+          w.length < D.ports.length ∧ ∀ i ∈ List.map Prod.snd w, i ≠ D.site (D.pair a) → D.StemOcc i
+@List.get_of_mem : ∀ {α : Type u_1} {a : α} {l : List α}, a ∈ l → ∃ n, l.get n = a
+@List.Nodup.getElem_inj_iff : ∀ {α : Type u_1} {l : List α},
+  l.Nodup → ∀ {i : ℕ} {hi : i < l.length} {j : ℕ} {hj : j < l.length}, l[i] = l[j] ↔ i = j
+@List.getElem?_eq_some_iff : ∀ {α : Type u_1} {i : ℕ} {a : α} {l : List α},
+  l[i]? = some a ↔ ∃ (h : i < l.length), l[i] = a
+@List.idxOf_lt_length_of_mem : ∀ {α : Type u_1} {a : α} [inst : BEq α] [EquivBEq α] {l : List α},
+  a ∈ l → List.idxOf a l < l.length
+@List.getElem_idxOf : ∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {x : α} {xs : List α}
+  (h : List.idxOf x xs < xs.length), xs[List.idxOf x xs] = x
+xor : Bool → Bool → Bool
+Bool.not_not : ∀ (b : Bool), (!!b) = b
++ sha256sum WireHeads.lean
+ac5c95d7afed3548feb4f48e9ea609052cc6de0aaab6cc4844754b0e97752e21  WireHeads.lean
++ echo 'lean exit=0'
+lean exit=0

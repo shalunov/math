@@ -1,0 +1,5 @@
+import IU4101FreshScalar
+#check IU4101FreshScalar.fresh_above_bound
+#print axioms IU4101FreshScalar.fresh_above_bound
+#check IU4101FreshScalar.closed_append_from_action
+#print axioms IU4101FreshScalar.closed_append_from_action
