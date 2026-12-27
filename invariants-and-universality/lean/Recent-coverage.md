@@ -625,6 +625,13 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Finite actual edge-address arithmetic](preserved-codex/4101-edge-arithmetic/README.md) | Same model and original table arithmetic; not a full evaluator. |
+| §4.10.1 | [Founded Borel circuit for exact table edge bits](preserved-codex/4101-edge-bit-circuit/README.md) | Actual edge-bit circuit on the untouched raw carrier; not RangeInto. |
+| §4.10.1 | [Exact first-order rendered row observations](preserved-codex/4101-rendered-observation/README.md) | Actual original signed-row observation; not the legal least-run selector. |
+| §4.10.1 | [Founded Borel circuit for each rendered signed row](preserved-codex/4101-rendered-row-circuit/README.md) | Actual signed-row evaluator on all numerical candidates; not a range theorem. |
+| §16.4.10 | [Actual original signed-word GroupCode](preserved-codex/16410-native-word-group/README.md) | Literal internal inverse graph and checked group laws; no free-factor embeddings, norms or host. |
+| §16.4.10 | [Actual signed subalphabet group embedding](preserved-codex/16410-native-letter-embeddings/README.md) | Same-model nested alphabet embedding and product readback; no universal property or host. |
+| §16.4.10 | [Actual single word-boundary cancellation](preserved-codex/16410-native-word-boundary/README.md) | Exact shortened words and unchanged group product; no maximal cancellation or metric host. |
 | §8.10.1 | [Actual AD chart, saturation and Borel failure records](preserved-codex/8101-ad-chart-saturation/README.md) | Actual AD enumeration, windows and saturation; no same-model completed-measure/category theorem. |
 | §11.12.2 | [Joint same-condition internal graph readout](preserved-codex/11122-joint-readout/README.md) | Actual fixed p, FairProduct, normalized graph evaluation at each old argument; not whole. |
 | §17.7.2 | [Actual signed marked union and product](preserved-codex/1772-marked-union-and-product/README.md) | Actual generic marked quotient and graph in one omitted-site extension; no Display/whole. |

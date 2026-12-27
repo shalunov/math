@@ -1,0 +1,9 @@
+import FreeWordBoundaryCancel16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+open IU16410.FreeWord
+#check @cancel_original_boundary
+#print axioms reduced_join_suffix
+#print axioms one_letter_reduced_product
+#print axioms cancel_original_boundary

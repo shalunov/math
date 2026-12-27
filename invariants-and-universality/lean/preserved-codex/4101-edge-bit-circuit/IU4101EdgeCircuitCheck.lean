@@ -1,0 +1,7 @@
+import IU4101EdgeCircuit
+#check IU4101CircuitUnion.actual_union
+#print axioms IU4101CircuitUnion.actual_union
+#check IU4101EdgeCircuit.gate_semantics
+#print axioms IU4101EdgeCircuit.gate_semantics
+#check IU4101EdgeCircuit.actual_edge_bit_circuit
+#print axioms IU4101EdgeCircuit.actual_edge_bit_circuit

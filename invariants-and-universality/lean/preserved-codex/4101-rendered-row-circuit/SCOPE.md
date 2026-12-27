@@ -1,0 +1,1 @@
+Exact native second-cut §4.10.1 uniform founded Borel circuit for every actual rendered original signed basis row, across all numerically encoded two-sort states and raw input points. Uses physical low bits/high edges and true unchanged residual coordinates. Not legal/least path yet; no RangeInto or whole.

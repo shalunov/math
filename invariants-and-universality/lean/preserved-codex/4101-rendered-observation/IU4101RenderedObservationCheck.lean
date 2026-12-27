@@ -1,0 +1,13 @@
+import IU4101RenderedObservation
+#check IU4101RenderedObservation.coord_code
+#print axioms IU4101RenderedObservation.coord_code
+#check IU4101RenderedObservation.low_code
+#print axioms IU4101RenderedObservation.low_code
+#check IU4101RenderedObservation.high_code
+#print axioms IU4101RenderedObservation.high_code
+#check IU4101RenderedObservation.other_code
+#print axioms IU4101RenderedObservation.other_code
+#check IU4101RenderedObservation.positive_exact
+#print axioms IU4101RenderedObservation.positive_exact
+#check IU4101RenderedObservation.word_exact
+#print axioms IU4101RenderedObservation.word_exact

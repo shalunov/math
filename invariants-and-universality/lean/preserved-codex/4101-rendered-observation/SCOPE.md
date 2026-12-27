@@ -1,0 +1,1 @@
+Exact §4.10.1 second-cut symbolic physical-row semantics and internal numeric coordinate coding. Same old signed basis, genuine residual raw state, exact rendered two fixed records. Malformed indexed rows are not treated as blanks. No Borel claim before circuit and no whole/rank extension.

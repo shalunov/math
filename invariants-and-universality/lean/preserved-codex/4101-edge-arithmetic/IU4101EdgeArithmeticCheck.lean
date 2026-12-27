@@ -1,0 +1,9 @@
+import IU4101EdgeArithmetic
+#check IU4101EdgeArithmetic.oracle_address_code
+#print axioms IU4101EdgeArithmetic.oracle_address_code
+#check IU4101EdgeArithmetic.oracle_address_exact
+#print axioms IU4101EdgeArithmetic.oracle_address_exact
+#check IU4101EdgeArithmetic.address_congr
+#print axioms IU4101EdgeArithmetic.address_congr
+#check IU4101EdgeArithmetic.address_transcript
+#print axioms IU4101EdgeArithmetic.address_transcript

@@ -1,0 +1,11 @@
+import IU4101RenderedRowCircuit
+#check IU4101RenderedRowCircuit.next_code
+#print axioms IU4101RenderedRowCircuit.next_code
+#check IU4101RenderedRowCircuit.new_code
+#print axioms IU4101RenderedRowCircuit.new_code
+#check IU4101RenderedRowCircuit.next_down
+#print axioms IU4101RenderedRowCircuit.next_down
+#check IU4101RenderedRowCircuit.semantics
+#print axioms IU4101RenderedRowCircuit.semantics
+#check IU4101RenderedRowCircuit.actual_rendered_row_circuit
+#print axioms IU4101RenderedRowCircuit.actual_rendered_row_circuit
