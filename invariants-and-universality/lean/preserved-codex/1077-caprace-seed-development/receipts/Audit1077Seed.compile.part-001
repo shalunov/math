@@ -1,0 +1,619 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o original-workspace/seeddev/trusted.0g7fhuGi/Audit1077Seed.olean Audit1077Seed.lean
+@[reducible] def IU1077.Cap.E : Type :=
+PresentedGroup IU1077.Cap.rels
+def IU1077.Cap.product : IU1077.Cap.E →* IU1077.Cap.E × IU1077.Cap.E :=
+IU1077.Cap.dihedral.prod IU1077.Cap.heisenberg
+@[reducible] def IU1077.Cap.Seed : Subgroup IU1077.Cap.E :=
+IU1077.Cap.product.ker
+inductive IU1077.Cap.Development.Incidence.Move : {G : Type} →
+  [inst : Group G] →
+    (f : IU1077.Cap.E →* G) →
+      IU1077.Cap.Development.Incidence.Node f →
+        IU1077.Cap.Development.Incidence.Node f →
+          List (IU1077.Cap.Development.Incidence.Dart f) → List (IU1077.Cap.Development.Incidence.Dart f) → Prop
+number of parameters: 3
+constructors:
+IU1077.Cap.Development.Incidence.Move.same : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {u v : IU1077.Cap.Development.Incidence.Node f} {p : List (IU1077.Cap.Development.Incidence.Dart f)},
+  IU1077.Cap.Development.Incidence.Travel f u v p → IU1077.Cap.Development.Incidence.Move f u v p p
+IU1077.Cap.Development.Incidence.Move.symm : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {u v : IU1077.Cap.Development.Incidence.Node f} {p q : List (IU1077.Cap.Development.Incidence.Dart f)},
+  IU1077.Cap.Development.Incidence.Move f u v p q → IU1077.Cap.Development.Incidence.Move f u v q p
+IU1077.Cap.Development.Incidence.Move.trans : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {u v : IU1077.Cap.Development.Incidence.Node f} {p q r : List (IU1077.Cap.Development.Incidence.Dart f)},
+  IU1077.Cap.Development.Incidence.Move f u v p q →
+    IU1077.Cap.Development.Incidence.Move f u v q r → IU1077.Cap.Development.Incidence.Move f u v p r
+IU1077.Cap.Development.Incidence.Move.chain : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {u v w : IU1077.Cap.Development.Incidence.Node f} {p q r t : List (IU1077.Cap.Development.Incidence.Dart f)},
+  IU1077.Cap.Development.Incidence.Move f u v p q →
+    IU1077.Cap.Development.Incidence.Move f v w r t → IU1077.Cap.Development.Incidence.Move f u w (p ++ r) (q ++ t)
+IU1077.Cap.Development.Incidence.Move.cancel : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (e : IU1077.Cap.Development.Edge) (s : Bool) (g : G),
+  IU1077.Cap.Development.Incidence.Move f
+    (IU1077.Cap.Development.Incidence.node f (IU1077.Cap.Development.Incidence.start e s) g)
+    (IU1077.Cap.Development.Incidence.node f (IU1077.Cap.Development.Incidence.start e s) g)
+    [IU1077.Cap.Development.Incidence.dart f e s g, IU1077.Cap.Development.Incidence.dart f e (!s) g] []
+IU1077.Cap.Development.Incidence.Move.face : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (i : IU1077.Cap.Development.Slot) (g : G),
+  IU1077.Cap.Development.Incidence.Move f (IU1077.Cap.Development.Incidence.node f IU1077.Cap.Development.V.a g)
+    (IU1077.Cap.Development.Incidence.node f (IU1077.Cap.Development.V.c i) g)
+    [IU1077.Cap.Development.Incidence.dart f IU1077.Cap.Development.Edge.ab true g,
+      IU1077.Cap.Development.Incidence.dart f (IU1077.Cap.Development.Edge.bc i) true g]
+    [IU1077.Cap.Development.Incidence.dart f (IU1077.Cap.Development.Edge.ac i) true g]
+def IU1077.Cap.Development.Incidence.Fundamental : Type :=
+Quotient IU1077.Cap.Development.Incidence.loopSetoid
+structure IU1077.Cap.Development.Incidence.Diagram {G : Type} [Group G] (f : IU1077.Cap.E →* G) (I B F : ℕ) : Type
+number of parameters: 6
+fields:
+  IU1077.Cap.Development.Incidence.Diagram.vertex : Fin I ⊕ Fin B → IU1077.Cap.Development.Incidence.Node f
+  IU1077.Cap.Development.Incidence.Diagram.face : Fin F → IU1077.Cap.Development.Incidence.Triangle G
+  IU1077.Cap.Development.Incidence.Diagram.degree : Fin I ⊕ Fin B → ℕ
+  IU1077.Cap.Development.Incidence.Diagram.corners : (v : Fin I ⊕ Fin B) × Fin (self.degree v) ≃ Fin F × Fin 3
+  IU1077.Cap.Development.Incidence.Diagram.incident : ∀ (j : (v : Fin I ⊕ Fin B) × Fin (self.degree v)),
+      self.vertex j.fst =
+        IU1077.Cap.Development.Incidence.faceVertex f (self.face (self.corners j).1) (self.corners j).2
+  IU1077.Cap.Development.Incidence.Diagram.reduced : ∀ (i : Fin I),
+      let x := self.vertex (Sum.inl i);
+      ∃ h d n,
+        IU1077.Cap.Development.Incidence.Around f x.fst x h d n h ∧
+          self.degree (Sum.inl i) = IU1077.Cap.Development.Incidence.lengthUnit x.fst * n
+constructor:
+  IU1077.Cap.Development.Incidence.Diagram.mk {G : Type} [Group G] {f : IU1077.Cap.E →* G} {I B F : ℕ}
+    (vertex : Fin I ⊕ Fin B → IU1077.Cap.Development.Incidence.Node f)
+    (face : Fin F → IU1077.Cap.Development.Incidence.Triangle G) (degree : Fin I ⊕ Fin B → ℕ)
+    (corners : (v : Fin I ⊕ Fin B) × Fin (degree v) ≃ Fin F × Fin 3)
+    (incident :
+      ∀ (j : (v : Fin I ⊕ Fin B) × Fin (degree v)),
+        vertex j.fst = IU1077.Cap.Development.Incidence.faceVertex f (face (corners j).1) (corners j).2)
+    (reduced :
+      ∀ (i : Fin I),
+        let x := vertex (Sum.inl i);
+        ∃ h d n,
+          IU1077.Cap.Development.Incidence.Around f x.fst x h d n h ∧
+            degree (Sum.inl i) = IU1077.Cap.Development.Incidence.lengthUnit x.fst * n) :
+    IU1077.Cap.Development.Incidence.Diagram f I B F
+IU1077.Cap.Development.size_Q : Nat.card ↥IU1077.Cap.Development.Q = 50078
+'IU1077.Cap.Development.size_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.V.K : IU1077.Cap.Development.V → Subgroup IU1077.Cap.E
+'IU1077.Cap.Development.V.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Edge.K : IU1077.Cap.Development.Edge → Subgroup IU1077.Cap.E
+'IU1077.Cap.Development.Edge.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Edge.startInc : (e : IU1077.Cap.Development.Edge) → ↥e.K →* ↥e.src.K
+'IU1077.Cap.Development.Edge.startInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Edge.endInc : (e : IU1077.Cap.Development.Edge) → ↥e.K →* ↥e.dst.K
+'IU1077.Cap.Development.Edge.endInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.seed_free : ∀ {H : Subgroup IU1077.Cap.E} {v : IU1077.Cap.Development.V},
+  H ≤ v.K → ∀ {u : IU1077.Cap.E}, u ∈ IU1077.Cap.Seed → ∀ {c : IU1077.Cap.E}, u • ↑c = ↑c → u = 1
+'IU1077.Cap.Development.seed_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.local_injective : ∀ {v : IU1077.Cap.Development.V} {u w : IU1077.Cap.E},
+  u ∈ v.K → w ∈ v.K → IU1077.Cap.Development.ρ u = IU1077.Cap.Development.ρ w → u = w
+'IU1077.Cap.Development.local_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.localImage : {v : IU1077.Cap.Development.V} →
+  {H : Subgroup IU1077.Cap.E} → H ≤ v.K → ↥H ≃* ↥(Subgroup.map IU1077.Cap.Development.ρ H)
+'IU1077.Cap.Development.localImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.sendCoset_equivariant : ∀ {G L : Type} [inst : Group G] [inst_1 : Group L] {H : Subgroup G}
+  {K : Subgroup L} (f : G →* L) (h : ∀ g ∈ H, f g ∈ K) (g : G) (x : G ⧸ H),
+  IU1077.Cap.Development.sendCoset f h (g • x) = f g • IU1077.Cap.Development.sendCoset f h x
+'IU1077.Cap.Development.sendCoset_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.down_orbit : ∀ (H : Subgroup IU1077.Cap.E) (u v : IU1077.Cap.E ⧸ H),
+  IU1077.Cap.Development.down H u = IU1077.Cap.Development.down H v ↔
+    (MulAction.orbitRel (↥IU1077.Cap.Seed) (IU1077.Cap.E ⧸ H)) u v
+'IU1077.Cap.Development.down_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.orbitCosets : (H : Subgroup IU1077.Cap.E) →
+  MulAction.orbitRel.Quotient (↥IU1077.Cap.Seed) (IU1077.Cap.E ⧸ H) ≃
+    ↥IU1077.Cap.Development.Q ⧸ Subgroup.map IU1077.Cap.Development.ρ H
+'IU1077.Cap.Development.orbitCosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.orbit_mk : ∀ (H : Subgroup IU1077.Cap.E) (u : IU1077.Cap.E),
+  (IU1077.Cap.Development.orbitCosets H) ⟦↑u⟧ = ↑(IU1077.Cap.Development.ρ u)
+'IU1077.Cap.Development.orbit_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.unique_deck : ∀ {v : IU1077.Cap.Development.V} {H : Subgroup IU1077.Cap.E},
+  H ≤ v.K →
+    ∀ {u w : IU1077.Cap.E ⧸ H}, IU1077.Cap.Development.down H u = IU1077.Cap.Development.down H w → ∃! g, g • w = u
+'IU1077.Cap.Development.unique_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Route.paths_relations : ∀ R ∈ IU1077.Cap.rels,
+  (FreeGroup.lift IU1077.Cap.Development.Route.paths) R = 1
+'IU1077.Cap.Development.Route.paths_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Route.develop : IU1077.Cap.E →* IU1077.Cap.Development.Route.Based
+'IU1077.Cap.Development.Route.develop' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Route.end_develop : IU1077.Cap.Development.Route.endHom.comp
+    IU1077.Cap.Development.Route.develop =
+  MonoidHom.id IU1077.Cap.E
+'IU1077.Cap.Development.Route.end_develop' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Route.develop_end : ∀ (p : IU1077.Cap.Development.Route.Based),
+  IU1077.Cap.Development.Route.develop (IU1077.Cap.Development.Route.endHom p) = p
+'IU1077.Cap.Development.Route.develop_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Route.comparison : IU1077.Cap.Development.Route.Based ≃* IU1077.Cap.E
+'IU1077.Cap.Development.Route.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Route.equivalence : ∀ {u v : IU1077.Cap.Development.V} {p q : IU1077.Cap.Development.Route u v},
+  p.Hom q ↔ p.weight = q.weight
+'IU1077.Cap.Development.Route.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Route.realize_weight : ∀ (u v : IU1077.Cap.Development.V) (g : IU1077.Cap.E), ∃ p, p.weight = g
+'IU1077.Cap.Development.Route.realize_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.corners : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G)
+  (p : IU1077.Cap.Development.Incidence.Triangle G),
+  IU1077.Cap.Development.Incidence.source f (IU1077.Cap.Development.Incidence.baseSide f p) =
+      IU1077.Cap.Development.Incidence.source f (IU1077.Cap.Development.Incidence.leftSide f p) ∧
+    IU1077.Cap.Development.Incidence.target f (IU1077.Cap.Development.Incidence.baseSide f p) =
+        IU1077.Cap.Development.Incidence.source f (IU1077.Cap.Development.Incidence.rightSide f p) ∧
+      IU1077.Cap.Development.Incidence.target f (IU1077.Cap.Development.Incidence.rightSide f p) =
+        IU1077.Cap.Development.Incidence.target f (IU1077.Cap.Development.Incidence.leftSide f p)
+'IU1077.Cap.Development.Incidence.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.common_side : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G)
+  (p q : IU1077.Cap.Development.Incidence.Triangle G),
+  IU1077.Cap.Development.Incidence.baseSide f p = IU1077.Cap.Development.Incidence.baseSide f q ↔ p.1 = q.1
+'IU1077.Cap.Development.Incidence.common_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.cell_injective : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G)
+  {p q : IU1077.Cap.Development.Incidence.Triangle G},
+  IU1077.Cap.Development.Incidence.baseSide f p = IU1077.Cap.Development.Incidence.baseSide f q →
+    IU1077.Cap.Development.Incidence.leftSide f p = IU1077.Cap.Development.Incidence.leftSide f q → p = q
+'IU1077.Cap.Development.Incidence.cell_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.encode : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G)
+  {u v : IU1077.Cap.Development.V} {a b : G} {r : List (IU1077.Cap.Development.Incidence.Dart f)},
+  IU1077.Cap.Development.Incidence.Travel f (IU1077.Cap.Development.Incidence.node f u a)
+      (IU1077.Cap.Development.Incidence.node f v b) r →
+    IU1077.Cap.Development.Incidence.Encodes f u v a b r
+'IU1077.Cap.Development.Incidence.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.trace_move : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G)
+  {u v : IU1077.Cap.Development.V} {p q : IU1077.Cap.Development.Route u v},
+  p.Hom q →
+    ∀ (g : G),
+      IU1077.Cap.Development.Incidence.Move f (IU1077.Cap.Development.Incidence.node f u g)
+        (IU1077.Cap.Development.Incidence.node f v (g * f p.weight)) (IU1077.Cap.Development.Incidence.trace f g p)
+        (IU1077.Cap.Development.Incidence.trace f g q)
+'IU1077.Cap.Development.Incidence.trace_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.connected : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G),
+  Function.Surjective ⇑f →
+    ∀ (U W : IU1077.Cap.Development.Incidence.Node f), ∃ r, IU1077.Cap.Development.Incidence.Travel f U W r
+'IU1077.Cap.Development.Incidence.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.contract : ∀
+  {x : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up}
+  {r : List (IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.Incidence.up)},
+  IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up x x r →
+    IU1077.Cap.Development.Incidence.Move IU1077.Cap.Development.Incidence.up x x r []
+'IU1077.Cap.Development.Incidence.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.same_ends : ∀
+  {x y : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up}
+  {r t : List (IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.Incidence.up)},
+  IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up x y r →
+    IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up x y t →
+      IU1077.Cap.Development.Incidence.Move IU1077.Cap.Development.Incidence.up x y r t
+'IU1077.Cap.Development.Incidence.same_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.face_maps : ∀ (t : IU1077.Cap.Development.Incidence.Triangle IU1077.Cap.E),
+  IU1077.Cap.Development.Incidence.projectEdge
+        (IU1077.Cap.Development.Incidence.baseSide IU1077.Cap.Development.Incidence.up t) =
+      IU1077.Cap.Development.Incidence.baseSide IU1077.Cap.Development.ρ
+        (IU1077.Cap.Development.Incidence.projectCell t) ∧
+    IU1077.Cap.Development.Incidence.projectEdge
+          (IU1077.Cap.Development.Incidence.leftSide IU1077.Cap.Development.Incidence.up t) =
+        IU1077.Cap.Development.Incidence.leftSide IU1077.Cap.Development.ρ
+          (IU1077.Cap.Development.Incidence.projectCell t) ∧
+      IU1077.Cap.Development.Incidence.projectEdge
+          (IU1077.Cap.Development.Incidence.rightSide IU1077.Cap.Development.Incidence.up t) =
+        IU1077.Cap.Development.Incidence.rightSide IU1077.Cap.Development.ρ
+          (IU1077.Cap.Development.Incidence.projectCell t)
+'IU1077.Cap.Development.Incidence.face_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.equivariant : ∀ (g : IU1077.Cap.E)
+  (x : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up)
+  (d : IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.Incidence.up),
+  IU1077.Cap.Development.Incidence.project
+        (IU1077.Cap.Development.Incidence.translate IU1077.Cap.Development.Incidence.up g x) =
+      IU1077.Cap.Development.Incidence.translate IU1077.Cap.Development.ρ (IU1077.Cap.Development.ρ g)
+        (IU1077.Cap.Development.Incidence.project x) ∧
+    IU1077.Cap.Development.Incidence.projectEdge
+        (IU1077.Cap.Development.Incidence.translateEdge IU1077.Cap.Development.Incidence.up g d) =
+      IU1077.Cap.Development.Incidence.translateEdge IU1077.Cap.Development.ρ (IU1077.Cap.Development.ρ g)
+        (IU1077.Cap.Development.Incidence.projectEdge d)
+'IU1077.Cap.Development.Incidence.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.stabilizer : ∀ {g : IU1077.Cap.E},
+  g ∈ IU1077.Cap.Seed →
+    ∀ (x : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up),
+      IU1077.Cap.Development.Incidence.translate IU1077.Cap.Development.Incidence.up g x = x → g = 1
+'IU1077.Cap.Development.Incidence.stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.lift_frame : ∀
+  {x : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up} {v : IU1077.Cap.Development.V}
+  {q : ↥IU1077.Cap.Development.Q},
+  IU1077.Cap.Development.Incidence.project x = IU1077.Cap.Development.Incidence.node IU1077.Cap.Development.ρ v q →
+    ∃! g,
+      IU1077.Cap.Development.Incidence.node IU1077.Cap.Development.Incidence.up v g = x ∧ IU1077.Cap.Development.ρ g = q
+'IU1077.Cap.Development.Incidence.lift_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.covering : ∀
+  {x : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up}
+  {d : IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.ρ},
+  IU1077.Cap.Development.Incidence.project x = IU1077.Cap.Development.Incidence.source IU1077.Cap.Development.ρ d →
+    ∃! e,
+      IU1077.Cap.Development.Incidence.source IU1077.Cap.Development.Incidence.up e = x ∧
+        IU1077.Cap.Development.Incidence.projectEdge e = d
+'IU1077.Cap.Development.Incidence.covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.lift_unique : ∀
+  {x y z : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up}
+  {p q : List (IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.Incidence.up)},
+  IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up x y p →
+    IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up x z q →
+      List.map IU1077.Cap.Development.Incidence.projectEdge p =
+          List.map IU1077.Cap.Development.Incidence.projectEdge q →
+        y = z ∧ p = q
+'IU1077.Cap.Development.Incidence.lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.lift_path : ∀ {X Y : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.ρ}
+  {p : List (IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.ρ)},
+  IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.ρ X Y p →
+    ∀ (x : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up),
+      IU1077.Cap.Development.Incidence.project x = X →
+        ∃ y q,
+          IU1077.Cap.Development.Incidence.project y = Y ∧
+            IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up x y q ∧
+              List.map IU1077.Cap.Development.Incidence.projectEdge q = p
+'IU1077.Cap.Development.Incidence.lift_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.lift_equivariant : ∀
+  {x y : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up}
+  {r : List (IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.Incidence.up)},
+  IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up x y r →
+    ∀ (g : IU1077.Cap.E),
+      IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up
+          (IU1077.Cap.Development.Incidence.translate IU1077.Cap.Development.Incidence.up g x)
+          (IU1077.Cap.Development.Incidence.translate IU1077.Cap.Development.Incidence.up g y)
+          (List.map (IU1077.Cap.Development.Incidence.translateEdge IU1077.Cap.Development.Incidence.up g) r) ∧
+        List.map IU1077.Cap.Development.Incidence.projectEdge
+            (List.map (IU1077.Cap.Development.Incidence.translateEdge IU1077.Cap.Development.Incidence.up g) r) =
+          List.map
+            (IU1077.Cap.Development.Incidence.translateEdge IU1077.Cap.Development.ρ (IU1077.Cap.Development.ρ g))
+            (List.map IU1077.Cap.Development.Incidence.projectEdge r)
+'IU1077.Cap.Development.Incidence.lift_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.lift_move : ∀ {X Y : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.ρ}
+  {p q : List (IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.ρ)},
+  IU1077.Cap.Development.Incidence.Move IU1077.Cap.Development.ρ X Y p q →
+    ∀ (x : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up),
+      IU1077.Cap.Development.Incidence.project x = X →
+        ∃ y r s,
+          IU1077.Cap.Development.Incidence.project y = Y ∧
+            IU1077.Cap.Development.Incidence.Move IU1077.Cap.Development.Incidence.up x y r s ∧
+              List.map IU1077.Cap.Development.Incidence.projectEdge r = p ∧
+                List.map IU1077.Cap.Development.Incidence.projectEdge s = q
+'IU1077.Cap.Development.Incidence.lift_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.lift_endpoint : ∀
+  {x y z : IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.Incidence.up}
+  {r s : List (IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.Incidence.up)},
+  IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up x y r →
+    IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up x z s →
+      (IU1077.Cap.Development.Incidence.Move IU1077.Cap.Development.ρ (IU1077.Cap.Development.Incidence.project x)
+          (IU1077.Cap.Development.Incidence.project y) (List.map IU1077.Cap.Development.Incidence.projectEdge r)
+          (List.map IU1077.Cap.Development.Incidence.projectEdge s) ↔
+        y = z)
+'IU1077.Cap.Development.Incidence.lift_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.endpoint_exists : ∀ (p : IU1077.Cap.Development.Incidence.Loop),
+  ∃! g, IU1077.Cap.Development.Incidence.stopAt p g
+'IU1077.Cap.Development.Incidence.endpoint_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.loops_iff : ∀ (p q : IU1077.Cap.Development.Incidence.Loop),
+  IU1077.Cap.Development.Incidence.Move IU1077.Cap.Development.ρ IU1077.Cap.Development.Incidence.base
+      IU1077.Cap.Development.Incidence.base ↑p ↑q ↔
+    IU1077.Cap.Development.Incidence.terminal p = IU1077.Cap.Development.Incidence.terminal q
+'IU1077.Cap.Development.Incidence.loops_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.hol_bijective : Function.Bijective IU1077.Cap.Development.Incidence.hol
+'IU1077.Cap.Development.Incidence.hol_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.seedIso : IU1077.Cap.Development.Incidence.Fundamental ≃* ↥IU1077.Cap.Seed
+'IU1077.Cap.Development.Incidence.seedIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.lift_characterization : ∀ (p : IU1077.Cap.Development.Incidence.Loop)
+  (g : ↥IU1077.Cap.Seed),
+  IU1077.Cap.Development.Incidence.seedIso (IU1077.Cap.Development.Incidence.classOf p) = g ↔
+    ∃ r,
+      IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up
+          IU1077.Cap.Development.Incidence.origin (IU1077.Cap.Development.Incidence.over g) r ∧
+        List.map IU1077.Cap.Development.Incidence.projectEdge r = ↑p
+'IU1077.Cap.Development.Incidence.lift_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.trivial_loop : ∀ (p : IU1077.Cap.Development.Incidence.Loop),
+  IU1077.Cap.Development.Incidence.Move IU1077.Cap.Development.ρ IU1077.Cap.Development.Incidence.base
+      IU1077.Cap.Development.Incidence.base ↑p [] ↔
+    ∃ r,
+      IU1077.Cap.Development.Incidence.Travel IU1077.Cap.Development.Incidence.up
+          IU1077.Cap.Development.Incidence.origin IU1077.Cap.Development.Incidence.origin r ∧
+        List.map IU1077.Cap.Development.Incidence.projectEdge r = ↑p
+'IU1077.Cap.Development.Incidence.trivial_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.corners_at : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G)
+  (v : IU1077.Cap.Development.V) (x : IU1077.Cap.Development.Incidence.Node f) (g : G)
+  (d : IU1077.Cap.Development.Incidence.Dart f),
+  IU1077.Cap.Development.Incidence.Corner f v x (IU1077.Cap.Development.Incidence.hub f v g) d ↔
+    IU1077.Cap.Development.Incidence.node f v g = x ∧ ∃ i, d = IU1077.Cap.Development.Incidence.spoke f v i g
+'IU1077.Cap.Development.Incidence.corners_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.around_segment : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G)
+  {v : IU1077.Cap.Development.V} {x : IU1077.Cap.Development.Incidence.Node f}
+  {h k : IU1077.Cap.Development.Incidence.Hub f v} {d : IU1077.Cap.Development.Incidence.Dart f} {n : ℕ},
+  IU1077.Cap.Development.Incidence.Around f v x h d n k →
+    ∀ (g : G),
+      h = IU1077.Cap.Development.Incidence.hub f v g →
+        ∃ i,
+          ∃ a ∈ v.K,
+            IU1077.Cap.Development.Segment (IU1077.Cap.Development.Incidence.panel v) i n a ∧
+              k = IU1077.Cap.Development.Incidence.hub f v (g * f a) ∧
+                d = IU1077.Cap.Development.Incidence.spoke f v i g
+'IU1077.Cap.Development.Incidence.around_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.segment_around : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G),
+  IU1077.Cap.Development.Incidence.faithful f →
+    ∀ {v : IU1077.Cap.Development.V} {i : IU1077.Cap.Development.Incidence.Index v} {n : ℕ} {a : IU1077.Cap.E},
+      IU1077.Cap.Development.Segment (IU1077.Cap.Development.Incidence.panel v) i n a →
+        ∀ (g : G),
+          IU1077.Cap.Development.Incidence.Around f v (IU1077.Cap.Development.Incidence.node f v g)
+            (IU1077.Cap.Development.Incidence.hub f v g) (IU1077.Cap.Development.Incidence.spoke f v i g) n
+            (IU1077.Cap.Development.Incidence.hub f v (g * f a))
+'IU1077.Cap.Development.Incidence.segment_around' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.local_angles : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G),
+  IU1077.Cap.Development.Incidence.faithful f →
+    ∀ {v : IU1077.Cap.Development.V} {x : IU1077.Cap.Development.Incidence.Node f}
+      {h : IU1077.Cap.Development.Incidence.Hub f v} {d : IU1077.Cap.Development.Incidence.Dart f} {n : ℕ},
+      IU1077.Cap.Development.Incidence.Around f v x h d n h →
+        24 ≤ IU1077.Cap.Development.Incidence.angle v * (IU1077.Cap.Development.Incidence.lengthUnit v * n)
+'IU1077.Cap.Development.Incidence.local_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.development_girth : ∀ (g : IU1077.Cap.E),
+  IU1077.Cap.Development.Incidence.ActualGirth IU1077.Cap.Development.Incidence.up IU1077.Cap.Development.V.a g 12 ∧
+    IU1077.Cap.Development.Incidence.ActualGirth IU1077.Cap.Development.Incidence.up IU1077.Cap.Development.V.b g 8 ∧
+      ∀ (i : IU1077.Cap.Development.Slot),
+        IU1077.Cap.Development.Incidence.ActualGirth IU1077.Cap.Development.Incidence.up (IU1077.Cap.Development.V.c i)
+          g 4
+'IU1077.Cap.Development.Incidence.development_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.quotient_girth : ∀ (g : ↥IU1077.Cap.Development.Q),
+  IU1077.Cap.Development.Incidence.ActualGirth IU1077.Cap.Development.ρ IU1077.Cap.Development.V.a g 12 ∧
+    IU1077.Cap.Development.Incidence.ActualGirth IU1077.Cap.Development.ρ IU1077.Cap.Development.V.b g 8 ∧
+      ∀ (i : IU1077.Cap.Development.Slot),
+        IU1077.Cap.Development.Incidence.ActualGirth IU1077.Cap.Development.ρ (IU1077.Cap.Development.V.c i) g 4
+'IU1077.Cap.Development.Incidence.quotient_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Diagram.interior : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {I B F : ℕ}
+  (D : IU1077.Cap.Development.Incidence.Diagram f I B F),
+  IU1077.Cap.Development.Incidence.faithful f → 24 * I + D.boundary ≤ 11 * F
+'IU1077.Cap.Development.Incidence.Diagram.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Diagram.disk_bound : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {I B F : ℕ}
+  (D : IU1077.Cap.Development.Incidence.Diagram f I B F),
+  IU1077.Cap.Development.Incidence.faithful f →
+    ∀ {M : ℕ} (pairing : Fin F × Fin 3 ≃ Fin M × Fin 2 ⊕ Fin B), I + B + F = 1 + M + B → F + 24 + D.boundary ≤ 12 * B
+'IU1077.Cap.Development.Incidence.Diagram.disk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Diagram.short_sector : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {I B F : ℕ} (D : IU1077.Cap.Development.Incidence.Diagram f I B F),
+  IU1077.Cap.Development.Incidence.faithful f →
+    ∀ {M : ℕ} (pairing : Fin F × Fin 3 ≃ Fin M × Fin 2 ⊕ Fin B), I + B + F = 1 + M + B → ∃ j, D.sector (Sum.inr j) < 12
+'IU1077.Cap.Development.Incidence.Diagram.short_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Diagram.upstairs_area : ∀ {I B F : ℕ}
+  (T : IU1077.Cap.Development.Incidence.Diagram IU1077.Cap.Development.Incidence.up I B F) {M : ℕ}
+  (pairing : Fin F × Fin 3 ≃ Fin M × Fin 2 ⊕ Fin B), I + B + F = 1 + M + B → F + 24 + T.boundary ≤ 12 * B
+'IU1077.Cap.Development.Incidence.Diagram.upstairs_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Diagram.downstairs_area : ∀ {I B F : ℕ}
+  (T : IU1077.Cap.Development.Incidence.Diagram IU1077.Cap.Development.ρ I B F) {M : ℕ}
+  (pairing : Fin F × Fin 3 ≃ Fin M × Fin 2 ⊕ Fin B), I + B + F = 1 + M + B → F + 24 + T.boundary ≤ 12 * B
+'IU1077.Cap.Development.Incidence.Diagram.downstairs_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.card_first : Nat.card ↥IU1077.Cap.dihedral.range = 146
+'IU1077.Cap.Development.Incidence.card_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.card_second : Nat.card ↥IU1077.Cap.heisenberg.range = 343
+'IU1077.Cap.Development.Incidence.card_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.cyclic_left : ∀ (i : IU1077.Cap.Development.Slot),
+  IU1077.Cap.Development.small i =
+      Subgroup.zpowers (IU1077.Cap.b (IU1077.Cap.Development.vec i) * IU1077.Cap.a (IU1077.Cap.Development.refl i)) ∧
+    orderOf (IU1077.Cap.b (IU1077.Cap.Development.vec i) * IU1077.Cap.a (IU1077.Cap.Development.refl i)) = 14
+'IU1077.Cap.Development.Incidence.cyclic_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.card_third : ∀ (i : IU1077.Cap.Development.Slot),
+  Nat.card ↥(IU1077.Cap.Development.small i) = 14
+'IU1077.Cap.Development.Incidence.card_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.vertex_counts : Nat.card
+      (↥IU1077.Cap.Development.Q ⧸ Subgroup.map IU1077.Cap.Development.ρ IU1077.Cap.Development.V.a.K) =
+    343 ∧
+  Nat.card (↥IU1077.Cap.Development.Q ⧸ Subgroup.map IU1077.Cap.Development.ρ IU1077.Cap.Development.V.b.K) = 146 ∧
+    ∀ (i : IU1077.Cap.Development.Slot),
+      Nat.card (↥IU1077.Cap.Development.Q ⧸ Subgroup.map IU1077.Cap.Development.ρ (IU1077.Cap.Development.V.c i).K) =
+        3577
+'IU1077.Cap.Development.Incidence.vertex_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.edge_counts : Nat.card
+      (↥IU1077.Cap.Development.Q ⧸ Subgroup.map IU1077.Cap.Development.ρ IU1077.Cap.Development.Edge.ab.K) =
+    50078 ∧
+  (∀ (i : IU1077.Cap.Development.Slot),
+      Nat.card
+          (↥IU1077.Cap.Development.Q ⧸ Subgroup.map IU1077.Cap.Development.ρ (IU1077.Cap.Development.Edge.ac i).K) =
+        25039) ∧
+    ∀ (i : IU1077.Cap.Development.Slot),
+      Nat.card
+          (↥IU1077.Cap.Development.Q ⧸ Subgroup.map IU1077.Cap.Development.ρ (IU1077.Cap.Development.Edge.bc i).K) =
+        7154
+'IU1077.Cap.Development.Incidence.edge_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.node_count : Nat.card
+    (IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.ρ) =
+  32682
+'IU1077.Cap.Development.Incidence.node_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.side_count : Nat.card IU1077.Cap.Development.Incidence.Sides = 339815
+'IU1077.Cap.Development.Incidence.side_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.cell_count : Nat.card
+    (IU1077.Cap.Development.Incidence.Triangle ↥IU1077.Cap.Development.Q) =
+  450702
+'IU1077.Cap.Development.Incidence.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Incidence.finite_quotient : Finite
+    (IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.ρ) ∧
+  Finite (IU1077.Cap.Development.Incidence.Dart IU1077.Cap.Development.ρ) ∧
+    Finite (IU1077.Cap.Development.Incidence.Triangle ↥IU1077.Cap.Development.Q) ∧
+      Nat.card (IU1077.Cap.Development.Incidence.Node IU1077.Cap.Development.ρ) +
+          Nat.card (IU1077.Cap.Development.Incidence.Triangle ↥IU1077.Cap.Development.Q) =
+        Nat.card IU1077.Cap.Development.Incidence.Sides + 143569
+'IU1077.Cap.Development.Incidence.finite_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.Turn.det : ∀ {d e t r : IU1077.Cap.Development.Straight.Ray},
+  IU1077.Cap.Development.Straight.Turn d e t → IU1077.Cap.Development.Straight.Turn d e r → t = r
+'IU1077.Cap.Development.Straight.Turn.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.quad : ∀ {d e t r : IU1077.Cap.Development.Straight.Ray},
+  IU1077.Cap.Development.Straight.Adj d e →
+    IU1077.Cap.Development.Straight.Adj e t →
+      IU1077.Cap.Development.Straight.Adj t r → IU1077.Cap.Development.Straight.Adj r d → d ≠ t → e = r
+'IU1077.Cap.Development.Straight.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.Sound.grow_sound : ∀ {s : IU1077.Cap.Development.Straight.Stack},
+  IU1077.Cap.Development.Straight.Sound s →
+    ∀ (d : IU1077.Cap.Development.Straight.Ray),
+      IU1077.Cap.Development.Straight.Up s d →
+        IU1077.Cap.Development.Straight.Sound (IU1077.Cap.Development.Straight.grow s d)
+'IU1077.Cap.Development.Straight.Sound.grow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.retrace : ∀ {s : IU1077.Cap.Development.Straight.Stack},
+  IU1077.Cap.Development.Straight.Sound s →
+    ∀ (d : IU1077.Cap.Development.Straight.Ray),
+      IU1077.Cap.Development.Straight.advance (IU1077.Cap.Development.Straight.advance s d)
+          (IU1077.Cap.Development.Straight.J d) =
+        s
+'IU1077.Cap.Development.Straight.retrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.across : ∀ {s : IU1077.Cap.Development.Straight.Stack}
+  {d e : IU1077.Cap.Development.Straight.Ray},
+  IU1077.Cap.Development.Straight.Sound s →
+    IU1077.Cap.Development.Straight.Adj d e →
+      IU1077.Cap.Development.Straight.advance (IU1077.Cap.Development.Straight.advance s d)
+          (IU1077.Cap.Development.Straight.side d e) =
+        IU1077.Cap.Development.Straight.advance s e
+'IU1077.Cap.Development.Straight.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.paired_slide : ∀ (g : IU1077.Cap.E) (i : IU1077.Cap.Development.Slot),
+  IU1077.Cap.Development.Straight.cross (IU1077.Cap.Development.Edge.ac i) (IU1077.Cap.Development.Straight.flip g i) =
+    IU1077.Cap.Development.Straight.cross (IU1077.Cap.Development.Edge.ac i) g
+'IU1077.Cap.Development.Straight.paired_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.cross_slide : ∀ (e : IU1077.Cap.Development.Edge) (g : IU1077.Cap.E) (u : ↥e.K),
+  IU1077.Cap.Development.Straight.cross e (g * ↑u) = IU1077.Cap.Development.Straight.cross e g
+'IU1077.Cap.Development.Straight.cross_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.invariant : ∀ {u v : IU1077.Cap.Development.V}
+  {p q : IU1077.Cap.Development.Route u v},
+  p.Hom q → ∀ (g : IU1077.Cap.E), IU1077.Cap.Development.Straight.walk p g = IU1077.Cap.Development.Straight.walk q g
+'IU1077.Cap.Development.Straight.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.stride_last : ∀ (s : IU1077.Cap.Development.Straight.Record) (g : IU1077.Cap.E)
+  (k : Bool),
+  IU1077.Cap.Development.Straight.Ready (↑s) g →
+    IU1077.Cap.Development.Straight.Last
+      (↑((IU1077.Cap.Development.Straight.walk (IU1077.Cap.Development.Straight.stride k) g) s))
+      (g * IU1077.Cap.Development.Straight.skewStep)
+'IU1077.Cap.Development.Straight.stride_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.free_words : Function.Injective IU1077.Cap.Development.Straight.value
+'IU1077.Cap.Development.Straight.free_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.unbounded : ∀ (k : Bool),
+  Function.Injective fun n => IU1077.Cap.Development.Straight.seedStep k ^ n
+'IU1077.Cap.Development.Straight.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.infinite_E : Infinite IU1077.Cap.E
+'IU1077.Cap.Development.Straight.infinite_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.infinite_seed : Infinite ↥IU1077.Cap.Seed
+'IU1077.Cap.Development.Straight.infinite_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.noncyclic_seed : ¬IsCyclic ↥IU1077.Cap.Seed
+'IU1077.Cap.Development.Straight.noncyclic_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.not_virtually_abelian : ∀ (K : Subgroup ↥IU1077.Cap.Seed) [K.FiniteIndex],
+  ¬IsMulCommutative ↥K
+'IU1077.Cap.Development.Straight.not_virtually_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.min_neighbor : ∀ {d e : IU1077.Cap.Development.Straight.Ray}
+  {s : IU1077.Cap.Development.Straight.Record},
+  IU1077.Cap.Development.Straight.Measured s →
+    IU1077.Cap.Development.Straight.Adj d e →
+      IU1077.Cap.Development.Straight.height ((IU1077.Cap.Development.Straight.move d) s) ≤
+          IU1077.Cap.Development.Straight.height s →
+        IU1077.Cap.Development.Straight.height ((IU1077.Cap.Development.Straight.move e) s) ≤
+            IU1077.Cap.Development.Straight.height ((IU1077.Cap.Development.Straight.move d) s) →
+          IU1077.Cap.Development.Straight.Down (↑s) e
+'IU1077.Cap.Development.Straight.min_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.free_panel : ∀ {F : IU1077.Cap.Development.Straight.Tiles},
+  Finset.Nonempty F → ∃ g i, (g, i) ∈ F ∧ IU1077.Cap.Development.Straight.Leaf F g i
+'IU1077.Cap.Development.Straight.free_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.realize_curl : ∀ (f : IU1077.Cap.Development.Straight.Tile → ℤ)
+  (F : IU1077.Cap.Development.Straight.Tiles), ∃ c, ∀ t ∈ F, IU1077.Cap.Development.Straight.curl c t = f t
+'IU1077.Cap.Development.Straight.realize_curl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.finite_stokes : ∀ {u v : IU1077.Cap.Development.V}
+  {p q : IU1077.Cap.Development.Route u v},
+  p.Hom q →
+    ∀ (g : IU1077.Cap.E),
+      ∃ F,
+        ∀ (c : IU1077.Cap.Development.Straight.Form),
+          (∀ t ∈ F, IU1077.Cap.Development.Straight.curl c t = 0) →
+            IU1077.Cap.Development.Straight.integral c p g = IU1077.Cap.Development.Straight.integral c q g
+'IU1077.Cap.Development.Straight.finite_stokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.torsion_chain : ∀ {x : IU1077.Cap.E},
+  IsOfFinOrder x →
+    ∀ {u : IU1077.Cap.Development.V} (p : IU1077.Cap.Development.Route u u),
+      p.weight = x →
+        ∃ F,
+          ∀ (c : IU1077.Cap.Development.Straight.Form),
+            IU1077.Cap.Development.Straight.Periodic x c →
+              (∀ t ∈ F, IU1077.Cap.Development.Straight.curl c t = 0) →
+                IU1077.Cap.Development.Straight.integral c p 1 = 0
+'IU1077.Cap.Development.Straight.torsion_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.phase_step : ∀ {x : IU1077.Cap.E} (h : IsOfFinOrder x),
+  x ∈ IU1077.Cap.Seed →
+    ∀ (v : IU1077.Cap.Development.V) (q : IU1077.Cap.E ⧸ v.K),
+      IU1077.Cap.Development.Straight.phase h v (x • q) = IU1077.Cap.Development.Straight.phase h v q + 1
+'IU1077.Cap.Development.Straight.phase_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.lift_periodic_curl : ∀ {x : IU1077.Cap.E},
+  IsOfFinOrder x →
+    x ∈ IU1077.Cap.Seed →
+      ∀ (F : IU1077.Cap.Development.Straight.Tiles) (f : IU1077.Cap.Development.Straight.Tile → ℤ),
+        (∀ (g : IU1077.Cap.E) (i : IU1077.Cap.Development.Slot) (n : ℕ), f (x ^ n * g, i) = f (g, i)) →
+          ∃ d, IU1077.Cap.Development.Straight.Periodic x d ∧ ∀ t ∈ F, IU1077.Cap.Development.Straight.curl d t = f t
+'IU1077.Cap.Development.Straight.lift_periodic_curl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.closed_lift : ∀ {x : IU1077.Cap.E} (h : IsOfFinOrder x),
+  x ∈ IU1077.Cap.Seed →
+    ∀ (F : IU1077.Cap.Development.Straight.Tiles),
+      ∃ c,
+        IU1077.Cap.Development.Straight.Tracks h c ∧
+          IU1077.Cap.Development.Straight.Periodic x c ∧ ∀ t ∈ F, IU1077.Cap.Development.Straight.curl c t = 0
+'IU1077.Cap.Development.Straight.closed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Straight.remove_seed_torsion : ∀ {x : IU1077.Cap.E},
+  x ∈ IU1077.Cap.Seed → IsOfFinOrder x → x = 1
+'IU1077.Cap.Development.Straight.remove_seed_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.no_torsion : ∀ (u : ↥IU1077.Cap.Seed), IsOfFinOrder u → u = 1
+'IU1077.Cap.Development.Straight.no_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.torsion_free : IsMulTorsionFree ↥IU1077.Cap.Seed
+'IU1077.Cap.Development.Straight.torsion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.finite_injective : ∀ (K : Subgroup IU1077.Cap.E) [Finite ↥K],
+  Function.Injective ⇑(IU1077.Cap.Development.ρ.comp K.subtype)
+'IU1077.Cap.Development.Straight.finite_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Development.Straight.seed_properties : IU1077.Cap.Seed.index = 50078 ∧
+  Group.FG ↥IU1077.Cap.Seed ∧
+    IU1077.Kazhdan ↥IU1077.Cap.Seed ∧
+      Infinite ↥IU1077.Cap.Seed ∧ ¬IsCyclic ↥IU1077.Cap.Seed ∧ IsMulTorsionFree ↥IU1077.Cap.Seed
+'IU1077.Cap.Development.Straight.seed_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard axiom audit passed on 1126 declarations across 40 modules.
+AXIOMS IU1077ChamberTypes IU1077.Cap.Development.V.b.sizeOf_spec #[]
+AXIOMS IU1077StackDepth IU1077.Cap.Development.Straight.Depth.below.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SeedMonodromy IU1077.Cap.Development.Incidence.emptyLoop._proof_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077EdgeMoves _private.IU1077EdgeMoves.0.IU1077.Cap.Development.Route.weight.match_1.splitter #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StackDepth IU1077.Cap.Development.Straight.Depth.below.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartGroup IU1077.Cap.Development.Route.read_cat #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StackDepth IU1077.Cap.Development.Straight.Depth #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChamberProjection IU1077.Cap.Development.Incidence.project_source #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077EdgeMoves IU1077.Cap.Development.Incidence.Travel.below.rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Chambers IU1077.Cap.Development.Incidence.start_le #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077HomotopyLift IU1077.Cap.Development.Incidence.lift_endpoint #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChamberTypes IU1077.Cap.Development.Edge.startInc #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartPaths IU1077.Cap.Development.Route.change.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteStokes IU1077.Cap.Development.Straight.edge_shift #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartPaths IU1077.Cap.Development.Route.rev_cat #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartGroup IU1077.Cap.Development.Route.read_wrap #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartPaths _private.IU1077ChartPaths.0.IU1077.Cap.Development.Route.weight.match_1.eq_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077EdgeMoves IU1077.Cap.Development.Incidence.Travel.idle #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StraightTurns IU1077.Cap.Development.Straight.Ray.casesOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChamberTypes IU1077.Cap.Development.ρ #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartRelators IU1077.Cap.Development.Route.paths_relations._simp_1_16 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SeedMonodromy IU1077.Cap.Development.Incidence.origin #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077SeedMonodromy IU1077.Cap.Development.Incidence.stopAt #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StraightMoves IU1077.Cap.Development.Straight.across #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartRelators IU1077.Cap.Development.Route.paths_relations._simp_1_8 #[propext]
+AXIOMS IU1077ChartPaths IU1077.Cap.Development.Route.«_aux_IU1077ChartPaths___macroRules_IU1077_Cap_Development_Route_term_⬝__1» #[]
+AXIOMS IU1077ChamberTypes IU1077.Cap.Development.instDecidableEqV.decEq._proof_2 #[]
+AXIOMS IU1077SeedFundamental IU1077.Cap.Development.Incidence.inverse_mul #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChamberTypes IU1077.Cap.Development.V.K #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartRelators _private.IU1077ChartRelators.0.IU1077.Cap.Development.Route.paths.match_1.splitter #[]
+AXIOMS IU1077FreeCochains IU1077.Cap.Development.Straight.Tile #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077Chambers IU1077.Cap.Development.Incidence.frames #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteStokes IU1077.Cap.Development.Straight.repeatRoute.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077EdgeMoves IU1077.Cap.Development.Incidence.concatenate #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077DiskAngles IU1077.Cap.Development.Incidence.Diagram.mk.injEq #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChamberTypes IU1077.Cap.Development.Edge.bc.elim #[]
+AXIOMS IU1077StraightLayers IU1077.Cap.Development.Straight.Sound.brecOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StraightStack IU1077.Cap.Development.Straight.sole #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChamberOrders IU1077.Cap.Development.Incidence.cyclic_left #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartGroup IU1077.Cap.Development.Route.endHom #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteStokes IU1077.Cap.Development.Straight.integral.match_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077EdgeMoves IU1077.Cap.Development.Incidence.encode #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077EdgeMoves IU1077.Cap.Development.Incidence.Move.brecOn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartGroup IU1077.Cap.Development.Route.wrap_back #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077FiniteStokes IU1077.Cap.Development.Straight.repeatRoute._unsafe_rec #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StraightStack IU1077.Cap.Development.Straight.prev #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartRelators IU1077.Cap.Development.Route.paths.eq_3 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChamberTypes IU1077.Cap.Development.Edge.lo #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChartPaths IU1077.Cap.Development.Route.go #[]
+AXIOMS IU1077StraightTurns IU1077.Cap.Development.Straight.Turn #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StackDepth IU1077.Cap.Development.Straight.Depth.below.zero #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StraightStack _private.IU1077StraightStack.0.IU1077.Cap.Development.Straight.Down.match_1.eq_2 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChamberTypes IU1077.Cap.Development.instDecidableEqEdge.decEq._proof_10 #[]
+AXIOMS IU1077ChartPaths IU1077.Cap.Development.Route.go.noConfusion #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientSize IU1077.Cap.Development.B.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StraightWords IU1077.Cap.Development.Straight.record.eq_1 #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077QuotientSize IU1077.Cap.Development.Incidence.node_count #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077ChamberTypes IU1077.Cap.Development.V._sizeOf_1 #[]
+AXIOMS IU1077EdgeMoves IU1077.Cap.Development.Incidence.Move.face #[propext, Classical.choice, Quot.sound]
+AXIOMS IU1077StraightTurns IU1077.Cap.Development.Straight.flip_tag #[propext, Classical.choice, Quot.sound]

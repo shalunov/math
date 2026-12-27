@@ -625,6 +625,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §10.7.7 | [Actual Caprace seed and incidence development](preserved-codex/1077-caprace-seed-development/README.md) | Literal index, growth, torsion and incidence group; no word hyperbolicity, quotient or whole. |
+| §17.9.4 | [Actual ordinary missing-face valuations over ground fragments](preserved-codex/1794-ordinary-ground-valuation/README.md) | Both actual set-generic branches over the scoped ground club; not arbitrary full extensions. |
+| §17.9.5 | [Actual decoder names and separate ordinary evaluation](preserved-codex/1795-full-name-and-pointwise-receiver/README.md) | Full Boolean decoder names and pointwise receiver over powersets; no actual generic-extension transfer or whole. |
+| §16.4.10 | [Actual two-row factor split and signed inclusion square](preserved-codex/16410-doucha-factor-split/README.md) | Local metric cut and concrete embeddings; not the overall amalgam. |
 | Appendix A.2.1 | [Finer distinct-seed separation and actual seed apartness](preserved-codex/a21-fine-anchor/README.md) | Arbitrary push/flip unequal-seed test and restricted OldApart_seed; no projected or whole result. |
 | §4.10.1 | [Operations on founded internal Borel circuits](preserved-codex/4101-numeric-borel/README.md) | Actual internal operations on original circuits; not a range map. |
 | §4.10.1 | [Exact legal-stage decomposition](preserved-codex/4101-two-sort-stage-normal/README.md) | Exact stage decomposition only, not canonical Borel output. |

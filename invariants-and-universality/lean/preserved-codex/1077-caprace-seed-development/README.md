@@ -1,0 +1,5 @@
+# §10.7.7: actual Caprace seed, growth and development (scoped)
+
+The checked [seed properties](src/IU1077SeedTorsion.lean#L52) are on the literal product kernel and include its index 50078, finite generation, property (T), infinitude, noncyclicity and torsion freeness. [Growth](src/IU1077SeedGrowth.lean) gives the actual non-virtual-abelian consequence; [fundamental](src/IU1077SeedFundamental.lean) constructs the incidence-group isomorphism to this same original seed. [Disk angle bounds](src/IU1077DiskAngles.lean) use explicitly supplied local diagram, pairing and Euler hypotheses. No arbitrary fillings, CAT or word-hyperbolicity theorem, conjugacy of finite subgroups, MonsterExists/KazhdanExists or numbered result. [Original checked scope](ORIGINAL-README.md).
+
+Forty mathematical sources and the audit have 41 source-bound original strict plus independently named kernel checks, including eight unchanged public donors, and 1,126 audited declarations. The original unattested head-probe is marked unbuilt and is not a proof or counted check. No serialized compiled object is distributed.
