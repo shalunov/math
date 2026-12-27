@@ -1,0 +1,5 @@
+import IU4101TypedGuardTests
+#check IU4101TypedGuardTests.actual_test_typed
+#print axioms IU4101TypedGuardTests.actual_test_typed
+#check IU4101TypedGuardTests.pinned_test_sound
+#print axioms IU4101TypedGuardTests.pinned_test_sound

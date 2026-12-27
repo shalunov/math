@@ -1,0 +1,5 @@
+import IU4101SortedDemandClosure
+#check IU4101SortedDemandClosure.union_lines_members
+#print axioms IU4101SortedDemandClosure.union_lines_members
+#check IU4101SortedDemandClosure.actual_sorted_closure
+#print axioms IU4101SortedDemandClosure.actual_sorted_closure

@@ -1,0 +1,1 @@
+Construct the actual internally finite sorted closure of every supplied valid original target demand word; every proper ancestor is already scheduled before its target. Does not assume guard requests already matched.
