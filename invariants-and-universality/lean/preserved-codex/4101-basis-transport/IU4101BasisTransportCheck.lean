@@ -1,0 +1,21 @@
+import IU4101BasisTransport
+#check IU4101BasisTransport.retained_code
+#print axioms IU4101BasisTransport.retained_code
+#check IU4101BasisTransport.retest_code
+#print axioms IU4101BasisTransport.retest_code
+#check IU4101BasisTransport.borel_source_retained
+#print axioms IU4101BasisTransport.borel_source_retained
+#check IU4101BasisTransport.edge_code
+#print axioms IU4101BasisTransport.edge_code
+#check IU4101BasisTransport.input_code
+#print axioms IU4101BasisTransport.input_code
+#check IU4101BasisTransport.extended_foundation
+#print axioms IU4101BasisTransport.extended_foundation
+#check IU4101BasisTransport.truth_code
+#print axioms IU4101BasisTransport.truth_code
+#check IU4101BasisTransport.extended_eval
+#print axioms IU4101BasisTransport.extended_eval
+#check IU4101BasisTransport.borel_target_signed
+#print axioms IU4101BasisTransport.borel_target_signed
+#check IU4101BasisTransport.borel_signed_bases
+#print axioms IU4101BasisTransport.borel_signed_bases

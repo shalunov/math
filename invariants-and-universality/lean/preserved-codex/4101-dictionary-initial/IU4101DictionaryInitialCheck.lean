@@ -1,0 +1,35 @@
+import IU4101DictionaryInitial
+#check IU4101DictionaryInitial.fromOriginal
+#print axioms IU4101DictionaryInitial.fromOriginal
+#check IU4101DictionaryInitial.Inclusion.number_surj
+#print axioms IU4101DictionaryInitial.Inclusion.number_surj
+#check IU4101DictionaryInitial.Inclusion.object_read
+#print axioms IU4101DictionaryInitial.Inclusion.object_read
+#check IU4101DictionaryInitial.Inclusion.iter_abs
+#print axioms IU4101DictionaryInitial.Inclusion.iter_abs
+#check IU4101DictionaryInitial.Inclusion.cp_abs
+#print axioms IU4101DictionaryInitial.Inclusion.cp_abs
+#check IU4101DictionaryInitial.Inclusion.look_abs
+#print axioms IU4101DictionaryInitial.Inclusion.look_abs
+#check IU4101DictionaryInitial.Inclusion.canonical_abs
+#print axioms IU4101DictionaryInitial.Inclusion.canonical_abs
+#check IU4101DictionaryInitial.Inclusion.dictionary_matrices_abs
+#print axioms IU4101DictionaryInitial.Inclusion.dictionary_matrices_abs
+#check IU4101DictionaryInitial.Inclusion.fits_abs
+#print axioms IU4101DictionaryInitial.Inclusion.fits_abs
+#check IU4101DictionaryInitial.Inclusion.zero_encode_abs
+#print axioms IU4101DictionaryInitial.Inclusion.zero_encode_abs
+#check IU4101DictionaryInitial.Inclusion.encoded_product_abs
+#print axioms IU4101DictionaryInitial.Inclusion.encoded_product_abs
+#check IU4101DictionaryInitial.Inclusion.target_rows_abs
+#print axioms IU4101DictionaryInitial.Inclusion.target_rows_abs
+#check IU4101DictionaryInitial.row_recursion
+#print axioms IU4101DictionaryInitial.row_recursion
+#check IU4101DictionaryInitial.Inclusion.row_recursion_read_abs
+#print axioms IU4101DictionaryInitial.Inclusion.row_recursion_read_abs
+#check IU4101DictionaryInitial.Inclusion.ladder_domain_abs
+#print axioms IU4101DictionaryInitial.Inclusion.ladder_domain_abs
+#check IU4101DictionaryInitial.Inclusion.paired_target_dictionaries
+#print axioms IU4101DictionaryInitial.Inclusion.paired_target_dictionaries
+#check IU4101DictionaryInitial.Inclusion.fixed_outer_chart_dictionary
+#print axioms IU4101DictionaryInitial.Inclusion.fixed_outer_chart_dictionary

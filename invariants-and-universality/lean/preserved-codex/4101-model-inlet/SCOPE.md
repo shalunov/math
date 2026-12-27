@@ -1,0 +1,1 @@
+Actual arbitrary old IU4102.ZF and its own omega produce a genuine IU823FO.Model with definitionally identical carrier, membership and omega. Pure syntax, full Separation/Replacement and ZF (including minimal inductive omega) transfer; the original old AD then gives genuine same-model paired AD. No inner L[p], RangeInto, or whole §4.10.1 claim.

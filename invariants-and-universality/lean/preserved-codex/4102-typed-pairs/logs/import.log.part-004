@@ -1,0 +1,42 @@
+      ∃ t s,
+        IU4102.turns w t ∧
+          IU4102.graph s (fun h => ∃ k, k ∈ w ∧ IU4102.graph h (IU4102.el k) (IU4102.el w)) (IU4102.el w) ∧
+            ((∀ (r : V), IU4102.graph r (IU4102.el w) (IU4102.el w) → IU4102.obey w t s r True → r ∈ A) ∨
+              ∀ (r : V), IU4102.graph r (IU4102.el w) (IU4102.el w) → IU4102.obey w t s r False → ¬r ∈ A)
+def IU4102.ZF.{u} : (V : Type u) → [Membership V V] → Prop :=
+fun V [Membership V V] =>
+  (∀ (a b : V), (∀ (x : V), x ∈ a ↔ x ∈ b) → a = b) ∧
+    (∀ (a : V), ¬IU4102.void a → ∃ x, x ∈ a ∧ ∀ (y : V), y ∈ x → ¬y ∈ a) ∧
+      (∃ a, IU4102.induct a) ∧
+        (∀ (x y : V), ∃ a, IU4102.two a x y) ∧
+          (∀ (a : V), ∃ b, ∀ (x : V), x ∈ b ↔ ∃ y, y ∈ a ∧ x ∈ y) ∧
+            (∀ (a : V), ∃ b, ∀ (x : V), x ∈ b ↔ IU4102.sub x a) ∧
+              (∀ (p : IU4102.F) (s : Nat → V) (a : V), ∃ b, ∀ (x : V), x ∈ b ↔ x ∈ a ∧ IU4102.sat p (IU4102.push x s)) ∧
+                ∀ (p : IU4102.F) (s : Nat → V) (a : V),
+                  (∀ (x : V), x ∈ a → ∃ y, ∀ (z : V), IU4102.sat p (IU4102.push z (IU4102.push x s)) ↔ z = y) →
+                    ∃ b, ∀ (y : V), y ∈ b ↔ ∃ x, x ∈ a ∧ IU4102.sat p (IU4102.push y (IU4102.push x s))
+def IU4102.rules.{u} : {V : Type u} → [Membership V V] → V → V → Prop :=
+fun {V} [Membership V V] R θ =>
+  ∀ (p : V), p ∈ R → ∃ S T Z, IU4102.rule p S T Z ∧ IU4102.sub S θ ∧ IU4102.sub T θ ∧ ¬IU4102.void Z
+def IU4102.legal.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] Q a θ R K =>
+  IU4102.fam K (IU4102.el θ) ∧
+    (∀ (i : V),
+        i ∈ θ →
+          (∀ (p : V), IU4102.row K i p → ∃ x y, IU4102.row Q a x ∧ IU4102.row Q a y ∧ IU4102.pair p x y) ∧
+            (∀ (x : V), IU4102.row Q a x → IU4102.rel K i x x) ∧
+              (∀ (x y : V), IU4102.rel K i x y → IU4102.rel K i y x) ∧
+                ∀ (x y z : V), IU4102.rel K i x y → IU4102.rel K i y z → IU4102.rel K i x z) ∧
+      IU4102.eachRule R fun S T Z =>
+        ∀ (A : V),
+          IU4102.cls (IU4102.row Q a) (IU4102.meet K S) A →
+            IU4102.emb (IU4102.cls (IU4102.el A) (IU4102.meet K T)) (IU4102.el Z)
+def IU4102.adm.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] Q a θ R j =>
+  (IU4102.graph j (IU4102.el θ) fun x => IU4102.le x a) ∧
+    IU4102.eachRule R fun S T Z =>
+      ∃ u v d, IU4102.sup j S u ∧ IU4102.sup j T v ∧ IU4102.tail u v d ∧ IU4102.emb (IU4102.row Q d) (IU4102.el Z)
+def IU4102.cost.{u} : {V : Type u} → [Membership V V] → V → V → V → V → V → V → Prop :=
+fun {V} [Membership V V] Q a θ R U d => ∃ j u, IU4102.adm Q a θ R j ∧ IU4102.sup j U u ∧ IU4102.tail u a d
+def IU4102.carries.{u} : {V : Type u} → [Membership V V] → V → V → V → V → (V → Prop) → Prop :=
+fun {V} [Membership V V] Q a K U B => ∃ A, IU4102.cls (IU4102.row Q a) (IU4102.meet K U) A ∧ IU4102.emb B (IU4102.el A)

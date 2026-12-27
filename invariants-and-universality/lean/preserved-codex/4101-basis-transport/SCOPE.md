@@ -1,0 +1,1 @@
+Exact internal Borel circuit compilation on unchanged graph: retest old input using retained positive singleton input rows; on the target, adjoin old-output complement, positive and signed finite-meet tags with actual separated truth sets and internal foundedness. No RangeInto construction, global reindexing, inner-model strictness or whole §4.10.1 credit.
