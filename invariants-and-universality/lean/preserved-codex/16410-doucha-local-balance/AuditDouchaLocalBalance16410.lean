@@ -1,0 +1,21 @@
+import DouchaLocalBalance16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+open IU16410.DouchaMixed
+#check @insertion_preserves_endpoint_labels
+#check @insertion_preserves_residue_factors
+#check @insertion_preserves_neighbor_balance
+#check @insertion_preserves_component_balance
+#check @insertion_preserves_interval_geometry
+#check @ancestor_depth_lt
+#check @depth_oriented_overlap
+#check @local_law_of_insertion
+#print axioms IU16410.DouchaMixed.insertion_preserves_endpoint_labels
+#print axioms IU16410.DouchaMixed.insertion_preserves_residue_factors
+#print axioms IU16410.DouchaMixed.insertion_preserves_neighbor_balance
+#print axioms IU16410.DouchaMixed.insertion_preserves_component_balance
+#print axioms IU16410.DouchaMixed.insertion_preserves_interval_geometry
+#print axioms IU16410.DouchaMixed.ancestor_depth_lt
+#print axioms IU16410.DouchaMixed.depth_oriented_overlap
+#print axioms IU16410.DouchaMixed.local_law_of_insertion

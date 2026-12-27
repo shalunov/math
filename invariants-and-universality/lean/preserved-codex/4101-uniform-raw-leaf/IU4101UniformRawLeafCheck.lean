@@ -1,0 +1,9 @@
+import IU4101UniformRawLeaf
+#check IU4101UniformRawLeaf.coordinate_of_code
+#print axioms IU4101UniformRawLeaf.coordinate_of_code
+#check IU4101UniformRawLeaf.leaf_code
+#print axioms IU4101UniformRawLeaf.leaf_code
+#check IU4101UniformRawLeaf.physical_leaf
+#print axioms IU4101UniformRawLeaf.physical_leaf
+#check IU4101UniformRawLeaf.all_raw_leaves
+#print axioms IU4101UniformRawLeaf.all_raw_leaves

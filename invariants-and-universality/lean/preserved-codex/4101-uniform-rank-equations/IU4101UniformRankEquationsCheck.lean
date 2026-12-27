@@ -1,0 +1,13 @@
+import IU4101UniformRankEquations
+#check IU4101UniformRankEquations.eqv_code
+#print axioms IU4101UniformRankEquations.eqv_code
+#check IU4101UniformRankEquations.forward_iff
+#print axioms IU4101UniformRankEquations.forward_iff
+#check IU4101UniformRankEquations.parent_test_exact
+#print axioms IU4101UniformRankEquations.parent_test_exact
+#check IU4101UniformRankEquations.actual_successor_eq
+#print axioms IU4101UniformRankEquations.actual_successor_eq
+#check IU4101UniformRankEquations.actual_zero_eq
+#print axioms IU4101UniformRankEquations.actual_zero_eq
+#check IU4101UniformRankEquations.actual_limit_eq
+#print axioms IU4101UniformRankEquations.actual_limit_eq

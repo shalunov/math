@@ -625,6 +625,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.9.1 | [Actual AD excludes MissingSmallTest](preserved-codex/891-not-missing-small-test/README.md) | Genuine NullOutputs plus PrefixDetection in one small test; no NoComputedInput or whole. |
+| §4.10.1 | [Actual same-source truth equations at all internal ranks](preserved-codex/4101-uniform-rank-equations/README.md) | Actual root, arbitrary successor, and nonzero limit truth equations on the original slots. |
+| §4.10.1 | [Actual uniform original raw-test leaf circuit](preserved-codex/4101-uniform-raw-leaf/README.md) | Actual source-basis RawTest leaves uniformly over the original internal ordinal labels. |
+| §16.4.10 | [Actual local interval and residual balance after insertion](preserved-codex/16410-doucha-local-balance/README.md) | Preservation of the actual local interval and residual laws through one checked insertion. |
 | §4.10.1 | [Actual ordinal NOR circuit constructor](preserved-codex/4101-ordinal-gate-circuit/README.md) | Actual general ordinal NOR construction from its explicit local equations. |
 | §4.10.1 | [Actual limit digit family in the original Borel basis](preserved-codex/4101-limit-digit-borel/README.md) | Actual limit-coordinate digit readback on the original basis. |
 | §4.10.1 | [Actual original-basis limit-slot compiler](preserved-codex/4101-limit-slot-borel/README.md) | Actual address slot circuits and a conditional semantic equality splice. |

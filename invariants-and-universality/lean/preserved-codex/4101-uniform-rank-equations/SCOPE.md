@@ -1,0 +1,1 @@
+The actual same-source equality gate equations at every fixed-diagram ordinal: base raw digit equality; successor two literal prior-mask inclusions plus both roots or actual earlier parent equality; limit all actual physical rung coordinates. Internal FO readout only, no global Borel matrix or RangeInto yet.

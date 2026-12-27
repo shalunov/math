@@ -1,0 +1,1 @@
+Uniform exact original raw leaf test across every actual internally indexed ordinal rank, returning one original-basis circuit and original variable-rank FO column selector. Raw digit/mask tests only; does not infer uniform semantic equality or higher RangeInto.

@@ -1,0 +1,111 @@
+lean -t0 -DautoImplicit=false -DwarningAsError=true AuditDouchaLocalBalance16410.lean
+@insertion_preserves_endpoint_labels : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B L R n w tags flags p a b v colour m q tag' flag' p' lift before after N space parent depth traces lo hi val space'
+    parent' depth' traces' lo' hi' val' attach last : M.obj},
+  PaddedCollapse M U B L R n w tags flags p a b v colour m q tag' flag' p' lift before after →
+    InternalEvalTreeCode M U B m p' N space parent depth traces lo hi val →
+      EvalInsertion M U B n p N space parent depth traces lo hi val space' parent' depth' traces' lo' hi' val' attach a
+          b m lift →
+        M.mem n M.omega →
+          M.mem v B →
+            (∀ (t : M.obj), M.mem t N → t ≠ M.empty → EndsZero M B q flag' lo hi t) →
+              b = M.succ last →
+                (M.mem (M.app w a) B → M.app flags a = M.empty) →
+                  (M.mem (M.app w last) B → M.app flags last = M.empty) →
+                    ∀ (t : M.obj), M.mem t (M.succ N) → t ≠ M.empty → EndsZero M B w flags lo' hi' t
+@insertion_preserves_residue_factors : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B L R n w tags flags p a b v colour m q tag' flag' p' lift before after N space parent depth traces lo hi val space'
+    parent' depth' traces' lo' hi' val' attach : M.obj},
+  PaddedCollapse M U B L R n w tags flags p a b v colour m q tag' flag' p' lift before after →
+    EvalInsertion M U B n p N space parent depth traces lo hi val space' parent' depth' traces' lo' hi' val' attach a b
+        m lift →
+      M.mem n M.omega →
+        ResidueInFactor M L R q N depth traces lo hi →
+          ((∀ (i : M.obj), M.mem i b → ¬M.mem i a → M.mem (M.app w i) L) ∨
+              ∀ (i : M.obj), M.mem i b → ¬M.mem i a → M.mem (M.app w i) R) →
+            ResidueInFactor M L R w (M.succ N) depth' traces' lo' hi'
+@insertion_preserves_neighbor_balance : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B L R n w tags flags p a b v colour m q tag' flag' p' lift before after N space parent depth traces lo hi val space'
+    parent' depth' traces' lo' hi' val' attach : M.obj},
+  PaddedCollapse M U B L R n w tags flags p a b v colour m q tag' flag' p' lift before after →
+    InternalEvalTreeCode M U B m p' N space parent depth traces lo hi val →
+      EvalInsertion M U B n p N space parent depth traces lo hi val space' parent' depth' traces' lo' hi' val' attach a
+          b m lift →
+        M.mem n M.omega →
+          (∀ (i : M.obj), a = M.succ i → M.app flags i ≠ M.empty) →
+            (M.mem b n → M.app flags b ≠ M.empty) →
+              ResidueNeighborLaw M flag' N depth traces lo hi →
+                ResidueNeighborLaw M flags (M.succ N) depth' traces' lo' hi'
+@insertion_preserves_component_balance : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B L R n w tags flags p a b v colour m q tag' flag' p' lift before after N space parent depth paths lo hi val space'
+    parent' depth' paths' lo' hi' val' attach : M.obj},
+  M.mem n M.omega →
+    M.mem a b →
+      M.mem b (M.succ n) →
+        PaddedCollapse M U B L R n w tags flags p a b v colour m q tag' flag' p' lift before after →
+          InternalEvalTreeCode M U B m p' N space parent depth paths lo hi val →
+            EvalInsertion M U B n p N space parent depth paths lo hi val space' parent' depth' paths' lo' hi' val'
+                attach a b m lift →
+              M.Map w n U.carrier →
+                (∀ (i : M.obj), M.mem i n → M.app flags i = M.empty → M.mem (M.app w i) B) →
+                  (∃ i, M.mem i b ∧ ¬M.mem i a ∧ OutsideAt M w B i) →
+                    (∀ (i : M.obj), a = M.succ i → M.app flags i ≠ M.empty) →
+                      (M.mem b n → M.app flags b ≠ M.empty) →
+                        ResidueComponentLaw M m flag' N depth paths lo hi →
+                          ResidueComponentLaw M n flags (M.succ N) depth' paths' lo' hi'
+@insertion_preserves_interval_geometry : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B L R n w tags flags p a b v colour m q tag' flag' p' lift before after N space parent depth paths lo hi val space'
+    parent' depth' paths' lo' hi' val' attach : M.obj},
+  PaddedCollapse M U B L R n w tags flags p a b v colour m q tag' flag' p' lift before after →
+    InternalEvalTreeCode M U B m p' N space parent depth paths lo hi val →
+      EvalInsertion M U B n p N space parent depth paths lo hi val space' parent' depth' paths' lo' hi' val' attach a b
+          m lift →
+        M.mem n M.omega →
+          M.mem a b →
+            M.mem b (M.succ n) →
+              M.mem v B →
+                TreeIntervalGeometry M N depth paths lo hi →
+                  (∀ (t : M.obj), M.mem t N → t ≠ M.empty → EndsZero M B q flag' lo hi t) →
+                    TreeIntervalGeometry M (M.succ N) depth' paths' lo' hi'
+@ancestor_depth_lt : ∀ {M : IU16410.ZFCModel} {N space parent depth traces s t : M.obj},
+  InternalParentCode M N space parent depth traces →
+    M.mem s N → ProperAncestor M depth traces s t → M.mem (M.app depth t) (M.app depth s)
+depth_oriented_overlap : ∀ (M : IU16410.ZFCModel) {N space parent depth paths lo hi s t i : M.obj},
+  InternalParentCode M N space parent depth paths →
+    TreeIntervalGeometry M N depth paths lo hi →
+      M.mem s N →
+        M.mem t N →
+          M.app depth t = M.app depth s ∨ M.mem (M.app depth t) (M.app depth s) →
+            InNode M lo hi s i → InNode M lo hi t i → s = t ∨ ProperAncestor M depth paths s t
+@local_law_of_insertion : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B L R n w tags flags p a b v colour m q tag' flag' p' lift before after N space parent depth paths lo hi val space'
+    parent' depth' paths' lo' hi' val' attach last : M.obj},
+  PaddedCollapse M U B L R n w tags flags p a b v colour m q tag' flag' p' lift before after →
+    InternalEvalTreeCode M U B m p' N space parent depth paths lo hi val →
+      EvalInsertion M U B n p N space parent depth paths lo hi val space' parent' depth' paths' lo' hi' val' attach a b
+          m lift →
+        EvalLocalLaw M B L R m q flag' N depth paths lo hi →
+          M.mem n M.omega →
+            M.mem a b →
+              M.mem b (M.succ n) →
+                M.mem v B →
+                  M.Map w n U.carrier →
+                    (∀ (i : M.obj), M.mem i n → M.app flags i = M.empty → M.mem (M.app w i) B) →
+                      (∃ i, M.mem i b ∧ ¬M.mem i a ∧ OutsideAt M w B i) →
+                        (∀ (i : M.obj), a = M.succ i → M.app flags i ≠ M.empty) →
+                          (M.mem b n → M.app flags b ≠ M.empty) →
+                            b = M.succ last →
+                              (M.mem (M.app w a) B → M.app flags a = M.empty) →
+                                (M.mem (M.app w last) B → M.app flags last = M.empty) →
+                                  ((∀ (i : M.obj), M.mem i b → ¬M.mem i a → M.mem (M.app w i) L) ∨
+                                      ∀ (i : M.obj), M.mem i b → ¬M.mem i a → M.mem (M.app w i) R) →
+                                    EvalLocalLaw M B L R n w flags (M.succ N) depth' paths' lo' hi'
+'IU16410.DouchaMixed.insertion_preserves_endpoint_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.insertion_preserves_residue_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.insertion_preserves_neighbor_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.insertion_preserves_component_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.insertion_preserves_interval_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.ancestor_depth_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.depth_oriented_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.local_law_of_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
