@@ -1,0 +1,780 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/heads.stdin
+LEAN_PATH original-workspace/agreement/obj:original-workspace/rayeval/obj:original-workspace/rayrecipes/obj:original-workspace/depthtwo/obj:original-workspace/opentrace/obj:original-workspace/retainedbits/obj:original-workspace/indices/obj:original-workspace/groundjoin/obj:original-workspace/symbols/obj:original-workspace/thinning/obj:original-workspace/residual/obj:original-workspace/atomroster/obj:original-workspace/atomtier/obj:original-workspace/intervalprice/obj:original-workspace/coverlower/obj:original-workspace/openprice/obj:original-workspace/rational/obj:original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/heads.stdin 3f78a1b374f00047f32e5f5c453e12fcbb101042b4b9a46a5eee1a039e6ecc4d
+input obj/IU11122AgreementCoverReduction.olean 5559696dd5566f43c38e9e38ad8138debdab43840ec4e0a2b90571620e13d00c
+def IU11122.DigitHit : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V π H x n a => ∃ w t, V.atPair H x w ∧ IU11122.Address V π π V.empty n a t ∧ V.mem t w
+def IU11122.SoleDigit : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V π H x n a => IU11122.DigitHit V π H x n a ∧ ∀ (u : V.obj), V.mem u V.omega → IU11122.DigitHit V π H x n u → u = a
+def IU11122.TotalDigit : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V π H x n a => IU11122.SoleDigit V π H x n a ∨ a = V.empty ∧ ¬∃ u, V.mem u V.omega ∧ IU11122.SoleDigit V π H x n u
+IU11122.dDigitHit : ∀ (V : IU16410.ZFCModel) (π H x n a : ℕ),
+  V.D fun s => IU11122.DigitHit V (s π) (s H) (s x) (s n) (s a)
+IU11122.dSoleDigit : ∀ (V : IU16410.ZFCModel) (π H x n a : ℕ),
+  V.D fun s => IU11122.SoleDigit V (s π) (s H) (s x) (s n) (s a)
+IU11122.dTotalDigit : ∀ (V : IU16410.ZFCModel) (π H x n a : ℕ),
+  V.D fun s => IU11122.TotalDigit V (s π) (s H) (s x) (s n) (s a)
+@IU11122.digit_hit_iff : ∀ {V : IU16410.ZFCModel} {x a d n B E Q H S J α β π ρ : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealChart V d S α β E H →
+      V.mem x S →
+        V.mem n V.omega →
+          V.mem a V.omega → (IU11122.DigitHit V π H x n a ↔ V.mem (IU11122.addr V π π V.empty n a) (V.app H x))
+@IU11122.obs_total_digit : ∀ {V : IU16410.ZFCModel} {a d n B E Q H S J α β π ρ : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealChart V d S α β E H →
+      V.mem n V.omega → V.mem a V.omega → IU11122.Observed V S β fun x => IU11122.TotalDigit V π H x n a
+@IU11122.total_digit_unique : ∀ {V : IU16410.ZFCModel} {x u a n H π : V.obj},
+  V.mem a V.omega → V.mem u V.omega → IU11122.TotalDigit V π H x n a → IU11122.TotalDigit V π H x n u → a = u
+def IU11122.BaireRule : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V π H x e => ∀ (n : V.obj), V.mem n V.omega → ∃ a, V.atPair e n a ∧ IU11122.TotalDigit V π H x n a
+IU11122.dBaireRule : ∀ (V : IU16410.ZFCModel) (π H x e : ℕ), V.D fun s => IU11122.BaireRule V (s π) (s H) (s x) (s e)
+IU11122.baire_rule_exists : ∀ (V : IU16410.ZFCModel) (π H x : V.obj),
+  ∃ e, V.Map e V.omega V.omega ∧ IU11122.BaireRule V π H x e
+structure IU11122.BaireCodes (V : IU16410.ZFCModel) (S β π H Y F K C : V.obj) : Prop
+number of parameters: 9
+fields:
+  IU11122.BaireCodes.graph : V.Map C S K
+  IU11122.BaireCodes.map : ∀ (x : V.obj), V.mem x S → V.Map (V.app C x) V.omega V.omega
+  IU11122.BaireCodes.digit : ∀ (x : V.obj),
+      V.mem x S →
+        ∀ (n : V.obj),
+          V.mem n V.omega → ∀ (a : V.obj), V.mem a V.omega → (V.atPair (V.app C x) n a ↔ IU11122.TotalDigit V π H x n a)
+  IU11122.BaireCodes.obs : ∀ (n a : V.obj),
+      V.mem n V.omega → V.mem a V.omega → IU11122.Observed V S β fun x => V.atPair (V.app C x) n a
+  IU11122.BaireCodes.typed : ∀ (x : V.obj), V.mem x S → V.mem (V.app H x) Y → V.app C x = V.app F (V.app H x)
+constructor:
+  IU11122.BaireCodes.mk {V : IU16410.ZFCModel} {S β π H Y F K C : V.obj} (graph : V.Map C S K)
+    (map : ∀ (x : V.obj), V.mem x S → V.Map (V.app C x) V.omega V.omega)
+    (digit :
+      ∀ (x : V.obj),
+        V.mem x S →
+          ∀ (n : V.obj),
+            V.mem n V.omega →
+              ∀ (a : V.obj), V.mem a V.omega → (V.atPair (V.app C x) n a ↔ IU11122.TotalDigit V π H x n a))
+    (obs :
+      ∀ (n a : V.obj), V.mem n V.omega → V.mem a V.omega → IU11122.Observed V S β fun x => V.atPair (V.app C x) n a)
+    (typed : ∀ (x : V.obj), V.mem x S → V.mem (V.app H x) Y → V.app C x = V.app F (V.app H x)) :
+    IU11122.BaireCodes V S β π H Y F K C
+@IU11122.total_baire_codes : ∀ {V : IU16410.ZFCModel} {d B E F M Q Y H S J α β π ρ : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealChart V d S α β E H → IU11122.PairReader V S π ρ Y F M → ∃ K C, IU11122.BaireCodes V S β π H Y F K C
+def IU11122.WordHit : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V F T x i => ∃ n m p y u, i = V.ordered n m ∧ V.atPair F n p ∧ V.atPair p x y ∧ V.atPair T y u ∧ V.mem m u
+def IU11122.WordValue : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V F T x i v => IU11122.WordHit V F T x i ∧ v = V.one ∨ ¬IU11122.WordHit V F T x i ∧ v = V.empty
+IU11122.dWordValue : ∀ (V : IU16410.ZFCModel) (F T x i v : ℕ),
+  V.D fun s => IU11122.WordValue V (s F) (s T) (s x) (s i) (s v)
+@IU11122.word_hit_iff : ∀ {V : IU16410.ZFCModel} {x n F K T S m β : V.obj},
+  V.Map F V.omega K →
+    (∀ (n : V.obj), V.mem n V.omega → IU11121.Meas V.toSets S β S β (V.app F n)) →
+      V.Map T S (V.power V.omega) →
+        V.mem x S →
+          V.mem n V.omega → (IU11122.WordHit V F T x (V.ordered n m) ↔ V.mem m (V.app T (V.app (V.app F n) x)))
+IU11122.word_bit_graph : ∀ (V : IU16410.ZFCModel) (S F T J : V.obj),
+  ∃ A D,
+    V.Map D S A ∧
+      ∀ (x : V.obj),
+        V.mem x S →
+          V.Map (V.app D x) J V.two ∧ ∀ (i : V.obj), V.mem i J → IU11122.WordValue V F T x i (V.app (V.app D x) i)
+@IU11122.two_value_ext : ∀ {V : IU16410.ZFCModel} {u v : V.obj},
+  V.mem u V.two → V.mem v V.two → (u = V.one ↔ v = V.one) → u = v
+structure IU11122.ProjectedWords (V : IU16410.ZFCModel) (S β F T J A D : V.obj) : Prop
+number of parameters: 8
+fields:
+  IU11122.ProjectedWords.graph : V.Map D S A
+  IU11122.ProjectedWords.map : ∀ (x : V.obj), V.mem x S → V.Map (V.app D x) J V.two
+  IU11122.ProjectedWords.read : ∀ (x : V.obj),
+      V.mem x S →
+        ∀ (n m : V.obj),
+          V.mem n V.omega →
+            V.mem m V.omega → (V.app (V.app D x) (V.ordered n m) = V.one ↔ V.mem m (V.app T (V.app (V.app F n) x)))
+  IU11122.ProjectedWords.obs : ∀ (i v : V.obj),
+      V.mem i J → V.mem v V.two → IU11122.Observed V S β fun x => V.atPair (V.app D x) i v
+constructor:
+  IU11122.ProjectedWords.mk {V : IU16410.ZFCModel} {S β F T J A D : V.obj} (graph : V.Map D S A)
+    (map : ∀ (x : V.obj), V.mem x S → V.Map (V.app D x) J V.two)
+    (read :
+      ∀ (x : V.obj),
+        V.mem x S →
+          ∀ (n m : V.obj),
+            V.mem n V.omega →
+              V.mem m V.omega → (V.app (V.app D x) (V.ordered n m) = V.one ↔ V.mem m (V.app T (V.app (V.app F n) x))))
+    (obs : ∀ (i v : V.obj), V.mem i J → V.mem v V.two → IU11122.Observed V S β fun x => V.atPair (V.app D x) i v) :
+    IU11122.ProjectedWords V S β F T J A D
+@IU11122.projected_words : ∀ {V : IU16410.ZFCModel} {F K T S J β γ : V.obj},
+  V.Product V.omega V.omega J →
+    IU11122.Rays V S β →
+      V.Map F V.omega K →
+        (∀ (n : V.obj), V.mem n V.omega → IU11121.Meas V.toSets S β S β (V.app F n)) →
+          IU11122.Rays V (V.power V.omega) γ →
+            IU11121.Meas V.toSets S β (V.power V.omega) γ T → ∃ A D, IU11122.ProjectedWords V S β F T J A D
+def IU11122.Window : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V C d x => ∃ e, V.atPair C x e ∧ V.sub d e
+def IU11122.SafeWindow : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V Y a d u => ∀ (y e f : V.obj), V.mem y Y → y = V.ordered e f → V.sub d e → V.sub u f → V.mem y a
+@IU11122.window_iff : ∀ {V : IU16410.ZFCModel} {x d C K S : V.obj},
+  V.Map C S K → V.mem x S → (IU11122.Window V C d x ↔ V.sub d (V.app C x))
+@IU11122.obs_window : ∀ {V : IU16410.ZFCModel} {d C K T X Y S β : V.obj},
+  IU11121.Sigma V.toSets S β →
+    V.Map C S K →
+      V.Product X Y T →
+        IU11122.Enumerated V T →
+          V.sub d T →
+            (∀ (i v : V.obj), V.mem i X → V.mem v Y → IU11122.Observed V S β fun x => V.atPair (V.app C x) i v) →
+              IU11122.Observed V S β (IU11122.Window V C d)
+@IU11122.finite_window : ∀ {V : IU16410.ZFCModel} {u f T X Y : V.obj},
+  V.Product X Y T →
+    V.Map f X Y →
+      IU11121.FiniteSubset V.toSets u X →
+        ∃ d, IU11121.FiniteSubset V.toSets d T ∧ V.sub d f ∧ ∀ (e : V.obj), V.sub d e → IU11122.AgreeOn V u f e
+@IU11122.obs_window_union : ∀ {V : IU16410.ZFCModel} {A B C D S β : V.obj},
+  IU11121.Sigma V.toSets S β →
+    IU11122.Enumerated V A →
+      IU11122.Enumerated V B →
+        (∀ (d : V.obj), V.mem d A → IU11122.Observed V S β (IU11122.Window V C d)) →
+          (∀ (u : V.obj), V.mem u B → IU11122.Observed V S β (IU11122.Window V D u)) →
+            ∀ (Y a : V.obj),
+              IU11122.Observed V S β fun x =>
+                ∃ d,
+                  V.mem d A ∧
+                    ∃ u, V.mem u B ∧ IU11122.SafeWindow V Y a d u ∧ IU11122.Window V C d x ∧ IU11122.Window V D u x
+@IU11122.joint_obs : ∀ {V : IU16410.ZFCModel} {a A C D K Y S J β : V.obj},
+  IU11121.Sigma V.toSets S β →
+    V.Product V.omega V.omega J →
+      V.Map C S K →
+        V.Map D S A →
+          (∀ (x : V.obj), V.mem x S → V.Map (V.app C x) V.omega V.omega ∧ V.Map (V.app D x) J V.two) →
+            (∀ (i v : V.obj),
+                V.mem i V.omega → V.mem v V.omega → IU11122.Observed V S β fun x => V.atPair (V.app C x) i v) →
+              (∀ (i v : V.obj), V.mem i J → V.mem v V.two → IU11122.Observed V S β fun x => V.atPair (V.app D x) i v) →
+                IU11122.Inputs V J Y →
+                  IU11122.JointOpen V V.omega J Y a →
+                    IU11122.Observed V S β fun x => V.mem (V.ordered (V.app C x) (V.app D x)) a
+@IU11122.joint_input_graph : ∀ {V : IU16410.ZFCModel} {b A C D F K M T Y U H S J β π : V.obj},
+  IU11121.Sigma V.toSets S β →
+    V.Product V.omega V.omega J →
+      IU11122.BaireCodes V S β π H U F K C →
+        IU11122.ProjectedWords V S β M T J A D →
+          IU11122.BorelProduct V J Y b →
+            ∃ W,
+              IU11121.Meas V.toSets S β Y b W ∧ ∀ (x : V.obj), V.mem x S → V.app W x = V.ordered (V.app C x) (V.app D x)
+@IU11122.chain_meas : ∀ {V : IU16410.ZFCModel} {b c f g X Y Z β : V.obj},
+  IU11121.Meas V.toSets X b Y c f →
+    IU11121.Meas V.toSets Y c Z β g →
+      ∃ h, IU11121.Meas V.toSets X b Z β h ∧ ∀ (i : V.obj), V.mem i X → V.app h i = V.app g (V.app f i)
+@IU11122.rays_unique : ∀ {V : IU16410.ZFCModel} {b c S : V.obj}, IU11122.Rays V S b → IU11122.Rays V S c → b = c
+structure IU11122.ChartFeed (V : IU16410.ZFCModel) (S β J Y H F M T reader g : V.obj) : Prop
+number of parameters: 11
+fields:
+  IU11122.ChartFeed.measurable : IU11121.Meas V.toSets S β S β g
+  IU11122.ChartFeed.atWord : ∀ (y : V.obj),
+      V.mem y S →
+        V.mem (V.app H y) Y →
+          ∃ D,
+            V.Map D J V.two ∧
+              (∀ (n m : V.obj),
+                  V.mem n V.omega →
+                    V.mem m V.omega →
+                      (V.app D (V.ordered n m) = V.one ↔ V.mem m (V.app T (V.app (V.app M (V.app H y)) n)))) ∧
+                V.app g y = V.app reader (V.ordered (V.app F (V.app H y)) D)
+constructor:
+  IU11122.ChartFeed.mk {V : IU16410.ZFCModel} {S β J Y H F M T reader g : V.obj}
+    (measurable : IU11121.Meas V.toSets S β S β g)
+    (atWord :
+      ∀ (y : V.obj),
+        V.mem y S →
+          V.mem (V.app H y) Y →
+            ∃ D,
+              V.Map D J V.two ∧
+                (∀ (n m : V.obj),
+                    V.mem n V.omega →
+                      V.mem m V.omega →
+                        (V.app D (V.ordered n m) = V.one ↔ V.mem m (V.app T (V.app (V.app M (V.app H y)) n)))) ∧
+                  V.app g y = V.app reader (V.ordered (V.app F (V.app H y)) D)) :
+    IU11122.ChartFeed V S β J Y H F M T reader g
+@IU11122.chart_feed : ∀ {V : IU16410.ZFCModel} {b c d e B E F M L Q T X Y H S J α β γ π ρ : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealDecoder V S π ρ d α β E H Y F M →
+      IU11122.JointReader V J L X b S c e →
+        IU11122.Rays V (V.power V.omega) γ →
+          IU11121.Meas V.toSets S β (V.power V.omega) γ T → ∃ g, IU11122.ChartFeed V S β J Y H F M T e g
+@IU11122.retained_stream : ∀ {V : IU16410.ZFCModel} {j k x b a h z μ C D U S W I J : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) {N C₀ E₀ : V.obj}
+  {S' β' γ' array out stream : (IU11121.Extension.extension P gen).obj},
+  IU11122.Symbols V k S z →
+    (∀ (t : (IU11121.Extension.extension P gen).obj),
+        (IU11121.Extension.extension P gen).mem t S' ↔ IU11122.SignedCut (IU11121.Extension.extension P gen) t) →
+      V.Product V.omega V.omega J →
+        IU11122.RetainedRosters V k S z W C N E₀ I C₀ h U D →
+          IU11122.NamedSymbolStrings fair P gen z I C₀ h S' β' γ' array out →
+            V.mem a E₀ →
+              (IU11121.Extension.extension P gen).Map stream (IU11121.Extension.check P gen J)
+                  (IU11121.Extension.extension P gen).two →
+                (∀ (n m : (IU11121.Extension.extension P gen).obj),
+                    (IU11121.Extension.extension P gen).mem n (IU11121.Extension.extension P gen).omega →
+                      (IU11121.Extension.extension P gen).mem m (IU11121.Extension.extension P gen).omega →
+                        ((IU11121.Extension.extension P gen).app stream
+                              ((IU11121.Extension.extension P gen).ordered n m) =
+                            (IU11121.Extension.extension P gen).one ↔
+                          (IU11121.Extension.extension P gen).mem m
+                            ((IU11121.Extension.extension P gen).app out
+                              ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen (V.app N a))
+                                n)))) →
+                  IU11122.BitStream (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen k)
+                    (IU11121.Extension.check P gen J) (IU11121.Extension.check P gen (V.app D a)) array stream
+@IU11122.named_feed_at : ∀ {V : IU16410.ZFCModel} {j k x b a d h z μ C D E K L X Z U H S W I J τ α β π ρ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) {N O Λ C₀ E₀ : V.obj}
+  {S' β' γ' array out f' H' Y' F' M' Y₀ reader : (IU11121.Extension.extension P gen).obj},
+  IU11122.SymbolChart V k S z X J W C π K Λ ρ N O Z d α β E H →
+    (∀ (t : (IU11121.Extension.extension P gen).obj),
+        (IU11121.Extension.extension P gen).mem t S' ↔ IU11122.SignedCut (IU11121.Extension.extension P gen) t) →
+      IU11122.RetainedRosters V k S z W C N E₀ I C₀ h U D →
+        IU11122.NamedSymbolStrings fair P gen z I C₀ h S' β' γ' array out →
+          IU11122.ChartFeed (IU11121.Extension.extension P gen) S' β' (IU11121.Extension.check P gen J) Y' H' F' M' out
+              reader f' →
+            IU11122.RealReadout fair P gen X z J L W C N O Z τ S' H' Y' F' M' Y₀ reader array →
+              V.mem a E₀ →
+                V.mem a X →
+                  (IU11121.Extension.extension P gen).app f' (IU11121.Extension.check P gen (V.app Z a)) =
+                    (IU11121.Extension.extension P gen).app (gen.name τ) (IU11121.Extension.check P gen a)
+@IU11122.named_borel_feed : ∀ {V : IU16410.ZFCModel} {j k x b d f h z μ C D E K L Q X Z U H S W I J τ α β π ρ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) {N O Λ C₀ E₀ : V.obj}
+  {S' β' α' array H' Y' F' M' E' Y₀ b' c' reader : (IU11121.Extension.extension P gen).obj},
+  IU11122.SymbolChart V k S z X J W C π K Λ ρ N O Z d α β E H →
+    IU11122.IndexRestriction V k z Q I C₀ f h →
+      IU11122.RetainedRosters V k S z W C N E₀ I C₀ h U D →
+        V.sub E₀ X →
+          IU11122.NamedBits fair P gen array →
+            IU11122.JointReader (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen J)
+                (IU11121.Extension.check P gen L) Y₀ b' S' c' reader →
+              IU11122.RealDecoder (IU11121.Extension.extension P gen) S' (IU11121.Extension.check P gen π)
+                  (IU11121.Extension.check P gen ρ) (IU11121.Extension.check P gen d) α' β' E' H' Y' F' M' →
+                IU11122.RealReadout fair P gen X z J L W C N O Z τ S' H' Y' F' M' Y₀ reader array →
+                  ∃ g',
+                    IU11121.Meas (IU11121.Extension.extension P gen).toSets S' β' S' β' g' ∧
+                      ∀ (a : V.obj),
+                        V.mem a E₀ →
+                          (IU11121.Extension.extension P gen).app g' (IU11121.Extension.check P gen (V.app Z a)) =
+                            (IU11121.Extension.extension P gen).app (gen.name τ) (IU11121.Extension.check P gen a)
+def IU11122.LineOpen : (V : IU16410.ZFCModel) → V.obj → (V.obj → Prop) → Prop :=
+fun V S P =>
+  ∀ (x : V.obj),
+    V.mem x S →
+      P x →
+        ∃ l r,
+          IU11122.LessQ V l r ∧ IU11122.OpenTest V l r x ∧ ∀ (y : V.obj), V.mem y S → IU11122.OpenTest V l r y → P y
+def IU11122.LineContinuous : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V S g =>
+  V.Map g S S ∧
+    ∀ (q : V.obj),
+      IU11122.SignedQ V q →
+        (IU11122.LineOpen V S fun x => V.mem q (V.app g x)) ∧
+          IU11122.LineOpen V S fun x => ∃ r, IU11122.LessQ V r q ∧ ¬V.mem r (V.app g x)
+def IU11122.AgreementFor : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V S β ν =>
+  ∀ (Z : V.obj),
+    V.Map Z S S →
+      ∃ g A,
+        IU11122.LineContinuous V S g ∧
+          V.sub A S ∧ IU11122.NoNullHull V β ν A ∧ ∀ (x : V.obj), V.mem x A → V.app g x = V.app Z x
+@IU11122.line_local_basis : ∀ {V : IU16410.ZFCModel} {g Q S : V.obj},
+  (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) → IU11122.LineContinuous V S g → IU11122.LocalRayBasis V S Q g
+@IU11122.ground_retention : ∀ {V : IU16410.ZFCModel} {k d g z ν A B C E F K M L T Y Z H S W J α β π ρ N O Λ Ξ : V.obj},
+  IU11122.CodeMap V k S J L T W B C →
+    IU11122.SymbolChart V k S z S J W C π K Λ ρ N O Z d α β E H →
+      IU11122.PairReader V S π ρ Y F M →
+        IU11121.Probability V.toSets S β ν →
+          IU11121.Meas V.toSets S β S β g →
+            V.sub A S →
+              IU11122.NoNullHull V β ν A →
+                (∀ (x : V.obj), V.mem x A → V.app g x = V.app Z x) →
+                  V.sub Ξ S →
+                    IU11122.UniversallyNullOn V S β Ξ →
+                      (∀ (i : V.obj), V.mem i k → V.mem (V.app z i) Ξ) →
+                        ∃ A₀ Q I C₀ f h U D,
+                          V.sub A₀ A ∧
+                            IU11122.NoNullHull V β ν A₀ ∧
+                              IU11122.IndexRestriction V k z Q I C₀ f h ∧
+                                IU11122.RetainedRosters V k S z W C N A₀ I C₀ h U D
+def IU11122.OldPairFormula : IU16410.Formula :=
+IU11121.Forcing.Syntax.ex
+  (IU11121.Forcing.Syntax.ex
+    (IU11121.Forcing.Syntax.both (IU16410.Formula.mem 1 3) (IU11121.Forcing.Syntax.ordered 1 0 2)))
+IU11122.old_pair_holds : ∀ (V : IU16410.ZFCModel) (env : ℕ → V.obj) (t : V.obj),
+  IU16410.Formula.holds V.mem (IU16410.push t env) IU11122.OldPairFormula ↔ ∃ i y, V.mem i (env 0) ∧ t = V.ordered i y
+@IU11122.subgraph_app : ∀ {V : IU16410.ZFCModel} {f g X Y S : V.obj},
+  V.Map f Y S →
+    V.sub X Y →
+      (∀ (t : V.obj), V.mem t g ↔ V.mem t f ∧ ∃ i y, V.mem i X ∧ t = V.ordered i y) →
+        V.Map g X S ∧ ∀ (i : V.obj), V.mem i X → V.app g i = V.app f i
+def IU11122.FullGraphBelow : {V : IU16410.ZFCModel} →
+  {ord : IU11121.Forcing.Order V.toSets} → IU11121.Extension.Presentation ord → V.obj → V.obj → Prop :=
+fun {V} {ord} P p τ =>
+  ∀ {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G),
+    p ∈ G →
+      ∃ S,
+        (IU11121.Extension.extension P gen).Map (gen.name τ) S S ∧
+          ∀ (z : (IU11121.Extension.extension P gen).obj),
+            (IU11121.Extension.extension P gen).mem z S ↔ IU11122.SignedCut (IU11121.Extension.extension P gen) z
+@IU11122.old_domain_name : ∀ {V : IU16410.ZFCModel} {p S τ : V.obj} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord),
+  (∀ (i : V.obj), V.mem i S ↔ IU11122.SignedCut V i) →
+    IU11122.FullGraphBelow P p τ →
+      ∃ σ,
+        IU11122.GraphBelow P p S σ ∧
+          ∀ {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G),
+            p ∈ G →
+              ∀ (i : V.obj),
+                V.mem i S →
+                  (IU11121.Extension.extension P gen).app (gen.name σ) (IU11121.Extension.check P gen i) =
+                    (IU11121.Extension.extension P gen).app (gen.name τ) (IU11121.Extension.check P gen i)
+def IU11122.SwitchEntry : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V E p a b u q =>
+  V.atPair E q p ∧ IU11121.Extension.Reads V E q u a ∨
+    (∀ (r : V.obj), V.atPair E r q → ¬V.atPair E r p) ∧ IU11121.Extension.Reads V E q u b
+@IU11122.switch_name : ∀ {V : IU16410.ZFCModel} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord) (p a b : V.obj),
+  ∃ w, ∀ (u q : V.obj), V.atPair w u q ↔ IU11122.SwitchEntry V P.edges p a b u q
+@IU11122.switch_name_read : ∀ {V : IU16410.ZFCModel} {b w a p : V.obj} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord) {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G),
+  (∀ (u q : V.obj), V.atPair w u q ↔ IU11122.SwitchEntry V P.edges p a b u q) →
+    (p ∈ G → gen.name w = gen.name a) ∧ (p ∉ G → gen.name w = gen.name b)
+def IU11122.PatchedOldName : {V : IU16410.ZFCModel} →
+  {ord : IU11121.Forcing.Order V.toSets} → IU11121.Extension.Presentation ord → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun {V} {ord} P p S τ w =>
+  ∀ {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G),
+    let M := IU11121.Extension.extension P gen;
+    have ι := IU11121.Extension.check P gen;
+    ∃ Y,
+      M.Map (gen.name w) (ι S) Y ∧
+        (∀ (y : M.obj), M.mem y Y ↔ IU11122.SignedCut M y) ∧
+          (p ∈ G → ∀ (i : V.obj), V.mem i S → M.app (gen.name w) (ι i) = M.app (gen.name τ) (ι i)) ∧
+            (p ∉ G → ∀ (i : M.obj), M.mem i (ι S) → IU11122.ZeroCut M (M.app (gen.name w) i))
+@IU11122.patched_old_name : ∀ {V : IU16410.ZFCModel} {p S τ : V.obj} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord),
+  (∀ (i : V.obj), V.mem i S ↔ IU11122.SignedCut V i) →
+    IU11122.FullGraphBelow P p τ → ∃ w, IU11122.GraphBelow P p S w ∧ IU11122.PatchedOldName P p S τ w
+def IU11122.BorelOnOld : {V : IU16410.ZFCModel} →
+  {j k x b μ : V.obj} →
+    (fair : IU11121.FairProduct V.toSets k j x b μ) →
+      IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯) → V.obj → V.obj → V.obj → Prop :=
+fun {V} {j k x b μ} fair P p τ A =>
+  ∀ {G : Set V.obj} (g : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+    p ∈ G →
+      let M := IU11121.Extension.extension P g;
+      have chk := IU11121.Extension.check P g;
+      ∀ (S' β' : M.obj),
+        (∀ (y : M.obj), M.mem y S' ↔ IU11122.SignedCut M y) →
+          IU11122.Rays M S' β' →
+            ∃ F',
+              IU11121.Meas M.toSets S' β' S' β' F' ∧
+                M.sub (chk A) S' ∧ ∀ (y : M.obj), M.mem y (chk A) → M.app F' y = M.app (g.name τ) y
+@IU11122.agreement_readback : ∀ {V : IU16410.ZFCModel} {j k x b p z μ ν S τ β : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {Ξ : V.obj},
+  IU11121.Positive V.toSets b μ p →
+    IU11122.FullGraphBelow P p τ →
+      (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) →
+        IU11122.Rays V S β →
+          IU11121.Probability V.toSets S β ν →
+            IU11122.AgreementFor V S β ν →
+              V.Map z k S →
+                V.InjOn z k →
+                  V.sub Ξ S →
+                    IU11122.UniversallyNullOn V S β Ξ →
+                      (∀ (i : V.obj), V.mem i k → V.mem (V.app z i) Ξ) →
+                        ∃ A₀, V.sub A₀ S ∧ IU11122.NoNullHull V β ν A₀ ∧ IU11122.BorelOnOld fair P p τ A₀
+def IU11122.PositivePart : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V y w => ∀ (q : V.obj), V.mem q w ↔ IU11121.PosRat V.toSets q ∧ V.mem (V.ordered V.empty q) y
+IU11122.positive_part : ∀ (V : IU16410.ZFCModel) (y : V.obj), ∃ w, IU11122.PositivePart V y w
+@IU11122.positive_above_zero : ∀ {V : IU16410.ZFCModel} {q : V.obj},
+  IU11122.LessQ V (IU11122.plusQ 0 1) q → ∃ a b, 0 < a ∧ 0 < b ∧ q = IU11122.plusQ a b
+@IU11122.interior_normalized : ∀ {V : IU16410.ZFCModel} {y w : V.obj},
+  IU11122.SignedCut V y →
+    IU11122.PositivePart V y w →
+      V.mem (IU11122.plusQ 0 1) y →
+        (∀ (q : V.obj), V.mem q y → IU11122.LessQ V q (IU11122.plusQ 1 1)) →
+          (∃ r, IU11122.LessQ V r (IU11122.plusQ 1 1) ∧ ¬V.mem r y) → IU11122.Normalized V w
+@IU11122.binary_interior : ∀ {V : IU16410.ZFCModel} {j x b c d t μ ν F S : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν →
+    V.mem t x →
+      ¬IU11122.ZeroCut V (V.app F t) →
+        ¬IU11122.Principal V (IU11122.plusQ 1 1) (V.app F t) →
+          ∃ w, IU11122.PositivePart V (V.app F t) w ∧ IU11122.Normalized V w
+@IU11122.exceptional_paths : ∀ {V : IU16410.ZFCModel} {j x b c d μ ν F S : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν →
+    ∃ H,
+      V.mem H b ∧
+        V.app μ H = V.empty ∧
+          ∀ (t : V.obj),
+            V.mem t x →
+              (V.mem t H ↔ IU11122.ZeroCut V (V.app F t) ∨ IU11122.Principal V (IU11122.plusQ 1 1) (V.app F t))
+def IU11122.QuantileAt : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V F H z t y =>
+  (V.mem t H → y = z) ∧
+    (¬V.mem t H →
+      ∃ a, V.atPair F t a ∧ ∀ (s q : V.obj), IU11122.Bridge V s q → (V.mem s y ↔ V.mem (V.ordered V.empty q) a))
+IU11122.dQuantileAt : ∀ (V : IU16410.ZFCModel) (F H z t y : ℕ),
+  V.D fun e => IU11122.QuantileAt V (e F) (e H) (e z) (e t) (e y)
+@IU11122.quantile_graph : ∀ {V : IU16410.ZFCModel} {j x b c d z μ ν F H S : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν →
+    V.mem z S →
+      (∀ (t : V.obj),
+          V.mem t x →
+            (V.mem t H ↔ IU11122.ZeroCut V (V.app F t) ∨ IU11122.Principal V (IU11122.plusQ 1 1) (V.app F t))) →
+        ∃ g,
+          V.Map g x S ∧
+            ∀ (t : V.obj),
+              V.mem t x →
+                (V.mem t H → V.app g t = z) ∧
+                  (¬V.mem t H →
+                    ∀ (s q : V.obj),
+                      IU11122.Bridge V s q → (V.mem s (V.app g t) ↔ V.mem (V.ordered V.empty q) (V.app F t)))
+structure IU11122.SignedQuantile (V : IU16410.ZFCModel) (x b μ S c F H z g η : V.obj) : Prop
+number of parameters: 11
+fields:
+  IU11122.SignedQuantile.zero : V.mem z S ∧ IU11122.ZeroCut V z
+  IU11122.SignedQuantile.event : V.mem H b
+  IU11122.SignedQuantile.null : V.app μ H = V.empty
+  IU11122.SignedQuantile.ends : ∀ (t : V.obj),
+      V.mem t x → (V.mem t H ↔ IU11122.ZeroCut V (V.app F t) ∨ IU11122.Principal V (IU11122.plusQ 1 1) (V.app F t))
+  IU11122.SignedQuantile.defaultZero : ∀ (t : V.obj), V.mem t x → V.mem t H → V.app g t = z
+  IU11122.SignedQuantile.inverse : ∀ (t : V.obj),
+      V.mem t x →
+        ¬V.mem t H →
+          ∀ (s q : V.obj), IU11122.Bridge V s q → (V.mem s (V.app g t) ↔ V.mem (V.ordered V.empty q) (V.app F t))
+  IU11122.SignedQuantile.measurable : IU11121.Meas V.toSets x b S c g
+  IU11122.SignedQuantile.prob : IU11121.Probability V.toSets S c η
+  IU11122.SignedQuantile.push : IU11122.PushLaw V x b μ c g η
+constructor:
+  IU11122.SignedQuantile.mk {V : IU16410.ZFCModel} {x b μ S c F H z g η : V.obj}
+    (zero : V.mem z S ∧ IU11122.ZeroCut V z) (event : V.mem H b) (null : V.app μ H = V.empty)
+    (ends :
+      ∀ (t : V.obj),
+        V.mem t x → (V.mem t H ↔ IU11122.ZeroCut V (V.app F t) ∨ IU11122.Principal V (IU11122.plusQ 1 1) (V.app F t)))
+    (defaultZero : ∀ (t : V.obj), V.mem t x → V.mem t H → V.app g t = z)
+    (inverse :
+      ∀ (t : V.obj),
+        V.mem t x →
+          ¬V.mem t H →
+            ∀ (s q : V.obj), IU11122.Bridge V s q → (V.mem s (V.app g t) ↔ V.mem (V.ordered V.empty q) (V.app F t)))
+    (measurable : IU11121.Meas V.toSets x b S c g) (prob : IU11121.Probability V.toSets S c η)
+    (push : IU11122.PushLaw V x b μ c g η) : IU11122.SignedQuantile V x b μ S c F H z g η
+@IU11122.signed_quantile : ∀ {V : IU16410.ZFCModel} {j x b c d μ ν F S : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν → ∃ H z g η, IU11122.SignedQuantile V x b μ S c F H z g η
+@IU11122.measure_le_off_patch : ∀ {V : IU16410.ZFCModel} {x b μ A B H : V.obj},
+  IU11121.Probability V.toSets x b μ →
+    V.mem A b →
+      V.mem B b →
+        V.mem H b →
+          V.app μ H = V.empty →
+            (∀ (t : V.obj), V.mem t x → ¬V.mem t H → V.mem t A → V.mem t B) → V.sub (V.app μ A) (V.app μ B)
+@IU11122.signed_cdf_at : ∀ {V : IU16410.ZFCModel} {j x b c d g s z μ ν F H S η : V.obj},
+  IU11122.BinaryPushforward V j x b μ d S c F ν →
+    IU11122.SignedQuantile V x b μ S c F H z g η →
+      ∀ (a D : IU11121.ProductSpace.N V),
+        0 < D →
+          IU11122.Bridge V s (IU11121.ProductSpace.frac a D) →
+            ∃ A,
+              V.mem A c ∧
+                (∀ (y : V.obj), V.mem y A ↔ V.mem y S ∧ ¬V.mem s y) ∧ IU11121.ProductSpace.Weight a D (V.app η A)
+def IU11122.SignedRayLaw : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V S c η =>
+  IU11121.Probability V.toSets S c η ∧
+    ∀ (s : V.obj),
+      IU11122.SignedQ V s →
+        ∃ a D,
+          0 < a ∧
+            0 < D ∧
+              a < D ∧
+                IU11122.Rise V s (IU11121.ProductSpace.frac a D) ∧
+                  ∃ A,
+                    V.mem A c ∧
+                      (∀ (y : V.obj), V.mem y A ↔ V.mem y S ∧ ¬V.mem s y) ∧ IU11121.ProductSpace.Weight a D (V.app η A)
+@IU11122.signed_ray_probability : ∀ {V : IU16410.ZFCModel} {c S : V.obj},
+  (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) → IU11122.Rays V S c → ∃ η, IU11122.SignedRayLaw V S c η
+def IU11122.TotalGraphFormula : ℕ → ℕ → ℕ → IU16410.Formula :=
+fun f X Y =>
+  IU11121.Forcing.Syntax.both
+    ((IU16410.Formula.mem 0 (f + 1)).imp
+        (IU11121.Forcing.Syntax.ex
+          (IU11121.Forcing.Syntax.ex
+            (IU11121.Forcing.Syntax.both (IU16410.Formula.mem 1 (X + 3))
+              (IU11121.Forcing.Syntax.both (IU16410.Formula.mem 0 (Y + 3))
+                (IU11121.Forcing.Syntax.ordered 1 0 2)))))).all
+    ((IU16410.Formula.mem 0 (X + 1)).imp
+        (IU11121.Forcing.Syntax.ex
+          (IU11121.Forcing.Syntax.both (IU16410.Formula.mem 0 (Y + 2))
+            (IU11121.Forcing.Syntax.both (IU11121.Forcing.Syntax.entry (f + 2) 1 0)
+              ((IU11121.Forcing.Syntax.entry (f + 3) 2 0).imp (IU16410.Formula.eq 0 1)).all)))).all
+@IU11122.raw_graph_iff : ∀ {V : IU16410.ZFCModel} {f X Y : V.obj},
+  ((∀ (t : V.obj), V.mem t f → ∃ x y, V.mem x X ∧ V.mem y Y ∧ t = V.ordered x y) ∧
+      ∀ (x : V.obj), V.mem x X → ∃ y, V.mem y Y ∧ V.atPair f x y ∧ ∀ (z : V.obj), V.atPair f x z → z = y) ↔
+    V.Map f X Y
+IU11122.total_graph_holds : ∀ (V : IU16410.ZFCModel) (e : ℕ → V.obj) (f X Y : ℕ),
+  IU16410.Formula.holds V.mem e (IU11122.TotalGraphFormula f X Y) ↔ V.Map (e f) (e X) (e Y)
+def IU11122.SignedOrderTable : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V Q L => (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) ∧ V.Rel Q Q L (IU11122.LessQ V)
+IU11122.signed_order_table : ∀ (V : IU16410.ZFCModel), ∃ Q L, IU11122.SignedOrderTable V Q L
+def IU11122.LineCutFormula : ℕ → ℕ → ℕ → IU16410.Formula :=
+fun Q L u =>
+  IU11121.Forcing.Syntax.both (IU11121.Forcing.Syntax.subset u Q)
+    (IU11121.Forcing.Syntax.both
+      (IU11121.Forcing.Syntax.ex
+        (IU11121.Forcing.Syntax.both (IU16410.Formula.mem 0 (Q + 1)) (IU16410.Formula.mem 0 (u + 1))))
+      (IU11121.Forcing.Syntax.both
+        (IU11121.Forcing.Syntax.ex
+          (IU11121.Forcing.Syntax.both (IU16410.Formula.mem 0 (Q + 1))
+            ((IU16410.Formula.mem 0 (u + 1)).imp IU16410.Formula.bot)))
+        (IU11121.Forcing.Syntax.both
+          ((IU16410.Formula.mem 0 (Q + 1)).imp
+              ((IU16410.Formula.mem 0 (u + 1)).imp
+                (IU11121.Forcing.Syntax.ex
+                  (IU11121.Forcing.Syntax.both (IU16410.Formula.mem 0 (Q + 2))
+                    (IU11121.Forcing.Syntax.both (IU11121.Forcing.Syntax.entry (L + 2) 1 0)
+                      (IU16410.Formula.mem 0 (u + 2))))))).all
+          ((IU16410.Formula.mem 0 (Q + 1)).imp
+              ((IU16410.Formula.mem 0 (Q + 2)).imp
+                  ((IU11121.Forcing.Syntax.entry (L + 2) 1 0).imp
+                    ((IU16410.Formula.mem 0 (u + 2)).imp (IU16410.Formula.mem 1 (u + 2))))).all).all)))
+IU11122.line_cut_holds : ∀ (V : IU16410.ZFCModel) (e : ℕ → V.obj) (Q L u : ℕ),
+  IU11122.SignedOrderTable V (e Q) (e L) →
+    (IU16410.Formula.holds V.mem e (IU11122.LineCutFormula Q L u) ↔ IU11122.SignedCut V (e u))
+def IU11122.FullLineFormula : IU16410.Formula :=
+IU11121.Forcing.Syntax.ex
+  (IU11121.Forcing.Syntax.both (IU11122.TotalGraphFormula 1 0 0)
+    (IU11121.Forcing.Syntax.iffF (IU16410.Formula.mem 0 1) (IU11122.LineCutFormula 3 4 0)).all)
+IU11122.full_line_holds : ∀ (V : IU16410.ZFCModel) (e : ℕ → V.obj),
+  IU11122.SignedOrderTable V (e 1) (e 2) →
+    (IU16410.Formula.holds V.mem e IU11122.FullLineFormula ↔
+      ∃ S, V.Map (e 0) S S ∧ ∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y)
+@IU11122.checked_signed_order : ∀ {V : IU16410.ZFCModel} {L Q : V.obj} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord) {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G),
+  IU11122.SignedOrderTable V Q L →
+    IU11122.SignedOrderTable (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen Q)
+      (IU11121.Extension.check P gen L)
+@IU11122.total_name_iff : ∀ {V : IU16410.ZFCModel} {a l L Q : V.obj} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord) {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G),
+  IU11122.SignedOrderTable V Q L →
+    IU11121.Extension.Checked V P.carrier Q a →
+      IU11121.Extension.Checked V P.carrier L l →
+        ∀ (τ : V.obj),
+          IU16410.Formula.holds gen.mem (gen.name ∘ IU16410.push τ (IU16410.push a (V.env l))) IU11122.FullLineFormula ↔
+            ∃ Y,
+              (IU11121.Extension.extension P gen).Map (gen.name τ) Y Y ∧
+                ∀ (y : (IU11121.Extension.extension P gen).obj),
+                  (IU11121.Extension.extension P gen).mem y Y ↔ IU11122.SignedCut (IU11121.Extension.extension P gen) y
+@IU11122.full_graph_condition : ∀ {V : IU16410.ZFCModel} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord) {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G)
+  {Y f : (IU11121.Extension.extension P gen).obj},
+  (∀ (y : (IU11121.Extension.extension P gen).obj),
+      (IU11121.Extension.extension P gen).mem y Y ↔ IU11122.SignedCut (IU11121.Extension.extension P gen) y) →
+    (IU11121.Extension.extension P gen).Map f Y Y →
+      ∃ τ p, gen.name τ = f ∧ p ∈ G ∧ ord.valid p ∧ IU11122.FullGraphBelow P p τ
+@IU11122.extension_borel_agreement : ∀ {V : IU16410.ZFCModel} {j k x b z μ ν S β : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) {Ξ : V.obj}
+  {Y δ' f' : (IU11121.Extension.extension P gen).obj},
+  (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) →
+    IU11122.Rays V S β →
+      IU11121.Probability V.toSets S β ν →
+        IU11122.AgreementFor V S β ν →
+          V.Map z k S →
+            V.InjOn z k →
+              V.sub Ξ S →
+                IU11122.UniversallyNullOn V S β Ξ →
+                  (∀ (i : V.obj), V.mem i k → V.mem (V.app z i) Ξ) →
+                    (∀ (y : (IU11121.Extension.extension P gen).obj),
+                        (IU11121.Extension.extension P gen).mem y Y ↔
+                          IU11122.SignedCut (IU11121.Extension.extension P gen) y) →
+                      IU11122.Rays (IU11121.Extension.extension P gen) Y δ' →
+                        (IU11121.Extension.extension P gen).Map f' Y Y →
+                          ∃ A,
+                            V.sub A S ∧
+                              IU11122.NoNullHull V β ν A ∧
+                                (IU11121.Extension.extension P gen).sub (IU11121.Extension.check P gen A) Y ∧
+                                  ∃ g',
+                                    IU11121.Meas (IU11121.Extension.extension P gen).toSets Y δ' Y δ' g' ∧
+                                      ∀ (y : (IU11121.Extension.extension P gen).obj),
+                                        (IU11121.Extension.extension P gen).mem y (IU11121.Extension.check P gen A) →
+                                          (IU11121.Extension.extension P gen).app g' y =
+                                            (IU11121.Extension.extension P gen).app f' y
+@IU11122.ground_family_condition : ∀ {V : IU16410.ZFCModel} {x b f μ X : V.obj}
+  (pr : IU11121.Probability V.toSets x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ pr))
+  {G : Set V.obj},
+  IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ pr) G →
+    V.Map f X b →
+      (∀ (i : V.obj), V.mem i X → V.app f i ∈ G) →
+        ∃ p ∈ G, IU11121.Positive V.toSets b μ p ∧ ∀ (i : V.obj), V.mem i X → IU11121.Stronger V.toSets μ p (V.app f i)
+def IU11122.RecipeQueries : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K J T q => V.Product V.omega V.omega J ∧ V.Product J K T ∧ V.Map q V.omega T ∧ V.Onto q V.omega T
+@IU11122.recipe_queries : ∀ {V : IU16410.ZFCModel} {K : V.obj},
+  IU11122.OpenCatalog V K → ∃ J T q, IU11122.RecipeQueries V K J T q
+def IU11122.QueryAt : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V q i n m a => V.atPair q i (V.ordered (V.ordered n m) a)
+@IU11122.RecipeQueries.entry : ∀ {V : IU16410.ZFCModel} {q i K T J : V.obj},
+  IU11122.RecipeQueries V K J T q →
+    V.mem i V.omega → ∃ n m a, V.mem n V.omega ∧ V.mem m V.omega ∧ V.mem a K ∧ IU11122.QueryAt V q i n m a
+@IU11122.RecipeQueries.hits : ∀ {V : IU16410.ZFCModel} {a q n K T J m : V.obj},
+  IU11122.RecipeQueries V K J T q →
+    V.mem n V.omega → V.mem m V.omega → V.mem a K → ∃ i, V.mem i V.omega ∧ IU11122.QueryAt V q i n m a
+@IU11122.RecipeQueries.unique : ∀ {V : IU16410.ZFCModel} {a q i n l K T J m : V.obj},
+  IU11122.RecipeQueries V K J T q →
+    ∀ {l' a' : V.obj}, IU11122.QueryAt V q i n m a → IU11122.QueryAt V q i l l' a' → n = l ∧ m = l' ∧ a = a'
+def IU11122.ActiveTag : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V q H n z i => ∃ m a h, IU11122.QueryAt V q i n m a ∧ V.atPair H a h ∧ V.mem z h
+IU11122.dActiveTag : ∀ (V : IU16410.ZFCModel) (q H n z i : ℕ),
+  V.D fun s => IU11122.ActiveTag V (s q) (s H) (s n) (s z) (s i)
+def IU11122.SectionTest : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V q H f n z u => ∃ i, V.mem i V.omega ∧ IU11122.ActiveTag V q H n z i ∧ ∃ a, V.atPair f i a ∧ V.mem u a
+IU11122.dSectionTest : ∀ (V : IU16410.ZFCModel) (q H f n z u : ℕ),
+  V.D fun s => IU11122.SectionTest V (s q) (s H) (s f) (s n) (s z) (s u)
+@IU11122.section_test_iff : ∀ {V : IU16410.ZFCModel} {b u f q n z H : V.obj},
+  V.Map f V.omega b →
+    (IU11122.SectionTest V q H f n z u ↔ ∃ i, V.mem i V.omega ∧ IU11122.ActiveTag V q H n z i ∧ V.mem u (V.app f i))
+@IU11122.active_roster : ∀ {V : IU16410.ZFCModel} {j x b f : V.obj},
+  IU11121.ProductSpace.Algebra V j x b →
+    V.Map f V.omega b →
+      ∀ (q H n z : V.obj),
+        ∃ w,
+          V.Map w V.omega b ∧
+            ∀ (i : V.obj),
+              V.mem i V.omega →
+                (IU11122.ActiveTag V q H n z i → V.app w i = V.app f i) ∧
+                  (¬IU11122.ActiveTag V q H n z i → V.app w i = V.empty)
+@IU11122.active_union : ∀ {V : IU16410.ZFCModel} {b w e f q n z H : V.obj},
+  V.Map f V.omega b →
+    V.Map w V.omega b →
+      (∀ (i : V.obj),
+          V.mem i V.omega →
+            (IU11122.ActiveTag V q H n z i → V.app w i = V.app f i) ∧
+              (¬IU11122.ActiveTag V q H n z i → V.app w i = V.empty)) →
+        (IU11121.UnionSeq V.toSets w e ↔ ∀ (u : V.obj), V.mem u e ↔ IU11122.SectionTest V q H f n z u)
+def IU11122.SectionTable : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S b q H f X U =>
+  V.Product V.omega S X ∧
+    V.Map U X b ∧
+      ∀ (n : V.obj),
+        V.mem n V.omega →
+          ∀ (z : V.obj),
+            V.mem z S → ∀ (u : V.obj), V.mem u (V.app U (V.ordered n z)) ↔ IU11122.SectionTest V q H f n z u
+@IU11122.section_table : ∀ {V : IU16410.ZFCModel} {j x b f : V.obj},
+  IU11121.ProductSpace.Algebra V j x b →
+    V.Map f V.omega b → ∀ (S q H : V.obj), ∃ X U, IU11122.SectionTable V S b q H f X U
+@IU11122.recipe_entries : ∀ {V : IU16410.ZFCModel} {A K J R : V.obj},
+  IU11122.RecipeSpace V K R →
+    V.Map A V.omega R →
+      V.Product V.omega V.omega J →
+        ∃ W,
+          V.Map W J K ∧
+            ∀ (n : V.obj),
+              V.mem n V.omega → ∀ (m : V.obj), V.mem m V.omega → V.app W (V.ordered n m) = V.app (V.app A n) m
+@IU11122.active_truth : ∀ {V : IU16410.ZFCModel} {j k x b f q n z μ X U H S : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) {G : Set V.obj},
+  IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G →
+    V.Map f V.omega b →
+      IU11122.SectionTable V S b q H f X U →
+        V.mem n V.omega →
+          V.mem z S →
+            (V.app U (V.ordered n z) ∈ G ↔ ∃ i, V.mem i V.omega ∧ IU11122.ActiveTag V q H n z i ∧ V.app f i ∈ G)
+@IU11122.query_truth : ∀ {V : IU16410.ZFCModel} {j k x b a f p q i n μ K T J τ m : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+  IU11122.RecipeQueries V K J T q →
+    IU11122.Bank fair P p τ q f →
+      p ∈ G →
+        V.mem i V.omega →
+          IU11122.QueryAt V q i n m a →
+            (V.app f i ∈ G ↔
+              (IU11121.Extension.extension P gen).atPair (gen.name τ)
+                ((IU11121.Extension.extension P gen).ordered (IU11121.Extension.check P gen n)
+                  (IU11121.Extension.check P gen m))
+                (IU11121.Extension.check P gen a))
+@IU11122.section_truth : ∀ {V : IU16410.ZFCModel} {j k x b c f p q n z μ K T X U H S J τ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G)
+  {S' c' K' H' W' L' U' : (IU11121.Extension.extension P gen).obj},
+  (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        IU11122.Bank fair P p τ q f →
+          IU11122.SectionTable V S b q H f X U →
+            p ∈ G →
+              (∀ (y : (IU11121.Extension.extension P gen).obj),
+                  (IU11121.Extension.extension P gen).mem y S' ↔
+                    IU11122.SignedCut (IU11121.Extension.extension P gen) y) →
+                IU11122.OpenBook (IU11121.Extension.extension P gen) S' c' K' H' →
+                  (IU11121.Extension.extension P gen).Map (gen.name τ) (IU11121.Extension.check P gen J) K' →
+                    V.mem n V.omega →
+                      IU11122.OpenRecipeRun (IU11121.Extension.extension P gen) S' c' K' H' W' L' U' →
+                        (∀ (m : V.obj),
+                            V.mem m V.omega →
+                              (IU11121.Extension.extension P gen).app (gen.name τ)
+                                  ((IU11121.Extension.extension P gen).ordered (IU11121.Extension.check P gen n)
+                                    (IU11121.Extension.check P gen m)) =
+                                (IU11121.Extension.extension P gen).app W' (IU11121.Extension.check P gen m)) →
+                          V.mem z S →
+                            (V.app U (V.ordered n z) ∈ G ↔
+                              (IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen z) U')
+@IU11122.prepend_event : ∀ {V : IU16410.ZFCModel} {b f p : V.obj},
+  V.Map f V.omega b →
+    V.mem p b →
+      ∃ w, V.Map w V.omega b ∧ V.app w V.empty = p ∧ ∀ (n : V.obj), V.mem n V.omega → V.app w (V.succ n) = V.app f n
+@IU11122.shifted_roster : ∀ {V : IU16410.ZFCModel} {b f : V.obj},
+  V.Map f V.omega b → ∃ g, V.Map g V.omega b ∧ ∀ (n : V.obj), V.mem n V.omega → V.app g n = V.app f (V.succ n)
+@IU11122.section_preimage : ∀ {V : IU16410.ZFCModel} {x b c f g q r n z X U H S W : V.obj},
+  IU11122.SectionTable V S b q H f X U →
+    IU11122.SectionTable V S c q H g X W →
+      V.Map f V.omega b →
+        V.Map g V.omega c →
+          (∀ (i : V.obj), V.mem i V.omega → IU11121.Pre V.toSets x r (V.app g i) (V.app f i)) →
+            V.mem n V.omega → V.mem z S → IU11121.Pre V.toSets x r (V.app W (V.ordered n z)) (V.app U (V.ordered n z))
+@IU11122.stronger_on_factor : ∀ {V : IU16410.ZFCModel} {x y b c a d e p r μ ν : V.obj},
+  IU11121.Sigma V.toSets y c →
+    IU11121.Meas V.toSets x b y c r →
+      IU11122.PushLaw V x b μ c r ν →
+        V.mem a c →
+          V.mem d c →
+            IU11121.Pre V.toSets x r a p →
+              IU11121.Pre V.toSets x r d e → IU11121.Stronger V.toSets μ p e → IU11121.Stronger V.toSets ν a d
+structure IU11122.SectionFactor (V : IU16410.ZFCModel) (j x b μ S q H f X U p s y c r ν g W a : V.obj) : Prop
+number of parameters: 20
+fields:
+  IU11122.SectionFactor.sub : V.sub s j
+  IU11122.SectionFactor.small : V.AtMost s V.omega
+  IU11122.SectionFactor.alg : IU11121.ProductSpace.Algebra V s y c
+  IU11122.SectionFactor.projection : IU11121.Meas V.toSets x b y c r
+  IU11122.SectionFactor.bits : IU11121.ProductSpace.Restricts V x s r
+  IU11122.SectionFactor.prob : IU11121.Probability V.toSets y c ν
+  IU11122.SectionFactor.law : IU11122.PushLaw V x b μ c r ν
+  IU11122.SectionFactor.positive : IU11121.Positive V.toSets c ν a
+  IU11122.SectionFactor.condition : IU11121.Pre V.toSets x r a p
+  IU11122.SectionFactor.tags : V.Map g V.omega c
+  IU11122.SectionFactor.tagRead : ∀ (i : V.obj), V.mem i V.omega → IU11121.Pre V.toSets x r (V.app g i) (V.app f i)
+  IU11122.SectionFactor.sections : IU11122.SectionTable V S c q H g X W
+  IU11122.SectionFactor.exactRead : ∀ (n : V.obj),
+      V.mem n V.omega →
+        ∀ (z : V.obj), V.mem z S → IU11121.Pre V.toSets x r (V.app W (V.ordered n z)) (V.app U (V.ordered n z))
+constructor:
+  IU11122.SectionFactor.mk {V : IU16410.ZFCModel} {j x b μ S q H f X U p s y c r ν g W a : V.obj} (sub : V.sub s j)
+    (small : V.AtMost s V.omega) (alg : IU11121.ProductSpace.Algebra V s y c)
+    (projection : IU11121.Meas V.toSets x b y c r) (bits : IU11121.ProductSpace.Restricts V x s r)
+    (prob : IU11121.Probability V.toSets y c ν) (law : IU11122.PushLaw V x b μ c r ν)
+    (positive : IU11121.Positive V.toSets c ν a) (condition : IU11121.Pre V.toSets x r a p) (tags : V.Map g V.omega c)
+    (tagRead : ∀ (i : V.obj), V.mem i V.omega → IU11121.Pre V.toSets x r (V.app g i) (V.app f i))
+    (sections : IU11122.SectionTable V S c q H g X W)
+    (exactRead :
+      ∀ (n : V.obj),
+        V.mem n V.omega →
+          ∀ (z : V.obj), V.mem z S → IU11121.Pre V.toSets x r (V.app W (V.ordered n z)) (V.app U (V.ordered n z))) :
+    IU11122.SectionFactor V j x b μ S q H f X U p s y c r ν g W a
+@IU11122.positive_section_factor : ∀ {V : IU16410.ZFCModel} {j x b f p q μ X U H S : V.obj},
+  IU11121.ProductSpace.Algebra V j x b →
+    IU11121.Probability V.toSets x b μ →
+      V.Map f V.omega b →
+        IU11122.SectionTable V S b q H f X U →
+          IU11121.Positive V.toSets b μ p →

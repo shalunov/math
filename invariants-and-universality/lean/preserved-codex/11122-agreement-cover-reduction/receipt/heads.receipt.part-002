@@ -1,0 +1,365 @@
+            ∃ s y c r ν g W a, IU11122.SectionFactor V j x b μ S q H f X U p s y c r ν g W a
+def IU11122.WindowCharge : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V b μ a f W r =>
+  ∃ e v,
+    V.mem e b ∧
+      V.atPair μ e v ∧
+        V.mem r v ∧ ∀ (t : V.obj), V.mem t e ↔ (∃ i, V.mem i W ∧ ∃ d, V.atPair f i d ∧ V.mem t d) ∧ V.mem t a
+def IU11122.WindowActive : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V q H n z W => ∀ (i : V.obj), V.mem i V.omega → V.mem i W → IU11122.ActiveTag V q H n z i
+def IU11122.WindowHit : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V b μ a f q H L n z r => ∃ W, V.mem W L ∧ IU11122.WindowCharge V b μ a f W r ∧ IU11122.WindowActive V q H n z W
+IU11122.dWindowActive : ∀ (V : IU16410.ZFCModel) (q H n z W : ℕ),
+  V.D fun s => IU11122.WindowActive V (s q) (s H) (s n) (s z) (s W)
+IU11122.dWindowCharge : ∀ (V : IU16410.ZFCModel) (b μ a f W r : ℕ),
+  V.D fun s => IU11122.WindowCharge V (s b) (s μ) (s a) (s f) (s W) (s r)
+IU11122.dWindowHit : ∀ (V : IU16410.ZFCModel) (b μ a f q H L n z r : ℕ),
+  V.D fun s => IU11122.WindowHit V (s b) (s μ) (s a) (s f) (s q) (s H) (s L) (s n) (s z) (s r)
+@IU11122.section_window_iff : ∀ {V : IU16410.ZFCModel} {j x b a d e f q r n z μ L H : V.obj},
+  IU11121.ProductSpace.Algebra V j x b →
+    IU11121.Probability V.toSets x b μ →
+      V.Map f V.omega b →
+        V.mem a b →
+          (∀ (w : V.obj), V.mem w L ↔ IU11121.FiniteSubset V.toSets w V.omega) →
+            V.mem e b →
+              (∀ (t : V.obj), V.mem t e ↔ IU11122.SectionTest V q H f n z t) →
+                V.mem d b →
+                  IU11121.Forcing.Intersection V.toSets e a d →
+                    (V.mem r (V.app μ d) ↔ IU11122.WindowHit V b μ a f q H L n z r)
+@IU11122.full_section_iff : ∀ {V : IU16410.ZFCModel} {j x b a e f q n z μ L H : V.obj},
+  IU11121.ProductSpace.Algebra V j x b →
+    IU11121.Probability V.toSets x b μ →
+      V.Map f V.omega b →
+        V.mem a b →
+          (∀ (w : V.obj), V.mem w L ↔ IU11121.FiniteSubset V.toSets w V.omega) →
+            V.mem e b →
+              (∀ (t : V.obj), V.mem t e ↔ IU11122.SectionTest V q H f n z t) →
+                (IU11121.Stronger V.toSets μ a e ↔
+                  ∀ (r : V.obj), V.mem r (V.app μ a) → IU11122.WindowHit V b μ a f q H L n z r)
+@IU11122.obs_active_tag : ∀ {V : IU16410.ZFCModel} {c q i K T H S J : V.obj},
+  IU11122.Rays V S c →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        ∀ (n : V.obj), V.mem i V.omega → IU11122.Observed V S c fun z => IU11122.ActiveTag V q H n z i
+@IU11122.obs_active_window : ∀ {V : IU16410.ZFCModel} {c q K T H S J : V.obj},
+  IU11122.Rays V S c →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        ∀ (n W : V.obj), IU11122.Observed V S c fun z => IU11122.WindowActive V q H n z W
+@IU11122.obs_window_hit : ∀ {V : IU16410.ZFCModel} {c q K L T H S J : V.obj},
+  IU11122.Rays V S c →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        IU11122.Enumerated V L →
+          ∀ (b μ a f n r : V.obj), IU11122.Observed V S c fun z => IU11122.WindowHit V b μ a f q H L n z r
+def IU11122.AllCharges : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V b μ a f q H L Q p n z => ∀ (r : V.obj), V.mem r Q → V.mem r p → IU11122.WindowHit V b μ a f q H L n z r
+IU11122.dAllCharges : ∀ (V : IU16410.ZFCModel) (b μ a f q H L Q p n z : ℕ),
+  V.D fun s => IU11122.AllCharges V (s b) (s μ) (s a) (s f) (s q) (s H) (s L) (s Q) (s p) (s n) (s z)
+@IU11122.obs_all_charges : ∀ {V : IU16410.ZFCModel} {c q K L Q T H S J : V.obj},
+  IU11122.Rays V S c →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        IU11122.Enumerated V L →
+          IU11122.Enumerated V Q →
+            ∀ (b μ a f p n : V.obj), IU11122.Observed V S c (IU11122.AllCharges V b μ a f q H L Q p n)
+@IU11122.full_parameter_locus : ∀ {V : IU16410.ZFCModel} {j x b c a f q μ K T X U H S J : V.obj},
+  IU11122.Rays V S c →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        IU11121.ProductSpace.Algebra V j x b →
+          IU11121.Probability V.toSets x b μ →
+            V.Map f V.omega b →
+              V.mem a b →
+                IU11122.SectionTable V S b q H f X U →
+                  ∃ B,
+                    V.mem B c ∧
+                      ∀ (z : V.obj),
+                        V.mem z B ↔
+                          V.mem z S ∧
+                            ∀ (n : V.obj), V.mem n V.omega → IU11121.Stronger V.toSets μ a (V.app U (V.ordered n z))
+def IU11122.RecipeCovers : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V K H R D A =>
+  IU11122.RecipeSpace V K R ∧
+    V.Map D V.omega R ∧
+      ∀ (n : V.obj),
+        V.mem n V.omega → ∀ (z : V.obj), V.mem z A → ∃ m, V.mem m V.omega ∧ V.mem z (V.app H (V.app (V.app D n) m))
+@IU11122.all_sections_below : ∀ {V : IU16410.ZFCModel} {j k x b f p q μ A X U H S : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj},
+  IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G →
+    p ∈ G →
+      IU11122.SectionTable V S b q H f X U →
+        V.sub A S →
+          (∀ (n : V.obj), V.mem n V.omega → ∀ (z : V.obj), V.mem z A → V.app U (V.ordered n z) ∈ G) →
+            ∃ t ∈ G,
+              IU11121.Positive V.toSets b μ t ∧
+                IU11121.Stronger V.toSets μ t p ∧
+                  ∀ (n : V.obj),
+                    V.mem n V.omega → ∀ (z : V.obj), V.mem z A → IU11121.Stronger V.toSets μ t (V.app U (V.ordered n z))
+@IU11122.named_cover_bank : ∀ {V : IU16410.ZFCModel} {j k x b c p q μ A K T H S J : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G)
+  {S' c' K' H' R' D' : (IU11121.Extension.extension P gen).obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        p ∈ G →
+          V.sub A S →
+            (∀ (z : (IU11121.Extension.extension P gen).obj),
+                (IU11121.Extension.extension P gen).mem z S' ↔
+                  IU11122.SignedCut (IU11121.Extension.extension P gen) z) →
+              IU11122.Rays (IU11121.Extension.extension P gen) S' c' →
+                IU11122.OpenBook (IU11121.Extension.extension P gen) S' c' K' H' →
+                  IU11122.RecipeCovers (IU11121.Extension.extension P gen) K' H' R' D'
+                      (IU11121.Extension.check P gen A) →
+                    ∃ τ f X U,
+                      IU11122.Bank fair P p τ q f ∧
+                        IU11122.SectionTable V S b q H f X U ∧
+                          (IU11121.Extension.extension P gen).Map (gen.name τ) (IU11121.Extension.check P gen J) K' ∧
+                            (∀ (n m : (IU11121.Extension.extension P gen).obj),
+                                (IU11121.Extension.extension P gen).mem n (IU11121.Extension.extension P gen).omega →
+                                  (IU11121.Extension.extension P gen).mem m (IU11121.Extension.extension P gen).omega →
+                                    (IU11121.Extension.extension P gen).app (gen.name τ)
+                                        ((IU11121.Extension.extension P gen).ordered n m) =
+                                      (IU11121.Extension.extension P gen).app
+                                        ((IU11121.Extension.extension P gen).app D' n) m) ∧
+                              ∀ (n : V.obj), V.mem n V.omega → ∀ (z : V.obj), V.mem z A → V.app U (V.ordered n z) ∈ G
+@IU11122.named_open_hull : ∀ {V : IU16410.ZFCModel} {j k x b c p μ A K H S : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G)
+  {S' c' K' H' R' D' : (IU11121.Extension.extension P gen).obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11122.OpenBook V S c K H →
+        p ∈ G →
+          V.sub A S →
+            (∀ (z : (IU11121.Extension.extension P gen).obj),
+                (IU11121.Extension.extension P gen).mem z S' ↔
+                  IU11122.SignedCut (IU11121.Extension.extension P gen) z) →
+              IU11122.Rays (IU11121.Extension.extension P gen) S' c' →
+                IU11122.OpenBook (IU11121.Extension.extension P gen) S' c' K' H' →
+                  IU11122.RecipeCovers (IU11121.Extension.extension P gen) K' H' R' D'
+                      (IU11121.Extension.check P gen A) →
+                    ∃ J T q τ f X U t s y δ r ν g W a B,
+                      IU11122.RecipeQueries V K J T q ∧
+                        IU11122.Bank fair P p τ q f ∧
+                          (IU11121.Extension.extension P gen).Map (gen.name τ) (IU11121.Extension.check P gen J) K' ∧
+                            (∀ (n m : (IU11121.Extension.extension P gen).obj),
+                                (IU11121.Extension.extension P gen).mem n (IU11121.Extension.extension P gen).omega →
+                                  (IU11121.Extension.extension P gen).mem m (IU11121.Extension.extension P gen).omega →
+                                    (IU11121.Extension.extension P gen).app (gen.name τ)
+                                        ((IU11121.Extension.extension P gen).ordered n m) =
+                                      (IU11121.Extension.extension P gen).app
+                                        ((IU11121.Extension.extension P gen).app D' n) m) ∧
+                              IU11122.SectionTable V S b q H f X U ∧
+                                t ∈ G ∧
+                                  IU11121.Positive V.toSets b μ t ∧
+                                    IU11121.Stronger V.toSets μ t p ∧
+                                      IU11122.SectionFactor V j x b μ S q H f X U t s y δ r ν g W a ∧
+                                        V.mem B c ∧
+                                          V.sub A B ∧
+                                            ∀ (z : V.obj),
+                                              V.mem z B ↔
+                                                V.mem z S ∧
+                                                  ∀ (n : V.obj),
+                                                    V.mem n V.omega →
+                                                      IU11121.Stronger V.toSets ν a (V.app W (V.ordered n z))
+@IU11122.rectangle_sigma : ∀ {V : IU16410.ZFCModel} {y b c S : V.obj},
+  IU11121.Sigma V.toSets S c → IU11121.Sigma V.toSets y b → ∃ Y δ, IU11121.Product V.toSets S c y b Y δ
+def IU11122.QueryRectangle : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V q H f n i w => ∃ z u a, w = V.ordered z u ∧ IU11122.ActiveTag V q H n z i ∧ V.atPair f i a ∧ V.mem u a
+@IU11122.query_rectangle_obs : ∀ {V : IU16410.ZFCModel} {y b c f q i K T Y H S J δ : V.obj},
+  IU11122.Rays V S c →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        V.Map f V.omega b →
+          IU11121.Product V.toSets S c y b Y δ →
+            ∀ (n : V.obj), V.mem i V.omega → IU11122.Observed V Y δ (IU11122.QueryRectangle V q H f n i)
+@IU11122.joint_section_event : ∀ {V : IU16410.ZFCModel} {y b c f q K T Y H S J δ : V.obj},
+  IU11122.Rays V S c →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        V.Map f V.omega b →
+          IU11121.Product V.toSets S c y b Y δ →
+            ∀ (n : V.obj),
+              ∃ e,
+                V.mem e δ ∧
+                  ∀ (z u : V.obj), V.mem z S → V.mem u y → (V.atPair e z u ↔ IU11122.SectionTest V q H f n z u)
+@IU11122.joint_section_graph : ∀ {V : IU16410.ZFCModel} {y b c f q K T X U H S J : V.obj},
+  IU11122.Rays V S c →
+    IU11122.OpenBook V S c K H →
+      IU11122.RecipeQueries V K J T q →
+        IU11121.Sigma V.toSets y b →
+          V.Map f V.omega b →
+            IU11122.SectionTable V S b q H f X U →
+              ∃ Y δ D,
+                IU11121.Product V.toSets S c y b Y δ ∧
+                  V.Map D V.omega δ ∧
+                    ∀ (n : V.obj),
+                      V.mem n V.omega →
+                        ∀ (z u : V.obj),
+                          V.mem z S → V.mem u y → (V.atPair (V.app D n) z u ↔ V.mem u (V.app U (V.ordered n z)))
+def IU11122.BothSections : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S c y b e =>
+  (∀ (z : V.obj), V.mem z S → ∃ l, V.mem l b ∧ ∀ (u : V.obj), V.mem u l ↔ V.mem u y ∧ V.atPair e z u) ∧
+    ∀ (u : V.obj), V.mem u y → ∃ l, V.mem l c ∧ ∀ (z : V.obj), V.mem z l ↔ V.mem z S ∧ V.atPair e z u
+@IU11122.rectangle_probes : ∀ {V : IU16410.ZFCModel} {y b c u z Y S δ : V.obj},
+  IU11121.Sigma V.toSets y b →
+    IU11121.Sigma V.toSets S c →
+      IU11121.Product V.toSets S c y b Y δ →
+        V.mem z S →
+          V.mem u y →
+            (∃ h, IU11121.Meas V.toSets y b Y δ h ∧ ∀ (v : V.obj), V.mem v y → V.app h v = V.ordered z v) ∧
+              ∃ k, IU11121.Meas V.toSets S c Y δ k ∧ ∀ (v : V.obj), V.mem v S → V.app k v = V.ordered v u
+@IU11122.both_sections : ∀ {V : IU16410.ZFCModel} {y b c u e z Y S δ : V.obj},
+  IU11121.Sigma V.toSets y b →
+    IU11121.Sigma V.toSets S c →
+      IU11121.Product V.toSets S c y b Y δ → V.mem e δ → V.mem z S → V.mem u y → IU11122.BothSections V S c y b e
+@IU11122.section_maps : ∀ {V : IU16410.ZFCModel} {y b c e S : V.obj},
+  IU11122.BothSections V S c y b e →
+    ∃ L R,
+      V.Map L S b ∧
+        V.Map R y c ∧
+          (∀ (z : V.obj), V.mem z S → ∀ (u : V.obj), V.mem u (V.app L z) ↔ V.mem u y ∧ V.atPair e z u) ∧
+            ∀ (u : V.obj), V.mem u y → ∀ (z : V.obj), V.mem z (V.app R u) ↔ V.mem z S ∧ V.atPair e z u
+@IU11122.all_levels_full : ∀ {V : IU16410.ZFCModel} {y b a e z μ X S W : V.obj},
+  IU11121.Probability V.toSets y b μ →
+    V.mem a b →
+      V.mem e b →
+        V.Map W X b →
+          V.Product V.omega S X →
+            V.mem z S →
+              (∀ (n : V.obj), V.mem n V.omega → IU11121.Stronger V.toSets μ a (V.app W (V.ordered n z))) →
+                (∀ (t : V.obj),
+                    V.mem t y → (∀ (n : V.obj), V.mem n V.omega → V.mem t (V.app W (V.ordered n z))) → V.mem t e) →
+                  IU11121.Stronger V.toSets μ a e
+structure IU11122.JointFullLocus (V : IU16410.ZFCModel) (S c y b μ a W B Y δ D e L R : V.obj) : Prop
+number of parameters: 15
+fields:
+  IU11122.JointFullLocus.product : IU11121.Product V.toSets S c y b Y δ
+  IU11122.JointFullLocus.levels : V.Map D V.omega δ
+  IU11122.JointFullLocus.vertical : ∀ (n : V.obj),
+      V.mem n V.omega →
+        ∀ (z t : V.obj), V.mem z S → V.mem t y → (V.atPair (V.app D n) z t ↔ V.mem t (V.app W (V.ordered n z)))
+  IU11122.JointFullLocus.measured : V.mem e δ
+  IU11122.JointFullLocus.intersection : ∀ (w : V.obj),
+      V.mem w e ↔ V.mem w Y ∧ ∀ (n : V.obj), V.mem n V.omega → V.mem w (V.app D n)
+  IU11122.JointFullLocus.parameterSections : V.Map L S b
+  IU11122.JointFullLocus.realSections : V.Map R y c
+  IU11122.JointFullLocus.parameters : ∀ (z : V.obj),
+      V.mem z S → ∀ (t : V.obj), V.mem t (V.app L z) ↔ V.mem t y ∧ V.atPair e z t
+  IU11122.JointFullLocus.reals : ∀ (t : V.obj),
+      V.mem t y → ∀ (z : V.obj), V.mem z (V.app R t) ↔ V.mem z S ∧ V.atPair e z t
+  IU11122.JointFullLocus.full : ∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ IU11121.Stronger V.toSets μ a (V.app L z)
+constructor:
+  IU11122.JointFullLocus.mk {V : IU16410.ZFCModel} {S c y b μ a W B Y δ D e L R : V.obj}
+    (product : IU11121.Product V.toSets S c y b Y δ) (levels : V.Map D V.omega δ)
+    (vertical :
+      ∀ (n : V.obj),
+        V.mem n V.omega →
+          ∀ (z t : V.obj), V.mem z S → V.mem t y → (V.atPair (V.app D n) z t ↔ V.mem t (V.app W (V.ordered n z))))
+    (measured : V.mem e δ)
+    (intersection : ∀ (w : V.obj), V.mem w e ↔ V.mem w Y ∧ ∀ (n : V.obj), V.mem n V.omega → V.mem w (V.app D n))
+    (parameterSections : V.Map L S b) (realSections : V.Map R y c)
+    (parameters : ∀ (z : V.obj), V.mem z S → ∀ (t : V.obj), V.mem t (V.app L z) ↔ V.mem t y ∧ V.atPair e z t)
+    (reals : ∀ (t : V.obj), V.mem t y → ∀ (z : V.obj), V.mem z (V.app R t) ↔ V.mem z S ∧ V.atPair e z t)
+    (full : ∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ IU11121.Stronger V.toSets μ a (V.app L z)) :
+    IU11122.JointFullLocus V S c y b μ a W B Y δ D e L R
+@IU11122.joint_full_locus : ∀ {V : IU16410.ZFCModel} {y b c a f q μ B K T X H S W J : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11122.OpenBook V S c K H →
+        IU11122.RecipeQueries V K J T q →
+          IU11121.Probability V.toSets y b μ →
+            V.Map f V.omega b →
+              IU11122.SectionTable V S b q H f X W →
+                IU11121.Positive V.toSets b μ a →
+                  (∀ (z : V.obj),
+                      V.mem z B ↔
+                        V.mem z S ∧
+                          ∀ (n : V.obj), V.mem n V.omega → IU11121.Stronger V.toSets μ a (V.app W (V.ordered n z))) →
+                    ∃ Y δ D e L R, IU11122.JointFullLocus V S c y b μ a W B Y δ D e L R
+def IU11122.CoverReduction : {V : IU16410.ZFCModel} →
+  {j k x b μ : V.obj} →
+    (fair : IU11121.FairProduct V.toSets k j x b μ) →
+      (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)) →
+        {G : Set V.obj} →
+          (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) →
+            V.obj →
+              V.obj →
+                V.obj →
+                  V.obj → (IU11121.Extension.extension P gen).obj → (IU11121.Extension.extension P gen).obj → Prop :=
+fun {V} {j k x b μ} fair P {G} gen S β η A S' β' =>
+  ∀ p ∈ G,
+    ∀ (K' H' R' D' : (IU11121.Extension.extension P gen).obj),
+      IU11122.OpenBook (IU11121.Extension.extension P gen) S' β' K' H' →
+        IU11122.RecipeCovers (IU11121.Extension.extension P gen) K' H' R' D' (IU11121.Extension.check P gen A) →
+          ∃ K H J T q τ f X U t s y δ r ν g W a B Y c D e L R,
+            IU11122.OpenBook V S β K H ∧
+              IU11122.RecipeQueries V K J T q ∧
+                IU11122.Bank fair P p τ q f ∧
+                  (IU11121.Extension.extension P gen).Map (gen.name τ) (IU11121.Extension.check P gen J) K' ∧
+                    (∀ (n m : (IU11121.Extension.extension P gen).obj),
+                        (IU11121.Extension.extension P gen).mem n (IU11121.Extension.extension P gen).omega →
+                          (IU11121.Extension.extension P gen).mem m (IU11121.Extension.extension P gen).omega →
+                            (IU11121.Extension.extension P gen).app (gen.name τ)
+                                ((IU11121.Extension.extension P gen).ordered n m) =
+                              (IU11121.Extension.extension P gen).app ((IU11121.Extension.extension P gen).app D' n)
+                                m) ∧
+                      IU11122.SectionTable V S b q H f X U ∧
+                        t ∈ G ∧
+                          IU11121.Positive V.toSets b μ t ∧
+                            IU11121.Stronger V.toSets μ t p ∧
+                              IU11122.SectionFactor V j x b μ S q H f X U t s y δ r ν g W a ∧
+                                IU11121.Positive V.toSets β η B ∧
+                                  V.sub A B ∧
+                                    (∀ (z : V.obj),
+                                        V.mem z B ↔
+                                          V.mem z S ∧
+                                            ∀ (n : V.obj),
+                                              V.mem n V.omega →
+                                                IU11121.Stronger V.toSets ν a (V.app W (V.ordered n z))) ∧
+                                      IU11122.JointFullLocus V S β y δ ν a W B Y c D e L R
+@IU11122.positive_cover_reduction : ∀ {V : IU16410.ZFCModel} {j k x b μ A S β η : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G)
+  {S' β' : (IU11121.Extension.extension P gen).obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S β →
+      V.sub A S →
+        IU11122.NoNullHull V β η A →
+          (∀ (z : (IU11121.Extension.extension P gen).obj),
+              (IU11121.Extension.extension P gen).mem z S' ↔ IU11122.SignedCut (IU11121.Extension.extension P gen) z) →
+            IU11122.Rays (IU11121.Extension.extension P gen) S' β' → IU11122.CoverReduction fair P gen S β η A S' β'
+@IU11122.agreement_cover_reduction : ∀ {V : IU16410.ZFCModel} {j k x b z μ S β η : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) {Ξ : V.obj}
+  {S' β' f' : (IU11121.Extension.extension P gen).obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S β →
+      IU11121.Probability V.toSets S β η →
+        IU11122.AgreementFor V S β η →
+          V.Map z k S →
+            V.InjOn z k →
+              V.sub Ξ S →
+                IU11122.UniversallyNullOn V S β Ξ →
+                  (∀ (i : V.obj), V.mem i k → V.mem (V.app z i) Ξ) →
+                    (∀ (z : (IU11121.Extension.extension P gen).obj),
+                        (IU11121.Extension.extension P gen).mem z S' ↔
+                          IU11122.SignedCut (IU11121.Extension.extension P gen) z) →
+                      IU11122.Rays (IU11121.Extension.extension P gen) S' β' →
+                        (IU11121.Extension.extension P gen).Map f' S' S' →
+                          ∃ A g',
+                            V.sub A S ∧
+                              IU11122.NoNullHull V β η A ∧
+                                (IU11121.Extension.extension P gen).sub (IU11121.Extension.check P gen A) S' ∧
+                                  IU11121.Meas (IU11121.Extension.extension P gen).toSets S' β' S' β' g' ∧
+                                    (∀ (y : (IU11121.Extension.extension P gen).obj),
+                                        (IU11121.Extension.extension P gen).mem y (IU11121.Extension.check P gen A) →
+                                          (IU11121.Extension.extension P gen).app g' y =
+                                            (IU11121.Extension.extension P gen).app f' y) ∧
+                                      IU11122.CoverReduction fair P gen S β η A S' β'
+exit 0
