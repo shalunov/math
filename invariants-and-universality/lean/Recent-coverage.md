@@ -625,6 +625,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.9.1 | [Actual same-model oracle mixture law](preserved-codex/891-oracle-mixture/README.md) | Actual sampled pushforward makes the native joined-oracle outputs avoid every null Borel set; no PrefixDetection or whole. |
+| §10.7.7 | [Actual supported corner tie equivalence](preserved-codex/1077-caprace-supported-corners-tie/README.md) | Both exact supported endpoint readbacks and original root, empty and wrap/cut behavior; not planarity or whole. |
 | §8.7.4 | [Actual nonempty internal finite-row closed sections](preserved-codex/874-internal-nonempty-sections/README.md) | Positive closed alternative on the original row space; no NoClosedSplit, final matching or whole. |
 | §16.4.10 | [Actual one-row collapse of a padded base return](preserved-codex/16410-doucha-padded-collapse/README.md) | Actual one-row product-preserving collapse with strictly fewer exterior positions and exact subwindow readback. |
 | §4.10.1 | [Actual addressed parent value bank at rank six](preserved-codex/4101-parented-value-bank/README.md) | Actual bounded parent value bank and exact sixth-rank original evaluator comparison. |
