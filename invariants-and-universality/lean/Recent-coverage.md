@@ -626,6 +626,9 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.11.1 | [Actual set-alphabet open reachability](preserved-codex/8111-set-alphabet-open-reachability/README.md) | Genuine internal reachability ranks, relative parity and original defensive subtree outside Challenge.Second. No eventual strategy refinement, full cover, Borel or whole. |
+| §4.10.1 | [Actual one-step finite tree matching extension](preserved-codex/4101-finite-tree-extension/README.md) | Adds the next actual free/root/parent-aligned pair, preserving the existing ancestor-closed matching. No full schedule or Core range. |
+| §4.10.1 | [Actual ancestor-ordered temporary matching completion](preserved-codex/4101-ordered-temporary-completion/README.md) | One original TreeAction completes any genuine internally finite ancestor-ordered schedule, even with duplicates. No arbitrary reordering or Core range. |
 | §13.B.3 | [Actual same-level independent predicate truth](preserved-codex/13b3-relative-predicate-truth/README.md) | Fixed relativeDefMember and individual Def with a separate actual predicate on the same W.X, including original A. No all-Def family, hierarchy, forcing, or whole. |
 | §4.10.1 | [Actual free-rank slot action](preserved-codex/4101-free-slot-action/README.md) | Transposes two genuine physical slots at an unallocated rank and fixes every other slot. No full Core placement. |
 | §10.7.7 | [Actual raw rotation before welding](preserved-codex/1077-caprace-raw-rotation-preweld/README.md) | Forward pre-weld rho descent and exact raw/weld partition with restricted equality off weld. No reverse rho, topology or whole. |

@@ -1,0 +1,1 @@
+Actual next temporary extension on the original tree: unaddressed ranks and addressed ranks with roots or real already matched parent, using original child digits and preserving every previously ancestor-closed matched slot. No full finite scheduling/Core yet.

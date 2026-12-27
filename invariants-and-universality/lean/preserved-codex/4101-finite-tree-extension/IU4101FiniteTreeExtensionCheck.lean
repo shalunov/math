@@ -1,0 +1,9 @@
+import IU4101FiniteTreeExtension
+#check IU4101FiniteTreeExtension.actual_sibling_extension
+#print axioms IU4101FiniteTreeExtension.actual_sibling_extension
+#check IU4101FiniteTreeExtension.actual_free_extension
+#print axioms IU4101FiniteTreeExtension.actual_free_extension
+#check IU4101FiniteTreeExtension.common_parent_prefix
+#print axioms IU4101FiniteTreeExtension.common_parent_prefix
+#check IU4101FiniteTreeExtension.actual_addressed_step
+#print axioms IU4101FiniteTreeExtension.actual_addressed_step

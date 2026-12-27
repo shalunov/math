@@ -1,0 +1,7 @@
+import IU4101OrderedTemporaryCompletion
+#check IU4101OrderedTemporaryCompletion.take_step_meets
+#print axioms IU4101OrderedTemporaryCompletion.take_step_meets
+#check IU4101OrderedTemporaryCompletion.one_from_schedule
+#print axioms IU4101OrderedTemporaryCompletion.one_from_schedule
+#check IU4101OrderedTemporaryCompletion.temporary_completion_ordered
+#print axioms IU4101OrderedTemporaryCompletion.temporary_completion_ordered

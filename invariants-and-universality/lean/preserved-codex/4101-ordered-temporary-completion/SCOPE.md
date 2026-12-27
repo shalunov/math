@@ -1,0 +1,1 @@
+Actual internal finite completion of a genuine ancestor-ordered extension schedule on original physical full trees, allows arbitrary nonstandard internal length and retained duplicate matches. Need derive ordering from arbitrary closed roster and prove general Core-hit separately.
