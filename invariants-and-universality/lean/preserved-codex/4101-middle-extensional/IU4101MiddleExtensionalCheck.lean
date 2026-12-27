@@ -1,0 +1,7 @@
+import IU4101MiddleExtensional
+#check IU4101MiddleExtensional.Cross.append
+#print axioms IU4101MiddleExtensional.Cross.append
+#check IU4101MiddleExtensional.triple_fields
+#print axioms IU4101MiddleExtensional.triple_fields
+#check IU4101MiddleExtensional.middle_cross
+#print axioms IU4101MiddleExtensional.middle_cross

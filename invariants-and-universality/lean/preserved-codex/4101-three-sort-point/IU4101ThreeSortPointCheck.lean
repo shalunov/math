@@ -1,0 +1,11 @@
+import IU4101ThreeSortPoint
+#check IU4101ThreeSortPoint.fixed_coordinate
+#print axioms IU4101ThreeSortPoint.fixed_coordinate
+#check IU4101ThreeSortPoint.limit_first
+#print axioms IU4101ThreeSortPoint.limit_first
+#check IU4101ThreeSortPoint.limit_second
+#print axioms IU4101ThreeSortPoint.limit_second
+#check IU4101ThreeSortPoint.output_code
+#print axioms IU4101ThreeSortPoint.output_code
+#check IU4101ThreeSortPoint.rendered_limit_core
+#print axioms IU4101ThreeSortPoint.rendered_limit_core

@@ -1,0 +1,64 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true RawHeads.lean
+structure IU1077.Cap.Development.Incidence.Sewing.Port {G : Type} [Group G] (f : IU1077.Cap.E →* G) : Type
+number of parameters: 3
+fields:
+  IU1077.Cap.Development.Incidence.Sewing.Port.key : ℕ
+  IU1077.Cap.Development.Incidence.Sewing.Port.dart : Dart f
+constructor:
+  IU1077.Cap.Development.Incidence.Sewing.Port.mk {G : Type} [Group G] {f : IU1077.Cap.E →* G} (key : ℕ)
+    (dart : Dart f) : Port f
+def IU1077.Cap.Development.Incidence.Sewing.mate : {G : Type} →
+  [inst : Group G] → {f : IU1077.Cap.E →* G} → Port f → Port f :=
+fun {G} [Group G] {f} a => { key := a.key, dart := IU1077.Cap.Development.Incidence.flip f a.dart }
+inductive IU1077.Cap.Development.Incidence.Sewing.Stitched : {G : Type} →
+  [inst : Group G] → (f : IU1077.Cap.E →* G) → List (Port f) → Prop
+number of parameters: 3
+constructors:
+IU1077.Cap.Development.Incidence.Sewing.Stitched.empty : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G},
+  Stitched f []
+IU1077.Cap.Development.Incidence.Sewing.Stitched.stitch : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (Port f)) (a : Port f),
+  Stitched f (p ++ q) → (∀ b ∈ p ++ q, b.key < a.key) → Stitched f (p ++ a :: mate a :: q)
+@Stitched.distinct : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {L : List (Port f)}, Stitched f L → L.Nodup
+@Stitched.by_key : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {L : List (Port f)},
+  Stitched f L → ∀ a ∈ L, ∀ b ∈ L, a.key = b.key → b = a ∨ b = mate a
+@Stitched.closed : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {L : List (Port f)},
+  Stitched f L → ∀ a ∈ L, mate a ∈ L
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.ports : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} → {x : Node f} → {r : List (Dart f)} → {P : PreDiagram f x r} → Pattern P → List (Port f) :=
+fun {G} [Group G] {f} {x} {r} {P} D => List.flatMap MarkedFace.contour D.faces ++ turn D.boundary
+@Pattern.sewn : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P), Stitched f D.ports
+@upstairs_glued : ∀ {x : Node up} {r : List (Dart up)},
+  Travel up x x r →
+    ∃ t D,
+      Finite ↑D.vertices ∧
+        Finite ↑D.edges ∧
+          List.map MarkedFace.face D.faces = t.faces ∧
+            D.faces.length ≤ t.length ∧
+              Backtrack up x x r (bouquet t.faces) ∧
+                Function.Involutive D.pair ∧
+                  (∀ (i : D.Address), D.pair i ≠ i) ∧
+                    (∀ (i : D.Address), D.atSide (D.pair i) = D.reverseArrow (D.atSide i)) ∧
+                      D.Walk D.root D.root D.perimeter ∧
+                        List.map D.readArrow D.perimeter = r ∧ D.LocalMove D.root D.root D.perimeter []
+List.getElem?_append_left.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : ℕ} (hn : i < l₁.length) : (l₁ ++ l₂)[i]? = l₁[i]?
+List.getElem?_append_right.{u_1} {α : Type u_1} {l₁ l₂ : List α} {i : ℕ} :
+  l₁.length ≤ i → (l₁ ++ l₂)[i]? = l₂[i - l₁.length]?
+List.getElem?_eq_some_iff.{u_1} {α : Type u_1} {i : ℕ} {a : α} {l : List α} :
+  l[i]? = some a ↔ ∃ (h : i < l.length), l[i] = a
+List.getElem?_eq_getElem.{u_1} {α : Type u_1} {l : List α} {i : ℕ} (h : i < l.length) : l[i]? = some l[i]
+List.getElem?_cons_succ.{u_1} {α : Type u_1} {a : α} {i : ℕ} {l : List α} : (a :: l)[i + 1]? = l[i]?
+List.getElem?_cons_zero.{u_1} {α : Type u_1} {a : α} {l : List α} : (a :: l)[0]? = some a
+List.Nodup.getElem_inj_iff.{u} {α : Type u} {l : List α} (h : l.Nodup) {i : ℕ} {hi : i < l.length} {j : ℕ}
+  {hj : j < l.length} : l[i] = l[j] ↔ i = j
+List.mem_iff_getElem.{u_1} {α : Type u_1} {a : α} {l : List α} : a ∈ l ↔ ∃ i, ∃ (h : i < l.length), l[i] = a
+Quot.lift.{u, v} {α : Sort u} {r : α → α → Prop} {β : Sort v} (f : α → β) (a : ∀ (a b : α), r a b → f a = f b) :
+  Quot r → β
+Finite.of_surjective.{u_3, u_4} {α : Sort u_3} {β : Sort u_4} [Finite α] (f : α → β) (H : Function.Surjective f) :
+  Finite β
++ sha256sum RawHeads.lean
+fb21f93b713b37931c73f50cc0aa523f215c078e88ac14db15df31987a8ddda4  RawHeads.lean
++ echo 'lean exit=0'
+lean exit=0

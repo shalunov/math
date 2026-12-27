@@ -1,0 +1,1 @@
+Cross-source third-cut lookup: actual shape, retained keys in order, stamped semantic rank-two word reads, and new edge addresses invariant under equality of semantic endpoint values. No assumption on raw occurrence indices. Does not assert equality of complete newly rendered rank-two mask families or RangeInto.

@@ -1,0 +1,9 @@
+import IU4101ThreeSortRoster
+#check IU4101ThreeSortRoster.final_lower_complete
+#print axioms IU4101ThreeSortRoster.final_lower_complete
+#check IU4101ThreeSortRoster.final_middle_complete
+#print axioms IU4101ThreeSortRoster.final_middle_complete
+#check IU4101ThreeSortRoster.final_top_complete
+#print axioms IU4101ThreeSortRoster.final_top_complete
+#check IU4101ThreeSortRoster.final_distinct
+#print axioms IU4101ThreeSortRoster.final_distinct

@@ -1,0 +1,671 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o original-workspace/seeddev/raw/verified.Sss0oULy/Audit1077Raw.olean Audit1077Raw.lean
+def IU1077.Cap.Development.Incidence.Sewing.Raw.At : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      List (IU1077.Cap.Development.Incidence.Sewing.Port f) →
+        ℕ → IU1077.Cap.Development.Incidence.Sewing.Port f → Prop :=
+fun {G} [Group G] {f} L i a => L[i]? = some a
+def IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      List (IU1077.Cap.Development.Incidence.Sewing.Port f) →
+        List (IU1077.Cap.Development.Incidence.Sewing.Port f) → IU1077.Cap.Development.Incidence.Sewing.Port f → Prop :=
+fun {G} [Group G] {f} p q a => ∀ b ∈ p ++ q, b.key < a.key
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Raw.Position : {G : Type} →
+  [inst : Group G] → {f : IU1077.Cap.E →* G} → List (IU1077.Cap.Development.Incidence.Sewing.Port f) → Type :=
+fun {G} [Group G] {f} L => Fin (max 1 L.length)
+def IU1077.Cap.Development.Incidence.Sewing.Raw.pos : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) →
+        ℕ → IU1077.Cap.Development.Incidence.Sewing.Raw.Position L :=
+fun {G} [Group G] {f} L i => ⟨if i < L.length then i else 0, ⋯⟩
+inductive IU1077.Cap.Development.Incidence.Sewing.Raw.Join : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) →
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Position L →
+          IU1077.Cap.Development.Incidence.Sewing.Raw.Position L → Prop
+number of parameters: 4
+constructors:
+IU1077.Cap.Development.Incidence.Sewing.Raw.Join.seam : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {i j : ℕ}
+  {a : IU1077.Cap.Development.Incidence.Sewing.Port f},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.At L j (IU1077.Cap.Development.Incidence.Sewing.mate a) →
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Join L (IU1077.Cap.Development.Incidence.Sewing.Raw.pos L i)
+        (IU1077.Cap.Development.Incidence.Sewing.Raw.pos L (j + 1))
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex : {G : Type} →
+  [inst : Group G] → {f : IU1077.Cap.E →* G} → List (IU1077.Cap.Development.Incidence.Sewing.Port f) → Type :=
+fun {G} [Group G] {f} L => Quot (IU1077.Cap.Development.Incidence.Sewing.Raw.Join L)
+def IU1077.Cap.Development.Incidence.Sewing.Raw.corner : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) →
+        ℕ → IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L :=
+fun {G} [Group G] {f} L i =>
+  Quot.mk (IU1077.Cap.Development.Incidence.Sewing.Raw.Join L) (IU1077.Cap.Development.Incidence.Sewing.Raw.pos L i)
+def IU1077.Cap.Development.Incidence.Sewing.Raw.Edge : {G : Type} →
+  [inst : Group G] → {f : IU1077.Cap.E →* G} → List (IU1077.Cap.Development.Incidence.Sewing.Port f) → Type :=
+fun {G} [Group G] {f} L => { k // ∃ i a, IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a ∧ k = a.key }
+def IU1077.Cap.Development.Incidence.Sewing.Raw.seam : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) →
+        Fin L.length → IU1077.Cap.Development.Incidence.Sewing.Raw.Edge L :=
+fun {G} [Group G] {f} L i => ⟨L[i].key, ⋯⟩
+def IU1077.Cap.Development.Incidence.Sewing.Raw.Link : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) →
+        ℕ →
+          IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L →
+            IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L → Prop :=
+fun {G} [Group G] {f} L k x y =>
+  ∃ i a,
+    IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a ∧
+      k = a.key ∧
+        x = IU1077.Cap.Development.Incidence.Sewing.Raw.corner L i ∧
+          y = IU1077.Cap.Development.Incidence.Sewing.Raw.corner L (i + 1)
+def IU1077.Cap.Development.Incidence.Sewing.Raw.pop : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) →
+        ℕ → Option (IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex (p ++ q)) :=
+fun {G} [Group G] {f} p q i =>
+  if i = p.length + 1 then none
+  else
+    some
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ q)
+        (IU1077.Cap.Development.Incidence.Sewing.Raw.eraseTwo p.length i))
+def IU1077.Cap.Development.Incidence.Sewing.Raw.push : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) →
+        (a : IU1077.Cap.Development.Incidence.Sewing.Port f) →
+          ℕ →
+            IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex
+              (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) :=
+fun {G} [Group G] {f} p q a i =>
+  IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+    (IU1077.Cap.Development.Incidence.Sewing.Raw.widen p.length i)
+def IU1077.Cap.Development.Incidence.Sewing.Raw.prune : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} →
+        {a : IU1077.Cap.Development.Incidence.Sewing.Port f} →
+          IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+            IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+              IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex
+                  (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) ≃
+                Option (IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex (p ++ q)) :=
+fun {G} [Group G] {f} {p q} {a} h hf =>
+  { toFun := IU1077.Cap.Development.Incidence.Sewing.Raw.remove h hf,
+    invFun := IU1077.Cap.Development.Incidence.Sewing.Raw.rebuild p q a, left_inv := ⋯, right_inv := ⋯ }
+def IU1077.Cap.Development.Incidence.Sewing.Raw.graftEquiv : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} →
+        {a : IU1077.Cap.Development.Incidence.Sewing.Port f} →
+          IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+            Option (IU1077.Cap.Development.Incidence.Sewing.Raw.Edge (p ++ q)) ≃
+              IU1077.Cap.Development.Incidence.Sewing.Raw.Edge
+                (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) :=
+fun {G} [Group G] {f} {p q} {a} hf => Equiv.ofBijective (IU1077.Cap.Development.Incidence.Sewing.Raw.graft p q a) ⋯
+inductive IU1077.Cap.Development.Incidence.Sewing.Raw.Route : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) →
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L →
+          List ℕ → IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L → Prop
+number of parameters: 4
+constructors:
+IU1077.Cap.Development.Incidence.Sewing.Raw.Route.nil : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)}
+  (x : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L), IU1077.Cap.Development.Incidence.Sewing.Raw.Route L x [] x
+IU1077.Cap.Development.Incidence.Sewing.Raw.Route.step : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)}
+  {x y z : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L} {e : ℕ} {es : List ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Link L e x y →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Route L y es z →
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Route L x (e :: es) z
+def IU1077.Cap.Development.Incidence.Sewing.Raw.Connected : {G : Type} →
+  [inst : Group G] → {f : IU1077.Cap.E →* G} → List (IU1077.Cap.Development.Incidence.Sewing.Port f) → Prop :=
+fun {G} [Group G] {f} L =>
+  ∀ (x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L),
+    ∃ es, IU1077.Cap.Development.Incidence.Sewing.Raw.Route L x es y
+def IU1077.Cap.Development.Incidence.Sewing.Raw.Acyclic : {G : Type} →
+  [inst : Group G] → {f : IU1077.Cap.E →* G} → List (IU1077.Cap.Development.Incidence.Sewing.Port f) → Prop :=
+fun {G} [Group G] {f} L =>
+  ∀ (x : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L) (es : List ℕ),
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Route L x es x → es.Nodup → es = []
+structure IU1077.Cap.Development.Incidence.Sewing.Raw.Tree {G : Type} [Group G] {f : IU1077.Cap.E →* G}
+  (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) : Prop
+number of parameters: 4
+fields:
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.rooted : Nonempty
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L)
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.finiteV : Finite
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L)
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.finiteE : Finite (IU1077.Cap.Development.Incidence.Sewing.Raw.Edge L)
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.paired : ∀ (e : IU1077.Cap.Development.Incidence.Sewing.Raw.Edge L),
+      ∃ u v,
+        u ≠ v ∧
+          L[v] = IU1077.Cap.Development.Incidence.Sewing.mate L[u] ∧
+            ∀ (w : Fin L.length), IU1077.Cap.Development.Incidence.Sewing.Raw.seam L w = e ↔ w = u ∨ w = v
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.symmetric : ∀ {k : ℕ}
+      {x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y →
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k y x
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.endpoints : ∀ {k : ℕ}
+      {x y z w : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y →
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k z w → x = z ∧ y = w ∨ x = w ∧ y = z
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.traversal : IU1077.Cap.Development.Incidence.Sewing.Raw.Route L
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.corner L 0)
+      (List.map IU1077.Cap.Development.Incidence.Sewing.Port.key L)
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.corner L 0)
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.connected : IU1077.Cap.Development.Incidence.Sewing.Raw.Connected L
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.acyclic : IU1077.Cap.Development.Incidence.Sewing.Raw.Acyclic L
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.loopless : ∀ {k : ℕ}
+      {x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y → x ≠ y
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.simple : ∀ {k l : ℕ}
+      {x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y →
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link L l x y → k = l
+constructor:
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Tree.mk {G : Type} [Group G] {f : IU1077.Cap.E →* G}
+    {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)}
+    (rooted : Nonempty (IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L))
+    (finiteV : Finite (IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L))
+    (finiteE : Finite (IU1077.Cap.Development.Incidence.Sewing.Raw.Edge L))
+    (paired :
+      ∀ (e : IU1077.Cap.Development.Incidence.Sewing.Raw.Edge L),
+        ∃ u v,
+          u ≠ v ∧
+            L[v] = IU1077.Cap.Development.Incidence.Sewing.mate L[u] ∧
+              ∀ (w : Fin L.length), IU1077.Cap.Development.Incidence.Sewing.Raw.seam L w = e ↔ w = u ∨ w = v)
+    (symmetric :
+      ∀ {k : ℕ} {x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y →
+          IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k y x)
+    (endpoints :
+      ∀ {k : ℕ} {x y z w : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y →
+          IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k z w → x = z ∧ y = w ∨ x = w ∧ y = z)
+    (traversal :
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Route L (IU1077.Cap.Development.Incidence.Sewing.Raw.corner L 0)
+        (List.map IU1077.Cap.Development.Incidence.Sewing.Port.key L)
+        (IU1077.Cap.Development.Incidence.Sewing.Raw.corner L 0))
+    (connected : IU1077.Cap.Development.Incidence.Sewing.Raw.Connected L)
+    (acyclic : IU1077.Cap.Development.Incidence.Sewing.Raw.Acyclic L)
+    (loopless :
+      ∀ {k : ℕ} {x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y → x ≠ y)
+    (simple :
+      ∀ {k l : ℕ} {x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y →
+          IU1077.Cap.Development.Incidence.Sewing.Raw.Link L l x y → k = l) :
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Tree L
+@IU1077.Cap.Development.Incidence.Sewing.Raw.At.lt : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i : ℕ}, IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a → i < L.length
+'IU1077.Cap.Development.Incidence.Sewing.Raw.At.lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.At.mem : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i : ℕ}, IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a → a ∈ L
+'IU1077.Cap.Development.Incidence.Sewing.Raw.At.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.At.unique : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i j : ℕ},
+  L.Nodup →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a → IU1077.Cap.Development.Incidence.Sewing.Raw.At L j a → i = j
+'IU1077.Cap.Development.Incidence.Sewing.Raw.At.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.split_at : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a b : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) i b ↔
+    i = p.length ∧ b = a ∨
+      i = p.length + 1 ∧ b = IU1077.Cap.Development.Incidence.Sewing.mate a ∨
+        IU1077.Cap.Development.Incidence.Sewing.Raw.outside p.length i ∧
+          IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ q)
+            (IU1077.Cap.Development.Incidence.Sewing.Raw.eraseTwo p.length i) b
+'IU1077.Cap.Development.Incidence.Sewing.Raw.split_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.first : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+    p.length a
+'IU1077.Cap.Development.Incidence.Sewing.Raw.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.second : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+    (p.length + 1) (IU1077.Cap.Development.Incidence.Sewing.mate a)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.retained : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {b : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ q) i b →
+    ∀ (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+      IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+        (IU1077.Cap.Development.Incidence.Sewing.Raw.skipTwo p.length i) b
+'IU1077.Cap.Development.Incidence.Sewing.Raw.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.far_pair : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a b c : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i k : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) i b →
+      IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) k
+          c →
+        b.key = c.key →
+          i + 1 < k →
+            (IU1077.Cap.Development.Incidence.Sewing.Raw.outside p.length i ∧
+                IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ q)
+                  (IU1077.Cap.Development.Incidence.Sewing.Raw.eraseTwo p.length i) b) ∧
+              IU1077.Cap.Development.Incidence.Sewing.Raw.outside p.length k ∧
+                IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ q)
+                  (IU1077.Cap.Development.Incidence.Sewing.Raw.eraseTwo p.length k) c
+'IU1077.Cap.Development.Incidence.Sewing.Raw.far_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.erase_lt : ∀ {i j t : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.outside t i →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.outside t j →
+      i < j →
+        IU1077.Cap.Development.Incidence.Sewing.Raw.eraseTwo t i <
+          IU1077.Cap.Development.Incidence.Sewing.Raw.eraseTwo t j
+'IU1077.Cap.Development.Incidence.Sewing.Raw.erase_lt' depends on axioms: [propext, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.no_alternation : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {b c : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i j k l : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f L →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.At L i b →
+      IU1077.Cap.Development.Incidence.Sewing.Raw.At L j c →
+        IU1077.Cap.Development.Incidence.Sewing.Raw.At L k (IU1077.Cap.Development.Incidence.Sewing.mate b) →
+          IU1077.Cap.Development.Incidence.Sewing.Raw.At L l (IU1077.Cap.Development.Incidence.Sewing.mate c) →
+            i < j → j < k → k < l → False
+'IU1077.Cap.Development.Incidence.Sewing.Raw.no_alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Stitched.noncrossing : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f L →
+    ∀ (i j k l : Fin L.length),
+      i < j →
+        j < k →
+          k < l →
+            ¬(L[k] = IU1077.Cap.Development.Incidence.Sewing.mate L[i] ∧
+                L[l] = IU1077.Cap.Development.Incidence.Sewing.mate L[j])
+'IU1077.Cap.Development.Incidence.Sewing.Stitched.noncrossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.ports_noncrossing : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (i j k l : Fin D.ports.length),
+  i < j →
+    j < k →
+      k < l →
+        ¬(D.ports[k] = IU1077.Cap.Development.Incidence.Sewing.mate D.ports[i] ∧
+            D.ports[l] = IU1077.Cap.Development.Incidence.Sewing.mate D.ports[j])
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.ports_noncrossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.pos_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)}
+  (u : IU1077.Cap.Development.Incidence.Sewing.Raw.Position L), IU1077.Cap.Development.Incidence.Sewing.Raw.pos L ↑u = u
+'IU1077.Cap.Development.Incidence.Sewing.Raw.pos_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.pos_zero : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)),
+  ↑(IU1077.Cap.Development.Incidence.Sewing.Raw.pos L 0) = 0
+'IU1077.Cap.Development.Incidence.Sewing.Raw.pos_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.pos_end : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.pos L L.length = IU1077.Cap.Development.Incidence.Sewing.Raw.pos L 0
+'IU1077.Cap.Development.Incidence.Sewing.Raw.pos_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.pos_le : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)}
+  (u : IU1077.Cap.Development.Incidence.Sewing.Raw.Position L), ↑u ≤ L.length
+'IU1077.Cap.Development.Incidence.Sewing.Raw.pos_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.cyclic_eval : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {i : ℕ} {X : Type} (g : ℕ → X),
+  g L.length = g 0 → i ≤ L.length → g ↑(IU1077.Cap.Development.Incidence.Sewing.Raw.pos L i) = g i
+'IU1077.Cap.Development.Incidence.Sewing.Raw.cyclic_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.wrap : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.corner L L.length = IU1077.Cap.Development.Incidence.Sewing.Raw.corner L 0
+'IU1077.Cap.Development.Incidence.Sewing.Raw.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.joined : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i j : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.At L j (IU1077.Cap.Development.Incidence.Sewing.mate a) →
+      IU1077.Cap.Development.Incidence.Sewing.Raw.corner L i =
+        IU1077.Cap.Development.Incidence.Sewing.Raw.corner L (j + 1)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.joined_rev : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i j : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.At L j (IU1077.Cap.Development.Incidence.Sewing.mate a) →
+      IU1077.Cap.Development.Incidence.Sewing.Raw.corner L (i + 1) =
+        IU1077.Cap.Development.Incidence.Sewing.Raw.corner L j
+'IU1077.Cap.Development.Incidence.Sewing.Raw.joined_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.represent : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)}
+  (x : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L),
+  ∃ i ≤ L.length, x = IU1077.Cap.Development.Incidence.Sewing.Raw.corner L i
+'IU1077.Cap.Development.Incidence.Sewing.Raw.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.finite_vertices : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)),
+  Finite (IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.finite_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.empty_root : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (x : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex []),
+  x = IU1077.Cap.Development.Incidence.Sewing.Raw.corner [] 0
+'IU1077.Cap.Development.Incidence.Sewing.Raw.empty_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.descend_corner : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {i : ℕ} {X : Type} {g : ℕ → X}
+  (hg : IU1077.Cap.Development.Incidence.Sewing.Raw.Compatible L g),
+  i ≤ L.length →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.descend hg (IU1077.Cap.Development.Incidence.Sewing.Raw.corner L i) =
+      g i
+'IU1077.Cap.Development.Incidence.Sewing.Raw.descend_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.supported : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} (k : ℕ),
+  (∃ x y, IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y) ↔
+    ∃ i a, IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a ∧ k = a.key
+'IU1077.Cap.Development.Incidence.Sewing.Raw.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.seam_surjective : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)),
+  Function.Surjective (IU1077.Cap.Development.Incidence.Sewing.Raw.seam L)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.seam_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.finite_edges : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)),
+  Finite (IU1077.Cap.Development.Incidence.Sewing.Raw.Edge L)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.finite_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.seam_eq : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f L →
+    ∀ (u v : Fin L.length),
+      IU1077.Cap.Development.Incidence.Sewing.Raw.seam L u = IU1077.Cap.Development.Incidence.Sewing.Raw.seam L v ↔
+        u = v ∨ L[v] = IU1077.Cap.Development.Incidence.Sewing.mate L[u]
+'IU1077.Cap.Development.Incidence.Sewing.Raw.seam_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.opposite_exists : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f L →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.At L i a →
+      ∃! j, IU1077.Cap.Development.Incidence.Sewing.Raw.At L j (IU1077.Cap.Development.Incidence.Sewing.mate a)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.opposite_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.reverse_link : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {k : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f L →
+    ∀ {x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y →
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k y x
+'IU1077.Cap.Development.Incidence.Sewing.Raw.reverse_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.same_seam : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {L : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {k : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f L →
+    ∀ {x y z w : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex L},
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k x y →
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link L k z w → x = z ∧ y = w ∨ x = w ∧ y = z
+'IU1077.Cap.Development.Incidence.Sewing.Raw.same_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.split_corner : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+      p.length =
+    IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+      (p.length + 2)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.split_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.push_start : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f)
+  (i : ℕ),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.push p q a i =
+    IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.skipTwo p.length i)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.push_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.push_end : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f)
+  (i : ℕ),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.push p q a (i + 1) =
+    IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.skipTwo p.length i + 1)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.push_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.push_ok : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Compatible (p ++ q)
+    (IU1077.Cap.Development.Incidence.Sewing.Raw.push p q a)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.push_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.pop_start : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (i : ℕ),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.pop p q (IU1077.Cap.Development.Incidence.Sewing.Raw.skipTwo p.length i) =
+    some (IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ q) i)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.pop_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.pop_end : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (i : ℕ),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.pop p q
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.skipTwo p.length i + 1) =
+    some (IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ q) (i + 1))
+'IU1077.Cap.Development.Incidence.Sewing.Raw.pop_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.pop_ok : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+      IU1077.Cap.Development.Incidence.Sewing.Raw.Compatible
+        (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+        (IU1077.Cap.Development.Incidence.Sewing.Raw.pop p q)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.pop_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.insert_corner : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {i : ℕ}
+  (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  i ≤ (p ++ q).length →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a
+        (IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ q) i) =
+      IU1077.Cap.Development.Incidence.Sewing.Raw.push p q a i
+'IU1077.Cap.Development.Incidence.Sewing.Raw.insert_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.remove_corner : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i : ℕ} (h : IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q))
+  (hf : IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a),
+  i ≤ (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q).length →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.remove h hf
+        (IU1077.Cap.Development.Incidence.Sewing.Raw.corner
+          (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) i) =
+      IU1077.Cap.Development.Incidence.Sewing.Raw.pop p q i
+'IU1077.Cap.Development.Incidence.Sewing.Raw.remove_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.insert_split : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ q) p.length) =
+    IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+      p.length
+'IU1077.Cap.Development.Incidence.Sewing.Raw.insert_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.remove_leaf : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  (h : IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q))
+  (hf : IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.remove h hf (IU1077.Cap.Development.Incidence.Sewing.Raw.leaf p q a) =
+    none
+'IU1077.Cap.Development.Incidence.Sewing.Raw.remove_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.remove_insert : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  (h : IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q))
+  (hf : IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a)
+  (x : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex (p ++ q)),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.remove h hf (IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a x) =
+    some x
+'IU1077.Cap.Development.Incidence.Sewing.Raw.remove_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.rebuild_remove : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  (h : IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q))
+  (hf : IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a)
+  (x :
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.rebuild p q a
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.remove h hf x) =
+    x
+'IU1077.Cap.Development.Incidence.Sewing.Raw.rebuild_remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.insert_injective : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+      Function.Injective (IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.insert_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.leaf_new : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+      ∀ (x : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex (p ++ q)),
+        IU1077.Cap.Development.Incidence.Sewing.Raw.leaf p q a ≠
+          IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a x
+'IU1077.Cap.Development.Incidence.Sewing.Raw.leaf_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.leaf_or_old : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+      ∀
+        (x :
+          IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex
+            (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)),
+        x = IU1077.Cap.Development.Incidence.Sewing.Raw.leaf p q a ∨
+          ∃ y, x = IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a y
+'IU1077.Cap.Development.Incidence.Sewing.Raw.leaf_or_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.corner_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i j : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+      i ≤ (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q).length →
+        j ≤ (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q).length →
+          (IU1077.Cap.Development.Incidence.Sewing.Raw.corner
+                (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) i =
+              IU1077.Cap.Development.Incidence.Sewing.Raw.corner
+                (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) j ↔
+            IU1077.Cap.Development.Incidence.Sewing.Raw.pop p q i =
+              IU1077.Cap.Development.Incidence.Sewing.Raw.pop p q j)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.corner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.middle_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+      i ≤ (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q).length →
+        (IU1077.Cap.Development.Incidence.Sewing.Raw.corner
+              (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) i =
+            IU1077.Cap.Development.Incidence.Sewing.Raw.leaf p q a ↔
+          i = p.length + 1)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.middle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.remaining_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i j : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+      i ≤ (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q).length →
+        j ≤ (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q).length →
+          i ≠ p.length + 1 →
+            j ≠ p.length + 1 →
+              (IU1077.Cap.Development.Incidence.Sewing.Raw.corner
+                    (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) i =
+                  IU1077.Cap.Development.Incidence.Sewing.Raw.corner
+                    (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) j ↔
+                IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ q)
+                    (IU1077.Cap.Development.Incidence.Sewing.Raw.eraseTwo p.length i) =
+                  IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ q)
+                    (IU1077.Cap.Development.Incidence.Sewing.Raw.eraseTwo p.length j))
+'IU1077.Cap.Development.Incidence.Sewing.Raw.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.append_split : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ [a, IU1077.Cap.Development.Incidence.Sewing.mate a])
+      p.length =
+    IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ [a, IU1077.Cap.Development.Incidence.Sewing.mate a]) 0
+'IU1077.Cap.Development.Incidence.Sewing.Raw.append_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.retained_ends : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {b : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {i : ℕ} (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.At (p ++ q) i b →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a
+          (IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ q) i) =
+        IU1077.Cap.Development.Incidence.Sewing.Raw.corner
+          (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+          (IU1077.Cap.Development.Incidence.Sewing.Raw.skipTwo p.length i) ∧
+      IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a
+          (IU1077.Cap.Development.Incidence.Sewing.Raw.corner (p ++ q) (i + 1)) =
+        IU1077.Cap.Development.Incidence.Sewing.Raw.corner
+          (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+          (IU1077.Cap.Development.Incidence.Sewing.Raw.skipTwo p.length i + 1)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.retained_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.link_insert : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {k : ℕ}
+  (a : IU1077.Cap.Development.Incidence.Sewing.Port f)
+  {x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex (p ++ q)},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ q) k x y →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) k
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a x)
+      (IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a y)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.link_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.fresh_absent : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f},
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+    ∀ (x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex (p ++ q)),
+      ¬IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ q) a.key x y
+'IU1077.Cap.Development.Incidence.Sewing.Raw.fresh_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.outward : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) a.key
+    (IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a (IU1077.Cap.Development.Incidence.Sewing.Raw.base p q))
+    (IU1077.Cap.Development.Incidence.Sewing.Raw.leaf p q a)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.inward : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)) (a : IU1077.Cap.Development.Incidence.Sewing.Port f),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) a.key
+    (IU1077.Cap.Development.Incidence.Sewing.Raw.leaf p q a)
+    (IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a (IU1077.Cap.Development.Incidence.Sewing.Raw.base p q))
+'IU1077.Cap.Development.Incidence.Sewing.Raw.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.links : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {k : ℕ}
+  (x y :
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)),
+  IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q) k x
+      y ↔
+    (∃ u v,
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ q) k u v ∧
+          x = IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a u ∧
+            y = IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a v) ∨
+      k = a.key ∧
+        (x =
+              IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a
+                (IU1077.Cap.Development.Incidence.Sewing.Raw.base p q) ∧
+            y = IU1077.Cap.Development.Incidence.Sewing.Raw.leaf p q a ∨
+          x = IU1077.Cap.Development.Incidence.Sewing.Raw.leaf p q a ∧
+            y =
+              IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a
+                (IU1077.Cap.Development.Incidence.Sewing.Raw.base p q))
+'IU1077.Cap.Development.Incidence.Sewing.Raw.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.old_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {k : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+      ∀ (x y : IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex (p ++ q)),
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+            k (IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a x)
+            (IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a y) ↔
+          IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ q) k x y
+'IU1077.Cap.Development.Incidence.Sewing.Raw.old_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Raw.leaf_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {p q : List (IU1077.Cap.Development.Incidence.Sewing.Port f)} {a : IU1077.Cap.Development.Incidence.Sewing.Port f}
+  {k : ℕ},
+  IU1077.Cap.Development.Incidence.Sewing.Stitched f (p ++ q) →
+    IU1077.Cap.Development.Incidence.Sewing.Raw.Fresh p q a →
+      ∀
+        (y :
+          IU1077.Cap.Development.Incidence.Sewing.Raw.Vertex
+            (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)),
+        IU1077.Cap.Development.Incidence.Sewing.Raw.Link (p ++ a :: IU1077.Cap.Development.Incidence.Sewing.mate a :: q)
+            k (IU1077.Cap.Development.Incidence.Sewing.Raw.leaf p q a) y ↔
+          k = a.key ∧
+            y =
+              IU1077.Cap.Development.Incidence.Sewing.Raw.insert p q a
+                (IU1077.Cap.Development.Incidence.Sewing.Raw.base p q)
+'IU1077.Cap.Development.Incidence.Sewing.Raw.leaf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

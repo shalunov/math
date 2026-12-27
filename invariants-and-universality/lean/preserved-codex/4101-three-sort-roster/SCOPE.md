@@ -1,0 +1,1 @@
+Third-cut scoped actual internal diagonal record rosters at all three real ranks; each exactly exhausts its semantic bank and has no duplicate semantic values, and every assigned prefix position remains fixed. No cross-source kernel or Borel map.

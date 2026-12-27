@@ -1,0 +1,1 @@
+The physically rendered complete three-sort word/table output satisfies all original forcing rows and the actual dense Core on the same original carrier. Both adjacent mask readings are actual and internal V output syntax is generated. No external source-varying Borel theorem or cross-source kernel yet.

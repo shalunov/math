@@ -625,6 +625,14 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual complete diagonal physical rosters](preserved-codex/4101-three-sort-roster/README.md) | Actual complete original rosters and prefix readback; not the range theorem. |
+| §4.10.1 | [Complete actual three-sort physical point with both masks](preserved-codex/4101-three-sort-point/README.md) | Complete individual physical point with both masks; not the global third-cut map. |
+| §4.10.1 | [Actual cross-source semantic middle agreement](preserved-codex/4101-middle-extensional/README.md) | Actual cross-source middle identity; no third-cut map. |
+| §4.10.1 | [Actual cross-source third lookup agrees on equal semantic records](preserved-codex/4101-top-extensional/README.md) | Exact cross-source top-edge address equality, not the third map. |
+| §16.4.10 | [Actual signed-word base-image criterion](preserved-codex/16410-doucha-base-image/README.md) | Same-word membership iff all graph values lie in base signed alphabet; no metric or whole. |
+| §16.4.10 | [Actual signed two-word exterior mark preservation](preserved-codex/16410-doucha-marked-product/README.md) | Original maximal trace preserves distinct exterior marks; no alternating amalgam or metric host. |
+| §16.3.6 | [Exponent-three binary tensor on the original successive product](preserved-codex/1636-bounded-ternary-tensor/README.md) | Actual named T₂[3] host, minimum one and F₂ separation; no mixed/unrestricted tensors or whole. |
+| §10.7.7 | [Actual raw seam tree and upstairs contour](preserved-codex/1077-caprace-raw-seam-tree/README.md) | Original ordered mates and raw cyclic corner structure; no welding, hyperbolicity or whole. |
 | §4.10.1 | [Actual numbered three-frontier transition predicate](preserved-codex/4101-three-sort-stage/README.md) | Actual numbered internal states and transition code; not a Borel range. |
 | §4.10.1 | [Actual internal least three-sort run](preserved-codex/4101-three-sort-run/README.md) | Genuine internally chosen all-stage least run; no fused range. |
 | §4.10.1 | [Actual original physical three-sort diagonal limit](preserved-codex/4101-three-sort-limit/README.md) | Actual signed diagonal limit in the original Core; no third-cut range map. |

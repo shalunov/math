@@ -1,0 +1,1 @@
+Actual third-prefix comparison scope. Equal genuine middle records from differently enumerated sources determine the same full numerical shape and the same ordered semantic flattened word, including true key marker/stamp/payload data and nonstandard finite lengths. No upper record restriction/extensionality yet, and no RangeInto.

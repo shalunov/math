@@ -1,0 +1,7 @@
+import IU4101TopExtensional
+#check IU4101TopExtensional.trace2_cross
+#print axioms IU4101TopExtensional.trace2_cross
+#check IU4101TopExtensional.restrict_record2_cross
+#print axioms IU4101TopExtensional.restrict_record2_cross
+#check IU4101TopExtensional.edge_index2_extensional
+#print axioms IU4101TopExtensional.edge_index2_extensional
