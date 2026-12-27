@@ -1,0 +1,1002 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+LEAN_PATH=@ORIGINAL_WORKSPACE_ROOT@/IU222-Grid/strict:@ORIGINAL_WORKSPACE_ROOT@/IU222-Change/strict:@ORIGINAL_WORKSPACE_ROOT@/IU222-Carry/strict:@ORIGINAL_WORKSPACE_ROOT@/IU222-Decode/strict:@ORIGINAL_WORKSPACE_ROOT@/IU222-Decode/providers:@ORIGINAL_WORKSPACE_ROOT@/IU222-ZeroOne/strict:@ORIGINAL_WORKSPACE_ROOT@/IU222-Sections/strict:@ORIGINAL_WORKSPACE_ROOT@/IU222-Sections/providers:@ORIGINAL_WORKSPACE_ROOT@/IU222-AD/strict:@ORIGINAL_WORKSPACE_ROOT@/IU222-Internal/final:@ORIGINAL_WORKSPACE_ROOT@/IU222-Internal/public
+30c59969ff31fb3e87e20f6b9d878d94453f97d007903be5a1442b5324fb68a6  IU222GridClient.lean
+6c42d8f4117c7e5b0e896cb60a347aaf0c38c6e2207a34b5acb9ae7bb846430a  IU222Printed.lean
+9de194607cfdeb341da09b6a0408ebadd7e957f6e80ee26057f290282efdc199  strict/IU222Printed.olean
+lean -t0 -DautoImplicit=false -DwarningAsError=true IU222GridClient.lean
+@Switch.no_separation : ∀ {M : Model} {T L : N M → Real M → N M} {f g : Fn M} {k n b d : N M} {G : M.obj}
+  {x C E : Real M},
+  AD M →
+    Obstruction x n G C E → Chart k f → n ≤ pow k → Indices M T → Chart d g → 0 < d → ¬Separated k f G E n T b d L g
+support_or_penalty : ∀ (M : Model),
+  AD M →
+    FiniteSlices M ∧ Unordered M ∧ IU222FO.Singleton M ∨
+      ∃ x n G C E k f,
+        Remaining x n G C E k f ∧
+          ∀ (d : N M),
+            0 < d →
+              pow (S n) < pow d →
+                eight M < pow d → ∃ g p T U V, Chart d g ∧ Chart (Decode.twice d) p ∧ Obstacle k f G E n d T U V g p
+IU222FO.FiniteSlices.{u} (M : Model) : Prop
+IU222FO.Unordered.{u} (M : Model) : Prop
+IU222FO.Singleton.{u} (M : Model) : Prop
+IU222FO.Decode.Stopping.Full.{u} {M : Model} (k : N M) (f : Fn M) (G : M.obj) (E : Real M) (n d : N M)
+  (T U V : N M → Real M → N M) (g p : Fn M) (s r : Real M) : Prop
+IU222FO.Decode.Stopping.Obstacle.{u} {M : Model} (k : N M) (f : Fn M) (G : M.obj) (E : Real M) (n d : N M)
+  (T U V : N M → Real M → N M) (g p : Fn M) : Prop
+support_of_ad : ∀ (M : Model), AD M → FiniteSlices M ∧ Unordered M ∧ IU222FO.Singleton M
+printed_unordered_support_2_2_2 : ∀ (M : Model), AD M → Unordered M ∧ IU222FO.Singleton M
+finite_slices_of_ad : ∀ (M : Model), AD M → FiniteSlices M
+printed_unordered_support_decomposition : ∀ (M : Model), AD M → Unordered M
+printed_singleton_essential : ∀ (M : Model), AD M → IU222FO.Singleton M
+def IU823FO.AD.{u} : Model → Prop :=
+fun M =>
+  ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → IU823FO.Wins M W True ∨ IU823FO.Wins M W False
+def IU222FO.FiniteSlices.{u} : Model → Prop :=
+fun M =>
+  ∀ (H : M.obj),
+    unary M H →
+      ∀ (a : Real M) (i : M.obj),
+        ∃ K,
+          FiniteIn M K ∧
+            DegreeSet M K ∧
+              Typical M (single M i) fun t =>
+                have x := join a (IU222FO.row M t i);
+                have B := IU823FO.read M H (degree x);
+                M.sub K B ∧ ∀ (d : M.obj), M.mem d B → ¬M.mem d K → Cone M x d
+def IU222FO.Unordered.{u} : Model → Prop :=
+fun M =>
+  ∀ (I K a H : M.obj),
+    CountableIn M I → CountableIn M K → IU222FO.Rows M I a → FamilyInput M I K H → Decomposition M I K a H
+def IU222FO.FamilyInput.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M I K H => ∀ (k : M.obj), M.mem k K → FiniteOutput M I (IU823FO.read M H k)
+def IU222FO.Decomposition.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I K a H =>
+  ∃ L B Z,
+    (∀ (k : M.obj), M.mem k K → IU222FO.Fixed M I (IU823FO.read M L k) (IU823FO.read M B k) (IU823FO.read M Z k)) ∧
+      Typical M I fun r =>
+        ∀ (k : M.obj),
+          M.mem k K →
+            IU222FO.Partition M I a (IU823FO.read M H k) (IU823FO.read M L k) (IU823FO.read M B k) (IU823FO.read M Z k)
+              r
+def IU222FO.Fixed.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I L B Z =>
+  FiniteIn M L ∧
+    ∀ (F : M.obj),
+      M.mem F L →
+        Head M I F ∧
+          FiniteOutput M F (IU823FO.read M B F) ∧ M.mem (IU823FO.read M Z F) M.omega ∧ 0 < asN M (IU823FO.read M Z F)
+def IU222FO.Piece.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → M.obj :=
+fun M a B r F => Output M F a (IU823FO.read M B F) r
+def IU222FO.Partition.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a H L B Z r =>
+  (∀ (d : M.obj), M.mem d (Output M I a H r) ↔ ∃ F, M.mem F L ∧ M.mem d (IU222FO.Piece M a B r F)) ∧
+    (∀ (F G : M.obj),
+        M.mem F L →
+          M.mem G L → F ≠ G → ∀ (d : M.obj), M.mem d (IU222FO.Piece M a B r F) → ¬M.mem d (IU222FO.Piece M a B r G)) ∧
+      ∀ (F : M.obj),
+        M.mem F L →
+          Size M (IU222FO.Piece M a B r F) (asN M (IU823FO.read M Z F)) ∧
+            ∀ (d : M.obj), M.mem d (IU222FO.Piece M a B r F) ↔ M.mem d (Output M I a H r) ∧ Exact M I F a r d
+def IU222FO.Exact.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I F a r d => ∀ (i : M.obj), M.mem i F ↔ M.mem i I ∧ Cone M (X M a r i) d
+def IU222FO.Cone.{u} : (M : Model) → Real M → M.obj → Prop :=
+fun M x d => ∃ y, degree y = d ∧ TLe x y
+def IU222FO.Singleton.{u} : Model → Prop :=
+fun M => ∀ (I a Y : M.obj), CountableIn M I → IU222FO.Rows M I a → OneOutput M I Y → Essential M I a Y
+def IU222FO.Essential.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M I a Y =>
+  ∃ F,
+    Head M I F ∧
+      (Typical M I fun r => Exact M I F a r (Output M I a Y r)) ∧
+        ∀ (i : M.obj), M.mem i I → (M.mem i F ↔ Positive M (extended M I) (changed M I a Y i))
+def IU222FO.changed.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a Y i r => Output M I a Y (restrict M I r) ≠ Output M I a Y (replaceRow M I i r)
+def IU222FO.Typical.{u} : (M : Model) → M.obj → (M.obj → Prop) → Prop :=
+fun M I E => Null M I fun r => ¬E r
+IU222FO.Decode.Switch.Symmetry.safe.{u} {M : Model} {n : N M} {G : M.obj} {x C E : Real M} {F : Real M → Real M}
+  (y : Switch.Symmetry x F) (ad : AD M) (o : Obstruction x n G C E) : AE M fun r => Decode.Safe E (F r)
+IU222FO.Decode.Switch.Symmetry.edge.{u} {M : Model} {x E r : Real M} {F : Real M → Real M} (y : Switch.Symmetry x F)
+  (h : Decode.Safe E r) (l : Decode.Safe E (F r)) : Edge x E r (F r)
+IU222FO.Decode.Switch.nextObsD.{u} {M : Model} {T : N M → Real M → N M} {F : Real M → Real M} (G : M.obj) (n : N M)
+  (E : Real M) (t : Indices M T) (z : SignalD M F) : Signals M (Switch.nextObs G n E T F)
+IU222FO.Decode.Switch.observation_change.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n : N M} {G : M.obj}
+  {x C E : Real M} {F : Real M → Real M} (y : Switch.Symmetry x F) (o : Obstruction x n G C E) (h : Chart k f)
+  (t : Indices M T) :
+  ChangeData (Domain k f n E) (residual k) (observe k f (received G T)) (observe k f (Switch.nextObs G n E T F))
+IU222FO.Decode.Switch.activeD.{u} {M : Model} {f : Fn M} {k : N M} {F : Real M → Real M} (h : Chart k f) (n : N M)
+  (E : Real M) (y : SignalD M F) : Region M (Switch.active k f n E F)
+IU222FO.Decode.Switch.turnD.{u} {M : Model} {f : Fn M} {k : N M} {F : Real M → Real M} (h : Chart k f) (G : M.obj)
+  (n : N M) (y : SignalD M F) : SignalD M (Switch.turn k f G n F)
+IU222FO.Decode.Switch.turn_info.{u} {M : Model} {f : Fn M} {k n : N M} {G : M.obj} {x C E r : Real M}
+  {F : Real M → Real M} (y : Switch.Symmetry x F) (o : Obstruction x n G C E) (h : Chart k f) (l : n ≤ pow k)
+  (z : Switch.active k f n E F r) :
+  have s := Switch.turn k f G n F r;
+  Switch.active k f n E F s ∧
+    residual k s = F (residual k r) ∧
+      label k f s = mate G n (residual k r) (F (residual k r)) (label k f r) ∧ Switch.turn k f G n F s = r
+IU222FO.Decode.Switch.turn_obs.{u} {M : Model} {f : Fn M} {k n : N M} {G : M.obj} {x C E r : Real M}
+  {F : Real M → Real M} (y : Switch.Symmetry x F) (o : Obstruction x n G C E) (h : Chart k f) (l : n ≤ pow k)
+  (z : Switch.active k f n E F r) (T : N M → Real M → N M) :
+  observe k f (Switch.nextObs G n E T F) r = observe k f (received G T) (Switch.turn k f G n F r)
+IU222FO.Decode.Switch.cost_turn.{u} {M : Model} {f : Fn M} {k n : N M} {G : M.obj} {x C E : Real M}
+  {P Q : Real M → Prop} {F : Real M → Real M} (ad : AD M) (y : Switch.Symmetry x F) (o : Obstruction x n G C E)
+  (h : Chart k f) (l : n ≤ pow k) (p : Region M P) (q : Region M Q) (sub : ∀ (r : Real M), P r → Domain k f n E r)
+  (maps : ∀ (r : Real M), P r → Switch.active k f n E F r → Q (Switch.turn k f G n F r)) :
+  Decode.Under (units P) (units Q)
+IU222FO.Decode.Switch.cell_turn.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n : N M} {G : M.obj}
+  {x C E : Real M} {F : Real M → Real M} (ad : AD M) (y : Switch.Symmetry x F) (o : Obstruction x n G C E)
+  (h : Chart k f) (l : n ≤ pow k) (t : Indices M T) (m : N M) (s : Real M) (j : N M) :
+  have P := Domain k f n E;
+  have X := residual k;
+  have Y := observe k f (received G T);
+  have Z := observe k f (Switch.nextObs G n E T F);
+  SameCost (units (Cell P X Z (Cyl s m) j)) (units (Cell P X Y (Cyl (F s) m) j))
+IU222FO.Decode.Switch.branch_turn.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n : N M} {G : M.obj}
+  {x C E r : Real M} {F : Real M → Real M} (ad : AD M) (y : Switch.Symmetry x F) (o : Obstruction x n G C E)
+  (h : Chart k f) (l : n ≤ pow k) (t : Indices M T) (b d j : N M) (z : Switch.active k f n E F r) (s : Real M) :
+  have P := Domain k f n E;
+  have X := residual k;
+  have Y := observe k f (received G T);
+  have Z := observe k f (Switch.nextObs G n E T F);
+  BranchCut P X Z b d j r s = BranchCut P X Y b d j (Switch.turn k f G n F r) (F s)
+IU222FO.Decode.Switch.carry_score.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d : N M} {G : M.obj}
+  {x C E r : Real M} {F : Real M → Real M} (ad : AD M) (y : Switch.Symmetry x F) (o : Obstruction x n G C E)
+  (h : Chart k f) (l : n ≤ pow k) (t : Indices M T) (m : Switch.Lag F b d) (z : Switch.active k f n E F r) (v : Real M)
+  (a j : N M) :
+  have P := Domain k f n E;
+  have X := residual k;
+  have Y := observe k f (received G T);
+  have Z := observe k f (Switch.nextObs G n E T F);
+  digitScore P X Z b d a j (displaced b d j (X r) v) r =
+    digitScore P X Y b d a j (displaced b d j (F (X r)) v) (Switch.turn k f G n F r)
+IU222FO.Decode.Switch.one_price.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d i : N M} {G : M.obj}
+  {x C E r : Real M} {F : Real M → Real M} (ad : AD M) (y : Switch.Symmetry x F) (o : Obstruction x n G C E)
+  (h : Chart k f) (l : n ≤ pow k) (t : Indices M T) (m : Switch.Lag F b d) (e : i < n) (u : Decode.Safe E r)
+  (z : Decode.Safe E (F r)) (v : Real M) (a j : N M) :
+  have P := Domain k f n E;
+  have X := residual k;
+  have Y := observe k f (received G T);
+  have Z := observe k f (Switch.nextObs G n E T F);
+  traceCost (traceAt k f G E n T b d r i v) (traceAt k f G E n T b d (F r) (mate G n r (F r) i) v) a j (tag 0) =
+    scoreGap P X Y Z b d a j (displaced b d j r v) (install (f i) r)
+IU222FO.Decode.Switch.dist_total.{u} {M : Model} {T : N M → Real M → N M} {f g : Fn M} {k n b d i : N M} {G : M.obj}
+  {x C E r : Real M} {F : Real M → Real M} (ad : AD M) (y : Switch.Symmetry x F) (o : Obstruction x n G C E)
+  (h : Chart k f) (l : n ≤ pow k) (t : Indices M T) (m : Switch.Lag F b d) (w : Chart d g) (e : i < n)
+  (u : Decode.Safe E r) (z : Decode.Safe E (F r)) (v : Real M) (a j : N M) :
+  have P := Domain k f n E;
+  have X := residual k;
+  have Y := observe k f (received G T);
+  have Z := observe k f (Switch.nextObs G n E T F);
+  Dist (traceAt k f G E n T b d r i v) (traceAt k f G E n T b d (F r) (mate G n r (F r) i) v) a j ≤
+    distanceSum P X Y Z b d a g j (install (f i) r)
+IU222FO.Decode.Switch.control.{u} {M : Model} {T : N M → Real M → N M} {f g : Fn M} {k n b d : N M} {G : M.obj}
+  {x C E : Real M} {F : Real M → Real M} (ad : AD M) (y : Switch.Symmetry x F) (o : Obstruction x n G C E)
+  (h : Chart k f) (l : n ≤ pow k) (t : Indices M T) (m : Switch.Lag F b d) (w : Chart d g) (q : 0 < d) :
+  AE M (Switch.Control k f G E n T b d F)
+IU222FO.Decode.Switch.tintD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i : Γ → N M} (h : Num A i) :
+  Num A fun z => Switch.tint (i z)
+IU222FO.Decode.Switch.delayD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i : Γ → N M} (h : Num A i) :
+  Num A fun z => Switch.delay (i z)
+IU222FO.Decode.Switch.tint_cases.{u} {M : Model} (i : N M) : Switch.tint i = 0 ∨ Switch.tint i = 1
+IU222FO.Decode.Switch.different.{u} {M : Model} (q i : N M) : Switch.tint (plus (Switch.delay q) i) ≠ Switch.tint i
+IU222FO.Decode.Switch.lagD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {q p i : Γ → N M} {r : Γ → Real M} (a : Num A q)
+  (b : Num A p) (v : RV A r) (l : Num A i) : Num A fun t => Switch.lagBit (q t) (p t) (r t) (i t)
+IU222FO.Decode.Switch.gateD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {q p : Γ → N M} {r : Γ → Real M} (a : Num A q)
+  (b : Num A p) (v : RV A r) : RV A fun t => Switch.gate (q t) (p t) (r t)
+IU222FO.Decode.Switch.gate_bit.{u} {M : Model} (q p : N M) (r : Real M) (i : N M) :
+  bit (Switch.gate q p r) i = Switch.lagBit q p r i
+IU222FO.Decode.Switch.gate_le.{u} {M : Model} (q p : N M) (r : Real M) : TLe (Switch.gate q p r) r
+IU222FO.Decode.Switch.tap_before.{u} {M : Model} {i p q : N M} (e : Switch.tap q p i) :
+  plus (Switch.delay q) (IU823FO.cut i (Switch.delay q)) = i ∧
+    IU823FO.cut i (Switch.delay q) < i ∧ Switch.tint (IU823FO.cut i (Switch.delay q)) ≠ p
+IU222FO.Decode.Switch.gate_invol.{u} {M : Model} (q p : N M) (r : Real M) : Switch.gate q p (Switch.gate q p r) = r
+IU222FO.Decode.Switch.gate_agree.{u} {M : Model} {i : N M} {r s : Real M} (q p : N M) (e : Agree r s i) :
+  Agree (Switch.gate q p r) (Switch.gate q p s) i
+IU222FO.Decode.Switch.gate_symmetry.{u} {M : Model} (x : Real M) (q p : N M) : Switch.Symmetry x (Switch.gate q p)
+IU222FO.Decode.Switch.gate_lag.{u} {M : Model} {d q : N M} (p b : N M) (e : d ≤ Switch.delay q) :
+  Switch.Lag (Switch.gate q p) b d
+IU222FO.Decode.Switch.gate_control.{u} {M : Model} {T : N M → Real M → N M} {f g : Fn M} {k n d q : N M} {G : M.obj}
+  {x C E : Real M} (ad : AD M) (o : Obstruction x n G C E) (h : Chart k f) (l : n ≤ pow k) (t : Indices M T) (b p : N M)
+  (w : Chart d g) (v : 0 < d) (e : d ≤ Switch.delay q) : AE M (Switch.Control k f G E n T b d (Switch.gate q p))
+IU222FO.Decode.Switch.dualBitD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {q p m i : Γ → N M} {s : Γ → Real M}
+  (u : Num A q) (v : Num A p) (w : Num A m) (t : RV A s) (l : Num A i) :
+  Num A fun z => Switch.dualBit (q z) (p z) (m z) (s z) (i z)
+IU222FO.Decode.Switch.dualD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {q p m : Γ → N M} {s : Γ → Real M} (u : Num A q)
+  (v : Num A p) (w : Num A m) (t : RV A s) : RV A fun z => Switch.dual (q z) (p z) (m z) (s z)
+IU222FO.Decode.Switch.dual_bit.{u} {M : Model} (q p m : N M) (s : Real M) (i : N M) :
+  bit (Switch.dual q p m s) i = Switch.dualBit q p m s i
+IU222FO.Decode.Switch.dual_keeps.{u} {M : Model} {i p : N M} (e : Switch.tint i = p) (q m : N M) (s : Real M) :
+  bit (Switch.dual q p m s) i = bit s i
+IU222FO.Decode.Switch.dual_invol.{u} {M : Model} (q p m : N M) (s : Real M) :
+  Switch.dual q p m (Switch.dual q p m s) = s
+IU222FO.Decode.Switch.dual_agree.{u} {M : Model} {r s : Real M} {m : N M} (q p : N M) (e : Agree r s m) :
+  Agree (Switch.dual q p m r) (Switch.dual q p m s) m
+IU222FO.Decode.Switch.dual_end.{u} {M : Model} (q p m : N M) (s : Real M) : bit (Switch.dual q p (S m) s) m = bit s m
+IU222FO.Decode.Switch.index_eq.{u} {M : Model} {i m : N M} (q : N M) (l : Switch.delay q ≤ m) :
+  plus (Switch.delay q) i = m ↔ i = IU823FO.cut m (Switch.delay q)
+IU222FO.Decode.Switch.dual_next.{u} {M : Model} (q p m : N M) (s : Real M) :
+  Switch.dual q p (S m) s =
+    if Switch.tap q p m ∧ bit s m = 1 then
+      IU863.Labels.Walsh.toggleBit (IU823FO.cut m (Switch.delay q)) (Switch.dual q p m s)
+    else Switch.dual q p m s
+IU222FO.Decode.Switch.toggle_sign.{u} {M : Model} {i m : N M} (u : i < m) (r s : Real M) :
+  IU863.Labels.Walsh.chi m r (IU863.Labels.Walsh.toggleBit i s) =
+    if bit r i = 1 then -IU863.Labels.Walsh.chi m r s else IU863.Labels.Walsh.chi m r s
+IU222FO.Decode.Switch.gate_chi.{u} {M : Model} (q p m : N M) (s r : Real M) :
+  IU863.Labels.Walsh.chi m s (Switch.gate q p r) = IU863.Labels.Walsh.chi m (Switch.dual q p m s) r
+IU222FO.Decode.Switch.gate_coeff.{u} {M : Model} {m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  (d : IU863.Labels.Walsh.ZR A₀) (a : IU863.Labels.Walsh.Flat m A₀) (q p : N M) (s : Real M) :
+  IU863.Labels.Walsh.coeff m (fun x => A₀ (Switch.gate q p x)) s = IU863.Labels.Walsh.coeff m A₀ (Switch.dual q p m s)
+IU222FO.Decode.Switch.leadD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {s : Γ → Real M} {i : Γ → N M} (u : RV A s)
+  (v : Num A i) : D A fun z => Switch.Lead (s z) (i z)
+IU222FO.Decode.Switch.leading.{u} {M : Model} {s : Real M} {m : N M} (e : ¬IU863.Labels.Walsh.Empty m s) :
+  ∃ i, i < m ∧ Switch.Lead s i
+IU222FO.Decode.Switch.Lead.le.{u} {M : Model} {i j : N M} {s : Real M} (e : Switch.Lead s i) (u : bit s j = 1) : i ≤ j
+IU222FO.Decode.Switch.Lead.unique.{u} {M : Model} {i j : N M} {s : Real M} (e : Switch.Lead s i) (u : Switch.Lead s j) :
+  i = j
+IU222FO.Decode.Switch.dark.{u} {M : Model} (q p m i : N M) (s : Real M) (a : bit s i = 0)
+  (b : bit s (plus (Switch.delay q) i) = 0) : bit (Switch.dual q p m s) i = 0
+IU222FO.Decode.Switch.lead_lower.{u} {M : Model} {i p q : N M} {s : Real M} {m : N M} (e : Switch.Lead s i) (l : i < m)
+  (g : Switch.tap q p i) : Switch.Lead (Switch.dual q p m s) (IU823FO.cut i (Switch.delay q))
+IU222FO.Decode.Switch.lead_restore.{u} {M : Model} {i p q : N M} {s : Real M} {m : N M}
+  (e : Switch.Lead (Switch.dual q p m s) i) (l : i < m) (g : Switch.tap q p i) :
+  Switch.Lead s (IU823FO.cut i (Switch.delay q))
+IU222FO.Decode.Switch.sectorD.{u} {M : Model} (d p m : N M) : Region M (Switch.Sector d p m)
+IU222FO.Decode.Switch.sector_local.{u} {M : Model} {m : N M} (d p : N M) : Local m (Switch.Sector d p m)
+IU222FO.Decode.Switch.route_lt.{u} {M : Model} {i j : N M} (d : N M) (e : i < j) :
+  Switch.delay (plus d i) < Switch.delay (plus d j)
+IU222FO.Decode.Switch.channel_lead.{u} {M : Model} {i j p q : N M} {s : Real M} {m h : N M}
+  (l : Switch.Lead (Switch.dual q p m s) i) (_b : Switch.tint i = p) (u : Switch.Lead (Switch.dual h p m s) j)
+  (e : Switch.tint j = p) : i ≤ j
+IU222FO.Decode.Switch.exclusive.{u} {M : Model} {d i j p : N M} {s : Real M} {m : N M} (x : i < eight M)
+  (y : j < eight M) (u : Switch.Sector d p m (Switch.dual (plus d i) p m s))
+  (v : Switch.Sector d p m (Switch.dual (plus d j) p m s)) : i = j
+IU222FO.Decode.Switch.markedR.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) : IU863.Labels.Walsh.ZR (Switch.marked d p m A₀)
+IU222FO.Decode.Switch.dual_family.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) : IU863.Labels.Walsh.Family fun j s => A₀ (Switch.dual (plus d j) p m s)
+IU222FO.Decode.Switch.landingD.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) : IU863.Labels.Walsh.Family (Switch.landing d p m A₀)
+IU222FO.Decode.Switch.leavingD.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) : IU863.Labels.Walsh.Family (Switch.leaving d p m A₀)
+IU222FO.Decode.Switch.landing_local.{u} {M : Model} {m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p j : N M)
+  (v : IU863.Labels.Walsh.Flat m A₀) : IU863.Labels.Walsh.Flat m (Switch.landing d p m A₀ j)
+IU222FO.Decode.Switch.pack_point.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) (s : Real M) :
+  IU863.Labels.Walsh.total (eight M) (Switch.landing d p m A₀) s ≤ A₀ s * A₀ s
+IU222FO.Decode.Switch.pack.{u} {M : Model} {m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) :
+  (IU863.Labels.Walsh.sum (eight M) fun j => IU863.Labels.Walsh.mass m (Switch.leaving d p m A₀ j)) ≤
+    IU863.Labels.Walsh.energy m A₀
+IU222FO.Decode.Switch.warpD.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) : IU863.Labels.Walsh.Family (Switch.warp d p m A₀)
+IU222FO.Decode.Switch.compare_mass.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) (j : N M) :
+  IU863.Labels.Walsh.mass m (Switch.marked d p m A₀) ≤
+    2 * (IU863.Labels.Walsh.mass m (Switch.leaving d p m A₀ j) + IU863.Labels.Walsh.energy m (Switch.warp d p m A₀ j))
+IU222FO.Decode.Switch.sector_bound.{u} {M : Model} {m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) :
+  8 * IU863.Labels.Walsh.mass m (Switch.marked d p m A₀) ≤ 2 * (IU863.Labels.Walsh.energy m A₀ + Switch.budget d p m A₀)
+IU222FO.Decode.Switch.lowD.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (c : IU863.Labels.Walsh.ZR A₀) :
+  IU863.Labels.Walsh.Family (Switch.low A₀)
+IU222FO.Decode.Switch.low_point.{u} {M : Model} {b i : N M} {s : Real M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  (c : IU863.Labels.Walsh.ZR A₀) (l : i < b) (v : bit s i = 1) :
+  A₀ s * A₀ s ≤ IU863.Labels.Walsh.sum b fun j => Switch.low A₀ j s * Switch.low A₀ j s
+IU222FO.Decode.Switch.md_pos.{u} {M : Model} (C : Real M → IU863.Labels.Walsh.Z M) (d p m : N M) (s : Real M) :
+  0 ≤ Switch.marked d p m C s
+IU222FO.Decode.Switch.coverage.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) (z : ∀ (s : Real M), IU863.Labels.Walsh.Empty m s → A₀ s = 0) (s : Real M) :
+  A₀ s * A₀ s ≤
+    Switch.marked d 0 m A₀ s + Switch.marked d 1 m A₀ s +
+      IU863.Labels.Walsh.sum (Switch.baseDelay d) fun j => Switch.low A₀ j s * Switch.low A₀ j s
+IU222FO.Decode.Switch.dual_bound.{u} {M : Model} {m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀)
+  (z : ∀ (s : Real M), IU863.Labels.Walsh.Empty m s → A₀ s = 0) :
+  2 * IU863.Labels.Walsh.energy m A₀ ≤
+    Switch.budget d 0 m A₀ + Switch.budget d 1 m A₀ +
+      4 * IU863.Labels.Walsh.sum (Switch.baseDelay d) fun j => IU863.Labels.Walsh.energy m (Switch.low A₀ j)
+IU222FO.Decode.Switch.toggle_le.{u} {M : Model} (i : N M) (r : Real M) : TLe (IU863.Labels.Walsh.toggleBit i r) r
+IU222FO.Decode.Switch.toggle_symmetry.{u} {M : Model} (x : Real M) (i : N M) :
+  Switch.Symmetry x (IU863.Labels.Walsh.toggleBit i)
+IU222FO.Decode.Switch.toggle_lag.{u} {M : Model} (i b d : N M) : Switch.Lag (IU863.Labels.Walsh.toggleBit i) b d
+IU222FO.Decode.Switch.toggle_control.{u} {M : Model} {T : N M → Real M → N M} {f g : Fn M} {k n d : N M} {G : M.obj}
+  {x C E : Real M} (ad : AD M) (o : Obstruction x n G C E) (h : Chart k f) (l : n ≤ pow k) (t : Indices M T) (b i : N M)
+  (w : Chart d g) (v : 0 < d) : AE M (Switch.Control k f G E n T b d (IU863.Labels.Walsh.toggleBit i))
+IU222FO.Decode.Switch.mass_sub.{u} {M : Model} {A₀ B₀ : Real M → IU863.Labels.Walsh.Z M} (m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) (e : IU863.Labels.Walsh.ZR B₀) :
+  (IU863.Labels.Walsh.mass m fun x => A₀ x - B₀ x) = IU863.Labels.Walsh.mass m A₀ - IU863.Labels.Walsh.mass m B₀
+IU222FO.Decode.Switch.coeff_sub.{u} {M : Model} {A₀ B₀ : Real M → IU863.Labels.Walsh.Z M} (c : IU863.Labels.Walsh.ZR A₀)
+  (e : IU863.Labels.Walsh.ZR B₀) (m : N M) (s : Real M) :
+  IU863.Labels.Walsh.coeff m (fun x => A₀ x - B₀ x) s =
+    IU863.Labels.Walsh.coeff m A₀ s - IU863.Labels.Walsh.coeff m B₀ s
+IU222FO.Decode.Switch.flip_coeff.{u} {M : Model} {i m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) (l : i < m) (s : Real M) :
+  IU863.Labels.Walsh.coeff m (fun x => A₀ (IU863.Labels.Walsh.toggleBit i x)) s =
+    (if bit s i = 1 then -1 else 1) * IU863.Labels.Walsh.coeff m A₀ s
+IU222FO.Decode.Switch.driftD.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) : IU863.Labels.Walsh.Family (Switch.drift d p A₀)
+IU222FO.Decode.Switch.pulseD.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (c : IU863.Labels.Walsh.ZR A₀) :
+  IU863.Labels.Walsh.Family (Switch.pulse A₀)
+IU222FO.Decode.Switch.drift_norm.{u} {M : Model} {m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p j : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) :
+  IU863.Labels.Walsh.energy m (Switch.warp d p m (IU863.Labels.Walsh.coeff m A₀) j) =
+    IU863.Labels.Walsh.volume m * IU863.Labels.Walsh.energy m (Switch.drift d p A₀ j)
+IU222FO.Decode.Switch.pulse_norm.{u} {M : Model} {i m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M} (l : i < m)
+  (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) :
+  IU863.Labels.Walsh.energy m (Switch.low (IU863.Labels.Walsh.coeff m A₀) i) =
+    IU863.Labels.Walsh.volume m * IU863.Labels.Walsh.energy m (Switch.pulse A₀ i)
+IU222FO.Decode.Switch.drift_budget.{u} {M : Model} {m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) :
+  Switch.budget d p m (IU863.Labels.Walsh.coeff m A₀) =
+    IU863.Labels.Walsh.volume m *
+      IU863.Labels.Walsh.sum (eight M) fun j => IU863.Labels.Walsh.energy m (Switch.drift d p A₀ j)
+IU222FO.Decode.Switch.pulse_budget.{u} {M : Model} {b m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M} (h : b ≤ m)
+  (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) :
+  (IU863.Labels.Walsh.sum b fun i => IU863.Labels.Walsh.energy m (Switch.low (IU863.Labels.Walsh.coeff m A₀) i)) =
+    IU863.Labels.Walsh.volume m * IU863.Labels.Walsh.sum b fun i => IU863.Labels.Walsh.energy m (Switch.pulse A₀ i)
+IU222FO.Decode.Switch.gap.{u} {M : Model} {d m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  (u : Switch.baseDelay d ≤ m) (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀)
+  (z : IU863.Labels.Walsh.mass m A₀ = 0) : 2 * IU863.Labels.Walsh.energy m A₀ ≤ Switch.movement d m A₀
+IU222FO.Decode.Switch.recenterD.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (c : IU863.Labels.Walsh.ZR A₀)
+  (m : N M) : IU863.Labels.Walsh.ZR (Switch.recenter m A₀)
+IU222FO.Decode.Switch.recenter_zero.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  (c : IU863.Labels.Walsh.ZR A₀) (m : N M) : IU863.Labels.Walsh.mass m (Switch.recenter m A₀) = 0
+IU222FO.Decode.Switch.affine_energy.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  (c : IU863.Labels.Walsh.ZR A₀) (m : N M) (a b : IU863.Labels.Walsh.Z M) :
+  (IU863.Labels.Walsh.energy m fun r => a * A₀ r - b) =
+    a * a * IU863.Labels.Walsh.energy m A₀ + IU863.Labels.Walsh.volume m * (b * b) -
+      2 * a * b * IU863.Labels.Walsh.mass m A₀
+IU222FO.Decode.Switch.spread_eval.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (c : IU863.Labels.Walsh.ZR A₀)
+  (m : N M) :
+  Switch.spread m A₀ =
+    2 *
+      (IU863.Labels.Walsh.volume m * IU863.Labels.Walsh.energy m A₀ -
+        IU863.Labels.Walsh.mass m A₀ * IU863.Labels.Walsh.mass m A₀)
+IU222FO.Decode.Switch.variance_identity.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  (c : IU863.Labels.Walsh.ZR A₀) (m : N M) :
+  2 * IU863.Labels.Walsh.energy m (Switch.recenter m A₀) = IU863.Labels.Walsh.volume m * Switch.spread m A₀
+IU222FO.Decode.Switch.center_jump.{u} {M : Model} {F : Real M → Real M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  (c : IU863.Labels.Walsh.ZR A₀) (y : IU863.Labels.Walsh.MapR M F) (m : N M) :
+  IU863.Labels.Walsh.energy m (Switch.jump (Switch.recenter m A₀) F) =
+    IU863.Labels.Walsh.volume m * IU863.Labels.Walsh.volume m * IU863.Labels.Walsh.energy m (Switch.jump A₀ F)
+IU222FO.Decode.Switch.center_drifts.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (d p m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) :
+  (IU863.Labels.Walsh.sum (eight M) fun j => IU863.Labels.Walsh.energy m (Switch.drift d p (Switch.recenter m A₀) j)) =
+    IU863.Labels.Walsh.volume m * IU863.Labels.Walsh.volume m *
+      IU863.Labels.Walsh.sum (eight M) fun j => IU863.Labels.Walsh.energy m (Switch.drift d p A₀ j)
+IU222FO.Decode.Switch.center_pulses.{u} {M : Model} {A₀ : Real M → IU863.Labels.Walsh.Z M} (b m : N M)
+  (c : IU863.Labels.Walsh.ZR A₀) :
+  (IU863.Labels.Walsh.sum b fun j => IU863.Labels.Walsh.energy m (Switch.pulse (Switch.recenter m A₀) j)) =
+    IU863.Labels.Walsh.volume m * IU863.Labels.Walsh.volume m *
+      IU863.Labels.Walsh.sum b fun j => IU863.Labels.Walsh.energy m (Switch.pulse A₀ j)
+IU222FO.Decode.Switch.pair_gap.{u} {M : Model} {d m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  (u : Switch.baseDelay d ≤ m) (c : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) :
+  Switch.spread m A₀ ≤ IU863.Labels.Walsh.volume m * Switch.movement d m A₀
+IU222FO.Decode.Switch.nweight.{u} {M : Model} (a b : N M) :
+  IU863.Labels.Walsh.num (weighted a b) = IU863.Labels.Walsh.num a * IU863.Labels.Walsh.num b
+IU222FO.Decode.Switch.prodD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f : Γ → Fn M} {i : Γ → N M} (w : FnV A f)
+  (v : Num A i) : Num A fun x => Switch.prodN (f x) (i x)
+IU222FO.Decode.Switch.prod0.{u} {M : Model} {f : Fn M} (w : Inside f) : Switch.prodN f 0 = 1
+IU222FO.Decode.Switch.prodS.{u} {M : Model} {f : Fn M} (w : Inside f) (n : N M) :
+  Switch.prodN f (S n) = weighted (Switch.prodN f n) (f n)
+IU222FO.Decode.Switch.normD.{u} {M : Model} (u : N M) : Inside (Switch.norm2 u)
+IU222FO.Decode.Switch.othersD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} (u : N M) {a : Γ → N M} (w : Num A a) :
+  FnV A fun x => Switch.others u (a x)
+IU222FO.Decode.Switch.otherI.{u} {M : Model} (u a : N M) : Inside (Switch.others u a)
+IU222FO.Decode.Switch.disc_eq.{u} {M : Model} (u a n : N M) :
+  Switch.prodN (Switch.norm2 u) n =
+    weighted (Switch.prodN (Switch.others u a) n) (if a < n then Switch.norm2 u a else 1)
+IU222FO.Decode.Switch.factorD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} (u z : N M) {a : Γ → N M} (v : Num A a) :
+  IU863.Labels.Walsh.ZV A fun x => Switch.factor u z (a x)
+IU222FO.Decode.Switch.xAxisD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} (u z : N M) {a : Γ → N M} (v : Num A a) :
+  IU863.Labels.Walsh.ZV A fun x => Switch.xAxis u z (a x)
+IU222FO.Decode.Switch.yAxisD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} (u z : N M) {a : Γ → N M} (v : Num A a) :
+  IU863.Labels.Walsh.ZV A fun x => Switch.yAxis u z (a x)
+IU222FO.Decode.Switch.radius_pos.{u} {M : Model} {u₀ : N M} (v : 0 < u₀) (z : N M) : 0 < Switch.radius u₀ z
+IU222FO.Decode.Switch.radius_eq.{u} {M : Model} {a z : N M} (u : N M) (h : a ≤ z) :
+  Switch.radius u z =
+    Switch.factor u z a *
+      (IU863.Labels.Walsh.num u * IU863.Labels.Walsh.num u + IU863.Labels.Walsh.num a * IU863.Labels.Walsh.num a)
+IU222FO.Decode.Switch.prod_bound.{u} {M : Model} {r s t : IU863.Labels.Walsh.Z M} (x : 0 ≤ r) (y : r ≤ s) (v : r ≤ t) :
+  r * r ≤ s * t
+IU222FO.Decode.Switch.sq_mono.{u} {M : Model} {b a : N M} (h : a ≤ b) :
+  IU863.Labels.Walsh.num a * IU863.Labels.Walsh.num a ≤ IU863.Labels.Walsh.num b * IU863.Labels.Walsh.num b
+IU222FO.Decode.Switch.x_pos.{u} {M : Model} {a u₀ : N M} (z : N M) (h : a ≤ u₀) : 0 ≤ Switch.xAxis u₀ z a
+IU222FO.Decode.Switch.y_pos.{u} {M : Model} (u z a : N M) : 0 ≤ Switch.yAxis u z a
+IU222FO.Decode.Switch.chord_pos.{u} {M : Model} {b a u₀ : N M} (z : N M) (h : a ≤ u₀) (l : b ≤ u₀) :
+  0 ≤ Switch.chord u₀ z a b
+IU222FO.Decode.Switch.chord_identity.{u} {M : Model} {b a z : N M} (u : N M) (h : a ≤ z) (t : b ≤ z) :
+  Switch.radius u z * Switch.radius u z - Switch.chord u z a b =
+    2 * (Switch.factor u z a * Switch.factor u z b) * (IU863.Labels.Walsh.num u * IU863.Labels.Walsh.num u) *
+      ((IU863.Labels.Walsh.num a - IU863.Labels.Walsh.num b) * (IU863.Labels.Walsh.num a - IU863.Labels.Walsh.num b))
+IU222FO.Decode.Switch.δ_pos.{u} {M : Model} (a b : N M) : 0 ≤ Switch.δ a b
+IU222FO.Decode.Switch.chord_unit.{u} {M : Model} {n a : N M} (u : N M) (h : a ≤ n) :
+  Switch.chord u n a a = Switch.radius u n * Switch.radius u n
+IU222FO.Decode.Switch.chord_le.{u} {M : Model} {n b a : N M} (u : N M) (h : a ≤ n) (l : b ≤ n) :
+  Switch.chord u n a b ≤ Switch.radius u n * Switch.radius u n
+IU222FO.Decode.Switch.radius_bounds.{u} {M : Model} {k n b a : N M} (h : a ≤ n) (l : b ≤ n) (v : n ≤ k) :
+  have U := IU863.Labels.Walsh.num k * IU863.Labels.Walsh.num k;
+  have W := Switch.factor k n a * Switch.factor k n b;
+  W * (U * U) ≤ Switch.radius k n * Switch.radius k n ∧ Switch.radius k n * Switch.radius k n ≤ 4 * W * (U * U)
+IU222FO.Decode.Switch.chord_estimate.{u} {M : Model} {k n b a : N M} (h : a ≤ n) (l : b ≤ n) (v : n ≤ k) :
+  have U := IU863.Labels.Walsh.num k * IU863.Labels.Walsh.num k;
+  have R := Switch.radius k n * Switch.radius k n;
+  have D := R - Switch.chord k n a b;
+  U * D ≤ 2 * Switch.δ a b * R ∧ Switch.δ a b * R ≤ 2 * U * D
+IU222FO.Decode.Switch.spokeD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} (k n : N M) {f : Γ → Fn M} {r : Γ → Real M}
+  (v : FnV A f) (u : RV A r) : FnV A fun t => Switch.spoke k n (f t) (r t)
+IU222FO.Decode.Switch.spokeI.{u} {M : Model} {f : Fn M} (k n : N M) (v : Inside f) (r : Real M) :
+  Inside (Switch.spoke k n f r)
+IU222FO.Decode.Switch.waveD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} (k n : N M) {f : Γ → Fn M} {i : Γ → N M}
+  {r : Γ → Real M} (v : FnV A f) (w : Num A i) (u : RV A r) :
+  IU863.Labels.Walsh.ZV A fun t => Switch.wave k n (f t) (i t) (r t)
+IU222FO.Decode.Switch.waveR.{u} {M : Model} {f : Fn M} (k n i : N M) (v : Inside f) :
+  IU863.Labels.Walsh.ZR (Switch.wave k n f i)
+IU222FO.Decode.Switch.wave0.{u} {M : Model} {f : Fn M} (k n : N M) (v : Inside f) (r : Real M) :
+  Switch.wave k n f 0 r = 1
+IU222FO.Decode.Switch.waveS.{u} {M : Model} {f : Fn M} {k i : N M} (v : Inside f) (w : f i ≤ k) (n : N M) (r : Real M) :
+  Switch.wave k n f (S i) r =
+    Switch.wave k n f i r * if bit r i = 1 then Switch.yAxis k n (f i) else Switch.xAxis k n (f i)
+IU222FO.Decode.Switch.wave_flat.{u} {M : Model} {f : Fn M} (k n : N M) (v : Inside f) (i : N M) :
+  IU863.Labels.Walsh.Flat i (Switch.wave k n f i)
+IU222FO.Decode.Switch.kernelD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Fn M} (m k n : N M) (v : Inside f)
+  (w : Inside g) {i : Γ → N M} (a : Num A i) : IU863.Labels.Walsh.ZV A fun s => Switch.kernel m k n f g (i s)
+IU222FO.Decode.Switch.kernel0.{u} {M : Model} {f g : Fn M} (m k n : N M) (v : Inside f) (w : Inside g) :
+  Switch.kernel m k n f g 0 = IU863.Labels.Walsh.volume m
+IU222FO.Decode.Switch.wave_idle.{u} {M : Model} {f : Fn M} (k n i : N M) (v : Inside f) (r : Real M) :
+  Switch.wave k n f i (IU863.Labels.Walsh.toggleBit i r) = Switch.wave k n f i r
+IU222FO.Decode.Switch.wave_pair.{u} {M : Model} {f g : Fn M} {k i : N M} (n : N M) (v : Inside f) (w : Inside g)
+  (a : f i ≤ k) (b : g i ≤ k) (r : Real M) :
+  Switch.wave k n f (S i) r * Switch.wave k n g (S i) r +
+      Switch.wave k n f (S i) (IU863.Labels.Walsh.toggleBit i r) *
+        Switch.wave k n g (S i) (IU863.Labels.Walsh.toggleBit i r) =
+    Switch.chord k n (f i) (g i) * (Switch.wave k n f i r * Switch.wave k n g i r)
+IU222FO.Decode.Switch.kernelS.{u} {M : Model} {f g : Fn M} {k i m : N M} (n : N M) (v : Inside f) (w : Inside g)
+  (a : f i ≤ k) (b : g i ≤ k) (l : i < m) :
+  2 * Switch.kernel m k n f g (S i) = Switch.chord k n (f i) (g i) * Switch.kernel m k n f g i
+IU222FO.Decode.Switch.attD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {U D B C : Γ → IU863.Labels.Walsh.Z M}
+  (u : IU863.Labels.Walsh.ZV A U) (d : IU863.Labels.Walsh.ZV A D) (b : IU863.Labels.Walsh.ZV A B)
+  (c : IU863.Labels.Walsh.ZV A C) : IU823FO.D A fun t => Switch.Attenuates (U t) (D t) (B t) (C t)
+IU222FO.Decode.Switch.att_step.{u} {M : Model} {U D B C P R H X Y : IU863.Labels.Walsh.Z M}
+  (w : Switch.Attenuates U D B C) (u : 0 ≤ U) (p : 0 ≤ P) (r : 0 < R) (l : P ≤ R) (h : 0 ≤ H) (x : 2 * X = P * B)
+  (y : 2 * Y = R * C) (t : U * (R - P) ≤ 2 * H * R) (q : H * R ≤ 2 * U * (R - P)) : Switch.Attenuates U (D + H) X Y
+IU222FO.Decode.Switch.δ_gap.{u} {M : Model} (i j : N M) : IU863.Labels.Walsh.num (square (gap i j)) = Switch.δ i j
+IU222FO.Decode.Switch.datumI.{u} (M : Model) : Inside (Switch.datum M)
+IU222FO.Decode.Switch.rowI.{u} {M : Model} {U : Directions.Stream M} (u : StreamD M U) (z : N M) : Inside (U z)
+IU222FO.Decode.Switch.attenuation.{u} {M : Model} {k i m : N M} {U W : Directions.Stream M} {z : N M} (v : 0 < k)
+  (l : z ≤ k) (u : StreamD M U) (w : StreamD M W) (y : ∀ (i : N M), U z i ≤ z) (t : ∀ (i : N M), W z i ≤ z)
+  (e : i ≤ m) :
+  Switch.Attenuates (IU863.Labels.Walsh.num k * IU863.Labels.Walsh.num k) (IU863.Labels.Walsh.num (Dist U W z i))
+    (Switch.kernel m k z (U z) (W z) i) (Switch.levelNorm m k z i)
+IU222FO.Decode.Switch.stream_kernel.{u} {M : Model} {k : N M} {U W : Directions.Stream M} {z : N M} (m : N M)
+  (v : 0 < k) (l : z ≤ k) (u : StreamD M U) (w : StreamD M W) (y : ∀ (i : N M), U z i ≤ z)
+  (t : ∀ (i : N M), W z i ≤ z) :
+  Switch.Attenuates (IU863.Labels.Walsh.num k * IU863.Labels.Walsh.num k) (IU863.Labels.Walsh.num (Dist U W z m))
+    (Switch.dot m (Switch.image m k z U) (Switch.image m k z W)) (Switch.levelNorm m k z m)
+IU222FO.Decode.Switch.dot_flip.{u} {M : Model} (m : N M) (A B : Real M → IU863.Labels.Walsh.Z M) :
+  Switch.dot m A B = Switch.dot m B A
+IU222FO.Decode.Switch.diff_energy.{u} {M : Model} {A₀ B₀ : Real M → IU863.Labels.Walsh.Z M} (m : N M)
+  (x : IU863.Labels.Walsh.ZR A₀) (y : IU863.Labels.Walsh.ZR B₀) :
+  (IU863.Labels.Walsh.energy m fun r => A₀ r - B₀ r) =
+    IU863.Labels.Walsh.energy m A₀ + IU863.Labels.Walsh.energy m B₀ - 2 * Switch.dot m A₀ B₀
+IU222FO.Decode.Switch.self_dist.{u} {M : Model} {U : Directions.Stream M} (u : StreamD M U) (z m : N M) :
+  IU863.Labels.Walsh.num (Dist U U z m) = 0
+IU222FO.Decode.Switch.image_norm.{u} {M : Model} {k : N M} {U : Directions.Stream M} {z : N M} (m : N M) (v : 0 < k)
+  (l : z ≤ k) (u : StreamD M U) (y : ∀ (i : N M), U z i ≤ z) :
+  IU863.Labels.Walsh.energy m (Switch.image m k z U) = Switch.levelNorm m k z m
+IU222FO.Decode.Switch.grid_size.{u} {M : Model} {h : N M} (t : 0 < h) (z : N M) : z ≤ weighted h z
+IU222FO.Decode.Switch.near_estimate.{u} {M : Model} {m c h : N M} {U W : Directions.Stream M} {z : N M} (v : 0 < h)
+  (l : 0 < z) (u : StreamD M U) (w : StreamD M W) (y : ∀ (i : N M), U z i ≤ z) (t : ∀ (i : N M), W z i ≤ z)
+  (b : Dist U W z m ≤ weighted c (square z)) :
+  (IU863.Labels.Walsh.num h * IU863.Labels.Walsh.num h *
+      IU863.Labels.Walsh.energy m fun r => Switch.image m (weighted h z) z U r - Switch.image m (weighted h z) z W r) ≤
+    4 * IU863.Labels.Walsh.num c * Switch.levelNorm m (weighted h z) z m
+IU222FO.Decode.Switch.far_estimate.{u} {M : Model} {n m h : N M} {U W : Directions.Stream M} {z : N M} (v : 0 < h)
+  (l : 0 < z) (u : StreamD M U) (w : StreamD M W) (y : ∀ (i : N M), U z i ≤ z) (t : ∀ (i : N M), W z i ≤ z)
+  (b : weighted (Switch.threshold n h) (square z) < Dist U W z m) :
+  2 * IU863.Labels.Walsh.num n * Switch.dot m (Switch.image m (weighted h z) z U) (Switch.image m (weighted h z) z W) ≤
+    Switch.levelNorm m (weighted h z) z m
+IU222FO.Decode.Switch.labelD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {T : N M → Real M → N M} {f : Fn M} {k : N M}
+  (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (v : Real M) (m h z : N M)
+  {r : Γ → Real M} {i : Γ → N M} {s : Γ → Real M} (a : RV A r) (w : Num A i) (u : RV A s) :
+  IU863.Labels.Walsh.ZV A fun x => Switch.label k f G E n T b d v m h z (r x) (i x) (s x)
+IU222FO.Decode.Switch.labels.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k : N M} (y : Chart k f) (G : M.obj)
+  (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (v : Real M) (m h z : N M) (r : Real M) :
+  IU863.Labels.Walsh.Family (Switch.label k f G E n T b d v m h z r)
+IU222FO.Decode.Switch.bounded.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k : N M} (y : Chart k f) (G : M.obj)
+  (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (v : Real M) (z : N M) (r : Real M) (i j : N M) :
+  traceAt k f G E n T b d r i v z j ≤ z
+IU222FO.Decode.Switch.schwarz_n.{u} {M : Model} {n : N M} {F : N M → IU863.Labels.Walsh.Z M} (v : 0 < n)
+  (d : IU863.Labels.Walsh.ZI F) :
+  IU863.Labels.Walsh.sum n F * IU863.Labels.Walsh.sum n F ≤
+    IU863.Labels.Walsh.num n * IU863.Labels.Walsh.sum n fun i => F i * F i
+IU222FO.Decode.Switch.total_energy.{u} {M : Model} {n : N M} {B : N M → Real M → IU863.Labels.Walsh.Z M} (m : N M)
+  (v : 0 < n) (d : IU863.Labels.Walsh.Family B) :
+  IU863.Labels.Walsh.energy m (IU863.Labels.Walsh.total n B) ≤
+    IU863.Labels.Walsh.num n * IU863.Labels.Walsh.sum n fun j => IU863.Labels.Walsh.energy m (B j)
+IU222FO.Decode.Switch.energy_bound.{u} {M : Model} {n : N M} {B : N M → Real M → IU863.Labels.Walsh.Z M}
+  {H R : IU863.Labels.Walsh.Z M} (m : N M) (v : 0 < n) (d : IU863.Labels.Walsh.Family B) (u : 0 ≤ H)
+  (e : ∀ (i : N M), i < n → H * IU863.Labels.Walsh.energy m (B i) ≤ R) :
+  H * IU863.Labels.Walsh.energy m (IU863.Labels.Walsh.total n B) ≤
+    IU863.Labels.Walsh.num n * IU863.Labels.Walsh.num n * R
+IU222FO.Decode.Switch.mate_sum.{u} {M : Model} {n : N M} {G : M.obj} {x C E r s : Real M} (o : Obstruction x n G C E)
+  (a : Edge x E r s) {J : N M → IU863.Labels.Walsh.Z M} (d : IU863.Labels.Walsh.ZI J) :
+  (IU863.Labels.Walsh.sum n fun i => J (mate G n r s i)) = IU863.Labels.Walsh.sum n J
+IU222FO.Decode.Switch.matched_error.{u} {M : Model} {n : N M} {G : M.obj} {x C E r s : Real M} {m : N M}
+  {B D : N M → Real M → IU863.Labels.Walsh.Z M} {H R : IU863.Labels.Walsh.Z M} (o : Obstruction x n G C E)
+  (a : Edge x E r s) (v : 0 < n) :
+  IU863.Labels.Walsh.Family B →
+    ∀ (y : IU863.Labels.Walsh.Family D) (u : 0 ≤ H)
+      (e : ∀ (i : N M), i < n → (H * IU863.Labels.Walsh.energy m fun p => B i p - D (mate G n r s i) p) ≤ R),
+      (H * IU863.Labels.Walsh.energy m fun p => IU863.Labels.Walsh.total n B p - IU863.Labels.Walsh.total n D p) ≤
+        IU863.Labels.Walsh.num n * IU863.Labels.Walsh.num n * R
+IU222FO.Decode.Switch.compositeD.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k : N M} (y : Chart k f)
+  (G : M.obj) (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (v : Real M) (m h z : N M) :
+  IU863.Labels.Walsh.ZRR (Switch.composite k f G E n T b d v m h z)
+IU222FO.Decode.Switch.actual_near.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d : N M} {G : M.obj}
+  {x C E r s u : Real M} {m c h z : N M} (o : Obstruction x n G C E) (a : Edge x E r s) (y : Chart k f)
+  (t : Indices M T) (v : 0 < n) (w : 0 < h) (l : 0 < z)
+  (e :
+    ∀ (i : N M),
+      i < n →
+        Dist (traceAt k f G E n T b d r i u) (traceAt k f G E n T b d s (mate G n r s i) u) z m ≤
+          weighted c (square z)) :
+  IU863.Labels.Walsh.num h * IU863.Labels.Walsh.num h * Switch.delta m (Switch.composite k f G E n T b d u m h z) r s ≤
+    IU863.Labels.Walsh.num n * IU863.Labels.Walsh.num n *
+      (4 * IU863.Labels.Walsh.num c * Switch.levelNorm m (weighted h z) z m)
+IU222FO.Decode.Switch.norm_witness.{u} {M : Model} {A₀ B₀ : Real M → IU863.Labels.Walsh.Z M}
+  (p : IU863.Labels.Walsh.ZR A₀) (q : IU863.Labels.Walsh.ZR B₀) (m : N M) :
+  4 * Switch.dot m A₀ B₀ ≤ 4 * IU863.Labels.Walsh.energy m A₀ + IU863.Labels.Walsh.energy m B₀
+IU222FO.Decode.Switch.dot_diff.{u} {M : Model} {A₀ B₀ X : Real M → IU863.Labels.Walsh.Z M}
+  (p : IU863.Labels.Walsh.ZR A₀) (q : IU863.Labels.Walsh.ZR B₀) (r : IU863.Labels.Walsh.ZR X) (m : N M) :
+  Switch.dot m (fun s => A₀ s - B₀ s) X = Switch.dot m A₀ X - Switch.dot m B₀ X
+IU222FO.Decode.Switch.lower_total.{u} {M : Model} {n i m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  {B : N M → Real M → IU863.Labels.Walsh.Z M} {R : IU863.Labels.Walsh.Z M} (p : IU863.Labels.Walsh.Family B)
+  (q : IU863.Labels.Walsh.ZR A₀) (a : i < n) (v : ∀ (j : N M), j < n → 0 ≤ Switch.dot m (B j) A₀)
+  (w : Switch.dot m (B i) A₀ = R) : R ≤ Switch.dot m (IU863.Labels.Walsh.total n B) A₀
+IU222FO.Decode.Switch.upper_total.{u} {M : Model} {n m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  {B : N M → Real M → IU863.Labels.Walsh.Z M} {R : IU863.Labels.Walsh.Z M} (p : IU863.Labels.Walsh.Family B)
+  (q : IU863.Labels.Walsh.ZR A₀) (a : 0 < n)
+  (v : ∀ (j : N M), j < n → 2 * IU863.Labels.Walsh.num n * Switch.dot m (B j) A₀ ≤ R) :
+  2 * Switch.dot m (IU863.Labels.Walsh.total n B) A₀ ≤ R
+IU222FO.Decode.Switch.test_total.{u} {M : Model} {n i m : N M} {B D : N M → Real M → IU863.Labels.Walsh.Z M}
+  {R : IU863.Labels.Walsh.Z M} (p : IU863.Labels.Walsh.Family B) (q : IU863.Labels.Walsh.Family D) (a : i < n)
+  (e : IU863.Labels.Walsh.energy m (B i) = R) (v : ∀ (j : N M), j < n → 0 ≤ Switch.dot m (B j) (B i))
+  (w : ∀ (j : N M), j < n → 2 * IU863.Labels.Walsh.num n * Switch.dot m (D j) (B i) ≤ R) :
+  R ≤ 4 * IU863.Labels.Walsh.energy m fun s => IU863.Labels.Walsh.total n B s - IU863.Labels.Walsh.total n D s
+IU222FO.Decode.Switch.actual_far.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d i : N M} {G : M.obj}
+  {E r s u : Real M} {m h z : N M} (y : Chart k f) (t : Indices M T) (w : 0 < h) (l : 0 < z) (p : i < n)
+  (e :
+    ∀ (j : N M),
+      j < n →
+        weighted (Switch.threshold n h) (square z) <
+          Dist (traceAt k f G E n T b d r i u) (traceAt k f G E n T b d s j u) z m) :
+  Switch.levelNorm m (weighted h z) z m ≤ 4 * Switch.delta m (Switch.composite k f G E n T b d u m h z) r s
+IU222FO.Decode.Switch.separated_lower.{u} {M : Model} {T L : N M → Real M → N M} {f g : Fn M} {k n b d : N M}
+  {G : M.obj} {E : Real M} (y : Chart k f) (t : Indices M T) (g₀ : Chart d g) (l : 0 < d)
+  (e : Separated k f G E n T b d L g) :
+  ∃ u,
+    Nonzero d u ∧
+      ∀ (h : N M),
+        0 < h →
+          ∀ (s : Real M),
+            AE M fun r =>
+              ∃ a,
+                ∀ (m : N M),
+                  a ≤ m →
+                    ∀ (z : N M),
+                      a ≤ z →
+                        Switch.levelNorm m (weighted h z) z m ≤
+                          4 * Switch.delta m (Switch.composite k f G E n T b d u m h z) r s
+IU222FO.Decode.Switch.rare.{u} {M : Model} {k : N M} {P : Real M → Prop} {m : N M} (p : Region M P) (l : Local m P)
+  (a : Thin P k) :
+  IU863.Labels.Walsh.volume k * IU863.Labels.Walsh.mass m (IU863.Labels.Walsh.weight P) ≤ IU863.Labels.Walsh.volume m
+IU222FO.Decode.Switch.weight_bound.{u} {M : Model} {P : Real M → Prop} {m : N M} (p : Region M P) (l : Local m P)
+  (a : Thin P 1) : 2 * IU863.Labels.Walsh.mass m (IU863.Labels.Walsh.weight P) ≤ IU863.Labels.Walsh.volume m
+IU222FO.Decode.Switch.large_mean.{u} {M : Model} {m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  {H R : IU863.Labels.Walsh.Z M} (t : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) (h : 0 ≤ R)
+  (p : ∀ (r : Real M), 0 ≤ A₀ r) (e : Thin (fun r => ¬R ≤ H * A₀ r) 1) (y : 0 ≤ H) :
+  IU863.Labels.Walsh.volume m * R ≤ 2 * H * IU863.Labels.Walsh.mass m A₀
+IU222FO.Decode.Switch.small_mean.{u} {M : Model} {k m : N M} {A₀ : Real M → IU863.Labels.Walsh.Z M}
+  {R : IU863.Labels.Walsh.Z M} (t : IU863.Labels.Walsh.ZR A₀) (v : IU863.Labels.Walsh.Flat m A₀) (h : 0 ≤ R)
+  (p : ∀ (r : Real M), A₀ r ≤ R) (e : Thin (fun r => ¬IU863.Labels.Walsh.volume k * A₀ r ≤ R) k) :
+  IU863.Labels.Walsh.volume k * IU863.Labels.Walsh.mass m A₀ ≤ 2 * IU863.Labels.Walsh.volume m * R
+IU222FO.Decode.Switch.deltaD.{u} {M : Model} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M} (m : N M)
+  (v : IU863.Labels.Walsh.ZRR B₀₀) : IU863.Labels.Walsh.ZRR (Switch.delta m B₀₀)
+IU222FO.Decode.Switch.delta_pos.{u} {M : Model} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M}
+  (v : IU863.Labels.Walsh.ZRR B₀₀) (m : N M) (r s : Real M) : 0 ≤ Switch.delta m B₀₀ r s
+IU222FO.Decode.Switch.wide_mean.{u} {M : Model} {m : N M} {R : IU863.Labels.Walsh.Z M}
+  {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M} {l : N M} (v : IU863.Labels.Walsh.ZRR B₀₀) (f : Switch.Grid l B₀₀)
+  (h : 0 ≤ R) (e : Thin (fun s => ¬Thin (fun r => ¬R ≤ 4 * Switch.delta m B₀₀ r s) 1) 1) :
+  IU863.Labels.Walsh.volume l * (IU863.Labels.Walsh.volume l * R) ≤ 16 * Switch.width l m B₀₀
+IU222FO.Decode.Switch.diffD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M}
+  (v : IU863.Labels.Walsh.ZRR B₀₀) {r s p : Γ → Real M} (x : RV A r) (y : RV A s) (z : RV A p) :
+  IU863.Labels.Walsh.ZV A fun t => Switch.diffSq B₀₀ (r t) (s t) (p t)
+IU222FO.Decode.Switch.innerD.{u} {M : Model} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M}
+  (v : IU863.Labels.Walsh.ZRR B₀₀) (l : N M) :
+  IU863.Labels.Walsh.ZRR fun s p => IU863.Labels.Walsh.mass l fun r => Switch.diffSq B₀₀ s r p
+IU222FO.Decode.Switch.spreadD.{u} {M : Model} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M}
+  (v : IU863.Labels.Walsh.ZRR B₀₀) (l : N M) : IU863.Labels.Walsh.ZR fun p => Switch.spread l fun r => B₀₀ r p
+IU222FO.Decode.Switch.width_swap.{u} {M : Model} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M}
+  (v : IU863.Labels.Walsh.ZRR B₀₀) (l m : N M) :
+  Switch.width l m B₀₀ = IU863.Labels.Walsh.mass m fun p => Switch.spread l fun s => B₀₀ s p
+IU222FO.Decode.Switch.costsD.{u} {M : Model} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M}
+  {Y₀ : N M → Real M → Real M} (v : IU863.Labels.Walsh.ZRR B₀₀) (l : N M) (j : Switch.Actions M Y₀) :
+  IU863.Labels.Walsh.Family (Switch.costs l B₀₀ Y₀)
+IU222FO.Decode.Switch.costs_swap.{u} {M : Model} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M}
+  {Y₀ : N M → Real M → Real M} (v : IU863.Labels.Walsh.ZRR B₀₀) (l m : N M) (j : Switch.Actions M Y₀) (i : N M) :
+  IU863.Labels.Walsh.mass m (Switch.costs l B₀₀ Y₀ i) = IU863.Labels.Walsh.mass l fun r => Switch.delta m B₀₀ r (Y₀ i r)
+IU222FO.Decode.Switch.bankD.{u} {M : Model} (d p : N M) : Switch.Actions M (Switch.bank d p)
+IU222FO.Decode.Switch.flickD.{u} (M : Model) : Switch.Actions M IU863.Labels.Walsh.toggleBit
+IU222FO.Decode.Switch.costs_bound.{u} {M : Model} {k n m : N M} {R : IU863.Labels.Walsh.Z M}
+  {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M} {l : N M} {Y₀ : N M → Real M → Real M}
+  (v : IU863.Labels.Walsh.ZRR B₀₀) (f : Switch.Grid l B₀₀) (j : Switch.Actions M Y₀)
+  (t : ∀ (i : N M) (r s : Real M), Agree r s l → Agree (Y₀ i r) (Y₀ i s) l) (h : 0 ≤ R)
+  (u : ∀ (r s : Real M), Switch.delta m B₀₀ r s ≤ R) (q : Switch.Quiet m k R B₀₀ n Y₀) :
+  IU863.Labels.Walsh.volume k * IU863.Labels.Walsh.mass m (IU863.Labels.Walsh.total n (Switch.costs l B₀₀ Y₀)) ≤
+    IU863.Labels.Walsh.num n * (2 * IU863.Labels.Walsh.volume l * R)
+IU222FO.Decode.Switch.width_gap.{u} {M : Model} {d : N M} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M} {l : N M}
+  (v : IU863.Labels.Walsh.ZRR B₀₀) (f : Switch.Grid l B₀₀) (e : Switch.baseDelay d ≤ l) (m : N M) :
+  Switch.width l m B₀₀ ≤ IU863.Labels.Walsh.volume l * IU863.Labels.Walsh.mass m (Switch.widthCost l d B₀₀)
+IU222FO.Decode.Switch.width_upper.{u} {M : Model} {k d m : N M} {R : IU863.Labels.Walsh.Z M}
+  {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M} {l : N M} (v : IU863.Labels.Walsh.ZRR B₀₀) (f : Switch.Grid l B₀₀)
+  (e : Switch.baseDelay d ≤ l) (h : 0 ≤ R) (u : ∀ (r s : Real M), Switch.delta m B₀₀ r s ≤ R)
+  (q : ∀ (p : N M), p = 0 ∨ p = 1 → Switch.Quiet m k R B₀₀ (eight M) (Switch.bank d p))
+  (w : Switch.Quiet m k R B₀₀ (Switch.baseDelay d) IU863.Labels.Walsh.toggleBit) :
+  IU863.Labels.Walsh.volume k * Switch.width l m B₀₀ ≤
+    2 * Switch.weightCount d * IU863.Labels.Walsh.volume l * IU863.Labels.Walsh.volume l * R
+IU222FO.Decode.Switch.selector.{u} {M : Model} {P : Real M → Prop} (ad : AD M) (e : Region M P) (l : N M) :
+  ∃ F, SignalD M F ∧ (∀ (r s : Real M), Agree r s l → F r = F s) ∧ ∀ (r : Real M), P r → P (F r) ∧ Agree r (F r) l
+IU222FO.Decode.Switch.finite_approx.{u} {M : Model} (ad : AD M) {J : N M → Real M → Prop} (t : ChoiceDef M J)
+  (n k : N M) :
+  ∃ l F,
+    SignalD M F ∧
+      (∀ (r s : Real M), Agree r s l → F r = F s) ∧ Thin (fun r => ¬∀ (i : N M), i < n → (J i r ↔ J i (F r))) k
+IU222FO.Decode.Switch.prod_congr.{u} {M : Model} {f g : Fn M} {m : N M} (u : Inside f) (v : Inside g)
+  (e : ∀ (i : N M), i < m → f i = g i) : Switch.prodN f m = Switch.prodN g m
+IU222FO.Decode.Switch.label_eq.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d i : N M} {G : M.obj}
+  {E r s u : Real M} {m z : N M} (y : Chart k f) (t : Indices M T) (h : N M)
+  (e : ∀ (j : N M), j < m → profile k f G E n T b d z j i r u = profile k f G E n T b d z j i s u) :
+  Switch.label k f G E n T b d u m h z r i = Switch.label k f G E n T b d u m h z s i
+IU222FO.Decode.Switch.image_approx.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k : N M} (ad : AD M)
+  (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (u : Real M) (m h z a : N M) :
+  ∃ l F,
+    SignalD M F ∧
+      (∀ (r s : Real M), Agree r s l → F r = F s) ∧ Switch.Approx (Switch.composite k f G E n T b d u m h z) F a
+IU222FO.Decode.Switch.pass_quiet.{u} {M : Model} {k n : N M} {x : Real M} {F : Real M → Real M} {m : N M}
+  {R : IU863.Labels.Walsh.Z M} {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M} {Y₀ : N M → Real M → Real M}
+  (w : Switch.Approx B₀₀ F (S (S k))) (e : Switch.Soft m k R B₀₀ n Y₀) (v : ∀ (i : N M), Switch.Symmetry x (Y₀ i)) :
+  Switch.Quiet m k R (fun r => B₀₀ (F r)) n Y₀
+IU222FO.Decode.Switch.pass_broad.{u} {M : Model} {F : Real M → Real M} {m : N M} {R : IU863.Labels.Walsh.Z M}
+  {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M} (w : Switch.Approx B₀₀ F (S 1)) (e : Switch.Broad m R B₀₀) :
+  Thin (fun s => ¬Thin (fun r => ¬R ≤ 4 * Switch.delta m (fun r => B₀₀ (F r)) r s) 1) 1
+IU222FO.Decode.Switch.pressure_impossible.{u} {M : Model} {k d m : N M} {H R : IU863.Labels.Walsh.Z M}
+  {B₀₀ : Real M → Real M → IU863.Labels.Walsh.Z M} {l : N M} (v : IU863.Labels.Walsh.ZRR B₀₀) (f : Switch.Grid l B₀₀)
+  (e : Switch.baseDelay d ≤ l) (h : 0 < H) (p : 0 ≤ R) (u : ∀ (r s : Real M), Switch.delta m B₀₀ r s ≤ R)
+  (q : ∀ (i : N M), i = 0 ∨ i = 1 → Switch.Quiet m k R B₀₀ (eight M) (Switch.bank d i))
+  (w : Switch.Quiet m k R B₀₀ (Switch.baseDelay d) IU863.Labels.Walsh.toggleBit)
+  (t : Thin (fun s => ¬Thin (fun r => ¬H ≤ 4 * Switch.delta m B₀₀ r s) 1) 1)
+  (y : 32 * Switch.weightCount d * R < IU863.Labels.Walsh.volume k * H) : False
+IU222FO.Decode.Switch.norm_pos.{u} {M : Model} {h z : N M} (m : N M) (w : 0 < h) (l : 0 < z) :
+  0 < Switch.levelNorm m (weighted h z) z m
+IU222FO.Decode.Switch.cap_pos.{u} {M : Model} {H : IU863.Labels.Walsh.Z M} (n : N M) (w : 0 < H) : 0 ≤ Switch.cap n H
+IU222FO.Decode.Switch.image_bound.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n h z : N M} (y : Chart k f)
+  (G : M.obj) (E : Real M) (t : Indices M T) (v : 0 < n) (b d : N M) (u : Real M) (m : N M) (w : 0 < h) (l : 0 < z)
+  (r s : Real M) :
+  Switch.delta m (Switch.composite k f G E n T b d u m h z) r s ≤ Switch.cap n (Switch.levelNorm m (weighted h z) z m)
+IU222FO.Decode.Switch.enough.{u} {M : Model} (d n : N M) : ∃ k, Switch.Enough d n k
+IU222FO.Decode.Switch.cap_enough.{u} {M : Model} {n d a : N M} {H : IU863.Labels.Walsh.Z M} (e : Switch.Enough d n a)
+  (v : 0 < H) : 32 * Switch.weightCount d * Switch.cap n H < IU863.Labels.Walsh.volume a * H
+IU222FO.Decode.Switch.squeeze.{u} {M : Model} {n d a : N M} {F : Real M → Real M} {m : N M} {H : IU863.Labels.Walsh.Z M}
+  {B : Real M → Real M → IU863.Labels.Walsh.Z M} (t : IU863.Labels.Walsh.ZRR B) (V : 0 < H)
+  (bound : ∀ (r s : Real M), Switch.delta m B r s ≤ Switch.cap n H) (e : Switch.Enough d n a) (c : Switch.Broad m H B)
+  (q : ∀ (i : N M), i = 0 ∨ i = 1 → Switch.Soft m a (Switch.cap n H) B (eight M) (Switch.bank d i))
+  (j : Switch.Soft m a (Switch.cap n H) B (Switch.baseDelay d) IU863.Labels.Walsh.toggleBit) (L : N M)
+  (D₀ : SignalD M F) (F₀ : ∀ (r s : Real M), Agree r s L → F r = F s) (p : Switch.Approx B F (S (S a))) : False
+IU222FO.Decode.Switch.inconsistent.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n a h z : N M} (ad : AD M)
+  (y : Chart k f) (G : M.obj) (E : Real M) (t : Indices M T) (v : 0 < n) (b d : N M) (u : Real M) (m : N M) (w : 0 < h)
+  (l : 0 < z) (e : Switch.Enough d n a) :
+  have B := Switch.composite k f G E n T b d u m h z;
+  have H := Switch.levelNorm m (weighted h z) z m;
+  Switch.Broad m H B →
+    (∀ (i : N M), i = 0 ∨ i = 1 → Switch.Soft m a (Switch.cap n H) B (eight M) (Switch.bank d i)) →
+      Switch.Soft m a (Switch.cap n H) B (Switch.baseDelay d) IU863.Labels.Walsh.toggleBit → False
+IU222FO.Decode.Switch.rare_late.{u} {M : Model} {J : N M → Real M → Prop} (ad : AD M) (d : ChoiceDef M J)
+  (u : ∀ (i j : N M), i ≤ j → ∀ (r : Real M), J i r → J j r) (w : AE M fun r => ∃ i, J i r) (k : N M) :
+  ∃ i, Thin (fun r => ¬J i r) k
+IU222FO.Decode.Switch.apartD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {T : N M → Real M → N M} {f : Fn M} {k : N M}
+  (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (u : Real M) (h : N M)
+  {m z : Γ → N M} {s r : Γ → Real M} (a : Num A m) (w : Num A z) (e : RV A s) (p : RV A r) :
+  D A fun x => Switch.apartAt k f G E n T b d u h (m x) (z x) (s x) (r x)
+IU222FO.Decode.Switch.holdsD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {T : N M → Real M → N M} {f : Fn M} {k : N M}
+  (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (u : Real M) (h : N M) {a : Γ → N M}
+  {s r : Γ → Real M} (v : Num A a) (e : RV A s) (p : RV A r) :
+  D A fun x => Switch.holds k f G E n T b d u h (a x) (s x) (r x)
+IU222FO.Decode.Switch.outer_cut.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d : N M} {G : M.obj}
+  {E u : Real M} {h : N M} (ad : AD M) (y : Chart k f) (t : Indices M T)
+  (e : ∀ (s : Real M), AE M fun r => ∃ a, Switch.holds k f G E n T b d u h a s r) :
+  ∃ a, Thin (fun s => ¬Thin (fun r => ¬Switch.holds k f G E n T b d u h a s r) (S 1)) (S 1)
+IU222FO.Decode.Switch.hold_ae.{u} {M : Model} {T L : N M → Real M → N M} {f g : Fn M} {k n b d : N M} {G : M.obj}
+  {E : Real M} (g₀ : Chart d g) (l : 0 < d) (e : Separated k f G E n T b d L g) :
+  ∃ u, ∀ (h : N M) (s : Real M), AE M fun r => ∃ a, Switch.holds k f G E n T b d u h a s r
+IU222FO.Decode.Switch.broad_from.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d a : N M} {G : M.obj}
+  {E u : Real M} {m h z : N M} (y : Chart k f) (t : Indices M T)
+  (e : Thin (fun s => ¬Thin (fun r => ¬Switch.holds k f G E n T b d u h a s r) (S 1)) (S 1)) (w : 0 < h) (l : 0 < z)
+  (j : a ≤ m) (q : a ≤ z) :
+  Switch.Broad m (Switch.levelNorm m (weighted h z) z m) (Switch.composite k f G E n T b d u m h z)
+IU222FO.Decode.Switch.broad_cut.{u} {M : Model} {T L : N M → Real M → N M} {f g : Fn M} {k n b d : N M} {G : M.obj}
+  {E : Real M} (ad : AD M) (y : Chart k f) (t : Indices M T) (g₀ : Chart d g) (l : 0 < d)
+  (e : Separated k f G E n T b d L g) :
+  ∃ u,
+    ∀ (h : N M),
+      0 < h →
+        ∃ m,
+          ∀ (z : N M),
+            m ≤ z →
+              0 < z → Switch.Broad m (Switch.levelNorm m (weighted h z) z m) (Switch.composite k f G E n T b d u m h z)
+IU222FO.Decode.Switch.fineD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {T : N M → Real M → N M} {f : Fn M} {k : N M}
+  (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (u : Real M) {i c m z : Γ → N M}
+  {r s : Γ → Real M} (v : RV A r) (p : RV A s) (a : Num A i) (w : Num A c) (l : Num A m) (q : Num A z) :
+  D A fun x => Switch.fine k f G E n T b d u (r x) (s x) (i x) (c x) (m x) (z x)
+IU222FO.Decode.Switch.settledD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {T : N M → Real M → N M} {f : Fn M} {k : N M}
+  (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (u : Real M) {c m a : Γ → N M}
+  {r s : Γ → Real M} (v : RV A r) (p : RV A s) (w : Num A c) (l : Num A m) (q : Num A a) :
+  D A fun x => Switch.settled k f G E n T b d u (r x) (s x) (c x) (m x) (a x)
+IU222FO.Decode.Switch.steadyD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {T : N M → Real M → N M} {f : Fn M} {k : N M}
+  (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M T) (b d : N M) (u : Real M) {c : Γ → N M}
+  {r s : Γ → Real M} (v : RV A r) (p : RV A s) (w : Num A c) :
+  D A fun x => Switch.steady k f G E n T b d u (r x) (s x) (c x)
+IU222FO.Decode.Switch.steady_up.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d a : N M} {G : M.obj}
+  {E r s u : Real M} {c : N M} (p : c ≤ a) (v : Switch.steady k f G E n T b d u r s c) :
+  Switch.steady k f G E n T b d u r s a
+IU222FO.Decode.Switch.reach_steady.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d : N M} {G : M.obj}
+  {E r : Real M} {F : Real M → Real M} (y : Chart k f) (t : Indices M T) (u : Real M)
+  (a : Switch.Control k f G E n T b d F r) : ∃ c, Switch.steady k f G E n T b d u r (F r) c
+IU222FO.Decode.Switch.bound_up.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d i a : N M} {G : M.obj}
+  {E u : Real M} {c h : N M} {Y₀ : N M → Real M → Real M} (p : c ≤ h) (v : Switch.BoundAt k f G E n T b d u a Y₀ i c) :
+  Switch.BoundAt k f G E n T b d u a Y₀ i h
+IU222FO.Decode.Switch.scale_family.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d : N M} {G : M.obj}
+  {E : Real M} {Y₀ : N M → Real M → Real M} (ad : AD M) (y : Chart k f) (t : Indices M T) (u : Real M) (a l : N M)
+  (v : Switch.Actions M Y₀) (e : ∀ (i : N M), AE M (Switch.Control k f G E n T b d (Y₀ i))) :
+  ∃ c, ∀ (i : N M), i < l → Switch.BoundAt k f G E n T b d u a Y₀ i c
+IU222FO.Decode.Switch.laggingD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {T : N M → Real M → N M} {f : Fn M} {k : N M}
+  {Y₀ : N M → Real M → Real M} (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M T) (b d : N M)
+  (u : Real M) (v : Switch.Actions M Y₀) (c m : N M) {i j : Γ → N M} {r : Γ → Real M} (p : Num A i) (q : Num A j)
+  (x : RV A r) : D A fun s => Switch.Lagging k f G E n T b d u Y₀ c m (i s) (j s) (r s)
+IU222FO.Decode.Switch.anti_lag.{u} {M : Model} (k : N M) (f : Fn M) (G : M.obj) (E : Real M) (n : N M)
+  (T : N M → Real M → N M) (b d : N M) (u : Real M) (Y : N M → Real M → Real M) (c m i : N M) :
+  AntitoneR (Switch.Lagging k f G E n T b d u Y c m i)
+IU222FO.Decode.Switch.grid_family.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k : N M}
+  {Y₀ : N M → Real M → Real M} (ad : AD M) (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M T)
+  (b d : N M) (u : Real M) (v : Switch.Actions M Y₀) (c m l a : N M) :
+  ∃ j, ∀ (i : N M), i < l → Thin (Switch.Lagging k f G E n T b d u Y₀ c m i j) (S (S a))
+IU222FO.Decode.Switch.calibrate.{u} {M : Model} (a c : N M) :
+  ∃ h,
+    0 < h ∧ IU863.Labels.Walsh.volume a * IU863.Labels.Walsh.num c ≤ IU863.Labels.Walsh.num h * IU863.Labels.Walsh.num h
+IU222FO.Decode.Switch.actual_soft.{u} {M : Model} {n a c h : N M} {H R : IU863.Labels.Walsh.Z M} (c₀ : 0 < c)
+  (v : IU863.Labels.Walsh.volume a * IU863.Labels.Walsh.num c ≤ IU863.Labels.Walsh.num h * IU863.Labels.Walsh.num h)
+  (e : 0 ≤ R)
+  (t :
+    IU863.Labels.Walsh.num h * IU863.Labels.Walsh.num h * R ≤
+      IU863.Labels.Walsh.num n * IU863.Labels.Walsh.num n * (4 * IU863.Labels.Walsh.num c * H)) :
+  IU863.Labels.Walsh.volume a * R ≤ Switch.cap n H
+IU222FO.Decode.Switch.soft_at.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d i j a : N M} {G : M.obj}
+  {x C E u : Real M} {m c h z : N M} {Y₀ : N M → Real M → Real M} (o : Obstruction x n G C E) (y : Chart k f)
+  (t : Indices M T) (w : 0 < h) (c₀ : 0 < c)
+  (q : IU863.Labels.Walsh.volume a * IU863.Labels.Walsh.num c ≤ IU863.Labels.Walsh.num h * IU863.Labels.Walsh.num h)
+  (e : Switch.Symmetry x (Y₀ i)) (p : Switch.BoundAt k f G E n T b d u a Y₀ i c)
+  (g : Thin (Switch.Lagging k f G E n T b d u Y₀ c m i j) (S (S a))) (l : j ≤ z) (v : 0 < z) :
+  have B := Switch.composite k f G E n T b d u m h z;
+  have H := Switch.levelNorm m (weighted h z) z m;
+  Thin (fun r => ¬IU863.Labels.Walsh.volume a * Switch.delta m B r (Y₀ i r) ≤ Switch.cap n H) (S a)
+IU222FO.Decode.Switch.soft_family.{u} {M : Model} {T : N M → Real M → N M} {f : Fn M} {k n b d a : N M} {G : M.obj}
+  {x C E u : Real M} {c h l : N M} {Y₀ : N M → Real M → Real M} (ad : AD M) (o : Obstruction x n G C E) (y : Chart k f)
+  (t : Indices M T) (w : 0 < h) (c₀ : 0 < c)
+  (q : IU863.Labels.Walsh.volume a * IU863.Labels.Walsh.num c ≤ IU863.Labels.Walsh.num h * IU863.Labels.Walsh.num h)
+  (m : N M) (v : Switch.Actions M Y₀) (e : ∀ (i : N M), Switch.Symmetry x (Y₀ i))
+  (p : ∀ (i : N M), i < l → Switch.BoundAt k f G E n T b d u a Y₀ i c) :
+  ∃ j,
+    ∀ (z : N M),
+      j ≤ z →
+        0 < z →
+          Switch.Soft m a (Switch.cap n (Switch.levelNorm m (weighted h z) z m))
+            (Switch.composite k f G E n T b d u m h z) l Y₀
+IU222FO.Decode.Switch.common3.{u} {M : Model} (a b c : N M) : ∃ i, 0 < i ∧ a ≤ i ∧ b ≤ i ∧ c ≤ i
+IU222FO.Decode.Switch.bank_control.{u} {M : Model} {T : N M → Real M → N M} {f g : Fn M} {k n d : N M} {G : M.obj}
+  {x C E : Real M} (ad : AD M) (o : Obstruction x n G C E) (y : Chart k f) (p : n ≤ pow k) (t : Indices M T) (b : N M)
+  (g₀ : Chart d g) (v : 0 < d) (a i : N M) : AE M (Switch.Control k f G E n T b d (Switch.bank d a i))
+IU222FO.Decode.Switch.simultaneous_scale.{u} {M : Model} {T : N M → Real M → N M} {f g : Fn M} {k n d : N M} {G : M.obj}
+  {x C E : Real M} (ad : AD M) (o : Obstruction x n G C E) (y : Chart k f) (p : n ≤ pow k) (t : Indices M T) (b : N M)
+  (g₀ : Chart d g) (v : 0 < d) (a : N M) (u : Real M) :
+  ∃ c,
+    0 < c ∧
+      (∀ (j : N M), j < eight M → Switch.BoundAt k f G E n T b d u a (Switch.bank d 0) j c) ∧
+        (∀ (j : N M), j < eight M → Switch.BoundAt k f G E n T b d u a (Switch.bank d 1) j c) ∧
+          ∀ (j : N M), j < Switch.baseDelay d → Switch.BoundAt k f G E n T b d u a IU863.Labels.Walsh.toggleBit j c
+IU222FO.Decode.Switch.soft_cut.{u} {M : Model} {T : N M → Real M → N M} {f g : Fn M} {k n d : N M} {G : M.obj}
+  {x C E : Real M} (ad : AD M) (o : Obstruction x n G C E) (y : Chart k f) (p : n ≤ pow k) (t : Indices M T) (b : N M)
+  (g₀ : Chart d g) (v : 0 < d) (a : N M) (u : Real M) :
+  ∃ h,
+    0 < h ∧
+      ∀ (m : N M),
+        ∃ j,
+          ∀ (z : N M),
+            j ≤ z →
+              0 < z →
+                have B := Switch.composite k f G E n T b d u m h z;
+                have R := Switch.cap n (Switch.levelNorm m (weighted h z) z m);
+                (∀ (i : N M), i = 0 ∨ i = 1 → Switch.Soft m a R B (eight M) (Switch.bank d i)) ∧
+                  Switch.Soft m a R B (Switch.baseDelay d) IU863.Labels.Walsh.toggleBit
+IU222FO.Decode.Switch.no_separation.{u} {M : Model} {T L : N M → Real M → N M} {f g : Fn M} {k n b d : N M} {G : M.obj}
+  {x C E : Real M} (ad : AD M) (o : Obstruction x n G C E) (y : Chart k f) (p : n ≤ pow k) (t : Indices M T)
+  (g₀ : Chart d g) (v : 0 < d) : ¬Separated k f G E n T b d L g
+IU222FO.Decode.Switch.simultaneous.{u} {M : Model} {T : N M → Real M → N M} {f g : Fn M} {k n d : N M} {G : M.obj}
+  {x C E : Real M} {U V₀ : N M → Real M → N M} {p₀ : Fn M} (ad : AD M) (o : Obstruction x n G C E) (y : Chart k f)
+  (p : n ≤ pow k) (g₀ : Chart d g) (b₀ : Chart (Decode.twice d) p₀) (t : Triple G E n d T U V₀) :
+  Switch.StraightThree k f G E n d T U V₀
+IU222FO.Decode.Switch.generic_anchor.{u} {M : Model} {T L : N M → Real M → N M} {f : Fn M} {k n b d : N M} {G : M.obj}
+  {E : Real M} (y : Chart k f) (t : Indices M T) (v : 0 < d) (g : Labeling G E n b d L)
+  (e : Straight k f G E n T b d L) : AE M fun s => AE M (Switch.tracked k f G E n T b d L s)
+IU222FO.Decode.Switch.joint_anchor.{u} {M : Model} {T : N M → Real M → N M} {f g : Fn M} {k n d : N M} {G : M.obj}
+  {x C E : Real M} {U V₀ : N M → Real M → N M} {p₀ : Fn M} (ad : AD M) (o : Obstruction x n G C E) (y : Chart k f)
+  (p : n ≤ pow k) (g₀ : Chart d g) (b₀ : Chart (Decode.twice d) p₀) (z : ProfileResidue k f G E n d T U V₀ g p₀) :
+  AE M fun s => OnTape k f G E n d T U V₀ g p₀ s ∧ AE M (Switch.togetherAt k f G E n d T U V₀ g p₀ s)
+IU222FO.Decode.Stopping.offD.{u} {M : Model} {U : Real M → Prop} {F : Real M → N M} (u : Region M U) (f : IndexD M F) :
+  IndexD M (off U F)
+IU222FO.Decode.Stopping.off_le.{u} {M : Model} (U : Real M → Prop) (F : Real M → N M) (r : Real M) : off U F r ≤ F r
+IU222FO.Decode.Stopping.billD.{u} {M : Model} {J F : Real M → N M} (z : N M) (v : IndexD M J) (f : IndexD M F) :
+  IndexD M (bill z J F)
+IU222FO.Decode.Stopping.rest.{u} {M : Model} {a z : N M} (w : a ≤ z) : plus a (IU823FO.cut z a) = z
+IU222FO.Decode.Stopping.rest_le.{u} {M : Model} {a z : N M} (w : a ≤ z) : IU823FO.cut z a ≤ z
+IU222FO.Decode.Stopping.complement_charge.{u} {M : Model} {Q U : Real M → Prop} {a z : N M} (ad : AD M) (q : Region M Q)
+  (u : Region M U) (w : a ≤ z) (e : Decode.Under (timesCost z (testCost U Q)) (timesCost a (units Q))) :
+  Decode.Under (timesCost (IU823FO.cut z a) (units Q)) (timesCost z (units fun r => Q r ∧ ¬U r))
+IU222FO.Decode.Stopping.off_cost.{u} {M : Model} {Q U : Real M → Prop} {F : Real M → N M} {b n : N M} (ad : AD M)
+  (q : Region M Q) (u : Region M U) (f : IndexD M F) (l : b ≤ n) (v : ∀ (r : Real M), Q r → F r = b) :
+  Decode.Under (timesCost b (units fun r => Q r ∧ ¬U r)) (layers (off U F) n Q)
+IU222FO.Decode.Stopping.bill_piece.{u} {M : Model} {Q U : Real M → Prop} {J F : Real M → N M} {a b n z : N M}
+  (ad : AD M) (q : Region M Q) (u : Region M U) (f : IndexD M F) (t : IndexD M J) (l : b ≤ n)
+  (v : ∀ (r : Real M), Q r → F r = b) (w : a ≤ z) (y : ∀ (r : Real M), Q r → J r = a)
+  (e : Decode.Under (timesCost z (testCost U Q)) (timesCost a (units Q))) :
+  Decode.Under (layers (bill z J F) (weighted z n) Q) (timesCost z (layers (off U F) n Q))
+IU222FO.Decode.Stopping.penalty_charge.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M} {F : Real M → N M}
+  {T : N M → Real M → Prop} {n : N M} (ad : AD M) (p : Region M P) (x : SignalD M X) (y : SignalD M Y)
+  (t : ChoiceDef M T) (i z j : N M) (f : IndexD M F) (l : ∀ (r : Real M), F r ≤ n) (e : Known P X Y j F) :
+  Decode.Under (layers (bill z (rankAt P X Y T i z j) F) (weighted z n) P) (timesCost z (layers (off (T i) F) n P))
+IU222FO.Decode.Stopping.spentD.{u} {M : Model} {X : Real M → Real M} {B : N M → Real M → N M} (x : SignalD M X)
+  (o d a : N M) (u : Indices M B) : Indices M (spent X o d a B)
+IU222FO.Decode.Stopping.haltD.{u} {M : Model} {X : Real M → Real M} {B : N M → Real M → N M} (x : SignalD M X)
+  (o d a c : N M) (u : Indices M B) : Indices M (halt X o d a c B)
+IU222FO.Decode.Stopping.halt_le.{u} {M : Model} (X : Real M → Real M) (o d a c : N M) (B : N M → Real M → N M) (j : N M)
+  (r : Real M) : halt X o d a c B j r ≤ B j r
+IU222FO.Decode.Stopping.tally_known.{u} {M : Model} {R : N M → Real M → N M} {i : N M} {r s : Real M} (v : Indices M R)
+  (h : ∀ (j : N M), j < i → R j r = R j s) : tally R i r = tally R i s
+IU222FO.Decode.Stopping.halt_past.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M} {B : N M → Real M → N M}
+  {d o : N M} (x : SignalD M X) (a c : N M) (u : Indices M B) (h : Stopping.past P X Y o d B) :
+  Stopping.past P X Y o d (halt X o d a c B)
+IU222FO.Decode.Stopping.stopped_bound.{u} {M : Model} {X : Real M → Real M} {B : N M → Real M → N M} {b : N M}
+  (x : SignalD M X) (o d a c : N M) (u : Indices M B) (h : ∀ (j : N M) (r : Real M), B j r ≤ b) (m : N M) (r : Real M) :
+  tally (spent X o d a (halt X o d a c B)) m r ≤ plus c b
+IU222FO.Decode.Stopping.layers_below.{u} {M : Model} {P : Real M → Prop} {F : Real M → N M} {b m : N M} (ad : AD M)
+  (p : Region M P) (v : IndexD M F) (u : ∀ (r : Real M), F r ≤ m) (e : ∀ (r : Real M), F r ≤ b) :
+  Decode.Under (layers F m P) (timesCost b (units P))
+IU222FO.Decode.Stopping.reserveD.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M} {B : N M → Real M → N M}
+  (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (o d a z : N M) (u : Indices M B) :
+  Indices M (Stopping.reserve P X Y o d a z B)
+IU222FO.Decode.Stopping.reserve_le.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M} {B : N M → Real M → N M}
+  {b : N M} (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (o d a z : N M)
+  (w : ∀ (i : N M) (r : Real M), B i r ≤ b) (j : N M) (r : Real M) : Stopping.reserve P X Y o d a z B j r ≤ weighted z b
+IU222FO.Decode.Stopping.reserve_one.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M} {B : N M → Real M → N M}
+  {b d o : N M} (ad : AD M) (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (a z : N M) (u : Indices M B)
+  (w : ∀ (i : N M) (r : Real M), B i r ≤ b) (e : Stopping.past P X Y o d B) (j : N M) :
+  Decode.Under (layers (Stopping.reserve P X Y o d a z B j) (weighted z b) P)
+    (timesCost z (layers (spent X o d a B j) b P))
+IU222FO.Decode.Stopping.reserve_sum.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M} {B : N M → Real M → N M}
+  {b d o : N M} (ad : AD M) (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (a z : N M) (u : Indices M B)
+  (w : ∀ (i : N M) (r : Real M), B i r ≤ b) (e : Stopping.past P X Y o d B) (m : N M) :
+  Decode.Under (layers (tally (Stopping.reserve P X Y o d a z B) m) (weighted m (weighted z b)) P)
+    (timesCost z (layers (tally (spent X o d a B) m) (weighted m b) P))
+IU222FO.Decode.Stopping.stopped_total.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M}
+  {B : N M → Real M → N M} {b d o : N M} (ad : AD M) (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (a z c : N M)
+  (u : Indices M B) (w : ∀ (i : N M) (r : Real M), B i r ≤ b) (e : Stopping.past P X Y o d B) (m : N M) :
+  Decode.Under (layers (tally (Stopping.reserve P X Y o d a z (halt X o d a c B)) m) (weighted m (weighted z b)) P)
+    (timesCost (weighted z (plus c b)) (units P))
+IU222FO.Decode.Stopping.stopped_penalty.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M}
+  {B : N M → Real M → N M} {b d o : N M} (ad : AD M) (p : Region M P) (x : SignalD M X) (y : SignalD M Y)
+  (a z c q : N M) (u : Indices M B) (w : ∀ (i : N M) (r : Real M), B i r ≤ b) (e : Stopping.past P X Y o d B)
+  (m : N M) : MassLE (Danger P X Y o d a z c q B m) P q (weighted z (plus c b))
+IU222FO.Decode.Stopping.strainD.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M} {B : N M → Real M → N M}
+  (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (o d a z : N M) (u : Indices M B) :
+  Indices M (strain P X Y o d a z B)
+IU222FO.Decode.Stopping.strain_le.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M} {B : N M → Real M → N M}
+  {z : N M} (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (o d a : N M) (v : ∀ (i : N M) (r : Real M), B i r ≤ z)
+  (j : N M) (r : Real M) : strain P X Y o d a z B j r ≤ square z
+IU222FO.Decode.Stopping.strain_past.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M} {B : N M → Real M → N M}
+  (o d a z : N M) (v : ∀ (i : N M) (r s : Real M), Y r = Y s → B i r = B i s) :
+  Stopping.past P X Y o d (strain P X Y o d a z B)
+IU222FO.Decode.Stopping.penalty_formula.{u} {M : Model} (P : Real M → Prop) (X Y : Real M → Real M) (o d a z : N M)
+  (B : N M → Real M → N M) (i : N M) (r : Real M) :
+  Penalty P X Y o d a z B i r =
+    weighted (IU823FO.cut z (digitScore P X Y o d z i a r)) (square (gap (digitScore P X Y o d z i a r) (B i r)))
+IU222FO.Decode.Stopping.penalty_tail.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M}
+  {B : N M → Real M → N M} {z : N M} (ad : AD M) (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (o d a : N M)
+  (h : 0 < z) (u : Indices M B) (v : ∀ (i : N M) (r : Real M), B i r ≤ z)
+  (t : ∀ (i : N M) (r s : Real M), Y r = Y s → B i r = B i s) (c q m : N M) :
+  MassLE (Excess P X Y o d a z B c q m) P q (S c)
+IU222FO.Decode.Stopping.Bank.row.{u} {M : Model} {W : N M → N M → Real M → N M} (w : Bank M W) (z : N M) :
+  Indices M (W z)
+IU222FO.Decode.Stopping.Bank.sum.{u} {M : Model} {W : N M → N M → Real M → N M} (w : Bank M W) :
+  Bank M fun z => tally (W z)
+IU222FO.Decode.Stopping.cappedD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {D₀ : N M → N M → Real M → N M}
+  (u : Bank M D₀) {c : Γ → N M} {r : Γ → Real M} (v : Num A c) (w : RV A r) : D A fun t => Capped D₀ (c t) (r t)
+IU222FO.Decode.Stopping.tooHighD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {D₁ : N M → N M → Real M → N M}
+  (u : Bank M D₁) {q m i : Γ → N M} {r : Γ → Real M} (v : Num A q) (x : Num A m) (y : Num A i) (w : RV A r) :
+  D A fun t => TooHigh D₁ (q t) (m t) (i t) (r t)
+IU222FO.Decode.Stopping.coBoundD.{u} {M : Model} {D₁ : N M → N M → Real M → N M} (u : Bank M D₁) : Region M (CoBound D₁)
+IU222FO.Decode.Stopping.block_bound.{u} {M : Model} {P : Real M → Prop} {c m q : N M} {D₀ D₁ : N M → N M → Real M → N M}
+  (ad : AD M) (p : Region M P) (h : Bank M D₀) (v : Bank M D₁)
+  (f : ∀ (z : N M), 0 < z → MassLE (Stopping.Trunc P D₀ D₁ c q m z) P q (S c)) :
+  MassLE (fun r => ∃ i, blocked P D₀ D₁ c q m i r) P q (S c)
+IU222FO.Decode.Stopping.no_unbounded.{u} {M : Model} {P : Real M → Prop} {c : N M} {D₀ D₁ : N M → N M → Real M → N M}
+  (ad : AD M) (p : Region M P) (h : Bank M D₀) (v : Bank M D₁)
+  (w : ∀ (z i j : N M), i ≤ j → ∀ (r : Real M), D₁ z i r ≤ D₁ z j r)
+  (f : ∀ (q m z : N M), 0 < z → MassLE (Stopping.Trunc P D₀ D₁ c q m z) P q (S c)) :
+  Vanishes fun r => P r ∧ Capped D₀ c r ∧ ¬CoBound D₁ r
+IU222FO.Decode.Stopping.controlledD.{u} {M : Model} {P : Real M → Prop} {D₀ D₁ : N M → N M → Real M → N M}
+  (p : Region M P) (h : Bank M D₀) (v : Bank M D₁) : Region M (controlled P D₀ D₁)
+IU222FO.Decode.Stopping.control_ae.{u} {M : Model} {P : Real M → Prop} {D₀ D₁ : N M → N M → Real M → N M} (ad : AD M)
+  (p : Region M P) (h : Bank M D₀) (v : Bank M D₁) (w : ∀ (z i j : N M), i ≤ j → ∀ (r : Real M), D₁ z i r ≤ D₁ z j r)
+  (f : ∀ (c q m z : N M), 0 < z → MassLE (Stopping.Trunc P D₀ D₁ c q m z) P q (S c)) : AE M (controlled P D₀ D₁)
+IU222FO.Decode.Stopping.grid_strain.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M}
+  {W : N M → N M → Real M → N M} (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (o d a : N M) (u : Bank M W) :
+  Bank M fun z => strain P X Y o d a z (W z)
+IU222FO.Decode.Stopping.grid_observed.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M}
+  {W : N M → N M → Real M → N M} (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (o d a : N M) (u : Bank M W) :
+  Bank M (observed P X Y o d a W)
+IU222FO.Decode.Stopping.grid_penalty.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M}
+  {W : N M → N M → Real M → N M} (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (o d a : N M) (u : Bank M W) :
+  Bank M fun z => Penalty P X Y o d a z (W z)
+IU222FO.Decode.Stopping.penalty_ae.{u} {M : Model} {P : Real M → Prop} {X Y : Real M → Real M}
+  {W : N M → N M → Real M → N M} (ad : AD M) (p : Region M P) (x : SignalD M X) (y : SignalD M Y) (o d a : N M)
+  (u : Bank M W) (v : ∀ (z i : N M) (r : Real M), W z i r ≤ z)
+  (t : ∀ (z i : N M) (r s : Real M), Y r = Y s → W z i r = W z i s) :
+  AE M (controlled P (observed P X Y o d a W) (charged P X Y o d a W))
+IU222FO.Decode.Stopping.pricedD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {d k : N M} {f g : Fn M}
+  {J₀ : N M → Real M → N M} {W : Directions.Stream M} (y : Chart k f) (G : M.obj) (E : Real M) (n : N M)
+  (t : Indices M J₀) (o : N M) (p : Chart d g) (r : Real M) (i : N M) (w : StreamD M W) {j c m z : Γ → N M}
+  (e : Num A j) (a : Num A c) (l : Num A m) (b : Num A z) :
+  D A fun x => priced k f G E n J₀ o d g r i W (j x) (c x) (m x) (z x)
+IU222FO.Decode.Stopping.price_cap.{u} {M : Model} {d i k n o : N M} {r : Real M} {G : M.obj} {E : Real M} {f g : Fn M}
+  {J₀ : N M → Real M → N M} {W : Directions.Stream M} (y : Chart k f) (t : Indices M J₀) (p : Chart d g)
+  (w : StreamD M W) (e : ∀ (v : Real M), Nonzero d v → Close (traceAt k f G E n J₀ o d r i v) W) :
+  ∃ c, ∀ (m : N M), ∃ a, ∀ (z : N M), a ≤ z → ∀ (j : N M), j < pow d → priced k f G E n J₀ o d g r i W j c m z
+IU222FO.Decode.Stopping.tally_cast.{u} {M : Model} {B : N M → Real M → N M} (h : Indices M B) (n : N M) (r : Real M) :
+  IU863.Labels.Walsh.num (tally B n r) = IU863.Labels.Walsh.sum n fun i => IU863.Labels.Walsh.num (B i r)
+IU222FO.Decode.Stopping.sum_one.{u} {M : Model} {a n : N M} {J : N M → IU863.Labels.Walsh.Z M}
+  (q : IU863.Labels.Walsh.ZI J) (v : ∀ (i : N M), 0 ≤ J i) (p : a < n) : J a ≤ IU863.Labels.Walsh.sum n J
+IU222FO.Decode.Stopping.cover_tally.{u} {M : Model} {B : N M → Real M → N M} {c m n : N M} {r : Real M}
+  {A₀ : N M → N M → N M} (h : Indices M B) (u : IU863.Labels.Walsh.ZII fun i j => IU863.Labels.Walsh.num (A₀ i j))
+  (a :
+    ∀ (i : N M), i < n → (IU863.Labels.Walsh.sum m fun j => IU863.Labels.Walsh.num (A₀ i j)) ≤ IU863.Labels.Walsh.num c)
+  (p : ∀ (j : N M), j < m → B j r ≠ 0 → ∃ i, i < n ∧ A₀ i j = B j r) : tally B m r ≤ weighted n c
+IU222FO.Decode.Stopping.other_word.{u} {M : Model} {a d j o : N M} {r : Real M} {g : Fn M} (p : Chart d g)
+  (w : IU821FO.Level d a) (q : digitWord o d j r ≠ a) :
+  ∃ i, i < pow d ∧ Nonzero d (unword (g i)) ∧ displaced o d j r (unword (g i)) = a
+IU222FO.Decode.Stopping.costsD.{u} {M : Model} {d k : N M} {f g : Fn M} {J₀ : N M → Real M → N M}
+  {W : Directions.Stream M} (y : Chart k f) (G : M.obj) (E : Real M) (n : N M) (t : Indices M J₀) (o : N M)
+  (p : Chart d g) (r : Real M) (i : N M) (w : StreamD M W) (z : N M) :
+  IU863.Labels.Walsh.ZII fun a j => IU863.Labels.Walsh.num (costTable k f G E n J₀ o d g r i W z a j)
+IU222FO.Decode.Stopping.costs_cap.{u} {M : Model} {c d i j k m n o z : N M} {r : Real M} {G : M.obj} {E : Real M}
+  {f g : Fn M} {J₀ : N M → Real M → N M} {W : Directions.Stream M} (y : Chart k f) (t : Indices M J₀) (w : StreamD M W)
+  (e : priced k f G E n J₀ o d g r i W j c m z) :
+  (IU863.Labels.Walsh.sum m fun l => IU863.Labels.Walsh.num (costTable k f G E n J₀ o d g r i W z j l)) ≤
+    IU863.Labels.Walsh.num (weighted c (square z))
+IU222FO.Decode.Stopping.pickedD.{u} {M : Model} {k : N M} {f : Fn M} {J₀ : N M → Real M → N M} (y : Chart k f)
+  (G : M.obj) (t : Indices M J₀) : SignalD M (picked k f G J₀)
+IU222FO.Decode.Stopping.guideD.{u} {M : Model} {k : N M} {f : Fn M} {J₀ L : N M → Real M → N M} (y : Chart k f)
+  (G : M.obj) (E : Real M) (n : N M) (t : Indices M J₀) (o d : N M) (e : Indices M L) (s : Real M) :
+  Bank M (guide k f G E n J₀ o d L s)
+IU222FO.Decode.Stopping.guide_range.{u} {M : Model} {k : N M} {f : Fn M} {J₀ : N M → Real M → N M} (y : Chart k f)
+  (G : M.obj) (E : Real M) (n : N M) (t : Indices M J₀) (o d : N M) (L : N M → Real M → N M) (s : Real M) (z j : N M)
+  (r : Real M) : guide k f G E n J₀ o d L s z j r ≤ z
