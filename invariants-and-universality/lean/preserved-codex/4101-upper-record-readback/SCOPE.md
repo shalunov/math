@@ -1,0 +1,1 @@
+§4.10.1 scoped whole physical upper-record readback: if all genuine keys are in the common real test word, equal actual restrictions give same scalar, optional parent presence/label and emitted parent/main words; each ordered actual semantic triple key/integer and emitted word agrees. Endpoint for exact upper placement, no genuine dense range asserted.

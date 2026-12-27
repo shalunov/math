@@ -1,0 +1,614 @@
+module IU881CellAudit
+git blob 5e2e8a922f45abb981f1a95bdca105b701416133
+source sha256 3f773bfdde788fe2674472b13d0868794279c1899ac9581d7418ab95a409c4d7
+cc53f0ffec3dcf36aea647c2d50f0c28fda974ed50a6a179a53429af08e85f04  run/inputs.sha256
+f2cee07fe529624e342f2b72e6a71a8c9d6ab224586819b415efe291edf9623f  run/source-order.tsv
+lean -t0 -j2 -DautoImplicit=false -DwarningAsError=true -R src -o run/objects/IU881CellAudit.olean src/IU881CellAudit.lean
+IU881.Freeze.obstructs.{u} {M : IU823FO.Model} (p : IU823FO.Real M) (G B : M.obj) : Prop
+IU881.Freeze.imageAt.{u} (M : IU823FO.Model) (B : M.obj) (n : IU823FO.N M) (x : IU823FO.Real M) : IU823FO.Real M
+IU862.Native.Bridge.native_fair_existsUnique.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) :
+  ∃! μ, IU862.Native.Bridge.NativeFair M μ
+IU862.Native.Bridge.native_fair_cylinder.{u} {M : IU823FO.Model} {μ : M.obj} (p : IU862.Native.Bridge.NativeFair M μ)
+  (n : IU823FO.N M) (r : IU823FO.Real M) :
+  ∃ k,
+    IU822Internal.DiagProb.twoPower n.v k ∧
+      IU822Internal.DiagProb.rationalValue
+        (IU862.Native.Bridge.liftCut M (IU823FO.read M μ (IU862.Native.Iteration.Raw.TapeCylinder M n r)))
+        (IU823FO.N.v 1) k
+IU881.Freeze.observation_cell_balance.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} (ad : IU823FO.AD M)
+  (e : IU881.Freeze.obstructs p G B) : ∃! μ, IU862.Native.Bridge.NativeFair M μ ∧ IU881.Freeze.cellBalance M G B μ
+IU881.Freeze.observation_martingale_readback.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M}
+  (ad : IU823FO.AD M) (e : IU881.Freeze.obstructs p G B) :
+  ∃! μ,
+    IU862.Native.Bridge.NativeFair M μ ∧
+      IU881.Freeze.cellBalance M G B μ ∧ IU881.Freeze.boundedPrices M G B μ ∧ IU881.Freeze.observationReadback M G B μ
+def IU881.Freeze.observation.{u} : (M : IU823FO.Model) → M.obj → M.obj → IU823FO.Real M → IU823FO.Real M :=
+fun M G B x =>
+  if ∃ i, IU881.Freeze.live M G B i x then IU881.Freeze.imageAt M B (IU881.Freeze.firstLive M G B x) x
+  else IU881.zeroTape M
+def IU881.Freeze.observationCell.{u} : (M : IU823FO.Model) → M.obj → M.obj → IU823FO.N M → M.obj :=
+fun M G B w => IU881.Freeze.tapeSet M fun x => IU821FO.InCyl (IU881.Freeze.observation M G B x) w
+def IU881.Freeze.cellMass.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → IU823FO.N M → M.obj :=
+fun M G B μ w => IU823FO.read M μ (IU881.Freeze.observationCell M G B w)
+def IU881.Freeze.jointMass.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → IU823FO.N M → IU823FO.N M → M.obj :=
+fun M G B μ a w => IU823FO.read M μ (IU881.Freeze.jointCell M G B a w)
+def IU881.Freeze.cellBalance.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → Prop :=
+fun M G B μ =>
+  IU881.Freeze.wordTable M (IU862.Native.Arithmetic.ActualBorel M) (IU881.Freeze.observationCell M G B) ∧
+    IU881.Freeze.wordTable M (IU862.Native.Arithmetic.NumberCuts M) (IU881.Freeze.cellMass M G B μ) ∧
+      IU881.Freeze.cellMass M G B μ (IU881.Freeze.emptyWord M) = IU862.Native.Arithmetic.CutOne M ∧
+        IU881.Freeze.splitsMass M (IU881.Freeze.cellMass M G B μ) ∧
+          ∀ (a : IU823FO.N M),
+            IU881.Freeze.wordTable M (IU862.Native.Arithmetic.ActualBorel M) (IU881.Freeze.jointCell M G B a) ∧
+              IU881.Freeze.wordTable M (IU862.Native.Arithmetic.NumberCuts M) (IU881.Freeze.jointMass M G B μ a) ∧
+                IU881.Freeze.jointMass M G B μ a (IU881.Freeze.emptyWord M) =
+                    IU823FO.read M μ (IU881.Freeze.inputCell M a) ∧
+                  (∃ k,
+                      IU822Internal.DiagProb.twoPower (IU823FO.lo a).v k ∧
+                        IU822Internal.DiagProb.rationalValue
+                          (IU862.Native.Bridge.liftCut M (IU881.Freeze.jointMass M G B μ a (IU881.Freeze.emptyWord M)))
+                          (IU823FO.N.v 1) k) ∧
+                    IU881.Freeze.splitsMass M (IU881.Freeze.jointMass M G B μ a) ∧
+                      ∀ (w : IU823FO.N M),
+                        IU881.Freeze.unitPair M (IU881.Freeze.cellMass M G B μ w) (IU881.Freeze.jointMass M G B μ a w)
+def IU881.Freeze.ratio.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj :=
+fun M d l => if d = M.empty then M.empty else M.sUnion (IU881.Freeze.fitting M d l)
+def IU881.Freeze.boundedPrices.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → Prop :=
+fun M G B μ =>
+  ∀ (a : IU823FO.N M),
+    IU881.Freeze.wordTable M (IU862.Native.Arithmetic.NumberCuts M) (IU881.Freeze.prediction M G B μ a) ∧
+      (∀ (y : IU823FO.Real M),
+          IU881.Freeze.wordTable M (IU862.Native.Arithmetic.NumberCuts M) (IU881.Freeze.priceOn M G B μ a y)) ∧
+        (∀ (x : IU823FO.Real M) (n : IU823FO.N M),
+            IU823FO.read M (IU823FO.read M (IU881.Freeze.pathGraph M G B μ a) x.v) n.v =
+              IU881.Freeze.priceOn M G B μ a (IU881.Freeze.observation M G B x) n) ∧
+          (∀ (w : IU823FO.N M),
+              IU881.Freeze.quotientAt M (IU881.Freeze.cellMass M G B μ w) (IU881.Freeze.jointMass M G B μ a w)
+                (IU881.Freeze.prediction M G B μ a w)) ∧
+            IU881.Freeze.splitsMass M fun w =>
+              IU862.Native.Arithmetic.CutMul M (IU881.Freeze.cellMass M G B μ w) (IU881.Freeze.prediction M G B μ a w)
+def IU881.Freeze.tendsToCut.{u} : (M : IU823FO.Model) → (IU823FO.N M → M.obj) → M.obj → Prop :=
+fun M f L =>
+  (∀ (q : IU862.Native.Arithmetic.QPos M),
+      IU862.Native.Arithmetic.cutHas L q → ∃ n, ∀ (k : IU823FO.N M), n ≤ k → IU862.Native.Arithmetic.cutHas (f k) q) ∧
+    ∀ (q r : IU862.Native.Arithmetic.QPos M),
+      IU862.Native.Arithmetic.QLt q r →
+        ¬IU862.Native.Arithmetic.cutHas L q → ∃ n, ∀ (k : IU823FO.N M), n ≤ k → ¬IU862.Native.Arithmetic.cutHas (f k) r
+def IU881.Freeze.delayedReadback.{u} : (M : IU823FO.Model) →
+  M.obj → M.obj → M.obj → M.obj → M.obj → IU823FO.N M → Prop :=
+fun M G B μ E S a =>
+  IU881.Freeze.wordTable M (IU881.Freeze.wordRows M (IU862.Native.Arithmetic.ActualBorel M))
+      (IU881.Freeze.delayRow M G B E) ∧
+    (IU881.Freeze.wordTable M (IU881.Freeze.wordRows M (IU862.Native.Arithmetic.NumberCuts M)) fun n =>
+        IU881.Freeze.stoppedWeights M G B μ (IU881.Freeze.waitFor M G B E n) a) ∧
+      (∀ (n : IU823FO.N M),
+          IU881.Maps M M.omega (IU862.Native.Arithmetic.ActualBorel M) (IU881.Freeze.delayRow M G B E n) ∧
+            IU862.Native.Iteration.Raw.DisjointRoster M (IU881.Freeze.delayRow M G B E n) ∧
+              IU862.Native.Arithmetic.RosterUnion M (IU881.Freeze.delayRow M G B E n) = E ∧
+                (∀ (w : IU823FO.N M),
+                    IU823FO.read M (IU881.Freeze.stoppedWeights M G B μ (IU881.Freeze.waitFor M G B E n) a) w.v =
+                      IU862.Native.Arithmetic.CutMul M
+                        (IU823FO.read M μ (IU823FO.read M (IU881.Freeze.delayRow M G B E n) w.v))
+                        (IU881.Freeze.prediction M G B μ a w)) ∧
+                  (∀ (w : IU823FO.N M) (x : IU823FO.Real M),
+                      M.mem x.v (IU823FO.read M (IU881.Freeze.delayRow M G B E n) w.v) →
+                        IU881.Freeze.delayedPrice M G B μ E a n x = IU881.Freeze.prediction M G B μ a w) ∧
+                    IU881.Maps M M.omega (IU862.Native.Arithmetic.NumberCuts M)
+                        (IU881.Freeze.stoppedWeights M G B μ (IU881.Freeze.waitFor M G B E n) a) ∧
+                      IU862.Native.Arithmetic.CountableCutSum M
+                          (IU881.Freeze.stoppedWeights M G B μ (IU881.Freeze.waitFor M G B E n) a) =
+                        IU823FO.read M μ (IU881.Freeze.marked M a E)) ∧
+        (∀ (x : IU823FO.Real M),
+            IU881.Freeze.wordTable M (IU862.Native.Arithmetic.NumberCuts M) fun n =>
+              IU881.Freeze.delayedPrice M G B μ E a n x) ∧
+          ∀ (x : IU823FO.Real M),
+            M.mem x.v S →
+              M.mem x.v E →
+                IU881.Freeze.tendsToCut M (fun n => IU881.Freeze.delayedPrice M G B μ E a n x)
+                  (IU881.Freeze.limitPrice M G B μ a (IU881.Freeze.observation M G B x))
+def IU881.Freeze.observationReadback.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → Prop :=
+fun M G B μ =>
+  ∃ S,
+    M.mem S (IU862.Native.Arithmetic.ActualBorel M) ∧
+      IU823FO.read M μ S = IU862.Native.Arithmetic.CutOne M ∧
+        ∀ (a : IU823FO.N M),
+          IU881.Maps M (IU882.C M) (IU862.Native.Arithmetic.NumberCuts M) (IU881.Freeze.limitGraph M G B μ a) ∧
+            (∀ (y : IU823FO.Real M),
+                IU823FO.read M (IU881.Freeze.limitGraph M G B μ a) y.v = IU881.Freeze.limitPrice M G B μ a y ∧
+                  M.sub (IU881.Freeze.limitPrice M G B μ a y) (IU862.Native.Arithmetic.CutOne M)) ∧
+              (∀ (pull : Bool) (q : IU862.Native.Arithmetic.QPos M),
+                  M.mem
+                    (IU881.Freeze.tapeSet M fun x =>
+                      IU862.Native.Arithmetic.cutHas
+                        (IU881.Freeze.limitPrice M G B μ a (IU881.Freeze.nameAt M G B pull x)) q)
+                    (IU862.Native.Arithmetic.ActualBorel M)) ∧
+                (∀ (x : IU823FO.Real M),
+                    M.mem x.v S →
+                      IU881.Freeze.tendsToCut M (IU881.Freeze.priceOn M G B μ a (IU881.Freeze.observation M G B x))
+                        (IU881.Freeze.limitPrice M G B μ a (IU881.Freeze.observation M G B x))) ∧
+                  (∀ (E : M.obj), IU881.Freeze.obsCover M G B E E → IU881.Freeze.delayedReadback M G B μ E S a) ∧
+                    ∀ (w : IU823FO.N M),
+                      IU881.Freeze.delayedReadback M G B μ (IU881.Freeze.observationCell M G B w) S a ∧
+                        ∀ (n : IU823FO.N M),
+                          IU862.Native.Arithmetic.CountableCutSum M
+                              (IU881.Freeze.stoppedWeights M G B μ
+                                (IU881.Freeze.waitFor M G B (IU881.Freeze.observationCell M G B w) n) a) =
+                            IU881.Freeze.jointMass M G B μ a w
+IU881.Freeze.firstLive.{u} (M : IU823FO.Model) (G B : M.obj) (x : IU823FO.Real M) : IU823FO.N M
+'IU881.Freeze.firstLive' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.firstLive_num.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {r : Γ → IU823FO.Real M}
+  (G B : M.obj) (v : IU823FO.RV A r) : IU823FO.Num A fun t => IU881.Freeze.firstLive M G B (r t)
+'IU881.Freeze.firstLive_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.firstLive_spec.{u} {M : IU823FO.Model} {G B : M.obj} {x : IU823FO.Real M}
+  (h : ∃ i, IU881.Freeze.live M G B i x) :
+  IU823FO.Machine.Smallest (fun i => IU881.Freeze.live M G B i x) (IU881.Freeze.firstLive M G B x)
+'IU881.Freeze.firstLive_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observation.{u} (M : IU823FO.Model) (G B : M.obj) (x : IU823FO.Real M) : IU823FO.Real M
+'IU881.Freeze.observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observationV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {r : Γ → IU823FO.Real M}
+  (G B : M.obj) (v : IU823FO.RV A r) : IU823FO.RV A fun t => IU881.Freeze.observation M G B (r t)
+'IU881.Freeze.observationV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observation_graph.{u} (M : IU823FO.Model) (G B : M.obj) :
+  IU881.Maps M (M.power M.omega) (M.power M.omega)
+    (IU881.graphOn M (M.power M.omega) fun t => (IU881.Freeze.observation M G B (IU823FO.view M t)).v)
+'IU881.Freeze.observation_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observation_first.{u} {M : IU823FO.Model} {G B : M.obj} {x : IU823FO.Real M} {n : IU823FO.N M}
+  (h : IU823FO.Machine.Smallest (fun i => IU881.Freeze.live M G B i x) n) :
+  IU881.Freeze.observation M G B x = IU881.Freeze.imageAt M B n x
+'IU881.Freeze.observation_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observation_conull.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M}
+  (e : IU881.Freeze.obstructs p G B) :
+  IU881.Fair M fun x =>
+    IU881.Freeze.live M G B (IU881.Freeze.firstLive M G B x) x ∧
+      IU881.Freeze.observation M G B x = IU881.Freeze.imageAt M B (IU881.Freeze.firstLive M G B x) x
+'IU881.Freeze.observation_conull' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observation_degree.{u} {M : IU823FO.Model} {G B : M.obj} {p x : IU823FO.Real M} {n : IU823FO.N M}
+  (e : IU881.Freeze.obstructs p G B) (a : IU881.Freeze.live M G B n x) :
+  IU823FO.degree (IU881.Freeze.observation M G B x) = IU823FO.degree (IU881.Freeze.imageAt M B n x)
+'IU881.Freeze.observation_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onPiece.{u} (M : IU823FO.Model) (G B : M.obj) (w i : IU823FO.N M) (x : IU823FO.Real M) : Prop
+'IU881.Freeze.onPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onPieceD.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {r : Γ → IU823FO.Real M} (G B : M.obj)
+  {i j : Γ → IU823FO.N M} (a : IU823FO.Num A i) (b : IU823FO.Num A j) (v : IU823FO.RV A r) :
+  IU823FO.D A fun t => IU881.Freeze.onPiece M G B (i t) (j t) (r t)
+'IU881.Freeze.onPieceD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onPiece_cylinders.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M}
+  (e : IU881.Freeze.obstructs p G B) (w i : IU823FO.N M) :
+  ∃ l,
+    ∀ (x y : IU823FO.Real M),
+      IU881.Freeze.live M G B i x →
+        IU881.Freeze.live M G B i y →
+          IU821FO.InCyl y (IU821FO.Cyl x l) → (IU881.Freeze.onPiece M G B w i x ↔ IU881.Freeze.onPiece M G B w i y)
+'IU881.Freeze.onPiece_cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onPiece_closed.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M}
+  (e : IU881.Freeze.obstructs p G B) (w i : IU823FO.N M) : IU821FO.Overt fun x => ¬IU881.Freeze.onPiece M G B w i x
+'IU881.Freeze.onPiece_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observation_word.{u} (M : IU823FO.Model) (G B : M.obj) (w : IU823FO.N M) (x : IU823FO.Real M) :
+  IU821FO.InCyl (IU881.Freeze.observation M G B x) w ↔
+    (∃ i, IU881.Freeze.onPiece M G B w i x ∧ ¬∃ j < i, IU881.Freeze.live M G B j x) ∨
+      IU821FO.InCyl (IU881.zeroTape M) w ∧ ¬∃ j, IU881.Freeze.live M G B j x
+'IU881.Freeze.observation_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tapeSet.{u} (M : IU823FO.Model) (P : IU823FO.Real M → Prop) : M.obj
+'IU881.Freeze.tapeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tapeSet_mem.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} (d : IU821FO.Region M P) (t : M.obj) :
+  M.mem t (IU881.Freeze.tapeSet M P) ↔ M.mem t (IU882.C M) ∧ P (IU823FO.view M t)
+'IU881.Freeze.tapeSet_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tapeSet_real.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} (d : IU821FO.Region M P)
+  (x : IU823FO.Real M) : M.mem x.v (IU881.Freeze.tapeSet M P) ↔ P x
+'IU881.Freeze.tapeSet_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.closed_borel.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} (d : IU821FO.Region M P)
+  (h : IU821FO.Overt fun x => ¬P x) : M.mem (IU881.Freeze.tapeSet M P) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.closed_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tapeSequence.{u} (M : IU823FO.Model) (F : IU823FO.N M → IU823FO.Real M → Prop) : Prop
+'IU881.Freeze.tapeSequence' does not depend on any axioms
+IU881.Freeze.tape_ex.{u} {M : IU823FO.Model} {F : IU823FO.N M → IU823FO.Real M → Prop}
+  (d : IU881.Freeze.tapeSequence M F) : IU821FO.Region M fun x => ∃ i, F i x
+'IU881.Freeze.tape_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tapeRoster.{u} (M : IU823FO.Model) (F : IU823FO.N M → IU823FO.Real M → Prop) : M.obj
+'IU881.Freeze.tapeRoster' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tape_roster.{u} {M : IU823FO.Model} {F : IU823FO.N M → IU823FO.Real M → Prop}
+  (d : IU881.Freeze.tapeSequence M F)
+  (s : ∀ (i : IU823FO.N M), M.mem (IU881.Freeze.tapeSet M (F i)) (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Maps M M.omega (IU862.Native.Arithmetic.ActualBorel M) (IU881.Freeze.tapeRoster M F) ∧
+    (∀ (i : IU823FO.N M), IU823FO.read M (IU881.Freeze.tapeRoster M F) i.v = IU881.Freeze.tapeSet M (F i)) ∧
+      (IU881.Freeze.tapeSet M fun x => ∃ i, F i x) = IU862.Native.Arithmetic.RosterUnion M (IU881.Freeze.tapeRoster M F)
+'IU881.Freeze.tape_roster' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.roster_borel.{u} {M : IU823FO.Model} {F : IU823FO.N M → IU823FO.Real M → Prop}
+  (d : IU881.Freeze.tapeSequence M F)
+  (s : ∀ (i : IU823FO.N M), M.mem (IU881.Freeze.tapeSet M (F i)) (IU862.Native.Arithmetic.ActualBorel M)) :
+  M.mem (IU881.Freeze.tapeSet M fun x => ∃ i, F i x) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.roster_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.live_borel.{u} (M : IU823FO.Model) (G B : M.obj) :
+  M.mem (IU881.Freeze.tapeSet M fun x => ∃ i, IU881.Freeze.live M G B i x) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.live_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.earlier.{u} (M : IU823FO.Model) (G B : M.obj) (i : IU823FO.N M) (x : IU823FO.Real M) : Prop
+'IU881.Freeze.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.earlierD.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {r : Γ → IU823FO.Real M} (G B : M.obj)
+  {i : Γ → IU823FO.N M} (a : IU823FO.Num A i) (v : IU823FO.RV A r) :
+  IU823FO.D A fun t => IU881.Freeze.earlier M G B (i t) (r t)
+'IU881.Freeze.earlierD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.earlier_borel.{u} (M : IU823FO.Model) (G B : M.obj) (i : IU823FO.N M) :
+  M.mem (IU881.Freeze.tapeSet M (IU881.Freeze.earlier M G B i)) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.earlier_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onFirst.{u} (M : IU823FO.Model) (G B : M.obj) (w i : IU823FO.N M) (x : IU823FO.Real M) : Prop
+'IU881.Freeze.onFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onFirst_seq.{u} (M : IU823FO.Model) (G B : M.obj) (w : IU823FO.N M) :
+  IU881.Freeze.tapeSequence M (IU881.Freeze.onFirst M G B w)
+'IU881.Freeze.onFirst_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onFirst_borel.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} (e : IU881.Freeze.obstructs p G B)
+  (w i : IU823FO.N M) :
+  M.mem (IU881.Freeze.tapeSet M (IU881.Freeze.onFirst M G B w i)) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.onFirst_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observationCell.{u} (M : IU823FO.Model) (G B : M.obj) (w : IU823FO.N M) : M.obj
+'IU881.Freeze.observationCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observationCellV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} (G B : M.obj)
+  {i : Γ → IU823FO.N M} (a : IU823FO.Num A i) : IU823FO.V A fun t => IU881.Freeze.observationCell M G B (i t)
+'IU881.Freeze.observationCellV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observationCell_mem.{u} {M : IU823FO.Model} (G B : M.obj) (w : IU823FO.N M) (z : M.obj) :
+  M.mem z (IU881.Freeze.observationCell M G B w) ↔
+    M.mem z (IU882.C M) ∧ IU821FO.InCyl (IU881.Freeze.observation M G B (IU823FO.view M z)) w
+'IU881.Freeze.observationCell_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observationCell_borel.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M}
+  (e : IU881.Freeze.obstructs p G B) (w : IU823FO.N M) :
+  M.mem (IU881.Freeze.observationCell M G B w) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.observationCell_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.inputCell.{u} (M : IU823FO.Model) (a : IU823FO.N M) : M.obj
+'IU881.Freeze.inputCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.inputCell_spec.{u} {M : IU823FO.Model} (a : IU823FO.N M) (t : M.obj) :
+  M.mem t (IU881.Freeze.inputCell M a) ↔ M.mem t (IU882.C M) ∧ IU821FO.InCyl (IU823FO.view M t) a
+'IU881.Freeze.inputCell_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.inputCell_eq.{u} {M : IU823FO.Model} (a : IU823FO.Real M) (k : IU823FO.N M) :
+  IU881.Freeze.inputCell M (IU821FO.Cyl a k) = IU862.Native.Iteration.Raw.TapeCylinder M k a
+'IU881.Freeze.inputCell_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.inputCellV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M}
+  (a : IU823FO.Num A i) : IU823FO.V A fun t => IU881.Freeze.inputCell M (i t)
+'IU881.Freeze.inputCellV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.jointCell.{u} (M : IU823FO.Model) (G B : M.obj) (a w : IU823FO.N M) : M.obj
+'IU881.Freeze.jointCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.jointCellV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i j : Γ → IU823FO.N M} (G B : M.obj)
+  (a : IU823FO.Num A i) (b : IU823FO.Num A j) : IU823FO.V A fun t => IU881.Freeze.jointCell M G B (i t) (j t)
+'IU881.Freeze.jointCellV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.jointCell_spec.{u} {M : IU823FO.Model} (G B : M.obj) (a w : IU823FO.N M) (x : IU823FO.Real M) :
+  M.mem x.v (IU881.Freeze.jointCell M G B a w) ↔ IU821FO.InCyl x a ∧ IU821FO.InCyl (IU881.Freeze.observation M G B x) w
+'IU881.Freeze.jointCell_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.jointCell_borel.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M}
+  (e : IU881.Freeze.obstructs p G B) (a w : IU823FO.N M) :
+  M.mem (IU881.Freeze.jointCell M G B a w) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.jointCell_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.canonical_word.{u} {M : IU823FO.Model} {n w : IU823FO.N M} (h : IU821FO.Level n w) (x : IU823FO.Real M) :
+  IU821FO.InCyl x w ↔ w = IU821FO.Cyl x n
+'IU881.Freeze.canonical_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.next_word.{u} {M : IU823FO.Model} {n w : IU823FO.N M} (h : IU821FO.Level n w) (x : IU823FO.Real M)
+  {b : IU823FO.N M} (d : b = 0 ∨ b = 1) : IU821FO.InCyl x (IU821FO.extend w b) ↔ IU821FO.InCyl x w ∧ b = IU823FO.bit x n
+'IU881.Freeze.next_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.cellFork.{u} (M : IU823FO.Model) (X Y Z : M.obj) : Prop
+'IU881.Freeze.cellFork' does not depend on any axioms
+IU881.Freeze.fork_intro.{u} {M : IU823FO.Model} {X Y Z : M.obj} (e : ∀ (t : M.obj), M.mem t X ↔ M.mem t Y ∨ M.mem t Z)
+  (d : ∀ (t : M.obj), ¬(M.mem t Y ∧ M.mem t Z)) : IU881.Freeze.cellFork M X Y Z
+'IU881.Freeze.fork_intro' depends on axioms: [propext]
+IU881.Freeze.observation_fork.{u} {M : IU823FO.Model} {n w : IU823FO.N M} (G B : M.obj) (h : IU821FO.Level n w) :
+  IU881.Freeze.cellFork M (IU881.Freeze.observationCell M G B w)
+    (IU881.Freeze.observationCell M G B (IU821FO.extend w 0)) (IU881.Freeze.observationCell M G B (IU821FO.extend w 1))
+'IU881.Freeze.observation_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.joint_fork.{u} {M : IU823FO.Model} {n w : IU823FO.N M} (G B : M.obj) (a : IU823FO.N M)
+  (h : IU821FO.Level n w) :
+  IU881.Freeze.cellFork M (IU881.Freeze.jointCell M G B a w) (IU881.Freeze.jointCell M G B a (IU821FO.extend w 0))
+    (IU881.Freeze.jointCell M G B a (IU821FO.extend w 1))
+'IU881.Freeze.joint_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.fork_mass.{u} {M : IU823FO.Model} {μ X Y Z : M.obj} (m : IU862.Native.Arithmetic.BorelProbability M μ)
+  (f : IU881.Freeze.cellFork M X Y Z) (b : M.mem Y (IU862.Native.Arithmetic.ActualBorel M))
+  (c : M.mem Z (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU823FO.read M μ X = IU862.Native.Arithmetic.CutAdd M (IU823FO.read M μ Y) (IU823FO.read M μ Z)
+'IU881.Freeze.fork_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.wordGraph.{u} (M : IU823FO.Model) (f : IU823FO.N M → M.obj) : M.obj
+'IU881.Freeze.wordGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.wordTable.{u} (M : IU823FO.Model) (Y : M.obj) (f : IU823FO.N M → M.obj) : Prop
+'IU881.Freeze.wordTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.word_table.{u} {M : IU823FO.Model} {Y : M.obj} {f : IU823FO.N M → M.obj}
+  (v : IU823FO.V (IU823FO.base M) fun t => f (IU823FO.asN M t)) (d : ∀ (w : IU823FO.N M), M.mem (f w) Y) :
+  IU881.Freeze.wordTable M Y f
+'IU881.Freeze.word_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.cellMass.{u} (M : IU823FO.Model) (G B μ : M.obj) (w : IU823FO.N M) : M.obj
+'IU881.Freeze.cellMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.jointMass.{u} (M : IU823FO.Model) (G B μ : M.obj) (a w : IU823FO.N M) : M.obj
+'IU881.Freeze.jointMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.cellMassV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M} (G B μ : M.obj)
+  (d : IU823FO.Num A i) : IU823FO.V A fun t => IU881.Freeze.cellMass M G B μ (i t)
+'IU881.Freeze.cellMassV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.jointMassV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i j : Γ → IU823FO.N M}
+  (G B μ : M.obj) (d : IU823FO.Num A i) (b : IU823FO.Num A j) :
+  IU823FO.V A fun t => IU881.Freeze.jointMass M G B μ (i t) (j t)
+'IU881.Freeze.jointMassV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.unitPair.{u} (M : IU823FO.Model) (D L : M.obj) : Prop
+'IU881.Freeze.unitPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.cell_bounds.{u} {M : IU823FO.Model} {G B μ : M.obj} {p : IU823FO.Real M}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) (a w : IU823FO.N M) :
+  IU881.Freeze.unitPair M (IU881.Freeze.cellMass M G B μ w) (IU881.Freeze.jointMass M G B μ a w)
+'IU881.Freeze.cell_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.splitsMass.{u} (M : IU823FO.Model) (f : IU823FO.N M → M.obj) : Prop
+'IU881.Freeze.splitsMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.cell_splits.{u} {M : IU823FO.Model} {G B μ : M.obj} {p : IU823FO.Real M}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) :
+  IU881.Freeze.splitsMass M (IU881.Freeze.cellMass M G B μ)
+'IU881.Freeze.cell_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.joint_splits.{u} {M : IU823FO.Model} {G B μ : M.obj} {p : IU823FO.Real M}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) (a : IU823FO.N M) :
+  IU881.Freeze.splitsMass M (IU881.Freeze.jointMass M G B μ a)
+'IU881.Freeze.joint_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.emptyWord.{u} (M : IU823FO.Model) : IU823FO.N M
+'IU881.Freeze.emptyWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.emptyWord_full.{u} (M : IU823FO.Model) (G B : M.obj) :
+  IU881.Freeze.observationCell M G B (IU881.Freeze.emptyWord M) = IU882.C M
+'IU881.Freeze.emptyWord_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.emptyWord_joint.{u} (M : IU823FO.Model) (G B : M.obj) (a : IU823FO.N M) :
+  IU881.Freeze.jointCell M G B a (IU881.Freeze.emptyWord M) = IU881.Freeze.inputCell M a
+'IU881.Freeze.emptyWord_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.cellBalance.{u} (M : IU823FO.Model) (G B μ : M.obj) : Prop
+'IU881.Freeze.cellBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.native_cell_balance.{u} {M : IU823FO.Model} {G B μ : M.obj} {p : IU823FO.Real M}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) : IU881.Freeze.cellBalance M G B μ
+'IU881.Freeze.native_cell_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observation_cell_balance.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} (ad : IU823FO.AD M)
+  (e : IU881.Freeze.obstructs p G B) : ∃! μ, IU862.Native.Bridge.NativeFair M μ ∧ IU881.Freeze.cellBalance M G B μ
+'IU881.Freeze.observation_cell_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.fitting.{u} (M : IU823FO.Model) (d l : M.obj) : M.obj
+'IU881.Freeze.fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.fitting_mem.{u} {M : IU823FO.Model} (d l r : M.obj) :
+  M.mem r (IU881.Freeze.fitting M d l) ↔
+    M.mem r (IU862.Native.Arithmetic.NumberCuts M) ∧ M.sub (IU862.Native.Arithmetic.CutMul M d r) l
+'IU881.Freeze.fitting_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ratio.{u} (M : IU823FO.Model) (d l : M.obj) : M.obj
+'IU881.Freeze.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ratioV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {f g : Γ → M.obj} (a : IU823FO.V A f)
+  (b : IU823FO.V A g) : IU823FO.V A fun t => IU881.Freeze.ratio M (f t) (g t)
+'IU881.Freeze.ratioV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ratio_mem.{u} {M : IU823FO.Model} {d : M.obj} (h : d ≠ M.empty) (l t : M.obj) :
+  M.mem t (IU881.Freeze.ratio M d l) ↔
+    ∃ r, M.mem r (IU862.Native.Arithmetic.NumberCuts M) ∧ M.sub (IU862.Native.Arithmetic.CutMul M d r) l ∧ M.mem t r
+'IU881.Freeze.ratio_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ratio_cut.{u} (M : IU823FO.Model) (d l : M.obj) :
+  M.mem (IU881.Freeze.ratio M d l) (IU862.Native.Arithmetic.NumberCuts M)
+'IU881.Freeze.ratio_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ratio_fits.{u} {M : IU823FO.Model} {d : M.obj} (a : M.mem d (IU862.Native.Arithmetic.NumberCuts M))
+  (h : d ≠ M.empty) (l : M.obj) : M.sub (IU862.Native.Arithmetic.CutMul M d (IU881.Freeze.ratio M d l)) l
+'IU881.Freeze.ratio_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.reserve_gap.{u} {M : IU823FO.Model} {l r : M.obj} (a : M.mem l (IU862.Native.Arithmetic.NumberCuts M))
+  (b : M.mem r (IU862.Native.Arithmetic.NumberCuts M)) (e : ¬M.sub l r) :
+  ∃ q, M.sub (IU862.Native.Arithmetic.CutAdd M r (IU862.Native.Arithmetic.RationalCut M q)) l
+'IU881.Freeze.reserve_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.mass_cancel.{u} {M : IU823FO.Model} {d r s : M.obj} (a : M.mem d (IU862.Native.Arithmetic.NumberCuts M))
+  (h : d ≠ M.empty) (b : M.sub d (IU862.Native.Arithmetic.CutOne M))
+  (c : M.mem r (IU862.Native.Arithmetic.NumberCuts M)) (f : M.mem s (IU862.Native.Arithmetic.NumberCuts M))
+  (u : M.sub s (IU862.Native.Arithmetic.CutOne M))
+  (v : M.sub (IU862.Native.Arithmetic.CutMul M d r) (IU862.Native.Arithmetic.CutMul M d s)) : M.sub r s
+'IU881.Freeze.mass_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ratio_bounded.{u} {M : IU823FO.Model} {d l : M.obj} (v : IU881.Freeze.unitPair M d l) :
+  M.sub (IU881.Freeze.ratio M d l) (IU862.Native.Arithmetic.CutOne M)
+'IU881.Freeze.ratio_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ratio_zero.{u} {M : IU823FO.Model} {d l : M.obj} (v : IU881.Freeze.unitPair M d l) (h : d = M.empty) :
+  l = M.empty ∧ IU881.Freeze.ratio M d l = M.empty
+'IU881.Freeze.ratio_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ratio_exact.{u} {M : IU823FO.Model} {d l : M.obj} (v : IU881.Freeze.unitPair M d l) :
+  IU862.Native.Arithmetic.CutMul M d (IU881.Freeze.ratio M d l) = l
+'IU881.Freeze.ratio_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ratio_unique.{u} {M : IU823FO.Model} {d l r : M.obj} (v : IU881.Freeze.unitPair M d l) (h : d ≠ M.empty)
+  (c : M.mem r (IU862.Native.Arithmetic.NumberCuts M)) (b : M.sub r (IU862.Native.Arithmetic.CutOne M))
+  (e : IU862.Native.Arithmetic.CutMul M d r = l) : r = IU881.Freeze.ratio M d l
+'IU881.Freeze.ratio_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.prediction.{u} (M : IU823FO.Model) (G B μ : M.obj) (a w : IU823FO.N M) : M.obj
+'IU881.Freeze.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.predictionV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i j : Γ → IU823FO.N M}
+  (G B μ : M.obj) (c : IU823FO.Num A i) (d : IU823FO.Num A j) :
+  IU823FO.V A fun t => IU881.Freeze.prediction M G B μ (i t) (j t)
+'IU881.Freeze.predictionV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.priceOn.{u} (M : IU823FO.Model) (G B μ : M.obj) (a : IU823FO.N M) (y : IU823FO.Real M) (n : IU823FO.N M) :
+  M.obj
+'IU881.Freeze.priceOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.priceOnV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i j : Γ → IU823FO.N M}
+  {r : Γ → IU823FO.Real M} (G B μ : M.obj) (c : IU823FO.Num A i) (v : IU823FO.RV A r) (d : IU823FO.Num A j) :
+  IU823FO.V A fun t => IU881.Freeze.priceOn M G B μ (i t) (r t) (j t)
+'IU881.Freeze.priceOnV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.adapted_price.{u} {M : IU823FO.Model} {n : IU823FO.N M} (G B μ : M.obj) (a : IU823FO.N M)
+  {x y : IU823FO.Real M} (t : IU821FO.Agree (IU881.Freeze.observation M G B x) (IU881.Freeze.observation M G B y) n) :
+  IU881.Freeze.priceOn M G B μ a (IU881.Freeze.observation M G B x) n =
+    IU881.Freeze.priceOn M G B μ a (IU881.Freeze.observation M G B y) n
+'IU881.Freeze.adapted_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.cell_price.{u} {M : IU823FO.Model} {n w : IU823FO.N M} (G B μ : M.obj) (a : IU823FO.N M)
+  (x : IU823FO.Real M) (h : IU821FO.Level n w) (c : M.mem x.v (IU881.Freeze.observationCell M G B w)) :
+  IU881.Freeze.priceOn M G B μ a (IU881.Freeze.observation M G B x) n = IU881.Freeze.prediction M G B μ a w
+'IU881.Freeze.cell_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.quotientAt.{u} (M : IU823FO.Model) (d l r : M.obj) : Prop
+'IU881.Freeze.quotientAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.prediction_spec.{u} {M : IU823FO.Model} {G B μ : M.obj} {p : IU823FO.Real M}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) (a w : IU823FO.N M) :
+  IU881.Freeze.quotientAt M (IU881.Freeze.cellMass M G B μ w) (IU881.Freeze.jointMass M G B μ a w)
+    (IU881.Freeze.prediction M G B μ a w)
+'IU881.Freeze.prediction_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weighted_successor.{u} {M : IU823FO.Model} {G B μ : M.obj} {p : IU823FO.Real M} {n w : IU823FO.N M}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) (a : IU823FO.N M)
+  (h : IU821FO.Level n w) :
+  IU862.Native.Arithmetic.CutMul M (IU881.Freeze.cellMass M G B μ w) (IU881.Freeze.prediction M G B μ a w) =
+    IU862.Native.Arithmetic.CutAdd M
+      (IU862.Native.Arithmetic.CutMul M (IU881.Freeze.cellMass M G B μ (IU821FO.extend w 0))
+        (IU881.Freeze.prediction M G B μ a (IU821FO.extend w 0)))
+      (IU862.Native.Arithmetic.CutMul M (IU881.Freeze.cellMass M G B μ (IU821FO.extend w 1))
+        (IU881.Freeze.prediction M G B μ a (IU821FO.extend w 1)))
+'IU881.Freeze.weighted_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.prediction_table.{u} (M : IU823FO.Model) (G B μ : M.obj) (a : IU823FO.N M) :
+  IU881.Freeze.wordTable M (IU862.Native.Arithmetic.NumberCuts M) (IU881.Freeze.prediction M G B μ a)
+'IU881.Freeze.prediction_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.path_table.{u} (M : IU823FO.Model) (G B μ : M.obj) (a : IU823FO.N M) (y : IU823FO.Real M) :
+  IU881.Freeze.wordTable M (IU862.Native.Arithmetic.NumberCuts M) (IU881.Freeze.priceOn M G B μ a y)
+'IU881.Freeze.path_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.pathGraph.{u} (M : IU823FO.Model) (G B μ : M.obj) (a : IU823FO.N M) : M.obj
+'IU881.Freeze.pathGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.path_read.{u} (M : IU823FO.Model) (G B μ : M.obj) (a : IU823FO.N M) (x : IU823FO.Real M)
+  (n : IU823FO.N M) :
+  IU823FO.read M (IU823FO.read M (IU881.Freeze.pathGraph M G B μ a) x.v) n.v =
+    IU881.Freeze.priceOn M G B μ a (IU881.Freeze.observation M G B x) n
+'IU881.Freeze.path_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.boundedPrices.{u} (M : IU823FO.Model) (G B μ : M.obj) : Prop
+'IU881.Freeze.boundedPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observation_bounded_martingale.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M}
+  (ad : IU823FO.AD M) (e : IU881.Freeze.obstructs p G B) :
+  ∃! μ, IU862.Native.Bridge.NativeFair M μ ∧ IU881.Freeze.cellBalance M G B μ ∧ IU881.Freeze.boundedPrices M G B μ
+'IU881.Freeze.observation_bounded_martingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.firstTest.{u} {M : IU823FO.Model} (P : IU823FO.N M → Prop) (w : IU823FO.N M) : Prop
+'IU881.Freeze.firstTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.firstTestD.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M}
+  {P : IU823FO.N M → Prop} (d : IU821FO.LocalPred M P) (a : IU823FO.Num A i) :
+  IU823FO.D A fun t => IU881.Freeze.firstTest P (i t)
+'IU881.Freeze.firstTestD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.firstTest_cyl.{u} {M : IU823FO.Model} (P : IU823FO.N M → Prop) (y : IU823FO.Real M) (n : IU823FO.N M) :
+  IU881.Freeze.firstTest P (IU821FO.Cyl y n) ↔ IU823FO.Machine.Smallest (fun j => P (IU821FO.Cyl y j)) n
+'IU881.Freeze.firstTest_cyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopCell.{u} (M : IU823FO.Model) (G B : M.obj) (P : IU823FO.N M → Prop) (w : IU823FO.N M) : M.obj
+'IU881.Freeze.stopCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopCell_spec.{u} {M : IU823FO.Model} (G B : M.obj) (P : IU823FO.N M → Prop) (w : IU823FO.N M)
+  (t : M.obj) :
+  M.mem t (IU881.Freeze.stopCell M G B P w) ↔
+    IU881.Freeze.firstTest P w ∧ M.mem t (IU881.Freeze.observationCell M G B w)
+'IU881.Freeze.stopCell_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopCellV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M}
+  {P : IU823FO.N M → Prop} (G B : M.obj) (d : IU821FO.LocalPred M P) (a : IU823FO.Num A i) :
+  IU823FO.V A fun t => IU881.Freeze.stopCell M G B P (i t)
+'IU881.Freeze.stopCellV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stop_table.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P) :
+  IU881.Freeze.wordTable M (IU862.Native.Arithmetic.ActualBorel M) (IU881.Freeze.stopCell M G B P)
+'IU881.Freeze.stop_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stop_unique.{u} {M : IU823FO.Model} {G B : M.obj} {P : IU823FO.N M → Prop} {w : IU823FO.N M} {t : M.obj}
+  {v : IU823FO.N M} (a : M.mem t (IU881.Freeze.stopCell M G B P w)) (b : M.mem t (IU881.Freeze.stopCell M G B P v)) :
+  w = v
+'IU881.Freeze.stop_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stop_disjoint.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P) :
+  IU862.Native.Iteration.Raw.DisjointRoster M (IU881.Freeze.wordGraph M (IU881.Freeze.stopCell M G B P))
+'IU881.Freeze.stop_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.hitSet.{u} (M : IU823FO.Model) (G B : M.obj) (P : IU823FO.N M → Prop) : M.obj
+'IU881.Freeze.hitSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.hit_borel.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P) :
+  M.mem (IU881.Freeze.hitSet M G B P) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.hit_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.hit_spec.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P) (t : M.obj) :
+  M.mem t (IU881.Freeze.hitSet M G B P) ↔
+    M.mem t (IU882.C M) ∧ ∃ n, P (IU821FO.Cyl (IU881.Freeze.observation M G B (IU823FO.view M t)) n)
+'IU881.Freeze.hit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopJoint.{u} (M : IU823FO.Model) (G B : M.obj) (P : IU823FO.N M → Prop) (a w : IU823FO.N M) : M.obj
+'IU881.Freeze.stopJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopJoint_table.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P) (a : IU823FO.N M) :
+  IU881.Freeze.wordTable M (IU862.Native.Arithmetic.ActualBorel M) (IU881.Freeze.stopJoint M G B P a)
+'IU881.Freeze.stopJoint_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopJoint_disjoint.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P) (a : IU823FO.N M) :
+  IU862.Native.Iteration.Raw.DisjointRoster M (IU881.Freeze.wordGraph M (IU881.Freeze.stopJoint M G B P a))
+'IU881.Freeze.stopJoint_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.marked.{u} (M : IU823FO.Model) (a : IU823FO.N M) (X : M.obj) : M.obj
+'IU881.Freeze.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.marked_borel.{u} {M : IU823FO.Model} {X : M.obj} (a : IU823FO.N M)
+  (b : M.mem X (IU862.Native.Arithmetic.ActualBorel M)) :
+  M.mem (IU881.Freeze.marked M a X) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.marked_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopJoint_union.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P) (a : IU823FO.N M) :
+  IU862.Native.Arithmetic.RosterUnion M (IU881.Freeze.wordGraph M (IU881.Freeze.stopJoint M G B P a)) =
+    IU881.Freeze.marked M a (IU881.Freeze.hitSet M G B P)
+'IU881.Freeze.stopJoint_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.scaled_sum_le.{u} {M : IU823FO.Model} {L R T U : M.obj}
+  (l : IU881.Maps M M.omega (IU862.Native.Arithmetic.NumberCuts M) L)
+  (r : IU881.Maps M M.omega (IU862.Native.Arithmetic.NumberCuts M) R)
+  (t : M.mem T (IU862.Native.Arithmetic.NumberCuts M)) (u : M.mem U (IU862.Native.Arithmetic.NumberCuts M))
+  (b :
+    ∀ (j : IU823FO.N M),
+      M.sub (IU862.Native.Arithmetic.CutMul M T (IU823FO.read M L j.v))
+        (IU862.Native.Arithmetic.CutMul M U (IU823FO.read M R j.v))) :
+  M.sub (IU862.Native.Arithmetic.CutMul M T (IU862.Native.Arithmetic.CountableCutSum M L))
+    (IU862.Native.Arithmetic.CutMul M U (IU862.Native.Arithmetic.CountableCutSum M R))
+'IU881.Freeze.scaled_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stoppedWeights.{u} (M : IU823FO.Model) (G B μ : M.obj) (P : IU823FO.N M → Prop) (a : IU823FO.N M) : M.obj
+'IU881.Freeze.stoppedWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.inactive_mark.{u} {M : IU823FO.Model} {P : IU823FO.N M → Prop} {w : IU823FO.N M} (G B : M.obj)
+  (a : IU823FO.N M) (h : ¬IU881.Freeze.firstTest P w) : IU881.Freeze.stopJoint M G B P a w = M.empty
+'IU881.Freeze.inactive_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopped_value.{u} {M : IU823FO.Model} {G B μ : M.obj} {p : IU823FO.Real M}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) (P : IU823FO.N M → Prop)
+  (a w : IU823FO.N M) :
+  IU862.Native.Arithmetic.CutMul M (IU823FO.read M μ (IU881.Freeze.stopCell M G B P w))
+      (IU881.Freeze.prediction M G B μ a w) =
+    IU823FO.read M μ (IU881.Freeze.stopJoint M G B P a w)
+'IU881.Freeze.stopped_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopped_graph.{u} {M : IU823FO.Model} {G B μ : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P)
+  (a : IU823FO.N M) :
+  IU881.Freeze.stoppedWeights M G B μ P a =
+    IU862.Native.Iteration.Raw.Values M μ (IU881.Freeze.wordGraph M (IU881.Freeze.stopJoint M G B P a))
+'IU881.Freeze.stopped_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stopped_integral.{u} {M : IU823FO.Model} {G B μ : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P)
+  (a : IU823FO.N M) :
+  IU881.Maps M M.omega (IU862.Native.Arithmetic.NumberCuts M) (IU881.Freeze.stoppedWeights M G B μ P a) ∧
+    IU862.Native.Arithmetic.CountableCutSum M (IU881.Freeze.stoppedWeights M G B μ P a) =
+      IU823FO.read M μ (IU881.Freeze.marked M a (IU881.Freeze.hitSet M G B P))
+'IU881.Freeze.stopped_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.hit_low.{u} {M : IU823FO.Model} {G B μ U : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P)
+  (a : IU823FO.N M) (u : M.mem U (IU862.Native.Arithmetic.NumberCuts M))
+  (b : ∀ (w : IU823FO.N M), P w → M.sub (IU881.Freeze.prediction M G B μ a w) U) :
+  M.sub (IU823FO.read M μ (IU881.Freeze.marked M a (IU881.Freeze.hitSet M G B P)))
+    (IU862.Native.Arithmetic.CutMul M U (IU823FO.read M μ (IU881.Freeze.hitSet M G B P)))
+'IU881.Freeze.hit_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.hit_high.{u} {M : IU823FO.Model} {G B μ U : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) (d : IU821FO.LocalPred M P)
+  (a : IU823FO.N M) (u : M.mem U (IU862.Native.Arithmetic.NumberCuts M))
+  (b : ∀ (w : IU823FO.N M), P w → M.sub U (IU881.Freeze.prediction M G B μ a w)) :
+  M.sub (IU862.Native.Arithmetic.CutMul M U (IU823FO.read M μ (IU881.Freeze.hitSet M G B P)))
+    (IU823FO.read M μ (IU881.Freeze.marked M a (IU881.Freeze.hitSet M G B P)))
+'IU881.Freeze.hit_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.atDepth.{u} (M : IU823FO.Model) (G B t : M.obj) (n : IU823FO.N M) : IU823FO.N M
+'IU881.Freeze.atDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.depth_mem.{u} {M : IU823FO.Model} {t : M.obj} (h : M.mem t (IU882.C M)) (G B : M.obj) (n : IU823FO.N M) :
+  M.mem t (IU881.Freeze.observationCell M G B (IU881.Freeze.atDepth M G B t n))
+'IU881.Freeze.depth_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.obsCover.{u} (M : IU823FO.Model) (G B E U : M.obj) : Prop
+'IU881.Freeze.obsCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.obsCoverD.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {f : Γ → M.obj} (G B E : M.obj)
+  (a : IU823FO.V A f) : IU823FO.D A fun t => IU881.Freeze.obsCover M G B E (f t)
+'IU881.Freeze.obsCoverD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.full_cover.{u} {M : IU823FO.Model} {E : M.obj} (G B : M.obj) (c : M.sub E (IU882.C M)) :
+  IU881.Freeze.obsCover M G B E (IU882.C M)
+'IU881.Freeze.full_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.frequent.{u} (M : IU823FO.Model) (G B E : M.obj) (P : IU823FO.N M → Prop) : Prop
+'IU881.Freeze.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.withinTest.{u} (M : IU823FO.Model) (G B U : M.obj) (P : IU823FO.N M → Prop) (w : IU823FO.N M) : Prop
+'IU881.Freeze.withinTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.withinD.{u} {M : IU823FO.Model} {P : IU823FO.N M → Prop} (G B U : M.obj) (d : IU821FO.LocalPred M P) :
+  IU821FO.LocalPred M (IU881.Freeze.withinTest M G B U P)
+'IU881.Freeze.withinD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.refine_cover.{u} {M : IU823FO.Model} {G B E U : M.obj} {p : IU823FO.Real M} {P : IU823FO.N M → Prop}
+  (e : IU881.Freeze.obstructs p G B) (c : IU881.Freeze.obsCover M G B E U) (d : IU821FO.LocalPred M P)
+  (s : IU881.Freeze.frequent M G B E P) :
+  IU881.Freeze.obsCover M G B E (IU881.Freeze.hitSet M G B (IU881.Freeze.withinTest M G B U P)) ∧
+    M.sub (IU881.Freeze.hitSet M G B (IU881.Freeze.withinTest M G B U P)) U
+'IU881.Freeze.refine_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.coverFloor.{u} (M : IU823FO.Model) (G B μ E : M.obj) : M.obj
+'IU881.Freeze.coverFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.coverFloor_mem.{u} {M : IU823FO.Model} (G B μ E z : M.obj) :
+  M.mem z (IU881.Freeze.coverFloor M G B μ E) ↔
+    ∃ r,
+      M.mem r (IU862.Native.Arithmetic.NumberCuts M) ∧
+        (∀ (U : M.obj), IU881.Freeze.obsCover M G B E U → M.sub r (IU823FO.read M μ U)) ∧ M.mem z r
+'IU881.Freeze.coverFloor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.floor_cut.{u} (M : IU823FO.Model) (G B μ E : M.obj) :
+  M.mem (IU881.Freeze.coverFloor M G B μ E) (IU862.Native.Arithmetic.NumberCuts M)
+'IU881.Freeze.floor_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.floor_le.{u} {M : IU823FO.Model} {G B E U : M.obj} (μ : M.obj) (c : IU881.Freeze.obsCover M G B E U) :
+  M.sub (IU881.Freeze.coverFloor M G B μ E) (IU823FO.read M μ U)
+'IU881.Freeze.floor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.le_floor.{u} {M : IU823FO.Model} {G B μ E L : M.obj} (a : M.mem L (IU862.Native.Arithmetic.NumberCuts M))
+  (b : ∀ (U : M.obj), IU881.Freeze.obsCover M G B E U → M.sub L (IU823FO.read M μ U)) :
+  M.sub L (IU881.Freeze.coverFloor M G B μ E)
+'IU881.Freeze.le_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.floor_bounded.{u} {M : IU823FO.Model} {μ E : M.obj} (m : IU862.Native.Bridge.NativeFair M μ) (G B : M.obj)

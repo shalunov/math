@@ -1,0 +1,1 @@
+§4.10.1 scoped actual single finite rank-specific upper-field test word includes every key and all witness digits for every pair of parent/main/triple words in a genuine internally finite original upper roster. It survives insertion as a contiguous block in the exact candidate U. Upper semantic diagonal and arbitrary dense Core not claimed.

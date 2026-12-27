@@ -1,0 +1,5 @@
+import IU4101UpperRecordReadback
+#check IU4101UpperRecordReadback.parent_readback
+#print axioms IU4101UpperRecordReadback.parent_readback
+#check IU4101UpperRecordReadback.physical_upper_readback
+#print axioms IU4101UpperRecordReadback.physical_upper_readback

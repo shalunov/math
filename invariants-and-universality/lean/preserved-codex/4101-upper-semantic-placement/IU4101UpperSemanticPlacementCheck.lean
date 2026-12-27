@@ -1,0 +1,7 @@
+import IU4101UpperSemanticPlacement
+#check IU4101UpperSemanticPlacement.actual_word_reflects
+#print axioms IU4101UpperSemanticPlacement.actual_word_reflects
+#check IU4101UpperSemanticPlacement.put_test
+#print axioms IU4101UpperSemanticPlacement.put_test
+#check IU4101UpperSemanticPlacement.physical_upper_reflects
+#print axioms IU4101UpperSemanticPlacement.physical_upper_reflects

@@ -1,0 +1,13 @@
+import IU4101UpperFieldRoster
+#check IU4101UpperFieldRoster.all_key_names
+#print axioms IU4101UpperFieldRoster.all_key_names
+#check IU4101UpperFieldRoster.all_word_names
+#print axioms IU4101UpperFieldRoster.all_word_names
+#check IU4101UpperFieldRoster.complete_test_word_code
+#print axioms IU4101UpperFieldRoster.complete_test_word_code
+#check IU4101UpperFieldRoster.test_word_has_keys
+#print axioms IU4101UpperFieldRoster.test_word_has_keys
+#check IU4101UpperFieldRoster.test_word_has_pair
+#print axioms IU4101UpperFieldRoster.test_word_has_pair
+#check IU4101UpperFieldRoster.actual_window_hits
+#print axioms IU4101UpperFieldRoster.actual_window_hits

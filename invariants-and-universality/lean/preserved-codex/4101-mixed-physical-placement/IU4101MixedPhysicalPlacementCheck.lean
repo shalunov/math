@@ -1,0 +1,11 @@
+import IU4101MixedPhysicalPlacement
+#check IU4101MixedPhysicalPlacement.reads_left
+#print axioms IU4101MixedPhysicalPlacement.reads_left
+#check IU4101MixedPhysicalPlacement.reads_right
+#print axioms IU4101MixedPhysicalPlacement.reads_right
+#check IU4101MixedPhysicalPlacement.mixed_rows_separated
+#print axioms IU4101MixedPhysicalPlacement.mixed_rows_separated
+#check IU4101MixedPhysicalPlacement.upper_tests_in_candidate
+#print axioms IU4101MixedPhysicalPlacement.upper_tests_in_candidate
+#check IU4101MixedPhysicalPlacement.actual_mixed_vertex
+#print axioms IU4101MixedPhysicalPlacement.actual_mixed_vertex
