@@ -1,0 +1,30 @@
+# Invariants and Universality §§16.4.10–11
+
+This package closes both printed results in the original IU16410 model semantics. The manuscript is Boundary-of-Universality.tex, lines 3779–3791, at shalunov/math revision 6fcbf322f7427c66d562949b1380a8b2cf5c36c9. See inputs for the original wording, public source coordinates and previous verification records.
+
+## Statements
+
+* IU16410.DouchaMixed.metric_inputs in src/GuestExtension16410.lean proves the original MetricInputs for every ZFCModel.{0} satisfying its own GCH. The isometric_host theorem there gives a GroupCode, a topology and a bi-invariant metric with exact weight at each uncountable internal cardinal. Each guest gets an internal homomorphism preserving and reflecting every strict cut for every original pair.
+* IU16410.fixed_cardinal_consistency_16410 in src/FixedCardinalComplete16410.lean proves the contrast, continuum omission and both independence assertions from ConZFC.
+* IU16411.beyond_metrizable_complete_16411 in src/BeyondMetrizableComplete16411.lean includes the common discrete guest with its central involution, both native SIN assertions and independence for arbitrary Hausdorff SIN groups. Its last conjunct takes only ConZFC. The existing native and power proofs are imported unchanged.
+* IU16411.joint_consistency_contrast and IU16411.joint_filter_contrast retain the same generic and actual extension for both results. Contrast retains the abstract and metrizable conclusions. UniversalPower retains the nonmetrizable host and CentralTest retains the common central test for each candidate and its separating images.
+
+ConZFC has the repository's meaning, Nonempty ZFCModel.{0}. Consistency and independence use its model-existence definitions. No countable transitive model is assumed. The given model need not be externally well founded.
+
+## Host construction
+
+The signed alphabet diagrams use all positive rational representatives. Finite charged witnesses in the model define the cut table. Mixed edges flatten into paired rows. A strict budget, the original internal scans and the history with persistent base flags let a shortest witness be shortened if it could reduce an old distance. The resulting signed amalgam agrees in both directions on both factors, including pseudometrics with repeated generator values. Evaluation into a dense subgroup uses actual signed multiplication traces.
+
+For the universal diagram, a generator label records an index and the restriction of a full diagram through that index. Under internal GCH there are at most k labels. Branches with a common label agree on the earlier diagrams. One compatible chart can be extended by any entire branch. The union of an internal chain is compatible since each finite test is already decided in one member. Internal maximality gives every branch at once. This proves the required extension property directly and replaces the separate successor scheduling and singular bookkeeping in the cited approach. The argument covers cofinality omega without assuming that k raised to the countable power equals k.
+
+The completion uses internal nets on the square of omega with the positive rational codes directed toward zero. A limit is below q when some strictly smaller rational bound holds eventually. The zero-distance quotient uses internal selection on classes. Constant nets are dense and the separated family forces the exact lower weight. The extension of a guest uses model-chosen approximants from its dense presentation. Product nets represent products and the projection identifies representatives of the same point. The supplementary quotient_complete theorem in src/NetCompleteness16410.lean proves convergence for every internal Cauchy net on these codes.
+
+## Verification and contents
+
+The toolchain is Lean 4.35.0, revision eb6cafb7290e8bd5f2937522d8d804f58f02bafc, with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The source-order.tsv file lists all 562 Lean modules in dependency order, with original coordinates, source bytes, Git blob, SHA-256, original object hash and direct imports. The public directory holds 499 files that agree byte for byte with the public tree f22da242cfeaf42db4f04429fd715700e8a617b3. The original directory holds the five unchanged existing same-filter sources. The src directory holds the 58 new modules in new.txt order.
+
+The checks directories preserve the actual stage-specific strict compiler logs, leanchecker and leanchecker-paranoid logs, named kernel drivers and outputs, #check and #print axioms audits, stock-only checks, import manifests and scope notes. Their original paths refer to the respective verification stage. The stage notes record progress at that point. The final statements are in checks/printed/axioms.log. The actual shared host is recorded in checks/host/axioms.log. See checks/joint/named.kernel for combined replay over the six original roots and checks/joint/dependencies.log for the direct dependency walk. The combined replay checks 451 fresh declarations and compares all 262 named theorem proofs and types. A generated auxiliary equation already present in the combined imports has identical type and proof. No named theorem is skipped. The only axioms used by the final results are propext, Classical.choice and Quot.sound.
+
+Run `python3 check_package.py` to validate the package offline. With the public Git objects available, `python3 check_package.py --repo /path/to/math` also checks the manuscript and all public source coordinates. The optional --original-objects check requires the original verification environment and is recorded separately. Objects are excluded from the package.
+
+For a fresh build, start in this directory with the pinned Lean binaries on PATH and the matching Mathlib dependency directories as absolute paths on LEAN_PATH. Run `bash checks/joint/verify.sh`. The --delta mode is for an environment already containing all verified public and original imports. It checks only the new modules and does not recompile the earlier product receiver. The supplied receipts are from the original staged verification.

@@ -1,0 +1,11 @@
+import DouchaRunAugmentedPivot16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.empty_processed_pivot_marks
+#print axioms IU16410.DouchaMixed.budget_terminal_at_own_radius
+#print axioms IU16410.DouchaMixed.augmented_pivot_initial
+#print axioms IU16410.DouchaMixed.execute_augmented_pivot_history
+#print axioms IU16410.DouchaMixed.execute_augmented_pivot_history_of_slack
+#print axioms IU16410.DouchaMixed.augmented_pivot_history_stage
+#print axioms IU16410.DouchaMixed.augmented_pivot_history_edge

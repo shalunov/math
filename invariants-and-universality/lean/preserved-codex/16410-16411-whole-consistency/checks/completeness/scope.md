@@ -1,0 +1,1 @@
+Supplementary completeness of the constructed quotient is proved directly for every internally coded Cauchy net on the same rational representatives. The diagonal approximation is selected in the model, shown Cauchy by comparison with constant nets, and projected to a limit in the quotient. This strengthens the construction independently of the printed statements.

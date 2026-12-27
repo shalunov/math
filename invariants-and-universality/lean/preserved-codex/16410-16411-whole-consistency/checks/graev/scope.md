@@ -1,0 +1,1 @@
+The 20 named results construct a single internal graph for the signed union, with both witness descriptions, all eight MetricCuts laws and both factor upper bounds. This stage permits distance zero between distinct words. It leaves non-shortening open.

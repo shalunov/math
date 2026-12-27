@@ -1,0 +1,1 @@
+The topology is the actual internal set of neighborhoods defined by all rational cuts. It satisfies the group topology clauses and has an internal omega-encoding of each center's balls. The quotient has exact weight k by the uniformly separated family and the dense constant nets. No estimate of the cardinality of all nets is assumed.

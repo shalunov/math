@@ -1,0 +1,1 @@
+The 23 named results construct generator renaming homomorphisms, split injections, directed support, common word projection, coherence of the projected branch metrics and the two-closed-sets support lemma. The maps and finite supports are all internal. No transfinite accumulation or completed host is claimed in this checkpoint.

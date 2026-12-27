@@ -1,0 +1,1 @@
+The 20 named theorems construct a maximal internal chain, define a bounded space of compatible partial diagrams by separation, and show that adjoining one complete branch always extends a partial diagram. The order uses exact slice equality on the old subalphabet. No totality of a stage sequence or externally well-founded induction is used.

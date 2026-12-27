@@ -1,6 +1,6 @@
 # Partial formalization: new checked results
 
-Edition X has checked Lean proofs for **392 of 425** numbered results. This includes 391 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
+Edition X has checked Lean proofs for **394 of 425** numbered results. This includes 393 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
 
 The statement references below use the [published manuscript](https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf). The theorem labels and statements in this batch are unchanged from the source revision used for formalization. This is partial coverage, not a proof of every result in a listed section. Each row uses stock Lean 4.35.0 and pinned Mathlib with no nonstandard axioms. This is local Lean verification, not a hosted Palomar verdict.
 
@@ -608,6 +608,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | 3.2.3 | [Ordinary ZFC](preserved-codex/323-whole/ordinary/IU323Ordinary.lean), [internal ZF+AD](preserved-codex/323-whole/internal/src/IU323Classified.lean) | On the actual same copy, every finitary fiber is finite, Cantor-sized or X-sized, and none is countably infinite. Both ordered and unordered pullbacks and images. [Exact verification](preserved-codex/323-whole/README.md). |
 | 3.3.2 | [Ordinary ZFC](preserved-codex/332-whole/ordinary/actual/CountOrdinary.lean), [internal ZF+AD](preserved-codex/332-whole/internal/IU332Whole.lean) | One fixed coloring on countably infinite unordered subsets realizes every real on every copy, Borel on enumerations in ZFC. The actual internal AD proof also postcomposes with all Cantor-surjections and supplies one onto X. [Exact verification](preserved-codex/332-whole/README.md). |
 
+| 16.4.10 | [Fixed-cardinal consistency contrast](preserved-codex/16410-16411-whole-consistency/src/FixedCardinalComplete16410.lean#L11), [verification](preserved-codex/16410-16411-whole-consistency/README.md) | From model-theoretic Con(ZFC), an actual fixed-cardinal Cohen extension with the discrete omission and both the abstract and metrizable-SIN independence assertions. |
+| 16.4.11 | [Beyond metrizable hosts](preserved-codex/16410-16411-whole-consistency/src/BeyondMetrizableComplete16411.lean#L38), [verification](preserved-codex/16410-16411-whole-consistency/README.md) | An actual discrete guest whose common central involution cannot be separated by the prescribed residual family, and both arbitrary Hausdorff SIN model witnesses at the fixed weight, on the same contrast. |
 | 16.4.12 | [WholeSpectrum16412](preserved-codex/16412-whole/src/WholeSpectrum16412.lean) | Exact attained 1/K⁺ spectrum for every infinite λ≤K, for abstract and all prime-restricted guests with arbitrary hosts, on the actual same Cohen extension. [Exact verification](preserved-codex/16412-whole/README.md). |
 
 | 2.3.4 | [IU234Whole](preserved-codex/234-whole/src/IU234Whole.lean) | Both original simultaneous separation readings and both directed harmonic primeness implications. [Exact verification](preserved-codex/234-whole/README.md). |

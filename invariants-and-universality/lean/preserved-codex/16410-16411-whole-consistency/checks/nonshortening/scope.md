@@ -1,0 +1,1 @@
+The 25 named results shorten a charged pair in the original model by one row, control distinct rational representatives by cross multiplication, separate the admissible lengths inside omega and take the minimum by foundation. This proves signed_nonshortening on either factor with no separation assumption.

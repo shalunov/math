@@ -1,0 +1,1 @@
+The 7 named results pull back all coded metric tests, identify the zero equivalence with the evaluation fibers, and realize a dense subgroup of any guest as an actual signed quotient on a given infinite weight bound. Uses the exact public hull sources at f2149fde and cfacdbc9. A single common host for all guests remains to be constructed.

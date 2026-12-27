@@ -1,0 +1,1 @@
+The 10 named results construct a graph in the given model evaluating a generator function in any coded group. The proof uses the actual reduced-word stack, internal multiplication scans, and internal signed closure. Images may repeat. The proof does not assume a free-group universal property.

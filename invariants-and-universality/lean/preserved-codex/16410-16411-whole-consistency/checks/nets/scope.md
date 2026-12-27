@@ -1,0 +1,1 @@
+The Cauchy net space consists of internal maps on the internal square of omega. Its Cauchy and strict limit tests use all positive rational representatives and ignore malformed indices. Pointwise multiplication, inversion and constant identity satisfy the internal group code. This stage constructs the graph and group before proving the limit cut laws.

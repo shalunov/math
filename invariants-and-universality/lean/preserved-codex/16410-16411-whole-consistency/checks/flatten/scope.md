@@ -1,0 +1,1 @@
+The 26 named results cover internal charge arithmetic, column appends, induction over internal paired tapes, product composition and the elimination of mixed rows in favor of two pure rows. Both witness systems have the same rational tests. This stage contains no metric lower bound.

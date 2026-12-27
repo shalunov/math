@@ -1,0 +1,11 @@
+import FixedCardinalComplete16410
+import BeyondMetrizableComplete16411
+
+#check IU16410.fixed_cardinal_consistency_16410
+#print axioms IU16410.fixed_cardinal_consistency_16410
+#check IU16411.joint_filter_contrast
+#print axioms IU16411.joint_filter_contrast
+#check IU16411.joint_consistency_contrast
+#print axioms IU16411.joint_consistency_contrast
+#check IU16411.beyond_metrizable_complete_16411
+#print axioms IU16411.beyond_metrizable_complete_16411

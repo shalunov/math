@@ -1,0 +1,1 @@
+The 12 named results prove that the selected pivot can avoid any prescribed nonidentity right entry and that a long alternating exterior column cannot end in either factor. Hence a simple tape with the required endpoint has two same-arm adjacent rows after at most one splice within the strict slack.
