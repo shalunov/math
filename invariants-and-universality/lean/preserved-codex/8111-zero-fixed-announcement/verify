@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+for m in "$@"; do
+ test -e "build/$m.olean"
+ test "build/$m.olean" -nt "src/$m.lean"
+ leanchecker --verbose "$m" > "logs/$m.kernel.log" 2>&1 || { head -30 "logs/$m.kernel.log"; exit 1; }
+ grep -q "replaying $m" "logs/$m.kernel.log"
+ echo "named $m ok"
+done

@@ -1,0 +1,7 @@
+import IU4101FreshCanonicalChild
+#check IU4101FreshCanonicalChild.replace_scalar_first
+#print axioms IU4101FreshCanonicalChild.replace_scalar_first
+#check IU4101FreshCanonicalChild.canonical_template_has_slot
+#print axioms IU4101FreshCanonicalChild.canonical_template_has_slot
+#check IU4101FreshCanonicalChild.actual_vary_child
+#print axioms IU4101FreshCanonicalChild.actual_vary_child

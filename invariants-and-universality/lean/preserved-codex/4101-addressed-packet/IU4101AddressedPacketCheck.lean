@@ -1,0 +1,7 @@
+import IU4101AddressedPacket
+#check IU4101AddressedPacket.along_eq_on_reads
+#print axioms IU4101AddressedPacket.along_eq_on_reads
+#check IU4101AddressedPacket.child_packet_exact
+#print axioms IU4101AddressedPacket.child_packet_exact
+#check IU4101AddressedPacket.actual_record_child
+#print axioms IU4101AddressedPacket.actual_record_child

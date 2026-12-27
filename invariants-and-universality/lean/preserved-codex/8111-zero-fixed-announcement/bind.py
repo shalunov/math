@@ -1,0 +1,63 @@
+from pathlib import Path as P
+import hashlib,csv,re
+def read(p):return P(p).read_bytes()
+def sha(b):return hashlib.sha256(b).hexdigest()
+def git(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+def table(p):return list(csv.DictReader(P(p).open(),delimiter='\t'))
+def tsv(p,rows):
+ with open(p,'w') as f:
+  w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n',delimiter='\t')
+  w.writeheader()
+  w.writerows(rows)
+def srcim(b):return re.findall('^import (\\w+)',b.decode(),re.M)
+import shutil
+pin='ace0967eb40fc17549949ab4bdf759750dd46a0f'
+prefix='invariants-and-universality/lean/preserved-codex/8111-set-alphabet-open-reachability/'
+def bind():
+ assert git(read('original-workspace/iu-51f9/Source/InvariantChoice.tex'))=='2cc034353cd9a50c6549fd7924becdadce71f143'
+ assert sha(read('inputs/setreach-source-order.tsv'))=='ed36329d0d4e966c8ab1ddba99bd917ac0ceb073b8557acda59d4df1df4bcc9f'
+ assert read('inputs/setreach-source-order.tsv')==read('../setreach/source-order.tsv')
+ assert sha(read('inputs/setreach-receipts.tsv'))=='3d4334e035f4f59486b031855c6576bbeab2f18bafdf98cd1cc5cecf1f301e59'
+ assert read('inputs/setreach-receipts.tsv')==read('../setreach/receipts.tsv')
+ assert '56a005855ea17e0b0958f73ec801ae140b0a1679' in P('inputs/lake-manifest.json').read_text()
+ for tool in ['lean','leanchecker']:
+  h=sha(read(shutil.which(tool)))
+  assert h in P('inputs/821-toolchain.txt').read_text()
+  print(tool,h)
+ rows=table('inputs/setreach-source-order.tsv')
+ assert len(rows)==309
+ out=[]
+ for r in rows:
+  m=r['module']
+  base=P('..')
+  if r['revision']=='new':
+   base=P('../setreach')
+   r['revision']=pin
+   r['path']=prefix+r['path']
+  elif m.startswith('H8111'):base=P('../challenge')
+  elif m.startswith('G8111'):base=P('../covering')
+  elif m.startswith('O8111'):base=P('../openboard')
+  elif m.startswith('K8111'):base=P('../relative')
+  elif m.startswith('D8111'):base=P('../dc')
+  elif r['revision'].startswith('052a8760'):base=P('../relative/provider')
+  f=base/'src'/(m+'.lean')
+  o=base/('obj' if base.name=='provider' else 'build')/(m+'.olean')
+  b=f.read_bytes()
+  assert git(b)==r['git_blob'] and sha(b)==r['source_sha256'] and sha(o.read_bytes())==r['olean_sha256'],m
+  assert ','.join(srcim(b))==r['imports']
+  if m!='R8111Audit':out.append(r)
+ assert len(out)==308
+ assert out[255]['git_blob']=='97ca0037746b4e476050f795c54d162effce777e'
+ assert out[265]['git_blob']=='f2994c100661c7b5450cb9811a1edfad1488877d'
+ pins={'R8111Result':'a0864d84fae0ba38e282c376b36548a362a8ab0d','R8111Select':'218feb201357da3eeec7153b37e9a7791861353e','H8111Shell':'4e41797d606488c2bc25a5721ddab34ca8916bce','H8111Residual':'1b37c424ab33e5a712031c7c3b2e9f17010ccbe9','H8111Quasi':'30889e7dcbc28f22cdf451881ae4b8fbb26bf21b','G8111Trees':'2780adfeecd470f0981902ac3a9c855bf2a1186c','G8111Choice':'2c9610e4638a5b1c96d742c3cde58e01672a885c','G8111Strategies':'515b523170238a48a90cbc20b66cfe8c80af1079','G8111Bridge':'b84807de4060821cfcc67de026b11d0bdd9896bb','G8111Cover':'f39b892cd2aba4f8437cb949c3e48a7262334fd1','G8111Client':'5d5156f850fb73d5a9b3b60e4450603e0603e306'}
+ assert {r['module']:r['git_blob'] for r in out if r['module'] in pins}==pins
+ print('Pinned game, relative, open, covering, challenge and reachability sources and objects verified:',len(out))
+ for base,tab in [('../setreach','receipts.tsv'),('../challenge','receipts.tsv'),('../covering','receipts.tsv'),('../openboard','receipts.tsv'),('../relative','receipts.tsv'),('../ln','receipts.tsv'),('../dc','../relative/inputs/projection-source-order.tsv')]:
+  for r in table(P(base)/tab):
+   if not r['strict_log_sha256']:continue
+   m=r['module']
+   for key,p in [('source','src/'+m+'.lean'),('olean','build/'+m+'.olean'),('strict_log','logs/'+m+'.log'),('kernel_log','logs/'+m+'.kernel.log')]:
+    assert sha(read(P(base)/p))==r[key+'_sha256'],m
+ print('Unchanged provider sources, objects and original receipts. No old audit imported.')
+ tsv('inputs/imports.tsv',out)
+if __name__=='__main__':bind()
