@@ -1,0 +1,5 @@
+# §6.1.1: A sharp bound for hereditarily countable objects
+
+[The whole checked theorem](IU611WholeQHC.lean#L58) proves the [printed statement](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Choice-on-Quotients.tex#L17-L35). In actual ZF+AD⁺, for every subset of the hereditarily countable sets, proves all three equivalent conditions: no injection of the eventual-equality quotient, one well-ordering assignment on the transitive closures, and an injection into the countable subsets of ω₁. The countable-subset bound is attained.
+
+The same source also exposes the exact native HCForward required by [§6.2.1](https://github.com/shalunov/math/blob/18a3bf3ad3ea8b163798434383097d4041d85dd4/invariants-and-universality/lean/preserved-codex/621-internal-implications/src/Binding621.lean). The 203 exact previous source/object identities, 80 original strict and separate named receipts, and 422 standard-only or axiom-free checks are preserved. [Original proof map](ORIGINAL-README.md).
