@@ -1,0 +1,21 @@
+import IU1077SeedTorsion
+import IU1077GradedAlternatives
+import IU1077KazhdanObstruction
+open IU1077 IU1077.Cap IU1077.Cap.Development IU1077.Cap.Development.Straight
+#check seed_properties
+#check not_virtually_abelian
+#check walk_measured
+#check invariant
+#check Straight.first
+#check Straight.lower
+#check @Route.realize_weight
+#check @Alphabet.FourPoint
+#check @Choices.missing_kazhdan
+#check @Graded.Parameters.graded_alternatives
+#check @MonsterExists
+#check @KazhdanExists
+#check @properties
+#check @Printed
+#check @seed_quotient_property
+#check Subgroup.closure_induction
+#check @Nat.find_min'

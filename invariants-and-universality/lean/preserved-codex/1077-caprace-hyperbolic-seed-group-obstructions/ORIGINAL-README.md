@@ -1,0 +1,47 @@
+# §10.7.7 — hyperbolicity of the Caprace seed and the remaining group constructions
+
+**Partial result.** The seed's word hyperbolicity and infinite conjugacy classes are proved unconditionally. Neither existence assertion in IU1077Boundary is proved. IU1077.ascent_alternative is a disjunction. It is not a proof of IU1077.Printed.
+
+The printed target is new:dec:thomas36 in iu-viii-main-decoder.tex, lines 318–372, commit 6fcbf322f7427c66d562949b1380a8b2cf5c36c9 of shalunov/math, blob 59e9425ed508f4fb50128c1a298659189488209e. The last source module is IU1077AscentReadback.lean. The order file lists 29 mathematical modules followed by a declaration audit. AscentHeads.lean is a separate input inspection.
+
+## Unconditional seed result
+
+In IU1077.Cap.Development.Radial, seed_hyperbolic proves existence of a four-point constant for the actual seedWords alphabet. seed_nondegenerate combines that result with infinitude, torsion freeness, property (T), finite generation and absence of a cyclic finite-index subgroup of Seed. seed_icc proves that every nonidentity element has an infinite conjugacy class. Seed remains the index-50078 kernel of product on the original presented group E.
+
+The graph uses E modulo each of the a and b vertex subgroups, with edges given by the old oriented rays of the paired chambers. The proof transports the old path invariant from any base point and identifies its stack depth with graph distance. Downward neighbors form a clique. Each horizontal edge has a common parent. Two successive changes of parent constrain the link type, and the forbidden a-to-a edge gives a shortcut on every horizontal geodesic of length four. Descent gives bounded separation of ancestor slices. radial_four gives additive error 16 in the graph. The orbit of the kernel is injective and coarsely dense and graph balls are finite. A two-sided metric comparison and a discrete stability proof transfer the four-point estimate to the seed word metric. For ICC, a hypothetical finite conjugacy class gives two independent elements that both commute with a long power of the given element. The resulting quadratic grid contradicts a linear count of elements in a word ball centralizing that power. The two grid generators need not commute with each other.
+
+This route uses the checked path development directly. It does not assert a CAT metric, a planar disk, or any identification of local vertices with a common root. Neither the crossed wire nor the block scan is imported or replayed.
+
+## Quotients
+
+In IU1077.Cap.Filling, initial establishes Eligible for the quotient by the trivial subgroup. stage_property passes property (T) to every stage by the literal quotient map. The chosen invariant requires each nontrivial finite subgroup to have prime order, and every nontrivial torsion element to have odd order and only torsion in its centralizer. These are additional requirements of this strategy. They have not been shown to persist after adding relations.
+
+no_torsion_axis rules out odd torsion commensurating an infinite cyclic direction. elementary_torsion_free and axis_rigid give injective transfer to the cyclic normal core. cyclic_iff shows the finite-index cyclic test exactly detects cyclic subgroup images at attained stages. Reached.listed gives finite normal generation of every stage kernel relative to Seed. forcing_domain proves that a failed forcing request has an infinite, noncyclic, proper image of a finitely generated subgroup.
+
+The actual requests alternate between elements and finite lists of seed elements. An odd power relation kills a power of a root, or relations identify each alphabet generator with a chosen element of the requested subgroup. Pending tests retain the specified word balls, samples of distinct elements and witnesses for distinct conjugates. filling_alternative produces either an explicit finite failure or a normal subgroup of Seed whose quotient is infinite, simple, quasi-finite, Kazhdan and ICC. On the success branch the proof uses the actual ascending union of the kernels. Finite subgroup control at the stages rules out unbounded composite growth in a proper locally finite subgroup of the limit.
+
+The first unproved filling step already concerns testWord = Straight.seedStep false. For each r one needs a seed word w and b in the natural numbers with a positive power of the marked element in the cyclic group of w, so that imposing w to the power 2b+1 preserves Eligible and separates the original ball of radius (r+1) times the length of testWord. first_filling proves a dichotomy and shows that success forces a prime order greater than r+1 for the marked element. It does not exclude PowerStop. Further stages also require the forcing construction, and IU1077.finite_failure localizes the outstanding alternative.
+
+## Graded presentation and final endpoint
+
+In IU1077.Graded.Parameters the central p-th power of a lift is read in the original relation group and reduced modulo p. Under injectivity of the signed relator map, each nonzero logarithm has support on a single coordinate. Commuting elements lift to commuting elements. Addition of coordinates gives prime_centralizer, finite_prime and period_normalizer. hopf_model identifies the image of the existing universal perfect cover with the derived subgroup of the two-generator central extension, and cover_free excludes torsion under independence. long_pair_of_failure localizes failure of the subgroup requirement to an infinite proper two-generator subgroup with a shortest independent word, a quantitative word gap and disjoint nontrivial cyclic conjugates.
+
+The outstanding first graded step is proving independence of the integral relators for suitable parameters by proving actual graded sphere cancellation. The finite-label disk and long-pair obstructions must also be excluded. graded_fork keeps all three possibilities. It supplies no independent relator basis by hypothesis in the final disjunction.
+
+The positive branch of IU1077.ascent_alternative applies the unchanged IU1077.properties to the single restricted wreath product Witness J D. The frozen witness-specific proof supplies the two statements on this identical carrier, with the countable-to-one Borel homomorphism definition in the first and a full Borel reduction in the second. The general §10.7.5–6 entrypoints IU1075Whole.printed_10_7_5 and IU1075Identity.identity_quotient were inspected as source only. Their objects were unavailable in the warm closure. They were neither rebuilt nor used as assumptions.
+
+## Evidence
+
+The immutable public inputs are in invariants-and-universality/lean/preserved-codex at the following shalunov/math commits.
+
+| Ordered provider | Commit | Modules including original audits |
+|---|---|---:|
+| Base and property (T) | a78c92b631aa1f9c1217613cae637a3d86ab2129 | 47 + 32 |
+| 1077-geometric-obstructions | 37ddd0df37676cfea7529da6c0d6d791e6c90bad | 36 |
+| Caprace seed development | 8d61cdbc8a3de4867c00d51b5da6a78f52fb8141 | 41 |
+
+receipts/inputs.tsv gives the exact order, Git blob and SHA-256 of each source and SHA-256 of its frozen object. receipts/stock.tsv identifies the directly imported Mathlib and Lean modules. toolchain.txt binds Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. pins.tsv records the original manifests, print and primary reference files by digest. The reference PDFs are excluded. Caprace, A small hyperbolic Kazhdan group, §2 and Proposition 10, and Thomas, universal.pdf, Theorem 2.3, Theorem 4.10 and Remark 4.11 motivate the construction. Ozawa math/0210411, Kulikova 2208.02859 and Klyachko–Olshanskii–Osin 1210.7895 §4 give the ICC, alternating and graded constructions. Herden–Petapirak–Rodríguez, DOI 10.1515/jgth-2017-0021, Remark 2.4, Lemma 2.5 and Remark 2.6, identify the intended group and kernel. The full texts of the Olshanskii chapter (DOI 10.1007/978-94-011-3618-1_10) and 1993 article (DOI 10.1142/S0218196793000251) were unavailable for direct verification. The cited accounts do not discharge the remaining proof obligations. No paper is used as an axiom.
+
+Reference locations for the digests in pins.tsv are [Caprace](https://ems.press/content/serial-article-files/44370?nt=1), [Thomas](https://sites.math.rutgers.edu/~sthomas/universal.pdf), [Ozawa](https://arxiv.org/abs/math/0210411), [Kulikova](https://arxiv.org/abs/2208.02859) and [Klyachko, Olshanskii and Osin](https://arxiv.org/abs/1210.7895). The public §10.7.5 and §10.7.6 source identities inspected were 0b17c8237e5820728d1cd61b4f93720f71eb4f73 and 6397bd93a9e2f4a4767df0ea9437c0e432ea858a respectively. The frozen wire (ef7d5804) and scan (a3414566) entrypoint hashes appear in pins.tsv separately from the actual imports.
+
+The strict build used verify.sh with frozen objects already on LEAN_PATH and a fresh output directory. Every new module has an individual trust-zero compiler record and an independent named leanchecker record. The audit prints the theorem types and named axioms and visits all declarations from the 29 new mathematical modules, including generated declarations. Only propext, Classical.choice and Quot.sound are allowed. The original input query has its own heads.log. sources.tsv, receipts/checked.tsv and receipts/imports.tsv bind the source and object hashes and raw records. To check the delivered bytes and the consistency of these records without invoking Lean, run sha256sum --check --strict SHA256SUMS and python3 verify-receipts.py from the extracted directory. No compiled objects are included.
