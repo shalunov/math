@@ -1,0 +1,5 @@
+# §8.5.1 · Same-carrier law comparison (scoped)
+
+[IU851Join.lean](src/IU851Join.lean) gives the actual arbitrary-model reinterpretation on the same omega, quotient carrier, countable fibres and binary law. It builds the complete ultrafilter and unique indicator, transports the probability and relations subject to the stated provider coin, and gives the commutation and coverage equivalences for both Borel interfaces. It does not prove existence and comparison of the two fair-law presentations or discharge all of §8.5.1.
+
+All eleven sources and [original check bindings](source-order.tsv) are exact. The 15 older imported core modules are existing public sources; the preceding audit-only module is outside the graph. Original strict trust-zero/Werror and separate named stock kernel commands succeeded for eleven modules, with 15 standard-only axiom reports. [Receipt digests](evidence/original-receipt-digests.tsv) distinguish the original logs from copies with local paths normalized. No rerun or numbered claim.

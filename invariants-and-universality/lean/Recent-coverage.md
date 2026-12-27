@@ -620,6 +620,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.8.5 | [Same-model commutation](preserved-codex/885-borel-and-blocks/commutation/src/IU885ReceiverBorel.lean) and [representation and blocks](preserved-codex/885-borel-and-blocks/blocks/src/IU885InternalBlocks.lean) | Exact source/receipt preservation; the final split and full numbered result are not claimed at these checkpoints. |
 | §11.12.1 | [Exact internal fair product and RandomOver](preserved-codex/11121-internal-fair-product/src/IU11121GenuineProduct.lean) | Same-carrier internal measure and random step for the actual supplied ground data, not the full printed spectrum. |
 | §8.11.1 | [Internal Lusin–Novikov enumeration](preserved-codex/8111-internal-lusin-novikov/src/LN8111Enumeration.lean) | Disjoint partial Borel graphs enumerate all points of each internal countable section; no DC lower direction claimed. |
 | §16.4.11 | [Internal weight from dense centers](preserved-codex/16411-metric-density-basis/MetricDensityBasis16411.lean) | Checked scope only. [Verification](preserved-codex/16411-metric-density-basis/README.md). |
