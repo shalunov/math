@@ -620,6 +620,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.8.1 | [Shifted laws and actual internal Fubini](preserved-codex/881-internal-fubini/src/IU881Fubini.lean) | Exact same-model fair interchange; lostRow remains. |
+| §8.9.1 | [First inversion](preserved-codex/891-ordered-prefix/inversion/src/IU891SameOutcome.lean) and [ordered-prefix laws](preserved-codex/891-ordered-prefix/prefix/src/IU891PrefixLaw.lean) | Exact scoped transport and represented laws; not full OrderedMatching. |
+| §8.6.3 | [Finite-excess reduction](preserved-codex/863-finite-excess/src/IU863Excess.lean) | Actual partial-oracle readout; second assertion remains open. |
 | §4.10.1 | [Same-model AD inlet](preserved-codex/4101-model-inlet/IU4101ModelInlet.lean), [signed basis transport](preserved-codex/4101-basis-transport/IU4101BasisTransport.lean), [dictionary absoluteness](preserved-codex/4101-dictionary-initial/IU4101DictionaryInitial.lean), [matched inner raw basis](preserved-codex/4101-raw-initial/IU4101RawInitial.lean) | Exact model and chart scopes; no global range, relative inner model, or numbered claim. |
 | §2.2.5 | [Principal extraction and printed forms from FiniteSlices](preserved-codex/225-principal-from-slices/IU225PrincipalFromSlices.lean) | Exact original conclusions conditional on same-model FiniteSlices, with nonempty marks and fixed palettes constructed. |
 | §4.10.2 | [Typed pairs and Borel tail transport](preserved-codex/4102-typed-pairs/src/IU4102AllHeightPairSystems.lean) | Actual pair systems and quotient-preserving tail permutations at every positive internally countable height; no global Simultaneous or numbered claim. |

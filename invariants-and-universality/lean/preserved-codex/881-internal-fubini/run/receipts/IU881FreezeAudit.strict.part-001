@@ -1,0 +1,635 @@
+module IU881FreezeAudit
+git blob ad23d18ef7d7639e996aa1d8770626f7a8d60505
+source sha256 edd7fdbb902de0b3dc31ecdf735cbe69f0de3aa37e68128a9557547cc8c14d2e
+0bbc582b6e26b1313f1fec2e0331fb45ae94d71ab223a02b37c71b8525621913  run/inputs.tsv
+lean -t0 -j2 -DautoImplicit=false -DwarningAsError=true -R src -o run/objects/IU881FreezeAudit.olean src/IU881FreezeAudit.lean
+IU881.Printed : Model → Prop
+printed_obligation : ∀ (M : Model), ¬IU881.Printed M → AD M ∧ failureCode M
+fun {M} => exact_row_obligation : ∀ {M : Model}, AD M → (lostRow M ↔ failureCode M)
+fun {M} => no_bad_sections : ∀ {M : Model}, AD M → ¬BadSections M
+fun {M} => no_common_lower : ∀ {M : Model}, AD M → ¬commonLower M
+fun {M} => no_new_constant : ∀ {M : Model}, AD M → ¬newConstant M
+fun {M} {p c} => cone_avoidance : ∀ {M : Model} {p c : Real M}, AD M → ¬TLe c p → Fair M fun y => ¬TLe c (join p y)
+IU881.Shift.shifted_law.{u} {M : Model} {I J a b σ : M.obj} (ia : lists M I a) (jb : lists M J b) (g : Maps M J I σ)
+  (inj : ∀ (j k : M.obj), M.mem j J → M.mem k J → IU823FO.read M σ j = IU823FO.read M σ k → j = k)
+  (h : ∀ (j : M.obj), M.mem j J → TLe (view M (IU823FO.read M a (IU823FO.read M σ j))) (view M (IU823FO.read M b j))) :
+  have F := shiftGraph M I J b σ;
+  Maps M (vectors M I) (vectors M J) F ∧
+    (∀ (B : M.obj), M.sub B (vectors M J) → (M.mem B (coins M J b) ↔ M.mem (pull M (vectors M I) F B) (coins M I a))) ∧
+      Maps M (source M I) (source M J) (keepFirst M I F) ∧
+        ∀ (B : M.obj),
+          M.sub B (source M J) → (M.mem B (outer M J b) ↔ M.mem (pull M (source M I) (keepFirst M I F) B) (outer M I a))
+IU881.Shift.remaining_tests.{u} (M : Model) (bad : ¬IU881.Printed M) :
+  AD M ∧ (¬Fair M fun x => False) ∧ (lostRow M ∨ newConstant M ∨ commonLower M ∨ BadSections M)
+def IU881.Printed.{u} : Model → Prop :=
+fun M => AD M → ∀ (I a : M.obj), lists M I a → (∀ (J b : M.obj), lists M J b → cancellation M I a J b) ∧ rigidity M I a
+def IU881.cancellation.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a J b =>
+  RK M (cross M (degrees M) (vectors M J)) (outer M J b) (cross M (degrees M) (vectors M I)) (outer M I a) ↔
+    RK M (vectors M J) (coins M J b) (vectors M I) (coins M I a)
+def IU881.rigidity.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M I a =>
+  ∀ (U : M.obj),
+    ultra M (degrees M) U →
+      RK M (degrees M) (martin M) (degrees M) U →
+        RK M (degrees M) U (cross M (degrees M) (vectors M I)) (outer M I a) → U = martin M
+def IU881.outer.{u} : (M : Model) → M.obj → M.obj → M.obj :=
+fun M I a =>
+  IU881.cut M (M.power (cross M (degrees M) (vectors M I))) fun A =>
+    cones M fun d => Fair M fun z => M.mem (M.ordered d (vector M I a z)) A
+def IU881.coins.{u} : (M : Model) → M.obj → M.obj → M.obj :=
+fun M I a => IU881.cut M (M.power (vectors M I)) fun A => Fair M fun z => M.mem (vector M I a z) A
+def IU881.Fair.{u} : (M : Model) → (Real M → Prop) → Prop :=
+fun M p => ∀ (k : N M), ∃ O, budget M O k ∧ ∀ (z : Real M), ¬p z → ∃ n, hit M O z.v n
+def IU881.RK.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M Y V X U => ∃ f, Maps M X Y f ∧ ∀ (B : M.obj), M.sub B Y → (M.mem B V ↔ M.mem (pull M X f B) U)
+def IU881.Shift.lostRow.{u} : Model → Prop :=
+fun M =>
+  ∃ I a H,
+    lists M I a ∧
+      Maps M (vectors M I) (degrees M) H ∧
+        (∀ (t : M.obj), ¬Fair M fun z => IU823FO.read M H (vector M I a z) = t) ∧
+          ∀ (i : M.obj),
+            M.mem i I → ¬Fair M fun z => below M (IU823FO.read M (vector M I a z) i) (IU823FO.read M H (vector M I a z))
+def IU881.Freeze.failsSlice.{u} : Model → Prop :=
+fun M =>
+  ∃ b K,
+    Maps M (degrees M) (degrees M) K ∧
+      (∀ (t : M.obj), ¬Fair M fun y => IU823FO.read M K (degree (join b y)) = t) ∧
+        Fair M fun y => ¬below M (degree (join b y)) (IU823FO.read M K (degree (join b y)))
+def IU881.Freeze.missedBase.{u} : Model → Prop :=
+fun M => ∃ p K, Maps M (degrees M) (degrees M) K ∧ diffuse K p ∧ forgets K p
+def IU881.Freeze.failureCode.{u} : Model → Prop :=
+fun M => ∃ p G B, obstructs p G B
+def IU881.Freeze.obstructs.{u} : {M : Model} → Real M → M.obj → M.obj → Prop :=
+fun {M} p G B =>
+  (Fair M fun x => ∃ n, live M G B n x) ∧
+    (∀ (n k : N M), ∃ l, continuity G B n k l) ∧
+      consistent p G B ∧
+        (∀ (q : Real M), Fair M fun x => ∀ (n : N M), live M G B n x → ¬TLe (imageAt M B n x) q) ∧
+          ∀ (n : N M) (x : Real M), live M G B n x → ¬TLe p (imageAt M B n x)
+def IU881.Freeze.live.{u} : (M : Model) → M.obj → M.obj → N M → Real M → Prop :=
+fun M G B n x => ¬IU821FO.Env M G n x ∧ ¬IU821FO.OpenAt (IU821FO.entry M B n) (cp 0 0) x
+def IU881.Freeze.imageAt.{u} : (M : Model) → M.obj → N M → Real M → Real M :=
+fun M B n x => picture (IU821FO.entry M B n) x
+def IU881.Freeze.consistent.{u} : {M : Model} → Real M → M.obj → M.obj → Prop :=
+fun {M} p G B =>
+  ∀ (i j : N M) (x y : Real M),
+    live M G B i x →
+      live M G B j y → degree (join p x) = degree (join p y) → degree (imageAt M B i x) = degree (imageAt M B j y)
+def IU881.Freeze.continuity.{u} : {M : Model} → M.obj → M.obj → N M → N M → N M → Prop :=
+fun {M} G B n k l =>
+  ∀ (x y : Real M),
+    live M G B n x → live M G B n y → IU821FO.Agree x y l → IU821FO.Agree (imageAt M B n x) (imageAt M B n y) k
+IU881.Freeze.selectBits.{u} {M : Model} (q : Fn M) (x : Real M) : Real M
+'IU881.Freeze.selectBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.selectV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {r : Γ → Real M} {q : Fn M} (hq : Inside q)
+  (v : RV A r) : RV A fun t => selectBits q (r t)
+'IU881.Freeze.selectV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.select_bit.{u} {M : Model} {q : Fn M} (hq : Inside q) (x : Real M) (i : N M) :
+  bit (selectBits q x) i = bit x (q i)
+'IU881.Freeze.select_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.select_fair.{u} {M : Model} {q : Fn M} (hq : Inside q) (inj : ∀ (i j : N M), q i = q j → i = j)
+  (p : Real M → Prop) : (Fair M fun z => p (selectBits q z)) ↔ Fair M p
+'IU881.Freeze.select_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.frontTape.{u} {M : Model} (x : Real M) : Real M
+'IU881.Freeze.frontTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.backTape.{u} {M : Model} (x : Real M) : Real M
+'IU881.Freeze.backTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ev_in.{u} (M : Model) : Inside ev
+'IU881.Freeze.ev_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.odd_in.{u} (M : Model) : Inside fun i => S (ev i)
+'IU881.Freeze.odd_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.front_join.{u} {M : Model} (x y : Real M) : frontTape (join x y) = x
+'IU881.Freeze.front_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.back_join.{u} {M : Model} (x y : Real M) : backTape (join x y) = y
+'IU881.Freeze.back_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.join_tapes.{u} {M : Model} (x : Real M) : join (frontTape x) (backTape x) = x
+'IU881.Freeze.join_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.resample.{u} {M : Model} (n k : N M) : N M
+'IU881.Freeze.resample' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.resample_in.{u} {M : Model} (n : N M) : Inside (resample n)
+'IU881.Freeze.resample_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ev_inj.{u} {M : Model} {i j : N M} (e : ev i = ev j) : i = j
+'IU881.Freeze.ev_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.odd_inj.{u} {M : Model} {i j : N M} (e : S (ev i) = S (ev j)) : i = j
+'IU881.Freeze.odd_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ev_ne_odd.{u} {M : Model} (i j : N M) : ev i ≠ S (ev j)
+'IU881.Freeze.ev_ne_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.resample_inj.{u} {M : Model} (n i j : N M) (e : resample n i = resample n j) : i = j
+'IU881.Freeze.resample_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.splice.{u} {M : Model} (n : N M) (x y : Real M) : Real M
+'IU881.Freeze.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.spliceV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {r s : Γ → Real M} (n : N M) (a : RV A r) (b : RV A s) :
+  RV A fun t => splice n (r t) (s t)
+'IU881.Freeze.spliceV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.splice_row.{u} {M : Model} (n : N M) (x y : Real M) : IU881.row M (splice n x y) n = y
+'IU881.Freeze.splice_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.splice_other.{u} {M : Model} {n m : N M} (h : m ≠ n) (x y : Real M) :
+  IU881.row M (splice n x y) m = IU881.row M x m
+'IU881.Freeze.splice_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.joint.{u} {M : Model} (p : Real M → Real M → Prop) : Prop
+'IU881.Freeze.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.splice_law.{u} {M : Model} (n : N M) (p : Real M → Prop) : (joint fun x y => p (splice n x y)) ↔ Fair M p
+'IU881.Freeze.splice_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.replaceRow.{u} (M : Model) (I v i d : M.obj) : M.obj
+'IU881.Freeze.replaceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.replaceV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g h : Γ → M.obj} (I : M.obj) (a : V A f) (b : V A g)
+  (c : V A h) : V A fun z => replaceRow M I (f z) (g z) (h z)
+'IU881.Freeze.replaceV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.replace_mem.{u} {M : Model} {t v I : M.obj} (hv : M.mem v (vectors M I)) (i : M.obj)
+  (hd : M.mem t (degrees M)) : M.mem (replaceRow M I v i t) (vectors M I)
+'IU881.Freeze.replace_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.replace_get.{u} {M : Model} {u I : M.obj} (v i t : M.obj) (hu : M.mem u I) :
+  IU823FO.read M (replaceRow M I v i t) u = if u = i then t else IU823FO.read M v u
+'IU881.Freeze.replace_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.entry.{u} (M : Model) (a i : M.obj) (y : Real M) : M.obj
+'IU881.Freeze.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.vector_splice.{u} {M : Model} {I a : M.obj} {n : N M} (ha : lists M I a) (_hn : M.mem n.v I)
+  (x y : Real M) : vector M I a (splice n x y) = replaceRow M I (vector M I a x) n.v (entry M a n.v y)
+'IU881.Freeze.vector_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.sectionMap.{u} (M : Model) (I H v i : M.obj) : M.obj
+'IU881.Freeze.sectionMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_mem.{u} {M : Model} {v I H : M.obj} (hh : Maps M (vectors M I) (degrees M) H)
+  (hv : M.mem v (vectors M I)) (i : M.obj) : Maps M (degrees M) (degrees M) (sectionMap M I H v i)
+'IU881.Freeze.section_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_read.{u} {M : Model} {t : M.obj} (I H v i : M.obj) (ht : M.mem t (degrees M)) :
+  IU823FO.read M (sectionMap M I H v i) t = IU823FO.read M H (replaceRow M I v i t)
+'IU881.Freeze.section_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.value.{u} (M : Model) (I a H : M.obj) (z : Real M) : M.obj
+'IU881.Freeze.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rowOutput.{u} {M : Model} (I a H : M.obj) (n : N M) (x y : Real M) : M.obj
+'IU881.Freeze.rowOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_splice.{u} {M : Model} {I a : M.obj} {n : N M} (ha : lists M I a) (hn : M.mem n.v I) (H : M.obj)
+  (x y : Real M) : rowOutput I a H n x y = value M I a H (splice n x y)
+'IU881.Freeze.section_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.joint_row_law.{u} {M : Model} {I a : M.obj} {n : N M} (ha : lists M I a) (hn : M.mem n.v I) (H : M.obj)
+  (p : M.obj → M.obj → Prop) :
+  (joint fun x y => p (entry M a n.v y) (rowOutput I a H n x y)) ↔
+    Fair M fun z => p (IU823FO.read M (vector M I a z) n.v) (value M I a H z)
+'IU881.Freeze.joint_row_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rowOutputV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {r s : Γ → Real M} (I a H : M.obj) (n : N M)
+  (v : RV A r) (w : RV A s) : V A fun z => rowOutput I a H n (r z) (s z)
+'IU881.Freeze.rowOutputV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.dataD.{u} {M : Model} (p : N M → Real M → Prop) : Prop
+'IU881.Freeze.dataD' does not depend on any axioms
+IU881.Freeze.misses.{u} (M : Model) (p : N M → Real M → Prop) : M.obj
+'IU881.Freeze.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.miss_mem.{u} {M : Model} {p : N M → Real M → Prop} (dp : dataD p) (n : N M) (x : Real M) :
+  M.mem (M.ordered n.v (degree x)) (misses M p) ↔ ¬∃ y, TLe y x ∧ p n y
+'IU881.Freeze.miss_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.shared_oracle.{u} {M : Model} {p : N M → Real M → Prop} (ad : AD M) (dp : dataD p)
+  (h : ∀ (n : N M), ∃ y, p n y) : ∃ x, ∀ (n : N M), ∃ y, TLe y x ∧ p n y
+'IU881.Freeze.shared_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.chosen.{u} {M : Model} (p : N M → Real M → Prop) (x : Real M) (n : N M) : Real M
+'IU881.Freeze.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.chosenV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i : Γ → N M} {p : N M → Real M → Prop} (dp : dataD p)
+  (x : Real M) (hn : Num A i) : RV A fun t => chosen p x (i t)
+'IU881.Freeze.chosenV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.choose_reals.{u} {M : Model} {p : N M → Real M → Prop} (ad : AD M) (dp : dataD p)
+  (h : ∀ (n : N M), ∃ y, p n y) : ∃ G, ∀ (n : N M), p n (view M (IU823FO.read M G n.v))
+'IU881.Freeze.choose_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.word.{u} {M : Model} (n : N M) (w : M.obj) : N M
+'IU881.Freeze.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.wordN.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f : Γ → M.obj} {i : Γ → N M} (d : Num A i) (v : V A f) :
+  Num A fun z => Freeze.word (i z) (f z)
+'IU881.Freeze.wordN' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.word_unique.{u} {M : Model} {X Y : M.obj} {n m : N M} (u : M.sub X n.v) (v : M.sub Y m.v)
+  (h : Freeze.word n X = Freeze.word m Y) : n = m ∧ X = Y
+'IU881.Freeze.word_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.packOpen.{u} (M : Model) (O : M.obj) : M.obj
+'IU881.Freeze.packOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.pack_member.{u} {M : Model} (O t : M.obj) :
+  M.mem t (packOpen M O) ↔ M.mem t M.omega ∧ ∃ n w, M.sub w n.v ∧ M.mem (M.ordered n.v w) O ∧ t = (Freeze.word n w).v
+'IU881.Freeze.pack_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.token.{u} (M : Model) (O : M.obj) : Real M
+'IU881.Freeze.token' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.unpack.{u} {M : Model} (x : Real M) : M.obj
+'IU881.Freeze.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.unpackV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {r : Γ → Real M} (h : RV A r) :
+  V A fun t => unpack (r t)
+'IU881.Freeze.unpackV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.coded_word.{u} {M : Model} {w : M.obj} {n : N M} (O : M.obj) (h : M.sub w n.v) :
+  M.mem (M.ordered n.v w) (unpack (token M O)) ↔ M.mem (M.ordered n.v w) O
+'IU881.Freeze.coded_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.coded_hit.{u} {M : Model} (O t : M.obj) (n : N M) : hit M (unpack (token M O)) t n ↔ hit M O t n
+'IU881.Freeze.coded_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.coded_seen.{u} {M : Model} (O t : M.obj) (n : N M) : seen M (unpack (token M O)) t n ↔ seen M O t n
+'IU881.Freeze.coded_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.coded_budget.{u} {M : Model} (O : M.obj) (k : N M) : budget M (unpack (token M O)) k ↔ budget M O k
+'IU881.Freeze.coded_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.window.{u} {M : Model} (G : M.obj) (i : N M) (p : N M → Prop) : M.obj
+'IU881.Freeze.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.finiteWindow.{u} {M : Model} (G : M.obj) (i m : N M) : M.obj
+'IU881.Freeze.finiteWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.totalWindow.{u} (M : Model) (G : M.obj) : M.obj
+'IU881.Freeze.totalWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.finiteV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i j : Γ → N M} (G : M.obj) (u : Num A i)
+  (v : Num A j) : V A fun t => finiteWindow G (i t) (j t)
+'IU881.Freeze.finiteV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.finite_mem.{u} {M : Model} (G t : M.obj) (i m : N M) :
+  M.mem t (finiteWindow G i m) ↔
+    M.mem t (cross M M.omega (M.power M.omega)) ∧ ∃ j, i ≤ j ∧ j < plus i m ∧ M.mem t (IU823FO.read M G j.v)
+'IU881.Freeze.finite_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.total_mem.{u} (M : Model) (G t : M.obj) :
+  M.mem t (totalWindow M G) ↔ M.mem t (cross M M.omega (M.power M.omega)) ∧ ∃ j, M.mem t (IU823FO.read M G j.v)
+'IU881.Freeze.total_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.seen_le.{u} {M : Model} {O w : M.obj} {n m : N M} (s : seen M O w m) (l : m ≤ n) : seen M O w n
+'IU881.Freeze.seen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.seen_sub.{u} {M : Model} {P O w : M.obj} {n : N M} (e : M.sub O P) (s : seen M O w n) : seen M P w n
+'IU881.Freeze.seen_sub' does not depend on any axioms
+IU881.Freeze.budget_sub.{u} {M : Model} {P O : M.obj} {k : N M} (e : M.sub O P) (b : budget M P k) : budget M O k
+'IU881.Freeze.budget_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.finite_step.{u} {M : Model} (G : M.obj) (i m : N M) :
+  M.sub (finiteWindow G i (S m)) (cup M (IU823FO.read M G i.v) (finiteWindow G (S i) m))
+'IU881.Freeze.finite_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.allocated.{u} {M : Model} (G : M.obj) (k : N M) : Prop
+'IU881.Freeze.allocated' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.finite_budget.{u} {M : Model} {H : M.obj} {k : N M} (b : allocated H k) (m i : N M) :
+  budget M (finiteWindow H i m) (plus k i)
+'IU881.Freeze.finite_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.all_budget.{u} {M : Model} {H : M.obj} {k : N M} (b : allocated H k) : budget M (totalWindow M H) k
+'IU881.Freeze.all_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.all_hit.{u} {M : Model} {X : M.obj} {n : N M} (G : M.obj) (i : N M)
+  (h : hit M (IU823FO.read M G i.v) X n) : hit M (totalWindow M G) X n
+'IU881.Freeze.all_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.qualifies.{u} {M : Model} (p : N M → Real M → Prop) (k n : N M) (c : Real M) : Prop
+'IU881.Freeze.qualifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.qualifiesD.{u} {M : Model} {p : N M → Real M → Prop} (d : dataD p) (k : N M) : dataD (qualifies p k)
+'IU881.Freeze.qualifiesD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.fair_all.{u} {M : Model} {p : N M → Real M → Prop} (ad : AD M) (d : dataD p)
+  (h : ∀ (n : N M), Fair M (p n)) : Fair M fun z => ∀ (n : N M), p n z
+'IU881.Freeze.fair_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.fair_every_row.{u} {M : Model} {I a : M.obj} (ad : AD M) (ha : lists M I a) {q : M.obj → Real M → Prop}
+  (d : ∀ {Γ : Type u} {A : Ctx M Γ} {f : Γ → M.obj} {x : Γ → Real M}, V A f → RV A x → D A fun t => q (f t) (x t))
+  (h : ∀ (i : M.obj), M.mem i I → Fair M (q i)) : Fair M fun z => ∀ (i : M.obj), M.mem i I → q i z
+'IU881.Freeze.fair_every_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.words.{u} {M : Model} (n : N M) : M.obj
+'IU881.Freeze.words' does not depend on any axioms
+IU881.Freeze.in_words.{u} {M : Model} (n : N M) (w : M.obj) : M.mem w (Freeze.words n) ↔ M.sub w n.v
+'IU881.Freeze.in_words' does not depend on any axioms
+IU881.Freeze.cp_mono.{u} {M : Model} {a b c d : N M} (u : a ≤ c) (v : b ≤ d) : cp a b ≤ cp c d
+'IU881.Freeze.cp_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.stack_bound.{u} {M : Model} (z : Real M) (n : N M) : stack (bit z) n ≤ stack (fun x => 1) n
+'IU881.Freeze.stack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.word_ind.{u} {M : Model} (n : N M) {p : M.obj → Prop} (X : M.obj) (sub : M.sub X (Freeze.words n))
+  (dp : ∀ {Γ : Type u} {A : Ctx M Γ} {f : Γ → M.obj}, V A f → D A fun t => p (f t)) (e : p M.empty)
+  (step : ∀ (W w : M.obj), M.sub W X → M.mem w X → ¬M.mem w W → p W → p (tag M W w)) : p X
+'IU881.Freeze.word_ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.inj.{u} (M : Model) (X Y f : M.obj) : Prop
+'IU881.Freeze.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.fits.{u} (M : Model) (X Y : M.obj) : Prop
+'IU881.Freeze.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.missesOne.{u} (M : Model) (X Y : M.obj) : Prop
+'IU881.Freeze.missesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.injD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g h : Γ → M.obj} (x : V A f) (y : V A g) (z : V A h) :
+  D A fun t => inj M (f t) (g t) (h t)
+'IU881.Freeze.injD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.fitsD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} (x : V A f) (y : V A g) :
+  D A fun t => fits M (f t) (g t)
+'IU881.Freeze.fitsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.inj_graph.{u} {M : Model} (X Y : M.obj) {u : M.obj → M.obj} (v : V (base M) u)
+  (ran : ∀ (w : M.obj), M.mem w X → M.mem (u w) Y) (one : ∀ (w t : M.obj), M.mem w X → M.mem t X → u w = u t → w = t) :
+  inj M X Y (graphOn M X u)
+'IU881.Freeze.inj_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.extend_graph.{u} (M : Model) (X w f y : M.obj) :
+  ∃ g, IU823FO.read M g w = y ∧ ∀ (x : M.obj), M.mem x X → x ≠ w → IU823FO.read M g x = IU823FO.read M f x
+'IU881.Freeze.extend_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.compare.{u} {M : Model} (n : N M) (X Y : M.obj) (s : M.sub X (Freeze.words n)) :
+  fits M X Y ∨ missesOne M Y X
+'IU881.Freeze.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.full.{u} {M : Model} (n : N M) (X : M.obj) (s : M.sub X (Freeze.words n)) (F : M.obj) :
+  inj M X X F → ∀ (y : M.obj), M.mem y X → ∃ x, M.mem x X ∧ IU823FO.read M F x = y
+'IU881.Freeze.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.twice_mono.{u} {M : Model} {n m : N M} (h : m ≤ n) : ev m ≤ ev n
+'IU881.Freeze.twice_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.ev_add.{u} {M : Model} (k m : N M) : ev (plus k m) = plus (ev k) (ev m)
+'IU881.Freeze.ev_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.parity_lt.{u} {M : Model} {n m : N M} (h : m < ev n) : ∃ i, i < n ∧ (m = ev i ∨ m = S (ev i))
+'IU881.Freeze.parity_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.is_bit.{u} {M : Model} (x : Real M) (i : N M) : M.mem i.v x.v ↔ bit x i = 1
+'IU881.Freeze.is_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weave.{u} {M : Model} (n : N M) (X Y : M.obj) : M.obj
+'IU881.Freeze.weave' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weaveV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} {i : Γ → N M} (a : Num A i) (b : V A f)
+  (c : V A g) : V A fun z => weave (i z) (f z) (g z)
+'IU881.Freeze.weaveV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weave_mem.{u} {M : Model} (n : N M) (X Y t : M.obj) :
+  M.mem t (weave n X Y) ↔ M.mem t (ev n).v ∧ ∃ i, t = (ev i).v ∧ M.mem i.v X ∨ t = (S (ev i)).v ∧ M.mem i.v Y
+'IU881.Freeze.weave_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weave_sub.{u} {M : Model} (n : N M) (X Y : M.obj) : M.sub (weave n X Y) (ev n).v
+'IU881.Freeze.weave_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weave_even.{u} {M : Model} {n m : N M} (h : m < n) (X Y : M.obj) :
+  M.mem (ev m).v (weave n X Y) ↔ M.mem m.v X
+'IU881.Freeze.weave_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weave_odd.{u} {M : Model} {n m : N M} (h : m < n) (X Y : M.obj) :
+  M.mem (S (ev m)).v (weave n X Y) ↔ M.mem m.v Y
+'IU881.Freeze.weave_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weave_inj.{u} {M : Model} {X Y u v : M.obj} {n : N M} (x : M.sub X n.v) (y : M.sub Y n.v)
+  (u' : M.sub u n.v) (v' : M.sub v n.v) (e : weave n X Y = weave n u v) : X = u ∧ Y = v
+'IU881.Freeze.weave_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weave_agree.{u} {M : Model} {X Y u v : M.obj} {n m : N M} (h : m ≤ n) (s : same m X u) (t : same m Y v) :
+  same (ev m) (weave m X Y) (weave n u v)
+'IU881.Freeze.weave_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weave_join.{u} {M : Model} (n : N M) (x y : Real M) : same (ev n) (weave n x.v y.v) (join x y).v
+'IU881.Freeze.weave_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.half.{u} {M : Model} (n : N M) (w : M.obj) (q : Fn M) : M.obj
+'IU881.Freeze.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.halfV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f : Γ → M.obj} {i : Γ → N M} {q : Fn M} (a : Num A i)
+  (v : V A f) (d : Inside q) : V A fun z => half (i z) (f z) q
+'IU881.Freeze.halfV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.half_mem.{u} {M : Model} (n : N M) (w : M.obj) {q : Fn M} (d : Inside q) (t : M.obj) :
+  M.mem t (half n w q) ↔ M.mem t n.v ∧ M.mem (q (asN M t)).v w
+'IU881.Freeze.half_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.half_sub.{u} {M : Model} (n : N M) (w : M.obj) {q : Fn M} (d : Inside q) :
+  M.mem (half n w q) (Freeze.words n)
+'IU881.Freeze.half_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.half_inj.{u} {M : Model} {X Y : M.obj} {n : N M} (x : M.mem X (Freeze.words (ev n)))
+  (y : M.mem Y (Freeze.words (ev n))) (a : half n X ev = half n Y ev)
+  (b : (half n X fun i => S (ev i)) = half n Y fun i => S (ev i)) : X = Y
+'IU881.Freeze.half_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.vertical.{u} {M : Model} (O x : M.obj) (n : N M) : M.obj
+'IU881.Freeze.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.vertV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} {i : Γ → N M} (b : V A f) (x : V A g)
+  (d : Num A i) : V A fun t => vertical (f t) (g t) (i t)
+'IU881.Freeze.vertV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.vert_mem.{u} {M : Model} (O x w : M.obj) (n : N M) :
+  M.mem w (vertical O x n) ↔ M.sub w n.v ∧ seen M O (weave n x w) (ev n)
+'IU881.Freeze.vert_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.seen_carry.{u} {M : Model} {X Y O : M.obj} {n m : N M} (s : same m X Y) (u : m ≤ n) (v : M.sub Y n.v)
+  (e : seen M O X m) : seen M O Y n
+'IU881.Freeze.seen_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.vert_step.{u} {M : Model} {X O t w : M.obj} {n : N M} (a : M.mem w (vertical O X n)) (b : same n w t)
+  (c : M.sub t (S n).v) : M.mem t (vertical O X (S n))
+'IU881.Freeze.vert_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.heavy.{u} {M : Model} (O x : M.obj) (k m : N M) : Prop
+'IU881.Freeze.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.heavyD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} {i j : Γ → N M} (a : V A f) (b : V A g)
+  (d : Num A i) (c : Num A j) : D A fun t => heavy (f t) (g t) (i t) (j t)
+'IU881.Freeze.heavyD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.heavy_step.{u} {M : Model} {X O : M.obj} {k m : N M} (h : heavy O X k m) : heavy O X k (S m)
+'IU881.Freeze.heavy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.heavy_mono.{u} {M : Model} {X O : M.obj} {k n m : N M} (h : heavy O X k m) (le : m ≤ n) : heavy O X k n
+'IU881.Freeze.heavy_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.heavy_same.{u} {M : Model} {X Y O : M.obj} {k m : N M} (s : same (plus k m) X Y) (h : heavy O X k m) :
+  heavy O Y k m
+'IU881.Freeze.heavy_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.bind.{u} {M : Model} {X : M.obj} {n : N M} (s : M.sub X (Freeze.words n)) (O : M.obj) (k m : N M)
+  (h : ∀ (x : M.obj), M.mem x X → heavy O x k m) :
+  ∃ G, ∀ (x : M.obj), M.mem x X → inj M (Freeze.words m) (vertical O x (plus k m)) (IU823FO.read M G x)
+'IU881.Freeze.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.level.{u} {M : Model} (O : M.obj) (n : N M) : M.obj
+'IU881.Freeze.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.level_mem.{u} {M : Model} (O w : M.obj) (n : N M) : M.mem w (level O n) ↔ seen M O w n
+'IU881.Freeze.level_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.grid_bound.{u} {M : Model} {X O : M.obj} {k m : N M} (b : budget M O (ev k))
+  (s : M.sub X (Freeze.words (plus k m))) (h : ∀ (x : M.obj), M.mem x X → heavy O x k m) : fits M X (Freeze.words m)
+'IU881.Freeze.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.excess.{u} {M : Model} (O : M.obj) (k : N M) : M.obj
+'IU881.Freeze.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.excess_mem.{u} {M : Model} {w : M.obj} {n : N M} (O : M.obj) (k : N M) (s : M.sub w n.v) :
+  M.mem (M.ordered n.v w) (excess O k) ↔ ∃ m, n = plus k m ∧ heavy O w k m
+'IU881.Freeze.excess_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.excess_budget.{u} {M : Model} {O : M.obj} {k : N M} (b : budget M O (ev k)) : budget M (excess O k) k
+'IU881.Freeze.excess_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.sliceOpen.{u} (M : Model) (O x : M.obj) : M.obj
+'IU881.Freeze.sliceOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.sliceV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} (a : V A f) (b : V A g) :
+  V A fun z => sliceOpen M (f z) (g z)
+'IU881.Freeze.sliceV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.slice_mem.{u} {M : Model} {w : M.obj} {n : N M} (O x : M.obj) (s : M.sub w n.v) :
+  M.mem (M.ordered n.v w) (sliceOpen M O x) ↔ M.mem w (vertical O x n)
+'IU881.Freeze.slice_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.slice_seen.{u} {M : Model} {X O w : M.obj} {n : N M} (h : seen M (sliceOpen M O X) w n) :
+  M.mem w (vertical O X n)
+'IU881.Freeze.slice_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.slice_budget.{u} {M : Model} {X O : M.obj} {k : N M} (e : ¬∃ n, hit M (excess O k) X n) :
+  budget M (sliceOpen M O X) k
+'IU881.Freeze.slice_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.slice_hit.{u} {M : Model} {O : M.obj} {n : N M} (x y : Real M) (h : hit M O (join x y).v n) :
+  hit M (sliceOpen M O x.v) y.v n
+'IU881.Freeze.slice_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.binaryD.{u} {M : Model} (p : Real M → Real M → Prop) : Prop
+'IU881.Freeze.binaryD' does not depend on any axioms
+IU881.Freeze.affordable.{u} {M : Model} (p : Real M → Real M → Prop) (k : N M) (x : Real M) : Prop
+'IU881.Freeze.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.affordableD.{u} {M : Model} {p : Real M → Real M → Prop} (d : binaryD p) : dataD (affordable p)
+'IU881.Freeze.affordableD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.weaker_budget.{u} {M : Model} {O : M.obj} {n m : N M} (b : budget M O n) (h : m ≤ n) : budget M O m
+'IU881.Freeze.weaker_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.almost_budget.{u} {M : Model} {p : Real M → Real M → Prop} (h : joint p) (k : N M) :
+  Fair M (affordable p k)
+'IU881.Freeze.almost_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.sections.{u} {M : Model} {p : Real M → Real M → Prop} (ad : AD M) (d : binaryD p) (h : joint p) :
+  Fair M fun x => Fair M (p x)
+'IU881.Freeze.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.internal_sections.{u} {M : Model} (ad : AD M) (B : M.obj)
+  (h : joint fun x y => M.mem (M.ordered x.v y.v) B) : Fair M fun x => Fair M fun y => M.mem (M.ordered x.v y.v) B
+'IU881.Freeze.internal_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.swap_joint.{u} {M : Model} (p : Real M → Real M → Prop) : joint p ↔ joint fun y x => p x y
+'IU881.Freeze.swap_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.reverse_sections.{u} {M : Model} {p : Real M → Real M → Prop} (ad : AD M) (d : binaryD p) (h : joint p) :
+  Fair M fun y => Fair M fun x => p x y
+'IU881.Freeze.reverse_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.avoids_level.{u} {M : Model} {O : M.obj} (b : budget M O (S 0)) (n : N M) :
+  ∃ w, M.sub w n.v ∧ ¬seen M O w n
+'IU881.Freeze.avoids_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.proper.{u} (M : Model) : ¬Fair M fun x => False
+'IU881.Freeze.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.realize.{u} {M : Model} {p : Real M → Prop} (h : Fair M p) : ∃ x, p x
+'IU881.Freeze.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.row_sections.{u} {M : Model} {I a : M.obj} {n : N M} (ad : AD M) (ha : lists M I a) (hn : M.mem n.v I)
+  (H : M.obj) {p : M.obj → M.obj → Prop}
+  (d : ∀ {Γ : Type u} {A : Ctx M Γ} {x y : Γ → M.obj}, V A x → V A y → D A fun z => p (x z) (y z))
+  (h : Fair M fun z => p (IU823FO.read M (vector M I a z) n.v) (value M I a H z)) :
+  Fair M fun x => Fair M fun y => p (entry M a n.v y) (rowOutput I a H n x y)
+'IU881.Freeze.row_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rows_joint.{u} {M : Model} (p : Real M → Real M → Prop) :
+  (Fair M fun z => p (IU881.row M z 0) (IU881.row M z 1)) ↔ joint p
+'IU881.Freeze.rows_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.fixedProgram.{u} (M : Model) : Prop
+'IU881.Freeze.fixedProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.avoid_computation.{u} {M : Model} (ad : AD M) (absent : ¬fixedProgram M) (p c : Real M) (ne : ¬TLe c p) :
+  Fair M fun y => ¬TLe c (join p y)
+'IU881.Freeze.avoid_computation' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.avoid_external.{u} {M : Model} (ad : AD M) (absent : ¬fixedProgram M) (p r : Real M) :
+  Fair M fun y => ¬extra M (degree p) (degree r) (degree (join p y))
+'IU881.Freeze.avoid_external' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.common_program.{u} {M : Model} (ad : AD M) (h : commonLower M) : fixedProgram M
+'IU881.Freeze.common_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.constant_program.{u} {M : Model} (ad : AD M) (h : newConstant M) : fixedProgram M
+'IU881.Freeze.constant_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.decode.{u} {M : Model} (n u : N M) : M.obj
+'IU881.Freeze.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.decodeV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i j : Γ → N M} (a : Num A i) (b : Num A j) :
+  V A fun z => decode (i z) (j z)
+'IU881.Freeze.decodeV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.decode_mem.{u} {M : Model} (n u : N M) (t : M.obj) :
+  M.mem t (decode n u) ↔ M.mem t n.v ∧ IU823FO.bool (look u (asN M t)) = 1
+'IU881.Freeze.decode_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.decode_sub.{u} {M : Model} (n u : N M) : M.sub (decode n u) n.v
+'IU881.Freeze.decode_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.decode_same.{u} {M : Model} (x : Real M) (n : N M) : same n (decode n (IU821FO.Cyl x n)) x.v
+'IU881.Freeze.decode_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.as_agree.{u} {M : Model} {n : N M} {x y : Real M} (e : same n x.v y.v) : IU821FO.Agree x y n
+'IU881.Freeze.as_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.decode_inj.{u} {M : Model} {k n m : N M} (a : IU821FO.Level n m) (b : IU821FO.Level n k)
+  (e : decode n m = decode n k) : m = k
+'IU881.Freeze.decode_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.as_view.{u} {M : Model} {w : M.obj} {n : N M} (a : M.sub w n.v) : (view M w).v = w
+'IU881.Freeze.as_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.numeric.{u} {M : Model} (B : Real M) (k : N M) : M.obj
+'IU881.Freeze.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.numeric_mem.{u} {M : Model} {w : M.obj} {n : N M} (B : Real M) (k : N M) (s : M.sub w n.v) :
+  M.mem (M.ordered n.v w) (numeric B k) ↔ IU821FO.stage B k n (view M w)
+'IU881.Freeze.numeric_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.from_open.{u} {M : Model} {k : N M} {B x : Real M} (h : IU821FO.OpenAt B k x) :
+  ∃ n, hit M (numeric B k) x.v n
+'IU881.Freeze.from_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.to_hit.{u} {M : Model} {w : M.obj} {k n : N M} {B : Real M} (h : seen M (numeric B k) w n) :
+  IU821FO.Hit B k n (Freeze.word n w)
+'IU881.Freeze.to_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.numeric_bound.{u} {M : Model} {k : N M} {B : Real M} (h : IU821FO.Bound B k) : budget M (numeric B k) k
+'IU881.Freeze.numeric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.thin_to_fair.{u} {M : Model} {p : Real M → Prop} (h : ∀ (k : N M), IU821FO.Thin p k) : Fair M fun z => ¬p z
+'IU881.Freeze.thin_to_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.bank.{u} (M : Model) (G : M.obj) : Real M
+'IU881.Freeze.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.bank_row.{u} (M : Model) (G : M.obj) (i : N M) : IU881.row M (bank M G) i = view M (IU823FO.read M G i.v)
+'IU881.Freeze.bank_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.valid.{u} {M : Model} (p : Real M → Real M → Prop) (x c : Real M) : Prop
+'IU881.Freeze.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.validD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {r s : Γ → Real M} {p : Real M → Real M → Prop}
+  (d : binaryD p) (a : RV A r) (b : RV A s) : D A fun t => valid p (r t) (s t)
+'IU881.Freeze.validD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.valid_exists.{u} {M : Model} {p : Real M → Real M → Prop} (ad : AD M) (d : binaryD p) (x : Real M)
+  (h : Fair M (p x)) : ∃ c, valid p x c
+'IU881.Freeze.valid_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.requested.{u} (M : Model) (p : Real M → Real M → Prop) : M.obj
+'IU881.Freeze.requested' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.requested_at.{u} {M : Model} {p : Real M → Real M → Prop} (d : binaryD p) (x c : Real M) :
+  IU821FO.Rel (requested M p) x c ↔ valid p x c
+'IU881.Freeze.requested_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.selector_pieces.{u} {M : Model} {p : Real M → Real M → Prop} (ad : AD M) (d : binaryD p)
+  (h : ∀ (x : Real M), Fair M (p x)) :
+  ∃ G, (∀ (i : N M), IU821FO.Works (requested M p) (IU821FO.entry M G i)) ∧ Fair M fun x => ¬IU821FO.Residual M G x
+'IU881.Freeze.selector_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.appendBits.{u} {M : Model} (n m : N M) (X Y : M.obj) : M.obj
+'IU881.Freeze.appendBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.appendV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} (n m : N M) (x : V A f) (y : V A g) :
+  V A fun z => appendBits n m (f z) (g z)
+'IU881.Freeze.appendV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.app_mem.{u} {M : Model} (n m : N M) (X Y t : M.obj) :
+  M.mem t (appendBits n m X Y) ↔ M.mem t (plus n m).v ∧ (M.mem t X ∨ ∃ i, t = (plus n i).v ∧ M.mem i.v Y)
+'IU881.Freeze.app_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.app_front.{u} {M : Model} {k n : N M} (h : k < n) (m : N M) (X Y : M.obj) :
+  M.mem k.v (appendBits n m X Y) ↔ M.mem k.v X
+'IU881.Freeze.app_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.app_back.{u} {M : Model} {X : M.obj} {k n m : N M} (h : k < m) (s : M.sub X n.v) (Y : M.obj) :
+  M.mem (plus n k).v (appendBits n m X Y) ↔ M.mem k.v Y
+'IU881.Freeze.app_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.app_inj.{u} {M : Model} {X Y u v : M.obj} {n m : N M} (s : M.sub X n.v) (t : M.sub Y m.v) (a : M.sub u n.v)
+  (b : M.sub v m.v) (e : appendBits n m X Y = appendBits n m u v) : X = u ∧ Y = v
+'IU881.Freeze.app_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.unweave.{u} {M : Model} {w : M.obj} {n : N M} (h : M.mem w (Freeze.words (ev n))) :
+  weave n (half n w ev) (half n w fun i => S (ev i)) = w
+'IU881.Freeze.unweave' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.select_vertical.{u} {M : Model} {O : M.obj} {n m : N M}
+  (h : ∀ (x : M.obj), M.mem x (Freeze.words n) → fits M (vertical O x n) (Freeze.words m)) :
+  ∃ G, ∀ (x : M.obj), M.mem x (Freeze.words n) → inj M (vertical O x n) (Freeze.words m) (IU823FO.read M G x)
+'IU881.Freeze.select_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.upper_grid.{u} {M : Model} {O : M.obj} {n m : N M}
+  (h : ∀ (x : M.obj), M.mem x (Freeze.words n) → fits M (vertical O x n) (Freeze.words m)) :
+  fits M (level O (ev n)) (Freeze.words (plus n m))
+'IU881.Freeze.upper_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.sub_length.{u} {M : Model} {k n : N M} (h : k ≤ n) : ∃ m, n = plus k m
+'IU881.Freeze.sub_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.price.{u} {M : Model} {O : M.obj} {k : N M}
+  (h :
+    ∀ (n : N M),
+      (∃ w, seen M O w (ev n)) →
+        S k ≤ n ∧
+          ∀ (m : N M),
+            n = plus (S k) m → ∀ (x : M.obj), M.mem x (Freeze.words n) → fits M (vertical O x n) (Freeze.words m)) :
+  budget M O k
+'IU881.Freeze.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.unpack_word.{u} {M : Model} {w : M.obj} {l : N M} (b : Real M) (h : M.sub w l.v) :
+  M.mem (M.ordered l.v w) (unpack b) ↔ M.mem (Freeze.word l w).v b.v
+'IU881.Freeze.unpack_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.signal.{u} {M : Model} (W C : Real M) (k n : N M) (X Y : M.obj) : Prop
+'IU881.Freeze.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.sameD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} {i : Γ → N M} (d : Num A i) (u : V A f)
+  (v : V A g) : D A fun t => same (i t) (f t) (g t)
+'IU881.Freeze.sameD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.signalD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} {i : Γ → N M} (W C : Real M) (k : N M)
+  (d : Num A i) (u : V A f) (v : V A g) : D A fun t => signal W C k (i t) (f t) (g t)
+'IU881.Freeze.signalD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.announced.{u} {M : Model} (W C : Real M) (k : N M) : M.obj
+'IU881.Freeze.announced' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.announced_mem.{u} {M : Model} (W C : Real M) (k : N M) (t : M.obj) :
+  M.mem t (announced W C k) ↔
+    M.mem t (cross M M.omega (M.power M.omega)) ∧ ∃ n x y, t = M.ordered (ev n).v (weave n x y) ∧ signal W C k n x y
+'IU881.Freeze.announced_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.signal_hit.{u} {M : Model} {k n : N M} {W C : Real M} (x y : Real M) (t : signal W C k n x.v y.v) :
+  hit M (announced W C k) (join x y).v (ev n)
+'IU881.Freeze.signal_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.piece_hit.{u} {M : Model} {W C : Real M} {p : Real M → Real M → Prop} (d : binaryD p)
+  (r : IU821FO.Piece (requested M p) W C) (k : N M) (x y : Real M) (hx : ¬IU821FO.OpenAt W 0 x) (hy : ¬p x y) :
+  ∃ m, hit M (announced W C k) (join x y).v m
+'IU881.Freeze.piece_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.signal_shift.{u} {M : Model} {X Y t w : M.obj} {k n : N M} {W C : Real M} (u : same n X w) (v : same n Y t)
+  (a : signal W C k n w t) : signal W C k n X Y
+'IU881.Freeze.signal_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.signal_at.{u} {M : Model} {X Y : M.obj} {k n : N M} {W C : Real M}
+  (e : seen M (announced W C k) (weave n X Y) (ev n)) : ∃ i, i ≤ n ∧ signal W C k i X Y
+'IU881.Freeze.signal_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.lives.{u} {M : Model} (W : Real M) (X : M.obj) (n : N M) : Prop
+'IU881.Freeze.lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.liveD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {i : Γ → N M} (W : Real M) (X : M.obj) (d : Num A i) :
+  D A fun t => lives W X (i t)
+'IU881.Freeze.liveD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.longest.{u} {M : Model} (W : Real M) (X : M.obj) (n : N M) :
+  ∃ z, ∀ (i : N M), i ≤ n → lives W X i → ¬IU821FO.OpenAt W 0 z ∧ same i X z.v
+'IU881.Freeze.longest' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.signal_paid.{u} {M : Model} {W C : Real M} {p : Real M → Real M → Prop} (d : binaryD p)
+  (r : IU821FO.Piece (requested M p) W C) (k n : N M) (X : M.obj) :
+  ∃ O, budget M O k ∧ ∀ (Y : M.obj), M.mem Y (vertical (announced W C k) X n) → seen M O Y n
+'IU881.Freeze.signal_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.piece_budget.{u} {M : Model} {W C : Real M} {p : Real M → Real M → Prop} (d : binaryD p)
+  (r : IU821FO.Piece (requested M p) W C) (k : N M) : budget M (announced W C (S k)) k
+'IU881.Freeze.piece_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.one_piece.{u} {M : Model} {W C : Real M} {p : Real M → Real M → Prop} (d : binaryD p)
+  (r : IU821FO.Piece (requested M p) W C) : joint fun x y => IU821FO.OpenAt W 0 x ∨ p x y
+'IU881.Freeze.one_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.first_full.{u} {M : Model} {q : Real M → Prop} (h : Fair M q) : joint fun x x_1 => q x
+'IU881.Freeze.first_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.every_to_joint.{u} {M : Model} {p : Real M → Real M → Prop} (ad : AD M) (d : binaryD p)
+  (h : ∀ (x : Real M), Fair M (p x)) : joint p
+'IU881.Freeze.every_to_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.conditionalD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {r : Γ → Real M} {p : Real M → Real M → Prop}
+  (d : binaryD p) (a : RV A r) : D A fun t => Fair M (p (r t))
+'IU881.Freeze.conditionalD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.fubini.{u} {M : Model} {p : Real M → Real M → Prop} (ad : AD M) (d : binaryD p) :
+  joint p ↔ Fair M fun x => Fair M (p x)
+'IU881.Freeze.fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.interchange.{u} {M : Model} {p : Real M → Real M → Prop} (ad : AD M) (d : binaryD p) :
+  (Fair M fun x => Fair M (p x)) ↔ Fair M fun y => Fair M fun x => p x y
+'IU881.Freeze.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.coded_interchange.{u} {M : Model} (ad : AD M) (B : M.obj) :
+  (Fair M fun x => Fair M fun y => M.mem (M.ordered x.v y.v) B) ↔
+    Fair M fun y => Fair M fun x => M.mem (M.ordered x.v y.v) B
+'IU881.Freeze.coded_interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.no_bad_sections.{u} {M : Model} (ad : AD M) : ¬BadSections M
+'IU881.Freeze.no_bad_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.freeze_exact.{u} {M : Model} {I a : M.obj} {n : N M} (ad : AD M) (ha : lists M I a) (hn : M.mem n.v I)
+  (H : M.obj) {q : M.obj → M.obj → Prop}
+  (d : ∀ {Γ : Type u} {A : Ctx M Γ} {x y : Γ → M.obj}, V A x → V A y → D A fun z => q (x z) (y z)) :
+  (Fair M fun z => q (IU823FO.read M (vector M I a z) n.v) (value M I a H z)) ↔
+    Fair M fun x => Fair M fun y => q (entry M a n.v y) (rowOutput I a H n x y)
+'IU881.Freeze.freeze_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.vertical_rigidity_conflict.{u} {M : Model} {I a : M.obj} (ad : AD M) (h : ¬rigidity M I a) : BadSlice M
+'IU881.Freeze.vertical_rigidity_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.two_tests.{u} (M : Model) (bad : ¬IU881.Printed M) : AD M ∧ (lostRow M ∨ fixedProgram M)
+'IU881.Freeze.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.question.{u} (M : Model) (p : Real M → Prop) : M.obj
+'IU881.Freeze.question' depends on axioms: [propext, Classical.choice, Quot.sound]

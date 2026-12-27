@@ -1,0 +1,404 @@
+module IU881ShiftAudit
+git blob be691fb861d0a96adf9b4c964c30d8eaf401aed0
+source sha256 ced238455c067b1a337a67ec47d3d63a1cf068cb5f1c37af31838faa5324e351
+c0ba9a7285983c371391a813434c4e5c3486cdf212567f7fefca5da4c08358d6  run/inputs.tsv
+lean -t0 -j2 -DautoImplicit=false -DwarningAsError=true -R src -o run/objects/IU881ShiftAudit.olean src/IU881ShiftAudit.lean
+IU881.Printed : Model → Prop
+fun {M} {I J a b σ} =>
+  shifted_law : ∀ {M : Model} {I J a b σ : M.obj},
+  lists M I a →
+    lists M J b →
+      Maps M J I σ →
+        (∀ (j k : M.obj), M.mem j J → M.mem k J → IU823FO.read M σ j = IU823FO.read M σ k → j = k) →
+          (∀ (j : M.obj),
+              M.mem j J → TLe (view M (IU823FO.read M a (IU823FO.read M σ j))) (view M (IU823FO.read M b j))) →
+            have F := shiftGraph M I J b σ;
+            Maps M (vectors M I) (vectors M J) F ∧
+              (∀ (B : M.obj),
+                  M.sub B (vectors M J) → (M.mem B (coins M J b) ↔ M.mem (pull M (vectors M I) F B) (coins M I a))) ∧
+                Maps M (source M I) (source M J) (keepFirst M I F) ∧
+                  ∀ (B : M.obj),
+                    M.sub B (source M J) →
+                      (M.mem B (outer M J b) ↔ M.mem (pull M (source M I) (keepFirst M I F) B) (outer M I a))
+remaining_tests : ∀ (M : Model),
+  ¬IU881.Printed M → AD M ∧ (¬Fair M fun x => False) ∧ (lostRow M ∨ newConstant M ∨ commonLower M ∨ BadSections M)
+def IU881.Printed.{u} : Model → Prop :=
+fun M => AD M → ∀ (I a : M.obj), lists M I a → (∀ (J b : M.obj), lists M J b → cancellation M I a J b) ∧ rigidity M I a
+def IU881.rigidity.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M I a =>
+  ∀ (U : M.obj),
+    ultra M (degrees M) U →
+      RK M (degrees M) (martin M) (degrees M) U →
+        RK M (degrees M) U (cross M (degrees M) (vectors M I)) (outer M I a) → U = martin M
+def IU881.cancellation.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a J b =>
+  RK M (cross M (degrees M) (vectors M J)) (outer M J b) (cross M (degrees M) (vectors M I)) (outer M I a) ↔
+    RK M (vectors M J) (coins M J b) (vectors M I) (coins M I a)
+def IU881.outer.{u} : (M : Model) → M.obj → M.obj → M.obj :=
+fun M I a =>
+  IU881.cut M (M.power (cross M (degrees M) (vectors M I))) fun A =>
+    cones M fun d => Fair M fun z => M.mem (M.ordered d (vector M I a z)) A
+def IU881.coins.{u} : (M : Model) → M.obj → M.obj → M.obj :=
+fun M I a => IU881.cut M (M.power (vectors M I)) fun A => Fair M fun z => M.mem (vector M I a z) A
+def IU881.RK.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M Y V X U => ∃ f, Maps M X Y f ∧ ∀ (B : M.obj), M.sub B Y → (M.mem B V ↔ M.mem (pull M X f B) U)
+def IU881.Fair.{u} : (M : Model) → (Real M → Prop) → Prop :=
+fun M p => ∀ (k : N M), ∃ O, budget M O k ∧ ∀ (z : Real M), ¬p z → ∃ n, hit M O z.v n
+def IU881.hasMatching.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I a J b =>
+  ∃ s,
+    Maps M J I s ∧
+      (∀ (j k : M.obj), M.mem j J → M.mem k J → IU823FO.read M s j = IU823FO.read M s k → j = k) ∧
+        ∀ (j : M.obj), M.mem j J → TLe (view M (IU823FO.read M a (IU823FO.read M s j))) (view M (IU823FO.read M b j))
+def IU881.Shift.shiftGraph.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → M.obj :=
+fun M I J b σ => graphOn M (vectors M I) (shiftVector M J b σ)
+def IU881.Shift.lostRow.{u} : Model → Prop :=
+fun M =>
+  ∃ I a H,
+    lists M I a ∧
+      Maps M (vectors M I) (degrees M) H ∧
+        (∀ (t : M.obj), ¬Fair M fun z => IU823FO.read M H (vector M I a z) = t) ∧
+          ∀ (i : M.obj),
+            M.mem i I → ¬Fair M fun z => below M (IU823FO.read M (vector M I a z) i) (IU823FO.read M H (vector M I a z))
+def IU881.Shift.newConstant.{u} : Model → Prop :=
+fun M => ∃ c p, ¬TLe c p ∧ Fair M fun z => TLe c (join p z)
+def IU881.Shift.commonLower.{u} : Model → Prop :=
+fun M =>
+  ∃ p q,
+    ∀ (r : Real M),
+      Fair M fun z => extra M (degree r) (degree (join p (IU881.row M z 0))) (degree (join q (IU881.row M z 1)))
+def IU881.BadSections.{u} : Model → Prop :=
+fun M =>
+  ∃ A,
+    M.sub A (twoTapes M) ∧
+      (∀ (r : Real M), Fair M fun z => M.mem (M.ordered r.v z.v) A) ∧
+        ∀ (z : Real M), ¬Fair M fun r => M.mem (M.ordered r.v z.v) A
+IU881.Shift.edge.{u} {M : Model} (R : M.obj) (i j : N M) : Prop
+'IU881.Shift.edge' does not depend on any axioms
+IU881.Shift.partialBij.{u} (M : Model) (R : M.obj) : Prop
+'IU881.Shift.partialBij' does not depend on any axioms
+IU881.Shift.perm.{u} {M : Model} (P : M.obj) (n : N M) : Prop
+'IU881.Shift.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.agrees.{u} {M : Model} (R P : M.obj) (n m : N M) : Prop
+'IU881.Shift.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.exch.{u} {M : Model} (a b i : N M) : N M
+'IU881.Shift.exch' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.exch_inv.{u} {M : Model} (a b j : N M) : exch a b (exch a b j) = j
+'IU881.Shift.exch_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.exch_lt.{u} {M : Model} {n a b i : N M} (ha : a < n) (hb : b < n) (hi : i < n) : exch a b i < n
+'IU881.Shift.exch_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.implement.{u} {M : Model} (P : M.obj) (a b : N M) : ∃ Q, ∀ (i : N M), val M Q i = exch a b (val M P i)
+'IU881.Shift.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.perm_insert.{u} {M : Model} {P R : M.obj} {n m : N M} (hr : partialBij M R) (p : perm P n)
+  (a : agrees R P n m) (hm : m < n) : ∃ Q, perm Q n ∧ agrees R Q n (S m)
+'IU881.Shift.perm_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.perm_exists.{u} {M : Model} {R : M.obj} (hr : partialBij M R) (n : N M) : ∃ P, perm P n ∧ agrees R P n n
+'IU881.Shift.perm_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.same.{u} {M : Model} (n : N M) (x y : M.obj) : Prop
+'IU881.Shift.same' does not depend on any axioms
+IU881.Shift.same.rev.{u} {M : Model} {X Y : M.obj} {n : N M} (h : same n X Y) : same n Y X
+'IU881.Shift.same.rev' does not depend on any axioms
+IU881.Shift.same.chain.{u} {M : Model} {X Y w : M.obj} {n : N M} (h : same n X Y) (g : same n Y w) : same n X w
+'IU881.Shift.same.chain' does not depend on any axioms
+IU881.Shift.same.mono.{u} {M : Model} {X Y : M.obj} {n m : N M} (h : same n X Y) (le : m ≤ n) : same m X Y
+'IU881.Shift.same.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.word_eq.{u} {M : Model} {X Y : M.obj} {n : N M} (h : same n X Y) (x : M.sub X n.v) (y : M.sub Y n.v) : X = Y
+'IU881.Shift.word_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.pre.{u} {M : Model} (n : N M) (x : M.obj) : M.obj
+'IU881.Shift.pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.pre_ext.{u} {M : Model} (n : N M) (x : M.obj) : extendsWord M x (pre n x) n
+'IU881.Shift.pre_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.pre_same.{u} {M : Model} (n : N M) (x : M.obj) : same n (pre n x) x
+'IU881.Shift.pre_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.same.carry.{u} {M : Model} {X Y O : M.obj} {n : N M} (h : same n X Y) (u : hit M O X n) : hit M O Y n
+'IU881.Shift.same.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.fit.{u} {M : Model} (R x y : M.obj) (n : N M) : Prop
+'IU881.Shift.fit' does not depend on any axioms
+IU881.Shift.projected.{u} (M : Model) (R O : M.obj) : M.obj
+'IU881.Shift.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.projected_mem.{u} {M : Model} {w : M.obj} {n : N M} (R O : M.obj) (hw : M.sub w n.v) :
+  M.mem (M.ordered n.v w) (projected M R O) ↔ ∀ (u : M.obj), M.sub u n.v → fit R u w n → seen M O u n
+'IU881.Shift.projected_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.turn.{u} {M : Model} (P : M.obj) (n : N M) (w : M.obj) : M.obj
+'IU881.Shift.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.turn_sub.{u} {M : Model} (P : M.obj) (n : N M) (w : M.obj) : M.sub (turn P n w) n.v
+'IU881.Shift.turn_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.turn_bit.{u} {M : Model} {n m : N M} (P w : M.obj) (h : m < n) :
+  M.mem m.v (turn P n w) ↔ M.mem (val M P m).v w
+'IU881.Shift.turn_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.turn_inj.{u} {M : Model} {P X Y : M.obj} {n : N M} (p : perm P n) (x : M.sub X n.v) (y : M.sub Y n.v)
+  (e : turn P n X = turn P n Y) : X = Y
+'IU881.Shift.turn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.turn_seen.{u} {M : Model} {P R O w : M.obj} {n : N M} (a : agrees R P n n)
+  (h : seen M (projected M R O) w n) : seen M O (turn P n w) n
+'IU881.Shift.turn_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.projected_budget.{u} {M : Model} {R O : M.obj} {k : N M} (r : partialBij M R) (o : budget M O k) :
+  budget M (projected M R O) k
+'IU881.Shift.projected_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.front.{u} {M : Model} (R O Y : M.obj) (n : N M) (w : M.obj) : Prop
+'IU881.Shift.front' does not depend on any axioms
+IU881.Shift.alive.{u} {M : Model} (R O Y : M.obj) (n : N M) (x : M.obj) : Prop
+'IU881.Shift.alive' does not depend on any axioms
+IU881.Shift.left.{u} {M : Model} (R O Y : M.obj) (n : N M) (x : M.obj) : Prop
+'IU881.Shift.left' does not depend on any axioms
+IU881.Shift.canonical.{u} {M : Model} (R O Y : M.obj) (n : N M) (x : M.obj) : Prop
+'IU881.Shift.canonical' does not depend on any axioms
+IU881.Shift.frontD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f : Γ → M.obj} {i : Γ → N M} (R O Y : M.obj)
+  (a : Num A i) (b : V A f) : D A fun z => Shift.front R O Y (i z) (f z)
+'IU881.Shift.frontD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.canD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f : Γ → M.obj} {i : Γ → N M} (R O Y : M.obj) (a : Num A i)
+  (b : V A f) : D A fun z => canonical R O Y (i z) (f z)
+'IU881.Shift.canD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.move_left.{u} {M : Model} {R Y O : M.obj} {n : N M} {x y : M.obj} (s : same n x y) (p : left R O Y n x) :
+  left R O Y n y
+'IU881.Shift.move_left' does not depend on any axioms
+IU881.Shift.left_iff.{u} {M : Model} {n : N M} {x y : M.obj} (R O Y : M.obj) (s : same n x y) :
+  left R O Y n x ↔ left R O Y n y
+'IU881.Shift.left_iff' does not depend on any axioms
+IU881.Shift.same_next.{u} {M : Model} {n : N M} {x y : M.obj} (s : same n x y) (e : M.mem n.v x ↔ M.mem n.v y) :
+  same (S n) x y
+'IU881.Shift.same_next' depends on axioms: [propext, Quot.sound]
+IU881.Shift.continue_path.{u} {M : Model} {R Y O : M.obj} {n : N M} {x y : M.obj} (c : canonical R O Y n x)
+  (s : same n x y) (t : M.mem n.v y ↔ ¬left R O Y n x) : canonical R O Y (S n) y
+'IU881.Shift.continue_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.canonical_exists.{u} {M : Model} {R Y O : M.obj} (h : ∀ (l : N M), ∃ w, Shift.front R O Y l w) (n : N M) :
+  ∃ x, canonical R O Y n x
+'IU881.Shift.canonical_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.can_unique.{u} {M : Model} {R Y O : M.obj} {k n m : N M} {x y : M.obj} (c : canonical R O Y m x)
+  (d : canonical R O Y n y) (hm : k ≤ m) (hn : k ≤ n) : same k x y
+'IU881.Shift.can_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.path.{u} (M : Model) (R O Y : M.obj) : M.obj
+'IU881.Shift.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.path_mem.{u} (M : Model) (R O Y t : M.obj) :
+  M.mem t (path M R O Y) ↔ M.mem t M.omega ∧ ∃ x, canonical R O Y (S (asN M t)) x ∧ M.mem t x
+'IU881.Shift.path_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.path_live.{u} {M : Model} {R Y O : M.obj} (h : ∀ (l : N M), ∃ w, Shift.front R O Y l w) (n : N M) :
+  alive R O Y n (path M R O Y)
+'IU881.Shift.path_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.related.{u} {M : Model} (R : M.obj) (x y : Real M) : Prop
+'IU881.Shift.related' does not depend on any axioms
+IU881.Shift.front_exists.{u} {M : Model} {R Y O : M.obj} (no : ¬∃ n, hit M (projected M R O) Y n) (n : N M) :
+  ∃ w, Shift.front R O Y n w
+'IU881.Shift.front_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.path_witness.{u} {M : Model} {R O : M.obj} (y : Real M) (no : ¬∃ n, hit M (projected M R O) y.v n) :
+  ∃ x, related R x y ∧ ¬∃ n, hit M O x.v n
+'IU881.Shift.path_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.transport.{u} {M : Model} {R : M.obj} {p q : Real M → Prop} (r : partialBij M R)
+  (u : ∀ (x y : Real M), related R x y → p x → q y) (a : Fair M p) : Fair M q
+'IU881.Shift.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.flipEdges.{u} (M : Model) (R : M.obj) : M.obj
+'IU881.Shift.flipEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.flip_edge.{u} {M : Model} (R : M.obj) (i j : N M) : edge (flipEdges M R) j i ↔ edge R i j
+'IU881.Shift.flip_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.fair_transport.{u} {M : Model} {R : M.obj} {p q : Real M → Prop} (r : partialBij M R)
+  (u : ∀ (x y : Real M), related R x y → (p x ↔ q y)) : Fair M p ↔ Fair M q
+'IU881.Shift.fair_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.index_nat.{u} {M : Model} {I a : M.obj} (h : lists M I a) : M.sub I M.omega
+'IU881.Shift.index_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.norm_index.{u} {M : Model} {t I a : M.obj} (h : lists M I a) (e : M.mem t I) : (asN M t).v = t
+'IU881.Shift.norm_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.rowEdges.{u} (M : Model) (J σ : M.obj) : M.obj
+'IU881.Shift.rowEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.row_edge.{u} {M : Model} (J σ : M.obj) (i l : N M) :
+  edge (rowEdges M J σ) i l ↔ ∃ j k, M.mem j J ∧ i = cp (asN M (IU823FO.read M σ j)) k ∧ l = cp (asN M j) k
+'IU881.Shift.row_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.row_partial.{u} {M : Model} {I J a b σ : M.obj} (ia : lists M I a) (jb : lists M J b) (g : Maps M J I σ)
+  (inj : ∀ (j k : M.obj), M.mem j J → M.mem k J → IU823FO.read M σ j = IU823FO.read M σ k → j = k) :
+  partialBij M (rowEdges M J σ)
+'IU881.Shift.row_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.row_related.{u} {M : Model} {J σ : M.obj} {x y : Real M} (h : related (rowEdges M J σ) x y) (j : M.obj)
+  (a : M.mem j J) : IU881.row M x (asN M (IU823FO.read M σ j)) = IU881.row M y (asN M j)
+'IU881.Shift.row_related' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shiftDegree.{u} {M : Model} (p : Real M) (d : M.obj) : M.obj
+'IU881.Shift.shiftDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shiftV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f : Γ → M.obj} {r : Γ → Real M} (a : RV A r)
+  (b : V A f) : V A fun z => shiftDegree (r z) (f z)
+'IU881.Shift.shiftV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shift_deg.{u} {M : Model} (p z : Real M) : shiftDegree p (degree z) = degree (join p z)
+'IU881.Shift.shift_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.absorb.{u} {M : Model} {p q : Real M} (h : TLe p q) (z : Real M) :
+  shiftDegree q (degree (join p z)) = degree (join q z)
+'IU881.Shift.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shiftAt.{u} (M : Model) (b σ x j : M.obj) : M.obj
+'IU881.Shift.shiftAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shiftAtV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} (b σ : M.obj) (a : V A f)
+  (c : V A g) : V A fun z => shiftAt M b σ (f z) (g z)
+'IU881.Shift.shiftAtV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shiftVector.{u} (M : Model) (J b σ x : M.obj) : M.obj
+'IU881.Shift.shiftVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shiftVectorV.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f : Γ → M.obj} (J b σ : M.obj) (a : V A f) :
+  V A fun z => shiftVector M J b σ (f z)
+'IU881.Shift.shiftVectorV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shiftVector_maps.{u} {M : Model} {X I J σ : M.obj} (g : Maps M J I σ) (b : M.obj)
+  (h : M.mem X (vectors M I)) : Maps M J (degrees M) (shiftVector M J b σ X)
+'IU881.Shift.shiftVector_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shiftGraph.{u} (M : Model) (I J b σ : M.obj) : M.obj
+'IU881.Shift.shiftGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shift_maps.{u} {M : Model} {I J σ : M.obj} (g : Maps M J I σ) (b : M.obj) :
+  Maps M (vectors M I) (vectors M J) (shiftGraph M I J b σ)
+'IU881.Shift.shift_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shift_rel.{u} {M : Model} {I J a b σ : M.obj} {x y : Real M} (g : Maps M J I σ)
+  (h : ∀ (j : M.obj), M.mem j J → TLe (view M (IU823FO.read M a (IU823FO.read M σ j))) (view M (IU823FO.read M b j)))
+  (e : related (rowEdges M J σ) x y) : IU823FO.read M (shiftGraph M I J b σ) (vector M I a x) = vector M J b y
+'IU881.Shift.shift_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shifted_law.{u} {M : Model} {I J a b σ : M.obj} (ia : lists M I a) (jb : lists M J b) (g : Maps M J I σ)
+  (inj : ∀ (j k : M.obj), M.mem j J → M.mem k J → IU823FO.read M σ j = IU823FO.read M σ k → j = k)
+  (h : ∀ (j : M.obj), M.mem j J → TLe (view M (IU823FO.read M a (IU823FO.read M σ j))) (view M (IU823FO.read M b j))) :
+  have F := shiftGraph M I J b σ;
+  Maps M (vectors M I) (vectors M J) F ∧
+    (∀ (B : M.obj), M.sub B (vectors M J) → (M.mem B (coins M J b) ↔ M.mem (pull M (vectors M I) F B) (coins M I a))) ∧
+      Maps M (source M I) (source M J) (keepFirst M I F) ∧
+        ∀ (B : M.obj),
+          M.sub B (source M J) → (M.mem B (outer M J b) ↔ M.mem (pull M (source M I) (keepFirst M I F) B) (outer M I a))
+'IU881.Shift.shifted_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.matched_realization.{u} {M : Model} {I J a b : M.obj} (ia : lists M I a) (jb : lists M J b)
+  (h : hasMatching M I a J b) :
+  RK M (vectors M J) (coins M J b) (vectors M I) (coins M I a) ∧
+    RK M (source M J) (outer M J b) (source M I) (outer M I a)
+'IU881.Shift.matched_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.no_failed_lift.{u} {M : Model} {I J a b : M.obj} (ia : lists M I a) (jb : lists M J b) :
+  ¬failedLift M I a J b
+'IU881.Shift.no_failed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.matched_cancellation.{u} {M : Model} {I J a b : M.obj} (ia : lists M I a) (jb : lists M J b)
+  (h : hasMatching M I a J b) : cancellation M I a J b
+'IU881.Shift.matched_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.missing.{u} (M : Model) : Prop
+'IU881.Shift.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.necessary_failure.{u} (M : Model) (bad : ¬IU881.Printed M) :
+  AD M ∧ (¬Fair M fun x => False) ∧ (missing M ∨ BadSections M ∨ BadSlice M)
+'IU881.Shift.necessary_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.tested.{u} {M : Model} (B : M.obj) (p q : Fn M) : Prop
+'IU881.Shift.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.row_game.{u} (M : Model) (B : M.obj) :
+  ∃ W,
+    (∀ (t : M.obj), M.mem t W → ∃ p q, pairPlay p q t) ∧
+      ∀ (p q : Fn M), Inside p → Inside q → ((∃ t, pairPlay p q t ∧ M.mem t W) ↔ tested B p q)
+'IU881.Shift.row_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.tape_of_bits.{u} {M : Model} (x : Real M) : tape (bit x) = x
+'IU881.Shift.tape_of_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.first_run.{u} {M : Model} {x : Real M} {s : Fn M} (hs : Computes (bit x) s) :
+  ∃ p q,
+    Inside p ∧
+      Inside q ∧
+        (∀ (i : N M), p i = s (cp i (history p q i))) ∧
+          lo (p 0) = lo (s (cp 0 0)) ∧ degree (join (witness p) (tape q)) = degree x
+'IU881.Shift.first_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.second_run.{u} {M : Model} {x : Real M} {s : Fn M} (hs : Computes (bit x) s) (n : N M) :
+  ∃ p q,
+    Inside p ∧
+      Inside q ∧
+        (∀ (i : N M), q i = s (cp (cp i (history p q i)) (p i))) ∧
+          lo (p 0) = n ∧ degree (join (witness p) (tape q)) = degree x
+'IU881.Shift.second_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.uniform_position.{u} {M : Model} (ad : AD M) (B : M.obj) :
+  (∃ i, cones M fun d => M.mem (M.ordered i.v d) B) ∨ cones M fun d => ∀ (i : N M), ¬M.mem (M.ordered i.v d) B
+'IU881.Shift.uniform_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.readsAt.{u} (M : Model) (I a F j i d : M.obj) : Prop
+'IU881.Shift.readsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.captures.{u} (M : Model) (I a F j i : M.obj) : Prop
+'IU881.Shift.captures' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.readsD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g h : Γ → M.obj} (I a F : M.obj) (u : V A f)
+  (v : V A g) (w : V A h) : D A fun x => readsAt M I a F (f x) (g x) (h x)
+'IU881.Shift.readsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.capturesD.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f g : Γ → M.obj} (I a F : M.obj) (u : V A f)
+  (v : V A g) : D A fun x => captures M I a F (f x) (g x)
+'IU881.Shift.capturesD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.query.{u} (M : Model) (I a F j : M.obj) : M.obj
+'IU881.Shift.query' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.query_mem.{u} {M : Model} {d : M.obj} (I a F j i : M.obj) (hd : M.mem d (degrees M)) :
+  M.mem (M.ordered i d) (query M I a F j) ↔ M.mem i I ∧ readsAt M I a F j i d
+'IU881.Shift.query_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.pinned.{u} (M : Model) (I F j d : M.obj) : M.obj
+'IU881.Shift.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.pinned_maps.{u} {M : Model} {I J F d j₀ : M.obj} (hf : Maps M (source M I) (source M J) F) (hj : M.mem j₀ J)
+  (hd : M.mem d (degrees M)) : Maps M (vectors M I) (degrees M) (pinned M I F j₀ d)
+'IU881.Shift.pinned_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.pinned_read.{u} {M : Model} (I a F j d : M.obj) (z : Real M) :
+  IU823FO.read M (pinned M I F j d) (vector M I a z) = coord M I a F j d z
+'IU881.Shift.pinned_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.lostRow.{u} (M : Model) : Prop
+'IU881.Shift.lostRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.capture_or_loss.{u} {M : Model} {I J a F j₀ : M.obj} (ad : AD M) (ia : lists M I a)
+  (hf : Maps M (source M I) (source M J) F) (hj : M.mem j₀ J)
+  (random : cones M fun d => ∀ (t : M.obj), ¬Fair M fun z => coord M I a F j₀ d z = t) :
+  (∃ i, captures M I a F j₀ i) ∨ lostRow M
+'IU881.Shift.capture_or_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.realizes.{u} (M : Model) (I a J b F : M.obj) : Prop
+'IU881.Shift.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.through_target.{u} {M : Model} {I J a b F : M.obj} {p : M.obj → Prop}
+  (hf : Maps M (source M I) (source M J) F) (law : realizes M I a J b F) (defn : D (base M) fun w => p (second M w))
+  (u : cones M fun d => Fair M fun z => p (second M (output M I a F d z))) : Fair M fun z => p (vector M J b z)
+'IU881.Shift.through_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.parameter.{u} (M : Model) (a i : M.obj) : Real M
+'IU881.Shift.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.parameter_test.{u} {M : Model} {I J a b F j₀ i₀ : M.obj} (hf : Maps M (source M I) (source M J) F)
+  (law : realizes M I a J b F) (h : captures M I a F j₀ i₀) (hj : M.mem j₀ J) :
+  Fair M fun z => TLe (parameter M a i₀) (join (parameter M b j₀) (IU881.row M z (asN M j₀)))
+'IU881.Shift.parameter_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.avoids_on_row.{u} {M : Model} (r : Real M) (i : N M) : Fair M fun z => ¬TLe (IU881.row M z i) r
+'IU881.Shift.avoids_on_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.extra.{u} (M : Model) (c p q : M.obj) : Prop
+'IU881.Shift.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.shared_test.{u} {M : Model} {I J a b F j₀ i₀ j₁ : M.obj} (hf : Maps M (source M I) (source M J) F)
+  (law : realizes M I a J b F) (u : captures M I a F j₀ i₀) (v : captures M I a F j₁ i₀) (hj : M.mem j₀ J)
+  (hk : M.mem j₁ J) (r : Real M) :
+  Fair M fun z =>
+    extra M (degree r) (degree (join (parameter M b j₀) (IU881.row M z (asN M j₀))))
+      (degree (join (parameter M b j₁) (IU881.row M z (asN M j₁))))
+'IU881.Shift.shared_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.wiring.{u} (M : Model) (p : N M → N M → Prop) : M.obj
+'IU881.Shift.wiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.wiring_edge.{u} {M : Model} {p : N M → N M → Prop}
+  (d : D (base M).up.up fun a => p (asN M a.fst.snd) (asN M a.snd)) (i j : N M) : edge (wiring M p) i j ↔ p i j
+'IU881.Shift.wiring_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.row_test.{u} {M : Model} (i : N M) {p : Real M → Prop} (h : Fair M fun z => p (IU881.row M z i)) : Fair M p
+'IU881.Shift.row_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.pair_test.{u} {M : Model} (i j : N M) (ne : i ≠ j) {p : Real M → Real M → Prop}
+  (h : Fair M fun z => p (IU881.row M z i) (IU881.row M z j)) : Fair M fun z => p (IU881.row M z 0) (IU881.row M z 1)
+'IU881.Shift.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.newConstant.{u} (M : Model) : Prop
+'IU881.Shift.newConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.commonLower.{u} (M : Model) : Prop
+'IU881.Shift.commonLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.parameter_or_constant.{u} {M : Model} {I J a b F j₀ i₀ : M.obj} (hf : Maps M (source M I) (source M J) F)
+  (law : realizes M I a J b F) (h : captures M I a F j₀ i₀) (hj : M.mem j₀ J) :
+  TLe (parameter M a i₀) (parameter M b j₀) ∨ newConstant M
+'IU881.Shift.parameter_or_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.duplicate_row.{u} {M : Model} {I J a b F j₀ i₀ j₁ : M.obj} (jb : lists M J b)
+  (hf : Maps M (source M I) (source M J) F) (law : realizes M I a J b F) (u : captures M I a F j₀ i₀)
+  (v : captures M I a F j₁ i₀) (hj : M.mem j₀ J) (hk : M.mem j₁ J) (ne : j₀ ≠ j₁) : commonLower M
+'IU881.Shift.duplicate_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.position.{u} (M : Model) (I a F j : M.obj) : N M
+'IU881.Shift.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.positionN.{u} {M : Model} {Γ : Type u} {A : Ctx M Γ} {f : Γ → M.obj} (I a F : M.obj) (v : V A f) :
+  Num A fun x => position M I a F (f x)
+'IU881.Shift.positionN' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.position_spec.{u} {M : Model} {I a F j₀ : M.obj} (ia : lists M I a) (u : ∃ i, captures M I a F j₀ i) :
+  captures M I a F j₀ (position M I a F j₀).v
+'IU881.Shift.position_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.choose_positions.{u} {M : Model} {I J a F : M.obj} (ia : lists M I a)
+  (all : ∀ (j : M.obj), M.mem j J → ∃ i, captures M I a F j i) :
+  ∃ σ, Maps M J I σ ∧ ∀ (j : M.obj), M.mem j J → captures M I a F j (IU823FO.read M σ j)
+'IU881.Shift.choose_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.analyze_missing.{u} {M : Model} (ad : AD M) (m : missing M) : lostRow M ∨ newConstant M ∨ commonLower M
+'IU881.Shift.analyze_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.singletonList.{u} {M : Model} (x : Real M) : M.obj
+'IU881.Shift.singletonList' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.singleton_ok.{u} {M : Model} (x : Real M) : lists M (S 0).v (singletonList x)
+'IU881.Shift.singleton_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.only_index.{u} {M : Model} {i : M.obj} (h : M.mem i (S 0).v) : i = N.v 0
+'IU881.Shift.only_index' depends on axioms: [propext]
+IU881.Shift.singleton_read.{u} {M : Model} (x z : Real M) :
+  IU823FO.read M (vector M (S 0).v (singletonList x) z) (N.v 0) = degree (join x (IU881.row M z 0))
+'IU881.Shift.singleton_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.slice_to_loss.{u} {M : Model} (pr : ¬Fair M fun x => False) (h : BadSlice M) : lostRow M
+'IU881.Shift.slice_to_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.rigidity_obstruction.{u} {M : Model} (ad : AD M) {I a : M.obj} (bad : ¬rigidity M I a) :
+  lostRow M ∨ BadSections M
+'IU881.Shift.rigidity_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Shift.remaining_tests.{u} (M : Model) (bad : ¬IU881.Printed M) :
+  AD M ∧ (¬Fair M fun x => False) ∧ (lostRow M ∨ newConstant M ∨ commonLower M ∨ BadSections M)
+'IU881.Shift.remaining_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiler exit 0
+ced238455c067b1a337a67ec47d3d63a1cf068cb5f1c37af31838faa5324e351  src/IU881ShiftAudit.lean
+1a3291700f10899351a5fcb5a65969d66bdeb2f87cb40844ae121dd5b9241567  run/objects/IU881ShiftAudit.olean
