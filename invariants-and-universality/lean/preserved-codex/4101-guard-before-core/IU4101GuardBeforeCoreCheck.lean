@@ -1,0 +1,3 @@
+import IU4101GuardBeforeCore
+#check IU4101GuardBeforeCore.pre_guard
+#print axioms IU4101GuardBeforeCore.pre_guard

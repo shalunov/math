@@ -1,0 +1,7 @@
+import IU4101CanonicalBottomMatches
+#check IU4101CanonicalBottomMatches.original_board
+#print axioms IU4101CanonicalBottomMatches.original_board
+#check IU4101CanonicalBottomMatches.equal_board_payload
+#print axioms IU4101CanonicalBottomMatches.equal_board_payload
+#check IU4101CanonicalBottomMatches.actual_old_bottom_value
+#print axioms IU4101CanonicalBottomMatches.actual_old_bottom_value

@@ -1,0 +1,629 @@
+module IU881EventIntegralAudit
+git blob 500b043430bb8dcdc2fd3af9e84ef354f13affbd
+source sha256 31807cd8c09573ef250f674474d38b8dae4618a7e3b52df5c1906a3546f34d5b
+d4f81cf28cd6ad40bd8ab02c869ed5dae72708830fb88793d55faf0aecdf61be  run/inputs.sha256
+b0c9a75c757462fec32b4bacd2fbf6a6efde92a2aefcf206e401d82f55b9fafe  run/source-order.tsv
+lean -t0 -j2 -DautoImplicit=false -DwarningAsError=true -R src -o run/objects/IU881EventIntegralAudit.olean src/IU881EventIntegralAudit.lean
+IU881.Freeze.observation_event_kernel.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M} (ad : IU823FO.AD M)
+  (e : IU881.Freeze.obstructs p G B) :
+  ∃! μ,
+    ∃ (m : IU862.Native.Bridge.NativeFair M μ),
+      IU881.Freeze.eventKernel { G := G, B := B, μ := μ, p := p, m := m, e := e }
+IU881.Freeze.observation_borel_integral_readback.{u} {M : IU823FO.Model} {G B : M.obj} {p : IU823FO.Real M}
+  (ad : IU823FO.AD M) (e : IU881.Freeze.obstructs p G B) :
+  ∃! μ,
+    ∃ (m : IU862.Native.Bridge.NativeFair M μ),
+      ∀ (a : IU823FO.N M), IU881.Freeze.borelReadback { G := G, B := B, μ := μ, a := a, p := p, m := m, e := e }
+IU881.Freeze.eventPartialV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M}
+  {y : Γ → IU823FO.Real M} (d : IU881.Freeze.HistoryData M) (F : M.obj) (u : IU823FO.Num A i) (v : IU823FO.RV A y) :
+  IU823FO.V A fun t => IU881.Freeze.eventPartial d F (i t) (y t)
+IU881.Freeze.rail_increasing.{u} {M : IU823FO.Model} {μ E : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.CutRails M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU862.Native.Iteration.Raw.Increasing M (IU881.Freeze.wordGraph M (IU881.Freeze.railSum W μ E))
+IU881.Freeze.observed_read.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU823FO.read M (IU881.Freeze.observedMass d) E = IU823FO.read M d.μ (IU881.Freeze.obsPull M d.G d.B E)
+IU881.Freeze.tail_small.{u} {M : IU823FO.Model} {μ E F : M.obj} (m : IU862.Native.Bridge.NativeFair M μ)
+  (e : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (b : IU881.Maps M M.omega (IU862.Native.Arithmetic.ActualBorel M) F) (h : IU862.Native.Iteration.Raw.Increasing M F)
+  (g : ∀ (x : M.obj), M.mem x E ↔ ∃ i, M.mem x (IU823FO.read M F i.v)) (n : IU823FO.N M) :
+  ∃ i, M.sub (IU823FO.read M μ (IU862.Native.Arithmetic.ClopenDiff M E (IU823FO.read M F i.v))) (IU881.Freeze.mesh n)
+IU881.Freeze.restricted_law.{u} {M : IU823FO.Model} {μ X : M.obj} (m : IU881.Freeze.FiniteCutLaw M μ)
+  (x : M.mem X (IU862.Native.Arithmetic.ActualBorel M)) : IU881.Freeze.FiniteCutLaw M (IU881.Freeze.restricted M μ X)
+IU881.Freeze.finite_eq_of_cylinders.{u} {M : IU823FO.Model} {μ ν : M.obj} (m : IU881.Freeze.FiniteCutLaw M μ)
+  (v : IU881.Freeze.FiniteCutLaw M ν)
+  (h :
+    ∀ (n : IU823FO.N M) (r : IU823FO.Real M),
+      IU823FO.read M μ (IU862.Native.Iteration.Raw.TapeCylinder M n r) =
+        IU823FO.read M ν (IU862.Native.Iteration.Raw.TapeCylinder M n r)) :
+  μ = ν
+structure IU881.Freeze.HistoryData.{u} (M : IU823FO.Model) : Type u
+number of parameters: 1
+fields:
+  IU881.Freeze.HistoryData.G : M.obj
+  IU881.Freeze.HistoryData.B : M.obj
+  IU881.Freeze.HistoryData.μ : M.obj
+  IU881.Freeze.HistoryData.p : IU823FO.Real M
+  IU881.Freeze.HistoryData.m : IU862.Native.Bridge.NativeFair M self.μ
+  IU881.Freeze.HistoryData.e : IU881.Freeze.obstructs self.p self.G self.B
+constructor:
+  IU881.Freeze.HistoryData.mk.{u} {M : IU823FO.Model} (G B μ : M.obj) (p : IU823FO.Real M)
+    (m : IU862.Native.Bridge.NativeFair M μ) (e : IU881.Freeze.obstructs p G B) : IU881.Freeze.HistoryData M
+def IU881.Freeze.observedMass.{u} : {M : IU823FO.Model} → IU881.Freeze.HistoryData M → M.obj :=
+fun {M} d =>
+  IU881.graphOn M (IU862.Native.Arithmetic.ActualBorel M) fun E => IU823FO.read M d.μ (IU881.Freeze.obsPull M d.G d.B E)
+def IU881.Freeze.obsPull.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → M.obj :=
+fun M G B E => IU881.Freeze.tapeSet M fun x => M.mem (IU881.Freeze.observation M G B x).v E
+def IU881.Freeze.kernelGraph.{u} : {M : IU823FO.Model} → IU881.Freeze.HistoryData M → M.obj :=
+fun {M} d => IU881.graphOn M (IU882.C M) fun z => IU881.Freeze.eventLaw d (IU823FO.view M z)
+def IU881.Freeze.eventLaw.{u} : {M : IU823FO.Model} → IU881.Freeze.HistoryData M → IU823FO.Real M → M.obj :=
+fun {M} d y =>
+  if M.mem y.v (IU881.Freeze.kernelNames d) then IU862.Native.Arithmetic.ActualMeasure M (IU881.Freeze.nameClopen d y)
+  else d.μ
+def IU881.Freeze.marked.{u} : (M : IU823FO.Model) → IU823FO.N M → M.obj → M.obj :=
+fun M a X => IU862.Native.Arithmetic.TapeMeet M (IU881.Freeze.inputCell M a) X
+def IU881.Freeze.railPiece.{u} : {M : IU823FO.Model} →
+  (IU823FO.Real M → M.obj) → M.obj → IU823FO.N M → IU823FO.N M → M.obj :=
+fun {M} W E m i =>
+  IU862.Native.Arithmetic.TapeMeet M E
+    (IU862.Native.Arithmetic.ClopenDiff M (IU881.Freeze.railUpper W m i) (IU881.Freeze.railUpper W m (IU823FO.S i)))
+def IU881.Freeze.railSum.{u} : {M : IU823FO.Model} → (IU823FO.Real M → M.obj) → M.obj → M.obj → IU823FO.N M → M.obj :=
+fun {M} W μ E m =>
+  IU862.Native.Arithmetic.SumTo M (IU881.Freeze.wordGraph M (IU881.Freeze.railWeight W μ E m)) (IU821FO.pow m)
+def IU881.Freeze.railIntegral.{u} : {M : IU823FO.Model} → (IU823FO.Real M → M.obj) → M.obj → M.obj → M.obj :=
+fun {M} W μ E => IU862.Native.Iteration.Raw.UnionValues M (IU881.Freeze.wordGraph M (IU881.Freeze.railSum W μ E))
+def IU881.Freeze.FiniteCutLaw.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M μ =>
+  IU881.Maps M (IU862.Native.Arithmetic.ActualBorel M) (IU862.Native.Arithmetic.NumberCuts M) μ ∧
+    IU823FO.read M μ M.empty = M.empty ∧
+      (∀ (X : M.obj),
+          M.mem X (IU862.Native.Arithmetic.ActualBorel M) →
+            M.sub (IU823FO.read M μ X) (IU862.Native.Arithmetic.CutOne M)) ∧
+        ∀ (F : M.obj),
+          IU881.Maps M M.omega (IU862.Native.Arithmetic.ActualBorel M) F →
+            IU862.Native.Iteration.Raw.DisjointRoster M F →
+              IU823FO.read M μ (IU862.Native.Arithmetic.RosterUnion M F) =
+                IU862.Native.Arithmetic.CountableCutSum M (IU862.Native.Iteration.Raw.Values M μ F)
+structure IU881.Freeze.UnitRail.{u} (M : IU823FO.Model) (W : IU823FO.Real M → M.obj) : Prop
+number of parameters: 2
+fields:
+  IU881.Freeze.UnitRail.r : IU881.Freeze.CutRails M W
+  IU881.Freeze.UnitRail.b : ∀ (z : IU823FO.Real M), M.sub (W z) (IU862.Native.Arithmetic.CutOne M)
+constructor:
+  IU881.Freeze.UnitRail.mk.{u} {M : IU823FO.Model} {W : IU823FO.Real M → M.obj} (r : IU881.Freeze.CutRails M W)
+    (b : ∀ (z : IU823FO.Real M), M.sub (W z) (IU862.Native.Arithmetic.CutOne M)) : IU881.Freeze.UnitRail M W
+structure IU881.Freeze.RisingRails.{u} (M : IU823FO.Model) (J : IU823FO.N M → IU823FO.Real M → M.obj)
+  (W : IU823FO.Real M → M.obj) : Prop
+number of parameters: 3
+fields:
+  IU881.Freeze.RisingRails.code : ∀ {Γ : Type u} {A : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M} {y : Γ → IU823FO.Real M},
+      IU823FO.Num A i → IU823FO.RV A y → IU823FO.V A fun t => J (i t) (y t)
+  IU881.Freeze.RisingRails.part : ∀ (n : IU823FO.N M), IU881.Freeze.UnitRail M (J n)
+  IU881.Freeze.RisingRails.top : IU881.Freeze.UnitRail M W
+  IU881.Freeze.RisingRails.inc : ∀ (i j : IU823FO.N M), i ≤ j → ∀ (z : IU823FO.Real M), M.sub (J i z) (J j z)
+  IU881.Freeze.RisingRails.sup : ∀ (z : IU823FO.Real M) (t : M.obj), M.mem t (W z) ↔ ∃ i, M.mem t (J i z)
+constructor:
+  IU881.Freeze.RisingRails.mk.{u} {M : IU823FO.Model} {J : IU823FO.N M → IU823FO.Real M → M.obj}
+    {W : IU823FO.Real M → M.obj}
+    (code :
+      ∀ {Γ : Type u} {A : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M} {y : Γ → IU823FO.Real M},
+        IU823FO.Num A i → IU823FO.RV A y → IU823FO.V A fun t => J (i t) (y t))
+    (part : ∀ (n : IU823FO.N M), IU881.Freeze.UnitRail M (J n)) (top : IU881.Freeze.UnitRail M W)
+    (inc : ∀ (i j : IU823FO.N M), i ≤ j → ∀ (z : IU823FO.Real M), M.sub (J i z) (J j z))
+    (sup : ∀ (z : IU823FO.Real M) (t : M.obj), M.mem t (W z) ↔ ∃ i, M.mem t (J i z)) : IU881.Freeze.RisingRails M J W
+def IU881.Freeze.riseTable.{u} : {M : IU823FO.Model} → (IU823FO.N M → IU823FO.Real M → M.obj) → M.obj :=
+fun {M} J => IU881.graphOn M (IU882.C M) fun t => IU881.Freeze.riseRow J (IU823FO.view M t)
+def IU881.Freeze.riseGood.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → IU823FO.Real M → M.obj) → (IU823FO.Real M → M.obj) → IU823FO.N M → IU823FO.N M → M.obj :=
+fun {M} J W m n =>
+  IU881.Freeze.tapeSet M fun z => M.sub (W z) (IU862.Native.Arithmetic.CutAdd M (J n z) (IU881.Freeze.mesh m))
+def IU881.Freeze.riseSlice.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → IU823FO.Real M → M.obj) → (IU823FO.Real M → M.obj) → M.obj → IU823FO.N M → IU823FO.N M → M.obj :=
+fun {M} J W E m n => IU862.Native.Arithmetic.TapeMeet M E (IU881.Freeze.riseGood J W m n)
+def IU881.Freeze.riseIntegrals.{u} : {M : IU823FO.Model} →
+  IU881.Freeze.HistoryData M → (IU823FO.N M → IU823FO.Real M → M.obj) → M.obj → IU823FO.N M → M.obj :=
+fun {M} d J E n => IU881.Freeze.railIntegral (J n) (IU881.Freeze.observedMass d) E
+def IU881.Freeze.kernelSection.{u} : {M : IU823FO.Model} →
+  IU881.Freeze.HistoryData M → M.obj → IU823FO.Real M → M.obj :=
+fun {M} d X z => IU823FO.read M (IU823FO.read M (IU881.Freeze.kernelGraph d) z.v) X
+def IU881.Freeze.testedMass.{u} : {M : IU823FO.Model} → IU881.Freeze.HistoryData M → M.obj → M.obj → M.obj :=
+fun {M} d E X => IU881.Freeze.railIntegral (IU881.Freeze.kernelSection d X) (IU881.Freeze.observedMass d) E
+def IU881.Freeze.testedLaw.{u} : {M : IU823FO.Model} → IU881.Freeze.HistoryData M → M.obj → M.obj :=
+fun {M} d E => IU881.graphOn M (IU862.Native.Arithmetic.ActualBorel M) (IU881.Freeze.testedMass d E)
+def IU881.Freeze.rawTestLaw.{u} : {M : IU823FO.Model} → IU881.Freeze.HistoryData M → M.obj → M.obj :=
+fun {M} d E => IU881.Freeze.restricted M d.μ (IU881.Freeze.obsPull M d.G d.B E)
+def IU881.Freeze.testedEventIntegral.{u} : {M : IU823FO.Model} → IU881.Freeze.HistoryData M → Prop :=
+fun {M} d =>
+  IU881.Freeze.eventKernel d ∧
+    ∀ (E : M.obj),
+      M.mem E (IU862.Native.Arithmetic.ActualBorel M) →
+        IU881.Freeze.FiniteCutLaw M (IU881.Freeze.testedLaw d E) ∧
+          IU881.Freeze.FiniteCutLaw M (IU881.Freeze.rawTestLaw d E) ∧
+            IU823FO.read M (IU881.Freeze.testedLaw d E) (IU882.C M) = IU823FO.read M (IU881.Freeze.observedMass d) E ∧
+              IU881.Freeze.testedLaw d E = IU881.Freeze.rawTestLaw d E ∧
+                ∀ (X : M.obj),
+                  M.mem X (IU862.Native.Arithmetic.ActualBorel M) →
+                    IU823FO.read M (IU881.Freeze.testedLaw d E) X =
+                        IU881.Freeze.railIntegral
+                          (fun y => IU823FO.read M (IU823FO.read M (IU881.Freeze.kernelGraph d) y.v) X)
+                          (IU881.Freeze.observedMass d) E ∧
+                      IU881.Freeze.codedLayers (IU881.Freeze.kernelSection d X) (IU881.Freeze.observedMass d) E ∧
+                        IU881.Freeze.tendsToCut M
+                            (IU881.Freeze.railSum (IU881.Freeze.kernelSection d X) (IU881.Freeze.observedMass d) E)
+                            (IU823FO.read M d.μ
+                              (IU862.Native.Arithmetic.TapeMeet M X (IU881.Freeze.obsPull M d.G d.B E))) ∧
+                          IU881.Freeze.railIntegral
+                                (fun y => IU823FO.read M (IU823FO.read M (IU881.Freeze.kernelGraph d) y.v) X)
+                                (IU881.Freeze.observedMass d) E =
+                              IU823FO.read M d.μ
+                                (IU862.Native.Arithmetic.TapeMeet M X (IU881.Freeze.obsPull M d.G d.B E)) ∧
+                            ∀ (a : IU823FO.N M),
+                              IU881.Freeze.railIntegral
+                                  (fun y =>
+                                    IU823FO.read M (IU823FO.read M (IU881.Freeze.kernelGraph d) y.v)
+                                      (IU881.Freeze.marked M a X))
+                                  (IU881.Freeze.observedMass d) E =
+                                IU823FO.read M d.μ
+                                  (IU881.Freeze.marked M a
+                                    (IU862.Native.Arithmetic.TapeMeet M X (IU881.Freeze.obsPull M d.G d.B E)))
+IU881.Freeze.UnitRail.{u} (M : IU823FO.Model) (W : IU823FO.Real M → M.obj) : Prop
+'IU881.Freeze.UnitRail' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.prob_finite_cut.{u} {M : IU823FO.Model} {μ : M.obj} (l : IU862.Native.Arithmetic.BorelProbability M μ) :
+  IU881.Freeze.FiniteCutLaw M μ
+'IU881.Freeze.prob_finite_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.railPartial.{u} {M : IU823FO.Model} {μ E : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.CutRails M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (m : IU823FO.N M) :
+  IU881.Freeze.Accumulates M
+    (IU862.Native.Arithmetic.SumTo M (IU881.Freeze.wordGraph M (IU881.Freeze.railWeight W μ E m)))
+    (IU881.Freeze.railWeight W μ E m)
+'IU881.Freeze.railPartial' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.railSum_cut.{u} {M : IU823FO.Model} {μ E : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.CutRails M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (m : IU823FO.N M) :
+  M.mem (IU881.Freeze.railSum W μ E m) (IU862.Native.Arithmetic.NumberCuts M)
+'IU881.Freeze.railSum_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_cut.{u} {M : IU823FO.Model} {μ E : M.obj} {W : IU823FO.Real M → M.obj} (c : IU881.Freeze.CutRails M W)
+  (l : IU881.Freeze.FiniteCutLaw M μ) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  M.mem (IU881.Freeze.railIntegral W μ E) (IU862.Native.Arithmetic.NumberCuts M)
+'IU881.Freeze.rail_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_le.{u} {M : IU823FO.Model} {μ E X : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.CutRails M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (h : ∀ (m : IU823FO.N M), M.sub (IU881.Freeze.railSum W μ E m) X) : M.sub (IU881.Freeze.railIntegral W μ E) X
+'IU881.Freeze.rail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_part_le.{u} {M : IU823FO.Model} {μ E : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.CutRails M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (m : IU823FO.N M) :
+  M.sub (IU881.Freeze.railSum W μ E m) (IU881.Freeze.railIntegral W μ E)
+'IU881.Freeze.rail_part_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.railSum_between.{u} {M : IU823FO.Model} {μ E L R : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.UnitRail M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (m : IU823FO.N M)
+  (a : M.mem L (IU862.Native.Arithmetic.NumberCuts M)) (b : M.mem R (IU862.Native.Arithmetic.NumberCuts M))
+  (h : ∀ (z : IU823FO.Real M), M.mem z.v E → M.sub L (W z) ∧ M.sub (W z) R) :
+  M.sub (IU862.Native.Arithmetic.CutMul M L (IU823FO.read M μ E))
+      (IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railSum W μ E m)
+        (IU862.Native.Arithmetic.CutMul M (IU881.Freeze.mesh m) (IU823FO.read M μ E))) ∧
+    M.sub (IU881.Freeze.railSum W μ E m) (IU862.Native.Arithmetic.CutMul M R (IU823FO.read M μ E))
+'IU881.Freeze.railSum_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_between.{u} {M : IU823FO.Model} {μ E L R : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.UnitRail M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (a : M.mem L (IU862.Native.Arithmetic.NumberCuts M))
+  (b : M.mem R (IU862.Native.Arithmetic.NumberCuts M))
+  (h : ∀ (z : IU823FO.Real M), M.mem z.v E → M.sub L (W z) ∧ M.sub (W z) R) :
+  M.sub (IU862.Native.Arithmetic.CutMul M L (IU823FO.read M μ E)) (IU881.Freeze.railIntegral W μ E) ∧
+    M.sub (IU881.Freeze.railIntegral W μ E) (IU862.Native.Arithmetic.CutMul M R (IU823FO.read M μ E))
+'IU881.Freeze.rail_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_dom.{u} {M : IU823FO.Model} {μ E : M.obj} {W : IU823FO.Real M → M.obj} (c : IU881.Freeze.UnitRail M W)
+  (l : IU881.Freeze.FiniteCutLaw M μ) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  M.sub (IU881.Freeze.railIntegral W μ E) (IU823FO.read M μ E)
+'IU881.Freeze.rail_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.railIntegralV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {f : Γ → M.obj}
+  {H : Γ → IU823FO.Real M → M.obj} (μ : M.obj) (u : IU823FO.V A f)
+  (v : IU823FO.V A.up.up.up fun t => H t.1.1.1 (IU823FO.view M t.2)) :
+  IU823FO.V A fun t => IU881.Freeze.railIntegral (H t) μ (f t)
+'IU881.Freeze.railIntegralV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_disjoint_sum.{u} {M : IU823FO.Model} {μ X Y : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.CutRails M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem X (IU862.Native.Arithmetic.ActualBorel M)) (v : M.mem Y (IU862.Native.Arithmetic.ActualBorel M))
+  (h : ∀ (t : M.obj), ¬(M.mem t X ∧ M.mem t Y)) (m : IU823FO.N M) :
+  IU881.Freeze.railSum W μ (IU862.Native.Arithmetic.TapeUnion M X Y) m =
+    IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railSum W μ X m) (IU881.Freeze.railSum W μ Y m)
+'IU881.Freeze.rail_disjoint_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_sup_add.{u} {M : IU823FO.Model} {μ E Y L : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.CutRails M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (a : M.mem L (IU862.Native.Arithmetic.NumberCuts M))
+  (h : ∀ (m : IU823FO.N M), M.sub (IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railSum W μ E m) L) Y) :
+  M.sub (IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railIntegral W μ E) L) Y
+'IU881.Freeze.rail_sup_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_finite.{u} {M : IU823FO.Model} {μ : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.UnitRail M W) (l : IU881.Freeze.FiniteCutLaw M μ) :
+  IU881.Freeze.FiniteAdd M (IU881.Freeze.railIntegral W μ)
+'IU881.Freeze.rail_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.layers_acc.{u} {M : IU823FO.Model} {E : M.obj} {W : IU823FO.Real M → M.obj} {J : M.obj → M.obj}
+  (c : IU881.Freeze.CutRails M W) (l : IU881.Freeze.FiniteAdd M J) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (m : IU823FO.N M) :
+  IU881.Freeze.Accumulates M (fun i => J (IU881.Freeze.railFilled W E m i)) fun i => J (IU881.Freeze.railPiece W E m i)
+'IU881.Freeze.layers_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_mesh.{u} {M : IU823FO.Model} {μ E : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.UnitRail M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (m : IU823FO.N M) :
+  M.sub (IU881.Freeze.railSum W μ E m) (IU881.Freeze.railIntegral W μ E) ∧
+    M.sub (IU881.Freeze.railIntegral W μ E)
+      (IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railSum W μ E m)
+        (IU862.Native.Arithmetic.CutMul M (IU881.Freeze.mesh m) (IU823FO.read M μ E)))
+'IU881.Freeze.rail_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_limit.{u} {M : IU823FO.Model} {μ E : M.obj} {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.UnitRail M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Freeze.tendsToCut M (IU881.Freeze.railSum W μ E) (IU881.Freeze.railIntegral W μ E)
+'IU881.Freeze.rail_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.finite_pair.{u} {M : IU823FO.Model} {J H : M.obj → M.obj} (a : IU881.Freeze.FiniteAdd M J)
+  (b : IU881.Freeze.FiniteAdd M H) : IU881.Freeze.FiniteAdd M fun E => IU862.Native.Arithmetic.CutAdd M (J E) (H E)
+'IU881.Freeze.finite_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.layers_bound.{u} {M : IU823FO.Model} {μ E T : M.obj} {W : IU823FO.Real M → M.obj} {J H : M.obj → M.obj}
+  (c : IU881.Freeze.UnitRail M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (a : IU881.Freeze.FiniteAdd M J)
+  (b : IU881.Freeze.FiniteAdd M H) (t : M.mem T (IU862.Native.Arithmetic.NumberCuts M)) (m : IU823FO.N M)
+  (h :
+    ∀ (i : IU823FO.N M),
+      M.sub (J (IU881.Freeze.railPiece W E m i))
+        (IU862.Native.Arithmetic.CutAdd M (H (IU881.Freeze.railPiece W E m i))
+          (IU862.Native.Arithmetic.CutMul M T (IU823FO.read M μ (IU881.Freeze.railPiece W E m i))))) :
+  M.sub (J E) (IU862.Native.Arithmetic.CutAdd M (H E) (IU862.Native.Arithmetic.CutMul M T (IU823FO.read M μ E)))
+'IU881.Freeze.layers_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.layers_close.{u} {M : IU823FO.Model} {μ E T : M.obj} {W : IU823FO.Real M → M.obj} {J H : M.obj → M.obj}
+  (c : IU881.Freeze.UnitRail M W) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (a : IU881.Freeze.FiniteAdd M J)
+  (b : IU881.Freeze.FiniteAdd M H) (t : M.mem T (IU862.Native.Arithmetic.NumberCuts M)) (m : IU823FO.N M)
+  (h :
+    ∀ (i : IU823FO.N M),
+      IU881.Freeze.closeCuts M (J (IU881.Freeze.railPiece W E m i)) (H (IU881.Freeze.railPiece W E m i))
+        (IU862.Native.Arithmetic.CutMul M T (IU823FO.read M μ (IU881.Freeze.railPiece W E m i)))) :
+  IU881.Freeze.closeCuts M (J E) (H E) (IU862.Native.Arithmetic.CutMul M T (IU823FO.read M μ E))
+'IU881.Freeze.layers_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_with_error.{u} {M : IU823FO.Model} {μ E T : M.obj} {W P : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.UnitRail M W) (g : IU881.Freeze.UnitRail M P) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (t : M.mem T (IU862.Native.Arithmetic.NumberCuts M))
+  (h : ∀ (z : IU823FO.Real M), M.mem z.v E → M.sub (W z) (IU862.Native.Arithmetic.CutAdd M (P z) T)) :
+  M.sub (IU881.Freeze.railIntegral W μ E) (IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railIntegral P μ E) T)
+'IU881.Freeze.rail_with_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_cell_pair.{u} {M : IU823FO.Model} {μ E : M.obj} {W P Q : IU823FO.Real M → M.obj}
+  (p : IU881.Freeze.UnitRail M P) (q : IU881.Freeze.UnitRail M Q) (c : IU881.Freeze.UnitRail M W)
+  (l : IU881.Freeze.FiniteCutLaw M μ) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (e : ∀ (z : IU823FO.Real M), W z = IU862.Native.Arithmetic.CutAdd M (P z) (Q z)) (m i j : IU823FO.N M)
+  (h :
+    ∀ (z : IU823FO.Real M),
+      M.mem z.v E →
+        (M.sub (IU881.Freeze.gridCut (IU823FO.S m) i) (P z) ∧
+            M.sub (P z) (IU881.Freeze.gridCut (IU823FO.S m) (IU823FO.S i))) ∧
+          M.sub (IU881.Freeze.gridCut (IU823FO.S m) j) (Q z) ∧
+            M.sub (Q z) (IU881.Freeze.gridCut (IU823FO.S m) (IU823FO.S j))) :
+  IU881.Freeze.closeCuts M (IU881.Freeze.railIntegral W μ E)
+    (IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railIntegral P μ E) (IU881.Freeze.railIntegral Q μ E))
+    (IU862.Native.Arithmetic.CutMul M (IU881.Freeze.mesh m) (IU823FO.read M μ E))
+'IU881.Freeze.rail_cell_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_pair_mesh.{u} {M : IU823FO.Model} {μ E : M.obj} {W P Q : IU823FO.Real M → M.obj}
+  (p : IU881.Freeze.UnitRail M P) (q : IU881.Freeze.UnitRail M Q) (c : IU881.Freeze.UnitRail M W)
+  (l : IU881.Freeze.FiniteCutLaw M μ) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (e : ∀ (z : IU823FO.Real M), W z = IU862.Native.Arithmetic.CutAdd M (P z) (Q z)) (m : IU823FO.N M) :
+  IU881.Freeze.closeCuts M (IU881.Freeze.railIntegral W μ E)
+    (IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railIntegral P μ E) (IU881.Freeze.railIntegral Q μ E))
+    (IU862.Native.Arithmetic.CutMul M (IU881.Freeze.mesh m) (IU823FO.read M μ E))
+'IU881.Freeze.rail_pair_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_add.{u} {M : IU823FO.Model} {μ E : M.obj} {W P Q : IU823FO.Real M → M.obj}
+  (p : IU881.Freeze.UnitRail M P) (q : IU881.Freeze.UnitRail M Q) (c : IU881.Freeze.UnitRail M W)
+  (l : IU881.Freeze.FiniteCutLaw M μ) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (e : ∀ (z : IU823FO.Real M), W z = IU862.Native.Arithmetic.CutAdd M (P z) (Q z)) :
+  IU881.Freeze.railIntegral W μ E =
+    IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railIntegral P μ E) (IU881.Freeze.railIntegral Q μ E)
+'IU881.Freeze.rail_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_order.{u} {M : IU823FO.Model} {μ E : M.obj} {W P : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.UnitRail M W) (g : IU881.Freeze.UnitRail M P) (l : IU881.Freeze.FiniteCutLaw M μ)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (h : ∀ (z : IU823FO.Real M), M.mem z.v E → M.sub (W z) (P z)) :
+  M.sub (IU881.Freeze.railIntegral W μ E) (IU881.Freeze.railIntegral P μ E)
+'IU881.Freeze.rail_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observed_finite.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M) :
+  IU881.Freeze.FiniteCutLaw M (IU881.Freeze.observedMass d)
+'IU881.Freeze.observed_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onTape.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M) (W : IU823FO.Real M → M.obj)
+  (x : IU823FO.Real M) : M.obj
+'IU881.Freeze.onTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onTape_rails.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M) {W : IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.CutRails M W) : IU881.Freeze.CutRails M (IU881.Freeze.onTape d W)
+'IU881.Freeze.onTape_rails' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.onTape_layer.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  {W : IU823FO.Real M → M.obj} (c : IU881.Freeze.CutRails M W) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (m i : IU823FO.N M) :
+  IU881.Freeze.railPiece (IU881.Freeze.onTape d W) (IU881.Freeze.obsPull M d.G d.B E) m i =
+    IU881.Freeze.obsPull M d.G d.B (IU881.Freeze.railPiece W E m i)
+'IU881.Freeze.onTape_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observed_rail_sum.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  {W : IU823FO.Real M → M.obj} (c : IU881.Freeze.CutRails M W) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (m : IU823FO.N M) :
+  IU881.Freeze.railSum W (IU881.Freeze.observedMass d) E m =
+    IU881.Freeze.railSum (IU881.Freeze.onTape d W) d.μ (IU881.Freeze.obsPull M d.G d.B E) m
+'IU881.Freeze.observed_rail_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observed_rail_integral.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  {W : IU823FO.Real M → M.obj} (c : IU881.Freeze.CutRails M W) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Freeze.railIntegral W (IU881.Freeze.observedMass d) E =
+    IU881.Freeze.railIntegral (IU881.Freeze.onTape d W) d.μ (IU881.Freeze.obsPull M d.G d.B E)
+'IU881.Freeze.observed_rail_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.observed_conull.{u} {M : IU823FO.Model} {E X : M.obj} (d : IU881.Freeze.HistoryData M)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (s : M.mem X (IU862.Native.Arithmetic.ActualBorel M))
+  (h : IU823FO.read M (IU881.Freeze.observedMass d) X = IU862.Native.Arithmetic.CutOne M) :
+  IU823FO.read M (IU881.Freeze.observedMass d) E =
+    IU823FO.read M (IU881.Freeze.observedMass d) (IU862.Native.Arithmetic.TapeMeet M E X)
+'IU881.Freeze.observed_conull' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.layer_conull.{u} {M : IU823FO.Model} {E X : M.obj} (d : IU881.Freeze.HistoryData M)
+  {P Q : IU823FO.Real M → M.obj} (p : IU881.Freeze.CutRails M P) (q : IU881.Freeze.CutRails M Q)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (s : M.mem X (IU862.Native.Arithmetic.ActualBorel M))
+  (h : IU823FO.read M (IU881.Freeze.observedMass d) X = IU862.Native.Arithmetic.CutOne M)
+  (e : ∀ (z : IU823FO.Real M), M.mem z.v X → P z = Q z) (m i : IU823FO.N M) :
+  IU823FO.read M (IU881.Freeze.observedMass d) (IU881.Freeze.railPiece P E m i) =
+    IU823FO.read M (IU881.Freeze.observedMass d) (IU881.Freeze.railPiece Q E m i)
+'IU881.Freeze.layer_conull' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rail_conull.{u} {M : IU823FO.Model} {E X : M.obj} (d : IU881.Freeze.HistoryData M)
+  {P Q : IU823FO.Real M → M.obj} (p : IU881.Freeze.CutRails M P) (q : IU881.Freeze.CutRails M Q)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (s : M.mem X (IU862.Native.Arithmetic.ActualBorel M))
+  (h : IU823FO.read M (IU881.Freeze.observedMass d) X = IU862.Native.Arithmetic.CutOne M)
+  (e : ∀ (z : IU823FO.Real M), M.mem z.v X → P z = Q z) :
+  IU881.Freeze.railIntegral P (IU881.Freeze.observedMass d) E =
+    IU881.Freeze.railIntegral Q (IU881.Freeze.observedMass d) E
+'IU881.Freeze.rail_conull' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.history_bin_match.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M) (a m i : IU823FO.N M) :
+  IU881.Freeze.railUpper (IU881.Freeze.onTape d (IU881.Freeze.historyQ d a)) m i =
+    IU881.Freeze.upperBin (IU881.Freeze.atWord d a) m i
+'IU881.Freeze.history_bin_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.history_rail_integral.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (a : IU823FO.N M) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Freeze.railIntegral (IU881.Freeze.historyQ d a) (IU881.Freeze.observedMass d) E =
+    IU881.Freeze.lowerIntegral (IU881.Freeze.atWord d a) (IU881.Freeze.obsPull M d.G d.B E)
+'IU881.Freeze.history_rail_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.RisingRails.{u} (M : IU823FO.Model) (J : IU823FO.N M → IU823FO.Real M → M.obj)
+  (W : IU823FO.Real M → M.obj) : Prop
+'IU881.Freeze.RisingRails' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.riseRow.{u} {M : IU823FO.Model} (J : IU823FO.N M → IU823FO.Real M → M.obj) (z : IU823FO.Real M) : M.obj
+'IU881.Freeze.riseRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.riseTable.{u} {M : IU823FO.Model} (J : IU823FO.N M → IU823FO.Real M → M.obj) : M.obj
+'IU881.Freeze.riseTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_row.{u} {M : IU823FO.Model} {W : IU823FO.Real M → M.obj} {J : IU823FO.N M → IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.RisingRails M J W) (z : IU823FO.Real M) :
+  IU881.Freeze.wordTable M (IU862.Native.Arithmetic.NumberCuts M) fun i => J i z
+'IU881.Freeze.rise_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_graph.{u} {M : IU823FO.Model} {W : IU823FO.Real M → M.obj} {J : IU823FO.N M → IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.RisingRails M J W) :
+  IU881.Maps M (IU882.C M) (IU862.Native.Iteration.MapSpace M M.omega (IU862.Native.Arithmetic.NumberCuts M))
+      (IU881.Freeze.riseTable J) ∧
+    ∀ (z : IU823FO.Real M),
+      (∀ (n : IU823FO.N M), IU823FO.read M (IU823FO.read M (IU881.Freeze.riseTable J) z.v) n.v = J n z) ∧
+        IU862.Native.Iteration.Raw.Increasing M (IU823FO.read M (IU881.Freeze.riseTable J) z.v) ∧
+          IU862.Native.Iteration.Raw.CutSup M (IU862.Native.Arithmetic.NumberCuts M)
+            (IU823FO.read M (IU881.Freeze.riseTable J) z.v) (W z)
+'IU881.Freeze.rise_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.riseGood.{u} {M : IU823FO.Model} (J : IU823FO.N M → IU823FO.Real M → M.obj) (W : IU823FO.Real M → M.obj)
+  (m n : IU823FO.N M) : M.obj
+'IU881.Freeze.riseGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_test.{u} {M : IU823FO.Model} {W : IU823FO.Real M → M.obj} {J : IU823FO.N M → IU823FO.Real M → M.obj}
+  (c : IU881.Freeze.RisingRails M J W) (m n : IU823FO.N M) :
+  IU881.Freeze.BTest M fun z => M.sub (W z) (IU862.Native.Arithmetic.CutAdd M (J n z) (IU881.Freeze.mesh m))
+'IU881.Freeze.rise_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_good_mem.{u} {M : IU823FO.Model} {W : IU823FO.Real M → M.obj}
+  {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W) (m n : IU823FO.N M)
+  (z : IU823FO.Real M) :
+  M.mem z.v (IU881.Freeze.riseGood J W m n) ↔
+    M.sub (W z) (IU862.Native.Arithmetic.CutAdd M (J n z) (IU881.Freeze.mesh m))
+'IU881.Freeze.rise_good_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_goodV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M}
+  {W : IU823FO.Real M → M.obj} {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W)
+  (m : IU823FO.N M) (v : IU823FO.Num A i) : IU823FO.V A fun t => IU881.Freeze.riseGood J W m (i t)
+'IU881.Freeze.rise_goodV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_good_cover.{u} {M : IU823FO.Model} {W : IU823FO.Real M → M.obj}
+  {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W) (m : IU823FO.N M)
+  (z : IU823FO.Real M) : ∃ i, M.mem z.v (IU881.Freeze.riseGood J W m i)
+'IU881.Freeze.rise_good_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_good_chain.{u} {M : IU823FO.Model} {W : IU823FO.Real M → M.obj}
+  {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W) (m : IU823FO.N M) {i j : IU823FO.N M}
+  (k : i ≤ j) : M.sub (IU881.Freeze.riseGood J W m i) (IU881.Freeze.riseGood J W m j)
+'IU881.Freeze.rise_good_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.riseSlice.{u} {M : IU823FO.Model} (J : IU823FO.N M → IU823FO.Real M → M.obj) (W : IU823FO.Real M → M.obj)
+  (E : M.obj) (m n : IU823FO.N M) : M.obj
+'IU881.Freeze.riseSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_slice_borel.{u} {M : IU823FO.Model} {E : M.obj} {W : IU823FO.Real M → M.obj}
+  {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (m n : IU823FO.N M) :
+  M.mem (IU881.Freeze.riseSlice J W E m n) (IU862.Native.Arithmetic.ActualBorel M)
+'IU881.Freeze.rise_slice_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_slices.{u} {M : IU823FO.Model} {E : M.obj} {W : IU823FO.Real M → M.obj}
+  {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (m : IU823FO.N M) :
+  IU881.Freeze.wordTable M (IU862.Native.Arithmetic.ActualBorel M) (IU881.Freeze.riseSlice J W E m) ∧
+    IU862.Native.Iteration.Raw.Increasing M (IU881.Freeze.wordGraph M (IU881.Freeze.riseSlice J W E m)) ∧
+      ∀ (t : M.obj),
+        M.mem t E ↔ ∃ n, M.mem t (IU823FO.read M (IU881.Freeze.wordGraph M (IU881.Freeze.riseSlice J W E m)) n.v)
+'IU881.Freeze.rise_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_tail.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M) {W : IU823FO.Real M → M.obj}
+  {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (m k : IU823FO.N M) :
+  ∃ i,
+    M.sub
+      (IU823FO.read M (IU881.Freeze.observedMass d)
+        (IU862.Native.Arithmetic.ClopenDiff M E (IU881.Freeze.riseSlice J W E m i)))
+      (IU881.Freeze.mesh k)
+'IU881.Freeze.rise_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_lower.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  {W : IU823FO.Real M → M.obj} {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (i : IU823FO.N M) :
+  M.sub (IU881.Freeze.railIntegral (J i) (IU881.Freeze.observedMass d) E)
+    (IU881.Freeze.railIntegral W (IU881.Freeze.observedMass d) E)
+'IU881.Freeze.rise_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_upper.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  {W : IU823FO.Real M → M.obj} {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (m : IU823FO.N M) :
+  ∃ i,
+    M.sub (IU881.Freeze.railIntegral W (IU881.Freeze.observedMass d) E)
+      (IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.railIntegral (J i) (IU881.Freeze.observedMass d) E)
+        (IU881.Freeze.mesh m))
+'IU881.Freeze.rise_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.riseIntegrals.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M)
+  (J : IU823FO.N M → IU823FO.Real M → M.obj) (E : M.obj) (n : IU823FO.N M) : M.obj
+'IU881.Freeze.riseIntegrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_integral_table.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  {W : IU823FO.Real M → M.obj} {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Freeze.wordTable M (IU862.Native.Arithmetic.NumberCuts M) (IU881.Freeze.riseIntegrals d J E)
+'IU881.Freeze.rise_integral_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rise_integral.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  {W : IU823FO.Real M → M.obj} {J : IU823FO.N M → IU823FO.Real M → M.obj} (c : IU881.Freeze.RisingRails M J W)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU862.Native.Iteration.Raw.Increasing M (IU881.Freeze.wordGraph M (IU881.Freeze.riseIntegrals d J E)) ∧
+    IU862.Native.Iteration.Raw.CutSup M (IU862.Native.Arithmetic.NumberCuts M)
+        (IU881.Freeze.wordGraph M (IU881.Freeze.riseIntegrals d J E))
+        (IU881.Freeze.railIntegral W (IU881.Freeze.observedMass d) E) ∧
+      ∀ (t : M.obj),
+        M.mem t (IU881.Freeze.railIntegral W (IU881.Freeze.observedMass d) E) ↔
+          ∃ n, M.mem t (IU881.Freeze.railIntegral (J n) (IU881.Freeze.observedMass d) E)
+'IU881.Freeze.rise_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.kernelSection.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M) (X : M.obj) (z : IU823FO.Real M) :
+  M.obj
+'IU881.Freeze.kernelSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_probability.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (z : IU823FO.Real M) :
+  IU862.Native.Arithmetic.BorelProbability M (IU823FO.read M (IU881.Freeze.kernelGraph d) z.v)
+'IU881.Freeze.section_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_unit.{u} {M : IU823FO.Model} {X : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (x : M.mem X (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Freeze.UnitRail M (IU881.Freeze.kernelSection d X)
+'IU881.Freeze.section_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_cylinder.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M) (k : IU881.Freeze.eventKernel d)
+  {z : IU823FO.Real M} (v : M.mem z.v (IU881.Freeze.kernelNames d)) (n : IU823FO.N M) (x : IU823FO.Real M) :
+  IU881.Freeze.kernelSection d (IU862.Native.Iteration.Raw.TapeCylinder M n x) z =
+    IU881.Freeze.historyQ d (IU821FO.Cyl x n) z
+'IU881.Freeze.section_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_add.{u} {M : IU823FO.Model} {X Y : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (x : M.mem X (IU862.Native.Arithmetic.ActualBorel M))
+  (y : M.mem Y (IU862.Native.Arithmetic.ActualBorel M)) (h : ∀ (t : M.obj), ¬(M.mem t X ∧ M.mem t Y))
+  (z : IU823FO.Real M) :
+  IU881.Freeze.kernelSection d (IU862.Native.Arithmetic.TapeUnion M X Y) z =
+    IU862.Native.Arithmetic.CutAdd M (IU881.Freeze.kernelSection d X z) (IU881.Freeze.kernelSection d Y z)
+'IU881.Freeze.section_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_prefix.{u} {M : IU823FO.Model} {F : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (b : IU881.Maps M M.omega (IU862.Native.Arithmetic.ActualBorel M) F)
+  (s : IU862.Native.Iteration.Raw.DisjointRoster M F) (n : IU823FO.N M) :
+  IU881.Freeze.eventPartial d F n = IU881.Freeze.kernelSection d (IU862.Native.Iteration.Raw.PrefixUnion M F n)
+'IU881.Freeze.section_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_rise.{u} {M : IU823FO.Model} {F : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (b : IU881.Maps M M.omega (IU862.Native.Arithmetic.ActualBorel M) F)
+  (s : IU862.Native.Iteration.Raw.DisjointRoster M F) :
+  IU881.Freeze.RisingRails M (IU881.Freeze.eventPartial d F)
+    (IU881.Freeze.kernelSection d (IU862.Native.Arithmetic.RosterUnion M F))
+'IU881.Freeze.section_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.section_monotone_integral.{u} {M : IU823FO.Model} {E F : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (b : IU881.Maps M M.omega (IU862.Native.Arithmetic.ActualBorel M) F)
+  (s : IU862.Native.Iteration.Raw.DisjointRoster M F) (t : M.obj) :
+  M.mem t
+      (IU881.Freeze.railIntegral (IU881.Freeze.kernelSection d (IU862.Native.Arithmetic.RosterUnion M F))
+        (IU881.Freeze.observedMass d) E) ↔
+    ∃ n,
+      M.mem t
+        (IU881.Freeze.railIntegral (IU881.Freeze.kernelSection d (IU862.Native.Iteration.Raw.PrefixUnion M F n))
+          (IU881.Freeze.observedMass d) E)
+'IU881.Freeze.section_monotone_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.testedMass.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M) (E X : M.obj) : M.obj
+'IU881.Freeze.testedMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.testedLaw.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M) (E : M.obj) : M.obj
+'IU881.Freeze.testedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.rawTestLaw.{u} {M : IU823FO.Model} (d : IU881.Freeze.HistoryData M) (E : M.obj) : M.obj
+'IU881.Freeze.rawTestLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.testedMassV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {f g : Γ → M.obj}
+  (d : IU881.Freeze.HistoryData M) (e : IU823FO.V A f) (x : IU823FO.V A g) :
+  IU823FO.V A fun t => IU881.Freeze.testedMass d (f t) (g t)
+'IU881.Freeze.testedMassV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.testedLawV.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {f : Γ → M.obj}
+  (d : IU881.Freeze.HistoryData M) (e : IU823FO.V A f) : IU823FO.V A fun t => IU881.Freeze.testedLaw d (f t)
+'IU881.Freeze.testedLawV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_read.{u} {M : IU823FO.Model} {X : M.obj} (d : IU881.Freeze.HistoryData M) (E : M.obj)
+  (x : M.mem X (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU823FO.read M (IU881.Freeze.testedLaw d E) X = IU881.Freeze.testedMass d E X
+'IU881.Freeze.tested_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.raw_test_law.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) : IU881.Freeze.FiniteCutLaw M (IU881.Freeze.rawTestLaw d E)
+'IU881.Freeze.raw_test_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.raw_test_read.{u} {M : IU823FO.Model} {X : M.obj} (d : IU881.Freeze.HistoryData M) (E : M.obj)
+  (x : M.mem X (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU823FO.read M (IU881.Freeze.rawTestLaw d E) X =
+    IU823FO.read M d.μ (IU862.Native.Arithmetic.TapeMeet M X (IU881.Freeze.obsPull M d.G d.B E))
+'IU881.Freeze.raw_test_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_bound.{u} {M : IU823FO.Model} {E X : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (x : M.mem X (IU862.Native.Arithmetic.ActualBorel M)) :
+  M.sub (IU881.Freeze.testedMass d E X) (IU823FO.read M (IU881.Freeze.observedMass d) E)
+'IU881.Freeze.tested_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_zero.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Freeze.testedMass d E M.empty = M.empty
+'IU881.Freeze.tested_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_finite.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Freeze.FiniteAdd M (IU881.Freeze.testedMass d E)
+'IU881.Freeze.tested_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_maps.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Maps M (IU862.Native.Arithmetic.ActualBorel M) (IU862.Native.Arithmetic.NumberCuts M)
+    (IU881.Freeze.testedLaw d E)
+'IU881.Freeze.tested_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_prefix.{u} {M : IU823FO.Model} {E F : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (b : IU881.Maps M M.omega (IU862.Native.Arithmetic.ActualBorel M) F)
+  (s : IU862.Native.Iteration.Raw.DisjointRoster M F) (i : IU823FO.N M) :
+  IU862.Native.Arithmetic.SumTo M (IU862.Native.Iteration.Raw.Values M (IU881.Freeze.testedLaw d E) F) i =
+    IU881.Freeze.testedMass d E (IU862.Native.Iteration.Raw.PrefixUnion M F i)
+'IU881.Freeze.tested_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_countable.{u} {M : IU823FO.Model} {E F : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M))
+  (b : IU881.Maps M M.omega (IU862.Native.Arithmetic.ActualBorel M) F)
+  (s : IU862.Native.Iteration.Raw.DisjointRoster M F) :
+  IU823FO.read M (IU881.Freeze.testedLaw d E) (IU862.Native.Arithmetic.RosterUnion M F) =
+    IU862.Native.Arithmetic.CountableCutSum M (IU862.Native.Iteration.Raw.Values M (IU881.Freeze.testedLaw d E) F)
+'IU881.Freeze.tested_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_law.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Freeze.FiniteCutLaw M (IU881.Freeze.testedLaw d E)
+'IU881.Freeze.tested_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_history.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (n : IU823FO.N M)
+  (x : IU823FO.Real M) :
+  IU823FO.read M (IU881.Freeze.testedLaw d E) (IU862.Native.Iteration.Raw.TapeCylinder M n x) =
+    IU881.Freeze.lowerIntegral (IU881.Freeze.atWord d (IU821FO.Cyl x n)) (IU881.Freeze.obsPull M d.G d.B E)
+'IU881.Freeze.tested_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_cylinder.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (r : ∀ (a : IU823FO.N M), IU881.Freeze.borelReadback (IU881.Freeze.atWord d a))
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (n : IU823FO.N M) (x : IU823FO.Real M) :
+  IU823FO.read M (IU881.Freeze.testedLaw d E) (IU862.Native.Iteration.Raw.TapeCylinder M n x) =
+    IU823FO.read M (IU881.Freeze.rawTestLaw d E) (IU862.Native.Iteration.Raw.TapeCylinder M n x)
+'IU881.Freeze.tested_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_total.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (r : ∀ (a : IU823FO.N M), IU881.Freeze.borelReadback (IU881.Freeze.atWord d a))
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU823FO.read M (IU881.Freeze.testedLaw d E) (IU882.C M) = IU823FO.read M (IU881.Freeze.rawTestLaw d E) (IU882.C M) ∧
+    IU823FO.read M (IU881.Freeze.testedLaw d E) (IU882.C M) = IU823FO.read M (IU881.Freeze.observedMass d) E
+'IU881.Freeze.tested_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_graph_eq.{u} {M : IU823FO.Model} {E : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (r : ∀ (a : IU823FO.N M), IU881.Freeze.borelReadback (IU881.Freeze.atWord d a))
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) : IU881.Freeze.testedLaw d E = IU881.Freeze.rawTestLaw d E
+'IU881.Freeze.tested_graph_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_identity.{u} {M : IU823FO.Model} {E X : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (r : ∀ (a : IU823FO.N M), IU881.Freeze.borelReadback (IU881.Freeze.atWord d a))
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (x : M.mem X (IU862.Native.Arithmetic.ActualBorel M)) :
+  IU881.Freeze.railIntegral (fun y => IU823FO.read M (IU823FO.read M (IU881.Freeze.kernelGraph d) y.v) X)
+      (IU881.Freeze.observedMass d) E =
+    IU823FO.read M d.μ (IU862.Native.Arithmetic.TapeMeet M X (IU881.Freeze.obsPull M d.G d.B E))
+'IU881.Freeze.tested_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU881.Freeze.tested_marked.{u} {M : IU823FO.Model} {E X : M.obj} (d : IU881.Freeze.HistoryData M)
+  (k : IU881.Freeze.eventKernel d) (r : ∀ (a : IU823FO.N M), IU881.Freeze.borelReadback (IU881.Freeze.atWord d a))
+  (u : M.mem E (IU862.Native.Arithmetic.ActualBorel M)) (x : M.mem X (IU862.Native.Arithmetic.ActualBorel M))
+  (a : IU823FO.N M) :
+  IU881.Freeze.railIntegral

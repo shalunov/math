@@ -1,0 +1,1 @@
+Build only the original finite witness window before using density, preserving all old coordinate signs and actual path prefixes; separates the exact pinned physical section proof from ordinary unrestricted density.
