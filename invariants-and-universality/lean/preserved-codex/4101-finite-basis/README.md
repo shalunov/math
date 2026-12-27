@@ -1,0 +1,3 @@
+# §4.10.1 — Finite coordinate cylinder basis (scope only)
+
+[Exact native source](IU4101FiniteBasis.lean) constructs from `IU4101.Basic` the actual same-model graph enumerating all internally finite intersections of coordinate tests. The laws include exact singleton recovery and intersection readback on the original raw carrier. No RangeInto, chart transport, Simultaneous, or numbered result is claimed. [Original checks](check-exits.tsv), [named kernel log](named-kernel.log) and [ten axiom checks](fresh-import.log) are attached to the exact source. The original object is identified by hash only.
