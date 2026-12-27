@@ -1,0 +1,114 @@
++ sha256sum IU324Ordinary.lean ../build/IU324Ordinary.olean ExpandOrdinary.lean
+7268517eb606f0447b7ca1f26dfb59f614eaa5f10e534839634aaf690f9fa26e  IU324Ordinary.lean
+33d989d926a39a8c94659b5289f5cae7ac018e59991fcc06eca4314fe27a4bb9  ../build/IU324Ordinary.olean
+cdcddf07480a4bef565003034fdff7d095098d7ebd05acf5bf4b0c359f1b6d19  ExpandOrdinary.lean
++ lean --trust=0 -j2 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true ExpandOrdinary.lean
+def IU324.HasSize : {α : Type} → ℕ → Set.{0} α → Prop :=
+fun {α} n U => ∃ s, Function.Injective.{1, 1} s ∧ Eq.{1} (Set.range.{0, 1} s) U
+@[reducible] def IU324.Generators : ℕ → Set.{0} (Set.{0} CE.C) → Type :=
+fun n Z => Subtype.{1} fun U => IU324.HasSize n U ∧ Eq.{1} (IU324.cl U) Z
+def IU324.cl : Set.{0} (Set.{0} CE.C) → Set.{0} (Set.{0} CE.C) :=
+fun U => Set.ofPred.{0} fun z => ∃ D ⊆ U, Set.Nonempty.{0} D ∧ Eq.{1} (Set.sInter.{0} D) z
+def IU324.term : ℕ → ℕ → ℕ :=
+fun n j => (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 j) 1) j).choose (HSub.hSub.{0, 0, 0} n j)
+def IU324.R : ℕ → ℕ :=
+fun n => Finset.sup.{0, 0} (Finset.Icc.{0} 1 n) (IU324.term n)
+def IU324.CountBound : Prop :=
+∀ (n : ℕ),
+  LT.lt.{0} 0 n →
+    ∀ (Z : Set.{0} (Set.{0} CE.C)),
+      Set.Finite.{0} Z → Nonempty.{1} (Function.Embedding.{1, 1} (IU324.Generators n Z) (Fin (IU324.R n)))
+def IU324.AllCells : {j : ℕ} → (Fin j → Set.{0} CE.C) → Prop :=
+fun {j} s =>
+  ∀ (D : Set.{0} (Fin j)),
+    Set.Infinite.{0} (Set.ofPred.{0} fun r => Eq.{1} (Set.ofPred.{0} fun i => Membership.mem.{0, 0} (s i) r) D)
+def IU324.CountExtremal : Prop :=
+∀ (n j : ℕ),
+  LE.le.{0} 1 j →
+    LE.le.{0} j n →
+      ∀ (s : Fin j → Set.{0} CE.C),
+        (∀ (i : Fin j), Set.Countable.{0} (s i)) →
+          IU324.AllCells s →
+            Nonempty.{1}
+              (Function.Embedding.{1, 1} (Fin (IU324.term n j)) (IU324.Generators n (IU324.cl (Set.range.{0, 1} s))))
+def IU324.InitialValues : Prop :=
+Eq.{1}
+  (List.cons.{0} (IU324.R 1)
+    (List.cons.{0} (IU324.R 2)
+      (List.cons.{0} (IU324.R 3)
+        (List.cons.{0} (IU324.R 4) (List.cons.{0} (IU324.R 5) (List.cons.{0} (IU324.R 6) List.nil.{0}))))))
+  (List.cons.{0} 1
+    (List.cons.{0} 1 (List.cons.{0} 1 (List.cons.{0} 4 (List.cons.{0} 11 (List.cons.{0} 55 List.nil.{0}))))))
+def IU324.Regular.{v} : {n : ℕ} → {Y : Type v} → (IU324.NSet CE.Large n → Y) → Prop :=
+fun {n} {Y} f => CE.BorelTest (IU324.GoodEq.{v} f)
+def IU324.CountableFibers.{v} : {n : ℕ} → {Y : Type v} → (IU324.NSet CE.Large n → Y) → Prop :=
+fun {n} {Y} f => ∀ (y : Y), Set.Countable.{0} (Set.ofPred.{0} fun u => Eq.{v + 1} (f u) y)
+def IU324.Bounded.{v} : {n : ℕ} → {Y : Type v} → (IU324.NSet CE.Large n → Y) → Set.{0} CE.Large → ℕ → Prop :=
+fun {n} {Y} f U b => ∀ (y : Y), Nonempty.{1} (Function.Embedding.{1, 1} (↑(IU324.Fiber.{v} f U y)) (Fin b))
+def IU324.Achievable.{v} : ℕ → ℕ → Prop :=
+fun n b =>
+  ∀ (Y : Type v) (f : IU324.NSet CE.Large n → Y),
+    IU324.Regular.{v} f →
+      IU324.CountableFibers.{v} f → ∃ a, IU324.Subcopy a ∧ IU324.Bounded.{v} f (Set.range.{0, 1} a) b
+def IU324.Subcopy : (CE.Large → CE.Large) → Prop :=
+fun a => Function.Injective.{1, 1} a ∧ IU324.ListLift (Function.comp.{1, 1, 1} CE.forget a)
+def IU324.witness : {n : ℕ} → IU324.NSet CE.Large n → Set.{0} (Set.{0} CE.C) :=
+fun {n} U => IU324.cl (Set.image.{0, 0} Subtype.val.{1} ↑U)
+def IU324.OrdinaryCount.indispensable : Set.{0} (Set.{0} CE.C) → Set.{0} (Set.{0} CE.C) :=
+fun Z =>
+  Set.ofPred.{0} fun x =>
+    Membership.mem.{0, 0} Z x ∧ x ∉ IU324.cl (Set.ofPred.{0} fun y => Membership.mem.{0, 0} Z y ∧ x ⊂ y)
+theorem IU324.OrdinaryCount.initialValues : IU324.InitialValues :=
+id.{0} (id.{0} (id.{0} (of_decide_eq_true (id.{0} (Eq.refl.{1} true)))))
+theorem IU324.printed_sharp_multiplicities_ZFC.{v} : (∀ (I : Type) [Countable.{1} I] (m : I → ℕ) (Y : I → Type v)
+    (f : (i : I) → IU324.NSet CE.Large (m i) → Y i),
+    (∀ (i : I), LT.lt.{0} 0 (m i)) →
+      (∀ (i : I), IU324.Regular.{v} (f i)) →
+        (∀ (i : I), IU324.CountableFibers.{v} (f i)) →
+          ∃ e,
+            CE.IsCopy e ∧
+              ∀ (i : I),
+                IU324.Bounded.{v} (f i) (Set.range.{0, 1} e) (IU324.R (m i)) ∧
+                  (Eq.{1} (m i) 2 ∨ Eq.{1} (m i) 3 → IU324.InjectiveOn.{v} (f i) (Set.range.{0, 1} e))) ∧
+  (∀ (n : ℕ),
+      LT.lt.{0} 0 n →
+        IsLeast.{0} (Set.ofPred.{0} fun b => IU324.Achievable.{v} n b) (IU324.R n) ∧
+          IU324.Regular.{0} IU324.witness ∧
+            IU324.CountableFibers.{0} IU324.witness ∧
+              IU324.Bounded.{0} IU324.witness Set.univ.{0} (IU324.R n) ∧
+                ∀ (a : CE.Large → CE.Large),
+                  IU324.Subcopy a →
+                    ∃ Z,
+                      Nonempty.{1}
+                        (Equiv.{1, 1} (↑(IU324.Fiber.{0} IU324.witness (Set.range.{0, 1} a) Z)) (Fin (IU324.R n)))) ∧
+    IU324.InitialValues ∧
+      IU324.Bounded.{0} IU324.witness Set.univ.{0} 4 ∧
+        ∀ (a : CE.Large → CE.Large), IU324.Subcopy a → ¬IU324.InjectiveOn.{0} IU324.witness (Set.range.{0, 1} a) :=
+IU324.sharpMultiplicity_of_finite.{v} IU324.OrdinaryCount.countBound IU324.OrdinaryCount.countExtremal
+  IU324.OrdinaryCount.initialValues
+theorem IU324.printed_prescribed_ZFC.{v} : ∀ {a : CE.Large → CE.Large},
+  IU324.Subcopy a →
+    ∀ {I : Type} [Countable.{1} I] {k : I → ℕ} {Out : I → Type v} {f : (i : I) → IU324.NSet CE.Large (k i) → Out i},
+      (∀ (i : I), LT.lt.{0} 0 (k i)) →
+        (∀ (i : I), IU324.Regular.{v} (f i)) →
+          (∀ (i : I), IU324.CountableFibers.{v} (f i)) →
+            ∃ c,
+              IU324.Subcopy c ∧
+                Set.range.{0, 1} c ⊆ Set.range.{0, 1} a ∧
+                  (∀ (i : I),
+                      IU324.Bounded.{v} (f i) (Set.range.{0, 1} c) (IU324.R (k i)) ∧
+                        (Eq.{1} (k i) 2 ∨ Eq.{1} (k i) 3 → IU324.InjectiveOn.{v} (f i) (Set.range.{0, 1} c))) ∧
+                    (∀ (n : ℕ),
+                        LT.lt.{0} 0 n →
+                          ∃ Z,
+                            Nonempty.{1}
+                              (Equiv.{1, 1} (↑(IU324.Fiber.{0} IU324.witness (Set.range.{0, 1} c) Z))
+                                (Fin (IU324.R n)))) ∧
+                      ¬IU324.InjectiveOn.{0} IU324.witness (Set.range.{0, 1} c) :=
+fun {a} ha {I} [Countable.{1} I] {k} {Out} {f} pos hf hc =>
+  IU324.sharpMultiplicity_prescribed.{v} IU324.OrdinaryCount.countBound IU324.OrdinaryCount.countExtremal
+    IU324.OrdinaryCount.initialValues ha pos hf hc
+'IU324.printed_sharp_multiplicities_ZFC' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'IU324.printed_prescribed_ZFC' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
++ echo 'expanded exit 0'
+expanded exit 0

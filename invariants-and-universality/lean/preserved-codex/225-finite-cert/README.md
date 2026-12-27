@@ -1,0 +1,3 @@
+# §2.2.5 — Finite program certificates (scope only)
+
+[Exact native source](IU225FiniteCertSound.lean) proves that two accepted certificates agree even without totality, match the original numeric result when it exists, and have an explicit oracle cutoff equal to their length. It includes genuine one-slot certificates for input/constant/oracle rows. This does not assert arbitrary total witnesses admit certificates, semidecision, principal extraction, or the whole result. [Original source order](SOURCE-ORDER.tsv) and [fresh checks](Audit.log) accompany the source-bound strict and named kernel receipts.

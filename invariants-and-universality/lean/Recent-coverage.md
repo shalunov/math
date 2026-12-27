@@ -605,12 +605,16 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 8.8.2 | [IU882CommonStrict](preserved-codex/882-whole/IU882-fair/src/IU882CommonStrict.lean#L11) | One actual strict upper bound simultaneously for Martin, every category translate and all finite and internally countable random products. [Exact verification](preserved-codex/882-whole/README.md). |
 
+| 3.2.4 | [Ordinary ZFC](preserved-codex/324-whole/ordinary/ordinary/src/IU324Ordinary.lean#L282), [arbitrary-model ZF+AD](preserved-codex/324-whole/ad/ad/src/IU324Expanded.lean#L11) | Both printed sharp multiplicity readings, simultaneous upper and attained exact lower bounds, all six values, and the pair/triple versus quadruple contrast. [Original verification](preserved-codex/324-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Internal dense-Gδ continuous selector](preserved-codex/4101-cantor-selector/IU4101CantorSelector.lean) | Arbitrary total relations on the literal binary Cantor carrier in an original internal model with AD; raw-chart glue remains. [Original checks](preserved-codex/4101-cantor-selector/README.md). |
+| §2.2.5 | [Finite program certificate soundness](preserved-codex/225-finite-cert/IU225FiniteCertSound.lean) | Exact numerical consistency, total-result agreement when defined, and the oracle cutoff given by certificate length. No general completeness claim. [Original checks](preserved-codex/225-finite-cert/README.md). |
 | §2.2.5 | [Fixed-program finite oracle cutoff](preserved-codex/225-output-locality/IU225OutputLocality.lean) | Exact same numeric output across agreeing coded oracles where the deterministic internal computation has a total result. Not a semidecision or measure assertion. [Original checks](preserved-codex/225-output-locality/README.md). |
 | §8.6.3 | [Nonempty inverse fibers](preserved-codex/863-internal-diagonal/extension/src/IU863Diagonal.lean#L79) | Complete first assertion on the original arbitrary internal AD model, with a checked conditional reduction for the second. The undecoded obstruction remains. [Original checks](preserved-codex/863-internal-diagonal/README.md). |
 | §2.2.5 | [Relative finite-prefix avoidance](preserved-codex/225-relative-prefix/IU225RelativePrefix.lean) | Exact cylinder containment criterion and low extension on each internal finite prefix, without measure-nullity or principal extraction. [Original checks](preserved-codex/225-relative-prefix/README.md). |
