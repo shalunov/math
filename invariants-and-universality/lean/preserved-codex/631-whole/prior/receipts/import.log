@@ -1,0 +1,440 @@
+IU823.AD (M : IU823.U) : Prop
+IU823.TransitiveZF (M : IU823.U) : Prop
+InvariantsUniversality.Chapter6.Thinning.simultaneous_thinning.{u_1} (D : InvariantsUniversality.Chapter6.Thinning.Rows)
+  (self : ∀ (j : ℕ), j ∈ D j) {I : Type u_1} [Countable I] (t : I → InvariantsUniversality.Chapter6.Thinning.Test D) :
+  ∃ F,
+    Continuous F ∧
+      (∀ (x y : InvariantsUniversality.Chapter6.Thinning.Grid),
+          InvariantsUniversality.Chapter6.Thinning.RowsE0 (F x) (F y) ↔
+            InvariantsUniversality.Chapter6.Thinning.RowsE0 x y) ∧
+        (∀ (j : ℕ) (x y : InvariantsUniversality.Chapter6.Thinning.Grid), (∀ r ∈ D j, x r = y r) → F x j = F y j) ∧
+          (∀ (j : ℕ) (x y : InvariantsUniversality.Chapter6.Thinning.Grid), F x j = F y j → x j = y j) ∧
+            (∀ (j : ℕ) (x y : InvariantsUniversality.Chapter6.Thinning.Grid),
+                InvariantsUniversality.Chapter6.Thinning.E0 (F x j) (F y j) →
+                  InvariantsUniversality.Chapter6.Thinning.E0 (x j) (y j)) ∧
+              (∀ (j : ℕ) (x y : InvariantsUniversality.Chapter6.Thinning.Grid),
+                  (∀ r ∈ D j, InvariantsUniversality.Chapter6.Thinning.E0 (x r) (y r)) →
+                    InvariantsUniversality.Chapter6.Thinning.E0 (F x j) (F y j)) ∧
+                ∀ (a : I) (x : Bool → InvariantsUniversality.Chapter6.Thinning.Grid),
+                  (t a).trigger x → (t a).images F x ∈ (t a).U
+InvariantsUniversality.Chapter6.Thinning.individual_reductions.{u_1} {I : Type u_1} [Countable I]
+  (t : I → InvariantsUniversality.Chapter6.Thinning.Test fun j => {j}) :
+  ∃ f,
+    (∀ (j : ℕ),
+        Continuous (f j) ∧
+          Function.Injective (f j) ∧
+            ∀ (u v : InvariantsUniversality.Chapter6.Thinning.C),
+              InvariantsUniversality.Chapter6.Thinning.E0 (f j u) (f j v) ↔
+                InvariantsUniversality.Chapter6.Thinning.E0 u v) ∧
+      ∀ (a : I) (x : Bool → InvariantsUniversality.Chapter6.Thinning.Grid),
+        (t a).trigger x → (fun s => f (↑s).1 (x (↑s).2 (↑s).1)) ∈ (t a).U
+def IU631.ProductsSpec : Prop :=
+∀ (M : IU823.U) (Z : IU823.TransitiveZF M),
+  IU823.AD M →
+    ∀ (κ : Ordinal.{0}) (h : κ.toZFSet ∈ M),
+      InitialIn Z h →
+        ∀ (n : ℕ),
+          3 ≤ n →
+            ∀ (b : ↑(Tag κ) → ℕ),
+              Case Z h n b →
+                ((∃ w, Witness (X Z h) n (graph (X Z h)) w) ↔ ∃ f, Criterion Z h n b f) ∧
+                  ((∃ f, Criterion Z h n b f) → ∃ g, Witness (X Z h) n (bag (X Z h)) g)
+inductive IU631.Case : {M : IU823.U} →
+  {κ : Ordinal.{0}} → IU823.TransitiveZF M → κ.toZFSet ∈ M → ℕ → (↑(Tag κ) → ℕ) → Prop
+number of parameters: 6
+constructors:
+IU631.Case.countable : ∀ {M : IU823.U} {κ : Ordinal.{0}} {Z : IU823.TransitiveZF M} {h : κ.toZFSet ∈ M} {n : ℕ}
+  {b : ↑(Tag κ) → ℕ}, κ = omega → (∀ (a : ↑(Tag κ)), b a = 0) → Case Z h n b
+IU631.Case.high : ∀ {M : IU823.U} {κ : Ordinal.{0}} {Z : IU823.TransitiveZF M} {h : κ.toZFSet ∈ M} {n : ℕ}
+  {b : ↑(Tag κ) → ℕ}, omega < κ → ¬CofinalOmega Z h → (∀ (a : ↑(Tag κ)), b a = 0) → Case Z h n b
+IU631.Case.low : ∀ {M : IU823.U} {κ : Ordinal.{0}} {Z : IU823.TransitiveZF M} {h : κ.toZFSet ∈ M} {n : ℕ}
+  {b : ↑(Tag κ) → ℕ}, omega < κ → CofinalOmega Z h → n = 3 → Intervals Z h b → Case Z h n b
+def IU631.Intervals : {M : IU823.U} →
+  {κ : Ordinal.{0}} → IU823.TransitiveZF M → κ.toZFSet ∈ M → (↑(Tag κ) → ℕ) → Prop :=
+fun {M} {κ} Z h b =>
+  IU823.Num (K Z h) b ∧
+    (∀ (a x c : ↑(Tag κ)), a ≤ x → x ≤ c → b a = b c → b a = b x) ∧ ∀ (i : ℕ), ∃ c, ∀ (a : ↑(Tag κ)), b a = i → a < c
+def IU631.Full.{v} : {M : IU823.U} → {Z : IU823.TransitiveZF M} → {β : Type v} → IU823.Box Z β → Set β → Prop :=
+fun {M} {Z} {β} B S => ∃ e, (IU823.V B fun x => B.c (e x)) ∧ Function.Injective e ∧ Set.range e = S
+def IU631.H : {n : ℕ} → {κ : Ordinal.{0}} → (↑(Tag κ) → ℕ) → (Fin n → ↑(Tag κ)) → Prop :=
+fun {n} {κ} b s => StrictMono s ∧ ∃ i, Good b s i
+def IU631.Good : {n : ℕ} → {κ : Ordinal.{0}} → (↑(Tag κ) → ℕ) → (Fin n → ↑(Tag κ)) → (Fin 3 → Fin n) → Prop :=
+fun {n} {κ} b s i => Function.Injective i ∧ ∀ (j : Fin 3), b (s (i j)) = b (s (i 0))
+def IU631.Witness.{v} : {M : IU823.U} →
+  {Z : IU823.TransitiveZF M} → {β : Type v} → IU823.Box Z β → (n : ℕ) → ((Fin n → β) → IU823.U) → IU823.U → Prop :=
+fun {M} {Z} {β} B n a g =>
+  MapOn M Function.Injective a B.c g ∧
+    ∀ (S : Set β), Full B S → ∀ (y : β), ∃ x, Function.Injective x ∧ (∀ (i : Fin n), x i ∈ S) ∧ edge g (a x) (B.c y)
+def IU631.Criterion : {M : IU823.U} →
+  {κ : Ordinal.{0}} → IU823.TransitiveZF M → κ.toZFSet ∈ M → ℕ → (↑(Tag κ) → ℕ) → IU823.U → Prop :=
+fun {M} {κ} Z h n b f =>
+  MapOn M (fun a => H b a.2) (TestCode Z h) (K Z h).c f ∧
+    ∀ (S : Set ↑(Tag κ)),
+      Full (K Z h) S →
+        ∀ (y : ↑(Tag κ)), ∃ x s, H b s ∧ (∀ (i : Fin n), s i ∈ S) ∧ edge f (TestCode Z h (x, s)) ((K Z h).c y)
+structure IU631.MapOn.{u, v} {α : Type u} {β : Type v} (M : IU823.U) (P : α → Prop) (a : α → IU823.U) (b : β → IU823.U)
+  (g : IU823.U) : Prop
+number of parameters: 7
+fields:
+  IU631.MapOn.mem : g ∈ M
+  IU631.MapOn.total : ∀ (x : α), P x → ∃! y, edge g (a x) (b y)
+  IU631.MapOn.exactDomain : ∀ t ∈ g, ∃ x y, P x ∧ ZFSet.pair (a x) (b y) = t
+constructor:
+  IU631.MapOn.mk.{u, v} {α : Type u} {β : Type v} {M : IU823.U} {P : α → Prop} {a : α → IU823.U} {b : β → IU823.U}
+    {g : IU823.U} (mem : g ∈ M) (total : ∀ (x : α), P x → ∃! y, edge g (a x) (b y))
+    (exactDomain : ∀ t ∈ g, ∃ x y, P x ∧ ZFSet.pair (a x) (b y) = t) : MapOn M P a b g
+def IU631.Ternary : {M : IU823.U} → IU823.TransitiveZF M → IU823.U → Prop :=
+fun {M} Z J =>
+  MapOn M (fun r => Function.Injective r) (bag (Q Z)) ((Q Z).prod (C Z)).c J ∧
+    ∀ (S : Set ↑(QuotM M)),
+      Full (Q Z) S →
+        ∀ (y : ↑(QuotM M) × IU823.RealM M),
+          ∃ r, Function.Injective r ∧ (∀ (i : Fin 3), r i ∈ S) ∧ edge J (bag (Q Z) r) (((Q Z).prod (C Z)).c y)
+def IU631.Unified : {M : IU823.U} → IU823.TransitiveZF M → ((p : Chart) → Set (Slots p → IU823.RealM M)) → Prop :=
+fun {M} Z S =>
+  (∀ (p : Chart), NullChart Z p (S p)) →
+    ∃ T, Joint T ∧ ∀ (p : Chart), ∀ x ∈ S p, ¬∀ (j : ℕ), (fun a => ↑(x a)) ∈ (T p).opens j
+def IU631.Realizes : {M : IU823.U} → IU823.TransitiveZF M → Prop :=
+fun {M} Z => ∀ (T : (p : Chart) → Cover Z p), Joint T → ∃ R, Passes R T
+structure IU631.RowsIn {M : IU823.U} (Z : IU823.TransitiveZF M) : Type
+number of parameters: 2
+fields:
+  IU631.RowsIn.row : ℕ → IU823.RealM M → IU823.RealM M
+  IU631.RowsIn.graphIn : IU823.V ((IU823.N Z).prod (C Z)) fun a => (C Z).c (self.row a.1 a.2)
+  IU631.RowsIn.red : ∀ (j : ℕ) (x y : IU823.RealM M),
+      InvariantsUniversality.Chapter6.Thinning.E0 ↑(self.row j x) ↑(self.row j y) ↔
+        InvariantsUniversality.Chapter6.Thinning.E0 ↑x ↑y
+constructor:
+  IU631.RowsIn.mk {M : IU823.U} {Z : IU823.TransitiveZF M} (row : ℕ → IU823.RealM M → IU823.RealM M)
+    (graphIn : IU823.V ((IU823.N Z).prod (C Z)) fun a => (C Z).c (row a.1 a.2))
+    (red :
+      ∀ (j : ℕ) (x y : IU823.RealM M),
+        InvariantsUniversality.Chapter6.Thinning.E0 ↑(row j x) ↑(row j y) ↔
+          InvariantsUniversality.Chapter6.Thinning.E0 ↑x ↑y) :
+    RowsIn Z
+structure IU631.Cover {M : IU823.U} (Z : IU823.TransitiveZF M) (p : Chart) : Type
+number of parameters: 3
+fields:
+  IU631.Cover.opens : ℕ → Set (Slots p → InvariantsUniversality.Chapter6.Thinning.C)
+  IU631.Cover.ho : ∀ (j : ℕ), IsOpen (self.opens j)
+  IU631.Cover.hd : ∀ (j : ℕ), Dense (self.opens j)
+  IU631.Cover.coded : IU823.D (((IU823.N Z).prod (IU823.N Z)).prod (IU823.N Z)) fun x =>
+      cylinder p x.1.2 x.2 ⊆ self.opens x.1.1
+constructor:
+  IU631.Cover.mk {M : IU823.U} {Z : IU823.TransitiveZF M} {p : Chart}
+    (opens : ℕ → Set (Slots p → InvariantsUniversality.Chapter6.Thinning.C)) (ho : ∀ (j : ℕ), IsOpen (opens j))
+    (hd : ∀ (j : ℕ), Dense (opens j))
+    (coded : IU823.D (((IU823.N Z).prod (IU823.N Z)).prod (IU823.N Z)) fun x => cylinder p x.1.2 x.2 ⊆ opens x.1.1) :
+    Cover Z p
+def IU631.Joint : {M : IU823.U} → {Z : IU823.TransitiveZF M} → ((p : Chart) → Cover Z p) → Prop :=
+fun {M} {Z} T =>
+  IU823.D (((IU823.N Z).prod (IU823.N Z)).prod ((IU823.N Z).prod (IU823.N Z))) fun x =>
+    ∃ p, chartIndex p = x.1.1 ∧ cylinder p x.2.1 x.2.2 ⊆ (T p).opens x.1.2
+def IU631.Passes : {M : IU823.U} → {Z : IU823.TransitiveZF M} → RowsIn Z → ((p : Chart) → Cover Z p) → Prop :=
+fun {M} {Z} R T =>
+  ∀ (p : Chart) (j : ℕ) (x : Bool → ℕ → IU823.RealM M),
+    (∀ (k : ℕ), p.mark = some k → ¬InvariantsUniversality.Chapter6.Thinning.E0 ↑(x false k) ↑(x true k)) →
+      (fun a => ↑(R.row (↑a).1 (x (↑a).2 (↑a).1))) ∈ (T p).opens j
+IU631.fixed.{u} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} (A : IU823.Box Z α) (P : Prop) :
+  IU823.D A fun x => P
+'IU631.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.anyF.{u} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {A : IU823.Box Z α} {ι : Type} [Finite ι]
+  {p : α → ι → Prop} (h : ∀ (i : ι), IU823.D A fun x => p x i) : IU823.D A fun x => ∃ i, p x i
+'IU631.anyF' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.everyF.{u} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {A : IU823.Box Z α} {ι : Type} [Finite ι]
+  {p : α → ι → Prop} (h : ∀ (i : ι), IU823.D A fun x => p x i) : IU823.D A fun x => ∀ (i : ι), p x i
+'IU631.everyF' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.down.{u} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {A : IU823.Box Z α} {P : α → Prop}
+  (h : IU823.D A P) : IU823.V (cut A h) fun x => A.c ↑x
+'IU631.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.finiteRange.{u, v} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {β : Type v} {A : IU823.Box Z α}
+  {ι : Type} [Finite ι] (B : IU823.Box Z β) {g : α → ι → β} (h : ∀ (i : ι), IU823.V A fun a => B.c (g a i)) :
+  IU823.V A fun a => ZFSet.range fun i => B.c (g a i)
+'IU631.finiteRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.atGraph.{v} {M : IU823.U} {Z : IU823.TransitiveZF M} {β : Type v} {B : IU823.Box Z β} {n : ℕ} {f : Fin n → β}
+  {i : Fin n} {t : IU823.U} : (IU1082.nat ↑i).pair t ∈ graph B f ↔ B.c (f i) = t
+'IU631.atGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.pack.{u, v} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {β : Type v} {A : IU823.Box Z α} {n : ℕ}
+  (B : IU823.Box Z β) {f : α → Fin n → β} (h : ∀ (i : Fin n), IU823.V A fun x => B.c (f x i)) :
+  IU823.V A fun x => graph B (f x)
+'IU631.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.project.{u, v} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {β : Type v} {A : IU823.Box Z α}
+  {B : IU823.Box Z β} {n : ℕ} {f : α → Fin n → β} (h : IU823.V A fun x => graph B (f x)) (i : Fin n) :
+  IU823.V A fun x => B.c (f x i)
+'IU631.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.entry.{v} {M : IU823.U} {Z : IU823.TransitiveZF M} {β : Type v} {n : ℕ} (B : IU823.Box Z β) (i : Fin n) :
+  IU823.V (vec B n) fun x => B.c (x i)
+'IU631.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.injD.{v} {M : IU823.U} {Z : IU823.TransitiveZF M} {β : Type v} (B : IU823.Box Z β) (inj : Function.Injective B.c)
+  (n : ℕ) : IU823.D (vec B n) Function.Injective
+'IU631.injD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.realInj {M : IU823.U} (Z : IU823.TransitiveZF M) : Function.Injective (C Z).c
+'IU631.realInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.inClass {M : IU823.U} (x y : IU823.RealM M) :
+  IU1082.real ↑y ∈ cls x ↔ InvariantsUniversality.Chapter6.Thinning.E0 ↑x ↑y
+'IU631.inClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.cls_eq {M : IU823.U} {x y : IU823.RealM M} : cls x = cls y ↔ InvariantsUniversality.Chapter6.Thinning.E0 ↑x ↑y
+'IU631.cls_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.clsV {M : IU823.U} (Z : IU823.TransitiveZF M) : IU823.V (C Z) cls
+'IU631.clsV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.q_onto (M : IU823.U) : Function.Surjective q
+'IU631.q_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.q_eq {M : IU823.U} (x y : IU823.RealM M) : q x = q y ↔ InvariantsUniversality.Chapter6.Thinning.E0 ↑x ↑y
+'IU631.q_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.codeV {M : IU823.U} {n : ℕ} (Z : IU823.TransitiveZF M) (p : Fin n → Fin n) :
+  IU823.V (vec (C Z) n) fun x => IU1082.real (codeBits x p)
+'IU631.codeV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.readRep {M : IU823.U} {n : ℕ} (Z : IU823.TransitiveZF M) (x : Fin n → IU823.RealM M) (p : Fin n → Fin n)
+  (i : Fin n) (j : ℕ) : ↑(code Z x p) (Nat.pair (↑i + 1) j) = ↑(x i) j
+'IU631.readRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.readPos {M : IU823.U} {n : ℕ} (Z : IU823.TransitiveZF M) (x : Fin n → IU823.RealM M) (p : Fin n → Fin n)
+  (i j : Fin n) : ↑(code Z x p) (Nat.pair 0 (Nat.pair ↑i ↑j)) = true ↔ j = p i
+'IU631.readPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.uniqueCode {M : IU823.U} {n : ℕ} (Z : IU823.TransitiveZF M) {x y : Fin n → IU823.RealM M} {p r : Fin n → Fin n}
+  (h : code Z x p = code Z y r) : x = y ∧ p = r
+'IU631.uniqueCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.fullProd.{u, v} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {β : Type v} {B : IU823.Box Z β}
+  (A : IU823.Box Z α) {S : Set β} (h : Full B S) : Full (A.prod B) {x | x.2 ∈ S}
+'IU631.fullProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.MapOn.single.{u, v} {M : IU823.U} {α : Type u} {β : Type v} {P : α → Prop} {a : α → IU823.U} {b : β → IU823.U}
+  {g : IU823.U} (h : MapOn M P a b g) {x : α} (hx : P x) {y z : β} (hy : edge g (a x) (b y)) (hz : edge g (a x) (b z)) :
+  y = z
+'IU631.MapOn.single' depends on axioms: [propext, Quot.sound]
+IU631.edgeD.{u} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {A : IU823.Box Z α} {f g : α → IU823.U}
+  {s : IU823.U} (hs : s ∈ M) (hf : IU823.V A f) (hg : IU823.V A g) : IU823.D A fun x => edge s (f x) (g x)
+'IU631.edgeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.totalize.{u, v} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {β : Type v} {A : IU823.Box Z α}
+  {B : IU823.Box Z β} [Small.{0, u} α] [Small.{0, v} β] {P : α → Prop} {a : α → IU823.U} {R : α → β → Prop}
+  (h : IU823.D A P) (ha : IU823.V A a) (inj : Function.Injective B.c) (d : β)
+  (r : IU823.D (A.prod B) fun x => R x.1 x.2) (ext : ∀ (x z : α), P x → P z → a x = a z → ∀ (y : β), R x y ↔ R z y)
+  (uniq : ∀ (x : α), P x → ∀ (y z : β), R x y → R x z → y = z) :
+  ∃ g, MapOn M P a B.c g ∧ ∀ (x : α), P x → ∀ (y : β), R x y → edge g (a x) (B.c y)
+'IU631.totalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.bagV.{v} {M : IU823.U} {Z : IU823.TransitiveZF M} {β : Type v} (B : IU823.Box Z β) (n : ℕ) :
+  IU823.V (vec B n) (bag B)
+'IU631.bagV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.sameBag.{v} {M : IU823.U} {Z : IU823.TransitiveZF M} {β : Type v} {B : IU823.Box Z β} {n : ℕ}
+  (hi : Function.Injective B.c) {x y : Fin n → β} (e : bag B x = bag B y) (i : Fin n) : ∃ j, x i = y j
+'IU631.sameBag' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.ki {M : IU823.U} {κ : Ordinal.{0}} (Z : IU823.TransitiveZF M) (h : κ.toZFSet ∈ M) : Function.Injective (K Z h).c
+'IU631.ki' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.qi {M : IU823.U} (Z : IU823.TransitiveZF M) : Function.Injective (Q Z).c
+'IU631.qi' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.xi {M : IU823.U} {κ : Ordinal.{0}} (Z : IU823.TransitiveZF M) (h : κ.toZFSet ∈ M) : Function.Injective (X Z h).c
+'IU631.xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.goodD.{u} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {A : IU823.Box Z α} {n : ℕ} {κ : Ordinal.{0}}
+  {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ} (hb : IU823.Num (K Z h) b) {s : α → Fin n → ↑(Tag κ)}
+  (hs : ∀ (i : Fin n), IU823.V A fun x => (K Z h).c (s x i)) (i : Fin 3 → Fin n) : IU823.D A fun x => Good b (s x) i
+'IU631.goodD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.hd.{u} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {A : IU823.Box Z α} {n : ℕ} {κ : Ordinal.{0}}
+  {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ} (hb : IU823.Num (K Z h) b) {s : α → Fin n → ↑(Tag κ)}
+  (hs : ∀ (i : Fin n), IU823.V A fun x => (K Z h).c (s x i)) : IU823.D A fun x => H b (s x)
+'IU631.hd' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.sortUnique {M : IU823.U} {Z : IU823.TransitiveZF M} {n : ℕ} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M}
+  {s t : Fin n → ↑(Tag κ)} (e : bag (K Z h) s = bag (K Z h) t) (hs : StrictMono s) (ht : StrictMono t) : s = t
+'IU631.sortUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.recordD {M : IU823.U} {κ : Ordinal.{0}} {w : IU823.U} (n : ℕ) (Z : IU823.TransitiveZF M) (h : κ.toZFSet ∈ M)
+  (hw : w ∈ M) : IU823.D ((Input Z h n).prod (K Z h)) fun a => Record Z h w a.1 a.2
+'IU631.recordD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.readBack {M : IU823.U} {Z : IU823.TransitiveZF M} {n : ℕ} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ}
+  {w : IU823.U} (hb : IU823.Num (K Z h) b) (d : ↑(Tag κ)) (hw : Witness (X Z h) n (graph (X Z h)) w) :
+  ∃ f,
+    MapOn M (fun a => H b a.2) (TestCode Z h) (K Z h).c f ∧
+      ∀ (s : Fin n → ↑(Tag κ)),
+        H b s →
+          ∀ (t : Fin n → ↑(QuotM M) × ↑(Tag κ)),
+            Function.Injective t →
+              (∀ (i : Fin n), ∃ j, (t i).2 = s j) →
+                ∀ (y : ↑(QuotM M) × ↑(Tag κ)),
+                  edge w (graph (X Z h) t) ((X Z h).c y) → ∃ x, edge f (TestCode Z h (x, s)) ((K Z h).c y.2)
+'IU631.readBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.pad {n : ℕ} {κ : Ordinal.{0}} {b : ↑(Tag κ) → ℕ} (hn : 3 ≤ n) {T : Set ↑(Tag κ)} (size : ∃ r, ↑r ⊆ T ∧ r.card = n)
+  (same : ∀ x ∈ T, ∀ y ∈ T, b x = b y) (t : Fin n → ↑(Tag κ)) (ht : ∀ (i : Fin n), t i ∈ T) :
+  ∃ s, H b s ∧ (∀ (i : Fin n), s i ∈ T) ∧ ∀ (i : Fin n), ∃ j, t i = s j
+'IU631.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.qNonempty {M : IU823.U} (Z : IU823.TransitiveZF M) : Nonempty ↑(QuotM M)
+'IU631.qNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.singleNecessity {M : IU823.U} {n : ℕ} {κ : Ordinal.{0}} {w : IU823.U} (Z : IU823.TransitiveZF M)
+  (h : κ.toZFSet ∈ M) [Infinite ↑(Tag κ)] (hn : 3 ≤ n) (hw : Witness (X Z h) n (graph (X Z h)) w) :
+  ∃ f, Criterion Z h n (fun x => 0) f
+'IU631.singleNecessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.firstExists {n : ℕ} {κ : Ordinal.{0}} {b : ↑(Tag κ) → ℕ} {s : Fin n → ↑(Tag κ)} (hs : H b s) : ∃ i, First b s i
+'IU631.firstExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.firstUnique {n : ℕ} {κ : Ordinal.{0}} {b : ↑(Tag κ) → ℕ} {s : Fin n → ↑(Tag κ)} {i j : Fin 3 → Fin n}
+  (a : First b s i) (d : First b s j) : i = j
+'IU631.firstUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.firstD.{u} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {A : IU823.Box Z α} {n : ℕ} {κ : Ordinal.{0}}
+  {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ} (hb : IU823.Num (K Z h) b) {s : α → Fin n → ↑(Tag κ)}
+  (hs : ∀ (i : Fin n), IU823.V A fun x => (K Z h).c (s x i)) (i : Fin 3 → Fin n) : IU823.D A fun x => First b (s x) i
+'IU631.firstD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.joinInj {M : IU823.U} {n : ℕ} {κ : Ordinal.{0}} {s : Fin n → ↑(Tag κ)} (hs : StrictMono s)
+  (r : Fin n → ↑(QuotM M)) : Function.Injective (join r s)
+'IU631.joinInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.alignment {M : IU823.U} {Z : IU823.TransitiveZF M} {n : ℕ} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M}
+  {s t : Fin n → ↑(Tag κ)} {r u : Fin n → ↑(QuotM M)} (hs : StrictMono s) (ht : StrictMono t)
+  (e : bag (X Z h) (join r s) = bag (X Z h) (join u t)) : s = t ∧ r = u
+'IU631.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.recipeD {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ}
+  {J f : IU823.U} (n : ℕ) (hb : IU823.Num (K Z h) b) (hj : J ∈ M) (hf : f ∈ M) :
+  IU823.D ((vec (X Z h) n).prod (X Z h)) fun a => Recipe Z h b J f a.1 a.2
+'IU631.recipeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.recipeUnique {M : IU823.U} {Z : IU823.TransitiveZF M} {n : ℕ} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M}
+  {b : ↑(Tag κ) → ℕ} {J f : IU823.U} (hj : Ternary Z J) (hf : Criterion Z h n b f) (t : Fin n → ↑(QuotM M) × ↑(Tag κ))
+  (y z : ↑(QuotM M) × ↑(Tag κ)) (a : Recipe Z h b J f t y) (d : Recipe Z h b J f t z) : y = z
+'IU631.recipeUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.recipeHits {M : IU823.U} {Z : IU823.TransitiveZF M} {n : ℕ} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M}
+  {b : ↑(Tag κ) → ℕ} {J f : IU823.U} (hj : Ternary Z J) (hf : Criterion Z h n b f) {S : Set ↑(Tag κ)}
+  (hs : Full (K Z h) S) {A : Set (↑(QuotM M) × ↑(Tag κ))}
+  (sections : ∀ a ∈ S, ∃ R, Full (Q Z) R ∧ ∀ t ∈ S, b t = b a → ∀ u ∈ R, (u, t) ∈ A) (y : ↑(QuotM M) × ↑(Tag κ)) :
+  ∃ t, Function.Injective t ∧ (∀ (i : Fin n), t i ∈ A) ∧ Recipe Z h b J f t y
+'IU631.recipeHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.positiveTransfer {M : IU823.U} {Z : IU823.TransitiveZF M} {n : ℕ} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M}
+  {b : ↑(Tag κ) → ℕ} {J f : IU823.U} (hb : IU823.Num (K Z h) b) (d : ↑(Tag κ)) (hj : Ternary Z J)
+  (hf : Criterion Z h n b f) :
+  ∃ g w,
+    MapOn M (fun t => Function.Injective t) (bag (X Z h)) (X Z h).c g ∧
+      MapOn M (fun t => Function.Injective t) (graph (X Z h)) (X Z h).c w ∧
+        ∀ (A : Set (↑(QuotM M) × ↑(Tag κ))) (S : Set ↑(Tag κ)),
+          Full (K Z h) S →
+            (∀ a ∈ S, ∃ R, Full (Q Z) R ∧ ∀ t ∈ S, b t = b a → ∀ u ∈ R, (u, t) ∈ A) →
+              ∀ (y : ↑(QuotM M) × ↑(Tag κ)),
+                ∃ t,
+                  Function.Injective t ∧
+                    (∀ (i : Fin n), t i ∈ A) ∧
+                      edge g (bag (X Z h) t) ((X Z h).c y) ∧ edge w (graph (X Z h) t) ((X Z h).c y)
+'IU631.positiveTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.pairOnly {r : Fin 3 → ℕ} (m : Mixed r) {a b i j : Fin 3} (ab : a ≠ b) (e : r a = r b) (ij : i ≠ j)
+  (f : r i = r j) : i = a ∧ j = b ∨ i = b ∧ j = a
+'IU631.pairOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.arrange {M : IU823.U} (r : Fin 3 → ℕ) (m : Mixed r) (x : Fin 3 → IU823.RealM M) :
+  ∃ p y,
+    (∀ (i : Fin 3), (p.slot i).1 = r i) ∧
+      (∀ (i : Fin 3), q (y (p.slot i).2 (r i)) = q (x i)) ∧
+        ∀ (j : ℕ), p.mark = some j → ¬InvariantsUniversality.Chapter6.Thinning.E0 ↑(y false j) ↑(y true j)
+'IU631.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.RowsIn.rep {M : IU823.U} {Z : IU823.TransitiveZF M} (R : RowsIn Z) (j : ℕ) (x : IU823.RealM M) :
+  R.lift j (q x) = q (R.row j x)
+'IU631.RowsIn.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.RowsIn.inj {M : IU823.U} {Z : IU823.TransitiveZF M} (R : RowsIn Z) (j : ℕ) : Function.Injective (R.lift j)
+'IU631.RowsIn.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.RowsIn.liftV {M : IU823.U} {Z : IU823.TransitiveZF M} (R : RowsIn Z) :
+  IU823.V ((IU823.N Z).prod (Q Z)) fun a => (Q Z).c (R.lift a.1 a.2)
+'IU631.RowsIn.liftV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.RowsIn.full {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ}
+  (R : RowsIn Z) (hb : IU823.Num (K Z h) b) {S : Set ↑(Tag κ)} (hs : Full (K Z h) S) : Full (X Z h) (R.image b S)
+'IU631.RowsIn.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.ambientReceiver {M : IU823.U} {Z : IU823.TransitiveZF M} (T : (p : Chart) → Cover Z p) :
+  ∃ f,
+    (∀ (j : ℕ),
+        Continuous (f j) ∧
+          Function.Injective (f j) ∧
+            ∀ (x y : InvariantsUniversality.Chapter6.Thinning.C),
+              InvariantsUniversality.Chapter6.Thinning.E0 (f j x) (f j y) ↔
+                InvariantsUniversality.Chapter6.Thinning.E0 x y) ∧
+      ∀ (p : Chart) (j : ℕ) (x : Bool → InvariantsUniversality.Chapter6.Thinning.Grid),
+        (∀ (k : ℕ), p.mark = some k → ¬InvariantsUniversality.Chapter6.Thinning.E0 (x false k) (x true k)) →
+          (fun a => f (↑a).1 (x (↑a).2 (↑a).1)) ∈ (T p).opens j
+'IU631.ambientReceiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.invariant {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ}
+  {w : IU823.U} {p : Chart} {s : Fin 3 → ↑(Tag κ)} {z : ↑(QuotM M)} {x y : Slots p → IU823.RealM M}
+  (e : ∀ (i : Slots p), InvariantsUniversality.Chapter6.Thinning.E0 ↑(x i) ↑(y i)) :
+  x ∈ fiber Z h b w p s z ↔ y ∈ fiber Z h b w p s z
+'IU631.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.disjoint {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ}
+  {w : IU823.U} {p : Chart} {s : Fin 3 → ↑(Tag κ)} {z u : ↑(QuotM M)} (hw : Witness (X Z h) 3 (graph (X Z h)) w)
+  {x : Slots p → IU823.RealM M} (a : x ∈ fiber Z h b w p s z) (d : x ∈ fiber Z h b w p s u) : z = u
+'IU631.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.omitLabel {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ}
+  {w : IU823.U} (hw : Witness (X Z h) 3 (graph (X Z h)) w) (nontrivial : ¬NullChart Z one Set.univ)
+  (single :
+    ∀ (S : Set (Slots one → IU823.RealM M)),
+      (∀ x ∈ S, ∀ y ∈ S, q (x (one.atPos 0)) = q (y (one.atPos 0))) → NullChart Z one S)
+  (zeroOne :
+    ∀ (p : Chart) (s : Fin 3 → ↑(Tag κ)) (z u : ↑(QuotM M)),
+      ¬NullChart Z p (fiber Z h b w p s z) →
+        ¬NullChart Z p (fiber Z h b w p s u) → ∃ x ∈ fiber Z h b w p s z, x ∈ fiber Z h b w p s u)
+  (targetUnion :
+    (∀ (p : Chart) (s : Fin 3 → ↑(Tag κ)), NullChart Z one (heavy Z h b w p s)) →
+      NullChart Z one (⋃ p, ⋃ s, heavy Z h b w p s))
+  (chartUnion :
+    ∀ (p : Chart) (z : ↑(QuotM M)),
+      (∀ (s : Fin 3 → ↑(Tag κ)), NullChart Z p (fiber Z h b w p s z)) → NullChart Z p (⋃ s, fiber Z h b w p s z)) :
+  ∃ z, ∀ (p : Chart), NullChart Z p (⋃ s, fiber Z h b w p s z)
+'IU631.omitLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.Full.definable.{v} {M : IU823.U} {Z : IU823.TransitiveZF M} {β : Type v} {B : IU823.Box Z β}
+  (i : Function.Injective B.c) {S : Set β} (f : Full B S) : IU823.D B fun a => a ∈ S
+'IU631.Full.definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.retainD {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ}
+  (hb : IU823.Num (K Z h) b) {S : Set ↑(Tag κ)} (hs : Full (K Z h) S) :
+  (IU823.D (K Z h) fun x => x ∈ retain b S) ∧ IU823.Num (K Z h) (key b S)
+'IU631.retainD' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.lostKey {κ : Ordinal.{0}} {b : ↑(Tag κ) → ℕ} {S : Set ↑(Tag κ)} : Set.InjOn (key b S) (S \ retain b S)
+'IU631.lostKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.retainedPad {κ : Ordinal.{0}} {b : ↑(Tag κ) → ℕ} {S : Set ↑(Tag κ)} (s : Fin 3 → ↑(Tag κ))
+  (hs : ∀ (i : Fin 3), s i ∈ retain b S) (one : ∀ (i : Fin 3), b (s i) = b (s 0)) :
+  ∃ t, H b t ∧ (∀ (i : Fin 3), t i ∈ S) ∧ ∀ (i : Fin 3), ∃ j, s i = t j
+'IU631.retainedPad' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.leastV.{u} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {A : IU823.Box Z α} {κ : Ordinal.{0}}
+  {h : κ.toZFSet ∈ M} {p : α → ↑(Tag κ) → Prop} (ne : ∀ (a : α), ∃ y, p a y)
+  (dp : IU823.D (A.prod (K Z h)) fun a => p a.1 a.2) : IU823.V A fun a => (K Z h).c (⋯.min {y | p a y} ⋯)
+'IU631.leastV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.sequence {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {T : Set ↑(Tag κ)}
+  (dt : IU823.D (K Z h) fun y => y ∈ T) (inf : T.Infinite) :
+  ∃ u, (IU823.V (IU823.N Z) fun i => (K Z h).c (u i)) ∧ Function.Injective u ∧ ∀ (i : ℕ), u i ∈ T
+'IU631.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.finiteCode.{v} {M : IU823.U} {Z : IU823.TransitiveZF M} {β : Type v} {B : IU823.Box Z β}
+  (i : Function.Injective B.c) (s : Finset β) : ∃ k, IU823.Num B k ∧ Set.InjOn k ↑s
+'IU631.finiteCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.remainsInfinite.{v} {M : IU823.U} {Z : IU823.TransitiveZF M} {β : Type v} {B : IU823.Box Z β}
+  (i : Function.Injective B.c) (unc : UncountableIn B) {S T : Set β} (hs : Full B S) (dt : IU823.D B fun a => a ∈ T)
+  {k : β → ℕ} (dk : IU823.Num B k) (inj : Set.InjOn k (S \ T)) : T.Infinite
+'IU631.remainsInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.vIf.{u, v} {M : IU823.U} {Z : IU823.TransitiveZF M} {α : Type u} {β : Type v} {A : IU823.Box Z α}
+  {B : IU823.Box Z β} {p : α → Prop} [DecidablePred p] {f g : α → β} (hp : IU823.D A p)
+  (hf : IU823.V A fun x => B.c (f x)) (hg : IU823.V A fun x => B.c (g x)) :
+  IU823.V A fun x => B.c (if p x then f x else g x)
+'IU631.vIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.discardSmall {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M}
+  (unc : UncountableIn (K Z h)) {S T : Set ↑(Tag κ)} (hs : Full (K Z h) S) (dt : IU823.D (K Z h) fun a => a ∈ T)
+  {k : ↑(Tag κ) → ℕ} (dk : IU823.Num (K Z h) k) (inj : Set.InjOn k (S \ T)) : ∃ R ⊆ T, Full (K Z h) R
+'IU631.discardSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.avoid {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ}
+  {w : IU823.U} (hb : IU823.Num (K Z h) b) (z : ↑(QuotM M)) (uniform : Unified Z fun p => ⋃ s, fiber Z h b w p s z)
+  (realize : Realizes Z) (small : ∀ (p : Chart), NullChart Z p (⋃ s, fiber Z h b w p s z)) {S : Set ↑(Tag κ)}
+  (hs : Full (K Z h) S) :
+  ∃ A,
+    Full (X Z h) A ∧
+      ∀ (t : Fin 3 → ↑(QuotM M) × ↑(Tag κ)),
+        Function.Injective t →
+          (∀ (i : Fin 3), t i ∈ A) →
+            ∀ (y : ↑(Tag κ)),
+              edge w (graph (X Z h) t) ((X Z h).c (z, y)) →
+                (∀ (i : Fin 3), (t i).2 ∈ S) ∧ ∀ (i : Fin 3), b (t i).2 = b (t 0).2
+'IU631.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.mixedTransfer {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} {b : ↑(Tag κ) → ℕ}
+  {w : IU823.U} (hb : IU823.Num (K Z h) b) (d : ↑(Tag κ)) (hw : Witness (X Z h) 3 (graph (X Z h)) w)
+  (unc : UncountableIn (K Z h)) (z : ↑(QuotM M)) (uniform : Unified Z fun p => ⋃ s, fiber Z h b w p s z)
+  (realize : Realizes Z) (small : ∀ (p : Chart), NullChart Z p (⋃ s, fiber Z h b w p s z)) : ∃ f, Criterion Z h 3 b f
+'IU631.mixedTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.omegaMem {M : IU823.U} (Z : IU823.TransitiveZF M) : omega.toZFSet ∈ M
+'IU631.omegaMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.numInj : Function.Injective numTag
+'IU631.numInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.singletonV.{v} {M : IU823.U} {Z : IU823.TransitiveZF M} {β : Type v} (B : IU823.Box Z β) :
+  IU823.V B fun y => {B.c y}
+'IU631.singletonV' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.omegaCriterion {M : IU823.U} {n : ℕ} (Z : IU823.TransitiveZF M) (hn : 3 ≤ n) : ∃ f, Criterion Z ⋯ n (fun x => 0) f
+'IU631.omegaCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.uncountable {M : IU823.U} {Z : IU823.TransitiveZF M} {κ : Ordinal.{0}} {h : κ.toZFSet ∈ M} (i : InitialIn Z h)
+  (l : omega < κ) : UncountableIn (K Z h)
+'IU631.uncountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU631.oneBlockNecessity {M : IU823.U} {n : ℕ} {κ : Ordinal.{0}} {w : IU823.U} (Z : IU823.TransitiveZF M)
+  (h : κ.toZFSet ∈ M) (l : omega ≤ κ) (hn : 3 ≤ n) (hw : Witness (X Z h) n (graph (X Z h)) w) :
+  ∃ f, Criterion Z h n (fun x => 0) f
+'IU631.oneBlockNecessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.Chapter6.Thinning.simultaneous_thinning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantsUniversality.Chapter6.Thinning.individual_reductions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

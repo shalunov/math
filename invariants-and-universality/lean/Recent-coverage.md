@@ -607,12 +607,16 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 3.2.4 | [Ordinary ZFC](preserved-codex/324-whole/ordinary/ordinary/src/IU324Ordinary.lean#L282), [arbitrary-model ZF+AD](preserved-codex/324-whole/ad/ad/src/IU324Expanded.lean#L11) | Both printed sharp multiplicity readings, simultaneous upper and attained exact lower bounds, all six values, and the pair/triple versus quadruple contrast. [Original verification](preserved-codex/324-whole/README.md). |
 
+| 6.3.1 | [IU631AProducts](preserved-codex/631-whole/IU631AProducts.lean#L59) | Exact ordered iff and unordered positive direction in all printed ordinal cases, arbitrary original internal AD models and nonstandard arities; the ω witnesses are unconditional in that context. [Original verification](preserved-codex/631-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Internal selection through supplied charts](preserved-codex/4101-chart-lift/IU4101ChartLift.lean) | Actual original selector, dense-open bank and continuity from given internal charts. Actual chart production and range/canonizer remain. |
+| §2.2.5 | [Fixed-cylinder density](preserved-codex/225-fixed-cylinder/IU225CylinderDensity.lean) | One actual cylinder with strictly more than half of all surviving finite extensions at every later internal level. Not principal extraction or the effective cone theorem. |
 | §2.2.4 | [Actual positive relative cone](preserved-codex/224-matching-cone/Consequences224.lean#L13), [conditional matching](preserved-codex/224-matching-cone/Matching224.lean) | Same-model cone and independent-lower theorems, actual converse matching, and matching equivalence conditional on the literal unordered support theorem. [Exact verification](preserved-codex/224-matching-cone/README.md). |
 | §4.10.1 | [Actual internal finite-cylinder basis](preserved-codex/4101-finite-basis/IU4101FiniteBasis.lean) | Uniform internal graph for the finite coordinate meets, including singleton and intersection laws on the same raw carrier. No chart transport or whole claim. |
 | §4.10.2 | [Actual all-height interval diagrams](preserved-codex/4102-all-height-geometry/src/IU4102AllHeightDiagram.lean) | Same-model presentation, sharp upper/lower interval comparisons, prefix geometry and attainment at every positive internally countable height. Global Simultaneous and unconditional CutPullback remain. [Exact verification](preserved-codex/4102-all-height-geometry/README.md). |

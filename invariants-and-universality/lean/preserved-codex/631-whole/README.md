@@ -1,0 +1,5 @@
+# §6.3.1 — Products
+
+[`IU631Arbitrary.printed_products_6_3_1`](IU631AProducts.lean#L59) proves the ordered witness equivalence and the unordered positive implication for all three printed ordinal cases in an arbitrary original internal model with AD. The arity is an internal natural, including nonstandard ones. Its separate `products_omega` proves the existence of the test and both witnesses at ω under just the original AD assumption. There is no transitive-model or standardness assumption.
+
+[Original proof map](README.original.md), [source and object delivery map](SOURCE-DELIVERY.tsv), [strict command log](receipts/strict.log), [independent named replay](receipts/kernel.log) and [audit summary](receipts/audit.log) preserve the 14 new and 28 exact unchanged required roster sources, with 139 public source inputs and 135 fresh standard-only reports. Full manifests and transcripts split at line boundaries are recoverable in the [crosswalk](ORIGINAL-CROSSWALK.tsv). The earlier original sources and checks are preserved under `prior`, with byte-identical public vendors linked in place. They are not counted separately. No new replay was run for publication.
