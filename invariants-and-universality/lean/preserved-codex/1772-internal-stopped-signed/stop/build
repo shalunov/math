@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+source flags
+export LEAN_PATH="$PWD:$LEAN_PATH"
+mkdir -p logs
+lean --version | tee logs/lean-version.txt
+grep -q '4.35.0.*eb6cafb7290e8bd5f2937522d8d804f58f02bafc' logs/lean-version.txt
+{
+  while read -r m; do sha256sum "$m.lean"; done < order
+  sha256sum flags order base selected Check.lean Audit.lean Replay.lean Inventory.lean checks build inherited.tsv relative.tsv lean-toolchain lake-manifest.json flatten.py
+} > logs/binding.sha256
+{
+  sha256sum logs/binding.sha256
+  while read -r m; do
+    echo "lean --trust=0 -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o $m.olean $m.lean"
+    sha256sum "$m.lean"
+    strictLean -o "$m.olean" "$m.lean"
+    sha256sum "$m.olean"
+    echo "compiled $m exit 0"
+  done < order
+  sha256sum -c logs/binding.sha256
+} > logs/strict.txt 2>&1
+strictLean Inventory.lean >logs/inventory.tsv
+bash checks >logs/status.txt
+sha256sum -c logs/binding.sha256 > logs/recheck.txt
+sha256sum logs/{binding.sha256,strict.txt,endpoint.txt,inventory.tsv,lean-version.txt,replay.txt,axioms.txt,leanchecker.txt,status.txt,recheck.txt} > logs/bound-receipts.sha256
+cat logs/status.txt

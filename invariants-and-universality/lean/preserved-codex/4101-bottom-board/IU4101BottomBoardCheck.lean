@@ -1,0 +1,47 @@
+import IU4101BottomBoard
+#check IU4101BottomBoard.patch_fo
+#print axioms IU4101BottomBoard.patch_fo
+#check IU4101BottomBoard.patch_raw
+#print axioms IU4101BottomBoard.patch_raw
+#check IU4101BottomBoard.patch_twice
+#print axioms IU4101BottomBoard.patch_twice
+#check IU4101BottomBoard.patch_other_test
+#print axioms IU4101BottomBoard.patch_other_test
+#check IU4101BottomBoard.bottom_roster_actual
+#print axioms IU4101BottomBoard.bottom_roster_actual
+#check IU4101BottomBoard.patched_bottom_test
+#print axioms IU4101BottomBoard.patched_bottom_test
+#check IU4101BottomBoard.physical_board_X
+#print axioms IU4101BottomBoard.physical_board_X
+#check IU4101BottomBoard.filter_tests
+#print axioms IU4101BottomBoard.filter_tests
+#check IU4101BottomBoard.patch_split_word
+#print axioms IU4101BottomBoard.patch_split_word
+#check IU4101BottomBoard.coord_of_read
+#print axioms IU4101BottomBoard.coord_of_read
+#check IU4101BottomBoard.marks_capture
+#print axioms IU4101BottomBoard.marks_capture
+#check IU4101BottomBoard.assembled_board
+#print axioms IU4101BottomBoard.assembled_board
+#check IU4101BottomBoard.decode_assembled
+#print axioms IU4101BottomBoard.decode_assembled
+#check IU4101BottomBoard.physical_board_assemble
+#print axioms IU4101BottomBoard.physical_board_assemble
+#check IU4101BottomBoard.board_determines_bottom_word
+#print axioms IU4101BottomBoard.board_determines_bottom_word
+#check IU4101BottomBoard.physical_density
+#print axioms IU4101BottomBoard.physical_density
+#check IU4101BottomBoard.physical_open
+#print axioms IU4101BottomBoard.physical_open
+#check IU4101BottomBoard.good_board_dense
+#print axioms IU4101BottomBoard.good_board_dense
+#check IU4101BottomBoard.board_open_set_spec
+#print axioms IU4101BottomBoard.board_open_set_spec
+#check IU4101BottomBoard.board_open_represents
+#print axioms IU4101BottomBoard.board_open_represents
+#check IU4101BottomBoard.dense_board
+#print axioms IU4101BottomBoard.dense_board
+#check IU4101BottomBoard.actual_board_tests
+#print axioms IU4101BottomBoard.actual_board_tests
+#check IU4101BottomBoard.actual_pool_on_physical_core
+#print axioms IU4101BottomBoard.actual_pool_on_physical_core

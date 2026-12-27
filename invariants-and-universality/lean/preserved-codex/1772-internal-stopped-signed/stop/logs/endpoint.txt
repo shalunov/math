@@ -1,0 +1,128 @@
+MixedBV.Ground.Relative.Native.stopped_product.{u} {M D L V : ZFSet.{u}} (B : GroundZF M)
+  (down : ∀ {x y : ZFSet.{u}}, y ∈ M → x ∈ y → x ∈ M) (h : Hyp M D L) (hv : V ∈ M) (s : Scale M D L V) :
+  ∃ T E J X Y,
+    ∃ (d : Data M D L V T E J X Y),
+      let P := ⋯.forcing;
+      Table M D L V D T E J ∧
+        (∀ (p : ZFSet.{u}), p ∈ P.carrier ↔ PrepGraph M D L V T E p) ∧
+          (∀ (p q : ZFSet.{u}),
+              p.pair q ∈ P.orderCode ↔ PrepGraph M D L V T E p ∧ PrepGraph M D L V T E q ∧ PrepLe M D p q) ∧
+            (∀ (p : P.Conditions), P.le p d.initial) ∧
+              (∀ (p q : P.Conditions), P.le p q → P.le q p → p = q) ∧
+                (∃ p q, P.le q p ∧ ¬P.le p q ∧ P.le p d.initial ∧ ¬P.le d.initial p) ∧
+                  (∀ (i : ZFSet.{u}) (hi : i ∈ D),
+                      ∃ n t e,
+                        Labels L V T E i n t e ∧
+                          D ∈ n ∧
+                            Regular M n ∧
+                              Next M n t ∧
+                                Next M t e ∧
+                                  (∀ (x : ZFSet.{u}), x ∈ (⋯.site hi).carrier ↔ Prep M n t e x) ∧
+                                    (∀ (x y : ZFSet.{u}),
+                                        x.pair y ∈ (⋯.site hi).orderCode ↔
+                                          Prep M n t e x ∧ Prep M n t e y ∧ Stronger M x y) ∧
+                                      ∀ (p : P.Conditions) (x : (⋯.site hi).Conditions),
+                                        (⋯.site hi).le x (⋯.read hi p) →
+                                          P.le (⋯.update hi p x) p ∧ ⋯.read hi (⋯.update hi p x) = x) ∧
+                    (∀ (H : ZFSet.{u}) (hh : H ∈ M) (hs : H ⊆ D),
+                        Nonempty (Node P ≃o Node (⋯.left hh hs) × Node (⋯.right hh))) ∧
+                      ∀ (G : Set P.Conditions),
+                        Generic P G →
+                          (∀ (i : ZFSet.{u}) (hi : i ∈ D), Generic (⋯.site hi) (⋯.read hi '' G)) ∧
+                            ∀ (H : ZFSet.{u}) (hh : H ∈ M) (hs : H ⊆ D), Generic (⋯.left hh hs) (⋯.project hh hs '' G)
+MixedBV.Ground.Relative.Native.Data.stopped_criterion.{u} {M D L V T E J X Y : ZFSet.{u}} (d : Data M D L V T E J X Y)
+  (B : GroundZF M) {G : Set ⋯.forcing.Conditions} (hG : Generic ⋯.forcing G) :
+  let P := ⋯.forcing;
+  Preserves M (extension P G) ∧
+      Scale (extension P G) D L V ∧ Table (extension P G) D L V D T E J ∧ Display (extension P G) D V J ↔
+    ¬Forbidden B P G ∧ ∃ p ∈ G, Force P p (triple (Code.old B P ⋯) (Code.old B P ⋯) (Code.old B P ⋯)) (displayCode ⋯)
+MixedBV.Ground.Relative.Native.Bank.forcing.{u} {M D U A R : ZFSet.{u}} (b : Bank M D U A R) : InternalForcing M
+MixedBV.Ground.Relative.Native.Bank.carrier_read.{u} {M D U A R p : ZFSet.{u}} (b : Bank M D U A R) :
+  p ∈ b.forcing.carrier ↔ Valid M D U A p
+MixedBV.Ground.Relative.Native.Bank.order_read.{u} {M D U A R p q : ZFSet.{u}} (b : Bank M D U A R) :
+  p.pair q ∈ b.forcing.orderCode ↔ Valid M D U A p ∧ Valid M D U A q ∧ Point D U R p q
+MixedBV.Ground.Relative.Native.Bank.factor.{u} {M D U A R H : ZFSet.{u}} (b : Bank M D U A R) (hh : H ∈ M)
+  (hs : H ⊆ D) : Node b.forcing ≃o Node (b.left hh hs) × Node (b.right hh)
+MixedBV.Ground.Relative.Native.Bank.factor_codes.{u} {M D U A R H : ZFSet.{u}} (b : Bank M D U A R) (hh : H ∈ M)
+  (hs : H ⊆ D) :
+  have C := b.forcing.carrier;
+  have X := (b.left hh hs).carrier;
+  have Y := (b.right hh).carrier;
+  pairSep (Join M) C (X.prod Y) ∈ M ∧
+    pairSep (fun t p => Join M p t) (X.prod Y) C ∈ M ∧
+      ∀ p ∈ C,
+        ∀ x ∈ X,
+          ∀ y ∈ Y,
+            (p.pair (x.pair y) ∈ pairSep (Join M) C (X.prod Y) ↔ x = part H U p ∧ y = part (D \ H) U p) ∧
+              ((x.pair y).pair p ∈ pairSep (fun t p => Join M p t) (X.prod Y) C ↔ p = x ∪ y)
+MixedBV.Ground.Relative.Native.Bank.factor_functions.{u} {M D U A R H : ZFSet.{u}} (b : Bank M D U A R) (hh : H ∈ M)
+  (hs : H ⊆ D) :
+  have C := b.forcing.carrier;
+  have X := (b.left hh hs).carrier;
+  have Y := (b.right hh).carrier;
+  C.IsFunc (X.prod Y) (pairSep (Join M) C (X.prod Y)) ∧
+    (X.prod Y).IsFunc C (pairSep (fun t p => Join M p t) (X.prod Y) C)
+MixedBV.Ground.Relative.Native.Bank.project_code.{u} {M D U A R H : ZFSet.{u}} (b : Bank M D U A R) (hh : H ∈ M)
+  (hs : H ⊆ D) :
+  have F := pairSep (fun p q => q = part H U p) b.forcing.carrier (b.left hh hs).carrier;
+  F ∈ M ∧
+    b.forcing.carrier.IsFunc (b.left hh hs).carrier F ∧
+      ∀ (p : b.forcing.Conditions) (q : ZFSet.{u}), (↑p).pair q ∈ F ↔ q = ↑(b.project hh hs p)
+MixedBV.Ground.Relative.Native.Bank.replace_cut.{u} {M D U A R H : ZFSet.{u}} (b : Bank M D U A R) (hh : H ∈ M)
+  (hs : H ⊆ D) (p : b.forcing.Conditions) (q : (b.left hh hs).Conditions) :
+  ∃ r,
+    ↑r = ↑q ∪ part (D \ H) U ↑p ∧
+      b.project hh hs r = q ∧
+        (b.forcing.le r p ↔ (b.left hh hs).le q (b.project hh hs p)) ∧
+          (b.forcing.le p r ↔ (b.left hh hs).le (b.project hh hs p) q)
+MixedBV.Ground.Relative.Native.Bank.project_generic.{u} {M D U A R H : ZFSet.{u}} (b : Bank M D U A R) (hh : H ∈ M)
+  (hs : H ⊆ D) {G : Set b.forcing.Conditions} (hG : Generic b.forcing G) : Generic (b.left hh hs) (b.project hh hs '' G)
+MixedBV.Ground.Relative.Native.Bank.site.{u} {M D U A R i : ZFSet.{u}} (b : Bank M D U A R) (hi : i ∈ D) :
+  InternalForcing M
+MixedBV.Ground.Relative.Native.Bank.read_code.{u} {M D U A R i : ZFSet.{u}} (b : Bank M D U A R) (hi : i ∈ D) :
+  have F := pairSep (fun p y => i.pair y ∈ p) b.forcing.carrier (b.site hi).carrier;
+  F ∈ M ∧
+    b.forcing.carrier.IsFunc (b.site hi).carrier F ∧
+      ∀ (p : b.forcing.Conditions) (y : ZFSet.{u}), (↑p).pair y ∈ F ↔ y = ↑(b.read hi p)
+MixedBV.Ground.Relative.Native.Bank.update_code.{u} {M D U A R i : ZFSet.{u}} (b : Bank M D U A R) (hi : i ∈ D) :
+  have C := b.forcing.carrier;
+  have X := (b.site hi).carrier;
+  have F := pairSep (Replaces M D U i) (C.prod X) C;
+  F ∈ M ∧
+    (C.prod X).IsFunc C F ∧
+      ∀ (p : b.forcing.Conditions) (x : (b.site hi).Conditions) (y : ZFSet.{u}),
+        ((↑p).pair ↑x).pair y ∈ F ↔ y = put D U i ↑x ↑p
+MixedBV.Ground.Relative.Native.Bank.update_complete.{u} {M D U A R i : ZFSet.{u}} (b : Bank M D U A R) (hi : i ∈ D)
+  (p : b.forcing.Conditions) (x : (b.site hi).Conditions) (h : (b.site hi).le x (b.read hi p)) :
+  b.forcing.le (b.update hi p x) p ∧ b.read hi (b.update hi p x) = x
+MixedBV.Ground.Relative.Native.Bank.site_generic.{u} {M D U A R i : ZFSet.{u}} (b : Bank M D U A R) (hi : i ∈ D)
+  {G : Set b.forcing.Conditions} (hG : Generic b.forcing G) : Generic (b.site hi) (b.read hi '' G)
+MixedBV.Ground.Relative.Native.Tier.off.{u} {M i t e a f c : ZFSet.{u}} (h : Tier M e t c a f) (hi : i ∉ a) :
+  payload t f i = ∅
+MixedBV.Ground.Relative.Native.prep_iff.{u} {M a f b g n t e : ZFSet.{u}} :
+  Prep M n t e (pack a f b g) ↔
+    a ∈ M ∧ f ∈ M ∧ b ∈ M ∧ g ∈ M ∧ Tier M e t t a f ∧ Tier M e t n b g ∧ ∀ i ∈ e, payload t g i ⊆ payload t f i
+MixedBV.Ground.Relative.Native.stronger_iff.{u} {M a f b g a' f' b' g' n t e : ZFSet.{u}}
+  (hp : Prep M n t e (pack a f b g)) (hq : Prep M n t e (pack a' f' b' g')) :
+  Stronger M (pack a f b g) (pack a' f' b' g') ↔ Grows e t a f a' f' ∧ Grows e t b g b' g'
+MixedBV.Ground.Relative.Native.Data.true_labels.{u} {M D L V T E J i n t e X Y : ZFSet.{u}} (d : Data M D L V T E J X Y)
+  (hi : i ∈ D) (h : Labels L V T E i n t e) : D ∈ n ∧ Regular M n ∧ Next M n t ∧ Next M t e
+MixedBV.Ground.Relative.Native.Data.carrier.{u} {M D L V T E J p X Y : ZFSet.{u}} (d : Data M D L V T E J X Y) :
+  p ∈ ⋯.forcing.carrier ↔ PrepGraph M D L V T E p
+MixedBV.Ground.Relative.Native.Data.order.{u} {M D L V T E J p q X Y : ZFSet.{u}} (d : Data M D L V T E J X Y) :
+  p.pair q ∈ ⋯.forcing.orderCode ↔ PrepGraph M D L V T E p ∧ PrepGraph M D L V T E q ∧ PrepLe M D p q
+MixedBV.Ground.Relative.Native.Data.strict_slot.{u} {M D L V T E J i X Y : ZFSet.{u}} (d : Data M D L V T E J X Y)
+  (hi : i ∈ D) :
+  let P := ⋯.forcing;
+  ∃ p q,
+    ↑p = put D (reservoir X Y) i (occupied i) ↑d.initial ∧
+      ↑q = put D (reservoir X Y) i (marked i) ↑d.initial ∧ P.le q p ∧ ¬P.le p q ∧ P.le p d.initial ∧ ¬P.le d.initial p
+MixedBV.Ground.Relative.Native.Data.antisymm.{u} {M D L V T E J X Y : ZFSet.{u}} (d : Data M D L V T E J X Y)
+  (p q : ⋯.forcing.Conditions) (h : ⋯.forcing.le p q) (k : ⋯.forcing.le q p) : p = q
+MixedBV.Ground.Relative.target_iff.{u} {M : ZFSet.{u}} {P : InternalForcing M} {G : Set P.Conditions} (B : GroundZF M)
+  (hG : Generic P G) {D L V S T E J : ZFSet.{u}} (hd : D ∈ M) (hl : L ∈ M) (hv : V ∈ M) (scale : Scale M D L V)
+  (t : Table M D L V S T E J) :
+  Preserves M (extension P G) ∧
+      Scale (extension P G) D L V ∧ Table (extension P G) D L V S T E J ∧ Display (extension P G) D V J ↔
+    ¬Forbidden B P G ∧ ∃ p ∈ G, Force P p (triple (Code.old B P hd) (Code.old B P hv) (Code.old B P ⋯)) (displayCode ⋯)
+'MixedBV.Ground.Relative.Native.stopped_product' depends on axioms: [propext, Classical.choice, Quot.sound]
