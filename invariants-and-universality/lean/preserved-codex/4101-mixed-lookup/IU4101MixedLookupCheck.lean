@@ -1,0 +1,9 @@
+import IU4101MixedLookup
+#check IU4101MixedLookup.append_index_cases
+#print axioms IU4101MixedLookup.append_index_cases
+#check IU4101MixedLookup.append_pattern_left
+#print axioms IU4101MixedLookup.append_pattern_left
+#check IU4101MixedLookup.append_pattern_right
+#print axioms IU4101MixedLookup.append_pattern_right
+#check IU4101MixedLookup.mixed_lookup
+#print axioms IU4101MixedLookup.mixed_lookup

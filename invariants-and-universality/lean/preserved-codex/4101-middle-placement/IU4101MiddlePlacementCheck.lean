@@ -1,0 +1,11 @@
+import IU4101MiddlePlacement
+#check IU4101MiddlePlacement.middle_candidate_word
+#print axioms IU4101MiddlePlacement.middle_candidate_word
+#check IU4101MiddlePlacement.bottom_templates
+#print axioms IU4101MiddlePlacement.bottom_templates
+#check IU4101MiddlePlacement.top_template_eval
+#print axioms IU4101MiddlePlacement.top_template_eval
+#check IU4101MiddlePlacement.sectors_distinct
+#print axioms IU4101MiddlePlacement.sectors_distinct
+#check IU4101MiddlePlacement.actual_mixed_middle_extension
+#print axioms IU4101MiddlePlacement.actual_mixed_middle_extension

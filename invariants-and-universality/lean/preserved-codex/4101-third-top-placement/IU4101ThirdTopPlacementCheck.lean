@@ -1,0 +1,11 @@
+import IU4101ThirdTopPlacement
+#check IU4101ThirdTopPlacement.bank_covers
+#print axioms IU4101ThirdTopPlacement.bank_covers
+#check IU4101ThirdTopPlacement.template_eval
+#print axioms IU4101ThirdTopPlacement.template_eval
+#check IU4101ThirdTopPlacement.actual_templates_separate
+#print axioms IU4101ThirdTopPlacement.actual_templates_separate
+#check IU4101ThirdTopPlacement.equal_data_reflects
+#print axioms IU4101ThirdTopPlacement.equal_data_reflects
+#check IU4101ThirdTopPlacement.actual_top_extension
+#print axioms IU4101ThirdTopPlacement.actual_top_extension

@@ -1,0 +1,57 @@
++ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true TraceHeads.lean
+inductive IU1077.Cap.Development.Incidence.Travel : {G : Type} →
+  [inst : Group G] → (f : IU1077.Cap.E →* G) → Node f → Node f → List (Dart f) → Prop
+number of parameters: 3
+constructors:
+IU1077.Cap.Development.Incidence.Travel.idle : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} (u : Node f),
+  Travel f u u []
+IU1077.Cap.Development.Incidence.Travel.step : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (e : IU1077.Cap.Development.Edge) (s : Bool) (g : G),
+  Travel f (node f (start e s) g) (node f (stop e s) g) [dart f e s g]
+IU1077.Cap.Development.Incidence.Travel.chain : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {u v w : Node f}
+  {p q : List (Dart f)}, Travel f u v p → Travel f v w q → Travel f u w (p ++ q)
+inductive IU1077.Cap.Development.Incidence.Move : {G : Type} →
+  [inst : Group G] → (f : IU1077.Cap.E →* G) → Node f → Node f → List (Dart f) → List (Dart f) → Prop
+number of parameters: 3
+constructors:
+IU1077.Cap.Development.Incidence.Move.same : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {u v : Node f}
+  {p : List (Dart f)}, Travel f u v p → Move f u v p p
+IU1077.Cap.Development.Incidence.Move.symm : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {u v : Node f}
+  {p q : List (Dart f)}, Move f u v p q → Move f u v q p
+IU1077.Cap.Development.Incidence.Move.trans : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {u v : Node f}
+  {p q r : List (Dart f)}, Move f u v p q → Move f u v q r → Move f u v p r
+IU1077.Cap.Development.Incidence.Move.chain : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {u v w : Node f}
+  {p q r t : List (Dart f)}, Move f u v p q → Move f v w r t → Move f u w (p ++ r) (q ++ t)
+IU1077.Cap.Development.Incidence.Move.cancel : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (e : IU1077.Cap.Development.Edge) (s : Bool) (g : G),
+  Move f (node f (start e s) g) (node f (start e s) g) [dart f e s g, dart f e (!s) g] []
+IU1077.Cap.Development.Incidence.Move.face : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  (i : IU1077.Cap.Development.Slot) (g : G),
+  Move f (node f IU1077.Cap.Development.V.a g) (node f (IU1077.Cap.Development.V.c i) g)
+    [dart f IU1077.Cap.Development.Edge.ab true g, dart f (IU1077.Cap.Development.Edge.bc i) true g]
+    [dart f (IU1077.Cap.Development.Edge.ac i) true g]
+@contract : ∀ {x : Node up} {r : List (Dart up)}, Travel up x x r → Move up x x r []
+@Travel.runs : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x y : Node f} {p : List (Dart f)},
+  Travel f x y p → Runs f y p x
+@Runs.path : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x y : Node f} {p : List (Dart f)},
+  Runs f y p x → Travel f x y p
+@reversed : {G : Type} → [inst : Group G] → (f : IU1077.Cap.E →* G) → List (Dart f) → List (Dart f)
+@Travel.reverse : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x y : Node f} {r : List (Dart f)},
+  Travel f x y r → Travel f y x (reversed f r)
+@reverse_join : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} (p q : List (Dart f)),
+  reversed f (p ++ q) = reversed f q ++ reversed f p
+@source_dart : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G) (e : IU1077.Cap.Development.Edge) (s : Bool)
+  (g : G), source f (dart f e s g) = node f (start e s) g
+@target_dart : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G) (e : IU1077.Cap.Development.Edge) (s : Bool)
+  (g : G), target f (dart f e s g) = node f (stop e s) g
+@IU1077.Cap.Development.Incidence.flip_flip : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G) (d : Dart f),
+  IU1077.Cap.Development.Incidence.flip f (IU1077.Cap.Development.Incidence.flip f d) = d
+@corners : ∀ {G : Type} [inst : Group G] (f : IU1077.Cap.E →* G) (p : Triangle G),
+  source f (baseSide f p) = source f (leftSide f p) ∧
+    target f (baseSide f p) = source f (rightSide f p) ∧ target f (rightSide f p) = target f (leftSide f p)
++ sha256sum TraceHeads.lean
+e4c352aa2d06f1e5f7526eaeb322091171d868e4ee7548e4b3f68cff4e64a723  TraceHeads.lean
++ echo 'lean exit=0'
+lean exit=0

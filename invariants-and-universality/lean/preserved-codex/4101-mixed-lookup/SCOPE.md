@@ -1,0 +1,1 @@
+Genuine single-table mixed lookup combiner over actual internal finite ordered demands, retaining exact labels and all assigned bits on both incident lists. Used for original printed middle-turn three-sort coupling; no full §4101 gate.

@@ -1,0 +1,1 @@
+Actual third-rank top-vertex placement: same genuinely uniform table, exact lookup numerical fields, every requested bit to given finite distinct actual middle records, proof of collision-free templates via literal labels and ordered semantic words, legal top record with arbitrary fresh header. Not mixed middle placement, separation across two sources or full third range.

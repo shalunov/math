@@ -1,0 +1,379 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+10a832eb411db30f30f6f025fb715476b607fbf102298707c37c7d12a41c8c88  source.sha256
+c8513bfe9d16fd8c58374b1f08e93e1393a6d9c0bb2fce3b13c85a67b5fb95c2  objects.sha256
+64901418ef84562f97d154e7e16fb344dd6752342d203a752de5f0e12526f61a  checks/order
+4aa4fcd453045cb1aa87aa3c11912b7cd124c144d29ff36005a6c0130e112ab5  frozen.sha256
+220583d8bea577a76c875bc27db597b3a9328e9c57f3af31def961cf55aae338  modules-order
+2cb8dd5e136838abe0a50ac3516cc72ed01aacf1689405eacf50419a07793aab  checks/Types.lean
+lean --trust=0 -j2 -DwarningAsError=true checks/Types.lean
+node_one : node 1 = [0]
+seen_only : ∀ (w : Word Bits 2) {r : ℕ} {u : List ℕ}, u ∈ Branch.seen w r → r = 0 ∧ u = [0]
+high_zero : ∀ (w : Word Bits 2) (r : ℕ) (g : Branch.GroupAt w (r + 1)), g = 0
+unit_vector : ∀ (w : Word Bits 2) (g : Branch.GroupAt w 0), g ≠ 0 → ↑g = Finsupp.single [0] 1
+observed_range : ∀ (w : Word Bits 2), Saturation.observed w ≤ (shiftHom w).range
+odd_difference : ∀ (w : Word Bits 2), ∀ z ∈ Saturation.observed w, z ≠ 0 → Branch.flip z = true
+opposite : ∀ (w : Word Bits 2) (x y : Branch.Cube 1),
+  Saturation.origin w x = Saturation.origin w y → x ≠ y → Branch.flip x ≠ Branch.flip y
+slot_eq : ∀ (e : Tolerances), Rule.length e 1 = bands e * Expansion.width (Rule.shape 1) (bands e) (tags e)
+fine_eq : ∀ (e : Tolerances), fineLen e = Expansion.L (Rule.shape 1) (bands e) (tags e)
+columns_eq : ∀ (e : Tolerances), slabs e * fineLen e = Rule.length e 1
+min_slabs : ∀ (e : Tolerances), 4096 ≤ slabs e
+ell_min : ∀ (e : Tolerances), 1091 ≤ Rule.ell e 1
+reps_pos : ∀ (e : Tolerances), 0 < reps e
+fine_pos : ∀ (e : Tolerances), 0 < fineLen e
+turn_eq : ∀ (e : Tolerances), turn e = cellLen e * slabs e
+turn_min : ∀ (e : Tolerances), 4096 * cellLen e ≤ turn e
+turn_big : ∀ (e : Tolerances), 4096 ≤ turn e
+@product_list : ∀ {N C : ℕ} {A : Type} (f : Fin (N * C) → A),
+  (Decoration.cat fun d => List.ofFn fun i => f (finProdFinEquiv (d, i))) = List.ofFn f
+@unpack : ∀ {N C : ℕ} {A : Type} (f : Fin N → Fin C → A),
+  (Decoration.cat fun i => List.ofFn (f i)) = List.ofFn fun z => f z.divNat z.modNat
+@roster_map : ∀ {C q l n : ℕ} {A : Type} (lab : Fin (Twist.blocks n q * C) → A),
+  List.map (fun z => lab (Replacement.sourceIndex z)) (Replacement.roster n q C l) =
+    List.ofFn fun z => lab z.modNat.divNat
+@crop_get : ∀ {N : ℕ} {A : Type} {u : List A} {a b : ℕ} (f : Fin N → A),
+  u = Spacer.crop (List.ofFn f) a b → ∀ (i : Fin u.length), ∃ z, ↑z = a + ↑i ∧ u.get i = f z
+@preword_get : ∀ {C n : ℕ} {A : Type} {a : Angle} (X : Replacement.Input n a C) (lab : Fin (Twist.blocks n a.q * C) → A)
+  (l o t : ℕ) (i : Fin (X.preword lab l o t).length),
+  ∃ j,
+    ↑j = (Replacement.jump a.q (X.offset l o) + ↑i) / (l - 1) % (Twist.blocks n a.q * C) ∧
+      (X.preword lab l o t).get i = lab j
+allowance_floor : ∀ (q l t : ℕ), 0 < l → Spacer.allowance q l t ≤ t / l + 2 * q
+kept_length : ∀ (e : Tolerances) (w : Word Bits 2) (j : Rule.Row e 2) {o t : ℕ},
+  o + t ≤ (Rule.angle e 2).q →
+    t ≤ (Rule.angle e 1).q * (traceList e w j o t).length + t / Rule.ell e 1 + 4 * (Rule.angle e 1).q
+kept_sum : ∀ (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2) {o t p u : ℕ},
+  o + t ≤ (Rule.angle e 2).q →
+    p + u ≤ (Rule.angle e 2).q →
+      t + u - (t + u) / Rule.ell e 1 - 8 * (Rule.angle e 1).q ≤
+        (Rule.angle e 1).q * ((traceList e w j o t).length + (traceList e v k p u).length)
+turn_denom : ∀ (e : Tolerances), (Rule.angle e 1).q * turn e ≤ (Rule.angle e 2).q
+kept_turn : ∀ (e : Tolerances) (w : Word Bits 2) (j : Rule.Row e 2) {o t : ℕ},
+  o + t ≤ (Rule.angle e 2).q → (Rule.angle e 2).q ≤ t * 16 → turn e ≤ 32 * (traceList e w j o t).length
+kept_pos : ∀ (e : Tolerances) (w : Word Bits 2) (j : Rule.Row e 2) {o t : ℕ},
+  o + t ≤ (Rule.angle e 2).q → (Rule.angle e 2).q ≤ t * 16 → 0 < (traceList e w j o t).length
+length_guards : ∀ (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2) {o t p u : ℕ},
+  o + t ≤ (Rule.angle e 2).q →
+    p + u ≤ (Rule.angle e 2).q →
+      (Rule.angle e 2).q ≤ t * 16 →
+        (Rule.angle e 2).q ≤ u * 16 →
+          have S := (traceList e w j o t).length + (traceList e v k p u).length;
+          turn e ≤ 16 * S ∧ 256 * cellLen e ≤ S
+key_data : ∀ (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2),
+  key e w j = key e v k →
+    w = v ∧ Saturation.origin w (coords e j).1 = Saturation.origin v (coords e k).1 ∧ (coords e j).2 = (coords e k).2
+distinguish : ∀ (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2),
+  (w, j) ≠ (v, k) → key e w j ≠ key e v k ∨ direction e j ≠ direction e k
+signal_cells : ∀ (e : Tolerances) (w : Word Bits 2) (j : Rule.Row e 2),
+  Feldman.Cells 8 scaleOne (key e w j) (direction e j) (signal e w j) (slabs e)
+signal_at : ∀ (e : Tolerances) (w : Word Bits 2) (j : Rule.Row e 2) (i : Rule.Position e 1),
+  signal e w j ↑i = some ((finCongr ⋯).symm (Rule.old e 1 w j i))
+occurrence : ∀ (e : Tolerances) (w : Word Bits 2) (j : Rule.Row e 2) (o t : ℕ) (i : Fin (traceList e w j o t).length),
+  ∃ r,
+    ↑r = (start e w j o + ↑i) / reps e % (slabs e * fineLen e) ∧
+      (traceList e w j o t).get i = (prev w, Rule.old e 1 w j r)
+@match_read : ∀ {m : ℕ} (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2) {o t p u : ℕ}
+  (M : Spacer.Match (traceList e w j o t) (traceList e v k p u) m) (i : Fin m),
+  prev w = prev v ∧
+    signal e w j ((track (start e w j o) M.left).x i / reps e % (slabs e * fineLen e)) =
+      signal e v k ((track (start e v k p) M.right).x i / reps e % (slabs e * fineLen e))
+@inside_turn : ∀ {d L : ℕ}, 0 < d → ∀ (x i : ℕ), i < L → (L * x + i) % (d * L) = L * (x % d) + i
+@cyclic_cells : ∀ {n d t : ℕ} {a : Fin n} {z : Bool} {A : Type} {f : ℕ → A} (hd : 0 < d),
+  Feldman.Cells 8 t a z f d →
+    ∀ (x i : ℕ),
+      i < Feldman.span 8 (n * d) t →
+        ∀ j < Feldman.span 8 (n * d) t,
+          f ((Feldman.span 8 (n * d) t * x + i) % (d * Feldman.span 8 (n * d) t)) =
+              f ((Feldman.span 8 (n * d) t * x + j) % (d * Feldman.span 8 (n * d) t)) ↔
+            Feldman.letter 8 (Feldman.run 8 t ↑(stamp hd a z x)) i =
+              Feldman.letter 8 (Feldman.run 8 t ↑(stamp hd a z x)) j
+@cell_floor : ∀ {L x u : ℕ}, 0 < L → L * u + x % L = x → x / L = u
+@sum_local : ∀ {n d : ℕ} {a b : Fin n} {z z' : Bool} (hd : 0 < d),
+  a ≠ b ∨ z ≠ z' → ∀ {x y : ℕ}, stamp hd a z x = stamp hd b z' y → x % d + y % d + 1 = d
+@collision_unique : ∀ {n d : ℕ} {a b : Fin n} {z z' : Bool} (hd : 0 < d),
+  a ≠ b ∨ z ≠ z' →
+    ∀ {x y u v : ℕ},
+      stamp hd a z x = stamp hd b z' y →
+        stamp hd a z u = stamp hd b z' v → x ≤ u → y ≤ v → x / d = u / d → y / d = v / d → x = u ∧ y = v
+@unequal_cell : ∀ {m p q T U n d t : ℕ} {a b : Fin n} {z z' : Bool} {A : Type} {f g : ℕ → A} (X : DepthOne.Track m T)
+  (Y : DepthOne.Track m U) (G : Replacement.Grid m p q),
+  0 < t →
+    ∀ (hd : 0 < d),
+      Feldman.Cells 8 t a z f d →
+        Feldman.Cells 8 t b z' g d →
+          ∀ (hL : 0 < Feldman.span 8 (n * d) t),
+            (∀ (i j : Fin m), G.cell i = G.cell j → X.bin hL i = X.bin hL j ∧ Y.bin hL i = Y.bin hL j) →
+              (∀ (i : Fin m),
+                  stamp hd a z (X.x i / Feldman.span 8 (n * d) t) ≠ stamp hd b z' (Y.x i / Feldman.span 8 (n * d) t)) →
+                (∀ (i : Fin m),
+                    f (X.x i % (d * Feldman.span 8 (n * d) t)) = g (Y.x i % (d * Feldman.span 8 (n * d) t))) →
+                  ∀ (c : G.Used),
+                    512 * (G.group c).card + 128 ≤
+                      64 * (G.width X.localIndex c + G.width Y.localIndex c) + 3 * Feldman.span 8 (n * d) t
+@unequal_stream : ∀ {m p q T U n d t : ℕ} {a b : Fin n} {z z' : Bool} {A : Type} {f g : ℕ → A}
+  (X : DepthOne.Track m (T + 2)) (Y : DepthOne.Track m (U + 2)) (G : Replacement.Grid m p q),
+  0 < t →
+    ∀ (hd : 0 < d),
+      Feldman.Cells 8 t a z f d →
+        Feldman.Cells 8 t b z' g d →
+          ∀ (hL : 0 < Feldman.span 8 (n * d) t),
+            (∀ (i j : Fin m), G.cell i = G.cell j → X.bin hL i = X.bin hL j ∧ Y.bin hL i = Y.bin hL j) →
+              (∀ (i : Fin m),
+                  stamp hd a z (X.x i / Feldman.span 8 (n * d) t) ≠ stamp hd b z' (Y.x i / Feldman.span 8 (n * d) t)) →
+                (∀ (i : Fin m),
+                    f (X.x i % (d * Feldman.span 8 (n * d) t)) = g (Y.x i % (d * Feldman.span 8 (n * d) t))) →
+                  512 * m ≤ 64 * (T + U + 2) + 3 * (Fintype.card G.Used * Feldman.span 8 (n * d) t)
+@unequal_mass : ∀ {m T U n d t : ℕ} {a b : Fin n} {z z' : Bool} {A : Type} {f g : ℕ → A} {l : ℕ}
+  (X : DepthOne.Track m T) (Y : DepthOne.Track m U),
+  0 < l →
+    0 < t →
+      ∀ (hd : 0 < d),
+        Feldman.Cells 8 t a z f d →
+          Feldman.Cells 8 t b z' g d →
+            0 < Feldman.span 8 (n * d) t →
+              ∀ (S : Finset (Fin m)),
+                (∀ i ∈ S,
+                    stamp hd a z (X.x i / (l * Feldman.span 8 (n * d) t)) ≠
+                      stamp hd b z' (Y.x i / (l * Feldman.span 8 (n * d) t))) →
+                  (∀ (i : Fin m),
+                      f (X.x i / l % (d * Feldman.span 8 (n * d) t)) = g (Y.x i / l % (d * Feldman.span 8 (n * d) t))) →
+                    512 * S.card ≤ 67 * (T + U) + 128 * l + 9 * (l * Feldman.span 8 (n * d) t)
+@turn_floor : ∀ {m T d B : ℕ} (X : DepthOne.Track m T) (hb : 0 < B) (hd : 0 < d) {i j : Fin m},
+  X.bin ⋯ i = X.bin ⋯ j → X.x i / B / d = X.x j / B / d
+@collision_mass : ∀ {m T U n d B : ℕ} {a b : Fin n} {z z' : Bool} (X : DepthOne.Track m T) (Y : DepthOne.Track m U),
+  0 < B →
+    ∀ (hd : 0 < d),
+      a ≠ b ∨ z ≠ z' →
+        ∀ (S : Finset (Fin m)),
+          (∀ i ∈ S, stamp hd a z (X.x i / B) = stamp hd b z' (Y.x i / B)) → S.card ≤ B * (T / (B * d) + U / (B * d) + 3)
+@total_mass : ∀ {m T U n d t : ℕ} {a b : Fin n} {z z' : Bool} {A : Type} {f g : ℕ → A} {l : ℕ} (X : DepthOne.Track m T)
+  (Y : DepthOne.Track m U),
+  0 < l →
+    0 < t →
+      0 < d →
+        a ≠ b ∨ z ≠ z' →
+          Feldman.Cells 8 t a z f d →
+            Feldman.Cells 8 t b z' g d →
+              0 < Feldman.span 8 (n * d) t →
+                (∀ (i : Fin m),
+                    f (X.x i / l % (d * Feldman.span 8 (n * d) t)) = g (Y.x i / l % (d * Feldman.span 8 (n * d) t))) →
+                  have W := l * Feldman.span 8 (n * d) t;
+                  512 * m ≤ 67 * (T + U) + 128 * l + 9 * W + 512 * W * (T / (W * d) + U / (W * d) + 3)
+@one_sixth : ∀ {m T U l B P : ℕ},
+  l ≤ B →
+    4096 * B ≤ P →
+      256 * B ≤ T + U → 512 * m ≤ 67 * (T + U) + 128 * l + 9 * B + 512 * B * (T / P + U / P + 3) → 6 * m ≤ T + U
+@two_thirds : ∀ {m H : ℕ}, 0 < H → 6 * m ≤ H → 2 / 3 ≤ 1 - 2 * ↑m / ↑H
+projected_cost : ∀ (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2) {o T p U m : ℕ},
+  (w, j) ≠ (v, k) →
+    ∀ (M : Spacer.Match (traceList e w j o T) (traceList e v k p U) m),
+      have x := (traceList e w j o T).length;
+      have y := (traceList e v k p U).length;
+      512 * m ≤ 67 * (x + y) + 128 * reps e + 9 * cellLen e + 512 * cellLen e * (x / turn e + y / turn e + 3)
+projected_match : ∀ (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2) {o T p U m : ℕ},
+  (w, j) ≠ (v, k) →
+    o + T ≤ (Rule.angle e 2).q →
+      p + U ≤ (Rule.angle e 2).q →
+        (Rule.angle e 2).q ≤ T * 16 →
+          (Rule.angle e 2).q ≤ U * 16 →
+            ∀
+              (M :
+                Spacer.Match (Replacement.projected e 1 (fun h i => (h, i)) w j o T)
+                  (Replacement.projected e 1 (fun h i => (h, i)) v k p U) m),
+              6 * m ≤
+                (Replacement.projected e 1 (fun h i => (h, i)) w j o T).length +
+                  (Replacement.projected e 1 (fun h i => (h, i)) v k p U).length
+projected_separation : ∀ (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2) {o T p U : ℕ},
+  (w, j) ≠ (v, k) →
+    o + T ≤ (Rule.name e true 2 w j).length →
+      p + U ≤ (Rule.name e true 2 v k).length →
+        (Rule.angle e 2).q ≤ T * 16 →
+          (Rule.angle e 2).q ≤ U * 16 →
+            0 < (Replacement.projected e 1 (fun h i => (h, i)) w j o T).length ∧
+              0 < (Replacement.projected e 1 (fun h i => (h, i)) v k p U).length ∧
+                2 / 3 ≤
+                  Spacer.fbar (Replacement.projected e 1 (fun h i => (h, i)) w j o T)
+                    (Replacement.projected e 1 (fun h i => (h, i)) v k p U)
+@DepthOne.Fine.encoded_rate : ∀ {m t n : ℕ},
+  0 < t →
+    ∀ {a b : Fin n},
+      a ≠ b →
+        ∀ (x y : Fin m → ℕ),
+          0 < m →
+            StrictMono x →
+              StrictMono y →
+                (∀ (i j : Fin m),
+                    Feldman.letter 8 (Feldman.run 8 t ↑a) (x i) = Feldman.letter 8 (Feldman.run 8 t ↑a) (x j) ↔
+                      Feldman.letter 8 (Feldman.run 8 t ↑b) (y i) = Feldman.letter 8 (Feldman.run 8 t ↑b) (y j)) →
+                  ∃ i j, 512 * m + 64 * (x i + y i) ≤ 64 * (x j + y j) + 3 * Feldman.span 8 n t
+@DepthOne.transport : ∀ {n : ℕ} {a : Angle} {s : Pos} {F G : Words Bits n a s},
+  F = G →
+    ∀ (w : Word Bits (n + 1)) (i : Fin (Twist.blocks n a.q * ↑F.c)) (j : Fin (↑s * ↑F.ratio))
+      (i' : Fin (Twist.blocks n a.q * ↑G.c)) (j' : Fin (↑s * ↑G.ratio)),
+      ↑i = ↑i' → ↑j = ↑j' → F.letters w (i, j) = G.letters w (i', j')
+Expansion.translate_cells : ∀ (S : Expansion.Sizes) {D K : ℕ} (a : Fin K) (b : Bool)
+  (σ : Equiv.Perm (Fin (Expansion.letters S))),
+  Feldman.Cells S.V S.scale a b (Expansion.lookup (Expansion.translate S a b σ)) (Expansion.count S D K)
+@Replacement.Input.survives : ∀ {n c l : ℕ} {a : Angle} (X : Replacement.Input n a c),
+  2 ≤ l →
+    ∀ (o t : ℕ),
+      (X.middle l o t).Sublist (X.packet l o t) ∧
+        (X.packet l o t).length - (X.middle l o t).length ≤ Spacer.allowance a.q l t + 2 * a.q
+@Replacement.Bank.length : ∀ {B I : Type} {L : ℕ} (X : Replacement.Bank I B L) (xs : List I),
+  (X.run xs).length = xs.length * L
+Rule.denom : ∀ (e : Tolerances) (n : ℕ),
+  (Rule.angle e (n + 1)).q = Rule.length e n * Rule.ell e n * (Rule.angle e n).q * (Rule.angle e n).q
+Rule.realized_rule : ∀ (n : ℕ) (e : Tolerances),
+  Rule.rule e n = Rule.refined n (Rule.angle e n) (Rule.phase e n).s (Rule.phase e n).past ⋯
+Rule.name_length : ∀ (e : Tolerances) (b : Bool) (n : ℕ) (w : Word Bits n) (j : Rule.Row e n),
+  (Rule.name e b n w j).length = Rule.heightWord e b n
+Rule.real_length : ∀ (e : Tolerances) (n : ℕ), Rule.heightWord e true n = (Rule.angle e n).q
+@Branch.flip_shift : ∀ {N : ℕ} (w : Word Bits (N + 1)) (n : ℕ) (g : Branch.GroupAt w n),
+  Branch.flip (Branch.shift w n g) = Branch.odd ↑g
+@Saturation.coset : ∀ {n : ℕ} (w : Word Bits (n + 1)) (x z : Branch.Cube n),
+  Saturation.origin w (z + x) = Saturation.origin w x ↔ z ∈ Saturation.observed w
+DepthOne.list_decode_zero : Encodable.decode 0 = some []
+DepthOne.node_zero : node 0 = []
+@Encodable.decode_list_succ : ∀ {α : Type u_1} [inst : Encodable α] (v : ℕ),
+  Encodable.decode v.succ =
+    (fun x1 x2 => x1 :: x2) <$> Encodable.decode (Nat.unpair v).1 <*> Encodable.decode (Nat.unpair v).2
+Nat.unpair_zero : Nat.unpair 0 = 0
+def ToralAbC.Symbolic.DepthTwo.shiftHom : (w : Word Bits 2) → Branch.GroupAt w 0 →+ Branch.Cube 1 :=
+fun w => { toFun := Branch.shift w 0, map_zero' := ⋯, map_add' := ⋯ }
+@[reducible] def ToralAbC.Symbolic.DepthTwo.bands : Tolerances → ℕ :=
+fun e => Rule.stripes e 1
+@[reducible] def ToralAbC.Symbolic.DepthTwo.tags : Tolerances → ℕ :=
+fun e => Rows.count 1 (Rule.height e 1)
+@[reducible] def ToralAbC.Symbolic.DepthTwo.slabs : Tolerances → ℕ :=
+fun e => Expansion.count (Rule.shape 1) (bands e) (tags e)
+@[reducible] def ToralAbC.Symbolic.DepthTwo.scaleOne : ℕ :=
+(Rule.shape 1).scale
+@[reducible] def ToralAbC.Symbolic.DepthTwo.fineLen : Tolerances → ℕ :=
+fun e => Feldman.span 8 (tags e * slabs e) scaleOne
+@[reducible] def ToralAbC.Symbolic.DepthTwo.reps : Tolerances → ℕ :=
+fun e => Rule.ell e 1 - 1
+@[reducible] def ToralAbC.Symbolic.DepthTwo.turn : Tolerances → ℕ :=
+fun e => reps e * Rule.length e 1
+@[reducible] def ToralAbC.Symbolic.DepthTwo.cellLen : Tolerances → ℕ :=
+fun e => reps e * fineLen e
+def ToralAbC.Symbolic.DepthTwo.pairLabel : (e : Tolerances) → Word Bits 1 → Rule.Row e 1 → Word Bits 1 × Rule.Row e 1 :=
+fun e h i => (h, i)
+@[reducible] def ToralAbC.Symbolic.DepthTwo.traceList : (e : Tolerances) →
+  Word Bits 2 → Rule.Row e 2 → ℕ → ℕ → List (Word Bits 1 × Rule.Row e 1) :=
+fun e w j o t => Replacement.projected e 1 (pairLabel e) w j o t
+def ToralAbC.Symbolic.DepthTwo.rowLink : (e : Tolerances) → Rule.Row e 2 → Fin (Rule.height e 1 * 2) :=
+fun e j => (finCongr ⋯) j
+def ToralAbC.Symbolic.DepthTwo.coords : (e : Tolerances) → Rule.Row e 2 → Branch.Cube 1 × Fin 2 :=
+fun e j => (Saturation.code ⋯) (rowLink e j)
+def ToralAbC.Symbolic.DepthTwo.key : (e : Tolerances) → Word Bits 2 → Rule.Row e 2 → Fin (tags e) :=
+fun e w j => Saturation.anchor ⋯ w (coords e j).1 (coords e j).2
+def ToralAbC.Symbolic.DepthTwo.direction : (e : Tolerances) → Rule.Row e 2 → Bool :=
+fun e j => Branch.flip (coords e j).1
+def ToralAbC.Symbolic.DepthTwo.signal : (e : Tolerances) →
+  Word Bits 2 → Rule.Row e 2 → ℕ → Option (Fin (Expansion.letters (Rule.shape 1))) :=
+fun e w j =>
+  Expansion.lookup (Expansion.translate (Rule.shape 1) (key e w j) (direction e j) (Branch.push (coords e j).1))
+def ToralAbC.Symbolic.DepthTwo.track : {m T : ℕ} → ℕ → Fin m ↪o Fin T → DepthOne.Track m T :=
+fun {m T} a f => { x := fun i => a + ↑(f i), inc := ⋯, base := a, lo := ⋯, hi := ⋯ }
+def ToralAbC.Symbolic.DepthTwo.start : (e : Tolerances) → Word Bits 2 → Rule.Row e 2 → ℕ → ℕ :=
+fun e w j o => Replacement.jump (Rule.angle e 1).q ((Replacement.actual e 1 w j).offset (Rule.ell e 1) o)
+def ToralAbC.Symbolic.DepthTwo.localCell : {d : ℕ} → 0 < d → ℕ → Fin d :=
+fun {d} hd x => ⟨x % d, ⋯⟩
+def ToralAbC.Symbolic.DepthTwo.stamp : {n d : ℕ} → 0 < d → Fin n → Bool → ℕ → Fin (n * d) :=
+fun {n d} hd a z x => Feldman.rank a ((Feldman.order z) (localCell hd x))
+@[irreducible] def Encodable.decodeList.{u_1} : {α : Type u_1} → [Encodable α] → ℕ → Option (List α) :=
+fun {α} [Encodable α] =>
+  WellFounded.Nat.fix (fun x => x) fun a a_1 =>
+    (match (motive :=
+        (x : ℕ) → ((y : ℕ) → InvImage (fun x1 x2 => x1 < x2) (fun x => x) y x → Option (List α)) → Option (List α))
+        a with
+      | 0 => fun x => some []
+      | v.succ => fun x =>
+        match Nat.unpair v, ⋯ with
+        | (v₁, v₂), h =>
+          have this := ⋯;
+          (fun x1 x2 => x1 :: x2) <$> Encodable.decode v₁ <*> x v₂ ⋯)
+      a_1
+@[instance_reducible] def List.encodable.{u_1} : {α : Type u_1} → [Encodable α] → Encodable (List α) :=
+fun {α} [Encodable α] => { encode := Encodable.encodeList, decode := Encodable.decodeList, encodek := ⋯ }
+def ToralAbC.node : ℕ → List ℕ :=
+fun n => (Encodable.decode n).getD []
+def ToralAbC.Symbolic.Branch.seen : {N : ℕ} → Word Bits N → ℕ → Finset (List ℕ) :=
+fun {N} w n => Finset.image (fun i => List.take (n + 1) (node ↑i)) {i | w i = true ∧ n + 1 ≤ (node ↑i).length}
+def ToralAbC.Symbolic.Branch.Visible : {N : ℕ} → Word Bits N → ℕ → Branch.Vector → Prop :=
+fun {N} w n g => g.support ⊆ Branch.seen w n
+@[reducible] def ToralAbC.Symbolic.Branch.GroupAt : {N : ℕ} → Word Bits (N + 1) → ℕ → Type :=
+fun {N} w n => ↥(Branch.subgroup w n)
+def ToralAbC.Symbolic.Branch.shift : {N : ℕ} → (w : Word Bits (N + 1)) → (n : ℕ) → Branch.GroupAt w n → Branch.Cube N :=
+fun {N} w n g i => if h : ∃ u, (Branch.slot w n) u = i then ↑g ↑h.choose else 0
+def ToralAbC.Symbolic.Branch.flip : {N : ℕ} → Branch.Cube N → Bool :=
+fun {N} x => decide (∑ i, x i = 1)
+def ToralAbC.Symbolic.Saturation.observed : {n : ℕ} → Word Bits (n + 1) → AddSubgroup (Branch.Cube n) :=
+fun {n} w => AddSubgroup.closure {x | ∃ r g, Branch.shift w r g = x}
+def ToralAbC.Symbolic.Saturation.origin : {n : ℕ} → Word Bits (n + 1) → Branch.Cube n → Branch.Cube n :=
+fun {n} w x => Quotient.out ↑x
+def ToralAbC.Symbolic.Saturation.code : {n : ℕ} →
+  {s : Pos} → Expansion.letters (Rule.shape n) = ↑s → Fin (↑s * 2) ≃ Branch.Cube n × Fin 2 :=
+fun {n} {s} h => finProdFinEquiv.symm.trans (((finCongr h).symm.trans Branch.chart).prodCongr (Equiv.refl (Fin 2)))
+def ToralAbC.Symbolic.Saturation.anchor : {n : ℕ} →
+  {s : Pos} →
+    Expansion.letters (Rule.shape n) = ↑s → Word Bits (n + 1) → Branch.Cube n → Fin 2 → Fin (Rows.count n ↑s) :=
+fun {n} {s} h w x z => Rows.tag w ((Saturation.code h).symm (Saturation.origin w x, z))
+def ToralAbC.Symbolic.Rows.tag : {n s : ℕ} → Word Bits (n + 1) → Fin (s * 2) → Fin (Rows.count n s) :=
+fun {n s} w j => (Fintype.equivFin (Rows.Tags n s)) (w, j)
+def ToralAbC.Symbolic.Rule.name : (e : Tolerances) →
+  Bool → (n : ℕ) → Word Bits n → Rule.Row e n → List Decoration.Letter :=
+fun e decorate x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => Word Bits x → Rule.Row e x → List Decoration.Letter) x (Rule.name._f e decorate) x_1
+    x_2
+def ToralAbC.Symbolic.Rule.old : (e : Tolerances) →
+  (n : ℕ) → Word Bits (n + 1) → Rule.Row e (n + 1) → Rule.Position e n → Rule.Row e n :=
+fun e n w j i => (Rule.rule e n).letters w (i, (finCongr ⋯) j)
+def ToralAbC.Symbolic.Replacement.actual : (e : Tolerances) →
+  (n : ℕ) → Word Bits (n + 1) → Rule.Row e (n + 1) → Replacement.Input n (Rule.angle e n) (Rule.columns e n) :=
+fun e n w j => { w := Spacer.inputs e n w j, len := ⋯ }
+def ToralAbC.Symbolic.Replacement.labels : {A : Type} →
+  (e : Tolerances) →
+    (n : ℕ) → (Word Bits n → Rule.Row e n → A) → Word Bits (n + 1) → Rule.Row e (n + 1) → Rule.Position e n → A :=
+fun {A} e n g w j i => g (prev w) (Rule.old e n w j i)
+def ToralAbC.Symbolic.Replacement.projected : {A : Type} →
+  (e : Tolerances) →
+    (n : ℕ) → (Word Bits n → Rule.Row e n → A) → Word Bits (n + 1) → Rule.Row e (n + 1) → ℕ → ℕ → List A :=
+fun {A} e n g w j o t => (Replacement.actual e n w j).preword (Replacement.labels e n g w j) (Rule.ell e n) o t
+def ToralAbC.Symbolic.Replacement.Input.complete : {n c : ℕ} →
+  {a : Angle} → Replacement.Input n a c → (l : ℕ) → ℕ → ℕ → List (Replacement.Occ n a.q c l) :=
+fun {n c} {a} X l o t => Replacement.trim (Replacement.roster n a.q c l) a.q (X.offset l o) (X.core l o t).length
+def ToralAbC.Symbolic.Replacement.Input.preword : {A : Type} →
+  {n c : ℕ} → {a : Angle} → Replacement.Input n a c → (Fin (Twist.blocks n a.q * c) → A) → ℕ → ℕ → ℕ → List A :=
+fun {A} {n c} {a} X lab l o t => List.map (fun z => lab (Replacement.sourceIndex z)) (X.complete l o t)
+def ToralAbC.Symbolic.Replacement.trim : {I : Type} → List I → ℕ → ℕ → ℕ → List I :=
+fun {I} xs L o t => Spacer.crop xs (Replacement.jump L o) (Replacement.full L o t)
+def ToralAbC.Symbolic.Replacement.roster : (n q c l : ℕ) → List (Replacement.Occ n q c l) :=
+fun n q c l => Decoration.cat fun m => Decoration.cat fun d => Decoration.cat fun i => List.ofFn fun r => (m, d, i, r)
+def ToralAbC.Symbolic.Replacement.sourceIndex : {n c l q : ℕ} → Replacement.Occ n q c l → Fin (Twist.blocks n q * c) :=
+fun {n c l q} z => finProdFinEquiv (z.2.1, z.2.2.1)
+def ToralAbC.Symbolic.Spacer.fbar : {α : Type} → List α → List α → ℝ :=
+fun {α} u v => if u.length + v.length = 0 then 0 else 1 - 2 * ↑(Spacer.best u v) / ↑(u.length + v.length)
+def ToralAbC.Symbolic.Spacer.best : {α : Type} → List α → List α → ℕ :=
+fun {α} u v => Nat.findGreatest (fun i => Nonempty (Spacer.Match u v i)) u.length
+def ToralAbC.Symbolic.Feldman.Cells : {K : ℕ} → {X : Type} → ℕ → ℕ → Fin K → Bool → (ℕ → X) → ℕ → Prop :=
+fun {K} {X} s T a b f D =>
+  have C := Feldman.span s (K * D) T;
+  ∀ (d : Fin D),
+    ∀ i < C,
+      ∀ j < C,
+        f (C * ↑d + i) = f (C * ↑d + j) ↔
+          Feldman.letter s (Feldman.run s T ↑(Feldman.rank a ((Feldman.order b) d))) i =
+            Feldman.letter s (Feldman.run s T ↑(Feldman.rank a ((Feldman.order b) d))) j
+def ToralAbC.Symbolic.Feldman.rank : {K D : ℕ} → Fin K → Fin D → Fin (K * D) :=
+fun {K D} a d => finProdFinEquiv (a, d)
+def ToralAbC.Symbolic.Feldman.order : {n : ℕ} → Bool → Equiv.Perm (Fin n) :=
+fun {n} b => if b = true then Fin.revPerm else Equiv.refl (Fin n)
+def ToralAbC.Symbolic.Expansion.translate : (S : Expansion.Sizes) →
+  {K D : ℕ} →
+    Fin K →
+      Bool → Equiv.Perm (Fin (Expansion.letters S)) → Fin (D * Expansion.width S D K) → Fin (Expansion.letters S) :=
+fun S {K D} a b σ i => σ (Expansion.row S a ((Feldman.order b) i))
+def ToralAbC.Symbolic.Expansion.lookup : {X : Type} → {n : ℕ} → (Fin n → X) → ℕ → Option X :=
+fun {X} {n} f i => if h : i < n then some (f ⟨i, h⟩) else none
+PASS checked types exit 0

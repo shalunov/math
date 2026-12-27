@@ -1,0 +1,13 @@
+import IU4101MiddleLabel
+#check IU4101OrderedNumericWords.append_read_right
+#print axioms IU4101OrderedNumericWords.append_read_right
+#check IU4101OrderedNumericWords.append_semantic_injective
+#print axioms IU4101OrderedNumericWords.append_semantic_injective
+#check IU4101MiddleLabel.middle_word_code
+#print axioms IU4101MiddleLabel.middle_word_code
+#check IU4101MiddleLabel.label_readback
+#print axioms IU4101MiddleLabel.label_readback
+#check IU4101MiddleLabel.semantic_chunks
+#print axioms IU4101MiddleLabel.semantic_chunks
+#check IU4101MiddleLabel.label_word_identifies
+#print axioms IU4101MiddleLabel.label_word_identifies

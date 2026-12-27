@@ -1,0 +1,1 @@
+True simultaneous new middle physical sort placement over the original third-prefix records: one fresh header fits all bits to both finite lower and finite upper rosters, with legal middle record and actual original uniform table. Constructs exact separate within-sector visibility and distinct rank tags across sectors. Not the full fused graph.

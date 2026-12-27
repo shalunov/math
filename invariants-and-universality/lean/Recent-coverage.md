@@ -625,6 +625,13 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| Appendix A.2.1 | [Actual projected matching and separation](preserved-codex/a21-projected-separation/README.md) | Genuine projected bounds for the original depth-two labels; no physical assembly, Q6, or whole. |
+| §4.10.1 | [Actual middle packed-record identification](preserved-codex/4101-middle-label/README.md) | Exact original middle-record identification. |
+| §4.10.1 | [One actual top vertex with prescribed edge bits](preserved-codex/4101-third-top-placement/README.md) | One actual top placement arm; not the third map or whole. |
+| §4.10.1 | [Exact mixed lookup for lower and upper incidence](preserved-codex/4101-mixed-lookup/README.md) | Exact mixed incidence lookup; not a range map. |
+| §4.10.1 | [Actual middle vertex realizing all finite below and above demands](preserved-codex/4101-middle-placement/README.md) | Actual mixed middle placement; no third-cut Borel range. |
+| §8.9.1 | [Actual forward native budget forces outer nullity](preserved-codex/891-native-budget-outer-null/README.md) | Same exact probability and unconditional forward step; no reverse, first-arm, branch exclusion, or whole. |
+| §10.7.7 | [Actual finite traces and upstairs incidence gluing](preserved-codex/1077-caprace-trace-incidence/README.md) | Genuine paired finite incidence and perimeter contraction; not planarity, hyperbolicity, or the whole. |
 | §11.12.2 | [Actual real chart and same-condition graph reader](preserved-codex/11122-real-graph-reader/README.md) | Same p, generic and internal signed real chart with literal per-old readback; not full external preservation or whole. |
 | §4.10.1 | [Actual finite rank-two record restriction](preserved-codex/4101-third-restriction/README.md) | Finite restriction preserving actual keys; no third range. |
 | §4.10.1 | [Actual rank-two record separation by one finite lower word](preserved-codex/4101-third-record-visibility/README.md) | Actual bounded visibility; no mixed placement or range theorem. |
