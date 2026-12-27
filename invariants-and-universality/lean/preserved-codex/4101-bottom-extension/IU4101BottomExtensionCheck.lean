@@ -1,0 +1,9 @@
+import IU4101BottomExtension
+#check IU4101BottomExtension.ordinary_code
+#check IU4101BottomExtension.fresh_ordinary
+#check IU4101BottomExtension.fill_ordinary
+#check IU4101BottomExtension.extend_one_test
+#print axioms IU4101BottomExtension.ordinary_code
+#print axioms IU4101BottomExtension.fresh_ordinary
+#print axioms IU4101BottomExtension.fill_ordinary
+#print axioms IU4101BottomExtension.extend_one_test

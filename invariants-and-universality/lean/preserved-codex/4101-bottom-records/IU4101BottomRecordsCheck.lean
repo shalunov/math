@@ -1,0 +1,17 @@
+import IU4101BottomRecords
+#check IU4101BottomRecords.name_at_code
+#check IU4101BottomRecords.word_at_is_word
+#check IU4101BottomRecords.letter_index_spec
+#check IU4101BottomRecords.all_word_codes
+#check IU4101BottomRecords.stream_code
+#check IU4101BottomRecords.output_range
+#check IU4101BottomRecords.same_range_iff_same_letters
+#check IU4101BottomRecords.arbitrarily_late_nonempty
+#print axioms IU4101BottomRecords.name_at_code
+#print axioms IU4101BottomRecords.word_at_is_word
+#print axioms IU4101BottomRecords.letter_index_spec
+#print axioms IU4101BottomRecords.all_word_codes
+#print axioms IU4101BottomRecords.stream_code
+#print axioms IU4101BottomRecords.output_range
+#print axioms IU4101BottomRecords.same_range_iff_same_letters
+#print axioms IU4101BottomRecords.arbitrarily_late_nonempty

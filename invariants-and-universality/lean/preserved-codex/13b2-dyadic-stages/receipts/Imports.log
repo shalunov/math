@@ -1,0 +1,80 @@
+structure IU11121.Forcing.Order (M : IU16410.Sets) : Type
+number of parameters: 1
+fields:
+  IU11121.Forcing.Order.valid : M.obj → Prop
+  IU11121.Forcing.Order.below : M.obj → M.obj → Prop
+  IU11121.Forcing.Order.refl : ∀ (p : M.obj), self.valid p → self.below p p
+  IU11121.Forcing.Order.trans : ∀ {p q r : M.obj},
+      self.valid p → self.valid q → self.valid r → self.below p q → self.below q r → self.below p r
+constructor:
+  IU11121.Forcing.Order.mk {M : IU16410.Sets} (valid : M.obj → Prop) (below : M.obj → M.obj → Prop)
+    (refl : ∀ (p : M.obj), valid p → below p p)
+    (trans : ∀ {p q r : M.obj}, valid p → valid q → valid r → below p q → below q r → below p r) : Order M
+structure IU11121.Extension.Presentation {V : IU16410.ZFCModel} (R : Order V.toSets) : Type
+number of parameters: 2
+fields:
+  IU11121.Extension.Presentation.carrier : V.obj
+  IU11121.Extension.Presentation.edges : V.obj
+  IU11121.Extension.Presentation.valid : ∀ (p : V.obj), V.mem p self.carrier ↔ R.valid p
+  IU11121.Extension.Presentation.edge : ∀ (p q : V.obj), V.atPair self.edges p q ↔ Refines R p q
+constructor:
+  IU11121.Extension.Presentation.mk {V : IU16410.ZFCModel} {R : Order V.toSets} (carrier edges : V.obj)
+    (valid : ∀ (p : V.obj), V.mem p carrier ↔ R.valid p) (edge : ∀ (p q : V.obj), V.atPair edges p q ↔ Refines R p q) :
+    Presentation R
+IU11121.Extension.presented_extension {V : IU16410.ZFCModel} {R : Order V.toSets} (A : Presentation R) [Countable V.obj]
+  {p : V.obj} (hp : R.valid p) :
+  ∃ G,
+    p ∈ G ∧
+      ∃ (h : Generic R G),
+        Countable (extension A h).obj ∧
+          (extension A h).mem (check A h p) (filterObj A h) ∧
+            (∀ (x : (extension A h).obj), ∃ τ, (extension A h).Val (filterObj A h) (check A h τ) x) ∧
+              ∀ (s : ℕ → V.obj) (φ : IU16410.Formula),
+                IU16410.Formula.holds (extension A h).mem (h.name ∘ s) φ ↔ Seen G (Forces R s φ)
+IU11121.Extension.check {V : IU16410.ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj}
+  (g : Generic R G) (x : V.obj) : g.Domain
+IU11121.Extension.in_filter {V : IU16410.ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj}
+  (g : Generic R G) (p : V.obj) : (extension A g).mem (check A g p) (filterObj A g) ↔ p ∈ G
+IU11121.Extension.literal_val {V : IU16410.ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj}
+  (g : Generic R G) (a : V.obj) : (target A g).Val (filterObj A g) (check A g a) (g.name a)
+IU11121.Extension.check_eq {V : IU16410.ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj}
+  (g : Generic R G) {x a : V.obj} (ha : Checked V A.carrier x a) : check A g x = g.name a
+IU11121.Forcing.Generic.members {M : IU16410.Sets} {P : Order M} {G : Set M.obj} (h : Generic P G) (v : h.Domain)
+  (x : M.obj) : h.mem v (h.name x) ↔ ∃ w, ∃ t ∈ G, M.atPair x w t ∧ h.name w = v
+IU11121.Extension.dBelongs (V : IU16410.ZFCModel) (E p a b : ℕ) : V.D fun s => Belongs V (s E) (s p) (s a) (s b)
+IU11121.Extension.dChecked (V : IU16410.ZFCModel) (C x u : ℕ) : V.D fun s => Checked V (s C) (s x) (s u)
+IU16410.CohenRealization.ground_internal_witness_bound {V : IU16410.ZFCModel}
+  (cover : IU16410.CohenRealization.TransitiveCover V) {R : IU16410.CohenRealization.GroundRelation V}
+  (d : IU16410.CohenRealization.InternallyCodedRelation V R) (e : ℕ → V.obj) (A : V.obj) :
+  ∃ W, ∀ (z : V.obj), V.mem z A → (∃ y, R e z y) → ∃ y, V.mem y W ∧ R e z y
+structure IU16410.ZFCModel.Bank13B2.Iteration.{u} (M : IU16410.ZFCModel) (P L T D : M.obj) : Prop
+number of parameters: 5
+fields:
+  IU16410.ZFCModel.Bank13B2.Iteration.conditions : ∀ (p : M.obj),
+      M.mem p P ↔ graphCS M p ∧ ∀ (x v : M.obj), M.atPair p x v → allows M T p x v
+  IU16410.ZFCModel.Bank13B2.Iteration.order : ∀ (p q : M.obj), M.mem p P → M.mem q P → (M.atPair L p q ↔ below M D p q)
+  IU16410.ZFCModel.Bank13B2.Iteration.transitive : ∀ (p q r : M.obj),
+      M.mem p P → M.mem q P → M.mem r P → M.atPair L p q → M.atPair L q r → M.atPair L p r
+  IU16410.ZFCModel.Bank13B2.Iteration.strengthen : ∀ (x v r s : M.obj),
+      M.mem x M.omegaTwo →
+        M.mem r P →
+          M.mem s P →
+            early M r x → early M s x → M.atPair L s r → M.atPair T r (M.ordered x v) → M.atPair T s (M.ordered x v)
+constructor:
+  IU16410.ZFCModel.Bank13B2.Iteration.mk.{u} {M : IU16410.ZFCModel} {P L T D : M.obj}
+    (conditions : ∀ (p : M.obj), M.mem p P ↔ graphCS M p ∧ ∀ (x v : M.obj), M.atPair p x v → allows M T p x v)
+    (order : ∀ (p q : M.obj), M.mem p P → M.mem q P → (M.atPair L p q ↔ below M D p q))
+    (transitive :
+      ∀ (p q r : M.obj), M.mem p P → M.mem q P → M.mem r P → M.atPair L p q → M.atPair L q r → M.atPair L p r)
+    (strengthen :
+      ∀ (x v r s : M.obj),
+        M.mem x M.omegaTwo →
+          M.mem r P →
+            M.mem s P →
+              early M r x →
+                early M s x → M.atPair L s r → M.atPair T r (M.ordered x v) → M.atPair T s (M.ordered x v)) :
+    Iteration M P L T D
+def IU16410.ZFCModel.Bank13B2.allows.{u} : (M : IU16410.ZFCModel) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M T p x v => ∃ r t, IU16410.ZFCModel.Bank13B2.Prefix M p x r ∧ t = M.ordered x v ∧ M.atPair T r t
+def IU16410.ZFCModel.Bank13B2.extendsAt.{u} : (M : IU16410.ZFCModel) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M D p x v w => v = w ∨ ∃ r, IU16410.ZFCModel.Bank13B2.Prefix M p x r ∧ M.atPair D r (M.ordered x (M.ordered v w))

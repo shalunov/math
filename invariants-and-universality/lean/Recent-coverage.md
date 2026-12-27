@@ -621,6 +621,12 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §13.B.1 | [Finite tables and rank/Borel reading](preserved-codex/13b1-tables-rank-reader/src/IU13BTables.lean) | Local checked coding, agreement and nonreductions; actual ground tabular interpretation and full iteration remain. |
+| §13.B.2 | [Actual internal dyadic stages](preserved-codex/13b2-dyadic-stages/src/DyaStages.lean#L18) | Genuine first and second stages on the original model; no complete trace iteration, properness or numbered result. |
+| §4.10.1 | [IU4101BottomRecords](preserved-codex/4101-bottom-records/IU4101BottomRecords.lean) | Exact bottom-alphabet scope; no higher-rank RangeInto. |
+| §4.10.1 | [IU4101BottomExtension](preserved-codex/4101-bottom-extension/IU4101BottomExtension.lean) | Exact bottom-alphabet scope; no higher-rank RangeInto. |
+| §4.10.1 | [IU4101BottomCoverage](preserved-codex/4101-bottom-coverage/IU4101BottomCoverage.lean) | Exact bottom-alphabet scope; no higher-rank RangeInto. |
+| §2.2.2 | [Compact prefix hit transfer](preserved-codex/222-compact-prefix-transfer/IU222CompactPrefixTransfer.lean) | Conditional on an explicit shared numerical/bit/mark link; no FiniteSlices claim. |
 | §8.2.4 | [Internal counterplays and coded selector transfer](preserved-codex/824-selector-transfer/src/Selector824.lean#L14) | Exact winning-on-domain equivalence for the supplied membership inclusion and shared codes; no L[p] producer or full printed clause. |
 | §11.12.2 | [Ordinary atom-bank receiver](preserved-codex/11122-ordinary-atom-bank/src/IU11122AtomBank.lean) | Exact measure-theoretic late-half scope; no forcing-name or same-model transfer. |
 | §4.10.1 | [IU4101BottomWords](preserved-codex/4101-bottom-words/IU4101BottomWords.lean) | Checked physical bottom-board scope, no RangeInto or whole proof. |

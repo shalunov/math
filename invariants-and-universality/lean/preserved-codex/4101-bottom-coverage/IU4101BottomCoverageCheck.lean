@@ -1,0 +1,11 @@
+import IU4101BottomCoverage
+#check IU4101BottomCoverage.empty_mark
+#check IU4101BottomCoverage.plus_mark
+#check IU4101BottomCoverage.cover_slot
+#check IU4101BottomCoverage.cover_record
+#check IU4101BottomCoverage.actual_bottom_step
+#print axioms IU4101BottomCoverage.empty_mark
+#print axioms IU4101BottomCoverage.plus_mark
+#print axioms IU4101BottomCoverage.cover_slot
+#print axioms IU4101BottomCoverage.cover_record
+#print axioms IU4101BottomCoverage.actual_bottom_step
