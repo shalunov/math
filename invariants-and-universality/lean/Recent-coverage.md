@@ -626,6 +626,7 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Canonical first-occurrence templates for mixed demands](preserved-codex/4101-mixed-template/README.md) | Actual admissible finite mixed neighbor rosters yield a separated first-occurrence canonical template with the old physical parent; no arbitrary-Core extension or whole credit. |
 | §16.4.10 | [Bounded flag-free pivot state and Good graph](preserved-codex/16410-doucha-pivot-good-graph/README.md) | Three original strict and named-kernel checked modules: actual bounded flag-free state box and coded Good graph, with initial and literal one-step readback; no seriality, budget reserve, all-node fold or norm. |
 | §4.10.1 | [Physical restriction under semantic aliases](preserved-codex/4101-restriction-semantic-congruence/README.md) | Proves exact congruence of a whole physical restriction when replacing semantic aliases, including retained keys and the optional addressed parent. No arbitrary-Core reduction or whole credit. |
 | §4.10.1 | [Semantic identity of emitted physical words](preserved-codex/4101-physical-word-semantics/README.md) | Actual emitted U(b) preserves the ordered semantic data, including the original marker and parent cases. No arbitrary-Core reduction or whole credit. |

@@ -1,0 +1,3 @@
+import IU4101MixedTemplate
+#check IU4101MixedTemplate.mixed_template
+#print axioms IU4101MixedTemplate.mixed_template
