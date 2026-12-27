@@ -1,0 +1,1 @@
+Exact physical original two-cone support guard: the action fixes every vertex outside the two exchanged cones, proved using literal ancestor prefix under the original word bank. For ancestor-closed finite completion, not yet Core/whole.

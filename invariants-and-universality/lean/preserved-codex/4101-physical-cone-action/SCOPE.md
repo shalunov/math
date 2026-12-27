@@ -1,0 +1,1 @@
+Actual internal same-original-ladder TreeAction for a child-cone transpose: involution preserving and reflecting all physical parents, selects precisely the exchanged physical child vertices under fixed real parent. No all-finite or Core claim.

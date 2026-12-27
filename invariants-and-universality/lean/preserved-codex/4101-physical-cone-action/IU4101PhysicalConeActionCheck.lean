@@ -1,0 +1,7 @@
+import IU4101PhysicalConeAction
+#check IU4101PhysicalConeAction.parent_forward
+#print axioms IU4101PhysicalConeAction.parent_forward
+#check IU4101PhysicalConeAction.actual_subtree_swap
+#print axioms IU4101PhysicalConeAction.actual_subtree_swap
+#check IU4101PhysicalConeAction.swap_moves_children
+#print axioms IU4101PhysicalConeAction.swap_moves_children

@@ -1,0 +1,5 @@
+import IU4101ConeSupport
+#check IU4101ConeSupport.initial_is_child
+#print axioms IU4101ConeSupport.initial_is_child
+#check IU4101ConeSupport.fixes_off_cones
+#print axioms IU4101ConeSupport.fixes_off_cones

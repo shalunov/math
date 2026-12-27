@@ -626,6 +626,10 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §10.7.7 | [Actual raw rotation before welding](preserved-codex/1077-caprace-raw-rotation-preweld/README.md) | Forward pre-weld rho descent and exact raw/weld partition with restricted equality off weld. No reverse rho, topology or whole. |
+| §4.10.1 | [Actual physical subtree action](preserved-codex/4101-physical-cone-action/README.md) | Genuine same-carrier two-sibling swap preserves and reflects all actual parents, fixes other ladders/ranks. No global finite completion or Core placement. |
+| §4.10.1 | [Actual original TreeAction composition](preserved-codex/4101-tree-action-compose/README.md) | Real internal original TreeAction composition with exact parent preservation. No arbitrary dense range. |
+| §4.10.1 | [Actual physical cone support](preserved-codex/4101-cone-support/README.md) | Recognizes descendants by the literal old prefix and fixes every slot outside both swapped cones. No whole-tree placement. |
 | §8.8.1 | [Actual equality of finite observation Borel laws](preserved-codex/881-observation-borel-integral/README.md) | Same original cutoff/basis and native Fair μ, equality of genuine finite observation laws on all actual Borel E. No enlarged histories, RN or failure-code exclusion. |
 | §4.10.1 | [Actual physical child-fiber enumeration](preserved-codex/4101-physical-child-fiber/README.md) | Actual fixed original parent at allocated rank, with a bijection between internal digits and precisely its extension slots and exact inverse last digit. No full tree or Core map. |
 | §4.10.1 | [Actual prefix-preserving subtree word swap](preserved-codex/4101-subtree-word-swap/README.md) | Original word involution swaps exactly two specified child digits, commuting with every lower restriction. No full TreeAction or Core map. |

@@ -1,0 +1,3 @@
+import IU4101TreeActionCompose
+#check IU4101TreeActionCompose.actual_compose
+#print axioms IU4101TreeActionCompose.actual_compose
