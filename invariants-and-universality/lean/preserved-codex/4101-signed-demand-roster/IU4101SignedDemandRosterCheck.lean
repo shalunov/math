@@ -1,0 +1,5 @@
+import IU4101SignedDemandRoster
+#check IU4101SignedDemandRoster.demand_row_members
+#print axioms IU4101SignedDemandRoster.demand_row_members
+#check IU4101SignedDemandRoster.demand_row_active
+#print axioms IU4101SignedDemandRoster.demand_row_active
