@@ -422,6 +422,8 @@ See [the strict replay instructions](marked/MarkedRosterLookup943-replay.md).
 
 | 8.6.3 | [IU863.printed_inverse_fibers_8_6_3](preserved-codex/863-whole/src/IU863InverseComplete.lean#L48) | Both inverse-fiber assertions for the original internal graph and Martin-to-fair law under AD in arbitrary membership models. [Verification](preserved-codex/863-whole/README.md). |
 
+| 4.10.3 | [IU4103.simultaneousAttainment](preserved-codex/4103-whole/src/IU4103SimultaneousAttainment.lean#L14) | One family realizes all least residual bounds at once under either printed alternative, on the original internal-AD tower. [Verification](preserved-codex/4103-whole/README.md). |
+
 ## Separately replayed source packages
 
 These are complete proof packages at the original printed scope. Their sources are preserved separately from the main replay script; follow each package's verification notes and pins.
