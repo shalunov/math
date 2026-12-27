@@ -1,0 +1,83 @@
+    Cardinal.IsInaccessible.{u} κ →
+      (∀ D ⊆ Ordinal.toZFSet.{u} (Cardinal.ord.{u} κ),
+          IU.CardinalFoundation.Relative.Good.{u} level D (Cardinal.ord.{u} κ)) →
+        A ⊆ Ordinal.toZFSet.{u} γ →
+          LT.lt.{u + 1} γ (Cardinal.ord.{u} κ) →
+            ∀ (D : ↥(level A (Cardinal.ord.{u} κ))) {z : ZFSet.{u}},
+              IU.CardinalFoundation.Relative.DefinableOver.{u} A (↑D) z →
+                Membership.mem.{u + 1, u + 1} (level A (Cardinal.ord.{u} κ)) z :=
+fun {level} {κ} {A} {γ} H hκ good hA hγ D {z} hz =>
+  let X := level A (Cardinal.ord.{u} κ);
+  let this := IU.CardinalFoundation.Relative.structureOn.{u} A X;
+  And.casesOn.{0} hz fun sub right =>
+    Exists.casesOn.{1} right fun n h =>
+      Exists.casesOn.{1} h fun φ h =>
+        Exists.casesOn.{u + 2} h fun p h =>
+          have tr := IU.CardinalFoundation.Relative.LevelObservation.transitive.{u} H A (Cardinal.ord.{u} κ);
+          let lift := fun x =>
+            Subtype.mk.{u + 2} (↑x)
+              (ZFSet.IsTransitive.mem_trans.{u} tr (Subtype.property.{u + 2} x) (Subtype.property.{u + 2} D));
+          let σ := Fin.cons.{1} 0 fun i => i.succ.succ;
+          let q := Fin.cons.{u + 2} D (Function.comp.{1, u + 2, u + 2} lift p);
+          let ψ := IU.CardinalFoundation.Relative.within σ 1 φ;
+          Exists.casesOn.{u + 2} (IU.CardinalFoundation.Relative.LevelObservation.separation.{u} H hκ good hA hγ D q ψ)
+            fun s hs =>
+            have test := fun x =>
+              Iff.trans
+                (IU.CardinalFoundation.Relative.realize_within.{u} A X tr D σ 1 (Fin.cons.{u + 2} (lift x) q)
+                  (Fin.cons.{u + 2} x p) rfl.{u + 2}
+                  (fun i =>
+                    Fin.cases.{0} (motive := fun a =>
+                      Eq.{1} i a → Eq.{u + 2} ↑(Fin.cons.{u + 2} (lift x) q (σ i)) ↑(Fin.cons.{u + 2} x p i))
+                      (fun h => Eq.ndrec.{0, 1} (Eq.refl.{u + 2} ↑(Fin.cons.{u + 2} (lift x) q (σ 0))) (Eq.symm.{1} h))
+                      (fun i_1 h =>
+                        Eq.ndrec.{0, 1} (Eq.refl.{u + 2} ↑(Fin.cons.{u + 2} (lift x) q (σ i_1.succ))) (Eq.symm.{1} h))
+                      i (Eq.refl.{1} i))
+                  φ default.{u + 2} default.{u + 2} fun i => Fin.elim0.{0} i)
+                (Iff.symm (h x));
+            have this :=
+              ZFSet.ext.{u} fun y =>
+                {
+                  mp := fun hy =>
+                    And.casesOn.{0}
+                      ((hs
+                            (Subtype.mk.{u + 2} y
+                              (ZFSet.IsTransitive.mem_trans.{u} tr hy (Subtype.property.{u + 2} s)))).mp
+                        hy)
+                      fun hd t =>
+                      (test
+                            (Subtype.mk.{u + 2}
+                              (↑(Subtype.mk.{u + 2} y
+                                  (ZFSet.IsTransitive.mem_trans.{u} tr hy (Subtype.property.{u + 2} s))))
+                              hd)).mp
+                        t,
+                  mpr := fun hy =>
+                    have hd := sub hy;
+                    (hs (lift (Subtype.mk.{u + 2} y hd))).mpr ⟨hd, (test (Subtype.mk.{u + 2} y hd)).mpr hy⟩ };
+            Eq.rec.{0, u + 2} (Subtype.property.{u + 2} s) this
+theorem IU.CardinalFoundation.Relative.LevelObservation.defMember_succ.{u} : ∀
+  {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {κ : Cardinal.{u}} {A : ZFSet.{u}} {γ : Ordinal.{u}}
+  (H : IU.CardinalFoundation.Relative.LevelObservation.{u} level),
+  Cardinal.IsInaccessible.{u} κ →
+    (∀ D ⊆ Ordinal.toZFSet.{u} (Cardinal.ord.{u} κ),
+        IU.CardinalFoundation.Relative.Good.{u} level D (Cardinal.ord.{u} κ)) →
+      A ⊆ Ordinal.toZFSet.{u} γ →
+        LT.lt.{u + 1} γ (Cardinal.ord.{u} κ) →
+          ∀ (y : ↥(level A (Cardinal.ord.{u} κ))) {α : Ordinal.{u}}
+            (hα : LT.lt.{u + 1} (HAdd.hAdd.{u + 1, u + 1, u + 1} α 1) (Cardinal.ord.{u} κ)),
+            FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} IU.CardinalFoundation.Relative.defMember.{u}
+                (Matrix.vecCons.{u + 1} y
+                  (Matrix.vecCons.{u + 1}
+                    (Subtype.mk.{u + 2} (level A α)
+                      (IU.CardinalFoundation.Relative.LevelObservation.monotone.{u} H A (LT.lt.le.{u + 1} hα)
+                        (IU.CardinalFoundation.Relative.LevelObservation.mem_succ.{u} H A α)))
+                    Matrix.vecEmpty.{u + 1})) ↔
+              Membership.mem.{u + 1, u + 1} (level A (HAdd.hAdd.{u + 1, u + 1, u + 1} α 1)) ↑y :=
+fun {level} {κ} {A} {γ} H hκ good hA hγ y {α} hα =>
+  Iff.trans
+    (IU.CardinalFoundation.Relative.LevelObservation.realize_defMember.{u} H hκ good hA hγ y
+      (Subtype.mk.{u + 2} (level A α)
+        (IU.CardinalFoundation.Relative.LevelObservation.monotone.{u} H A (LT.lt.le.{u + 1} hα)
+          (IU.CardinalFoundation.Relative.LevelObservation.mem_succ.{u} H A α))))
+    (Iff.symm (IU.CardinalFoundation.Relative.LevelObservation.succ.{u} H A α ↑y))
+exit 0

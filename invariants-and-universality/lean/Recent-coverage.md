@@ -623,6 +623,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.3 | [Native suprema and prefix program](preserved-codex/4103-native-suprema-prefix/README.md) | Actual supremum tables, optimal capped family and prefix program; known tower monotonicity proved, conditional on actual PrefixGeometry in this release. |
+| §13.B.3 | [Intrinsic relative definition](preserved-codex/13b3-intrinsic-relative-def/README.md) | Actual syntax, truth tables and successor Def on the same level, under the original bounded-predicate hypotheses. Not a global level graph or sharp. |
 | §4.10.2 | [Common-prefix comparison](preserved-codex/4102-common-prefix-comparison/README.md) | Actual pair numbering and per-family ChartTable/FullComparison on the original all-height carrier. Simultaneous remains conditional. |
 | §4.10.1 | [Bottom fusion](preserved-codex/4101-bottom-fusion/README.md), [certificate bank](preserved-codex/4101-bottom-certificates/README.md), [witnessed extension](preserved-codex/4101-witnessed-extension/README.md) | Actual internal graph with exact bottom records, a fixed countable certificate bank, and finite capture. No Borel or full range conclusion. |
 | §13.B.1 | [Finite tables and rank/Borel reading](preserved-codex/13b1-tables-rank-reader/src/IU13BTables.lean) | Local checked coding, agreement and nonreductions; actual ground tabular interpretation and full iteration remain. |
