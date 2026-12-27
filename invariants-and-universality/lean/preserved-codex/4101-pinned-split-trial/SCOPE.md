@@ -1,0 +1,1 @@
+Actual exact original Core stage chooses a nonempty signed physical window in the dense section fixing each whole old bottom real, preserving all original old matched sign tests and all finite original old path digits after the two-sided split. No arbitrary new slots or universal RangeInto claimed.

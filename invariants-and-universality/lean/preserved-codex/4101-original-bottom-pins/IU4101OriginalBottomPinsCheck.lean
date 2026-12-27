@@ -1,0 +1,5 @@
+import IU4101OriginalBottomPins
+#check IU4101OriginalBottomPins.finite_bottom_marks
+#print axioms IU4101OriginalBottomPins.finite_bottom_marks
+#check IU4101OriginalBottomPins.actual_bottom_pins
+#print axioms IU4101OriginalBottomPins.actual_bottom_pins

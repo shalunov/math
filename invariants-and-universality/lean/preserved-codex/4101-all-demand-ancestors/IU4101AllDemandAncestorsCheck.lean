@@ -1,0 +1,7 @@
+import IU4101AllDemandAncestors
+#check IU4101AllDemandAncestors.line_entry
+#print axioms IU4101AllDemandAncestors.line_entry
+#check IU4101AllDemandAncestors.descendants_trans
+#print axioms IU4101AllDemandAncestors.descendants_trans
+#check IU4101AllDemandAncestors.line_closed
+#print axioms IU4101AllDemandAncestors.line_closed
