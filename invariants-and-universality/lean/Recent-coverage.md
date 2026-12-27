@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Actual real chart and same-condition graph reader](preserved-codex/11122-real-graph-reader/README.md) | Same p, generic and internal signed real chart with literal per-old readback; not full external preservation or whole. |
 | §4.10.1 | [Actual finite rank-two record restriction](preserved-codex/4101-third-restriction/README.md) | Finite restriction preserving actual keys; no third range. |
 | §4.10.1 | [Actual rank-two record separation by one finite lower word](preserved-codex/4101-third-record-visibility/README.md) | Actual bounded visibility; no mixed placement or range theorem. |
 | §8.9.1 | [Actual timed AD, fair Borel probability and ordered obstruction](preserved-codex/891-timed-obstruction/README.md) | Genuine probability and scoped obstruction; does not eliminate RandomInCategory or prove the whole statement. |

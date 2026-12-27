@@ -1,0 +1,136 @@
+      have code := (IU11121.Extension.extension P gen).app F' w;
+      have rows := (IU11121.Extension.extension P gen).app M' w;
+      w = IU11121.Extension.check P gen (V.app O i) ∧
+        (IU11121.Extension.extension P gen).mem w Y' ∧
+          code = IU11121.Extension.check P gen (V.app C i) ∧
+            rows = IU11121.Extension.check P gen (V.app N i) ∧
+              ∃ l r s d U Z₀,
+                V.app W i = V.ordered (V.app C i) (V.ordered l r) ∧
+                  IU11122.Serialized V k J L s d U Z₀ l r (V.app C i) ∧
+                    IU11122.RowsAt (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen k) S'
+                        (IU11121.Extension.check P gen z) (IU11121.Extension.check P gen l) rows ∧
+                      (∃ D,
+                          IU11122.SymbolBits (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen k)
+                              (IU11121.Extension.check P gen z) (IU11121.Extension.check P gen J) rows bits D ∧
+                            IU11122.BitStream (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen k)
+                              (IU11121.Extension.check P gen J) (IU11121.Extension.check P gen l) bits D) ∧
+                        ∀ (D : (IU11121.Extension.extension P gen).obj),
+                          IU11122.SymbolBits (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen k)
+                              (IU11121.Extension.check P gen z) (IU11121.Extension.check P gen J) rows bits D →
+                            (IU11121.Extension.extension P gen).mem ((IU11121.Extension.extension P gen).ordered code D)
+                                Y ∧
+                              (IU11121.Extension.extension P gen).app reader
+                                  ((IU11121.Extension.extension P gen).ordered code D) =
+                                (IU11121.Extension.extension P gen).app (gen.name τ) (IU11121.Extension.check P gen i)
+@IU11122.consume_real_code : ∀ {V : IU16410.ZFCModel}
+  {j k x b d p q z μ A B C E F K M L Q T X Z H S W J R₀ τ α β π ρ N O Λ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G)
+  {S' α' β' E' H' Y' F' M' Y reader bits : (IU11121.Extension.extension P gen).obj},
+  IU11122.GroundCodes fair P p X τ Q q F M T J A L W B C π R₀ →
+    IU11122.SymbolChart V k S z X J W C π K Λ ρ N O Z d α β E H →
+      (∀ (x_1 : (IU11121.Extension.extension P gen).obj),
+          (IU11121.Extension.extension P gen).mem x_1 S' ↔ IU11122.SignedCut (IU11121.Extension.extension P gen) x_1) →
+        IU11122.RealChart (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen d) S' α' β' E' H' →
+          IU11122.PairReader (IU11121.Extension.extension P gen) S' (IU11121.Extension.check P gen π)
+              (IU11121.Extension.check P gen ρ) Y' F' M' →
+            IU11122.JointReadout fair P gen p X τ F M T J L W C Y reader bits →
+              IU11122.RealReadout fair P gen X z J L W C N O Z τ S' H' Y' F' M' Y reader bits
+def IU11122.SignedAbove : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V x t => IU11122.SignedQ V t ∧ ∃ u, IU11122.SignedQ V u ∧ ¬V.mem u x ∧ IU11122.SignedLT V u t
+def IU11122.SignedAdherent : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V U E x =>
+  ∀ (s : V.obj),
+    V.mem s x →
+      (∃ b, V.mem b U ∧ V.mem s (V.app E b)) ∧
+        ∀ (t : V.obj),
+          IU11122.SignedAbove V x t → ∃ b, V.mem b U ∧ V.mem s (V.app E b) ∧ IU11122.SignedAbove V (V.app E b) t
+@IU11122.signed_range_closed : ∀ {V : IU16410.ZFCModel} {x d E U S : V.obj},
+  IU11122.SignedChart V d S E →
+    IU11122.PrefixClosed V U → V.mem x S → (IU11122.SignedAdherent V U E x ↔ ∃ b, V.mem b U ∧ V.app E b = x)
+def IU11122.RealCoordinates : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S β H Y F M =>
+  (∀ (n a : V.obj),
+      V.mem n V.omega →
+        V.mem a V.omega →
+          ∃ D,
+            V.mem D β ∧
+              ∀ (x : V.obj), V.mem x S → V.mem (V.app H x) Y → (V.mem x D ↔ V.atPair (V.app F (V.app H x)) n a)) ∧
+    ∀ (n q : V.obj),
+      V.mem n V.omega →
+        IU11122.SignedQ V q →
+          ∃ D,
+            V.mem D β ∧
+              ∀ (x : V.obj), V.mem x S → V.mem (V.app H x) Y → (V.mem x D ↔ V.mem q (V.app (V.app M (V.app H x)) n))
+@IU11122.real_coordinates : ∀ {V : IU16410.ZFCModel} {d B E F M Q Y H S J α β π ρ : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealChart V d S α β E H → IU11122.PairReader V S π ρ Y F M → IU11122.RealCoordinates V S β H Y F M
+def IU11122.CodeFor : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V E H Y F M e l x =>
+  (∃ a, V.mem a (V.power V.omega) ∧ V.app E a = x) ∧
+    V.mem (V.app H x) Y ∧ V.app F (V.app H x) = e ∧ V.app M (V.app H x) = l
+@IU11122.one_real_per_pair : ∀ {V : IU16410.ZFCModel} {d e l B E F M Q Y H S J α β π ρ : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+      IU11122.RealChart V d S α β E H →
+        IU11122.PairReader V S π ρ Y F M →
+          V.Map e V.omega V.omega → V.Map l V.omega S → ∃! x, IU11122.CodeFor V E H Y F M e l x
+structure IU11122.RealDecoder (V : IU16410.ZFCModel) (S π ρ d α β E H Y F M : V.obj) : Prop
+number of parameters: 12
+fields:
+  IU11122.RealDecoder.chart : IU11122.RealChart V d S α β E H
+  IU11122.RealDecoder.pairs : IU11122.PairReader V S π ρ Y F M
+  IU11122.RealDecoder.closed : ∀ (x : V.obj),
+      V.mem x S → (IU11122.SignedAdherent V (V.power V.omega) E x ↔ ∃ a, V.mem a (V.power V.omega) ∧ V.app E a = x)
+  IU11122.RealDecoder.coordinates : IU11122.RealCoordinates V S β H Y F M
+  IU11122.RealDecoder.unique : ∀ (e l : V.obj),
+      V.Map e V.omega V.omega → V.Map l V.omega S → ∃! x, IU11122.CodeFor V E H Y F M e l x
+constructor:
+  IU11122.RealDecoder.mk {V : IU16410.ZFCModel} {S π ρ d α β E H Y F M : V.obj}
+    (chart : IU11122.RealChart V d S α β E H) (pairs : IU11122.PairReader V S π ρ Y F M)
+    (closed :
+      ∀ (x : V.obj),
+        V.mem x S → (IU11122.SignedAdherent V (V.power V.omega) E x ↔ ∃ a, V.mem a (V.power V.omega) ∧ V.app E a = x))
+    (coordinates : IU11122.RealCoordinates V S β H Y F M)
+    (unique : ∀ (e l : V.obj), V.Map e V.omega V.omega → V.Map l V.omega S → ∃! x, IU11122.CodeFor V E H Y F M e l x) :
+    IU11122.RealDecoder V S π ρ d α β E H Y F M
+@IU11122.real_decoder : ∀ {V : IU16410.ZFCModel} {d B E Q H S J α β π ρ : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+      IU11122.RealChart V d S α β E H → ∃ Y F M, IU11122.RealDecoder V S π ρ d α β E H Y F M
+@IU11122.read_same_chart : ∀ {V : IU16410.ZFCModel}
+  {j k x b d p q z μ A B C E F K M L Q T X Z H S W J R₀ τ α β π ρ N O Λ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G)
+  {Y' b' S' c' reader bits : (IU11121.Extension.extension P gen).obj},
+  IU11122.GroundCodes fair P p X τ Q q F M T J A L W B C π R₀ →
+    IU11122.SymbolChart V k S z X J W C π K Λ ρ N O Z d α β E H →
+      p ∈ G →
+        IU11122.NamedBits fair P gen bits →
+          IU11122.JointReader (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen J)
+              (IU11121.Extension.check P gen L) Y' b' S' c' reader →
+            IU11122.JointReadout fair P gen p X τ F M T J L W C Y' reader bits ∧
+              ∃ α' β' E' H' U' F' M',
+                IU11122.RealDecoder (IU11121.Extension.extension P gen) S' (IU11121.Extension.check P gen π)
+                    (IU11121.Extension.check P gen ρ) (IU11121.Extension.check P gen d) α' β' E' H' U' F' M' ∧
+                  IU11122.RealReadout fair P gen X z J L W C N O Z τ S' H' U' F' M' Y' reader bits
+@IU11122.real_graph_reader : ∀ {V : IU16410.ZFCModel} {j k x b p z μ X S τ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ)
+  (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)),
+  IU11121.Positive V.toSets b μ p →
+    IU11122.GraphBelow P p X τ →
+      (∀ (t : V.obj), V.mem t S ↔ IU11122.SignedCut V t) →
+        V.Map z k S →
+          V.InjOn z k →
+            ∃ Q q F M T J A L W B C π R₀ K Λ ρ N O Z d α β E H Y D U,
+              IU11122.GroundCodes fair P p X τ Q q F M T J A L W B C π R₀ ∧
+                IU11122.SymbolChart V k S z X J W C π K Λ ρ N O Z d α β E H ∧
+                  IU11122.RealDecoder V S π ρ d α β E H Y D U ∧
+                    V.Map Z X S ∧
+                      (∀ (i : V.obj), V.mem i X → IU11122.CodeFor V E H Y D U (V.app C i) (V.app N i) (V.app Z i)) ∧
+                        ∀ {G : Set V.obj} (g : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+                          p ∈ G →
+                            let V' := IU11121.Extension.extension P g;
+                            have chk := IU11121.Extension.check P g;
+                            IU11122.Lexicon V' (chk J) (chk A) (chk L) ∧ ∃ Y' b' S' c', ⋯
+exit 0
