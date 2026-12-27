@@ -1,0 +1,6 @@
+# Corollary 8.6.3: inverse fibers
+
+[Printed corollary and proof](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L886-L904).
+[Checked endpoint](src/IU863InverseComplete.lean#L48): `IU863.printed_inverse_fibers_8_6_3` proves both printed assertions for every `IU823FO.Model`. Its original internal `AD`, degree-invariant graph and Martin-to-fair pushforward assumptions are inside `IU863.Printed`; it imposes no Borel or standardness restriction. The first assertion retains the published inverse-witness proof. The new internally checked bound at (32, 6) supplies nonexistence of a nonempty finite selection for every fixed parameter in the second.
+
+24 new Lean modules passed original strict trust-zero compilation and separate named kernel checks. All 299 named audits were standard-only (295) or axiom-free (4). The original checks, source and object hash bindings, and 107 immutable public imports are retained. [Source delivery](SOURCE-DELIVERY.tsv) points to the exact published provider bodies and [archive delivery](ARCHIVE-DELIVERY.tsv) binds every original member, recording the input-log path-prefix edits and line-preserving audit-log split. [Original proof guide](ORIGINAL-README.md).
