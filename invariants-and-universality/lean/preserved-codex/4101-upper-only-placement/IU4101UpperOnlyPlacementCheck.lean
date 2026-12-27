@@ -1,0 +1,9 @@
+import IU4101UpperOnlyPlacement
+#check IU4101UpperOnlyPlacement.edge_row_code
+#print axioms IU4101UpperOnlyPlacement.edge_row_code
+#check IU4101UpperOnlyPlacement.upper_requests_read
+#print axioms IU4101UpperOnlyPlacement.upper_requests_read
+#check IU4101UpperOnlyPlacement.fixed_upper_only
+#print axioms IU4101UpperOnlyPlacement.fixed_upper_only
+#check IU4101UpperOnlyPlacement.actual_upper_only
+#print axioms IU4101UpperOnlyPlacement.actual_upper_only

@@ -626,6 +626,8 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §16.4.10 | [Actual ambient lift of one positive selected pivot](preserved-codex/16410-doucha-ambient-positive-pivot/README.md) | Actual ambient right-word lift preserves unselected data, boundary cuts and both global products, and transports the selected positive budget. No combined budget or whole. |
+| §4.10.1 | [Actual upper-only endpoint placement receiver](preserved-codex/4101-upper-only-placement/README.md) | Actual endpoint upper-only realization with a word containing the complete tests, using one fresh scalar. No endpoint physical map. |
 | §11.12.2 | [Actual ground-symbol thinning from supplied agreement](preserved-codex/11122-ground-symbol-thinning/README.md) | Same-model agreement and universal nullity yield a common null patch, internally countable C and retained no-null-hull. No agreement construction, forcing or whole. |
 | §4.10.1 | [Actual terminal successor placement](preserved-codex/4101-terminal-successor/README.md) | The exact genuine final-rank successor realizes the complete separated finite lower family, without requiring any upper rank, plane or word. It does not establish full class-block placement or a Core range. |
 | §4.10.1 | [Actual dense Core path-preserving refinement](preserved-codex/4101-path-guard-core/README.md) | The genuine nonempty original signed cylinder refining a finite roster of rank-labelled fixed paths meets the next actual Core test and forces all requested path digits on the same carrier. Construction of a data-preserving match into the refinement is not claimed. |

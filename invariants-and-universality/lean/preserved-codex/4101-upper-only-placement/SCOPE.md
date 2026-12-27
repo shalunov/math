@@ -1,0 +1,1 @@
+§4.10.1 scoped exact original upper-only scalar selection at a bottom or limit endpoint with internally finite original upper semantic neighbors. Mixed lookup receives only verified true upper rows with complete physical test word, no lower neighbor or absent plane. Endpoint physical payload/branch realization is separate.

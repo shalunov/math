@@ -1,0 +1,16 @@
+import DouchaAmbientPositivePivot16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.model_cursor_patch
+#print axioms IU16410.DouchaMixed.residue_successor_clean
+#print axioms IU16410.DouchaMixed.model_prefix_correction
+#print axioms IU16410.DouchaMixed.actual_ambient_selected_pivot
+#print axioms IU16410.DouchaMixed.AmbientSelectedPivot.chosenRank
+#print axioms IU16410.DouchaMixed.AmbientSelectedPivot.unchosen
+#print axioms IU16410.DouchaMixed.AmbientSelectedPivot.outside
+#print axioms IU16410.DouchaMixed.AmbientSelectedPivot.endRead
+#print axioms IU16410.DouchaMixed.AmbientSelectedCharges.selected
+#print axioms IU16410.DouchaMixed.AmbientSelectedCharges.selectRank
+#print axioms IU16410.DouchaMixed.AmbientSelectedCharges.untouched
+#print axioms IU16410.DouchaMixed.ambient_positive_selected_symmetrization
