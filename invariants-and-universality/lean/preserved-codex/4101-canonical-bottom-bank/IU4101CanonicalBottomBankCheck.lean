@@ -1,0 +1,7 @@
+import IU4101CanonicalBottomBank
+#check IU4101CanonicalBottomBank.exact_values
+#print axioms IU4101CanonicalBottomBank.exact_values
+#check IU4101CanonicalBottomBank.bottom_view_exact
+#print axioms IU4101CanonicalBottomBank.bottom_view_exact
+#check IU4101CanonicalBottomBank.actual_zero_bank
+#print axioms IU4101CanonicalBottomBank.actual_zero_bank

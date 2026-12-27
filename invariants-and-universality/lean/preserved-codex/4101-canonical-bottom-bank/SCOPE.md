@@ -1,0 +1,1 @@
+Actual fixed one-to-one original zero occurrence range with all reserved empty records, same-index lower label/word roster and actual raw zero row; distinct from data-adapted already checked bottom fusion.

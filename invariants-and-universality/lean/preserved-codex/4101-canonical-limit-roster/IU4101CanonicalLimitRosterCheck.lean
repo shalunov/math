@@ -1,0 +1,7 @@
+import IU4101CanonicalLimitRoster
+#check IU4101CanonicalLimitRoster.physical_branch_recovers_scalar
+#print axioms IU4101CanonicalLimitRoster.physical_branch_recovers_scalar
+#check IU4101CanonicalLimitRoster.first_indices_unbounded
+#print axioms IU4101CanonicalLimitRoster.first_indices_unbounded
+#check IU4101CanonicalLimitRoster.limit_roster_actual
+#print axioms IU4101CanonicalLimitRoster.limit_roster_actual

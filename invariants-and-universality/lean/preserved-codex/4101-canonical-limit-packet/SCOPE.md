@@ -1,0 +1,1 @@
+Original physical canonical branch with any genuine finite prefix and free alphabet word; model-natural child records are completely re-read on original allocated ladder. No assumed old agreement, no canonical enumerated full limit bank or whole RangeInto yet.

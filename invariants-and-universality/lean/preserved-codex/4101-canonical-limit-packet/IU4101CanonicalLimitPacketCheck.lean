@@ -1,0 +1,7 @@
+import IU4101CanonicalLimitPacket
+#check IU4101CanonicalLimitPacket.pad_spec
+#print axioms IU4101CanonicalLimitPacket.pad_spec
+#check IU4101CanonicalLimitPacket.branch_code
+#print axioms IU4101CanonicalLimitPacket.branch_code
+#check IU4101CanonicalLimitPacket.actual_canonical_branch
+#print axioms IU4101CanonicalLimitPacket.actual_canonical_branch

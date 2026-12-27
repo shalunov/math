@@ -1,0 +1,1 @@
+Actual full same-model successor packet family, address ranks via original physical W inverse and internally finite ancestor fold, free ranks straightforward first-occurrence slots. Exact original parent label/word at intermediate ranks. Canonical limit families and final arbitrary-Core forcing still separate.

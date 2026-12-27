@@ -1,0 +1,7 @@
+import IU4101PhysicalPacketRoster
+#check IU4101PhysicalPacketRoster.along_exact
+#print axioms IU4101PhysicalPacketRoster.along_exact
+#check IU4101PhysicalPacketRoster.all_packet_addressed
+#print axioms IU4101PhysicalPacketRoster.all_packet_addressed
+#check IU4101PhysicalPacketRoster.packet_roster_actual
+#print axioms IU4101PhysicalPacketRoster.packet_roster_actual

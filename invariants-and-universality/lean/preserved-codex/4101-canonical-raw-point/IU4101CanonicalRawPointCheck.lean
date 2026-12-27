@@ -1,0 +1,7 @@
+import IU4101CanonicalRawPoint
+#check IU4101CanonicalRawPoint.actual_endpoints
+#print axioms IU4101CanonicalRawPoint.actual_endpoints
+#check IU4101CanonicalRawPoint.output_in_model
+#print axioms IU4101CanonicalRawPoint.output_in_model
+#check IU4101CanonicalRawPoint.actual_canonical_point
+#print axioms IU4101CanonicalRawPoint.actual_canonical_point

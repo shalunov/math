@@ -1,0 +1,9 @@
+import IU4101MovedCoordinate
+#check IU4101MovedCoordinate.moved_entry_actual
+#print axioms IU4101MovedCoordinate.moved_entry_actual
+#check IU4101MovedCoordinate.bottom_test_iff
+#print axioms IU4101MovedCoordinate.bottom_test_iff
+#check IU4101MovedCoordinate.successor_test_iff
+#print axioms IU4101MovedCoordinate.successor_test_iff
+#check IU4101MovedCoordinate.limit_test_iff
+#print axioms IU4101MovedCoordinate.limit_test_iff

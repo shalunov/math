@@ -1,0 +1,1 @@
+Genuine nominal raw carrier membership from actual supplied typed endpoint arrays and rendered packet/label/word families; all intermediate ranks and literal lookup bit readbacks. Still requires global canonical roster producers and arbitrary-Core finite forcing; no whole criterion.

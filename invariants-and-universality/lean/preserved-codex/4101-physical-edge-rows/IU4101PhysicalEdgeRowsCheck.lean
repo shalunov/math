@@ -1,0 +1,7 @@
+import IU4101PhysicalEdgeRows
+#check IU4101PhysicalEdgeRows.successor_row_exact
+#print axioms IU4101PhysicalEdgeRows.successor_row_exact
+#check IU4101PhysicalEdgeRows.before_rank_actual
+#print axioms IU4101PhysicalEdgeRows.before_rank_actual
+#check IU4101PhysicalEdgeRows.actual_generated_raw
+#print axioms IU4101PhysicalEdgeRows.actual_generated_raw

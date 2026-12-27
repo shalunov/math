@@ -1,0 +1,14 @@
+import DouchaNextNodeReceiver16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.pivot_core_of_slim_step
+#print axioms IU16410.DouchaMixed.narrow_selected_scan_arm
+#print axioms IU16410.DouchaMixed.narrow_signed_node_scans
+#print axioms IU16410.DouchaMixed.selected_rows_original_arm
+#print axioms IU16410.DouchaMixed.NarrowPivotContinuation.unaffected
+#print axioms IU16410.DouchaMixed.NarrowPivotContinuation.futureSimple
+#print axioms IU16410.DouchaMixed.narrow_selected_splice_advance
+#print axioms IU16410.DouchaMixed.narrow_next_node_symmetrization
+#print axioms IU16410.DouchaMixed.pivot_core_from_checked_splice
+#print axioms IU16410.DouchaMixed.narrow_symmetrization_after_previous

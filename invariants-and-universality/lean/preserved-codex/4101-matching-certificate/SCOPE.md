@@ -1,0 +1,1 @@
+Actual original raw finite signed-row forcing for every completing physical TreeAction; indexed slots, literal edge, payload and path digit evidence; upstream realization of rows in arbitrary Core remains separate.

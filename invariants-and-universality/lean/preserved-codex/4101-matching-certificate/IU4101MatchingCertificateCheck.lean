@@ -1,0 +1,7 @@
+import IU4101MatchingCertificate
+#check IU4101MatchingCertificate.CoordinateProof.sound
+#print axioms IU4101MatchingCertificate.CoordinateProof.sound
+#check IU4101MatchingCertificate.signed_proof_sound
+#print axioms IU4101MatchingCertificate.signed_proof_sound
+#check IU4101MatchingCertificate.signed_proof_is_core_certificate
+#print axioms IU4101MatchingCertificate.signed_proof_is_core_certificate
