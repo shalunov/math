@@ -1,0 +1,11 @@
+import IU4101LimitBranchInjective
+#check IU4101LimitBranchInjective.message_length_eq
+#print axioms IU4101LimitBranchInjective.message_length_eq
+#check IU4101LimitBranchInjective.message_position
+#print axioms IU4101LimitBranchInjective.message_position
+#check IU4101LimitBranchInjective.at_main_word_equal
+#print axioms IU4101LimitBranchInjective.at_main_word_equal
+#check IU4101LimitBranchInjective.stage_digit_readback
+#print axioms IU4101LimitBranchInjective.stage_digit_readback
+#check IU4101LimitBranchInjective.full_logical_limit_recovery
+#print axioms IU4101LimitBranchInjective.full_logical_limit_recovery

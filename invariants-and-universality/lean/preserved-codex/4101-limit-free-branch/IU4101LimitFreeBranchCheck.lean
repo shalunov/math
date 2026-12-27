@@ -1,0 +1,13 @@
+import IU4101LimitFreeBranch
+#check IU4101LimitFreeBranch.tags_read
+#print axioms IU4101LimitFreeBranch.tags_read
+#check IU4101LimitFreeBranch.begin_not_continue
+#print axioms IU4101LimitFreeBranch.begin_not_continue
+#check IU4101LimitFreeBranch.fresh_record_valid
+#print axioms IU4101LimitFreeBranch.fresh_record_valid
+#check IU4101LimitFreeBranch.extend_line_spec
+#print axioms IU4101LimitFreeBranch.extend_line_spec
+#check IU4101LimitFreeBranch.actual_free_logical_line
+#print axioms IU4101LimitFreeBranch.actual_free_logical_line
+#check IU4101LimitFreeBranch.recover_last_start
+#print axioms IU4101LimitFreeBranch.recover_last_start

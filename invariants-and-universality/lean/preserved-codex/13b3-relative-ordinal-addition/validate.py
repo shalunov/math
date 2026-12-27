@@ -1,0 +1,48 @@
+from preflight import Path, pins, rows, read, digest, sha, blob, req, csv, re, mods
+n='IUActualRelativeOrdinalAddition'
+src='src/'+n+'.lean'
+obj='out/'+n+'.olean'
+b=read(src)
+assert len(b)==19008 and b.endswith(b'\n') and b'\r' not in b
+assert blob(b)=='10bc1246e9a8442ab2b6b3175fb143a99169f56d'
+assert sha(b)=='d32d1c35eae1a1d878ee28b05d184334ce67bf8654bf6454bbb7c28206619b71'
+req(obj,'cb8e5b8ff3a5cf00626c04f11bb6e7cbdda4f66954cc24e62eabf3a831f239ad')
+assert re.findall(r'^import ([\w.]+)',b.decode(),re.M)==[mods[-1]]
+assert not re.search(r'\b(?:sorry|admit|axiom|unsafe|set_option|opaque|implemented_by)\b',re.sub(r'/-.*?-/','',b.decode(),flags=re.S))
+pre,s,k,a=[read('evidence/'+l+'.log').decode() for l in ['preflight','strict','kernel','audit']]
+for log in (pre,s,k,a):
+ assert log.endswith('exit 0\n') and not re.search(r'^exit (?!0\b)|warning:|error:|sorryAx',log,re.M)
+ assert log.count('\nexit 0\n')==len(re.findall(r'^\$ ',log,re.M))
+for log in (s,k,a):
+ assert all(v in log for v in [digest(src),digest(obj),rows[-1]['sha256'],rows[-1]['object_sha256'],digest('preflight.py'),digest('evidence/preflight.log')])
+ assert all(v in log for p,v in pins.items() if p.startswith('../orders/'))
+assert blob(b) in s and str(Path(rows[-1]['object']).resolve())+'\n' in s
+assert 'Lean (version 4.35.0' in pre and 'mathlib4-56a005855ea17e0b0958f73ec801ae140b0a1679' in pre
+assert 'leanc -c out/'+n+'.c -o out/'+n+'.o' in s
+for ext in ('c','o','olean','ilean'):assert digest('out/'+n+'.'+ext) in s
+for log in (s,a):
+ assert 'lean -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -DwarningAsError=true' in log
+assert re.findall(r'^replaying (.*)$',k,re.M)==[n] and 'leanchecker --verbose '+n in k
+assert digest('evidence/strict.log') in k and digest('evidence/kernel.log') in a and digest('evidence/audit.lean') in a
+ax=re.findall(r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",a,re.M)
+wanted=re.findall(r'^#print axioms (.+)$',read('evidence/audit.lean').decode(),re.M)
+assert len(ax)==len(set(wanted))==37==len(re.findall(r'^(?:theorem|def) ',b.decode(),re.M))
+assert [name for name,_ in ax]==wanted
+assert len(re.findall(r'^#print IU\.',read('evidence/audit.lean').decode(),re.M))==9
+all_ax=set()
+for name,items in ax:
+ all_ax.update(j.strip() for j in re.sub(r'\.\{[^}]*\}','',items).split(',') if j.strip())
+assert all_ax=={'propext','Classical.choice','Quot.sound'}
+Path('evidence/axioms.tsv').write_text(''.join(name+'\t'+' '.join(items.split())+'\n' for name,items in ax))
+rows.append(dict(zip(rows[0].keys(),[n,len(b),sha(b),blob(b),digest(obj),src,obj,'new-local',mods[-1]])))
+with open('evidence/ordered.tsv','w') as f:
+ w=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter='\t',lineterminator='\n')
+ w.writeheader()
+ w.writerows(rows)
+print('Source',n,len(b),len(b.splitlines()),sha(b),blob(b))
+print('Only direct project import',mods[-1])
+print('Object',digest(obj))
+print('All 14 modules authenticated. Strict 0 native 0 named replay 0 audit 0')
+print(len(ax),'names. Expanded 9. Combined axioms',sorted(all_ax))
+for p in ['preflight.log','strict.log','kernel.log','audit.lean','audit.log','axioms.tsv','ordered.tsv']:print(p,digest('evidence/'+p))
+

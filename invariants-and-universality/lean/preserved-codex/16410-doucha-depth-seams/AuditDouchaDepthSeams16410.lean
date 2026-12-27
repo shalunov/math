@@ -1,0 +1,11 @@
+import DouchaDepthSeams16410
+
+open IU16410.DouchaMixed
+#check left_transfer_tree_node
+#print axioms left_transfer_tree_node
+#check ancestor_at_depth
+#print axioms ancestor_at_depth
+#check deeper_node_misses_both_seams
+#print axioms deeper_node_misses_both_seams
+#check deep_values_survive_transfer
+#print axioms deep_values_survive_transfer

@@ -625,6 +625,11 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Actual internally countable roster of all point atoms](preserved-codex/11122-countable-point-atoms/README.md) | Same-model roster and all-tier union with exact membership and internal countability; no atomless remainder or whole. |
+| §13.B.3 | [Actual ordinal addition in the original relative carrier](preserved-codex/13b3-relative-ordinal-addition/README.md) | Actual internal history and unique ordinal sum on the same W.X, no multiplication, track or whole. |
+| §16.4.10 | [Actual left-seam transfer and deeper-node preservation](preserved-codex/16410-doucha-depth-seams/README.md) | Actual left seam at the final boundary and exact deeper-node invariance for both seams. |
+| §4.10.1 | [Actual logical limit-record line with a reserved finite prefix](preserved-codex/4101-limit-free-branch/README.md) | Actual logical limit messages along a free internal record line, preserving the reserved prefix. |
+| §4.10.1 | [Actual full recovery of a logical limit record line](preserved-codex/4101-limit-branch-injective/README.md) | Exact whole logical limit word and old-prefix recovery from the true line. |
 | §10.7.7 | [Actual two-page piece incidence and intersections](preserved-codex/1077-caprace-two-page-piece-intersection/README.md) | Exact original signed pieces, vertex coordinates and piece intersections; no concatenation, root weld, planarity or whole. |
 | §4.10.1 | [Actual complete local limit alphabet](preserved-codex/4101-limit-alphabet/README.md) | Actual local limit alphabet and one injective original ω-stream graph. |
 | §4.10.1 | [Actual finite prefix messages at reached limit rungs](preserved-codex/4101-limit-messages/README.md) | True finite original rung messages with canonical lifts and persistent exact readback. |

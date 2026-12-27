@@ -1,0 +1,1 @@
+§4.10.1 scope: literal whole-allowed limit word, main start numeric label, last-start depth, and every prior record recovered from equality of same original actual internally formed logical paths, using all genuine rung coordinates and preservation/reflection of true canonical lifts. No physical reindexing into Core and no whole claim.

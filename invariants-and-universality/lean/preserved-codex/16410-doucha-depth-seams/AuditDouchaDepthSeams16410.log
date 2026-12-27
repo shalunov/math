@@ -1,0 +1,51 @@
+lean -t0 -DautoImplicit=false -DwarningAsError=true AuditDouchaDepthSeams16410.lean
+IU16410.DouchaMixed.left_transfer_tree_node {M : IU16410.ZFCModel} (G : IU16410.GroupCode M)
+  {L R U : IU16410.GroupCode M}
+  {Q f g k d h Cross n l r p q costs sums top rn rd N space parent depth paths lo hi val node : M.obj}
+  (tree : InternalEvalTreeCode M U G.carrier n q N space parent depth paths lo hi val) (tn : M.mem node N)
+  (nonroot : node ≠ M.empty) (notZero : M.app lo node ≠ M.empty) (baseEmb : IU16410.Embedding G U k)
+  (baseLit : ∀ (x : M.obj), M.mem x G.carrier → M.app k x = x) (baseL : M.sub G.carrier L.carrier)
+  (baseR : M.sub G.carrier R.carrier) (lEmb : IU16410.Embedding L U f)
+  (lLit : ∀ (x : M.obj), M.mem x L.carrier → M.app f x = x) (rEmb : IU16410.Embedding R U g)
+  (rLit : ∀ (x : M.obj), M.mem x R.carrier → M.app g x = x) (lMetric : IU16410.DouchaRoster.MetricCuts L d)
+  (rMetric : IU16410.DouchaRoster.MetricCuts R h) (hn : M.mem n M.omega) (WL : M.Map l n U.carrier)
+  (WR : M.Map r n U.carrier) (P : IU16410.SINMetric.WordScan U l n p) (S : IU16410.SINMetric.WordScan U r n q)
+  (E : M.Map costs n Q) (rows : AllRows M M.omega M.empty L.carrier R.carrier f g d h Cross n l r costs)
+  (same :
+    ∀ (t : M.obj),
+      M.app lo node = M.succ t ∨ t = M.app lo node →
+        SameFactorCut M L d (M.app l t) (M.app r t) (M.app costs t) ∨
+          SameFactorCut M R h (M.app l t) (M.app r t) (M.app costs t))
+  (tape : TapeCode M M.omega M.empty M.one Q n top costs sums)
+  (bound : IU16410.DouchaRoster.IsRadius M M.omega M.empty rn rd)
+  (last : Terminal M M.omega M.empty M.one n sums rn rd) :
+  ∃ i l' r' p' q' new,
+    M.app lo node = M.succ i ∧
+      RightWordPatch M U n i (G.inverse (M.app val node)) l p l' p' ∧
+        RightWordPatch M U n i (G.inverse (M.app val node)) r q r' q' ∧
+          AllRows M M.omega M.empty L.carrier R.carrier f g d h Cross n l' r' costs ∧
+            InternalEvalTreeCode M U G.carrier n q' N space parent depth paths lo hi new ∧
+              NodeValueReadback M G N lo hi val (M.succ i) (G.inverse (M.app val node)) new ∧
+                M.app new node = G.id ∧
+                  PairedBudget M M.omega M.empty M.one Q U.carrier U.mul U.id L.carrier R.carrier f g d h Cross
+                    (M.app p n) (M.app q n) rn rd
+'IU16410.DouchaMixed.left_transfer_tree_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16410.DouchaMixed.ancestor_at_depth {M : IU16410.ZFCModel} {N space parent depth paths t k : M.obj}
+  (T : InternalParentCode M N space parent depth paths) (tn : M.mem t N) (klt : M.mem k (M.app depth t)) :
+  ∃ u, M.mem u N ∧ ProperAncestor M depth paths t u ∧ M.app depth u = k
+'IU16410.DouchaMixed.ancestor_at_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16410.DouchaMixed.deeper_node_misses_both_seams {M : IU16410.ZFCModel} {U : IU16410.GroupCode M}
+  {B n scan N space parent depth paths lo hi val s t : M.obj} (hn : M.mem n M.omega)
+  (T : InternalEvalTreeCode M U B n scan N space parent depth paths lo hi val)
+  (G : TreeIntervalGeometry M N depth paths lo hi) (sn : M.mem s N) (nonroot : s ≠ M.empty) (tn : M.mem t N)
+  (strict : M.mem (M.app depth s) (M.app depth t)) :
+  (M.app lo t ≠ M.app lo s ∧ M.app hi t ≠ M.app lo s) ∧ M.app lo t ≠ M.app hi s ∧ M.app hi t ≠ M.app hi s
+'IU16410.DouchaMixed.deeper_node_misses_both_seams' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU16410.DouchaMixed.deep_values_survive_transfer {M : IU16410.ZFCModel} {U F : IU16410.GroupCode M}
+  {n scan N space parent depth paths lo hi val s t cut a new : M.obj} (hn : M.mem n M.omega)
+  (T : InternalEvalTreeCode M U F.carrier n scan N space parent depth paths lo hi val)
+  (G : TreeIntervalGeometry M N depth paths lo hi) (sn : M.mem s N) (nonroot : s ≠ M.empty) (tn : M.mem t N)
+  (strict : M.mem (M.app depth s) (M.app depth t)) (side : cut = M.app lo s ∨ cut = M.app hi s)
+  (read : NodeValueReadback M F N lo hi val cut a new) : M.app new t = M.app val t
+'IU16410.DouchaMixed.deep_values_survive_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

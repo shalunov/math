@@ -1,0 +1,1 @@
+§4.10.1 scope: true internal logical branch under any already reserved native finite prefix, every desired limit word, original-rung messages in existing complete successor record sets with no triples, exact last start/entry integer/discrete tag recovery. No simultaneous assign of these logical branches to original physical slots or arbitrary dense Core; exact scope only.
