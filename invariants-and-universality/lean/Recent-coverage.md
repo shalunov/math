@@ -1,12 +1,13 @@
 # Partial formalization: new checked results
 
-Edition X has checked Lean proofs for **397 of 425** numbered results. This includes 396 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
+Edition X has checked Lean proofs for **398 of 425** numbered results. This includes 397 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
 
 The statement references below use the [published manuscript](https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf). The theorem labels and statements in this batch are unchanged from the source revision used for formalization. This is partial coverage, not a proof of every result in a listed section. Each row uses stock Lean 4.35.0 and pinned Mathlib with no nonstandard axioms. This is local Lean verification, not a hosted Palomar verdict.
 
 | Printed claims | Lean modules | Scope |
 | --- | --- | --- |
 | 1.2.1, 1.5.1–1.5.3 | [IUOrdinalConditionalSpine](ordinal/IUOrdinalConditionalSpine.lean) | Class restriction and the three ordinal enlargement and extremality criteria |
+| 13.B.4 | [All-set sharps in the smaller concrete upper cardinal](preserved-codex/13b4-whole-all-set-sharp/src/IUActualAllSetSharp.lean#L403), [verification](preserved-codex/13b4-whole-all-set-sharp/README.md) | For inaccessible κ with the printed good sequence for every predicate on κ, the actual membership structure on Vκ satisfies that every set has a sharp. The witness-independent checks use true relative constructible levels, full signed diagrams and all internal ordinal lengths. |
 | 11.12.2 | [Preservation of agreement](preserved-codex/11122-whole-preservation-of-agreement/extend/src/IU11122PreservationOfAgreement.lean#L37), [verification](preserved-codex/11122-whole-preservation-of-agreement/README.md) | In the actual fair-product random extension on any index set injecting into a ground universally null set, continuous agreement on a positive-outer-measure subset persists for every total real function. The main lemma has no nonempty-index or countability premise. |
 | 1.6.1 | [CommonSolutions](ordinal/CommonSolutions.lean) | Common solutions versus joint fibers, including the Borel incidence clause |
 | 4.6.7 | [CompactRectangles](marked/CompactRectangles.lean) | Compact rectangular retention from the local families |
