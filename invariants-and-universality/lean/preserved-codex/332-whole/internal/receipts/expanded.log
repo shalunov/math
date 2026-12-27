@@ -1,0 +1,245 @@
+lean --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false checks/Expanded.lean
+IU311Internal.printed_canonical_3_1_1.{u} (M : Model.{u}) (ad : AD.{u} M) : Printed311AD.{u} M
+def IU311Internal.Printed311AD.{u} : Model → Prop :=
+fun M =>
+  ∀ (I ar ops J len ord : M.obj),
+    Family M I ar ops (Xh M) →
+      Family M J len ord M.Ordinal → ∃ e l, Copy M e l ∧ OrdinalAnswers M J len ord e ∧ ListAnswers M I ar ops e
+def IU311Internal.Sections.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M I ar ops e =>
+  ∀ (n a b : M.obj),
+    Cell M I ar n a b →
+      (∀ (S : M.obj),
+          Xh M S → ∀ (w : M.obj), Emits M ops e n a b S w ↔ ∃ F, Small M F ∧ M.sub F S ∧ Block M I ar ops e n a b F w) ∧
+        (∀ (F G w : M.obj), Block M I ar ops e n a b F w → Block M I ar ops e n a b G w → F = G) ∧
+          (Varies M ops e n a b →
+              ∀ (F : M.obj),
+                Small M F → M.sub F (Cantor M) → ∃ B, X M B ∧ ∀ (w : M.obj), M.mem w B ↔ Block M I ar ops e n a b F w) ∧
+            (∀ (c : M.obj),
+                Cell M I ar n a c →
+                  b ≠ c → ∀ (S T w : M.obj), Xh M S → Xh M T → Emits M ops e n a b S w → ¬Emits M ops e n a c T w) ∧
+              ∀ (m d c : M.obj),
+                Cell M I ar m d c →
+                  ∀ (S T U : M.obj),
+                    Xh M S →
+                      Xh M T →
+                        (∀ (r : M.obj), M.mem r U ↔ M.mem r S ∧ M.mem r T) →
+                          ∀ (w : M.obj),
+                            Emits M ops e n a b S w ∧ Emits M ops e m d c T w ↔
+                              Emits M ops e n a b U w ∧ Emits M ops e m d c U w
+def IU823FO.AD.{u} : Model → Prop :=
+fun M => ∀ (W : M.obj), (∀ (z : M.obj), M.mem z W → ∃ p q, pairPlay p q z) → Wins M W True ∨ Wins M W False
+def IU311Internal.On.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M d f => ∀ (t : M.obj), M.mem t f ↔ ∃ i, M.mem i d ∧ t = M.ordered i (IU823FO.read M f i)
+def IU311Internal.Injects.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M d f => ∀ (i j : M.obj), M.mem i d → M.mem j d → IU823FO.read M f i = IU823FO.read M f j → i = j
+def IU311Internal.Cantor.{u} : (M : Model) → M.obj :=
+fun M => M.power M.omega
+def IU311Internal.Xh.{u} : (M : Model) → M.obj → Prop :=
+fun M s => ∃ p, Pad M p ∧ Ranges M p s
+def IU311Internal.X.{u} : (M : Model) → M.obj → Prop :=
+fun M s =>
+  Xh M s ∧ ∃ g, On M M.omega g ∧ Injects M M.omega g ∧ ∀ (i : M.obj), M.mem i M.omega → M.mem (IU823FO.read M g i) s
+def IU332AD.XS.{u} : (M : Model) → M.obj :=
+fun M => IU311Internal.cut M (SetsH M) (X M)
+def IU332AD.Emb.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M A B f => On M A f ∧ Injects M A f ∧ ∀ (x : M.obj), M.mem x A → M.mem (IU823FO.read M f x) B
+def IU332AD.HC.{u} : (M : Model) → M.obj → Prop :=
+fun M x => ∃ T j, M.isTrans T ∧ M.mem x T ∧ Emb M T M.omega j
+def IU332AD.Host.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M Y h => On M Y h ∧ Injects M Y h ∧ ∀ (y : M.obj), M.mem y Y → HC M (IU823FO.read M h y)
+def IU332AD.Anc.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M x z => ∀ (T : M.obj), M.isTrans T → M.mem x T → M.mem z T
+def IU332AD.rk.{u} : (M : Model) → M.obj → M.obj :=
+fun M x => pick M.empty (At M x)
+def IU332AD.At.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M x r => ∃ B f, Eval M B f ∧ M.mem x B ∧ IU823FO.read M f x = r
+def IU332AD.Eval.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M D f =>
+  M.isTrans D ∧
+    ∀ (x : M.obj),
+      M.mem x D →
+        M.Ordinal (IU823FO.read M f x) ∧
+          ∀ (z : M.obj),
+            M.mem z (IU823FO.read M f x) ↔ ∃ y, M.mem y x ∧ (z = IU823FO.read M f y ∨ M.mem z (IU823FO.read M f y))
+def IU332AD.layer.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M x i z => Anc M x z ∧ rk M z = i
+def IU332AD.Incl.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M x y i => ∀ (z : M.obj), layer M x i z → layer M y i z
+def IU332AD.Diff.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M x y i => ¬(Incl M x y i ∧ Incl M y x i)
+def IU332AD.First.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M x y i => M.Ordinal i ∧ Diff M x y i ∧ ∀ (j : M.obj), M.mem j i → ¬Diff M x y j
+def IU332AD.first.{u} : (M : Model) → M.obj → M.obj → M.obj :=
+fun M x y => pick M.empty (First M x y)
+def IU332AD.Edge.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M h x y =>
+  have a := IU823FO.read M h x;
+  have b := IU823FO.read M h y;
+  x ≠ y ∧ (Incl M a b (first M a b) ∨ Incl M b a (first M a b))
+def IU332AD.Comp.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M s t => s ≠ t ∧ (M.sub s t ∨ M.sub t s)
+def IU332AD.Induced.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M Y h g a =>
+  Emb M (XS M) Y a ∧
+    (∀ (s : M.obj), X M s → ∃ t, X M t ∧ IU823FO.read M a s = IU823FO.read M g t) ∧
+      ∀ (s t : M.obj), X M s → X M t → (Edge M h (IU823FO.read M a s) (IU823FO.read M a t) ↔ Comp M s t)
+def IU332AD.Enum.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M p F => On M M.omega p ∧ ∀ (y : M.obj), M.mem y F ↔ ∃ n, IU823FO.read M p n.v = y
+def IU332AD.Unordered.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M Y F => M.sub F Y ∧ (∃ p, Enum M p F) ∧ ∃ j, Emb M M.omega F j
+def IU332AD.Families.{u} : (M : Model) → M.obj → M.obj :=
+fun M Y => IU311Internal.cut M (M.power Y) (Unordered M Y)
+def IU332AD.Lists.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M p F => (∃ d, M.sub d M.omega ∧ On M d p) ∧ ∀ (y : M.obj), M.mem y F ↔ ∃ i, M.mem (M.ordered i.v y) p
+def IU332AD.Same.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M p q => ∀ (y : M.obj), (∃ i, M.mem (M.ordered i.v y) p) ↔ ∃ j, M.mem (M.ordered j.v y) q
+def IU332AD.Codes.{u} : (M : Model) → M.obj → M.obj :=
+fun M Y => IU311Internal.cut M (GraphBound M M.omega Y) fun p => ∃ F, M.mem F (Families M Y) ∧ Lists M p F
+def IU332AD.Lift.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M Y Z C L =>
+  On M (Codes M Y) L ∧
+    (∀ (p : M.obj), M.mem p (Codes M Y) → M.mem (IU823FO.read M L p) Z) ∧
+      (∀ (F p : M.obj), Unordered M Y F → Lists M p F → IU823FO.read M L p = IU823FO.read M C F) ∧
+        ∀ (p q : M.obj),
+          M.mem p (Codes M Y) → M.mem q (Codes M Y) → Same M p q → IU823FO.read M L p = IU823FO.read M L q
+def IU332AD.Size.{u} : (M : Model) → (M.obj → Prop) → N M → Prop :=
+fun M P n => ∃ f, On M n.v f ∧ Injects M n.v f ∧ ∀ (x : M.obj), P x ↔ ∃ i, M.mem i n.v ∧ IU823FO.read M f i = x
+def IU332AD.Path.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M h F x y =>
+  ∃ n f,
+    On M (S n).v f ∧
+      IU823FO.read M f M.empty = x ∧
+        IU823FO.read M f n.v = y ∧
+          (∀ (j : N M), j ≤ n → M.mem (IU823FO.read M f j.v) F) ∧
+            ∀ (j : N M), j < n → Edge M h (IU823FO.read M f j.v) (IU823FO.read M f (S j).v)
+def IU332AD.Reach.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M h S x y =>
+  M.mem y S ∧
+    ∀ (A : M.obj),
+      M.mem x A → (∀ (u v : M.obj), M.mem u S → M.mem v S → M.mem u A → Edge M h u v → M.mem v A) → M.mem y A
+def IU332AD.bit.{u} : (M : Model) → M.obj → M.obj → N M → Prop :=
+fun M h S n => ∃ x, M.mem x S ∧ Size M (Reach M h S x) (bit.S₃ M n)
+def IU332AD.bit.S₃.{u} : (M : Model) → N M → N M :=
+fun M k => S (S (S (ev k)))
+def IU332AD.color.{u} : (M : Model) → M.obj → M.obj → M.obj :=
+fun M h F => IU311Internal.cut M M.omega fun i => IU332AD.bit M h F (asN M i)
+def IU332AD.tag.{u} : {M : Model} → N M → N M → M.obj :=
+fun {M} n k => M.singleton (cp n k).v
+def IU332AD.chain.{u} : {M : Model} → N M → N M → M.obj :=
+fun {M} n i => IU311Internal.cut M (Cantor M) fun w => ∃ k, i ≤ k ∧ w = tag n k
+def IU332AD.width.{u} : {M : Model} → M.obj → N M → N M :=
+fun {M} r n => if M.mem n.v r then S (S (S (ev n))) else S (S (ev n))
+def IU332AD.rows.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj :=
+fun M Y a r => IU311Internal.cut M Y fun x => ∃ n i, i < width r n ∧ vertex a n i = x
+def IU332AD.Below.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M g F => ∀ (y : M.obj), M.mem y F → ∃ s, X M s ∧ IU823FO.read M g s = y
+def IU332AD.Onto.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M A B f =>
+  On M A f ∧
+    (∀ (x : M.obj), M.mem x A → M.mem (IU823FO.read M f x) B) ∧
+      ∀ (y : M.obj), M.mem y B → ∃ x, M.mem x A ∧ IU823FO.read M f x = y
+def IU332AD.Coloring.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M Y Z C =>
+  On M (Families M Y) C ∧
+    (∀ (F : M.obj), Unordered M Y F → M.mem (IU823FO.read M C F) Z) ∧
+      (∃ L, Lift M Y Z C L) ∧
+        ∀ (g : M.obj),
+          Emb M (XS M) Y g → ∀ (z : M.obj), M.mem z Z → ∃ F, Unordered M Y F ∧ Below M g F ∧ IU823FO.read M C F = z
+def IU332AD.GraphReading.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M Y h C =>
+  (∀ (x y : M.obj), M.mem x Y → M.mem y Y → (Edge M h x y ↔ Edge M h y x)) ∧
+    (∀ (F : M.obj),
+        Unordered M Y F →
+          ∀ (n : N M), M.mem n.v (IU823FO.read M C F) ↔ ∃ x, M.mem x F ∧ Size M (Path M h F x) (S (S (S (ev n))))) ∧
+      ∀ (g : M.obj),
+        Emb M (XS M) Y g →
+          ∃ a sectionMap,
+            Induced M Y h g a ∧
+              On M (Cantor M) sectionMap ∧
+                ∀ (r : M.obj),
+                  M.mem r (Cantor M) →
+                    have F := IU823FO.read M sectionMap r;
+                    F = rows M Y a r ∧ Unordered M Y F ∧ Below M a F ∧ Below M g F ∧ IU823FO.read M C F = r
+def IU332AD.Composite.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M Y Z C π =>
+  ∃ D, Coloring M Y Z D ∧ ∀ (F : M.obj), Unordered M Y F → IU823FO.read M D F = IU823FO.read M π (IU823FO.read M C F)
+IU332AD.unary_block.{u} {M : Model} {h e l : M.obj} (copy : Copy M e l)
+  (laws : Sections M (one M) (unary M (one M)) (unary M (ListOp M h)) e) (inj : Emb M (XS M) (SetsH M) h) :
+  (∀ (s : M.obj),
+      Xh M s →
+        ∀ (w : M.obj),
+          M.mem w (IU823FO.read M h (IU823FO.read M e s)) ↔ ∃ F, Small M F ∧ M.sub F s ∧ Single M h e F w) ∧
+    (∀ (F G w : M.obj), Single M h e F w → Single M h e G w → F = G) ∧
+      ∀ (F : M.obj), Small M F → M.sub F (Cantor M) → ∃ B, X M B ∧ ∀ (w : M.obj), M.mem w B ↔ Single M h e F w
+IU332AD.free_copy.{u} {M : Model} (ad : AD M) {h : M.obj} (inj : Emb M (XS M) (SetsH M) h) :
+  ∃ e l,
+    Copy M e l ∧
+      (∀ (r : M.obj),
+          M.mem r (Cantor M) →
+            ∃ w,
+              Single M h e (M.singleton r) w ∧
+                ∀ (s : M.obj), Xh M s → (M.mem w (IU823FO.read M h (IU823FO.read M e s)) ↔ M.mem r s)) ∧
+        ∀ (s t : M.obj),
+          Xh M s →
+            Xh M t → (M.sub (IU823FO.read M h (IU823FO.read M e s)) (IU823FO.read M h (IU823FO.read M e t)) ↔ M.sub s t)
+IU332AD.uniform.{u} {M : Model} {f : M.obj} (ad : AD M) (r : Roots M f) : ∃ e l i, Copy M e l ∧ Span M f e i
+IU332AD.actual_list.{u} {M : Model} {i f e l : M.obj} (r : Roots M f) (c : Copy M e l) (sp : Span M f e i) :
+  ∃ h,
+    Emb M (XS M) (SetsH M) h ∧
+      ∀ (s t : M.obj),
+        X M s → X M t → (M.sub (IU823FO.read M h s) (IU823FO.read M h t) ↔ Incl M (root M f e s) (root M f e t) i)
+IU332AD.every_copy.{u} {M : Model} {Y h g : M.obj} (ad : AD M) (host : Host M Y h) (p : Emb M (XS M) Y g) :
+  ∃ a, Induced M Y h g a
+IU332AD.bit_paths.{u} {M : Model} (h F : M.obj) (n : N M) :
+  IU332AD.bit M h F n ↔ ∃ x, M.mem x F ∧ Size M (Path M h F x) (S (S (S (ev n))))
+IU332AD.component_size.{u} {M : Model} {Y h g a r : M.obj} {n i : N M} (p : Induced M Y h g a) (hi : i < width r n) :
+  Size M (Reach M h (rows M Y a r) (vertex a n i)) (width r n)
+IU332AD.realize.{u} {M : Model} {Y h g a r : M.obj} (p : Induced M Y h g a) (hr : M.mem r (Cantor M)) :
+  color M h (rows M Y a r) = r
+IU332AD.cantor_onto_X.{u} (M : Model) : ∃ π, Onto M (Cantor M) (XS M) π
+IU332AD.countable_arity_AD.{u} (M : Model) (ad : AD M) (Y h : M.obj) (host : Host M Y h) :
+  ∃ C,
+    Coloring M Y (Cantor M) C ∧
+      GraphReading M Y h C ∧
+        (∀ (Z π : M.obj), Onto M (Cantor M) Z π → Composite M Y Z C π) ∧
+          ∃ π, Onto M (Cantor M) (XS M) π ∧ Composite M Y (XS M) C π
+⋯ : ∀ (M : Model),
+  AD M →
+    ∀ (Y h : M.obj),
+      (On M Y h ∧
+          Injects M Y h ∧
+            ∀ (y : M.obj),
+              M.mem y Y →
+                ∃ T j,
+                  M.isTrans T ∧
+                    M.mem (IU823FO.read M h y) T ∧
+                      On M T j ∧ Injects M T j ∧ ∀ (t : M.obj), M.mem t T → M.mem (IU823FO.read M j t) M.omega) →
+        ∃ C,
+          (On M (Families M Y) C ∧
+              (∀ (F : M.obj), Unordered M Y F → M.mem (IU823FO.read M C F) (M.power M.omega)) ∧
+                (∃ L, Lift M Y (M.power M.omega) C L) ∧
+                  ∀ (g : M.obj),
+                    (On M (XS M) g ∧
+                        Injects M (XS M) g ∧ ∀ (s : M.obj), M.mem s (XS M) → M.mem (IU823FO.read M g s) Y) →
+                      ∀ (z : M.obj),
+                        M.mem z (M.power M.omega) →
+                          ∃ F,
+                            (M.sub F Y ∧ (∃ p, Enum M p F) ∧ ∃ j, Emb M M.omega F j) ∧
+                              (∀ (y : M.obj), M.mem y F → ∃ s, X M s ∧ IU823FO.read M g s = y) ∧
+                                IU823FO.read M C F = z) ∧
+            GraphReading M Y h C ∧
+              (∀ (Z π : M.obj),
+                  (On M (Cantor M) π ∧
+                      (∀ (x : M.obj), M.mem x (Cantor M) → M.mem (IU823FO.read M π x) Z) ∧
+                        ∀ (y : M.obj), M.mem y Z → ∃ x, M.mem x (Cantor M) ∧ IU823FO.read M π x = y) →
+                    ∃ D,
+                      Coloring M Y Z D ∧
+                        ∀ (F : M.obj), Unordered M Y F → IU823FO.read M D F = IU823FO.read M π (IU823FO.read M C F)) ∧
+                ∃ π,
+                  Onto M (Cantor M) (XS M) π ∧
+                    ∃ D,
+                      Coloring M Y (XS M) D ∧
+                        ∀ (F : M.obj), Unordered M Y F → IU823FO.read M D F = IU823FO.read M π (IU823FO.read M C F)
+'IU332AD.countable_arity_AD' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

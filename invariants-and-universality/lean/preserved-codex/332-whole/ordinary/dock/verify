@@ -1,0 +1,31 @@
+#!/bin/bash
+set -euo pipefail
+source ./env
+mkdir receipts
+sha256sum ../build3/*.olean > receipts/imports
+{
+lean --version
+git -C ../../mathlib rev-parse HEAD
+test "$(lean --githash)" = eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+test "$(git -C ../../mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+echo "$LEAN_PATH"
+sha256sum CountDock.lean ReplayDock.lean AxiomsDock.lean
+echo lean "${flags[@]}" -o CountDock.olean CountDock.lean
+lean "${flags[@]}" -o CountDock.olean CountDock.lean
+echo exit 0
+sha256sum CountDock.olean
+} 2>&1 | tee receipts/strict.log
+{
+echo lean "${flags[@]}" --run ReplayDock.lean
+lean "${flags[@]}" --run ReplayDock.lean
+echo exit 0
+echo leanchecker -v CountDock
+leanchecker -v CountDock
+echo exit 0
+} 2>&1 | tee receipts/kernel.log
+{
+echo lean "${flags[@]}" AxiomsDock.lean
+lean "${flags[@]}" AxiomsDock.lean
+echo exit 0
+} 2>&1 | tee receipts/axioms.log
+sha256sum -c receipts/imports

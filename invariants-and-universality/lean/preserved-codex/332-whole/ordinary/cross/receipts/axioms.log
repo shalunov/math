@@ -1,0 +1,87 @@
+lean --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false AxiomsCross.lean
+def InvariantsUniversality.CountArity.Dock.Ranked.Mixed : Prop :=
+∀ (J K : Type) [Countable J] [Countable K] (h : J → InvariantsUniversality.CountArity.X → Hat)
+  (p : K → InvariantsUniversality.CountArity.X → InvariantsUniversality.CountArity.X → Bool),
+  (∀ (j : J), ListLift (h j)) →
+    (∀ (k : K), Measurable fun b => p k (x b.1) (x b.2)) →
+      ∃ e g,
+        Measurable g ∧
+          (∀ (b : InvariantsUniversality.CountArity.Row),
+              InvariantsUniversality.CountArity.read (g b) = ↑(e (allRows b))) ∧
+            (Join.Locality fun j => h j ∘ ⇑e) ∧
+              ∀ (k : K) (s t u v : Hat),
+                s ≠ t → u ≠ v → Ranked.shape s t = Ranked.shape u v → p k (e s) (e t) = p k (e u) (e v)
+InvariantsUniversality.CountArity.Dock.Ranked.connect {B I : Type} [MeasurableSpace B] [LinearOrder I] [Countable I]
+  [WellFoundedLT I] (E : Setoid B) (M : B → Ranked.D) (probe : Ranked.D → Ranked.W → Ranked.P → Prop)
+  (R : I → Ranked.D → Ranked.W → Ranked.D → Ranked.W → Prop)
+  (mb : ∀ (u : Ranked.W) (z : Ranked.P), MeasurableSet {b | probe (M b) u z})
+  (eqn :
+    ∀ (i : I) (F : Ranked.D) (u : Ranked.W) (F' : Ranked.D) (v : Ranked.W),
+      R i F u F' v =
+        ((∀ (z : Ranked.P), probe F u z ↔ probe F' v z) ∧
+          ∀ (j : ↑(Set.Iio i)),
+            (∀ (a : ℕ), ∃ d, R (↑j) F (a :: u) F' (d :: v)) ∧ ∀ (d : ℕ), ∃ a, R (↑j) F (a :: u) F' (d :: v)))
+  (classifies :
+    ∀ (b c : B),
+      E b c ↔ ∀ (i : I), (∀ (u : Ranked.W), ∃ v, R i (M b) u (M c) v) ∧ ∀ (v : Ranked.W), ∃ u, R i (M c) v (M b) u) :
+  have q := Quotient.mk E;
+  have L := Ranked.incl fun i b u c v => R i (M b) u (M c) v;
+  ∃ N H,
+    H.Reader q ∧
+      H.subTests q ∧
+        (∀ (i : I) (b c : B), H.L (Ranked.high i) (q b) ⊆ H.L (Ranked.high i) (q c) ↔ L i b c) ∧
+          (∀ (b c : B),
+              H.edge (q b) (q c) ↔ ∃ i, (∀ j < i, L j b c ∧ L j c b) ∧ ¬(L i b c ∧ L i c b) ∧ (L i b c ∨ L i c b)) ∧
+            (Ranked.Mixed →
+              Join.UnaryProjection ∧
+                ∀ (c : InvariantsUniversality.CountArity.X → Quotient E), Copy q c → Thin fun i => H.L i ∘ c)
+InvariantsUniversality.CountArity.Dock.Ranked.pair {B I : Type} [MeasurableSpace B] [LinearOrder I] [Countable I]
+  [WellFoundedLT I] {T : B → Ranked.W → ℕ → Prop} (m : ∀ (u : Ranked.W) (n : ℕ), MeasurableSet {b | T b u n})
+  {A : I → B → Ranked.W → B → Ranked.W → Prop}
+  (step :
+    ∀ (i : I) (b : B) (u : Ranked.W) (c : B) (v : Ranked.W),
+      A i b u c v ↔
+        (∀ (n : ℕ), T b u n ↔ T c v n) ∧
+          ∀ (j : ↑(Set.Iio i)),
+            (∀ (a : ℕ), ∃ d, A (↑j) b (a :: u) c (d :: v)) ∧ ∀ (d : ℕ), ∃ a, A (↑j) b (a :: u) c (d :: v))
+  {E : Setoid B} (cl : ∀ (b c : B), E b c ↔ ∀ (i : I), Ranked.incl A i b c ∧ Ranked.incl A i c b) (b c : B) :
+  ((Ranked.graph T m).host ⋯).edge ⟦b⟧ ⟦c⟧ ↔
+    ∃ i,
+      (∀ j < i, Ranked.incl A j b c ∧ Ranked.incl A j c b) ∧
+        ¬(Ranked.incl A i b c ∧ Ranked.incl A i c b) ∧ (Ranked.incl A i b c ∨ Ranked.incl A i c b)
+InvariantsUniversality.CountArity.Dock.Ranked.sameHost {B I : Type} [MeasurableSpace B] [LinearOrder I] [Countable I]
+  [WellFoundedLT I] {T : B → Ranked.W → ℕ → Prop} (m : ∀ (u : Ranked.W) (n : ℕ), MeasurableSet {b | T b u n})
+  {A : I → B → Ranked.W → B → Ranked.W → Prop}
+  (step :
+    ∀ (i : I) (b : B) (u : Ranked.W) (c : B) (v : Ranked.W),
+      A i b u c v ↔
+        (∀ (n : ℕ), T b u n ↔ T c v n) ∧
+          ∀ (j : ↑(Set.Iio i)),
+            (∀ (a : ℕ), ∃ d, A (↑j) b (a :: u) c (d :: v)) ∧ ∀ (d : ℕ), ∃ a, A (↑j) b (a :: u) c (d :: v))
+  {E : Setoid B} (cl : ∀ (b c : B), E b c ↔ ∀ (i : I), Ranked.incl A i b c ∧ Ranked.incl A i c b) :
+  ((Ranked.graph T m).host ⋯).Reader (Quotient.mk E) ∧
+    ((Ranked.graph T m).host ⋯).subTests (Quotient.mk E) ∧
+      ∀ (c : InvariantsUniversality.CountArity.X → Quotient E),
+        Copy (Quotient.mk E) c →
+          ∀ (i : Ranked.Level I),
+            MeasurableSet
+              {p | ((Ranked.graph T m).host ⋯).L i (c (x p.1)) = ((Ranked.graph T m).host ⋯).L i (c (x p.2))}
+InvariantsUniversality.CountArity.Dock.Ranked.narrow {I N : Type} [Countable I] (o : Ranked.Mixed)
+  (f : I → InvariantsUniversality.CountArity.X → N) (test : ∀ (i : I), MeasurableSet {b | f i (x b.1) = f i (x b.2)}) :
+  Thin f
+'InvariantsUniversality.CountArity.Dock.Chart.matchLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Chart.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Chart.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Chart.pulled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Graph.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Graph.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Ranked.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Ranked.wordEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Ranked.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Ranked.levelSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Ranked.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Ranked.sameHost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Ranked.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Ranked.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Ranked.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

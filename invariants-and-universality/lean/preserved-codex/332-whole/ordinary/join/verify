@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euo pipefail
+source ./env
+{
+  lean --version
+  git -C ../../mathlib rev-parse HEAD
+  test "$(lean --githash)" = eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+  test "$(git -C ../../mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+  echo "$LEAN_PATH"
+  ( cd ../dock; sha256sum -c receipts/imports )
+  sha256sum ../dock/receipts/imports ../dock/CountDock.{lean,olean} ../build3/CountMain.olean
+  sha256sum CountJoin.lean ReplayJoin.lean AxiomsJoin.lean
+  echo lean "${flags[@]}" -o CountJoin.olean CountJoin.lean
+  lean "${flags[@]}" -o CountJoin.olean CountJoin.lean
+  echo exit 0
+  sha256sum CountJoin.olean
+} 2>&1 | tee receipts/strict.log
+{
+  echo lean "${flags[@]}" --run ReplayJoin.lean
+  lean "${flags[@]}" --run ReplayJoin.lean
+  echo exit 0
+  echo leanchecker -v CountJoin
+  leanchecker -v CountJoin
+  echo exit 0
+} 2>&1 | tee receipts/kernel.log
+{
+  echo lean "${flags[@]}" AxiomsJoin.lean
+  lean "${flags[@]}" AxiomsJoin.lean
+  echo exit 0
+} 2>&1 | tee receipts/axioms.log
+sha256sum CountJoin.lean CountJoin.olean ReplayJoin.lean AxiomsJoin.lean receipts/*.log > receipts/manifest
+sha256sum -c receipts/manifest

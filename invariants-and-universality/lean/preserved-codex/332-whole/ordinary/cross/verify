@@ -1,0 +1,36 @@
+#!/bin/bash
+set -euo pipefail
+source ./env
+mods=(CountChart CountCollapse CountRanks CountAlign CountConnect)
+{
+  lean --version
+  git -C ../../mathlib rev-parse HEAD
+  test "$(lean --githash)" = eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+  test "$(git -C ../../mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+  echo "$LEAN_PATH"
+  (cd ../dock; sha256sum -c receipts/imports)
+  sha256sum ../../../IU332-CountableArity-Direct-Lean435.zip ../dock/receipts/imports ../dock/CountDock.{lean,olean} ../build3/CountMain.olean ../join/CountJoin.{lean,olean}
+  sha256sum ReplayCross.lean AxiomsCross.lean
+  for x in "${mods[@]}"; do
+    sha256sum "$x.lean"
+    echo lean "${flags[@]}" -o "$x.olean" "$x.lean"
+    lean "${flags[@]}" -o "$x.olean" "$x.lean"
+    echo exit 0
+    sha256sum "$x.olean"
+  done
+} 2>&1 | tee receipts/strict.log
+{
+  echo lean "${flags[@]}" --run ReplayCross.lean
+  lean "${flags[@]}" --run ReplayCross.lean
+  echo exit 0
+  echo leanchecker -v "${mods[@]}"
+  leanchecker -v "${mods[@]}"
+  echo exit 0
+} 2>&1 | tee receipts/kernel.log
+{
+  echo lean "${flags[@]}" AxiomsCross.lean
+  lean "${flags[@]}" AxiomsCross.lean
+  echo exit 0
+} 2>&1 | tee receipts/axioms.log
+sha256sum Count*.lean Count*.olean ReplayCross.lean AxiomsCross.lean verify receipts/*.log >receipts/manifest
+sha256sum -c receipts/manifest

@@ -1,0 +1,165 @@
+lean --trust=0 -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false AxiomsActual.lean
+def InvariantsUniversality.HomogeneousHost.Scott.Classifiable.{u} : {X : Type u} →
+  [MeasurableSpace X] → Setoid X → Prop :=
+fun {X} [MeasurableSpace X] E => ∃ M, Measurable M ∧ ∀ (x y : X), E x y ↔ Scott.Isomorphic (M x) (M y)
+@[reducible] def InvariantsUniversality.CountArity.Dock.Names : Type :=
+{ r // (InvariantsUniversality.CountArity.read r).Infinite }
+def InvariantsUniversality.CountArity.Dock.Reduction : {Y B : Type} →
+  [MeasurableSpace B] → (B → Y) → (Names → B) → Prop :=
+fun {Y B} [MeasurableSpace B] q g =>
+  Measurable g ∧
+    ∀ (a b : Names),
+      q (g a) = q (g b) ↔ InvariantsUniversality.CountArity.read ↑a = InvariantsUniversality.CountArity.read ↑b
+@[reducible] def InvariantsUniversality.CountArity.Dock.Bind.Unordered : Type → Type :=
+fun Y => { s // s.Countable ∧ s.Infinite }
+def InvariantsUniversality.CountArity.Dock.Bind.domain : {B : Type} → (E : Setoid B) → (B → Quotient E) → Set (ℕ → B) :=
+fun {B} E q => {a | (Set.range (q ∘ a)).Infinite}
+def InvariantsUniversality.CountArity.Dock.Bind.represented : {B : Type} →
+  (E : Setoid B) → (q : B → Quotient E) → ↑(Bind.domain E q) → Bind.Unordered (Quotient E) :=
+fun {B} E q a => ⟨Set.range (q ∘ ↑a), ⋯⟩
+IU311LiteralOrdinary.printed_3_1_1_ZFC.{u} {J K : Type} [Countable J] [Countable K] (n : J → ℕ) (T : J → Type u)
+  (g : (j : J) → IU311OrdinalReadout.Tuple (n j) → T j) (hg : ∀ (j : J), IU311OrdinalReadout.readable (g j)) (m : K → ℕ)
+  (H : (k : K) → IU311Omit.ListObservation (m k)) : ∃ e M, IU311LiteralOrdinary.PrintedLiteral n T g H e M
+InvariantsUniversality.HomogeneousHost.ScottPalette.fixed.{u_1} {X : Type u_1} [MeasurableSpace X]
+  [StandardBorelSpace X] (E : Setoid X) (mE : MeasurableSet {q | E q.1 q.2}) (cl : Scott.Classifiable E) :
+  ∃ M,
+    Measurable M ∧
+      (∀ (a b : X), E a b ↔ Scott.Isomorphic (M a) (M b)) ∧
+        ∃ κ,
+          ∃ (x : Countable ↑κ) (x_1 : WellFoundedLT (WithTop ↑κ)) (c : ScottPalette.Classifies E M),
+            ∀ (n : ℕ),
+              Measurable (ScottPalette.ordered M E n) ∧
+                Measurable (ScottPalette.unordered c n) ∧
+                  (∀ (x y : Fin n → X),
+                      (∀ (a : Fin n), E (x a) (y a)) → ScottPalette.reader M x = ScottPalette.reader M y) ∧
+                    (∀ (x : Fin n → X) (σ : Equiv.Perm (Fin n)),
+                        ScottPalette.reader M (x ∘ ⇑σ) = ScottPalette.relabel σ (ScottPalette.reader M x)) ∧
+                      ∀ (i : WithTop ↑κ) (p : X) (x_2 : Fin n → X),
+                        ScottPalette.Fiber M i p x_2 →
+                          Function.Injective (ScottPalette.ranges M i p x_2) →
+                            ScottPalette.reader M x_2 = ScottPalette.shape (ScottPalette.ranges M i p x_2)
+InvariantsUniversality.HomogeneousHost.ScottPalette.reader_pair.{u_1, u_2} {X : Type u_1} {I : Type u_2} [LinearOrder I]
+  [WellFoundedLT I] [Countable I] {M : X → Scott.Diagram} {E : Setoid X} (c : ScottPalette.Classifies E M)
+  {z : Fin 2 → X} (d : ScottPalette.Distinct E z) {a b : Fin 2} (ne : a ≠ b) :
+  ScottPalette.Comparable (ScottPalette.reader M z) a b ↔ hostFirstComparable (Scott.leLayer M) (z a) (z b)
+InvariantsUniversality.CountArity.Dock.Ranked.connect {B I : Type} [MeasurableSpace B] [LinearOrder I] [Countable I]
+  [WellFoundedLT I] (E : Setoid B) (M : B → Ranked.D) (probe : Ranked.D → Ranked.W → Ranked.P → Prop)
+  (R : I → Ranked.D → Ranked.W → Ranked.D → Ranked.W → Prop)
+  (mb : ∀ (u : Ranked.W) (z : Ranked.P), MeasurableSet {b | probe (M b) u z})
+  (eqn :
+    ∀ (i : I) (F : Ranked.D) (u : Ranked.W) (F' : Ranked.D) (v : Ranked.W),
+      R i F u F' v =
+        ((∀ (z : Ranked.P), probe F u z ↔ probe F' v z) ∧
+          ∀ (j : ↑(Set.Iio i)),
+            (∀ (a : ℕ), ∃ d, R (↑j) F (a :: u) F' (d :: v)) ∧ ∀ (d : ℕ), ∃ a, R (↑j) F (a :: u) F' (d :: v)))
+  (classifies :
+    ∀ (b c : B),
+      E b c ↔ ∀ (i : I), (∀ (u : Ranked.W), ∃ v, R i (M b) u (M c) v) ∧ ∀ (v : Ranked.W), ∃ u, R i (M c) v (M b) u) :
+  have q := Quotient.mk E;
+  have L := Ranked.incl fun i b u c v => R i (M b) u (M c) v;
+  ∃ N H,
+    H.Reader q ∧
+      H.subTests q ∧
+        (∀ (i : I) (b c : B), H.L (Ranked.high i) (q b) ⊆ H.L (Ranked.high i) (q c) ↔ L i b c) ∧
+          (∀ (b c : B),
+              H.edge (q b) (q c) ↔ ∃ i, (∀ j < i, L j b c ∧ L j c b) ∧ ¬(L i b c ∧ L i c b) ∧ (L i b c ∨ L i c b)) ∧
+            (Ranked.Mixed →
+              Join.UnaryProjection ∧
+                ∀ (c : InvariantsUniversality.CountArity.X → Quotient E), Copy q c → Thin fun i => H.L i ∘ c)
+InvariantsUniversality.CountArity.Dock.Join.countable {B Y : Type} [MeasurableSpace B] {q : B → Y} {N I : Type}
+  [LinearOrder I] [Countable I] (H : HC Y N I) (wf : WellFounded fun x1 x2 => x1 < x2) (reader : H.Reader q)
+  (tests : H.subTests q) (thin : ∀ (c : InvariantsUniversality.CountArity.X → Y), Copy q c → Thin fun i => H.L i ∘ c)
+  (p : Join.UnaryProjection) :
+  (Measurable fun b => InvariantsUniversality.CountArity.color H.edge (Set.range (q ∘ b))) ∧
+    ∀ (g : Names → B),
+      Reduction q g →
+        InvariantsUniversality.CountArity.FullOn (InvariantsUniversality.CountArity.color H.edge) (Set.range (q ∘ g)) ∧
+          ∃ f,
+            Reduction q f ∧
+              Set.range (q ∘ f) ⊆ Set.range (q ∘ g) ∧
+                (∀ (a b : Names),
+                    H.edge (q (f a)) (q (f b)) ↔
+                      InvariantsUniversality.CountArity.Comp (InvariantsUniversality.CountArity.read ↑a)
+                        (InvariantsUniversality.CountArity.read ↑b)) ∧
+                  (Measurable fun r m => f (Join.listing r m)) ∧
+                    ∀ (r : InvariantsUniversality.CountArity.Cantor),
+                      have D := Set.range (q ∘ f ∘ Join.listing r);
+                      D ⊆ Set.range (q ∘ f) ∧
+                        D.Countable ∧ D.Infinite ∧ InvariantsUniversality.CountArity.color H.edge D = r
+def InvariantsUniversality.CountArity.Dock.Ranked.Mixed : Prop :=
+∀ (J K : Type) [Countable J] [Countable K] (h : J → InvariantsUniversality.CountArity.X → Hat)
+  (p : K → InvariantsUniversality.CountArity.X → InvariantsUniversality.CountArity.X → Bool),
+  (∀ (j : J), ListLift (h j)) →
+    (∀ (k : K), Measurable fun b => p k (x b.1) (x b.2)) →
+      ∃ e g,
+        Measurable g ∧
+          (∀ (b : InvariantsUniversality.CountArity.Row),
+              InvariantsUniversality.CountArity.read (g b) = ↑(e (allRows b))) ∧
+            (Join.Locality fun j => h j ∘ ⇑e) ∧
+              ∀ (k : K) (s t u v : Hat),
+                s ≠ t → u ≠ v → Ranked.shape s t = Ranked.shape u v → p k (e s) (e t) = p k (e u) (e v)
+InvariantsUniversality.CountArity.Dock.Bind.fixed_graph {B : Type} [MeasurableSpace B] [StandardBorelSpace B]
+  (E : Setoid B) (borel : MeasurableSet {p | E p.1 p.2}) (classifiable : Scott.Classifiable E) :
+  have q := Quotient.mk E;
+  ∃ R M κ,
+    ∃ (_ : Countable ↑κ) (x : WellFoundedLT (WithTop ↑κ)),
+      ScottPalette.Classifies E M ∧
+        (∀ (z : Fin 2 → B),
+            ScottPalette.Distinct E z →
+              (R (q (z 0)) (q (z 1)) ↔ ScottPalette.Comparable (ScottPalette.reader M z) 0 1)) ∧
+          (Measurable fun b => InvariantsUniversality.CountArity.color R (Set.range (q ∘ b))) ∧
+            ∀ (g : Names → B),
+              Reduction q g →
+                InvariantsUniversality.CountArity.FullOn (InvariantsUniversality.CountArity.color R)
+                    (Set.range (q ∘ g)) ∧
+                  ∃ f,
+                    Reduction q f ∧
+                      Set.range (q ∘ f) ⊆ Set.range (q ∘ g) ∧
+                        (∀ (a b : Names),
+                            R (q (f a)) (q (f b)) ↔
+                              InvariantsUniversality.CountArity.Comp (InvariantsUniversality.CountArity.read ↑a)
+                                (InvariantsUniversality.CountArity.read ↑b)) ∧
+                          (Measurable fun r m => f (Join.listing r m)) ∧
+                            ∀ (r : InvariantsUniversality.CountArity.Cantor),
+                              have S := Set.range (q ∘ f ∘ Join.listing r);
+                              S ⊆ Set.range (q ∘ f) ∧
+                                S.Countable ∧ S.Infinite ∧ InvariantsUniversality.CountArity.color R S = r
+InvariantsUniversality.CountArity.Dock.Bind.countable_arity_ZFC {B : Type} [MeasurableSpace B] [StandardBorelSpace B]
+  (E : Setoid B) (borel : MeasurableSet {p | E p.1 p.2}) (classifiable : Scott.Classifiable E) :
+  have q := Quotient.mk E;
+  MeasurableSet (Bind.domain E q) ∧
+    ∃ C,
+      (Measurable fun a => C (Bind.represented E q a)) ∧
+        (∀ (a b : ↑(Bind.domain E q)),
+            Set.range (q ∘ ↑a) = Set.range (q ∘ ↑b) → C (Bind.represented E q a) = C (Bind.represented E q b)) ∧
+          (∀ (g : Names → B),
+              Reduction q g → ∀ (r : InvariantsUniversality.CountArity.Cantor), ∃ S, ↑S ⊆ Set.range (q ∘ g) ∧ C S = r) ∧
+            ∀ (g : Names → B),
+              Reduction q g →
+                ∃ a,
+                  Measurable a ∧
+                    ∀ (r : InvariantsUniversality.CountArity.Cantor),
+                      ↑(Bind.represented E q (a r)) ⊆ Set.range (q ∘ g) ∧ C (Bind.represented E q (a r)) = r
+'InvariantsUniversality.CountArity.Dock.Bind.sameOption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.total_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.duo_zero' depends on axioms: [propext, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.duo_one' depends on axioms: [propext, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.valid_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.total_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.query_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.orderFromShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.shapeSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.reverseOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.shapePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.recursion' depends on axioms: [propext, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.first_equiv' depends on axioms: [propext, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.fixed_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.domain_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.CountArity.Dock.Bind.countable_arity_ZFC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

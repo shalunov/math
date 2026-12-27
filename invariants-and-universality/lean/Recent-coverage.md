@@ -591,6 +591,9 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 3.2.2 | [IU322Whole](preserved-codex/322-whole/IU322Whole.lean) | Fifteen rules for unordered pairs in both printed ZFC and arbitrary-model internal AD readings, with uniqueness, all realizations on the same copy, and noncollapse under every admissible injection. [Exact verification](preserved-codex/322-whole/README.md). |
 
+| 3.2.3 | [Ordinary ZFC](preserved-codex/323-whole/ordinary/IU323Ordinary.lean), [internal ZF+AD](preserved-codex/323-whole/internal/src/IU323Classified.lean) | On the actual same copy, every finitary fiber is finite, Cantor-sized or X-sized, and none is countably infinite. Both ordered and unordered pullbacks and images. [Exact verification](preserved-codex/323-whole/README.md). |
+| 3.3.2 | [Ordinary ZFC](preserved-codex/332-whole/ordinary/actual/CountOrdinary.lean), [internal ZF+AD](preserved-codex/332-whole/internal/IU332Whole.lean) | One fixed coloring on countably infinite unordered subsets realizes every real on every copy, Borel on enumerations in ZFC. The actual internal AD proof also postcomposes with all Cantor-surjections and supplies one onto X. [Exact verification](preserved-codex/332-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).

@@ -1,0 +1,150 @@
+import F323Exact
+
+#check @Fiber323.fiber_sizes_3_2_3
+#check @Fiber323.sameCopy
+#check @Fiber323.from321
+#check @Fiber323.fromProjection
+#check @Fiber323.fromOrdinalOwner
+#check @Fiber323.levelGraphs
+#check @Fiber323.formulaAll
+#check @Fiber323.memPull
+#check @Fiber323.memImage
+#print Fiber323.AllFibers
+#print Fiber323.OnCopy
+#print IU323.Printed
+#print axioms Fiber323.fin
+#print axioms Fiber323.numSub
+#print axioms Fiber323.finite
+#print axioms Fiber323.cnt
+#print axioms Fiber323.listed
+#print axioms Fiber323.toX
+#print axioms Fiber323.rows
+#print axioms Fiber323.supp
+#print axioms Fiber323.memRows
+#print axioms Fiber323.inSupp
+#print axioms Fiber323.occupied
+#print axioms Fiber323.support
+#print axioms Fiber323.graphs
+#print axioms Fiber323.canonical
+#print axioms Fiber323.repr
+#print axioms Fiber323.Valid
+#print axioms Fiber323.dr
+#print axioms Fiber323.dv
+#print axioms Fiber323.matching
+#print axioms Fiber323.Good
+#print axioms Fiber323.samples
+#print axioms Fiber323.graphBound
+#print axioms Fiber323.sample
+#print axioms Fiber323.sampleCount
+#print axioms Fiber323.chooseFinite
+#print axioms Fiber323.scan
+#print axioms Fiber323.dscan
+#print axioms Fiber323.scanC
+#print axioms Fiber323.scanInj
+#print axioms Fiber323.signs
+#print axioms Fiber323.traces
+#print axioms Fiber323.signsAt
+#print axioms Fiber323.signsPow
+#print axioms Fiber323.signsC
+#print axioms Fiber323.dtraces
+#print axioms Fiber323.traceAt
+#print axioms Fiber323.pool
+#print axioms Fiber323.poolCount
+#print axioms Fiber323.inPool
+#print axioms Fiber323.hitTrace
+#print axioms Fiber323.traceSupport
+#print axioms Fiber323.traceRows
+#print axioms Fiber323.marks
+#print axioms Fiber323.markAt
+#print axioms Fiber323.markSub
+#print axioms Fiber323.markRows
+#print axioms Fiber323.codes
+#print axioms Fiber323.bound
+#print axioms Fiber323.dcode
+#print axioms Fiber323.codesIn
+#print axioms Fiber323.boundCount
+#print axioms Fiber323.codesSmall
+#print axioms Fiber323.recover
+#print axioms Fiber323.Level
+#print axioms Fiber323.upperX
+#print axioms Fiber323.upperC
+#print axioms Fiber323.change
+#print axioms Fiber323.dchange
+#print axioms Fiber323.changed
+#print axioms Fiber323.changeTuple
+#print axioms Fiber323.colOff
+#print axioms Fiber323.colOn
+#print axioms Fiber323.Reserve
+#print axioms Fiber323.reserveSub
+#print axioms Fiber323.shapeEq
+#print axioms Fiber323.sameRow
+#print axioms Fiber323.changeValid
+#print axioms Fiber323.changeInj
+#print axioms Fiber323.cell
+#print axioms Fiber323.cellAt
+#print axioms Fiber323.Stable
+#print axioms Fiber323.vary
+#print axioms Fiber323.bottom
+#print axioms Fiber323.switching
+#print axioms Fiber323.emptySmall
+#print axioms Fiber323.cover
+#print axioms Fiber323.exc
+#print axioms Fiber323.excAt
+#print axioms Fiber323.Rigid
+#print axioms Fiber323.excSmall
+#print axioms Fiber323.rebuild
+#print axioms Fiber323.drebuild
+#print axioms Fiber323.fit
+#print axioms Fiber323.Classifier
+#print axioms Fiber323.idx
+#print axioms Fiber323.classifier
+#print axioms Fiber323.On
+#print axioms Fiber323.tuples
+#print axioms Fiber323.level
+#print axioms Fiber323.tupleAt
+#print axioms Fiber323.atLevel
+#print axioms Fiber323.stable
+#print axioms Fiber323.Separated
+#print axioms Fiber323.fixed
+#print axioms Fiber323.fitRigid
+#print axioms Fiber323.finiteCase
+#print axioms Fiber323.smallLevel
+#print axioms Fiber323.casesOn
+#print axioms Fiber323.liftArg
+#print axioms Fiber323.dLift
+#print axioms Fiber323.liftRepr
+#print axioms Fiber323.liftValid
+#print axioms Fiber323.liftReflect
+#print axioms Fiber323.actualLevel
+#print axioms Fiber323.levelImage
+#print axioms Fiber323.unoriented
+#print axioms Fiber323.ordered
+#print axioms Fiber323.dispatch
+#print axioms Fiber323.mixedMaps
+#print axioms Fiber323.ddispatch
+#print axioms Fiber323.evalAt
+#print axioms Fiber323.pullback
+#print axioms Fiber323.OnCopy
+#print axioms Fiber323.imageFiber
+#print axioms Fiber323.memPull
+#print axioms Fiber323.onCopy
+#print axioms Fiber323.fromCopy
+#print axioms Fiber323.memImage
+#print axioms Fiber323.pull_eq
+#print axioms Fiber323.image_eq
+#print axioms Fiber323.fiber_sizes_3_2_3
+#print axioms Fiber323.AllFibers
+#print axioms Fiber323.sameCopy
+#print axioms Fiber323.from321
+#print axioms Fiber323.fromProjection
+#print axioms Fiber323.fromOrdinalOwner
+#print axioms Fiber323.dpull
+#print axioms Fiber323.dimage
+#print axioms Fiber323.levelGraphs
+#print axioms Fiber323.dAll
+#print axioms Fiber323.formulaAll
+#print axioms Fiber323.Classifier.mk
+#print axioms Fiber323.Classifier.kernel
+#print axioms Fiber323.Classifier.definable
+#print axioms Fiber323.Classifier.stay
+#print axioms Fiber323.Classifier.compare
