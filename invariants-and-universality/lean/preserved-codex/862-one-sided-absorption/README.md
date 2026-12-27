@@ -1,0 +1,7 @@
+# Checked scope for §8.6.2: one-sided absorption
+
+[Exact combined reduction](src/IU862Reduction.lean), `IU862.Native.Bridge.one_sided_absorption_scope`, proves reverse strictness, the transferred fair-law clauses, and the equivalence with exclusion of `PredecessorEscape` in the actual internal model. The remaining representation of an arbitrary strict predecessor is not assumed, and no whole numbered result is claimed.
+
+[Actual native fair measure](src/IU862Fair.lean) and [uniqueness and shifts](src/IU862FairUnique.lean) provide the same-model probability graph, its unique fair law, and the coded shifted family. [Original scope and dependency record](README.original.md), [47 exact source-bound strict and named-kernel receipts](source-order.tsv), [original audit, first ordered part](receipts/audit.log.part-001), and [portable source order](PORTABLE-SOURCE-ORDER.tsv.part-001) record the 673 declarations and the 33 displayed standard-axiom reports. Five direct Mathlib inputs are pinned to the verified official Mathlib revision; existing project sources are reused by exact public Git blob.
+
+[Original crosswalk](ORIGINAL-CROSSWALK.tsv.part-001) accounts for all 943 checked shared-handoff members and the checksum file. The original source and all useful text evidence are retained, with historical machine path labels and ordered splitting only where needed. Existing public source bodies and compiled objects are not recopied. The supplied shared handoff file directory was not changed.

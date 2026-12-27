@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+test -f gate/gate.ok
+export PATH="ORIGINAL_TOOLCHAIN_ROOT/lean-4.35.0-linux/bin:$PATH"
+export LEAN_PATH="$PWD/lib:$(cat ingress/effective-path)"
+export LEAN_NUM_THREADS=1
+name=$1
+[[ "$name" =~ ^IU862[A-Za-z0-9]+$ ]]
+test -s "src/$name.lean"
+test ! -e "ingress/lib/$name.olean"
+test ! -e "lib/$name.olean"
+test "$(df --output=avail -k . | tail -1)" -gt 98304
+exec 9>receipts/compile.lock
+flock -x 9
+file="src/$name.lean"
+obj="lib/$name.olean"
+log="receipts/$name.compile.log"
+cmd=(lean -t0 -j1 -DautoImplicit=false -DwarningAsError=true -R src -o "$obj" "$file")
+{
+  printf '%q ' "${cmd[@]}"
+  printf '\n'
+  lean --version
+  sha256sum "$file"
+} > "$log"
+rc=0
+"${cmd[@]}" >> "$log" 2>&1 || rc=$?
+echo "exit $rc" >> "$log"
+if [ "$rc" -ne 0 ]; then cat "$log"; exit "$rc"; fi
+sha256sum "$obj" >> "$log"
+sha256sum "$file" "$obj" > "receipts/$name.sha256"
+cat "$log"

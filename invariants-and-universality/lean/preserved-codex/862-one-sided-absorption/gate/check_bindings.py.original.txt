@@ -1,0 +1,42 @@
+from pathlib import Path
+import hashlib,json,os
+P=Path('ORIGINAL_SHARED_PROOF_ROOT/IU862-native-handoff-20261226/ingress')
+def dig(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+def blob(f):
+ b=f.read_bytes()
+ return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()
+assert dig(P/'order.tsv')=='65d807aeb03a8591875ddcd4c1908497fe88fc93bb57eb2693d6f0a172caf46a'
+assert dig(P/'cache.json')=='57fc1b5fbe06a84e1efbd203894ca0c0ef63ea45bc86a0ab9024c1e2a3755e4b'
+rows=[r.split('\t') for r in (P/'order.tsv').read_text().splitlines()]
+old=json.loads((P/'cache.json').read_text())
+built={k:(h,s,o) for k,h,s,o in (r.split('\t') for r in (P/'built.tsv').read_text().splitlines())}
+assert len(rows)==249 and len(built)==221
+pins={"CohenModel":"7bb39127c35c27e1e88e726f0aaf27dc8dc189bbcb09de0bbd7d267228ef5016","IU823Sem":"fae066e9391c7fd30bb91db169772a3e2ac62978e20ea8e1f4b6981c78b74515","IU823Def":"cb1d8034ec5a3191414cb1ad1492e5373b0c2872bd479da3903aabecc8206baf","IU823LogicFO":"c43528ea5967b31b31853880cb5e0d9bc627d8aa2390525aac3451ae48ada321","IU823Tac":"1bed20eb59f13c3b5aa6a11e50453a395c2e22ae9413b8e44bda9d7f99c0a9d2","IU823Ord":"ecaba1932a8d40da9bae8f3f0ec3c72176558972af624416ffefaed4364f6d43","IU823IterFO":"8e31b9af79df64585e17f21779b272a2d47b1ab74ea6985b7dbfb7ccf57c11aa","IU823Pair":"9df2c19f939a96429a9a32cddf74caa4551b7e65a155cf266124cbfba6414d3f","IU823Functions":"e0b0711f9536234f49c4c7f17b85aec2e3b79e427a2493d574d653fb458ec037","IU823Machine":"873b659ba1c70b8c7e17945ed1c8193331dfd8b6927f62021934fec0af16a57c","IU823Finite":"eae8275ee38c210d7ec861456cda37cb928ecfaaa9edc72eda1364078ed1a35b","IU823PC":"1706a5d4315ba88d3f3f33a058fb18a6db0495a38bdf88e21928071c8887e23f","IU823Ops":"e0b04a2758a16605c10454b78ba20806c680bda00a21b9e70ddc0b6acd3132db","IU823Real":"8761d9cbd0fc74dd9c52a945ba4f5ba641c3ca39c8f7e5662331386cfff338bd","IU823Join":"8f38008d686ed8c9a181550409a4b84e08abc3bf7fd33ea817189b0b152d2bb2","IU823WordsFO":"4eea4d2d7841150898edadf81c9504b73fe1452021b82b8d8eca6cfd7fb54d95","IU823Game":"fbe4b705268aa8a7825cdd63acc138e017a4bbe36c987a2bad6d96a91f3aec8a","IU823Runs":"c2dd9ce088750bd5c1e0199f1d830108040a5e9a243057a31a2886788c4a0ecf"}
+known=set(['Lean','Mathlib.ModelTheory.Definability'])
+print('module\torigin\tpath\tgit\tsource_sha256_or_git_only\tobject_sha256\timports')
+for n,p,h,deps in rows:
+ assert all(k in known for k in deps.split(',') if k),n
+ obj=P/'lib'/(n+'.olean')
+ oh=dig(obj)
+ if n in old:
+  assert oh==old[n]
+  src=obj.resolve().with_suffix('.lean')
+  if n in pins:assert pins[n]==oh
+  else:assert blob(src)==h
+  kind='cache'
+ else:
+  src=P/'src'/(n+'.lean')
+  assert blob(src)==h and (h,dig(src),oh)==built[n]
+  kind='compiled'
+ assert b'eb6cafb7290e8bd5f2937522d8d804f58f02bafc' in obj.open('rb').read(90)
+ print(n,kind,'invariants-and-universality/lean/'+p,h,('git-only' if n in pins else dig(src)),oh,deps,sep='\t')
+ known.add(n)
+for row in (P/'mathlib.tsv').read_text().splitlines():
+ k,h=row.split('\t')
+ n='Mathlib.ModelTheory.'+k
+ p=Path('Mathlib/ModelTheory')/(k+'.lean')
+ f=Path('ORIGINAL_REPOSITORY_CHECKOUT/iu482/mathlib')/p
+ obj=P/'lib'/p.with_suffix('.olean')
+ assert blob(f)==h and (h,dig(f),dig(obj))==built[n]
+ print(n,'mathlib',p,h,dig(f),dig(obj),'',sep='\t')
+assert dig(P.parent/'return-marker.txt')=='ed07983ff25c3db4108717309c7ed66639ea8ef0ab4f55842d5f47eab3dccb4d'

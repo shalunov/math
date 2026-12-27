@@ -1,0 +1,47 @@
+from pathlib import Path
+import os, sys, subprocess, time, hashlib, json, shutil, concurrent.futures, urllib.request
+P=Path('ORIGINAL_SHARED_PROOF_ROOT/IU862-native-handoff-20261226/ingress')
+T=Path('ORIGINAL_TOOLCHAIN_ROOT/lean-4.35.0-linux')
+M=Path('ORIGINAL_REPOSITORY_CHECKOUT/iu482/mathlib')
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+assert digest(P/'order.tsv')=='65d807aeb03a8591875ddcd4c1908497fe88fc93bb57eb2693d6f0a172caf46a'
+assert digest(P/'cache.json')=='57fc1b5fbe06a84e1efbd203894ca0c0ef63ea45bc86a0ab9024c1e2a3755e4b'
+assert digest(P/'mathlib.tsv')=='d1f9e270f450ecf46e034e8d3229a89a573ce22982fa8a0f9f6a3623fc3739c5'
+assert digest(P/'leanpath')=='6af78d32bbbbcc5da3529db6c87182a8edac8a705758d023e7961a6b7986543f'
+rows=[s.split('\t') for s in (P/'order.tsv').read_text().splitlines()]
+cache=json.loads((P/'cache.json').read_text())
+assert len(rows)==249 and len(cache)==33
+for k,h in cache.items(): assert digest(P/'lib'/(k+'.olean'))==h
+def stage(row):
+ n,p,h,_=row
+ if n in cache:return
+ f=P/'src'/(n+'.lean')
+ assert f.exists()
+ assert blob(f.read_bytes())==h,n
+paths=(P/'leanpath').read_text().split(':')
+paths.append(paths.pop(1))
+(P/'effective-path').write_text(':'.join(paths))
+env={**os.environ,'LEAN_PATH':':'.join(paths),'LEAN_NUM_THREADS':'1'}
+clock=time.monotonic()
+def build(n,src,root,out,h):
+ assert not out.exists() and blob(src.read_bytes())==h,n
+ free=shutil.disk_usage(P).free
+ assert free>128*2**20 and time.monotonic()-clock<1800,(n,free)
+ cmd=[str(T/'bin/lean'),'-t0','-j1','-R',str(root),'-o',str(out),str(src)]
+ with (P/'logs'/(n+'.build.log')).open('x') as log:
+  print('RUN',n,round(time.monotonic()-clock,1),free,flush=True)
+  print(json.dumps(cmd),file=log,flush=True)
+  rc=subprocess.run(cmd,cwd=P,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=150).returncode
+  print('exit',rc,file=log)
+ if rc: raise RuntimeError(n,(P/'logs'/(n+'.build.log')).read_text()[:1200])
+ with (P/'built.tsv').open('a') as a:print(n,h,digest(src),digest(out),sep='\t',file=a)
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:list(pool.map(stage,rows))
+print('VERIFIED 216 PUBLIC SOURCES AND 33 CACHED OBJECTS',flush=True)
+for s in (P/'mathlib.tsv').read_text().splitlines():
+ n,h=s.split('\t')
+ build('Mathlib.ModelTheory.'+n,M/'Mathlib/ModelTheory'/(n+'.lean'),M,P/'lib/Mathlib/ModelTheory'/(n+'.olean'),h)
+for n,p,h,_ in rows:
+ if n not in cache:build(n,P/'src'/(n+'.lean'),P/'src',P/'lib'/(n+'.olean'),h)
+for k,h in cache.items():assert digest(P/'lib'/(k+'.olean'))==h
+print('COMPLETE',round(time.monotonic()-clock,1),flush=True)

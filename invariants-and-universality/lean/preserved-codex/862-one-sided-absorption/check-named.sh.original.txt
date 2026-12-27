@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+test -f gate/gate.ok
+export PATH="ORIGINAL_TOOLCHAIN_ROOT/lean-4.35.0-linux/bin:$PATH"
+export LEAN_PATH="$PWD/lib:$(cat ingress/effective-path)"
+export LEAN_NUM_THREADS=1
+for name in "$@"; do
+  [[ "$name" =~ ^IU862[A-Za-z0-9]+$ ]]
+  test ! -e "ingress/lib/$name.olean"
+  test -e "lib/$name.olean"
+  sha256sum -c "receipts/$name.sha256"
+  log="receipts/$name.kernel.log"
+  test ! -e "$log"
+  echo "leanchecker --verbose $name" > "$log"
+  rc=0
+  leanchecker --verbose "$name" >> "$log" 2>&1 || rc=$?
+  echo "exit $rc" >> "$log"
+  cat "$log"
+  test "$rc" -eq 0
+  grep -Fx "replaying $name" "$log"
+done
