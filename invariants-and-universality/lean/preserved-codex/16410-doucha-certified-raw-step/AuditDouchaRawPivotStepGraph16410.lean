@@ -1,0 +1,18 @@
+import DouchaRawPivotStepGraph16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.dRawMarkedPivotNode
+#print axioms IU16410.DouchaMixed.raw_marked_pivot_node_iff
+#print axioms IU16410.DouchaMixed.processed_pivot_marks_exists
+#print axioms IU16410.DouchaMixed.processed_pivot_marks_succ
+#print axioms IU16410.DouchaMixed.dRawOtherPivotReads
+#print axioms IU16410.DouchaMixed.raw_other_pivot_reads_iff
+#print axioms IU16410.DouchaMixed.dRawAtPivotCap
+#print axioms IU16410.DouchaMixed.raw_at_pivot_cap_of_terminal
+#print axioms IU16410.DouchaMixed.dRawSelectedPivotStep
+#print axioms IU16410.DouchaMixed.pivot_cap_read_terminal
+#print axioms IU16410.DouchaMixed.radius_le_of_same_terminal_code
+#print axioms IU16410.DouchaMixed.certified_selected_raw_successor
+#print axioms IU16410.DouchaMixed.raw_selected_pivot_edge_graph
+#print axioms IU16410.DouchaMixed.checked_selected_pivot_edge

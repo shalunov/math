@@ -1,0 +1,11 @@
+import DouchaInactiveRawPivot16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.dRawInactivePivotNode
+#print axioms IU16410.DouchaMixed.raw_inactive_pivot_node_iff
+#print axioms IU16410.DouchaMixed.inactive_seed_marks_all
+#print axioms IU16410.DouchaMixed.terminal_at_larger_radius
+#print axioms IU16410.DouchaMixed.dRawInactivePivotStep
+#print axioms IU16410.DouchaMixed.raw_inactive_pivot_edge_graph
+#print axioms IU16410.DouchaMixed.certified_inactive_raw_successor

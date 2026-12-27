@@ -1,0 +1,5 @@
+import IU4101PathPrefixTransport
+#check IU4101PathPrefixTransport.slot_iff_prefix_digits
+#print axioms IU4101PathPrefixTransport.slot_iff_prefix_digits
+#check IU4101PathPrefixTransport.moved_path_injective
+#print axioms IU4101PathPrefixTransport.moved_path_injective

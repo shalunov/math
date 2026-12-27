@@ -1,0 +1,3 @@
+import IU4101CanonicalPaths
+#check IU4101CanonicalPaths.canonical_limit_paths
+#print axioms IU4101CanonicalPaths.canonical_limit_paths
