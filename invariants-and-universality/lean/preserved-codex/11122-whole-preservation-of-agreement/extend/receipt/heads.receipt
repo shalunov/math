@@ -1,0 +1,363 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/heads.stdin
+LEAN_PATH @ORIGINAL_BUILD_ROOT@/extend/obj:@ORIGINAL_BUILD_ROOT@/integral/obj:@ORIGINAL_BUILD_ROOT@/budget/obj:@ORIGINAL_BUILD_ROOT@/length/obj:@ORIGINAL_BUILD_ROOT@/rise/obj:@ORIGINAL_BUILD_ROOT@/agreement/obj:@ORIGINAL_BUILD_ROOT@/rayeval/obj:@ORIGINAL_BUILD_ROOT@/rayrecipes/obj:@ORIGINAL_BUILD_ROOT@/depthtwo/obj:@ORIGINAL_BUILD_ROOT@/opentrace/obj:@ORIGINAL_BUILD_ROOT@/retainedbits/obj:@ORIGINAL_BUILD_ROOT@/indices/obj:@ORIGINAL_BUILD_ROOT@/groundjoin/obj:@ORIGINAL_BUILD_ROOT@/symbols/obj:@ORIGINAL_BUILD_ROOT@/thinning/obj:@ORIGINAL_BUILD_ROOT@/residual/obj:@ORIGINAL_BUILD_ROOT@/atomroster/obj:@ORIGINAL_BUILD_ROOT@/atomtier/obj:@ORIGINAL_BUILD_ROOT@/intervalprice/obj:@ORIGINAL_BUILD_ROOT@/coverlower/obj:@ORIGINAL_BUILD_ROOT@/openprice/obj:@ORIGINAL_BUILD_ROOT@/rational/obj:@ORIGINAL_BUILD_ROOT@/binary/obj:@ORIGINAL_BUILD_ROOT@/chart/obj:@ORIGINAL_BUILD_ROOT@/serial/obj:@ORIGINAL_BUILD_ROOT@/signed/obj:@ORIGINAL_BUILD_ROOT@/approx/obj:@ORIGINAL_BUILD_ROOT@/reader/obj:@ORIGINAL_BUILD_ROOT@/claim/math/.lake/build/lib/lean:@ORIGINAL_BUILD_ROOT@/claim/math/.lake/packages/Cli/.lake/build/lib/lean:@ORIGINAL_BUILD_ROOT@/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:@ORIGINAL_BUILD_ROOT@/claim/math/.lake/packages/Qq/.lake/build/lib/lean:@ORIGINAL_BUILD_ROOT@/claim/math/.lake/packages/aesop/.lake/build/lib/lean:@ORIGINAL_BUILD_ROOT@/claim/math/.lake/packages/batteries/.lake/build/lib/lean:@ORIGINAL_BUILD_ROOT@/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:@ORIGINAL_BUILD_ROOT@/claim/math/.lake/packages/plausible/.lake/build/lib/lean:@ORIGINAL_BUILD_ROOT@/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/heads.stdin 6f5604c2206bb6f5a4a5fa342f233a9b84a335a113f36b1a5fcd11454bbaba2d
+input obj/IU11122PreservationOfAgreement.olean 13f76b91e8435b6ad3e6089f52843dd1f1c12dd2eb41a78393a63c4a94f1d26e
+@IU11122.cut_total : ∀ {V : IU16410.ZFCModel} {x y : V.obj},
+  IU11122.SignedCut V x → IU11122.SignedCut V y → V.sub x y ∨ V.sub y x
+@IU11122.cut_chain : ∀ {V : IU16410.ZFCModel} {x y z : V.obj}, V.sub x y → V.sub y z → V.sub x z
+@IU11122.cut_gap : ∀ {V : IU16410.ZFCModel} {x y : V.obj}, ¬V.sub y x → ∃ q, V.mem q y ∧ ¬V.mem q x
+@IU11122.cut_round : ∀ {V : IU16410.ZFCModel} {y q : V.obj},
+  IU11122.SignedCut V y → V.mem q y → ∃ r, V.mem r y ∧ IU11122.LessQ V q r
+@IU11122.cut_below : ∀ {V : IU16410.ZFCModel} {x p q : V.obj},
+  IU11122.SignedCut V x → IU11122.LessQ V p q → V.mem q x → V.mem p x
+@IU11122.cut_cross : ∀ {V : IU16410.ZFCModel} {x p q : V.obj},
+  IU11122.SignedCut V x → V.mem p x → IU11122.SignedQ V q → ¬V.mem q x → IU11122.LessQ V p q
+def IU11122.UnderCode : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V x q => ∃ r, IU11122.LessQ V r q ∧ ¬V.mem r x
+IU11122.dUnderCode : ∀ (V : IU16410.ZFCModel) (x q : ℕ), V.D fun s => IU11122.UnderCode V (s x) (s q)
+@IU11122.UnderCode.no : ∀ {V : IU16410.ZFCModel} {x q : V.obj},
+  IU11122.UnderCode V x q → IU11122.SignedCut V x → ¬V.mem q x
+@IU11122.UnderCode.lower : ∀ {V : IU16410.ZFCModel} {x y q : V.obj},
+  IU11122.UnderCode V x q → V.sub y x → IU11122.UnderCode V y q
+@IU11122.UnderCode.raise : ∀ {V : IU16410.ZFCModel} {x q r : V.obj},
+  IU11122.UnderCode V x q → IU11122.LessQ V q r → IU11122.UnderCode V x r
+@IU11122.gap_bands : ∀ {V : IU16410.ZFCModel} {x y : V.obj},
+  IU11122.SignedCut V y → ¬V.sub y x → ∃ l r, IU11122.LessQ V l r ∧ ¬V.mem l x ∧ V.mem r y
+@IU11122.member_positive_side : ∀ {V : IU16410.ZFCModel} {x q : V.obj},
+  IU11122.SignedCut V x →
+    V.mem q x →
+      ∃ l r, IU11122.OpenTest V l r x ∧ ∀ (y : V.obj), IU11122.SignedCut V y → IU11122.OpenTest V l r y → V.mem q y
+@IU11122.member_negative_side : ∀ {V : IU16410.ZFCModel} {x q : V.obj},
+  IU11122.SignedCut V x →
+    IU11122.UnderCode V x q →
+      ∃ l r,
+        IU11122.OpenTest V l r x ∧
+          ∀ (y : V.obj), IU11122.SignedCut V y → IU11122.OpenTest V l r y → IU11122.UnderCode V y q
+def IU11122.Stair : {V : IU16410.ZFCModel} →
+  IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → IU11121.ProductSpace.N V → V.obj → V.obj → Prop :=
+fun {V} A B D q p =>
+  ∃ i j k,
+    0 < j ∧
+      i + k = j ∧
+        IU11122.Rise V q (IU11121.ProductSpace.frac i j) ∧
+          ∃ u v,
+            p = V.ordered u v ∧ IU11122.Tick (A * j + i) (B * j) (D * j) u ∧ IU11122.Tick (A * j + k) (B * j) (D * j) v
+def IU11122.RawStair : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V a b d q p =>
+  ∃ i j k r x y t m n u v,
+    V.mem i V.omega ∧
+      V.mem j V.omega ∧
+        V.mem k V.omega ∧
+          j ≠ V.empty ∧
+            IU11121.NatAdd V.toSets i k j ∧
+              r = V.ordered i j ∧
+                IU11122.Rise V q r ∧
+                  IU11121.NatMul V.toSets a j x ∧
+                    IU11121.NatMul V.toSets b j y ∧
+                      IU11121.NatMul V.toSets d j t ∧
+                        IU11121.NatAdd V.toSets x i m ∧
+                          IU11121.NatAdd V.toSets x k n ∧
+                            p = V.ordered u v ∧ IU11122.RawTick V m y t u ∧ IU11122.RawTick V n y t v
+IU11122.dRawStair : ∀ (V : IU16410.ZFCModel) (a b d q p : ℕ),
+  V.D fun z => IU11122.RawStair V (z a) (z b) (z d) (z q) (z p)
+@IU11122.stair_raw : ∀ {V : IU16410.ZFCModel} {p q : V.obj} {A B D : IU11121.ProductSpace.N V},
+  IU11122.RawStair V A.val B.val D.val q p ↔ IU11122.Stair A B D q p
+@IU11122.stair_band : ∀ {V : IU16410.ZFCModel} {r l z : V.obj} {A B D I₀ J₀ : IU11121.ProductSpace.N V},
+  0 < D →
+    0 < J₀ →
+      0 < I₀ →
+        I₀ < J₀ →
+          IU11122.Tick A B D l →
+            IU11122.Tick (A + 1) B D r →
+              IU11122.Tick (A * J₀ + I₀) (B * J₀) (D * J₀) z → IU11122.LessQ V l z ∧ IU11122.LessQ V z r
+@IU11122.stair_order : ∀ {V : IU16410.ZFCModel} {x y : V.obj} {A B D I₀ J₀ H₀ K₀ : IU11121.ProductSpace.N V},
+  0 < D →
+    0 < J₀ →
+      0 < K₀ →
+        IU11122.Tick (A * J₀ + I₀) (B * J₀) (D * J₀) x →
+          IU11122.Tick (A * K₀ + H₀) (B * K₀) (D * K₀) y → I₀ * K₀ < H₀ * J₀ → IU11122.LessQ V x y
+@IU11122.internal_transition : ∀ {V : IU16410.ZFCModel} {x y : V.obj},
+  IU11122.SignedCut V x →
+    IU11122.SignedCut V y →
+      ¬V.sub y x → ∃ A B D, 0 < D ∧ ∃ l r, IU11122.Tick A B D l ∧ IU11122.Tick (A + 1) B D r ∧ ¬V.mem l x ∧ V.mem r y
+@IU11122.stair_exists : ∀ {V : IU16410.ZFCModel} {q : V.obj} (A B D : IU11121.ProductSpace.N V),
+  IU11122.SignedQ V q → ∃ u v, IU11122.Stair A B D q (V.ordered u v)
+@IU11122.stair_range : ∀ {V : IU16410.ZFCModel} {u v q r l : V.obj} {A B D : IU11121.ProductSpace.N V},
+  0 < D →
+    IU11122.Tick A B D l →
+      IU11122.Tick (A + 1) B D r →
+        IU11122.Stair A B D q (V.ordered u v) →
+          (IU11122.LessQ V l u ∧ IU11122.LessQ V u r) ∧ IU11122.LessQ V l v ∧ IU11122.LessQ V v r
+@IU11122.stair_nested : ∀ {V : IU16410.ZFCModel} {u v q r t s : V.obj} {A B D : IU11121.ProductSpace.N V},
+  0 < D →
+    IU11122.LessQ V q r →
+      IU11122.Stair A B D q (V.ordered u v) →
+        IU11122.Stair A B D r (V.ordered s t) → IU11122.LessQ V u s ∧ IU11122.LessQ V t v
+def IU11122.TransitionRow : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V i j d a b x q =>
+  V.mem q a ∧ V.mem q b ∨
+    ∃ u v w,
+      w = V.ordered u v ∧ IU11122.RawStair V i j d q w ∧ (V.mem q a ∧ IU11122.UnderCode V x v ∨ V.mem q b ∧ V.mem u x)
+IU11122.dTransitionRow : ∀ (V : IU16410.ZFCModel) (i j d a b x q : ℕ),
+  V.D fun s => IU11122.TransitionRow V (s i) (s j) (s d) (s a) (s b) (s x) (s q)
+def IU11122.LocalWindow : (V : IU16410.ZFCModel) → V.obj → (V.obj → Prop) → Prop :=
+fun V x P => ∃ l r, IU11122.OpenTest V l r x ∧ ∀ (y : V.obj), IU11122.SignedCut V y → IU11122.OpenTest V l r y → P y
+@IU11122.LocalWindow.weaken : ∀ {V : IU16410.ZFCModel} {x : V.obj} {P R : V.obj → Prop},
+  IU11122.LocalWindow V x P → (∀ (y : V.obj), IU11122.SignedCut V y → P y → R y) → IU11122.LocalWindow V x R
+@IU11122.LocalWindow.at_self : ∀ {V : IU16410.ZFCModel} {x : V.obj} {P : V.obj → Prop},
+  IU11122.LocalWindow V x P → IU11122.SignedCut V x → P x
+@IU11122.trivial_window : ∀ {V : IU16410.ZFCModel} {x : V.obj} {P : V.obj → Prop},
+  IU11122.SignedCut V x → (∀ (y : V.obj), IU11122.SignedCut V y → P y) → IU11122.LocalWindow V x P
+@IU11122.transition_open : ∀ {V : IU16410.ZFCModel} {i j x b a d q : V.obj},
+  IU11122.SignedCut V x →
+    IU11122.TransitionRow V i j d a b x q → IU11122.LocalWindow V x fun y => IU11122.TransitionRow V i j d a b y q
+@IU11122.transition_off : ∀ {V : IU16410.ZFCModel} {x b a q r : V.obj} {A B D : IU11121.ProductSpace.N V},
+  IU11122.SignedCut V a →
+    IU11122.SignedCut V b →
+      IU11122.SignedCut V x →
+        0 < D →
+          IU11122.LessQ V q r →
+            ¬IU11122.TransitionRow V A.val B.val D.val a b x q →
+              IU11122.LocalWindow V x fun y => ¬IU11122.TransitionRow V A.val B.val D.val a b y r
+def IU11122.RoundedTransition : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V i j d a b x y => ∀ (q : V.obj), V.mem q y ↔ ∃ r, IU11122.LessQ V q r ∧ IU11122.TransitionRow V i j d a b x r
+IU11122.dRoundedTransition : ∀ (V : IU16410.ZFCModel) (i j d a b x y : ℕ),
+  V.D fun s => IU11122.RoundedTransition V (s i) (s j) (s d) (s a) (s b) (s x) (s y)
+def IU11122.BetweenValues : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V a b y => V.sub a y ∧ V.sub y b ∨ V.sub b y ∧ V.sub y a
+@IU11122.rounded_between : ∀ {V : IU16410.ZFCModel} {i j x y b a d : V.obj},
+  IU11122.SignedCut V a →
+    IU11122.SignedCut V b → IU11122.RoundedTransition V i j d a b x y → IU11122.BetweenValues V a b y
+@IU11122.rounded_cut : ∀ {V : IU16410.ZFCModel} {i j x y b a d : V.obj},
+  IU11122.SignedCut V a → IU11122.SignedCut V b → IU11122.RoundedTransition V i j d a b x y → IU11122.SignedCut V y
+@IU11122.transition_map : ∀ {V : IU16410.ZFCModel} {b a S : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.SignedCut V a →
+      IU11122.SignedCut V b →
+        ∀ (i j d : V.obj),
+          ∃ g, V.Map g S S ∧ ∀ (x : V.obj), V.mem x S → IU11122.RoundedTransition V i j d a b x (V.app g x)
+@IU11122.transition_continuous : ∀ {V : IU16410.ZFCModel} {b a g S : V.obj} {A B D : IU11121.ProductSpace.N V},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.SignedCut V a →
+      IU11122.SignedCut V b →
+        0 < D →
+          V.Map g S S →
+            (∀ (x : V.obj), V.mem x S → IU11122.RoundedTransition V A.val B.val D.val a b x (V.app g x)) →
+              IU11122.LineContinuous V S g
+@IU11122.transition_ends : ∀ {V : IU16410.ZFCModel} {x y b u v a r l : V.obj} {A B D : IU11121.ProductSpace.N V},
+  IU11122.SignedCut V a →
+    IU11122.SignedCut V b →
+      IU11122.SignedCut V x →
+        IU11122.SignedCut V y →
+          0 < D →
+            IU11122.Tick A B D l →
+              IU11122.Tick (A + 1) B D r →
+                ¬V.mem l x →
+                  V.mem r y →
+                    IU11122.RoundedTransition V A.val B.val D.val a b x u →
+                      IU11122.RoundedTransition V A.val B.val D.val a b y v → u = a ∧ v = b
+def IU11122.CutPath : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S f x y g =>
+  IU11122.LineContinuous V S g ∧
+    V.app g x = V.app f x ∧
+      V.app g y = V.app f y ∧ ∀ (z : V.obj), V.mem z S → IU11122.BetweenValues V (V.app f x) (V.app f y) (V.app g z)
+@IU11122.cut_path : ∀ {V : IU16410.ZFCModel} {x y f S : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    V.Map f S S → V.mem x S → V.mem y S → V.sub x y → ∃ g, IU11122.CutPath V S f x y g
+def IU11122.RayValue : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V i q x => i = V.empty ∧ V.mem q x ∨ i ≠ V.empty ∧ IU11122.UnderCode V x q
+def IU11122.PathOpen : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V S Q g =>
+  ∀ (i q x u : V.obj),
+    V.mem q Q →
+      V.mem x S →
+        V.atPair g x u →
+          IU11122.RayValue V i q u →
+            ∃ l r,
+              IU11122.LessQ V l r ∧
+                IU11122.OpenTest V l r x ∧
+                  ∀ (y v : V.obj), V.mem y S → V.atPair g y v → IU11122.OpenTest V l r y → IU11122.RayValue V i q v
+def IU11122.PathEntry : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S Q f x y g =>
+  IU11122.PathOpen V S Q g ∧
+    ∃ a b,
+      V.atPair f x a ∧
+        V.atPair f y b ∧
+          V.atPair g x a ∧ V.atPair g y b ∧ ∀ (z w : V.obj), V.mem z S → V.atPair g z w → IU11122.BetweenValues V a b w
+IU11122.dPathEntry : ∀ (V : IU16410.ZFCModel) (S Q f x y g : ℕ),
+  V.D fun s => IU11122.PathEntry V (s S) (s Q) (s f) (s x) (s y) (s g)
+@IU11122.path_open_iff : ∀ {V : IU16410.ZFCModel} {g S Q : V.obj},
+  (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) →
+    V.Map g S S → (IU11122.PathOpen V S Q g ↔ IU11122.LineContinuous V S g)
+@IU11122.path_entry_iff : ∀ {V : IU16410.ZFCModel} {x y f g S Q : V.obj},
+  (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) →
+    V.Map f S S → V.Map g S S → V.mem x S → V.mem y S → (IU11122.PathEntry V S Q f x y g ↔ IU11122.CutPath V S f x y g)
+def IU11122.LeftEdge : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V T x a => V.mem a T ∧ V.sub a x ∧ ∀ (t : V.obj), V.mem t T → V.sub t x → V.sub t a
+def IU11122.RightEdge : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V T x a => V.mem a T ∧ V.sub x a ∧ ∀ (t : V.obj), V.mem t T → V.sub x t → V.sub a t
+@IU11122.left_edge : ∀ {V : IU16410.ZFCModel} {x w t S T : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenOnLine V S w →
+      IU11121.Diff V.toSets S w T → V.mem x S → V.mem t T → V.sub t x → ∃ a, IU11122.LeftEdge V T x a
+@IU11122.right_edge : ∀ {V : IU16410.ZFCModel} {x w t S T : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenOnLine V S w →
+      IU11121.Diff V.toSets S w T → V.mem x S → V.mem t T → V.sub x t → ∃ a, IU11122.RightEdge V T x a
+def IU11122.Bracket : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V T x a b =>
+  V.mem a T ∧
+    V.mem b T ∧
+      (∀ (t : V.obj), V.mem t T → V.sub t x → V.sub t a ∧ V.sub a x) ∧
+        (∀ (t : V.obj), V.mem t T → V.sub x t → V.sub b t ∧ V.sub x b) ∧ (a = b ∨ V.sub a x ∧ V.sub x b)
+IU11122.dBracket : ∀ (V : IU16410.ZFCModel) (T x a b : ℕ), V.D fun s => IU11122.Bracket V (s T) (s x) (s a) (s b)
+@IU11122.make_bracket : ∀ {V : IU16410.ZFCModel} {x w t S T : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenOnLine V S w → IU11121.Diff V.toSets S w T → V.mem x S → V.mem t T → ∃ a b, IU11122.Bracket V T x a b
+@IU11122.Bracket.ordered : ∀ {V : IU16410.ZFCModel} {x b a T : V.obj}, IU11122.Bracket V T x a b → V.sub a b
+@IU11122.Bracket.unique : ∀ {V : IU16410.ZFCModel} {x b u v a T : V.obj},
+  IU11122.SignedCut V x → IU11122.SignedCut V a → IU11122.Bracket V T x a b → IU11122.Bracket V T x u v → a = u ∧ b = v
+def IU11122.SameGap : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V T x y => ∀ (t : V.obj), V.mem t T → (V.sub t x ↔ V.sub t y) ∧ (V.sub x t ↔ V.sub y t)
+@IU11122.Bracket.move : ∀ {V : IU16410.ZFCModel} {x y b a T : V.obj},
+  IU11122.Bracket V T x a b → IU11122.SameGap V T x y → IU11122.Bracket V T y a b
+def IU11122.pathAt : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj :=
+fun V e a b => V.app e (V.ordered a b)
+def IU11122.PathFamily : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S T f e => ∀ (a b : V.obj), V.mem a T → V.mem b T → V.sub a b → IU11122.CutPath V S f a b (IU11122.pathAt V e a b)
+def IU11122.FollowsPaths : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S T e g =>
+  ∀ (x : V.obj), V.mem x S → ∀ (a b : V.obj), IU11122.Bracket V T x a b → V.app g x = V.app (IU11122.pathAt V e a b) x
+@IU11122.collect_paths : ∀ {V : IU16410.ZFCModel} {f S T : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    V.Map f S S → V.sub T S → ∃ e X Y, V.Map e X Y ∧ V.Product T T X ∧ IU11122.PathFamily V S T f e
+@IU11122.assemble_paths : ∀ {V : IU16410.ZFCModel} {w f t S T : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenOnLine V S w →
+      IU11121.Diff V.toSets S w T →
+        V.Map f S S → V.mem t T → ∃ e g, IU11122.PathFamily V S T f e ∧ V.Map g S S ∧ IU11122.FollowsPaths V S T e g
+@IU11122.follows_on : ∀ {V : IU16410.ZFCModel} {x e f g S T : V.obj},
+  IU11122.PathFamily V S T f e → IU11122.FollowsPaths V S T e g → V.mem x S → V.mem x T → V.app g x = V.app f x
+@IU11122.same_gap_of_free : ∀ {V : IU16410.ZFCModel} {x y S T : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    V.sub T S →
+      V.mem x S →
+        V.mem y S →
+          (∀ (t : V.obj), V.mem t T → (V.sub x t → V.sub t y → False) ∧ (V.sub y t → V.sub t x → False)) →
+            IU11122.SameGap V T x y
+@IU11122.convex_test : ∀ {V : IU16410.ZFCModel} {x y r t l : V.obj},
+  IU11122.OpenTest V l r x → IU11122.OpenTest V l r y → V.sub x t → V.sub t y → IU11122.OpenTest V l r t
+@IU11122.same_gap_window : ∀ {V : IU16410.ZFCModel} {x w S T : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenOnLine V S w →
+      IU11121.Diff V.toSets S w T → V.mem x S → ¬V.mem x T → IU11122.LocalWindow V x (IU11122.SameGap V T x)
+@IU11122.path_local : ∀ {V : IU16410.ZFCModel} {x S : V.obj} {P : V.obj → Prop},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.LineOpen V S P → V.mem x S → P x → IU11122.LocalWindow V x P
+@IU11122.both_windows : ∀ {V : IU16410.ZFCModel} {x : V.obj} {P R : V.obj → Prop},
+  IU11122.SignedCut V x →
+    IU11122.LocalWindow V x P → IU11122.LocalWindow V x R → IU11122.LocalWindow V x fun y => P y ∧ R y
+def IU11122.PreservesBetween : (V : IU16410.ZFCModel) → (V.obj → Prop) → Prop :=
+fun V P => ∀ (a b z : V.obj), IU11122.BetweenValues V a b z → P a → P b → P z
+@IU11122.bracket_value : ∀ {V : IU16410.ZFCModel} {y b a e f g S T : V.obj} {P : V.obj → Prop},
+  IU11122.PathFamily V S T f e →
+    IU11122.FollowsPaths V S T e g →
+      IU11122.PreservesBetween V P →
+        V.mem y S → IU11122.Bracket V T y a b → P (V.app f a) → P (V.app f b) → P (V.app g y)
+@IU11122.from_left : ∀ {V : IU16410.ZFCModel} {x w e f g r l S T : V.obj} {P : V.obj → Prop},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenOnLine V S w →
+      IU11121.Diff V.toSets S w T →
+        IU11122.PathFamily V S T f e →
+          IU11122.FollowsPaths V S T e g →
+            IU11122.PreservesBetween V P →
+              (∀ (h : V.obj), IU11122.LineContinuous V S h → IU11122.LineOpen V S fun z => P (V.app h z)) →
+                V.mem x T →
+                  IU11122.OpenTest V l r x →
+                    (∀ (t : V.obj), V.mem t T → IU11122.OpenTest V l r t → P (V.app f t)) →
+                      IU11122.LocalWindow V x fun y => V.sub y x → P (V.app g y)
+@IU11122.from_right : ∀ {V : IU16410.ZFCModel} {x w e f g r l S T : V.obj} {P : V.obj → Prop},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenOnLine V S w →
+      IU11121.Diff V.toSets S w T →
+        IU11122.PathFamily V S T f e →
+          IU11122.FollowsPaths V S T e g →
+            IU11122.PreservesBetween V P →
+              (∀ (h : V.obj), IU11122.LineContinuous V S h → IU11122.LineOpen V S fun z => P (V.app h z)) →
+                V.mem x T →
+                  IU11122.OpenTest V l r x →
+                    (∀ (t : V.obj), V.mem t T → IU11122.OpenTest V l r t → P (V.app f t)) →
+                      IU11122.LocalWindow V x fun y => V.sub x y → P (V.app g y)
+@IU11122.extend_test : ∀ {V : IU16410.ZFCModel} {w e f g t S T : V.obj} {P : V.obj → Prop},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenOnLine V S w →
+      IU11121.Diff V.toSets S w T →
+        IU11122.PathFamily V S T f e →
+          IU11122.FollowsPaths V S T e g →
+            IU11122.PreservesBetween V P →
+              (∀ (h : V.obj), IU11122.LineContinuous V S h → IU11122.LineOpen V S fun z => P (V.app h z)) →
+                (IU11122.LineOpen V T fun z => P (V.app f z)) → V.mem t T → IU11122.LineOpen V S fun z => P (V.app g z)
+@IU11122.closed_line_extension : ∀ {V : IU16410.ZFCModel} {w f t S T : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.OpenOnLine V S w →
+      IU11121.Diff V.toSets S w T →
+        IU11122.LineContinuousOn V S f T →
+          V.mem t T → ∃ g, IU11122.LineContinuous V S g ∧ ∀ (x : V.obj), V.mem x T → V.app g x = V.app f x
+@IU11122.length_agreement_preservation : ∀ {V : IU16410.ZFCModel} {j k x b c z μ S : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G₀ : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G₀) {Ξ : V.obj}
+  {Y : (IU11121.Extension.extension P gen).obj},
+  (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) →
+    IU11122.Rays V S c →
+      IU11122.LengthAgreement V S →
+        V.sub Ξ S →
+          IU11122.UniversallyNullOn V S c Ξ →
+            V.Map z k Ξ →
+              V.InjOn z k →
+                (∀ (y : (IU11121.Extension.extension P gen).obj),
+                    (IU11121.Extension.extension P gen).mem y Y ↔
+                      IU11122.SignedCut (IU11121.Extension.extension P gen) y) →
+                  IU11122.LengthAgreement (IU11121.Extension.extension P gen) Y
+def IU11122.RealAgreement : IU16410.ZFCModel → Prop :=
+fun V => ∃ S, (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) ∧ IU11122.LengthAgreement V S
+def IU11122.UniversallyNullEmbedding : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V k =>
+  ∃ S c Z z,
+    (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) ∧
+      IU11122.Rays V S c ∧ V.sub Z S ∧ IU11122.UniversallyNullOn V S c Z ∧ V.Map z k Z ∧ V.InjOn z k
+@IU11122.real_agreement_on : ∀ {V : IU16410.ZFCModel} {S : V.obj},
+  (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) → (IU11122.RealAgreement V ↔ IU11122.LengthAgreement V S)
+@IU11122.preservation_of_agreement : ∀ {V : IU16410.ZFCModel} {j k x b μ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G₀ : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G₀),
+  IU11122.RealAgreement V →
+    IU11122.UniversallyNullEmbedding V k → IU11122.RealAgreement (IU11121.Extension.extension P gen)
+@IU11122.agreement_random_product : ∀ {V : IU16410.ZFCModel} {k : V.obj},
+  IU11122.RealAgreement V →
+    IU11122.UniversallyNullEmbedding V k →
+      ∃ j x b μ,
+        ∃ (fair : IU11121.FairProduct V.toSets k j x b μ),
+          Nonempty (IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)) ∧
+            ∀ (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)) (G₀ : Set V.obj)
+              (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G₀),
+              IU11122.RealAgreement (IU11121.Extension.extension P gen) ∧
+                ∃ R,
+                  R.bits = j ∧
+                    R.space = x ∧
+                      R.events = b ∧
+                        R.ν = μ ∧
+                          R.old = IU11121.Extension.check P gen ∧
+                            ∀ (p : V.obj), (IU11121.Extension.extension P gen).mem (R.old p) R.G ↔ p ∈ G₀
+@IU11122.agreement_extension_through : ∀ {V : IU16410.ZFCModel} {j k x b p μ : V.obj} [Countable V.obj]
+  (fair : IU11121.FairProduct V.toSets k j x b μ)
+  (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)),
+  IU11121.Positive V.toSets b μ p →
+    IU11122.RealAgreement V →
+      IU11122.UniversallyNullEmbedding V k →
+        ∃ G₀,
+          p ∈ G₀ ∧
+            ∃ (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G₀),
+              IU11122.RealAgreement (IU11121.Extension.extension P gen) ∧
+                (IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen p)
+                  (IU11121.Extension.filterObj P gen)
+exit 0
