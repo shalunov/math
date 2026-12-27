@@ -1,0 +1,1 @@
+§4.10.1 scoped limit logical occurrence: exact ordered label and word including actual lifted earlier prefix; all genuine upper bits realized by one arbitrarily fresh start integer and one actual full logical record line extending the literal old prefix. No identification with a physical address path yet; that requires a coherent placement/readout.

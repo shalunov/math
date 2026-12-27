@@ -1,0 +1,9 @@
+import IU4101BottomOrdinalWire
+#check IU4101BottomOrdinalWire.no_mark_at_zero
+#print axioms IU4101BottomOrdinalWire.no_mark_at_zero
+#check IU4101BottomOrdinalWire.bottom_index_code
+#print axioms IU4101BottomOrdinalWire.bottom_index_code
+#check IU4101BottomOrdinalWire.bottom_name_shape
+#print axioms IU4101BottomOrdinalWire.bottom_name_shape
+#check IU4101BottomOrdinalWire.zero_evaluated_actual
+#print axioms IU4101BottomOrdinalWire.zero_evaluated_actual

@@ -1,0 +1,1 @@
+§4.10.1 scoped exact rank-zero ordinal alphabet bridge: no genealogy marker can enter rank zero; normalized ordinal name exposes the original dummy/real root digit, and the evaluated zero record is the literal original raw real. No claim that old lower charts already compute this wire or that global dense range is solved.

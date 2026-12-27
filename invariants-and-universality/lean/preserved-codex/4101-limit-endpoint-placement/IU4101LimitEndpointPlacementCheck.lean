@@ -1,0 +1,7 @@
+import IU4101LimitEndpointPlacement
+#check IU4101LimitEndpointPlacement.lifted_path_words_code
+#print axioms IU4101LimitEndpointPlacement.lifted_path_words_code
+#check IU4101LimitEndpointPlacement.old_prefix_read
+#print axioms IU4101LimitEndpointPlacement.old_prefix_read
+#check IU4101LimitEndpointPlacement.actual_limit_occurrence
+#print axioms IU4101LimitEndpointPlacement.actual_limit_occurrence
