@@ -1,0 +1,5 @@
+import IU4101SymbolEqualityCircuit
+#check IU4101SymbolEqualityCircuit.symbol_eq_exact
+#print axioms IU4101SymbolEqualityCircuit.symbol_eq_exact
+#check IU4101SymbolEqualityCircuit.actual_symbol_equality_circuit
+#print axioms IU4101SymbolEqualityCircuit.actual_symbol_equality_circuit

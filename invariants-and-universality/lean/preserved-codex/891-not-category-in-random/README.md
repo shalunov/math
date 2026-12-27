@@ -1,0 +1,4 @@
+# §8.9.1: excluding CategoryInRandom (scoped)
+
+The exact [terminal](src/IU891NotCategoryInRandom.lean) establishes the original `not_CategoryInRandom` under the actual IU823FO.AD on the same model. It does not establish the full reverse theorem or a numbered result. [Original scope](ORIGINAL-README.md). Eleven original strict and independent named passes and 70 ordinary axiom checks. The common prefix of the original module order is pinned by [exact reconstruction](RECONSTRUCT-MODULE-ORDER.tsv); the new suffix is preserved in numbered parts.
+For byte reconstruction, concatenate the referenced prior public parts in sequence, retain the first 352,392 UTF-8 bytes in total, then append the concatenated numbered `evidence/checked-module-order-appended.tsv` suffix parts in order. This reproduces the archived full table, whose digest is in `ARCHIVE-DELIVERY.tsv`. The suffix parts are derived delivery files, not additional original archive members.

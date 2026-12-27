@@ -625,6 +625,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual same-parameter relative-model adapter](preserved-codex/4101-actual-relative-adapter/README.md) | Nominal initial model/shared omega, readback and matrix; no ladder/Pin/RangeInto or full result. |
+| §8.9.1 | [Excluding CategoryInRandom under AD](preserved-codex/891-not-category-in-random/README.md) | Actual original negative inclusion; not the full reverse classification. |
+| §4.10.1 | [Founded Borel circuit for genuine tagged symbols](preserved-codex/4101-symbol-equality-circuit/README.md) | Actual tagged-symbol equality beyond raw masks or selected-set equality; not a range theorem. |
+| §16.4.10 | [Internal finite signed words](preserved-codex/16410-native-free-word/README.md) | Actual reduced-word carriers and matching normalization traces; no group construction or whole. |
 | §6.1.1 | [Internal cone comparison and actual Case I family](preserved-codex/611-case-i-martin/README.md) | Represented ordinal quotient and actual Case I separation; no HCForward or whole. |
 | §13.B.1 | [Actual internal tables and stage factor](preserved-codex/13b1-internal-tables/README.md) | Actual carrier/order, second names and stability; no transfer of nonfailure to arbitrary new tapes or labels. |
 | §13.B.2 | [Forcing the enumeration and fixing labels](preserved-codex/13b2-fixlabels-maximality/README.md) | Exact internal successor maximality and fixed-label stronger condition; not ambient predensity or the whole claim. |
