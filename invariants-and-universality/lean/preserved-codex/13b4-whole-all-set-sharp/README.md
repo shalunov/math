@@ -1,0 +1,11 @@
+# §13.B.4: The smaller concrete upper cardinal
+
+The numbered result is [`IU.CardinalFoundation.Silver.geo_card_l_initial`](src/IUActualAllSetSharp.lean#L403). The [printed statement and proof](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3575-L3629) assume that κ is inaccessible and that each ordinal predicate has the printed good sequence. Under exactly those hypotheses, the membership structure on Vκ satisfies an all-set sharp sentence. [The semantic equivalence](src/IUActualAllSetSharp.lean#L154) quantifies over every x in Vκ, not only ordinal predicates or reals, and [the candidate test](src/IUActualAllSetSharp.lean#L374) reads it using the actual relative constructible levels and complete signed indiscernible diagrams. The syntax is noncomputably selected at κ; no uniform choice of syntax across different κ is asserted.
+
+## Original verification
+
+* [Original statement, proof map and scope](ORIGINAL-README.md), [source order and frozen pins](evidence/ordered.tsv).
+* Seven source-bound [strict compiler, named kernel and audit receipts](evidence/receipts.tsv) using Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The [endpoint named kernel replay](evidence/IUActualAllSetSharp/kernel.log) returned exit 0. The [134 named axiom reports](evidence/axioms.tsv) list only standard Lean axioms or no axioms.
+* [Original portable checksums](MEMBERS.sha256) and [member delivery map](ARCHIVE-DELIVERY.tsv). The original archive members are reconstructible without rebuilding a proof. For rows marked “build root prefix normalized,” restore the single leading workspace component in the recorded paths (the token `@ORIGINAL_BUILD_ROOT@` in place of the original absolute `/workspace`); all proof and audit Lean bodies are unchanged. The [original build checksums](SHA256SUMS) intentionally also list 28 generated C, interface, native-object and Lean-object outputs, not distributed here. Their original digests are bound in the corresponding strict output receipts.
+
+The original scripts record the checked staged environment. They are not part of the default monograph build and no new hosted verification or Lean replay is claimed by this delivery.
