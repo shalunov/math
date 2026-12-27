@@ -1,0 +1,1 @@
+Actual original-basis founded Borel equality and validity for top records of every internal finite length, preserving actual marker and nested-mask equality, semantic nonduplicate keys, and exact shape/stamp/word readback. Not yet edge computation or unified external Borel map.

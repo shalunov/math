@@ -1,0 +1,9 @@
+import IU4101ThirdRecordBorel
+#check IU4101ThirdRecordBorel.packed2_eq
+#print axioms IU4101ThirdRecordBorel.packed2_eq
+#check IU4101ThirdRecordBorel.valid2_keys
+#print axioms IU4101ThirdRecordBorel.valid2_keys
+#check IU4101ThirdRecordBorel.actual_packed2_equality
+#print axioms IU4101ThirdRecordBorel.actual_packed2_equality
+#check IU4101ThirdRecordBorel.actual_valid2
+#print axioms IU4101ThirdRecordBorel.actual_valid2

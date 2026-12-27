@@ -1,0 +1,5 @@
+import IU4101ThirdSymbolBorel
+#check IU4101ThirdSymbolBorel.first_symbol_presented
+#print axioms IU4101ThirdSymbolBorel.first_symbol_presented
+#check IU4101ThirdSymbolBorel.top_symbol_presented
+#print axioms IU4101ThirdSymbolBorel.top_symbol_presented

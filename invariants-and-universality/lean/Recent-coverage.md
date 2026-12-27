@@ -625,6 +625,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual founded Borel equality of all tagged rank-two symbols](preserved-codex/4101-third-symbol-borel/README.md) | Actual tagged rank-two Borel symbol equality; range remains. |
+| §4.10.1 | [Actual founded Borel validity and equality of original top records](preserved-codex/4101-third-record-borel/README.md) | Actual original-record equality and validity; no third-cut range. |
 | §4.10.1 | [Actual common raw rank-two carrier for two semantic record banks](preserved-codex/4101-third-merge/README.md) | Actual common-carrier record merge, not a global range theorem. |
 | §4.10.1 | [Actual cross-source middle and upper separation](preserved-codex/4101-third-separation/README.md) | Actual middle value equivalence and top separation; no Borel third-cut graph. |
 | §4.10.1 | [Actual rank-two cross-output semantic kernel](preserved-codex/4101-third-kernel/README.md) | Actual complete chosen upper mask equivalence; not the Borel map. |

@@ -1,0 +1,1 @@
+New actual model-founded Borel test for equality of printed rank-two tagged symbols over original chart. Uses the checked exact underlying semantic first and second mask equality, no syntactic comparison of raw occurrences, and no new raw carrier. Not packed-record equality, edge table, or RangeInto.
