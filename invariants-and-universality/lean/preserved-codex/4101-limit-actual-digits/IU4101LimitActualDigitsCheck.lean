@@ -1,0 +1,11 @@
+import IU4101LimitActualDigits
+#check IU4101LimitActualDigits.slot_at_code
+#print axioms IU4101LimitActualDigits.slot_at_code
+#check IU4101LimitActualDigits.actual_digit_code
+#print axioms IU4101LimitActualDigits.actual_digit_code
+#check IU4101LimitActualDigits.actual_coordinate_eq
+#print axioms IU4101LimitActualDigits.actual_coordinate_eq
+#check IU4101LimitActualDigits.actual_stream_reflects
+#print axioms IU4101LimitActualDigits.actual_stream_reflects
+#check IU4101LimitActualDigits.actual_letter_stream
+#print axioms IU4101LimitActualDigits.actual_letter_stream

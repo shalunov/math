@@ -1,0 +1,1 @@
+§4.10.1 scope: actual limit letter's full model-ω sequence of original prefix classes, using only its literal fixed raw branch and physical word-addressing, authenticated exact equivalence with whole original limit class. No parent labelled record bank, free continuation or RangeInto.
