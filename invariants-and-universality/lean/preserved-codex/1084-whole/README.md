@@ -1,0 +1,5 @@
+# §10.8.4 — Reverse inclusion over one random ground
+
+[`IU1084.Final.reverse_inclusion_over_one_random_ground`](IU1084Final.lean#L683) gives both printed equivalences on the full original (R(A)) and (R(B)) domains over one common ground. Its hypotheses are the literal ground and its two random steps. The checked `updated` and `oldProduct` prove the previously separate null-section cover and old-product inputs in that same construction; the endpoint no longer assumes either.
+
+[Original strict compilation](receipts/entry.strict), [named kernel replay](receipts/entry.kernel), [54 fresh named theorem checks](receipts/entry.named) and [54 standard-only axiom reports](receipts/audit.strict) are retained. The actual 183-entry provider manifest (not the historical 182-row order) and the exact older scoped evidence are preserved; use the [crosswalk](ORIGINAL-CROSSWALK.tsv) to restore split tables and transcripts in order. Older proof inputs are linked at their unchanged public paths. Machine-local paths only were redacted in auxiliary copies; no proof or checking run was repeated for publication. [Original scope](README.original.md).

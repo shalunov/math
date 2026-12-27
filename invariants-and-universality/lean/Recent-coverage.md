@@ -609,6 +609,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 6.3.1 | [IU631AProducts](preserved-codex/631-whole/IU631AProducts.lean#L59) | Exact ordered iff and unordered positive direction in all printed ordinal cases, arbitrary original internal AD models and nonstandard arities; the ω witnesses are unconditional in that context. [Original verification](preserved-codex/631-whole/README.md). |
 
+| 10.8.4 | [IU1084Final](preserved-codex/1084-whole/IU1084Final.lean#L683) | Reverse inclusion over one random ground, both printed equivalences on the full old domains, with the null-section and old-product inputs proved. [Exact verification](preserved-codex/1084-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
