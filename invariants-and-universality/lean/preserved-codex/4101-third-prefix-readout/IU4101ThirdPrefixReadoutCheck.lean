@@ -1,0 +1,13 @@
+import IU4101ThirdPrefixReadout
+#check IU4101ThirdPrefixReadout.actual_second_roster
+#print axioms IU4101ThirdPrefixReadout.actual_second_roster
+#check IU4101ThirdPrefixReadout.first_value_eq
+#print axioms IU4101ThirdPrefixReadout.first_value_eq
+#check IU4101ThirdPrefixReadout.selected_first_match
+#print axioms IU4101ThirdPrefixReadout.selected_first_match
+#check IU4101ThirdPrefixReadout.second_value_eq
+#print axioms IU4101ThirdPrefixReadout.second_value_eq
+#check IU4101ThirdPrefixReadout.actual_nested_families
+#print axioms IU4101ThirdPrefixReadout.actual_nested_families
+#check IU4101ThirdPrefixReadout.exact_third_prefix
+#print axioms IU4101ThirdPrefixReadout.exact_third_prefix

@@ -1,0 +1,5 @@
+import IU4101TwoSortOutputRows
+#check IU4101TwoSortOutputRows.rendered_row_iff_limit
+#print axioms IU4101TwoSortOutputRows.rendered_row_iff_limit
+#check IU4101TwoSortOutputRows.limit_row_at
+#print axioms IU4101TwoSortOutputRows.limit_row_at

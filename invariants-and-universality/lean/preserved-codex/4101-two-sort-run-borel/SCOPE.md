@@ -1,0 +1,1 @@
+Actual second-cut Borel certificate for original canonical transition, original least initial and successor incl numerical default, and the entire exact internal execution trace. No alternative schedule or old proof replay.

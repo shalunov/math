@@ -1,0 +1,11 @@
+import IU4101SecondPrefixRange
+#check IU4101SecondPrefixRange.actual_row_at_computed_stage
+#print axioms IU4101SecondPrefixRange.actual_row_at_computed_stage
+#check IU4101SecondPrefixRange.presented_actual_output
+#print axioms IU4101SecondPrefixRange.presented_actual_output
+#check IU4101SecondPrefixRange.Borel_of_presented
+#print axioms IU4101SecondPrefixRange.Borel_of_presented
+#check IU4101SecondPrefixRange.actual_second_prefix_graph
+#print axioms IU4101SecondPrefixRange.actual_second_prefix_graph
+#check IU4101SecondPrefixRange.actual_second_prefix_range_into
+#print axioms IU4101SecondPrefixRange.actual_second_prefix_range_into

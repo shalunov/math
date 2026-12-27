@@ -625,6 +625,14 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual Borel canonical upper roster](preserved-codex/4101-canonical-upper-borel/README.md) | Actual canonical roster, not final map alone. |
+| §4.10.1 | [Actual Borel read of the canonical two-sort run](preserved-codex/4101-two-sort-run-borel/README.md) | Actual least-run read; not arbitrary rank. |
+| §4.10.1 | [Actual Borel rows of the chosen physical output](preserved-codex/4101-two-sort-output-rows/README.md) | Checked output row circuit in the literal second-cut argument. |
+| §4.10.1 | [Actual second positive-prefix Borel RangeInto](preserved-codex/4101-second-prefix-range/README.md) | One actual Borel graph preserving and reflecting the original second-cut meet; not higher ranks or the whole theorem. |
+| Appendix A.2.1 | [Actual seed identity and all member labels](preserved-codex/a21-seed-identity/README.md) | Literal seed equality and arbitrary-member old-label separation under the stated scope; no projected or whole result. |
+| §4.10.1 | [Exact actual names for the third prefix](preserved-codex/4101-third-prefix-names/README.md) | Original names and semantic levels only. |
+| §4.10.1 | [Literal third-prefix meet readout](preserved-codex/4101-third-prefix-readout/README.md) | Original third-cut meet iff all three levels match; no placement. |
+| §4.10.1 | [Actual Borel second-mask membership and equality](preserved-codex/4101-third-prefix-circuit/README.md) | Original Borel semantic-equality circuit; no third-cut RangeInto. |
 | §10.7.7 | [Actual Caprace seed and incidence development](preserved-codex/1077-caprace-seed-development/README.md) | Literal index, growth, torsion and incidence group; no word hyperbolicity, quotient or whole. |
 | §17.9.4 | [Actual ordinary missing-face valuations over ground fragments](preserved-codex/1794-ordinary-ground-valuation/README.md) | Both actual set-generic branches over the scoped ground club; not arbitrary full extensions. |
 | §17.9.5 | [Actual decoder names and separate ordinary evaluation](preserved-codex/1795-full-name-and-pointwise-receiver/README.md) | Full Boolean decoder names and pointwise receiver over powersets; no actual generic-extension transfer or whole. |

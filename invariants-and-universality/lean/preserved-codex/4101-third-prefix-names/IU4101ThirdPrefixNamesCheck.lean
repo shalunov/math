@@ -1,0 +1,11 @@
+import IU4101ThirdPrefixNames
+#check IU4101ThirdPrefixNames.second_successor_not_scheduled
+#print axioms IU4101ThirdPrefixNames.second_successor_not_scheduled
+#check IU4101ThirdPrefixNames.second_successor_has_no_parent
+#print axioms IU4101ThirdPrefixNames.second_successor_has_no_parent
+#check IU4101ThirdPrefixNames.first_value_code
+#print axioms IU4101ThirdPrefixNames.first_value_code
+#check IU4101ThirdPrefixNames.selected_first_code
+#print axioms IU4101ThirdPrefixNames.selected_first_code
+#check IU4101ThirdPrefixNames.selected_first_read
+#print axioms IU4101ThirdPrefixNames.selected_first_read

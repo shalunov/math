@@ -1,0 +1,13 @@
+import IU4101CanonicalUpperBorel
+#check IU4101CanonicalUpperBorel.choice_iff
+#print axioms IU4101CanonicalUpperBorel.choice_iff
+#check IU4101CanonicalUpperBorel.actual_choice
+#print axioms IU4101CanonicalUpperBorel.actual_choice
+#check IU4101CanonicalUpperBorel.actual_record_at_eq
+#print axioms IU4101CanonicalUpperBorel.actual_record_at_eq
+#check IU4101CanonicalUpperBorel.actual_first
+#print axioms IU4101CanonicalUpperBorel.actual_first
+#check IU4101CanonicalUpperBorel.canonical_iterations
+#print axioms IU4101CanonicalUpperBorel.canonical_iterations
+#check IU4101CanonicalUpperBorel.actual_canonical_target
+#print axioms IU4101CanonicalUpperBorel.actual_canonical_target

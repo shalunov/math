@@ -1,0 +1,9 @@
+import IU4101TwoSortRunBorel
+#check IU4101TwoSortRunBorel.actual_transition
+#print axioms IU4101TwoSortRunBorel.actual_transition
+#check IU4101TwoSortRunBorel.actual_least_initial
+#print axioms IU4101TwoSortRunBorel.actual_least_initial
+#check IU4101TwoSortRunBorel.actual_least_step
+#print axioms IU4101TwoSortRunBorel.actual_least_step
+#check IU4101TwoSortRunBorel.actual_run_value
+#print axioms IU4101TwoSortRunBorel.actual_run_value

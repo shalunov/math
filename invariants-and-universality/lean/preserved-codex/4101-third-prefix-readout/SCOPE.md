@@ -1,0 +1,1 @@
+Actual third-cut physical semantic readout on the literal fixed spaced diagram: nested selected rank-one value sets exactly express rank-two evaluated equivariance; original meet at third positive prefix iff lower roster, first mask family and nested second mask family all match. Proof reuses exact existing selectedLetterSet theorem. No third-cut Borel range.

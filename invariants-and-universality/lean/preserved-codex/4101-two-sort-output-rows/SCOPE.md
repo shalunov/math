@@ -1,0 +1,1 @@
+Exact model two-sort output rows: every original signed row agrees between rendered final output and physical fusion limit, and its actual numeric stageBound reads the same final row from the prescribed finite run state. No change of row carrier, no RangeInto alone.

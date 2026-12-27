@@ -1,0 +1,1 @@
+Actual founded original-basis Borel circuitry at third-cut input: arbitrary raw successor membership bits, then equality and membership of true selected nested rank-one values on the literal rank-two masks. It uses original raw names, real reindexing tests, no finite-axis replacement or third-cut placement.

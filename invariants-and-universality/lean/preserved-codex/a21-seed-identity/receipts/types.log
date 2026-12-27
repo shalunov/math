@@ -1,0 +1,98 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+922737081f61a5859633335c8a1ed6f9c561823e33ef084690c98727e7b5864e  source.sha256
+139d808210e2f301fc0b6be21a9695cac9e21243643029e15276f63cff7533cf  objects.sha256
+7cd5b1414c4786384c3f5133fe5a1549527ac5b5f9074f45361bd61c74fc22ff  checks/order
+ab84e627bd7bffec79ba7f1201fbe68170da031db77b9e5a5d6a3a26693b199b  frozen.sha256
+69b7681d88803ed034fc1f9ae9b31825ec9c5ea2e90c8d9594031eac6153aa9d  modules-order
+51c90c50d27bbf133df0ac0f3404fb521ce635ebc1c1decb06c1a1412c556fd2  checks/Types.lean
+lean --trust=0 -j2 -DwarningAsError=true checks/Types.lean
+list_decode_zero : Encodable.decode 0 = some []
+node_zero : node 0 = []
+seen_empty : ∀ (w : Word Bits 1) (r : ℕ), Branch.seen w r = ∅
+support_empty : ∀ (w : Word Bits 1) (r : ℕ) (g : Branch.GroupAt w r), (↑g).support = ∅
+vector_zero : ∀ (w : Word Bits 1) (r : ℕ) (g : Branch.GroupAt w r), ↑g = 0
+group_zero : ∀ (w : Word Bits 1) (r : ℕ) (g : Branch.GroupAt w r), g = 0
+translation_zero : ∀ (w : Word Bits 1) (r : ℕ) (g : Branch.GroupAt w r), Branch.shift w r g = 0
+observed_bot : ∀ (w : Word Bits 1), Saturation.observed w = ⊥
+origin_eq_iff : ∀ (w : Word Bits 1) (x y : Branch.Cube 0), Saturation.origin w x = Saturation.origin w y ↔ x = y
+shift_signs : ∀ (w : Word Bits 1) (r : ℕ) (g : Branch.GroupAt w r),
+  Branch.shift w r g = 0 ∧ Branch.shift w r (-g) = 0 ∧ Branch.flip (Branch.shift w r g) = false
+decoded_injective : ∀ (e : Tolerances), Function.Injective (decoded e)
+seed_eq_iff : ∀ (e : Tolerances) (w v : Word Bits 1) (j k : Rule.Row e 1), seed e w j = seed e v k ↔ w = v ∧ j = k
+apart_of_pair_ne : ∀ (e : Tolerances) (w v : Word Bits 1) (j k : Rule.Row e 1),
+  (w, j) ≠ (v, k) → Replacement.Apart (Rule.angle e 1).q 16 (1 / 2) (Rule.name e true 1 w j) (Rule.name e true 1 v k)
+@pair_ne_of_label_ne : ∀ {X Y A : Type} (g : X → Y → A) (x x' : X) (y y' : Y), g x y ≠ g x' y' → (x, y) ≠ (x', y')
+@oldApart_any_label : ∀ {A : Type} (e : Tolerances) (g : Word Bits 1 → Rule.Row e 1 → A) (w v : Word Bits 2)
+  (j k : Rule.Row e 2), Replacement.OldApart e 1 g w v j k 16 (1 / 8)
+apart_of_seed_ne : ∀ (e : Tolerances) (w v : Word Bits 1) (j k : Rule.Row e 1),
+  seed e w j ≠ seed e v k →
+    Replacement.Apart (Rule.angle e 1).q 16 (1 / 2) (Rule.name e true 1 w j) (Rule.name e true 1 v k)
+@Saturation.coset : ∀ {n : ℕ} (w : Word Bits (n + 1)) (x z : Branch.Cube n),
+  Saturation.origin w (z + x) = Saturation.origin w x ↔ z ∈ Saturation.observed w
+@Encodable.decode_list_zero : ∀ {α : Type u_1} [inst : Encodable α], Encodable.decode 0 = some []
+@[irreducible] def Encodable.decodeList.{u_1} : {α : Type u_1} → [Encodable α] → ℕ → Option (List α) :=
+fun {α} [Encodable α] =>
+  WellFounded.Nat.fix (fun x => x) fun a a_1 =>
+    (match (motive :=
+        (x : ℕ) → ((y : ℕ) → InvImage (fun x1 x2 => x1 < x2) (fun x => x) y x → Option (List α)) → Option (List α))
+        a with
+      | 0 => fun x => some []
+      | v.succ => fun x =>
+        match Nat.unpair v, ⋯ with
+        | (v₁, v₂), h =>
+          have this := ⋯;
+          (fun x1 x2 => x1 :: x2) <$> Encodable.decode v₁ <*> x v₂ ⋯)
+      a_1
+@[instance_reducible] def List.encodable.{u_1} : {α : Type u_1} → [Encodable α] → Encodable (List α) :=
+fun {α} [Encodable α] => { encode := Encodable.encodeList, decode := Encodable.decodeList, encodek := ⋯ }
+def ToralAbC.node : ℕ → List ℕ :=
+fun n => (Encodable.decode n).getD []
+def ToralAbC.Symbolic.Branch.seen : {N : ℕ} → Word Bits N → ℕ → Finset (List ℕ) :=
+fun {N} w n => Finset.image (fun i => List.take (n + 1) (node ↑i)) {i | w i = true ∧ n + 1 ≤ (node ↑i).length}
+def ToralAbC.Symbolic.Branch.Visible : {N : ℕ} → Word Bits N → ℕ → Branch.Vector → Prop :=
+fun {N} w n g => g.support ⊆ Branch.seen w n
+@[reducible] def ToralAbC.Symbolic.Branch.Vector : Type :=
+List ℕ →₀ ZMod 2
+def ToralAbC.Symbolic.Branch.subgroup : {N : ℕ} → Word Bits (N + 1) → ℕ → AddSubgroup Branch.Vector :=
+fun {N} w n => { carrier := Branch.Visible w n, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+@[reducible] def ToralAbC.Symbolic.Branch.GroupAt : {N : ℕ} → Word Bits (N + 1) → ℕ → Type :=
+fun {N} w n => ↥(Branch.subgroup w n)
+def ToralAbC.Symbolic.Branch.shift : {N : ℕ} → (w : Word Bits (N + 1)) → (n : ℕ) → Branch.GroupAt w n → Branch.Cube N :=
+fun {N} w n g i => if h : ∃ u, (Branch.slot w n) u = i then ↑g ↑h.choose else 0
+def ToralAbC.Symbolic.Branch.flip : {N : ℕ} → Branch.Cube N → Bool :=
+fun {N} x => decide (∑ i, x i = 1)
+def ToralAbC.Symbolic.Saturation.observed : {n : ℕ} → Word Bits (n + 1) → AddSubgroup (Branch.Cube n) :=
+fun {n} w => AddSubgroup.closure {x | ∃ r g, Branch.shift w r g = x}
+def ToralAbC.Symbolic.Saturation.origin : {n : ℕ} → Word Bits (n + 1) → Branch.Cube n → Branch.Cube n :=
+fun {n} w x => Quotient.out ↑x
+def ToralAbC.Symbolic.Saturation.code : {n : ℕ} →
+  {s : Pos} → Expansion.letters (Rule.shape n) = ↑s → Fin (↑s * 2) ≃ Branch.Cube n × Fin 2 :=
+fun {n} {s} h => finProdFinEquiv.symm.trans (((finCongr h).symm.trans Branch.chart).prodCongr (Equiv.refl (Fin 2)))
+def ToralAbC.Symbolic.Saturation.anchor : {n : ℕ} →
+  {s : Pos} →
+    Expansion.letters (Rule.shape n) = ↑s → Word Bits (n + 1) → Branch.Cube n → Fin 2 → Fin (Rows.count n ↑s) :=
+fun {n} {s} h w x z => Rows.tag w ((Saturation.code h).symm (Saturation.origin w x, z))
+def ToralAbC.Symbolic.Rows.tag : {n s : ℕ} → Word Bits (n + 1) → Fin (s * 2) → Fin (Rows.count n s) :=
+fun {n s} w j => (Fintype.equivFin (Rows.Tags n s)) (w, j)
+def ToralAbC.Symbolic.DepthOne.linked : (e : Tolerances) → Rule.Row e 1 → Fin (Rule.height e 0 * 2) :=
+fun e j => (finCongr ⋯) j
+def ToralAbC.Symbolic.DepthOne.decoded : (e : Tolerances) → Rule.Row e 1 → Branch.Cube 0 × Fin 2 :=
+fun e j => (Saturation.code ⋯) (linked e j)
+def ToralAbC.Symbolic.DepthOne.seed : (e : Tolerances) → Word Bits 1 → Rule.Row e 1 → Fin (K e) :=
+fun e w j => Saturation.anchor ⋯ w (decoded e j).1 (decoded e j).2
+def ToralAbC.Symbolic.Replacement.Apart : {B : Type} → ℕ → ℕ → ℝ → List B → List B → Prop :=
+fun {B} L R α u v =>
+  ∀ (o a p b : ℕ),
+    o + a ≤ u.length →
+      p + b ≤ v.length → L ≤ a * R → L ≤ b * R → α ≤ Spacer.fbar (Spacer.crop u o a) (Spacer.crop v p b)
+def ToralAbC.Symbolic.Replacement.OldApart : {A : Type} →
+  (e : Tolerances) →
+    (n : ℕ) →
+      (Word Bits n → Rule.Row e n → A) →
+        Word Bits (n + 1) → Word Bits (n + 1) → Rule.Row e (n + 1) → Rule.Row e (n + 1) → ℕ → ℝ → Prop :=
+fun {A} e n g w v j k R α =>
+  ∀ (i i' : Rule.Position e n),
+    g (prev w) (Rule.old e n w j i) ≠ g (prev v) (Rule.old e n v k i') →
+      Replacement.Apart (Rule.angle e n).q R α (Rule.name e true n (prev w) (Rule.old e n w j i))
+        (Rule.name e true n (prev v) (Rule.old e n v k i'))
+PASS checked types exit 0

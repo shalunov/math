@@ -1,0 +1,9 @@
+import IU4101ThirdPrefixCircuit
+#check IU4101ThirdPrefixCircuit.actual_raw_mask_bits
+#print axioms IU4101ThirdPrefixCircuit.actual_raw_mask_bits
+#check IU4101ThirdPrefixCircuit.first_value_equality
+#print axioms IU4101ThirdPrefixCircuit.first_value_equality
+#check IU4101ThirdPrefixCircuit.actual_second_mask_membership
+#print axioms IU4101ThirdPrefixCircuit.actual_second_mask_membership
+#check IU4101ThirdPrefixCircuit.actual_second_mask_equality
+#print axioms IU4101ThirdPrefixCircuit.actual_second_mask_equality
