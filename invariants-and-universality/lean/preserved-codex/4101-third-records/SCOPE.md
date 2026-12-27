@@ -1,0 +1,1 @@
+All actual finite rank-two printed records including distinct actual preceding keys, exact model-internal numeric packing and coverage all values. Generic finite word encoder reusable at higher ranks. Does not choose lookup table or produce third-cut range.

@@ -1,0 +1,1 @@
+Actual third-prefix alphabet with dummy, every real preceding marker and every rank-two actual value, internal omega readout and exact range. Equality of the actual alphabet iff original third prefix. Scope only; not finite table placement or third-cut RangeInto.

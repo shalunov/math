@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual third-prefix alphabet comparison](preserved-codex/4101-third-alphabet/README.md) | Exact next alphabet agreement, not physical placement. |
+| §4.10.1 | [Actual rank-two profile and finite visibility](preserved-codex/4101-third-profile/README.md) | Exact physical profile and bounded finite visibility; not a range map. |
+| §4.10.1 | [Exact actual rank-two finite records](preserved-codex/4101-third-records/README.md) | Actual packed rank-two finite records; no dense placement or range theorem. |
 | §4.10.1 | [Actual Borel canonical upper roster](preserved-codex/4101-canonical-upper-borel/README.md) | Actual canonical roster, not final map alone. |
 | §4.10.1 | [Actual Borel read of the canonical two-sort run](preserved-codex/4101-two-sort-run-borel/README.md) | Actual least-run read; not arbitrary rank. |
 | §4.10.1 | [Actual Borel rows of the chosen physical output](preserved-codex/4101-two-sort-output-rows/README.md) | Checked output row circuit in the literal second-cut argument. |

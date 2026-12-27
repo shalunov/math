@@ -1,0 +1,11 @@
+import IU4101ThirdProfile
+#check IU4101ThirdProfile.rank2_digit_code
+#print axioms IU4101ThirdProfile.rank2_digit_code
+#check IU4101ThirdProfile.rank2_profile_code
+#print axioms IU4101ThirdProfile.rank2_profile_code
+#check IU4101ThirdProfile.actual_rank2_digit
+#print axioms IU4101ThirdProfile.actual_rank2_digit
+#check IU4101ThirdProfile.profile2_exact
+#print axioms IU4101ThirdProfile.profile2_exact
+#check IU4101ThirdProfile.sufficient_prefix2
+#print axioms IU4101ThirdProfile.sufficient_prefix2

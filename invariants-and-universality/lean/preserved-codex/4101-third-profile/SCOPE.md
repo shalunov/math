@@ -1,0 +1,1 @@
+Original third-prefix successor rho on genuine preceding tagged letters (rank two has no address parent), exact markers and 0/2 actual membership, profile separates actual alphabet, uniform finite visible prefix for any internally finite family. No physical third-cut placement yet.

@@ -1,0 +1,9 @@
+import IU4101ThirdAlphabet
+#check IU4101ThirdAlphabet.symbol2_at_code
+#print axioms IU4101ThirdAlphabet.symbol2_at_code
+#check IU4101ThirdAlphabet.symbol2_enumerates
+#print axioms IU4101ThirdAlphabet.symbol2_enumerates
+#check IU4101ThirdAlphabet.alphabet2_members
+#print axioms IU4101ThirdAlphabet.alphabet2_members
+#check IU4101ThirdAlphabet.same_alphabet2_same_third_prefix
+#print axioms IU4101ThirdAlphabet.same_alphabet2_same_third_prefix
