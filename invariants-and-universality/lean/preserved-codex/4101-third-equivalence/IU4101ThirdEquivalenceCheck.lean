@@ -1,0 +1,9 @@
+import IU4101ThirdEquivalence
+#check IU4101ThirdEquivalence.symbols2_from_records
+#print axioms IU4101ThirdEquivalence.symbols2_from_records
+#check IU4101ThirdEquivalence.lower_two_preserve_reflect
+#print axioms IU4101ThirdEquivalence.lower_two_preserve_reflect
+#check IU4101ThirdEquivalence.rendered_three_rel_iff
+#print axioms IU4101ThirdEquivalence.rendered_three_rel_iff
+#check IU4101ThirdEquivalence.rendered_third_prefix_iff
+#print axioms IU4101ThirdEquivalence.rendered_third_prefix_iff

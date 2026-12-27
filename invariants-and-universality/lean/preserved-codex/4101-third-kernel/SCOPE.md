@@ -1,0 +1,1 @@
+Third-cut genuine cross-output local kernel: for actual complete renditions with equal lower source alphabets, the two physical rank-two selected-first masks coincide iff the original semantic top records coincide. Proof constructs and translates one common raw merge and exact 0/1 test. Final whole cut and external Borel graph still absent.

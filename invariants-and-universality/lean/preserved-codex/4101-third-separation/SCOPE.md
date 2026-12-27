@@ -1,0 +1,1 @@
+Actual third-cut separation tools: original rendered first value equals exactly when semantic middle records match; valid shared-table middle test distinguishes any two different semantic top records. Exact top physical mask readback. No full cross-output kernel or Borel graph yet.

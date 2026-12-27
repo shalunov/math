@@ -1,0 +1,1 @@
+Actual rank-two raw source merge on original carrier with literal rank-zero/rank-one preservation; transports right masks along semantic FirstValue, includes both entire original valid rank-two record banks when lower alphabets coincide. No shared right/left raw numbering assumed. No cross-output kernel or RangeInto yet.

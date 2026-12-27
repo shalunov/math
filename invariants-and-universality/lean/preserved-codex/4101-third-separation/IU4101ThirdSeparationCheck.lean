@@ -1,0 +1,7 @@
+import IU4101ThirdSeparation
+#check IU4101ThirdSeparation.render3_upper_mem
+#print axioms IU4101ThirdSeparation.render3_upper_mem
+#check IU4101ThirdSeparation.first_rendered_value_iff
+#print axioms IU4101ThirdSeparation.first_rendered_value_iff
+#check IU4101ThirdSeparation.distinguish_top
+#print axioms IU4101ThirdSeparation.distinguish_top

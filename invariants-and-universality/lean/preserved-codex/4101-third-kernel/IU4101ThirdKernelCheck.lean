@@ -1,0 +1,7 @@
+import IU4101ThirdKernel
+#check IU4101ThirdKernel.full_render_raw
+#print axioms IU4101ThirdKernel.full_render_raw
+#check IU4101ThirdKernel.middle_match_iff
+#print axioms IU4101ThirdKernel.middle_match_iff
+#check IU4101ThirdKernel.selected_top_iff
+#print axioms IU4101ThirdKernel.selected_top_iff

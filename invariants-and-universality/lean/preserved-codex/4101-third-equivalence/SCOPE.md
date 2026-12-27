@@ -1,0 +1,1 @@
+Exact original third-prefix meet preservation and reflection for the full-chart physical map on the fixed original triple-spaced carrier. Both actual top mask directions proved, lower two ranks retained exactly, no external Borel certificate. Scope not full RangeInto/all ranks/numbered theorem.

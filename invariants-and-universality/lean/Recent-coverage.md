@@ -625,6 +625,11 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual common raw rank-two carrier for two semantic record banks](preserved-codex/4101-third-merge/README.md) | Actual common-carrier record merge, not a global range theorem. |
+| §4.10.1 | [Actual cross-source middle and upper separation](preserved-codex/4101-third-separation/README.md) | Actual middle value equivalence and top separation; no Borel third-cut graph. |
+| §4.10.1 | [Actual rank-two cross-output semantic kernel](preserved-codex/4101-third-kernel/README.md) | Actual complete chosen upper mask equivalence; not the Borel map. |
+| §4.10.1 | [Actual preservation and reflection of the literal third-prefix meet](preserved-codex/4101-third-equivalence/README.md) | Actual complete physical third-prefix equivalence; Borel map remains. |
+| §16.4.10 | [Actual marked alternating product outside the base](preserved-codex/16410-doucha-alternating-product/README.md) | Constructs the original internal roster and proves nonidentity on fixed signed charts; no generic amalgam or host. |
 | §4.10.1 | [Actual complete diagonal physical rosters](preserved-codex/4101-three-sort-roster/README.md) | Actual complete original rosters and prefix readback; not the range theorem. |
 | §4.10.1 | [Complete actual three-sort physical point with both masks](preserved-codex/4101-three-sort-point/README.md) | Complete individual physical point with both masks; not the global third-cut map. |
 | §4.10.1 | [Actual cross-source semantic middle agreement](preserved-codex/4101-middle-extensional/README.md) | Actual cross-source middle identity; no third-cut map. |

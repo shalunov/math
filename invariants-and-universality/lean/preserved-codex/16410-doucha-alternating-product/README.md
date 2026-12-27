@@ -1,0 +1,3 @@
+# §16.4.10: actual alternating exterior product on the fixed signed charts (scoped)
+
+The [original roster](DouchaAlternatingRoster16410.lean) constructs the marked internal finite roster and original WordScan; the [exact product theorem](DouchaAlternatingProduct16410.lean) proves the nonempty alternating exterior product is outside the base and is nonidentity on those original charts. The verified [source paths](SOURCE-DELIVERY.tsv) for the two identical publication-pending predecessors resolve the original manifest's cross-lane references; the original bytes and receipts are unchanged. No general amalgam, metric or universal host, and no whole numbered result.
