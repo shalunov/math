@@ -1,0 +1,5 @@
+import IU4101ThreeSortCoverage
+#check IU4101ThreeSortCoverage.render3_extends_guard
+#print axioms IU4101ThreeSortCoverage.render3_extends_guard
+#check IU4101ThreeSortCoverage.cover_three
+#print axioms IU4101ThreeSortCoverage.cover_three

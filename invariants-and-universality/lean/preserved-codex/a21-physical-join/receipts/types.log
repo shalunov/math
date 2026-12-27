@@ -1,0 +1,99 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+04e38b8c6d0dc8dcab36dc265b732a96aa58afbce2cc7d9c5f6c0da3e771645c  source.sha256
+7e87611604ed1c4545b82edfb0c64b9d8f657685a11697bec7657498f766108c  objects.sha256
+3b5e84a062e586671719d32e52bb25ca03ee4ed870045dc28e0d8ea52b48c876  checks/order
+56e6437b22d35eec78a0997417e532bc2135677065977c62b4f1c14b5a6f03ec  frozen.sha256
+6d87d602549aca77a8224227a90ad1f949c499b046e7322be8ef8d3994552979  modules-order
+100d12ab2f69f7d72daf27a5315710f7cbd72a61170cfcee36e9cdc2e2e2cc0b  checks/Types.lean
+lean --trust=0 -j2 -DwarningAsError=true checks/Types.lean
+width_min : ∀ (e : Tolerances), 4096 ≤ Rule.length e 1
+physical_crop_min : ∀ (e : Tolerances) {T : ℕ}, (Rule.angle e 2).q ≤ T * 16 → 8192 * (Rule.angle e 1).q ≤ T
+occupied_crop : ∀ (e : Tolerances) {T : ℕ},
+  (Rule.angle e 2).q ≤ T * 16 → Spacer.allowance (Rule.angle e 1).q (Rule.ell e 1) T + 2 * (Rule.angle e 1).q ≤ T
+physical_loss : ∀ (e : Tolerances) {T U : ℕ},
+  (Rule.angle e 2).q ≤ T * 16 →
+    (Rule.angle e 2).q ≤ U * 16 → 2 / ↑(Rule.ell e 1) + 16 * ↑(Rule.angle e 1).q / ↑(T + U) < 1 / 192
+apart_of_depth_two_pair_ne : ∀ (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2),
+  (w, j) ≠ (v, k) → Replacement.Apart (Rule.angle e 2).q 16 (1 / 64) (Rule.name e true 2 w j) (Rule.name e true 2 v k)
+projected_separation : ∀ (e : Tolerances) (w v : Word Bits 2) (j k : Rule.Row e 2) {o T p U : ℕ},
+  (w, j) ≠ (v, k) →
+    o + T ≤ (Rule.name e true 2 w j).length →
+      p + U ≤ (Rule.name e true 2 v k).length →
+        (Rule.angle e 2).q ≤ T * 16 →
+          (Rule.angle e 2).q ≤ U * 16 →
+            0 < (Replacement.projected e 1 (fun h i => (h, i)) w j o T).length ∧
+              0 < (Replacement.projected e 1 (fun h i => (h, i)) v k p U).length ∧
+                2 / 3 ≤
+                  Spacer.fbar (Replacement.projected e 1 (fun h i => (h, i)) w j o T)
+                    (Replacement.projected e 1 (fun h i => (h, i)) v k p U)
+@DepthOne.oldApart_any_label : ∀ {A : Type} (e : Tolerances) (g : Word Bits 1 → Rule.Row e 1 → A) (w v : Word Bits 2)
+  (j k : Rule.Row e 2), Replacement.OldApart e 1 g w v j k 16 (1 / 8)
+@Replacement.name_replacement : ∀ {A : Type} (e : Tolerances) (n : ℕ) (g : Word Bits n → Rule.Row e n → A)
+  (w v : Word Bits (n + 1)) (j k : Rule.Row e (n + 1)) {o t p u R : ℕ} {α : ℝ},
+  2 ≤ R →
+    0 < α →
+      α < 1 / 7 →
+        Replacement.OldApart e n g w v j k R α →
+          o + t ≤ (Rule.angle e (n + 1)).q →
+            p + u ≤ (Rule.angle e (n + 1)).q →
+              Spacer.allowance (Rule.angle e n).q (Rule.ell e n) t + 2 * (Rule.angle e n).q ≤ t →
+                Spacer.allowance (Rule.angle e n).q (Rule.ell e n) u + 2 * (Rule.angle e n).q ≤ u →
+                  0 < (Replacement.projected e n g w j o t).length ∧
+                    0 < (Replacement.projected e n g v k p u).length ∧
+                      α * Spacer.fbar (Replacement.projected e n g w j o t) (Replacement.projected e n g v k p u) -
+                            1 / ↑R -
+                          (2 / ↑(Rule.ell e n) + 16 * ↑(Rule.angle e n).q / ↑(t + u)) <
+                        Spacer.fbar (Spacer.crop (Rule.name e true (n + 1) w j) o t)
+                          (Spacer.crop (Rule.name e true (n + 1) v k) p u)
+allowance_floor : ∀ (q l t : ℕ), 0 < l → Spacer.allowance q l t ≤ t / l + 2 * q
+min_slabs : ∀ (e : Tolerances), 4096 ≤ slabs e
+columns_eq : ∀ (e : Tolerances), slabs e * fineLen e = Rule.length e 1
+fine_pos : ∀ (e : Tolerances), 0 < fineLen e
+ell_min : ∀ (e : Tolerances), 1091 ≤ Rule.ell e 1
+DepthOne.ell_large : ∀ (e : Tolerances), 11 ≤ Rule.ell e 0
+Rule.fast : ∀ (n : ℕ) (e : Tolerances), 9 * Rule.ell e n ^ 2 + 2 ≤ Rule.ell e (n + 1)
+Rule.denom : ∀ (e : Tolerances) (n : ℕ),
+  (Rule.angle e (n + 1)).q = Rule.length e n * Rule.ell e n * (Rule.angle e n).q * (Rule.angle e n).q
+Rule.real_length : ∀ (e : Tolerances) (n : ℕ), Rule.heightWord e true n = (Rule.angle e n).q
+Rule.name_length : ∀ (e : Tolerances) (b : Bool) (n : ℕ) (w : Word Bits n) (j : Rule.Row e n),
+  (Rule.name e b n w j).length = Rule.heightWord e b n
+def ToralAbC.Symbolic.Replacement.Apart : {B : Type} → ℕ → ℕ → ℝ → List B → List B → Prop :=
+fun {B} L R α u v =>
+  ∀ (o a p b : ℕ),
+    o + a ≤ u.length →
+      p + b ≤ v.length → L ≤ a * R → L ≤ b * R → α ≤ Spacer.fbar (Spacer.crop u o a) (Spacer.crop v p b)
+def ToralAbC.Symbolic.Replacement.OldApart : {A : Type} →
+  (e : Tolerances) →
+    (n : ℕ) →
+      (Word Bits n → Rule.Row e n → A) →
+        Word Bits (n + 1) → Word Bits (n + 1) → Rule.Row e (n + 1) → Rule.Row e (n + 1) → ℕ → ℝ → Prop :=
+fun {A} e n g w v j k R α =>
+  ∀ (i i' : Rule.Position e n),
+    g (prev w) (Rule.old e n w j i) ≠ g (prev v) (Rule.old e n v k i') →
+      Replacement.Apart (Rule.angle e n).q R α (Rule.name e true n (prev w) (Rule.old e n w j i))
+        (Rule.name e true n (prev v) (Rule.old e n v k i'))
+def ToralAbC.Symbolic.Replacement.projected : {A : Type} →
+  (e : Tolerances) →
+    (n : ℕ) → (Word Bits n → Rule.Row e n → A) → Word Bits (n + 1) → Rule.Row e (n + 1) → ℕ → ℕ → List A :=
+fun {A} e n g w j o t => (Replacement.actual e n w j).preword (Replacement.labels e n g w j) (Rule.ell e n) o t
+def ToralAbC.Symbolic.Replacement.labels : {A : Type} →
+  (e : Tolerances) →
+    (n : ℕ) → (Word Bits n → Rule.Row e n → A) → Word Bits (n + 1) → Rule.Row e (n + 1) → Rule.Position e n → A :=
+fun {A} e n g w j i => g (prev w) (Rule.old e n w j i)
+def ToralAbC.Symbolic.Replacement.actual : (e : Tolerances) →
+  (n : ℕ) → Word Bits (n + 1) → Rule.Row e (n + 1) → Replacement.Input n (Rule.angle e n) (Rule.columns e n) :=
+fun e n w j => { w := Spacer.inputs e n w j, len := ⋯ }
+def ToralAbC.Symbolic.Rule.name : (e : Tolerances) →
+  Bool → (n : ℕ) → Word Bits n → Rule.Row e n → List Decoration.Letter :=
+fun e decorate x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => Word Bits x → Rule.Row e x → List Decoration.Letter) x (Rule.name._f e decorate) x_1
+    x_2
+@[reducible] def ToralAbC.Symbolic.Rule.Row : Tolerances → ℕ → Type :=
+fun e n => Fin (Rule.height e n)
+def ToralAbC.Symbolic.Spacer.allowance : ℕ → ℕ → ℕ → ℕ :=
+fun q l L => (L / (l * q) + 2) * q
+def ToralAbC.Symbolic.Spacer.crop : {α : Type} → List α → ℕ → ℕ → List α :=
+fun {α} w o L => List.take L (List.drop o w)
+def ToralAbC.Symbolic.Spacer.fbar : {α : Type} → List α → List α → ℝ :=
+fun {α} u v => if u.length + v.length = 0 then 0 else 1 - 2 * ↑(Spacer.best u v) / ↑(u.length + v.length)
+PASS checked types exit 0

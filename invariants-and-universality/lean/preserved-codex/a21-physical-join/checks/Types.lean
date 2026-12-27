@@ -1,0 +1,31 @@
+import PJPhysical
+
+open ToralAbC ToralAbC.Symbolic ToralAbC.Symbolic.DepthTwo
+#check @ToralAbC.Symbolic.DepthTwo.width_min
+#check @ToralAbC.Symbolic.DepthTwo.physical_crop_min
+#check @ToralAbC.Symbolic.DepthTwo.occupied_crop
+#check @ToralAbC.Symbolic.DepthTwo.physical_loss
+#check @ToralAbC.Symbolic.DepthTwo.apart_of_depth_two_pair_ne
+#check @ToralAbC.Symbolic.DepthTwo.projected_separation
+#check @ToralAbC.Symbolic.DepthOne.oldApart_any_label
+#check @ToralAbC.Symbolic.Replacement.name_replacement
+#check @ToralAbC.Symbolic.DepthTwo.allowance_floor
+#check @ToralAbC.Symbolic.DepthTwo.min_slabs
+#check @ToralAbC.Symbolic.DepthTwo.columns_eq
+#check @ToralAbC.Symbolic.DepthTwo.fine_pos
+#check @ToralAbC.Symbolic.DepthTwo.ell_min
+#check @ToralAbC.Symbolic.DepthOne.ell_large
+#check @ToralAbC.Symbolic.Rule.fast
+#check @ToralAbC.Symbolic.Rule.denom
+#check @ToralAbC.Symbolic.Rule.real_length
+#check @ToralAbC.Symbolic.Rule.name_length
+#print ToralAbC.Symbolic.Replacement.Apart
+#print ToralAbC.Symbolic.Replacement.OldApart
+#print ToralAbC.Symbolic.Replacement.projected
+#print ToralAbC.Symbolic.Replacement.labels
+#print ToralAbC.Symbolic.Replacement.actual
+#print ToralAbC.Symbolic.Rule.name
+#print ToralAbC.Symbolic.Rule.Row
+#print ToralAbC.Symbolic.Spacer.allowance
+#print ToralAbC.Symbolic.Spacer.crop
+#print ToralAbC.Symbolic.Spacer.fbar

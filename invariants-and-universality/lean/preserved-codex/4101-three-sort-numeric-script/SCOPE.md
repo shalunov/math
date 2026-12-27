@@ -1,0 +1,1 @@
+Third-cut scoped native numeric dense step: residual is a genuine pair of internal finite numerals, not a real parameter passed to minimization; all original signed raw-neighborhood tests and the next actual dense Core set preserved after common-table three-rank rendering.

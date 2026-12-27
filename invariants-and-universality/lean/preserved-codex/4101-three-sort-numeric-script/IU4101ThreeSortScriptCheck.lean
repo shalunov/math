@@ -1,0 +1,5 @@
+import IU4101ThreeSortScript
+#check IU4101ThreeSortScript.residual_script_preserves_row3
+#print axioms IU4101ThreeSortScript.residual_script_preserves_row3
+#check IU4101ThreeSortScript.next_three_numeric
+#print axioms IU4101ThreeSortScript.next_three_numeric

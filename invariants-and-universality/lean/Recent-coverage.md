@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| Appendix A.2.1 | [Actual physical separation at depth two](preserved-codex/a21-physical-join/README.md) | Exact physical apartness for distinct original pairs with both crop estimates; no variable rank, Q6, or whole. |
+| §4.10.1 | [Actual finite coverage of three original physical frontiers](preserved-codex/4101-three-sort-coverage/README.md) | Actual all-three finite coverage; no limit, Borel or third RangeInto. |
+| §4.10.1 | [Actual finite numerical residual for the three-sort step](preserved-codex/4101-three-sort-numeric-script/README.md) | Actual numeric signed residual and physical readback; no least run or third-cut map. |
 | §4.10.1 | [Actual next dense Core step with three fixed frontiers](preserved-codex/4101-three-sort-open-step/README.md) | Actual next dense Core step; no three-sort fusion or third RangeInto. |
 | §4.10.1 | [Actual signed raw rows from three legal frontiers](preserved-codex/4101-three-sort-rows/README.md) | Actual compatible signed row; no third-cut RangeInto. |
 | §4.10.1 | [Actual three-sort patch of the original raw carrier](preserved-codex/4101-three-sort-physical/README.md) | Actual three-sort raw patch; no dense map. |

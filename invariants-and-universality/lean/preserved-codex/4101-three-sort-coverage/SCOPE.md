@@ -1,0 +1,1 @@
+Original three-sort §4.10.1 native scope. Actual semantic coverage for any requested valid record of each of the three real rosters and any internal length, while retaining original signed raw row and all old positions. No countable or Borel fused graph.
