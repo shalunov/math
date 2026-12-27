@@ -1,0 +1,1 @@
+Actual original data-free temporary completion of arbitrary internally finite ancestor-closed matching. The rank-depth sort, genuine parent exposure, and internal finite fold are proved. Still separate signed Core-hit and full range.

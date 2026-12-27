@@ -1,0 +1,7 @@
+import IU4101TemporaryTreeCompletion
+#check IU4101TemporaryTreeCompletion.early_closed
+#print axioms IU4101TemporaryTreeCompletion.early_closed
+#check IU4101TemporaryTreeCompletion.shape_orders
+#print axioms IU4101TemporaryTreeCompletion.shape_orders
+#check IU4101TemporaryTreeCompletion.actual_temporary_completion
+#print axioms IU4101TemporaryTreeCompletion.actual_temporary_completion
