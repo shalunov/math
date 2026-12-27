@@ -1,0 +1,9 @@
+import IU4101ThreeSortJoint
+#check IU4101ThreeSortJoint.next_three_joint_stage
+#print axioms IU4101ThreeSortJoint.next_three_joint_stage
+#check IU4101ThreeSortJoint.top_target_valid
+#print axioms IU4101ThreeSortJoint.top_target_valid
+#check IU4101ThreeSortJoint.top_target_code
+#print axioms IU4101ThreeSortJoint.top_target_code
+#check IU4101ThreeSortJoint.top_target_complete
+#print axioms IU4101ThreeSortJoint.top_target_complete

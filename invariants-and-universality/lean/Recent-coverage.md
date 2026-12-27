@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual joint dense stage and total top roster](preserved-codex/4101-three-sort-joint-stage/README.md) | Checked joint dense stage and top roster; no third-cut range. |
 | Appendix A.2.1 | [Actual physical separation at depth two](preserved-codex/a21-physical-join/README.md) | Exact physical apartness for distinct original pairs with both crop estimates; no variable rank, Q6, or whole. |
 | §4.10.1 | [Actual finite coverage of three original physical frontiers](preserved-codex/4101-three-sort-coverage/README.md) | Actual all-three finite coverage; no limit, Borel or third RangeInto. |
 | §4.10.1 | [Actual finite numerical residual for the three-sort step](preserved-codex/4101-three-sort-numeric-script/README.md) | Actual numeric signed residual and physical readback; no least run or third-cut map. |
