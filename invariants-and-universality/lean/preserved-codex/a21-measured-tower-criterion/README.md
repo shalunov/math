@@ -1,0 +1,13 @@
+# Appendix A.2.1: Measured two-tower square-root criterion
+
+This is the checked downstream bridge in [Appendix A.2.1, lines 254–279](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/iu-viii-appendix.tex#L254-L279), not the complete numbered theorem.
+
+Import `IUAppendixA21MeasureReturn`. The endpoint [`doubled_tower_ae_square_iff_base_conjugate`](src/IUAppendixA21MeasureReturn.lean#L196) takes two ergodic probability-preserving base automorphisms on their stated probability spaces, with a measurable inverse for the first, and uses the actual half-and-half law on each tower and on their disjoint union. It gives the equivalence between a measure-preserving map whose square agrees almost everywhere with that union and measure conjugacy of the base maps (explicit measure-preserving maps in both directions with both inverse laws almost everywhere).
+
+The proof identifies both half-mass ergodic components and the four square-invariant event classes of a single tower, rules out a square root on either tower itself, and forces an arbitrary root of the union to swap the components. It reads both measured restrictions and the two-step return maps on a matched half-mass level. Conversely it lifts a base conjugacy and constructs the prescribed swap root. The proof does not assume that a root swaps components, that a conjugator matches a given level, or that representatives agree everywhere.
+
+The upstream weakly mixing hardness input, continuity of the reduction in the weak topology and its identification with Lebesgue automorphisms are not proved here. No whole-result credit is taken.
+
+## Verification
+
+[Source order and fingerprints](SOURCE-ORDER.tsv) bind the four exact source files to their original checked objects. [Mathlib roots](PUBLIC-MATHLIB.tsv) pin their public source and original object identities. Reproduce with Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. Put the output directory and the pinned Mathlib dependency roots on Lean's search path; compile the modules in the recorded order with `lean -t 0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false`, and independently replay with `leanchecker -v`. Each compiled module has its original successful checks and type/axiom audit under [receipts](receipts/); the algebra module also has its original fresh replay. All 26 audited declarations are axiom-free or use only `propext`, `Classical.choice` and `Quot.sound`. Original manifests record fingerprints of the checked objects; generated object bodies are not included. [SHA256SUMS](SHA256SUMS) verifies the exact public text selection.

@@ -1,0 +1,12 @@
+import IUAppendixA21MeasureReturn
+open IUAppendixA21MeasureReturn
+#check @measured_level_read
+#check @conjugator_matches_a_level
+#check @base_conjugacy_of_measured_towers
+#check @measured_towers_of_base_conjugacy
+#check @doubled_tower_ae_square_iff_base_conjugate
+#print axioms measured_level_read
+#print axioms conjugator_matches_a_level
+#print axioms base_conjugacy_of_measured_towers
+#print axioms measured_towers_of_base_conjugacy
+#print axioms doubled_tower_ae_square_iff_base_conjugate

@@ -1,0 +1,16 @@
+import IUAppendixA21MeasureSwap
+open IUAppendixA21MeasureSwap
+#check @root_stays_or_swaps
+#check @root_stays_gives_first_square
+#check @root_swaps_gives_cross_maps
+#check @ae_conjugate_of_cross_square
+#check @disjoint_ae_square_of_conjugacy
+#check @tower_inverse_preserving
+#check @doubled_tower_ae_square_iff_tower_conjugate
+#print axioms root_stays_or_swaps
+#print axioms root_stays_gives_first_square
+#print axioms root_swaps_gives_cross_maps
+#print axioms ae_conjugate_of_cross_square
+#print axioms disjoint_ae_square_of_conjugacy
+#print axioms tower_inverse_preserving
+#print axioms doubled_tower_ae_square_iff_tower_conjugate
