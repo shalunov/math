@@ -1,0 +1,15 @@
+import DouchaSweepPreservation16410
+
+open IU16410.DouchaMixed
+#check sorted_depth_roster
+#print axioms sorted_depth_roster
+#check depth_sweep_schedule
+#print axioms depth_sweep_schedule
+#check right_step_preserves_earlier
+#print axioms right_step_preserves_earlier
+#check left_step_preserves_later
+#print axioms left_step_preserves_later
+#check left_step_preserves_right_prefix
+#print axioms left_step_preserves_right_prefix
+#check covered_last_value_is_identity
+#print axioms covered_last_value_is_identity

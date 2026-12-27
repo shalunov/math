@@ -625,6 +625,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §16.4.10 | [Actual internal depth roster and four-way sweep schedule](preserved-codex/16410-doucha-sweep-schedule/README.md) | Actual four-way depth schedule, preservation and gapless last identity; no complete sweep or metric theorem. |
+| §4.10.1 | [Actual original successor digit and kernel readout](preserved-codex/4101-successor-digits/README.md) | Exact original successor digit and earlier-parent kernel on true lower letters. |
 | §11.12.2 | [Actual internally countable roster of all point atoms](preserved-codex/11122-countable-point-atoms/README.md) | Same-model roster and all-tier union with exact membership and internal countability; no atomless remainder or whole. |
 | §13.B.3 | [Actual ordinal addition in the original relative carrier](preserved-codex/13b3-relative-ordinal-addition/README.md) | Actual internal history and unique ordinal sum on the same W.X, no multiplication, track or whole. |
 | §16.4.10 | [Actual left-seam transfer and deeper-node preservation](preserved-codex/16410-doucha-depth-seams/README.md) | Actual left seam at the final boundary and exact deeper-node invariance for both seams. |

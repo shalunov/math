@@ -1,0 +1,1 @@
+§4.10.1 scope: exact original native actual successor-letter rho digit (twice genuine lower class membership plus sole lifted parent on literal plane) on the whole true lower alphabet, checked digit components and raw-alias-independent exact successor evaluator kernel. No Borel record restriction or physical dense placement yet.

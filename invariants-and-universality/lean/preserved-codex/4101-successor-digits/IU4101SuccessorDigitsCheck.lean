@@ -1,0 +1,15 @@
+import IU4101SuccessorDigits
+#check IU4101SuccessorDigits.member_read_code
+#print axioms IU4101SuccessorDigits.member_read_code
+#check IU4101SuccessorDigits.parent_read_code
+#print axioms IU4101SuccessorDigits.parent_read_code
+#check IU4101SuccessorDigits.rho_bits_eq
+#print axioms IU4101SuccessorDigits.rho_bits_eq
+#check IU4101SuccessorDigits.actual_lift_owner
+#print axioms IU4101SuccessorDigits.actual_lift_owner
+#check IU4101SuccessorDigits.member_read_matches
+#print axioms IU4101SuccessorDigits.member_read_matches
+#check IU4101SuccessorDigits.parent_read_matches
+#print axioms IU4101SuccessorDigits.parent_read_matches
+#check IU4101SuccessorDigits.actual_rho_kernel
+#print axioms IU4101SuccessorDigits.actual_rho_kernel
