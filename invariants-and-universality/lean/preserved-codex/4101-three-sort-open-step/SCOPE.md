@@ -1,0 +1,1 @@
+Original three-sort §4.10.1 native scope: one arbitrary actual dense Core test extension preserving both assigned semantic edge rectangles and old neighborhood, on the actual signed raw basis and exact common lookup table. No countable fusion, finite third-prefix RangeInto, or numbered result.

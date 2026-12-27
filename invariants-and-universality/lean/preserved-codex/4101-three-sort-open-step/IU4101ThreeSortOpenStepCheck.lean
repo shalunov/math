@@ -1,0 +1,7 @@
+import IU4101ThreeSortOpenStep
+#check IU4101ThreeSortOpenStep.initial_exact_restrict
+#print axioms IU4101ThreeSortOpenStep.initial_exact_restrict
+#check IU4101ThreeSortOpenStep.exact3_from_render
+#print axioms IU4101ThreeSortOpenStep.exact3_from_render
+#check IU4101ThreeSortOpenStep.next_three_sort_open_step
+#print axioms IU4101ThreeSortOpenStep.next_three_sort_open_step
