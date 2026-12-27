@@ -1,0 +1,11 @@
+import IU4101LimitMarkerDigits
+#check IU4101LimitMarkerDigits.rung_actual
+#print axioms IU4101LimitMarkerDigits.rung_actual
+#check IU4101LimitMarkerDigits.high_exists
+#print axioms IU4101LimitMarkerDigits.high_exists
+#check IU4101LimitMarkerDigits.first_rung_exact
+#print axioms IU4101LimitMarkerDigits.first_rung_exact
+#check IU4101LimitMarkerDigits.actual_marker_stream
+#print axioms IU4101LimitMarkerDigits.actual_marker_stream
+#check IU4101LimitMarkerDigits.marker_coordinate_reflects
+#print axioms IU4101LimitMarkerDigits.marker_coordinate_reflects

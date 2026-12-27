@@ -1,0 +1,1 @@
+§4.10.1 scope: actual physical limit-rung names on the original diagram/ladder; internally least rung at or above each true earlier marker owner; model ω-stream with that canonical lift and dummy other positions; equality reflection for the entire named source letter at the selected slot. No untagged actual-letter path stream, parent record range or free continuation.

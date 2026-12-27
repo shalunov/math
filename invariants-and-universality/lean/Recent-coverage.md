@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual first-rung marker stream at a strict limit](preserved-codex/4101-limit-marker-digits/README.md) | Actual canonical limit marker stream and exact first-rung named value. |
 | §11.12.2 | [Actual strict point-mass tier bound](preserved-codex/11122-single-point-atom-tier/README.md) | One literal same-model internal point-mass tier for every positive m, with size at most m; no all-tier union, thinning or whole. |
 | §4.10.1 | [Actual ordinal parent-word lift](preserved-codex/4101-parent-word-lift/README.md) | Actual canonical injective parent-word lifts across original ordinal ranks. |
 | §4.10.1 | [Actual internal ordinal word bank](preserved-codex/4101-ordinal-words/README.md) | Exact ordinal word bank including repetitions and nonstandard internal lengths. |
