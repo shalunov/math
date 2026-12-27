@@ -1,0 +1,357 @@
+def IU16410.ConZFC : Prop :=
+Nonempty ZFCModel
+def IU16410.Consistent : (ZFCModel → Prop) → Prop :=
+fun P => ∃ M, P M
+def IU16410.Sets.GCH.{u} : Sets → Prop :=
+fun M => ∀ (a : M.obj), M.InfiniteCard a → ∃ b, M.Next a b ∧ M.Equinum (M.power a) b
+IU16410.Construct.Condense.reflected_collapse {M : ZFCModel} {x t : M.obj} (ht : M.InfiniteCard t) (hx : M.sub x t)
+  (inL : InL M x) (p : Formula) :
+  ∃ a H T F R i,
+    M.Ordinal a ∧
+      Condense.NoLast M a ∧
+        Condense.HullImage M t x (L M a) H T F R i ∧
+          Condense.NoLast M i ∧
+            (∀ (j : M.obj), M.mem j i ↔ ∃ b, M.mem b H ∧ M.mem b a ∧ M.ev F b = j) ∧
+              ∀ (e : ℕ → M.obj), (∀ (j : ℕ), M.mem (e j) H) → (relHolds M R (fun j => M.ev F (e j)) p ↔ sat M e p)
+IU16410.Construct.thin_next {M : ZFCModel} {A S x : M.obj} (h : Adequate M A S) :
+  M.mem x (nextLevel M A) ↔ ∃ R, M.mem R (alg M A S) ∧ x = plot M A R
+IU16410.Construct.Readback.derived_mem {M : ZFCModel} {D : M.obj → Prop} {A S r : M.obj} (d : Derived M D A S r) :
+  M.mem r (alg M A S)
+IU16410.Construct.Readback.mem_derived {M : ZFCModel} {A S r : M.obj}
+  (base : ∀ (w : Bool) (u v : M.obj), M.mem u (terms M A) → M.mem v (terms M A) → InL M (atom M w S u v))
+  (impL : ∀ (u v : M.obj), InL M u → InL M v → InL M (imp M S u v))
+  (quantL : ∀ (u : M.obj), InL M u → InL M (quant M S u u)) (h : M.mem r (alg M A S)) : Derived M (InL M) A S r
+IU16410.Construct.Readback.cert_read {M : ZFCModel} {D : M.obj → Prop} {y i : M.obj} (p : Cert M D i y) :
+  M.Ordinal i ∧ y = L M i
+IU16410.Construct.Readback.cert_class {M : ZFCModel} {i : M.obj} (o : M.Ordinal i) : Cert M (InL M) i (L M i)
+IU16410.Construct.Readback.inner_level (M : ZFCModel) (a b k : Obj M) (z : (inner M a b k).ZFC) (i : Obj M)
+  (o : M.Ordinal ↑i) :
+  let V := { toSets := inner M a b k, laws := z };
+  ↑(have this := L V i;
+      this) =
+    L M ↑i
+IU16410.Construct.Readback.inner_constructible (M : ZFCModel) (a b k : Obj M) (z : (inner M a b k).ZFC) :
+  have V := { toSets := inner M a b k, laws := z };
+  ∀ (x : V.obj), InL V x
+IU16410.Construct.Readback.literal_collapse {M : ZFCModel} {x t : M.obj} (ht : M.InfiniteCard t) (hx : M.sub x t)
+  (l : InL M x) :
+  ∃ a H T F i,
+    M.Ordinal a ∧
+      Condense.NoLast M a ∧
+        Condense.NoLast M i ∧
+          Condense.HullImage M t x (L M a) H T F (L M i) i ∧
+            ∀ (j : M.obj), M.mem j i ↔ ∃ b, M.mem b H ∧ M.mem b a ∧ M.ev F b = j
+IU16410.Construct.Readback.height_producer (M : ZFCModel) (a b k : Obj M) (z : (inner M a b k).ZFC) :
+  have V := { toSets := inner M a b k, laws := z };
+  ∀ (t : V.obj), V.InfiniteCard t → ∀ (x : V.obj), V.sub x t → ∃ i, V.Ordinal i ∧ V.AtMost i t ∧ V.mem x (L V i)
+IU16410.Construct.GreedyOrder.coherent_order {M : ZFCModel} (R : Obj M → Obj M → Obj M → Prop)
+  (test : ∀ (i x y : ℕ), Test M fun s => R (s i) (s x) (s y))
+  (localOrder : ∀ (i : Obj M), M.Ordinal ↑i → ∃ r, IWOrder M (L M ↑i) ↑r ∧ ∀ (x y : Obj M), Test.hit M r x y ↔ R i x y)
+  (lit : ∀ (i j : ℕ), Test M fun s => M.Ordinal ↑(s i) ∧ ↑(s j) = L M ↑(s i)) :
+  ∃ less,
+    (∀ (x y : ℕ), Test M fun s => less (s x) (s y)) ∧
+      ∀ (i : M.obj),
+        M.Ordinal i →
+          ∃ r,
+            InL M r ∧
+              IWOrder M (L M i) r ∧
+                ∀ (x y : Obj M), M.mem (↑x) (L M i) → M.mem (↑y) (L M i) → (M.atPair r ↑x ↑y ↔ less x y)
+IU16410.Construct.constructible_wellordering (M : ZFCModel) :
+  ∃ less,
+    (∀ (x y : ℕ), Test M fun s => less (s x) (s y)) ∧
+      ∀ (X : Obj M),
+        ∃ r i f,
+          WOrder M ↑X ↑r ∧
+            M.Ordinal ↑i ∧
+              M.Map ↑f ↑X ↑i ∧
+                M.InjOn ↑f ↑X ∧
+                  M.Onto ↑f ↑X ↑i ∧
+                    ∀ (x y : Obj M),
+                      mem M x X →
+                        mem M y X → (Test.hit M r x y ↔ less x y) ∧ (less x y ↔ M.mem (M.app ↑f ↑x) (M.app ↑f ↑y))
+IU16410.Construct.order_producer (M : ZFCModel) (x : Obj M) : ∃ i, M.Ordinal ↑i ∧ equiL M ↑x ↑i
+IU16410.gch_from_constructible_bounds (order : ∀ (M : ZFCModel) (x : Obj M), ∃ i, M.Ordinal ↑i ∧ equiL M ↑x ↑i)
+  (height :
+    ∀ (M : ZFCModel) (a b k : Obj M) (z : (inner M a b k).ZFC),
+      have V := { toSets := inner M a b k, laws := z };
+      ∀ (t : V.obj), V.InfiniteCard t → ∀ (x : V.obj), V.sub x t → ∃ i, V.Ordinal i ∧ V.AtMost i t ∧ V.mem x (L V i))
+  (h : ConZFC) : Consistent fun V => V.GCH
+theorem IU16410.conZFC_to_consistent_gch : ConZFC → Consistent fun V => V.GCH :=
+gch_from_constructible_bounds order_producer height_producer
+'IU16410.Construct.WOrder' does not depend on any axioms
+'IU16410.Construct.Adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.full_adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Same.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Same.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Same.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.head_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.tail_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.alg_induct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.term_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Linked.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Linked.all_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.compare_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Linked.plot_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.compare_plot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.thin_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.WOrder.toInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.IWO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.IWO.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.IWO.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.First' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.smallSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.smallSeq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.set_by_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.empty_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.succ_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.closed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.omega_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.map_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.small_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.test_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.small_adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.Segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.IndexOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.segment_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.range_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.ordinal_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.wellorder_iso_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.wellorder_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World' does not depend on any axioms
+'IU16410.Construct.Readback.World.zero' does not depend on any axioms
+'IU16410.Construct.Readback.World.right' does not depend on any axioms
+'IU16410.Construct.Readback.universeL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.truth' does not depend on any axioms
+'IU16410.Construct.Readback.truthL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.truthSet' does not depend on any axioms
+'IU16410.Construct.Readback.truthFull' does not depend on any axioms
+'IU16410.Construct.Readback.Pred' does not depend on any axioms
+'IU16410.Construct.Readback.U' does not depend on any axioms
+'IU16410.Construct.Readback.U.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.congr' does not depend on any axioms
+'IU16410.Construct.Readback.U.mem' does not depend on any axioms
+'IU16410.Construct.Readback.U.eq' does not depend on any axioms
+'IU16410.Construct.Readback.U.imp' does not depend on any axioms
+'IU16410.Construct.Readback.U.neg' does not depend on any axioms
+'IU16410.Construct.Readback.U.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.Family' does not depend on any axioms
+'IU16410.Construct.Readback.U.every' does not depend on any axioms
+'IU16410.Construct.Readback.U.some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.allIn' does not depend on any axioms
+'IU16410.Construct.Readback.U.exIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.sub' does not depend on any axioms
+'IU16410.Construct.Readback.U.ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.least_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.least_argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.least_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.greedy_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.unique_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.greedy_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.RunOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.RunOK.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Same.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Same.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.BreakAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.first_break' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.BreakAt.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.compare_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.derived_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.derived_df' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.Ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.Ready.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.mem_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.union_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.wo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World.ext' does not depend on any axioms
+'IU16410.Construct.Readback.World.ordParts' does not depend on any axioms
+'IU16410.Construct.Readback.U.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.atp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.allAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.exAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.indset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.natMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.allNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.exNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World.partIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World.evIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World.valIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.atUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.valG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.shiftG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.OrderBound.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.OrderBound.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.OrderBound.seq_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.code_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.code_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.code_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.adjoin_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.adjoin_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.adjoin_iwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.RunOK.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.zeroVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.valRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.mAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.mImp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.mQuant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.setGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.atomG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.impG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.quantG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.atom_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.imp_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.quant_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.seqMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.taggedVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.taggedPar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.termMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.termsG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.terms_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.mPlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.plotG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.plot_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.RankedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Derives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.derives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.alg_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.built_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.built_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.ExactTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.exact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.ExactTable.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Plots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.StepCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.plots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.stepCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.step_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.step_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.next_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.label_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.label_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.search_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Search.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Search.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.local_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.RowCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.rowCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.entry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.row_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_df' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.test_litL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.atOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.imOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.quOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.pairRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.plotRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.grammar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers.plot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.class_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.inner_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.inner_constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers.cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.complete_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.literal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.on_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.wellorder_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.stage_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.UniverseTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.trace_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.trace_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.literal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.subset_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.height_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.absolute_wellorder_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth.exists_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth.occurs_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.coherent_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.constructible_wellordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.order_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.conZFC_to_consistent_gch' depends on axioms: [propext, Classical.choice, Quot.sound]

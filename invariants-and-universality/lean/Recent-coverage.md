@@ -629,6 +629,7 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §16.4.10, §16.4.11 | [Actual constructible GCH supplier](preserved-codex/16410-constructible-gch-supplier/README.md) | From actual model existence, constructs an original internal model of GCH using the proved constructible order and collapse-height producers. Shared input for §§16.4.10–11; no isometric host or numbered whole. |
 | §11.12.1 | [Actual planar random pairs and ground tests](preserved-codex/11121-planar-random-pairs/README.md) | On the supplied consistency premise, constructs actual original random pairs over the ground, independence and partial injectivity, old null and positive test comparison, and pointwise recurrent rational-ray rectangles. No arbitrary extension-coded Borel/Sections/Fubini, three models or whole. |
 | §17.9.4 | [Hereditary domains and face spaces](preserved-codex/1794-hereditary-domain/README.md) | Actual hereditary domains and face spaces with the original paired partial partitions and power calculations on the same Cohen presentations. No SetInitial at K or Q, no global completion or numbered credit. |
 | §4.10.2 | [Post-copy finite windows](preserved-codex/4102-checked-post-copy-windows/README.md) | Actual protected observer passages and two-sided post-copy windows with passing approximation at each precision. Not full adjacent matching, ReachesThree, Simultaneous, or whole; original retained projection strict exit absent. |

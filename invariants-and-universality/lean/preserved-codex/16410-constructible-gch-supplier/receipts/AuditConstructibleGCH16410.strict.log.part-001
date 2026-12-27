@@ -1,0 +1,537 @@
+def IU16410.ConZFC : Prop :=
+Nonempty ZFCModel
+def IU16410.Consistent : (ZFCModel → Prop) → Prop :=
+fun P => ∃ M, P M
+def IU16410.Sets.GCH.{u} : Sets → Prop :=
+fun M => ∀ (a : M.obj), M.InfiniteCard a → ∃ b, M.Next a b ∧ M.Equinum (M.power a) b
+IU16410.Construct.Condense.reflected_collapse {M : ZFCModel} {x t : M.obj} (ht : M.InfiniteCard t) (hx : M.sub x t)
+  (inL : InL M x) (p : Formula) :
+  ∃ a H T F R i,
+    M.Ordinal a ∧
+      Condense.NoLast M a ∧
+        Condense.HullImage M t x (L M a) H T F R i ∧
+          Condense.NoLast M i ∧
+            (∀ (j : M.obj), M.mem j i ↔ ∃ b, M.mem b H ∧ M.mem b a ∧ M.ev F b = j) ∧
+              ∀ (e : ℕ → M.obj), (∀ (j : ℕ), M.mem (e j) H) → (relHolds M R (fun j => M.ev F (e j)) p ↔ sat M e p)
+IU16410.Construct.thin_next {M : ZFCModel} {A S x : M.obj} (h : Adequate M A S) :
+  M.mem x (nextLevel M A) ↔ ∃ R, M.mem R (alg M A S) ∧ x = plot M A R
+IU16410.Construct.Readback.derived_mem {M : ZFCModel} {D : M.obj → Prop} {A S r : M.obj} (d : Derived M D A S r) :
+  M.mem r (alg M A S)
+IU16410.Construct.Readback.mem_derived {M : ZFCModel} {A S r : M.obj}
+  (base : ∀ (w : Bool) (u v : M.obj), M.mem u (terms M A) → M.mem v (terms M A) → InL M (atom M w S u v))
+  (impL : ∀ (u v : M.obj), InL M u → InL M v → InL M (imp M S u v))
+  (quantL : ∀ (u : M.obj), InL M u → InL M (quant M S u u)) (h : M.mem r (alg M A S)) : Derived M (InL M) A S r
+IU16410.Construct.Readback.cert_read {M : ZFCModel} {D : M.obj → Prop} {y i : M.obj} (p : Cert M D i y) :
+  M.Ordinal i ∧ y = L M i
+IU16410.Construct.Readback.cert_class {M : ZFCModel} {i : M.obj} (o : M.Ordinal i) : Cert M (InL M) i (L M i)
+IU16410.Construct.Readback.inner_level (M : ZFCModel) (a b k : Obj M) (z : (inner M a b k).ZFC) (i : Obj M)
+  (o : M.Ordinal ↑i) :
+  let V := { toSets := inner M a b k, laws := z };
+  ↑(have this := L V i;
+      this) =
+    L M ↑i
+IU16410.Construct.Readback.inner_constructible (M : ZFCModel) (a b k : Obj M) (z : (inner M a b k).ZFC) :
+  have V := { toSets := inner M a b k, laws := z };
+  ∀ (x : V.obj), InL V x
+IU16410.Construct.Readback.literal_collapse {M : ZFCModel} {x t : M.obj} (ht : M.InfiniteCard t) (hx : M.sub x t)
+  (l : InL M x) :
+  ∃ a H T F i,
+    M.Ordinal a ∧
+      Condense.NoLast M a ∧
+        Condense.NoLast M i ∧
+          Condense.HullImage M t x (L M a) H T F (L M i) i ∧
+            ∀ (j : M.obj), M.mem j i ↔ ∃ b, M.mem b H ∧ M.mem b a ∧ M.ev F b = j
+IU16410.Construct.Readback.height_producer (M : ZFCModel) (a b k : Obj M) (z : (inner M a b k).ZFC) :
+  have V := { toSets := inner M a b k, laws := z };
+  ∀ (t : V.obj), V.InfiniteCard t → ∀ (x : V.obj), V.sub x t → ∃ i, V.Ordinal i ∧ V.AtMost i t ∧ V.mem x (L V i)
+IU16410.Construct.GreedyOrder.coherent_order {M : ZFCModel} (R : Obj M → Obj M → Obj M → Prop)
+  (test : ∀ (i x y : ℕ), Test M fun s => R (s i) (s x) (s y))
+  (localOrder : ∀ (i : Obj M), M.Ordinal ↑i → ∃ r, IWOrder M (L M ↑i) ↑r ∧ ∀ (x y : Obj M), Test.hit M r x y ↔ R i x y)
+  (lit : ∀ (i j : ℕ), Test M fun s => M.Ordinal ↑(s i) ∧ ↑(s j) = L M ↑(s i)) :
+  ∃ less,
+    (∀ (x y : ℕ), Test M fun s => less (s x) (s y)) ∧
+      ∀ (i : M.obj),
+        M.Ordinal i →
+          ∃ r,
+            InL M r ∧
+              IWOrder M (L M i) r ∧
+                ∀ (x y : Obj M), M.mem (↑x) (L M i) → M.mem (↑y) (L M i) → (M.atPair r ↑x ↑y ↔ less x y)
+IU16410.Construct.constructible_wellordering (M : ZFCModel) :
+  ∃ less,
+    (∀ (x y : ℕ), Test M fun s => less (s x) (s y)) ∧
+      ∀ (X : Obj M),
+        ∃ r i f,
+          WOrder M ↑X ↑r ∧
+            M.Ordinal ↑i ∧
+              M.Map ↑f ↑X ↑i ∧
+                M.InjOn ↑f ↑X ∧
+                  M.Onto ↑f ↑X ↑i ∧
+                    ∀ (x y : Obj M),
+                      mem M x X →
+                        mem M y X → (Test.hit M r x y ↔ less x y) ∧ (less x y ↔ M.mem (M.app ↑f ↑x) (M.app ↑f ↑y))
+IU16410.Construct.order_producer (M : ZFCModel) (x : Obj M) : ∃ i, M.Ordinal ↑i ∧ equiL M ↑x ↑i
+IU16410.gch_from_constructible_bounds (order : ∀ (M : ZFCModel) (x : Obj M), ∃ i, M.Ordinal ↑i ∧ equiL M ↑x ↑i)
+  (height :
+    ∀ (M : ZFCModel) (a b k : Obj M) (z : (inner M a b k).ZFC),
+      have V := { toSets := inner M a b k, laws := z };
+      ∀ (t : V.obj), V.InfiniteCard t → ∀ (x : V.obj), V.sub x t → ∃ i, V.Ordinal i ∧ V.AtMost i t ∧ V.mem x (L V i))
+  (h : ConZFC) : Consistent fun V => V.GCH
+theorem IU16410.conZFC_to_consistent_gch : ConZFC → Consistent fun V => V.GCH :=
+gch_from_constructible_bounds order_producer height_producer
+'IU16410.Construct.WOrder' does not depend on any axioms
+'IU16410.Construct.Adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.full_adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Same.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Same.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Same.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.head_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.tail_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.alg_induct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.term_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Linked.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Linked.all_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.compare_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.Linked.plot_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Thin.compare_plot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.thin_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.WOrder.toInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.IWO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.IWO.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.IWO.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.First' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.smallSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.smallSeq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.set_by_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.empty_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.succ_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.closed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.omega_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.map_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.small_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.test_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Small.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.small_adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.Segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.IndexOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.segment_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.range_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.index_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.ordinal_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.wellorder_iso_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.wellorder_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World' does not depend on any axioms
+'IU16410.Construct.Readback.World.zero' does not depend on any axioms
+'IU16410.Construct.Readback.World.right' does not depend on any axioms
+'IU16410.Construct.Readback.universeL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.truth' does not depend on any axioms
+'IU16410.Construct.Readback.truthL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.truthSet' does not depend on any axioms
+'IU16410.Construct.Readback.truthFull' does not depend on any axioms
+'IU16410.Construct.Readback.Pred' does not depend on any axioms
+'IU16410.Construct.Readback.U' does not depend on any axioms
+'IU16410.Construct.Readback.U.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.congr' does not depend on any axioms
+'IU16410.Construct.Readback.U.mem' does not depend on any axioms
+'IU16410.Construct.Readback.U.eq' does not depend on any axioms
+'IU16410.Construct.Readback.U.imp' does not depend on any axioms
+'IU16410.Construct.Readback.U.neg' does not depend on any axioms
+'IU16410.Construct.Readback.U.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.Family' does not depend on any axioms
+'IU16410.Construct.Readback.U.every' does not depend on any axioms
+'IU16410.Construct.Readback.U.some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.allIn' does not depend on any axioms
+'IU16410.Construct.Readback.U.exIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.sub' does not depend on any axioms
+'IU16410.Construct.Readback.U.ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.least_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.least_argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.least_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.greedy_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.unique_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.greedy_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.RunOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.RunOK.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Same.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Same.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.BreakAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.first_break' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.BreakAt.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.compare_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.derived_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.derived_df' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.Ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.Ready.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Ranked.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.mem_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.union_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.wo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World.ext' does not depend on any axioms
+'IU16410.Construct.Readback.World.ordParts' does not depend on any axioms
+'IU16410.Construct.Readback.U.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.atp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.allAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.exAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.indset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.natMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.allNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.exNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World.partIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World.evIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.World.valIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.atUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.valG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.shiftG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.OrderBound.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.OrderBound.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.OrderBound.seq_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.code_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.code_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.code_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.adjoin_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.adjoin_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.adjoin_iwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.RunOK.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.zeroVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.valRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.mAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.mImp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.mQuant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.setGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.atomG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.impG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.quantG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.atom_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.imp_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.quant_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.seqMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.taggedVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.taggedPar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.termMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.termsG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.terms_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.mPlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.plotG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.plot_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.RankedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Derives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.derives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.alg_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.built_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.built_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.ExactTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.exact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.ExactTable.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.AllRuns.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.test_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Plots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.StepCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.plots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.stepCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.step_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.step_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.next_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.label_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.label_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.search_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Search.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Search.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.local_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.RowCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.Cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.rowCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.U.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.entry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.row_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_df' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.cert_class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.test_litL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.atOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.imOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.quOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.pairRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.plotRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.grammar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers.plot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.class_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.inner_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.inner_constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Covers.cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.complete_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.literal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.on_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.wellorder_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.stage_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.UniverseTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.trace_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.trace_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.literal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.subset_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.Readback.height_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.IWOrder.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.absolute_wellorder_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth.exists_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth.occurs_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Birth.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.Priority.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.GreedyOrder.coherent_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.constructible_wellordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.Construct.order_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.conZFC_to_consistent_gch' depends on axioms: [propext, Classical.choice, Quot.sound]
+IMPORT\tInit.Prelude\t
+IMPORT\tInit.Coe\tInit.Prelude,Init.Prelude
+IMPORT\tInit.Notation\tInit.Coe
+IMPORT\tInit.Tactics\tInit.Notation
+IMPORT\tInit.SizeOf\tInit.Notation,Init.Tactics
+IMPORT\tInit.Core\tInit.SizeOf,Init.Tactics
+IMPORT\tInit.BinderNameHint\tInit.Prelude,Init.Tactics
+IMPORT\tInit.Control.Basic\tInit.Core,Init.BinderNameHint
+IMPORT\tInit.Control.MonadAttach\tInit.Core
+IMPORT\tInit.Control.Id\tInit.Control.MonadAttach
+IMPORT\tInit.Control.Except\tInit.Control.Basic,Init.Control.Id
+IMPORT\tInit.Grind.Attr\tInit.Tactics
+IMPORT\tInit.Grind.Interactive\tInit.Grind.Attr
+IMPORT\tInit.Grind.Tactics\tInit.Core,Init.Grind.Interactive
+IMPORT\tInit.Data.Option.Basic\tInit.Control.Basic,Init.Grind.Tactics
+IMPORT\tInit.Control.Option\tInit.Data.Option.Basic,Init.Control.MonadAttach
+IMPORT\tInit.Control.Do\tInit.Control.Except,Init.Control.Option
+IMPORT\tInit.Data.Cast\tInit.Coe
+IMPORT\tInit.SimpLemmas\tInit.Core
+IMPORT\tInit.Data.Zero\tInit.Tactics
+IMPORT\tInit.Data.NeZero\tInit.Data.Zero,Init.Core
+IMPORT\tInit.Data.Nat.Basic\tInit.SimpLemmas,Init.Data.NeZero,Init.Grind.Tactics
+IMPORT\tInit.Data.Int.Basic\tInit.Data.Cast,Init.Data.Nat.Basic
+IMPORT\tInit.Data.List.Notation\tInit.Grind.Tactics,Init.Notation
+IMPORT\tInit.Data.List.Basic\tInit.Data.List.Notation,Init.Data.Zero,Init.Grind.Tactics,Init.SimpLemmas,Init.Data.Nat.Basic
+IMPORT\tInit.Data.ByteArray.Bootstrap\tInit.Data.List.Basic
+IMPORT\tInit.Data.BitVec.BasicAux\tInit.Grind.Tactics,Init.Data.Nat.Basic
+IMPORT\tInit.WF\tInit.BinderNameHint,Init.Grind.Tactics,Init.Data.Nat.Basic
+IMPORT\tInit.MetaTypes\tInit.Core
+IMPORT\tInit.WFTactics\tInit.WF,Init.Data.Nat.Basic
+IMPORT\tInit.Data.Nat.Div.Basic\tInit.Data.NeZero,Init.WF,Init.MetaTypes,Init.WFTactics
+IMPORT\tInit.Data.Nat.Bitwise.Basic\tInit.Grind.Tactics,Init.Data.Nat.Div.Basic,Init.MetaTypes,Init.WFTactics
+IMPORT\tInit.Data.Fin.Basic\tInit.Data.Nat.Bitwise.Basic,Init.Data.Nat.Basic,Init.Data.Nat.Div.Basic
+IMPORT\tInit.Data.UInt.BasicAux\tInit.Data.BitVec.BasicAux,Init.Data.Fin.Basic,Init.Data.Nat.Div.Basic
+IMPORT\tInit.Data.Char.Basic\tInit.Data.UInt.BasicAux,Init.Data.Nat.Div.Basic
+IMPORT\tInit.Data.String.Bootstrap\tInit.Data.ByteArray.Bootstrap,Init.Data.UInt.BasicAux,Init.Data.Char.Basic
+IMPORT\tInit.Control.State\tInit.Control.Except
+IMPORT\tInit.Data.Format.Basic\tInit.Data.Int.Basic,Init.Data.String.Bootstrap,Init.Control.State,Init.Data.Nat.Bitwise.Basic
+IMPORT\tInit.Data.Repr\tInit.Data.Format.Basic,Init.Control.Id,Init.Data.UInt.BasicAux,Init.Data.Char.Basic
+IMPORT\tInit.Data.ToString.Basic\tInit.Data.Repr,Init.Data.Char.Basic
+IMPORT\tInit.Util\tInit.Data.ToString.Basic
+IMPORT\tInit.GetElem\tInit.Util,Init.Data.Option.Basic
+IMPORT\tInit.Data.List.ToArrayImpl\tInit.Prelude,Init.Data.List.Basic
+IMPORT\tInit.Data.Array.Set\tInit.Tactics
+IMPORT\tInit.Data.Array.Basic\tInit.Control.Do,Init.GetElem,Init.Data.List.ToArrayImpl,Init.Data.List.ToArrayImpl,Init.Data.Array.Set,Init.Data.Array.Set,Init.WF,Init.MetaTypes,Init.WFTactics
+IMPORT\tInit.Data.Array.GetLit\tInit.GetElem,Init.Data.Array.Basic
+IMPORT\tInit.Meta.Defs\tInit.Prelude,Init.Data.Array.Basic,Init.MetaTypes,Init.Data.Array.GetLit,Init.Data.Char.Basic,Init.MetaTypes,Init.WFTactics
+IMPORT\tInit.Syntax\tInit.Prelude,Init.Data.Array.Set
+IMPORT\tInit.Meta\tInit.Meta.Defs,Init.Meta.Defs,Init.Syntax
+IMPORT\tInit.TacticsExtra\tInit.Meta,Init.Tactics,Init.Data.Array.Basic
+IMPORT\tInit.ByCases\tInit.Grind.Tactics,Init.Grind.Tactics,Init.SimpLemmas
+IMPORT\tInit.RCases\tInit.Meta
+IMPORT\tInit.Conv\tInit.Tactics,Init.Meta
+IMPORT\tInit.NotationExtra\tInit.Conv,Init.GetElem,Init.Meta.Defs
+IMPORT\tInit.PropLemmas\tInit.NotationExtra
+IMPORT\tInit.Classical\tInit.PropLemmas
+IMPORT\tInit.System.ST\tInit.Control.Except,Init.NotationExtra,Init.Classical
+IMPORT\tInit.Control.Reader\tInit.Control.Except
+IMPORT\tInit.Control.StateRef\tInit.System.ST,Init.Control.Reader
+IMPORT\tInit.Ext\tInit.RCases
+IMPORT\tInit.Control.Lawful.Basic\tInit.Control.Id,Init.Grind.Tactics,Init.Ext
+IMPORT\tInit.Control.Lawful.Instances\tInit.Control.Lawful.Basic,Init.Control.Except,Init.Control.Option,Init.Control.Option,Init.Control.State,Init.Control.StateRef,Init.Control.State,Init.Ext
+IMPORT\tInit.Control.Lawful.Lemmas\tInit.Control.Lawful.Basic,Init.Classical,Init.Ext,Init.ByCases
+IMPORT\tInit.Control.Lawful.MonadLift.Basic\tInit.Notation
+IMPORT\tInit.Control.Lawful.MonadLift.Lemmas\tInit.Control.Lawful.Basic,Init.Control.Lawful.MonadLift.Basic,Init.Ext
+IMPORT\tInit.Control.ExceptCps\tInit.Control.Lawful.Basic,Init.SimpLemmas
+IMPORT\tInit.Control.StateCps\tInit.Control.Lawful.Basic,Init.Ext
+IMPORT\tInit.Control.Lawful.MonadLift.Instances\tInit.Control.Option,Init.Control.Except,Init.Control.ExceptCps,Init.Control.ExceptCps,Init.Control.StateRef,Init.Control.StateCps,Init.Control.StateCps,Init.Control.Id,Init.Control.Lawful.MonadLift.Basic,Init.Control.Option,Init.Control.State,Init.Control.StateRef,Init.Control.Lawful.Instances,Init.Control.Lawful.MonadLift.Lemmas
+IMPORT\tInit.Control.Lawful.MonadLift\tInit.Control.Lawful.MonadLift.Basic,Init.Control.Lawful.MonadLift.Lemmas,Init.Control.Lawful.MonadLift.Instances
+IMPORT\tInit.Control.Lawful.MonadAttach.Lemmas\tInit.Control.MonadAttach,Init.Classical,Init.Control.Lawful.Basic,Init.Control.Lawful.MonadLift.Basic,Init.Control.Lawful.MonadLift.Lemmas,Init.RCases
+IMPORT\tInit.Control.EState\tInit.Data.ToString.Basic,Init.Control.State
+IMPORT\tInit.Control.Lawful.MonadAttach.Instances\tInit.Control.Lawful.MonadAttach.Lemmas,Init.Control.Lawful.Basic,Init.Control.State,Init.Control.StateRef,Init.Control.EState,Init.Ext
+IMPORT\tInit.Control.Lawful.MonadAttach\tInit.Control.Lawful.MonadAttach.Lemmas,Init.Control.Lawful.MonadAttach.Instances
+IMPORT\tInit.Control.Lawful\tInit.Control.Lawful.Basic,Init.Control.Lawful.Instances,Init.Control.Lawful.Lemmas,Init.Control.Lawful.MonadLift,Init.Control.Lawful.MonadAttach
+IMPORT\tInit.Control\tInit.Control.Basic,Init.Control.State,Init.Control.StateRef,Init.Control.Id,Init.Control.Except,Init.Control.Reader,Init.Control.Option,Init.Control.Lawful,Init.Control.StateCps,Init.Control.ExceptCps,Init.Control.MonadAttach,Init.Control.EState,Init.Control.Do
+IMPORT\tInit.WFComputable\tInit.WF,Init.NotationExtra,Init.WFTactics
+IMPORT\tInit.Data.Nat.Dvd\tInit.Data.Nat.Div.Basic,Init.SimpLemmas,Init.Data.List.Notation,Init.Data.Nat.Basic,Init.Meta.Defs
+IMPORT\tInit.Data.Nat.Log2\tInit.Grind.Tactics,Init.Data.Nat.Div.Basic,Init.NotationExtra,Init.WFTactics
+IMPORT\tInit.Data.RArray\tInit.GetElem,Init.PropLemmas
+IMPORT\tInit.Data.Bool\tInit.NotationExtra
+IMPORT\tInit.LawfulBEqTactics\tInit.Core,Init.Data.Bool,Init.ByCases,Init.Classical
+IMPORT\tInit.Data.Prod\tInit.NotationExtra
+IMPORT\tInit.Data.Nat.Internal.Linear\tInit.Data.RArray,Init.LawfulBEqTactics,Init.ByCases,Init.Data.Prod,Init.Data.Bool
+IMPORT\tInit.Data.Nat.MinMax\tInit.Data.Nat.Basic,Init.ByCases,Init.PropLemmas
+IMPORT\tInit.Data.Int.DivMod.Basic\tInit.Data.Int.Basic,Init.Data.Nat.Div.Basic
+IMPORT\tInit.Data.Int.Lemmas\tInit.Data.Int.Basic,Init.PropLemmas
+IMPORT\tInit.Data.Order.Classes\tInit.Core
+IMPORT\tInit.Data.Order.Factories\tInit.Data.Order.Classes,Init.Classical
+IMPORT\tInit.Data.BEq\tInit.Grind.Tactics,Init.Data.Bool
+IMPORT\tInit.Data.Order.Lemmas\tInit.Data.Order.Factories,Init.Data.Order.Factories,Init.Classical,Init.Data.BEq,Init.Data.Bool
+IMPORT\tInit.Data.Int.Order\tInit.Data.Order.Lemmas,Init.Data.Order.Classes,Init.NotationExtra,Init.ByCases,Init.Data.Int.Lemmas
+IMPORT\tInit.Omega.Int\tInit.Data.Fin.Basic,Init.Data.Int.DivMod.Basic,Init.WF,Init.ByCases,Init.Data.Int.Lemmas,Init.Data.Int.Order,Init.PropLemmas
+IMPORT\tInit.Data.Int.DivMod.Bootstrap\tInit.Data.Int.DivMod.Basic,Init.Data.Nat.Div.Basic,Init.ByCases,Init.Data.Int.Lemmas,Init.Data.Int.Order,Init.Data.Nat.Dvd,Init.RCases
+IMPORT\tInit.Data.Nat.Gcd\tInit.NotationExtra,Init.Data.Nat.Div.Basic,Init.Data.Nat.Dvd,Init.RCases,Init.WFTactics
+IMPORT\tInit.Omega.IntList\tInit.Data.Int.DivMod.Bootstrap,Init.Data.Nat.Gcd,Init.Data.Int.Lemmas,Init.Data.Int.Order,Init.Data.Nat.Dvd,Init.PropLemmas,Init.RCases
+IMPORT\tInit.Omega.Coeffs\tInit.Omega.IntList,Init.Omega.IntList
+IMPORT\tInit.Data.ToString.Macro\tInit.Meta,Init.Notation
+IMPORT\tInit.Omega.LinearCombo\tInit.Omega.Coeffs,Init.Data.Int.Lemmas,Init.Data.ToString.Macro,Init.RCases
+IMPORT\tInit.Omega.Constraint\tInit.Omega.Coeffs,Init.Data.Int.Lemmas,Init.Data.Int.Order,Init.Data.ToString.Macro,Init.Omega.Int,Init.PropLemmas,Init.RCases
+IMPORT\tInit.Omega.Logic\tInit.Grind.Tactics,Init.PropLemmas
+IMPORT\tInit.Data.Nat.Order\tInit.Data.Nat.Basic,Init.Data.Nat.MinMax,Init.Data.Order.Classes,Init.Data.Order.Factories,Init.NotationExtra
+IMPORT\tInit.Omega\tInit.Omega.Int,Init.Omega.IntList,Init.Omega.LinearCombo,Init.Omega.Constraint,Init.Omega.Logic,Init.Data.Int.Lemmas,Init.Data.Int.Order,Init.Data.Nat.Order,Init.Data.Order.Lemmas
+IMPORT\tInit.Data.Nat.Mod\tInit.Grind.Tactics,Init.Data.Nat.Dvd,Init.Omega,Init.RCases
+IMPORT\tInit.Data.Nat.Lemmas\tInit.Data.Nat.Bitwise.Basic,Init.Data.Nat.Log2,Init.Data.Nat.Log2,Init.TacticsExtra,Init.Data.Nat.Div.Basic,Init.PropLemmas,Init.ByCases,Init.Data.Nat.Dvd,Init.Data.Nat.Internal.Linear,Init.Data.Nat.MinMax,Init.Data.Nat.Mod,Init.Omega,Init.RCases
+IMPORT\tInit.Data.Nat.Simproc\tInit.Grind.Tactics,Init.Data.Bool,Init.Data.Nat.Lemmas
+IMPORT\tInit.Data.Nat.Div.Lemmas\tInit.TacticsExtra,Init.Data.Nat.Dvd,Init.NotationExtra,Init.ByCases,Init.Data.Nat.Lemmas,Init.Data.Nat.Simproc,Init.Omega,Init.RCases
+IMPORT\tInit.Data.Nat.Div\tInit.Data.Nat.Div.Basic,Init.Data.Nat.Div.Lemmas
+IMPORT\tInit.Data.Nat.Coprime\tInit.Data.Nat.Gcd,Init.Data.Nat.Dvd
+IMPORT\tInit.BinderPredicates\tInit.Grind.Tactics,Init.Notation,Init.Meta.Defs,Init.NotationExtra
+IMPORT\tInit.Data.Int.Pow\tInit.Data.Int.Basic,Init.ByCases,Init.Data.Nat.Lemmas,Init.Omega,Init.RCases
+IMPORT\tInit.Data.Nat.Bitwise.Lemmas\tInit.Data.Nat.Bitwise.Basic,Init.BinderPredicates,Init.Data.Bool,Init.Data.Nat.Log2,Init.ByCases,Init.Data.Int.Pow,Init.Data.Nat.Lemmas,Init.Omega,Init.RCases,Init.TacticsExtra
+IMPORT\tInit.Data.Nat.Bitwise\tInit.Data.Nat.Bitwise.Basic,Init.Data.Nat.Bitwise.Lemmas
+IMPORT\tInit.Data.Nat.Control\tInit.Notation,Init.Omega
+IMPORT\tInit.Data.Nat.Power2.Basic\tInit.Grind.Tactics,Init.Data.Nat.Internal.Linear,Init.NotationExtra,Init.WFTactics
+IMPORT\tInit.Data.Nat.Power2.Lemmas\tInit.Data.Nat.Power2.Basic,Init.Data.Nat.Power2.Basic,Init.ByCases,Init.Data.Nat.Lemmas,Init.Omega,Init.RCases
+IMPORT\tInit.Data.Nat.Power2.Bitwise\tInit.Data.Nat.Power2.Basic,Init.Data.Nat.Log2,Init.Data.Nat.Power2.Basic,Init.PropLemmas,Init.ByCases,Init.Data.Int.Pow,Init.Data.Nat.Bitwise.Lemmas,Init.Data.Nat.Lemmas,Init.Omega,Init.RCases,Init.Data.Nat.Power2.Lemmas
+IMPORT\tInit.Data.Nat.Power2\tInit.Data.Nat.Power2.Basic,Init.Data.Nat.Power2.Lemmas,Init.Data.Nat.Power2.Bitwise
+IMPORT\tInit.Data.List.BasicAux\tInit.GetElem,Init.WFTactics,Init.ByCases,Init.Classical,Init.Data.Array.Basic,Init.Data.Nat.Internal.Linear
+IMPORT\tInit.Data.Nat.Internal.SOM\tInit.Data.Nat.Internal.Linear,Init.ByCases,Init.Data.List.BasicAux,Init.Data.Prod,Init.Meta
+IMPORT\tInit.Data.Nat.Internal\tInit.Data.Nat.Internal.Linear,Init.Data.Nat.Internal.SOM
+IMPORT\tInit.Data.Nat.PowMod\tInit.Data.Nat.Lemmas,Init.Omega,Init.RCases,Init.WFTactics
+IMPORT\tInit.Data.Nat.Lcm\tInit.Data.Nat.Gcd,Init.Data.Nat.Dvd,Init.Data.Nat.Lemmas,Init.RCases
+IMPORT\tInit.Data.Ord.Basic\tInit.ByCases,Init.Ext,Init.PropLemmas,Init.Data.Char.Basic,Init.Classical
+IMPORT\tInit.Data.Order.ClassesExtra\tInit.Data.Ord.Basic
+IMPORT\tInit.Data.Nat.Compare\tInit.Data.Order.ClassesExtra,Init.Data.Ord.Basic
+IMPORT\tInit.Hints\tInit.Grind.Tactics,Init.NotationExtra
+IMPORT\tInit.Data.Fin.Lemmas\tInit.Ext,Init.Data.Nat.Div.Basic,Init.Data.Order.Classes,Init.NotationExtra,Init.Data.Nat.PowMod,Init.ByCases,Init.Data.Nat.Lemmas,Init.Data.Nat.Internal.Linear,Init.Omega,Init.TacticsExtra,Init.Hints
+IMPORT\tInit.Data.Fin.Fold\tInit.Control.Lawful.Basic,Init.Ext,Init.Data.Fin.Lemmas,Init.Data.Nat.Lemmas,Init.Omega,Init.TacticsExtra,Init.WFTactics,Init.Hints
+IMPORT\tInit.Data.List.Control\tInit.Control.Lawful
+IMPORT\tInit.Grind.Annotated\tInit.Notation
+IMPORT\tInit.Data.Option.Instances\tInit.Data.Option.Basic
+IMPORT\tInit.Data.Option.BasicAux\tInit.Util
+IMPORT\tInit.Data.Option.Lemmas\tInit.Data.Option.BasicAux,Init.Data.Option.Instances,Init.Data.Option.Instances,Init.Ext,Init.Data.Option.BasicAux,Init.PropLemmas,Init.Classical,Init.Data.BEq,Init.Data.Bool
+IMPORT\tInit.Data.List.Lemmas\tInit.Data.List.BasicAux,Init.Data.List.BasicAux,Init.Data.List.Control,Init.Data.List.Control,Init.BinderPredicates,Init.Grind.Annotated,Init.Data.BEq,Init.Data.Option.Instances,Init.Data.Bool,Init.Data.Option.Lemmas,Init.TacticsExtra
+IMPORT\tInit.Data.List.OfFn\tInit.Data.Fin.Fold,Init.NotationExtra,Init.Data.Fin.Lemmas,Init.Data.List.Lemmas,Init.Data.Nat.Lemmas,Init.Data.Option.Lemmas
+IMPORT\tInit.Grind.Util\tInit.Data.Cast,Init.Grind.Tactics,Init.Grind.Tactics,Init.Classical
+IMPORT\tInit.Data.List.TakeDrop\tInit.Data.List.Basic,Init.BinderPredicates,Init.Ext,Init.ByCases,Init.Data.Bool,Init.Data.List.Lemmas,Init.Data.Nat.Div.Basic,Init.Data.Option.Lemmas
+IMPORT\tInit.Data.List.Sublist\tInit.BinderPredicates,Init.Ext,Init.PropLemmas,Init.Data.Bool,Init.Data.List.Lemmas,Init.Data.List.TakeDrop,Init.TacticsExtra
+IMPORT\tInit.Data.List.Count\tInit.Grind.Util,Init.BinderPredicates,Init.Ext,Init.NotationExtra,Init.ByCases,Init.Data.Bool,Init.Data.List.Lemmas,Init.Data.List.Sublist,Init.Data.Option.Lemmas,Init.TacticsExtra
+IMPORT\tInit.Data.Subtype.Basic\tInit.Ext
+IMPORT\tInit.Data.List.Attach\tInit.Data.List.Lemmas,Init.Data.List.Lemmas,Init.Data.List.Count,Init.Data.Subtype.Basic
+IMPORT\tInit.Data.Array.Bootstrap\tInit.Data.Array.Basic,Init.Data.List.Control,Init.Data.List.Lemmas,Init.Data.List.TakeDrop
+IMPORT\tInit.Data.List.Monadic\tInit.Data.List.Attach,Init.Data.List.Control,Init.Data.Array.Bootstrap,Init.Data.Bool
+IMPORT\tInit.Data.List.FinRange\tInit.Data.List.OfFn,Init.Data.List.Control,Init.Data.List.OfFn,Init.Data.List.Monadic
+IMPORT\tInit.Data.Nat.Fold\tInit.Data.List.FinRange,Init.Data.Fin.Lemmas,Init.Data.List.Lemmas,Init.Omega
+IMPORT\tInit.Data.Int.Bitwise.Basic\tInit.Data.Int.Basic,Init.Data.Nat.Bitwise.Basic
+IMPORT\tInit.Data.BitVec.Basic\tInit.Data.Int.Bitwise.Basic,Init.Data.Bool,Init.Data.Int.DivMod.Basic,Init.WF,Init.Data.Nat.Bitwise.Lemmas,Init.Data.Nat.Lemmas,Init.Data.Nat.Internal.Linear,Init.Meta.Defs,Init.Omega,Init.WFTactics
+IMPORT\tInit.Data.UInt.Basic\tInit.Data.BitVec.Basic
+IMPORT\tInit.Data.Fin.Bitwise\tInit.Data.Fin.Basic,Init.Data.Nat.Bitwise.Lemmas,Init.Data.Nat.Div.Basic
+IMPORT\tInit.Data.BitVec.Bootstrap\tInit.Data.BitVec.Basic,Init.Data.BitVec.Basic,Init.Ext,Init.ByCases,Init.Data.Nat.Div.Lemmas,Init.TacticsExtra
+IMPORT\tInit.Data.List.Impl\tInit.Ext,Init.Data.Array.Bootstrap,Init.Data.Bool,Init.Data.List.Lemmas,Init.Data.Option.Lemmas
+IMPORT\tInit.Data.Function\tInit.Grind.Tactics,Init.NotationExtra,Init.Classical
+IMPORT\tInit.Data.List.Zip\tInit.Data.Function,Init.Ext,Init.NotationExtra,Init.Data.List.Lemmas,Init.Data.List.TakeDrop,Init.Data.Option.Lemmas
+IMPORT\tInit.Data.List.Range\tInit.BinderPredicates,Init.Ext,Init.NotationExtra,Init.Data.List.Lemmas,Init.Data.List.Sublist,Init.Data.List.Zip,Init.Data.Option.Lemmas
+IMPORT\tInit.Data.List.Find\tInit.Data.List.Attach,Init.Data.List.Attach,Init.Data.Fin.Lemmas,Init.Data.List.Impl,Init.Data.List.Range,Init.Data.List.Sublist,Init.Data.List.TakeDrop,Init.Data.Nat.Lemmas,Init.Data.Prod,Init.Omega
+IMPORT\tInit.Data.List.Nat.TakeDrop\tInit.Data.List.Lemmas,Init.Data.Nat.MinMax,Init.ByCases,Init.Data.Bool,Init.Data.List.Find,Init.Data.List.Sublist,Init.Data.List.TakeDrop,Init.Data.List.Zip,Init.Data.Nat.Lemmas,Init.Data.Option.Lemmas,Init.Omega
+IMPORT\tInit.Data.Int.DivMod.Lemmas\tInit.TacticsExtra,Init.Data.Int.DivMod.Basic,Init.Data.Nat.Div.Basic,Init.NotationExtra,Init.ByCases,Init.Data.Bool,Init.Data.Nat.Div.Lemmas,Init.Data.Nat.Lemmas,Init.Omega,Init.RCases
+IMPORT\tInit.Data.Int.Gcd\tInit.Data.Nat.Lcm,Init.Data.Int.DivMod.Basic,Init.Data.Int.DivMod.Lemmas,Init.Data.Int.Pow,Init.Data.Nat.Dvd,Init.Omega,Init.RCases
+IMPORT\tInit.Data.AC\tInit.GetElem,Init.ByCases,Init.PropLemmas
+IMPORT\tInit.Data.Int.Cooper\tInit.Data.Int.Gcd,Init.Data.Int.DivMod.Lemmas,Init.Omega,Init.RCases
+IMPORT\tInit.Data.Int.LemmasAux\tInit.Data.Int.Lemmas,Init.ByCases,Init.Data.Int.Pow,Init.Omega
+IMPORT\tInit.Data.Int.Linear\tInit.Data.Int.Gcd,Init.Data.AC,Init.LawfulBEqTactics,Init.Data.Bool,Init.Data.Int.Gcd,Init.Data.RArray,Init.Data.Int.Cooper,Init.Data.Int.LemmasAux
+IMPORT\tInit.Data.OfScientific.Basic\tInit.Prelude
+IMPORT\tInit.Data.List.Nat.BEq\tInit.Data.Nat.Lemmas,Init.Data.List.Lemmas,Init.Data.Bool
+IMPORT\tInit.Data.Array.DecidableEq\tInit.Data.Array.Basic,Init.Data.Array.Basic,Init.Data.Nat.Lemmas,Init.ByCases,Init.Classical,Init.Data.BEq,Init.Data.Bool,Init.Data.List.Nat.BEq,Init.RCases
+IMPORT\tInit.Data.List.Pairwise\tInit.Data.List.Attach,Init.ByCases,Init.Data.List.Count,Init.Data.List.Sublist,Init.Data.List.TakeDrop,Init.Data.Option.Lemmas
+IMPORT\tInit.Data.List.Erase\tInit.BinderPredicates,Init.Ext,Init.NotationExtra,Init.ByCases,Init.Data.Bool,Init.Data.List.Find,Init.Data.List.Pairwise,Init.Data.List.Sublist,Init.Data.List.TakeDrop,Init.Data.Nat.Lemmas,Init.Omega,Init.TacticsExtra
+IMPORT\tInit.Data.List.Nat.Erase\tInit.GetElem,Init.Data.List.Erase,Init.Data.List.Nat.TakeDrop,Init.Data.List.TakeDrop,Init.Omega
+IMPORT\tInit.Data.List.Nat.Modify\tInit.Ext,Init.NotationExtra,Init.ByCases,Init.Data.List.Erase,Init.Data.List.Nat.Erase,Init.Data.List.Nat.TakeDrop,Init.Data.List.TakeDrop,Init.Data.Nat.Lemmas,Init.Data.Option.Lemmas,Init.Omega
+IMPORT\tInit.Data.List.Nat.InsertIdx\tInit.GetElem,Init.Data.List.Erase,Init.Data.List.Lemmas,Init.Data.List.Nat.Modify,Init.Data.Nat.Lemmas,Init.Data.Option.Lemmas,Init.Omega
+IMPORT\tInit.Data.List.ToArray\tInit.Data.List.Control,Init.Data.List.Monadic,Init.Data.Array.Basic,Init.Data.Array.Set,Init.ByCases,Init.Data.Array.Bootstrap,Init.Data.Bool,Init.Data.List.Erase,Init.Data.List.Find,Init.Data.List.Nat.Erase,Init.Data.List.Nat.InsertIdx,Init.Data.List.Nat.TakeDrop,Init.Data.List.Sublist,Init.Data.List.TakeDrop,Init.Data.List.Zip,Init.Data.Nat.Lemmas,Init.Data.Option.Lemmas,Init.Omega,Init.TacticsExtra
+IMPORT\tInit.Data.Subtype.Order\tInit.Data.Order.Classes,Init.Data.Order.Lemmas,Init.Ext
+IMPORT\tInit.Data.List.MinMax\tInit.Data.Subtype.Order,Init.Data.Order.Lemmas,Init.Data.List.Attach,Init.Data.Bool,Init.Data.List.Pairwise,Init.Data.List.Sublist,Init.Data.Option.Lemmas,Init.Data.Subtype.Basic
+IMPORT\tInit.Data.List.Nat.Basic\tInit.Data.List.MinMax,Init.Data.Bool,Init.Data.List.Count,Init.Data.Nat.Lemmas,Init.Data.Nat.Internal.Linear,Init.Data.Nat.MinMax,Init.Data.Option.Lemmas,Init.Omega
+IMPORT\tInit.Data.Array.Lemmas\tInit.Data.List.ToArray,Init.Data.List.Control,Init.Data.Array.Basic,Init.Data.Array.Bootstrap,Init.Data.Nat.Lemmas,Init.Data.Nat.MinMax,Init.ByCases,Init.Data.Array.DecidableEq,Init.Data.Bool,Init.Data.Fin.Lemmas,Init.Data.List.Find,Init.Data.List.Nat.Basic,Init.Data.List.Nat.Modify,Init.Data.List.Nat.TakeDrop,Init.Data.List.Range,Init.Data.List.Zip,Init.Data.Nat.Internal.Linear,Init.Data.Nat.Simproc,Init.Data.Option.Lemmas,Init.Data.Prod,Init.Omega,Init.TacticsExtra
+IMPORT\tInit.Data.ByteArray.Basic\tInit.Data.UInt.BasicAux,Init.Data.Array.DecidableEq,Init.Data.List.Attach,Init.Data.Array.Bootstrap,Init.Data.Array.Lemmas,Init.Omega
+IMPORT\tInit.Data.String.PosRaw\tInit.Data.ByteArray.Basic,Init.Data.Nat.Simproc,Init.Omega
+IMPORT\tInit.Data.Array.Extract\tInit.BinderPredicates,Init.Ext,Init.NotationExtra,Init.ByCases,Init.Data.Array.Bootstrap,Init.Data.Array.Lemmas,Init.Data.Bool,Init.Data.List.Nat.TakeDrop,Init.Data.List.TakeDrop,Init.Omega
+IMPORT\tInit.Data.ByteArray.Lemmas\tInit.Data.ByteArray.Basic,Init.ByCases,Init.Data.Array.Bootstrap,Init.Data.Array.Extract,Init.Data.Array.Lemmas,Init.Omega
+IMPORT\tInit.Data.String.Defs\tInit.Data.String.PosRaw,Init.Data.ByteArray.Lemmas,Init.Omega
