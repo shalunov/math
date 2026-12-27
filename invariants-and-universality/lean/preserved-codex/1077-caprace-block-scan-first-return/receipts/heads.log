@@ -1,0 +1,126 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true ScanHeads.lean
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.blockNext : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → (D : Pattern P) → Equiv.Perm D.Occ :=
+fun {G} [Group G] {f} {x} {r} {P} D => D.blockIndexEquiv.symm.trans (Equiv.trans D.indexTurn D.blockIndexEquiv)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.onRim : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → (D : Pattern P) → D.Face → Fin 3 → D.Address :=
+fun {G} [Group G] {f} {x} {r} {P} D u j => Sum.inl (u, j)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.localNext : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : Pattern P) → (u : D.Face) → D.LocalCorner u → D.LocalCorner u :=
+fun {G} [Group G] {f} {x} {r} {P} D u j => Pattern.cyclicNext j
+@Pattern.blockNext_face : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (j : D.LocalCorner u),
+  D.blockNext (D.localOcc u j) = D.localOcc u (D.localNext u j) ∧
+    (Equiv.symm D.blockNext) (D.localOcc u j) = D.localOcc u (Pattern.cyclicPrev j)
+@Pattern.blockNext_border : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (k : Fin D.perimeter.length),
+  D.blockNext (D.site (Sum.inr k)) = D.site (Sum.inr (Pattern.cyclicPrev k)) ∧
+    (Equiv.symm D.blockNext) (D.site (Sum.inr k)) = D.site (Sum.inr (Pattern.cyclicNext k))
+@Pattern.blockNext_border_wrap : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (hp : 0 < D.perimeter.length),
+  have first := ⟨0, hp⟩;
+  have last := ⟨D.perimeter.length - 1, ⋯⟩;
+  D.blockNext (D.site (Sum.inr first)) = D.site (Sum.inr last) ∧
+    (Equiv.symm D.blockNext) (D.site (Sum.inr last)) = D.site (Sum.inr first)
+@Pattern.blockNext_border_singleton : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P),
+  D.perimeter.length = 1 →
+    ∀ (k : Fin D.perimeter.length),
+      D.blockNext (D.site (Sum.inr k)) = D.site (Sum.inr k) ∧
+        (Equiv.symm D.blockNext) (D.site (Sum.inr k)) = D.site (Sum.inr k)
+@Pattern.local_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : Pattern P) (u : D.Face) (j : D.LocalCorner u), ↑(D.localOcc u j) = D.offset ↑u + ↑j
+@Pattern.local_bounds : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (j : D.LocalCorner u),
+  D.offset ↑u ≤ ↑(D.localOcc u j) ∧ ↑(D.localOcc u j) < D.offset (↑u + 1)
+@Pattern.local_layout : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (j : D.LocalCorner u),
+  (∃ t, j = D.localFront u t) ∨ (∃ i, j = D.localRim u i) ∨ ∃ t, j = D.localRear u t
+@Pattern.local_rim_pos : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (i : Fin 3),
+  D.localOcc u (D.localRim u i) = D.rimPos u i
+@Pattern.local_rim_port : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (i : Fin 3),
+  D.localPort u (D.localRim u i) = (D.tile u).edge i ∧
+    D.reading (D.localOcc u (D.localRim u i)) = D.atSide (Sum.inl (u, i))
+@Pattern.local_mates : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (t : D.Along u),
+  D.bankMate (D.localOcc u (D.localFront u t)) = some (D.localOcc u (D.localRear u t)) ∧
+    D.bankMate (D.localOcc u (D.localRear u t)) = some (D.localOcc u (D.localFront u t))
+@Pattern.local_stem_ports : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (t : D.Along u),
+  D.localPort u (D.localFront u t) = D.frontPort u t ∧
+    D.localPort u (D.localRear u t) = mate (D.rearPort u t) ∧
+      D.reading (D.localOcc u (D.localRear u t)) = D.reverseArrow (D.reading (D.localOcc u (D.localFront u t)))
+@Pattern.site_free : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : Pattern P) (a : D.Address), D.FreeOcc (D.site a)
+@Pattern.site_injective : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P), Function.Injective D.site
+@Pattern.sigma_triangle : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (j : Fin 3),
+  D.sigma (Sum.inl (u, j)) = Sum.inl (u, IU1077.Cap.Development.Incidence.following j)
+@Pattern.sigma_exterior : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (k : Fin D.perimeter.length),
+  D.sigma (Sum.inr k) = Sum.inr (Pattern.cyclicPrev k)
+@Pattern.pre_sigma : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : Pattern P) (a : D.Address), D.normalAfter (D.site a) = D.normalBefore (D.site (D.sigma a))
+@Pattern.wire_before_after : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (a : D.Address),
+  Relation.EqvGen D.Crossed (D.site a, false) (D.site (D.pair a), true) ∧
+    Relation.EqvGen D.Crossed (D.site a, true) (D.site (D.pair a), false) ∧
+      ¬Relation.EqvGen D.Crossed (D.site a, false) (D.site a, true)
+@Pattern.wire_address_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (a d : D.Address) (b c : Bool),
+  Relation.EqvGen D.Crossed (D.site a, b) (D.site d, c) ↔ d = a ∧ c = b ∨ d = D.pair a ∧ c = !b
+@Pattern.pair_orientation : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (a : D.Address), ∃! s, a = ↑s ∨ a = D.pair ↑s
+@Pattern.wire_prefix : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (s : D.Survivor) (k : ℕ)
+  (hk : k ≤ (D.routeWord s).length) (b : Bool),
+  Relation.EqvGen D.Crossed (D.site ↑s, Pattern.wireParity k ^^ b) (D.wireAt s k hk, b)
+@Pattern.wire_ends : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : Pattern P) (s : D.Survivor),
+  ↑(D.wirePos s (D.site ↑s) ⋯) = 0 ∧ ↑(D.wirePos s (D.site (D.pair ↑s)) ⋯) = 2 * D.bankHops ↑s + 1
+@Pattern.rho_apply : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : Pattern P) (a : D.Address), D.rho a = D.sigma (D.pair a)
+@Function.iterate_succ_apply' : ∀ {α : Type u_1} (f : α → α) (n : ℕ) (x : α), f^[n.succ] x = f (f^[n] x)
+@Equiv.Perm.coe_pow : ∀ {α : Type u_1} (f : Equiv.Perm α) (n : ℕ), ⇑(f ^ n) = (⇑f)^[n]
++ sha256sum ScanHeads.lean
+432dc5224a2288b7299b52a49ecfe61ce98e0c98ccd4aa307aaa1f177ae390fe  ScanHeads.lean
++ echo 'lean exit=0'
+lean exit=0

@@ -1,0 +1,688 @@
+    (region : ∀ (f : M.obj), M.mem f X ↔ IU8111DC.TreeGame.Reachability.Won T H r f)
+    (cell : ∀ (f : M.obj), IU8111DC.TreeGame.Reachability.Cell M F B f ↔ M.mem f X)
+    (fixed :
+      ∀ (f : M.obj), IU8111DC.TreeGame.Reachability.Cell M F (M.succ B) f ↔ IU8111DC.TreeGame.Reachability.Cell M F B f)
+    (value : ∀ (f : M.obj), M.mem f T.nodes → IU823FO.read M G f = IU8111DC.TreeGame.Reachability.rank T H r f) :
+    IU8111DC.TreeGame.Reachability.Stable T H r B F X G
+def IU8111DC.TreeGame.Reachability.Lower.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M X G f g => M.mem g X ∧ M.mem (IU823FO.read M G g) (IU823FO.read M G f)
+def IU8111DC.TreeGame.Strategy.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → Prop → M.obj → Prop :=
+fun {M} T r s => IU8111DC.TreeGame.Legal T r M.omega s
+def IU8111DC.TreeGame.Obeys.{u} : {M : IU823FO.Model} → Prop → M.obj → M.obj → M.obj → Prop :=
+fun {M} r s p X =>
+  ∀ (n : IU823FO.N M),
+    M.mem n.v X → IU8111DC.TreeGame.Turn r n → IU823FO.read M p n.v = IU823FO.read M s (IU8111DC.TreeGame.cut p n)
+structure IU8111DC.TreeGame.Challenge.Phase.Setup.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+  (c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P) (k : IU823FO.N M) (s A z a Q w f B F X G t : M.obj) : Prop
+number of parameters: 17
+fields:
+  IU8111DC.TreeGame.Challenge.Phase.Setup.strategy : IU8111DC.TreeGame.Strategy (IU8111DC.TreeGame.Challenge.arena c k)
+      True s
+  IU8111DC.TreeGame.Challenge.Phase.Setup.offer : IU8111DC.TreeGame.Challenge.Fixed.Shared c k s A z a Q w f
+  IU8111DC.TreeGame.Challenge.Phase.Setup.region : IU8111DC.TreeGame.Challenge.Positive.Region T P Q B F X G
+  IU8111DC.TreeGame.Challenge.Phase.Setup.down : IU8111DC.TreeGame.Reachability.Descending ⋯.tree
+      (IU8111DC.TreeGame.Reachability.goals ⋯.tree (IU8111DC.TreeGame.Challenge.missing T P)) True X G t
+constructor:
+  IU8111DC.TreeGame.Challenge.Phase.Setup.mk.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+    {c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P} {k : IU823FO.N M} {s A z a Q w f B F X G t : M.obj}
+    (strategy : IU8111DC.TreeGame.Strategy (IU8111DC.TreeGame.Challenge.arena c k) True s)
+    (offer : IU8111DC.TreeGame.Challenge.Fixed.Shared c k s A z a Q w f)
+    (region : IU8111DC.TreeGame.Challenge.Positive.Region T P Q B F X G)
+    (down :
+      IU8111DC.TreeGame.Reachability.Descending ⋯.tree
+        (IU8111DC.TreeGame.Reachability.goals ⋯.tree (IU8111DC.TreeGame.Challenge.missing T P)) True X G t) :
+    IU8111DC.TreeGame.Challenge.Phase.Setup c k s A z a Q w f B F X G t
+def IU8111DC.TreeGame.Challenge.Phase.Safe.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → IU823FO.N M → M.obj → M.obj → M.obj → Prop :=
+fun {M} T k Q X h => M.mem h Q ∧ IU8111DC.TreeGame.Challenge.Positive.Clear T k X h
+def IU8111DC.TreeGame.Challenge.Phase.Pending.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → IU823FO.N M → M.obj → M.obj → M.obj → Prop :=
+fun {M} T P k Q X h => M.mem h Q ∧ M.mem h X ∧ ¬IU8111DC.TreeGame.Challenge.Negative.Available T P k h
+def IU8111DC.TreeGame.Challenge.Phase.Locked.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → IU823FO.N M → M.obj → M.obj → Prop :=
+fun {M} T P k Q h =>
+  IU8111DC.TreeGame.Challenge.Negative.Available T P k h ∧
+    M.mem (IU8111DC.TreeGame.Challenge.Negative.witness T P k h) Q
+def IU8111DC.TreeGame.Challenge.Phase.Good.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → IU823FO.N M → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun {M} T P k f Q X h =>
+  M.mem h T.nodes ∧
+    IU8111DC.TreeGame.Challenge.Below T f h ∧
+      IU8111DC.TreeGame.Challenge.finish k ≤ IU8111DC.TreeGame.depth T h ∧
+        (IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X h ∨
+          IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X h ∨ IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h)
+def IU8111DC.TreeGame.Challenge.Phase.raw.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj :=
+fun M s y => IU8111.firstObj M (IU823FO.read M s y)
+def IU8111DC.TreeGame.Challenge.Phase.yesWord.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → IU823FO.N M → M.obj → M.obj → M.obj → M.obj → M.obj :=
+fun {M} T k Q X w h =>
+  have b := IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.finish k);
+  IU8111DC.TreeGame.Challenge.Positive.word T k w b (IU8111DC.TreeGame.Challenge.Positive.defense T k Q b X) h
+def IU8111DC.TreeGame.Challenge.Phase.noWord.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → IU823FO.N M → M.obj → M.obj → M.obj :=
+fun {M} T P k w h =>
+  IU8111DC.TreeGame.Challenge.Negative.word T k w (IU8111DC.TreeGame.Challenge.Negative.witness T P k h) h
+def IU8111DC.TreeGame.Challenge.Phase.Early.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → M.obj → Prop :=
+fun {M} T f h => IU8111DC.TreeGame.Challenge.Below T h f ∧ IU8111DC.TreeGame.depth T h < IU8111DC.TreeGame.depth T f
+def IU8111DC.TreeGame.Challenge.Phase.chooseAt.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M →
+    M.obj → IU823FO.N M → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj :=
+fun {M} T P k s Q w f X t L h =>
+  if IU8111DC.TreeGame.Challenge.Phase.Good T P k f Q X h then
+    if IU8111DC.TreeGame.Challenge.Negative.Available T P k h then
+      IU8111DC.TreeGame.Challenge.Phase.raw M s (IU8111DC.TreeGame.Challenge.Phase.noWord T P k w h)
+    else
+      if IU8111DC.TreeGame.Challenge.Positive.Clear T k X h then
+        IU8111DC.TreeGame.Challenge.Phase.raw M s (IU8111DC.TreeGame.Challenge.Phase.yesWord T k Q X w h)
+      else IU823FO.read M t h
+  else
+    if IU8111DC.TreeGame.Challenge.Phase.Early T f h then IU823FO.read M f (IU8111DC.TreeGame.depth T h).v
+    else IU8111DC.TreeGame.select T L h
+def IU8111DC.TreeGame.Challenge.Phase.graph.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → IU823FO.N M → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj :=
+fun {M} T P k s Q w f X t L =>
+  IU8111DC.TreeGame.draw M (IU8111DC.TreeGame.turns T True M.omega)
+    (IU8111DC.TreeGame.Challenge.Phase.chooseAt T P k s Q w f X t L)
+structure IU8111DC.TreeGame.Challenge.Phase.Policy.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+  (c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P) (k : IU823FO.N M) (s A z a Q w f B F X G t L J : M.obj) : Prop
+number of parameters: 19
+fields:
+  IU8111DC.TreeGame.Challenge.Phase.Policy.setup : IU8111DC.TreeGame.Challenge.Phase.Setup c k s A z a Q w f B F X G t
+  IU8111DC.TreeGame.Challenge.Phase.Policy.order : ∃ α, M.Ordinal α ∧ M.Map L T.alphabet α ∧ M.InjOn L T.alphabet
+  IU8111DC.TreeGame.Challenge.Phase.Policy.exact : IU8111DC.TreeGame.Exact M (IU8111DC.TreeGame.turns T True M.omega)
+      (IU8111DC.TreeGame.Challenge.Phase.chooseAt T P k s Q w f X t L) J
+  IU8111DC.TreeGame.Challenge.Phase.Policy.legal : IU8111DC.TreeGame.Strategy T True J
+constructor:
+  IU8111DC.TreeGame.Challenge.Phase.Policy.mk.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+    {c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P} {k : IU823FO.N M} {s A z a Q w f B F X G t L J : M.obj}
+    (setup : IU8111DC.TreeGame.Challenge.Phase.Setup c k s A z a Q w f B F X G t)
+    (order : ∃ α, M.Ordinal α ∧ M.Map L T.alphabet α ∧ M.InjOn L T.alphabet)
+    (exact :
+      IU8111DC.TreeGame.Exact M (IU8111DC.TreeGame.turns T True M.omega)
+        (IU8111DC.TreeGame.Challenge.Phase.chooseAt T P k s Q w f X t L) J)
+    (legal : IU8111DC.TreeGame.Strategy T True J) :
+    IU8111DC.TreeGame.Challenge.Phase.Policy c k s A z a Q w f B F X G t L J
+def IU8111DC.TreeGame.Challenge.Phase.Matches.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → M.obj → M.obj → Prop :=
+fun {M} T J h x =>
+  IU8111DC.TreeGame.OptionAt T h x ∧
+    (IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) → x = IU823FO.read M J h)
+def IU8111DC.TreeGame.Challenge.Phase.Trace.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → M.obj → M.obj → Prop :=
+fun {M} T f J h =>
+  M.mem h T.nodes ∧
+    IU8111DC.TreeGame.Challenge.Below T f h ∧ IU8111DC.TreeGame.Obeys True J h (IU8111DC.TreeGame.depth T h).v
+def IU8111DC.TreeGame.Challenge.Phase.traces.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → M.obj → M.obj :=
+fun {M} T f J =>
+  IU8111.Chart.part M T.nodes fun h =>
+    IU8111DC.TreeGame.Challenge.Below T f h ∧ IU8111DC.TreeGame.Obeys True J h (IU8111DC.TreeGame.depth T h).v
+def IU8111DC.TreeGame.Challenge.Phase.AgreesFromAsk.{u} : (M : IU823FO.Model) →
+  IU823FO.N M → M.obj → M.obj → IU823FO.N M → Prop :=
+fun M k s y m =>
+  ∀ (i : IU823FO.N M),
+    IU8111DC.TreeGame.Challenge.ask k ≤ i →
+      i < m → IU8111DC.TreeGame.Turn True i → IU823FO.read M y i.v = IU823FO.read M s (IU8111DC.TreeGame.cut y i)
+structure IU8111DC.TreeGame.Challenge.Phase.Invariant.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+  (c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P) (k : IU823FO.N M) (s z a Q w f X h : M.obj) : Prop
+number of parameters: 13
+fields:
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.good : IU8111DC.TreeGame.Challenge.Phase.Good T P k f Q X h
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.stem : IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.reply k) = f
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.matched : IU8111DC.TreeGame.Challenge.Fixed.Matched k h a
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.safe_iff : IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X h ↔
+      ¬IU8111DC.TreeGame.Challenge.Negative.Available T P k h ∧ IU8111DC.TreeGame.Challenge.Positive.Clear T k X h
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.pending_iff : IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X h ↔
+      ¬IU8111DC.TreeGame.Challenge.Negative.Available T P k h ∧ ¬IU8111DC.TreeGame.Challenge.Positive.Clear T k X h
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.locked_iff : IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h ↔
+      M.mem h (IU8111DC.TreeGame.Challenge.missing T P)
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.safe : IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X h →
+      let b := IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.finish k);
+      let R := IU8111DC.TreeGame.Challenge.Positive.defense T k Q b X;
+      let y := IU8111DC.TreeGame.Challenge.Phase.yesWord T k Q X w h;
+      IU8111DC.TreeGame.Challenge.Success T P Q b R ∧
+        IU8111DC.TreeGame.Challenge.Positive.Lifted c k s z a Q w f b R h y ∧
+          IU823FO.read M (IU8111DC.TreeGame.Challenge.projectionGraph T P k) y = h ∧
+            M.mem (IU8111DC.TreeGame.cut y (IU8111DC.TreeGame.Challenge.finish k))
+                (IU8111DC.TreeGame.Challenge.positive T P k) ∧
+              IU8111DC.TreeGame.Challenge.Phase.AgreesFromAsk M k s y (IU8111DC.TreeGame.depth T h)
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.pending : IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X h →
+      M.mem h Q ∧
+        M.mem h X ∧
+          ¬M.mem h (IU8111DC.TreeGame.Challenge.missing T P) ∧
+            ∃ i,
+              IU8111DC.TreeGame.Challenge.reply k ≤ i ∧
+                i ≤ IU8111DC.TreeGame.depth T h ∧ M.mem (IU8111DC.TreeGame.cut h i) X
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.locked : IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h →
+      let m := IU8111DC.TreeGame.Challenge.Negative.first T P k h;
+      let b := IU8111DC.TreeGame.Challenge.Negative.witness T P k h;
+      let y := IU8111DC.TreeGame.Challenge.Phase.noWord T P k w h;
+      IU8111DC.TreeGame.Challenge.Negative.Origin c k s z a Q w f m b ∧
+        IU8111DC.TreeGame.Challenge.Negative.Family c k s z a Q w f m b
+            (IU8111DC.TreeGame.Challenge.Negative.indices T P k b)
+            (IU8111DC.TreeGame.Challenge.Negative.lifts T k w b) ∧
+          M.mem b Q ∧
+            M.mem b X ∧
+              IU8111DC.TreeGame.cut b (IU8111DC.TreeGame.Challenge.reply k) = f ∧
+                IU8111DC.TreeGame.Challenge.Negative.Lifted c k s z a Q w f m b h y ∧
+                  IU823FO.read M (IU8111DC.TreeGame.Challenge.projectionGraph T P k) y = h ∧
+                    M.mem (IU8111DC.TreeGame.cut y (IU8111DC.TreeGame.Challenge.finish k))
+                        (IU8111DC.TreeGame.Challenge.negative T P k) ∧
+                      IU8111DC.TreeGame.Challenge.Phase.AgreesFromAsk M k s y (IU8111DC.TreeGame.depth T h) ∧
+                        (∀ (i : IU823FO.N M),
+                            IU8111DC.TreeGame.Challenge.finish k ≤ i →
+                              i ≤ IU8111DC.TreeGame.depth T h →
+                                (IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q (IU8111DC.TreeGame.cut h i) ↔
+                                  m ≤ i)) ∧
+                          ∀ (i : IU823FO.N M),
+                            m ≤ i →
+                              i ≤ IU8111DC.TreeGame.depth T h →
+                                IU8111DC.TreeGame.Challenge.Negative.witness T P k (IU8111DC.TreeGame.cut h i) = b ∧
+                                  IU8111DC.TreeGame.cut y i =
+                                    IU8111DC.TreeGame.Challenge.Phase.noWord T P k w (IU8111DC.TreeGame.cut h i)
+constructor:
+  IU8111DC.TreeGame.Challenge.Phase.Invariant.mk.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+    {c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P} {k : IU823FO.N M} {s z a Q w f X h : M.obj}
+    (good : IU8111DC.TreeGame.Challenge.Phase.Good T P k f Q X h)
+    (stem : IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.reply k) = f)
+    (matched : IU8111DC.TreeGame.Challenge.Fixed.Matched k h a)
+    (safe_iff :
+      IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X h ↔
+        ¬IU8111DC.TreeGame.Challenge.Negative.Available T P k h ∧ IU8111DC.TreeGame.Challenge.Positive.Clear T k X h)
+    (pending_iff :
+      IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X h ↔
+        ¬IU8111DC.TreeGame.Challenge.Negative.Available T P k h ∧ ¬IU8111DC.TreeGame.Challenge.Positive.Clear T k X h)
+    (locked_iff :
+      IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h ↔ M.mem h (IU8111DC.TreeGame.Challenge.missing T P))
+    (safe :
+      IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X h →
+        let b := IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.finish k);
+        let R := IU8111DC.TreeGame.Challenge.Positive.defense T k Q b X;
+        let y := IU8111DC.TreeGame.Challenge.Phase.yesWord T k Q X w h;
+        IU8111DC.TreeGame.Challenge.Success T P Q b R ∧
+          IU8111DC.TreeGame.Challenge.Positive.Lifted c k s z a Q w f b R h y ∧
+            IU823FO.read M (IU8111DC.TreeGame.Challenge.projectionGraph T P k) y = h ∧
+              M.mem (IU8111DC.TreeGame.cut y (IU8111DC.TreeGame.Challenge.finish k))
+                  (IU8111DC.TreeGame.Challenge.positive T P k) ∧
+                IU8111DC.TreeGame.Challenge.Phase.AgreesFromAsk M k s y (IU8111DC.TreeGame.depth T h))
+    (pending :
+      IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X h →
+        M.mem h Q ∧
+          M.mem h X ∧
+            ¬M.mem h (IU8111DC.TreeGame.Challenge.missing T P) ∧
+              ∃ i,
+                IU8111DC.TreeGame.Challenge.reply k ≤ i ∧
+                  i ≤ IU8111DC.TreeGame.depth T h ∧ M.mem (IU8111DC.TreeGame.cut h i) X)
+    (locked :
+      IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h →
+        let m := IU8111DC.TreeGame.Challenge.Negative.first T P k h;
+        let b := IU8111DC.TreeGame.Challenge.Negative.witness T P k h;
+        let y := IU8111DC.TreeGame.Challenge.Phase.noWord T P k w h;
+        IU8111DC.TreeGame.Challenge.Negative.Origin c k s z a Q w f m b ∧
+          IU8111DC.TreeGame.Challenge.Negative.Family c k s z a Q w f m b
+              (IU8111DC.TreeGame.Challenge.Negative.indices T P k b)
+              (IU8111DC.TreeGame.Challenge.Negative.lifts T k w b) ∧
+            M.mem b Q ∧
+              M.mem b X ∧
+                IU8111DC.TreeGame.cut b (IU8111DC.TreeGame.Challenge.reply k) = f ∧
+                  IU8111DC.TreeGame.Challenge.Negative.Lifted c k s z a Q w f m b h y ∧
+                    IU823FO.read M (IU8111DC.TreeGame.Challenge.projectionGraph T P k) y = h ∧
+                      M.mem (IU8111DC.TreeGame.cut y (IU8111DC.TreeGame.Challenge.finish k))
+                          (IU8111DC.TreeGame.Challenge.negative T P k) ∧
+                        IU8111DC.TreeGame.Challenge.Phase.AgreesFromAsk M k s y (IU8111DC.TreeGame.depth T h) ∧
+                          (∀ (i : IU823FO.N M),
+                              IU8111DC.TreeGame.Challenge.finish k ≤ i →
+                                i ≤ IU8111DC.TreeGame.depth T h →
+                                  (IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q (IU8111DC.TreeGame.cut h i) ↔
+                                    m ≤ i)) ∧
+                            ∀ (i : IU823FO.N M),
+                              m ≤ i →
+                                i ≤ IU8111DC.TreeGame.depth T h →
+                                  IU8111DC.TreeGame.Challenge.Negative.witness T P k (IU8111DC.TreeGame.cut h i) = b ∧
+                                    IU8111DC.TreeGame.cut y i =
+                                      IU8111DC.TreeGame.Challenge.Phase.noWord T P k w (IU8111DC.TreeGame.cut h i)) :
+    IU8111DC.TreeGame.Challenge.Phase.Invariant c k s z a Q w f X h
+structure IU8111DC.TreeGame.Challenge.Phase.Transition.{u} {M : IU823FO.Model} (T : IU8111DC.TreeGame.Tree M)
+  (P : M.obj) (k : IU823FO.N M) (s Q w f X G t J h x : M.obj) : Prop
+number of parameters: 14
+fields:
+  IU8111DC.TreeGame.Challenge.Phase.Transition.compatible : IU8111DC.TreeGame.Challenge.Phase.Matches T J h x
+  IU8111DC.TreeGame.Challenge.Phase.Transition.good : IU8111DC.TreeGame.Challenge.Phase.Good T P k f Q X h
+  IU8111DC.TreeGame.Challenge.Phase.Transition.next : IU8111DC.TreeGame.Challenge.Phase.Good T P k f Q X
+      (IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x)
+  IU8111DC.TreeGame.Challenge.Phase.Transition.safe : IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X h →
+      let y := IU8111DC.TreeGame.Challenge.Phase.yesWord T k Q X w h;
+      let R :=
+        IU8111DC.TreeGame.Challenge.Positive.defense T k Q
+          (IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.finish k)) X;
+      let b := IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x;
+      M.mem b Q ∧
+        (IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X b ∨ M.mem b X) ∧
+          (IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) →
+            x = IU8111DC.TreeGame.Challenge.Phase.raw M s y ∧
+              M.mem b R ∧
+                IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X b ∧
+                  IU823FO.read M s y = M.ordered x (IU8111DC.TreeGame.Challenge.residual T R b) ∧
+                    IU8111DC.TreeGame.Challenge.Phase.yesWord T k Q X w b =
+                      IU8111DC.TreeGame.snoc y (IU8111DC.TreeGame.depth T h) (IU823FO.read M s y))
+  IU8111DC.TreeGame.Challenge.Phase.Transition.pending : IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X h →
+      let b := IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x;
+      M.mem b Q ∧
+        (IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) → x = IU823FO.read M t h) ∧
+          IU8111DC.TreeGame.Reachability.Lower M X G h b ∧
+            (IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X b ∨
+              IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q b ∧
+                IU8111DC.TreeGame.Challenge.Negative.first T P k b = IU823FO.S (IU8111DC.TreeGame.depth T h) ∧
+                  IU8111DC.TreeGame.Challenge.Negative.witness T P k b = b)
+  IU8111DC.TreeGame.Challenge.Phase.Transition.commit : ¬IU8111DC.TreeGame.Challenge.Negative.Available T P k h →
+      let b := IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x;
+      M.mem b (IU8111DC.TreeGame.Challenge.missing T P) →
+        IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q b ∧
+          IU8111DC.TreeGame.Challenge.Negative.first T P k b = IU823FO.S (IU8111DC.TreeGame.depth T h) ∧
+            IU8111DC.TreeGame.Challenge.Negative.witness T P k b = b ∧ M.mem b X
+  IU8111DC.TreeGame.Challenge.Phase.Transition.locked : IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h →
+      let y := IU8111DC.TreeGame.Challenge.Phase.noWord T P k w h;
+      let R := IU8111DC.TreeGame.Challenge.Negative.cert T (IU8111DC.TreeGame.Challenge.Negative.witness T P k h);
+      let b := IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x;
+      IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q b ∧
+        IU8111DC.TreeGame.Challenge.Negative.first T P k b = IU8111DC.TreeGame.Challenge.Negative.first T P k h ∧
+          IU8111DC.TreeGame.Challenge.Negative.witness T P k b = IU8111DC.TreeGame.Challenge.Negative.witness T P k h ∧
+            IU8111DC.TreeGame.cut (IU8111DC.TreeGame.Challenge.Phase.noWord T P k w b) (IU8111DC.TreeGame.depth T h) =
+                y ∧
+              (IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) →
+                x = IU8111DC.TreeGame.Challenge.Phase.raw M s y ∧
+                  M.mem b R ∧
+                    IU823FO.read M s y = M.ordered x (IU8111DC.TreeGame.Challenge.residual T R b) ∧
+                      IU8111DC.TreeGame.Challenge.Phase.noWord T P k w b =
+                        IU8111DC.TreeGame.snoc y (IU8111DC.TreeGame.depth T h) (IU823FO.read M s y))
+constructor:
+  IU8111DC.TreeGame.Challenge.Phase.Transition.mk.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+    {k : IU823FO.N M} {s Q w f X G t J h x : M.obj} (compatible : IU8111DC.TreeGame.Challenge.Phase.Matches T J h x)
+    (good : IU8111DC.TreeGame.Challenge.Phase.Good T P k f Q X h)
+    (next :
+      IU8111DC.TreeGame.Challenge.Phase.Good T P k f Q X (IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x))
+    (safe :
+      IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X h →
+        let y := IU8111DC.TreeGame.Challenge.Phase.yesWord T k Q X w h;
+        let R :=
+          IU8111DC.TreeGame.Challenge.Positive.defense T k Q
+            (IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.finish k)) X;
+        let b := IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x;
+        M.mem b Q ∧
+          (IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X b ∨ M.mem b X) ∧
+            (IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) →
+              x = IU8111DC.TreeGame.Challenge.Phase.raw M s y ∧
+                M.mem b R ∧
+                  IU8111DC.TreeGame.Challenge.Phase.Safe T k Q X b ∧
+                    IU823FO.read M s y = M.ordered x (IU8111DC.TreeGame.Challenge.residual T R b) ∧
+                      IU8111DC.TreeGame.Challenge.Phase.yesWord T k Q X w b =
+                        IU8111DC.TreeGame.snoc y (IU8111DC.TreeGame.depth T h) (IU823FO.read M s y)))
+    (pending :
+      IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X h →
+        let b := IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x;
+        M.mem b Q ∧
+          (IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) → x = IU823FO.read M t h) ∧
+            IU8111DC.TreeGame.Reachability.Lower M X G h b ∧
+              (IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X b ∨
+                IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q b ∧
+                  IU8111DC.TreeGame.Challenge.Negative.first T P k b = IU823FO.S (IU8111DC.TreeGame.depth T h) ∧
+                    IU8111DC.TreeGame.Challenge.Negative.witness T P k b = b))
+    (commit :
+      ¬IU8111DC.TreeGame.Challenge.Negative.Available T P k h →
+        let b := IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x;
+        M.mem b (IU8111DC.TreeGame.Challenge.missing T P) →
+          IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q b ∧
+            IU8111DC.TreeGame.Challenge.Negative.first T P k b = IU823FO.S (IU8111DC.TreeGame.depth T h) ∧
+              IU8111DC.TreeGame.Challenge.Negative.witness T P k b = b ∧ M.mem b X)
+    (locked :
+      IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h →
+        let y := IU8111DC.TreeGame.Challenge.Phase.noWord T P k w h;
+        let R := IU8111DC.TreeGame.Challenge.Negative.cert T (IU8111DC.TreeGame.Challenge.Negative.witness T P k h);
+        let b := IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x;
+        IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q b ∧
+          IU8111DC.TreeGame.Challenge.Negative.first T P k b = IU8111DC.TreeGame.Challenge.Negative.first T P k h ∧
+            IU8111DC.TreeGame.Challenge.Negative.witness T P k b =
+                IU8111DC.TreeGame.Challenge.Negative.witness T P k h ∧
+              IU8111DC.TreeGame.cut (IU8111DC.TreeGame.Challenge.Phase.noWord T P k w b) (IU8111DC.TreeGame.depth T h) =
+                  y ∧
+                (IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) →
+                  x = IU8111DC.TreeGame.Challenge.Phase.raw M s y ∧
+                    M.mem b R ∧
+                      IU823FO.read M s y = M.ordered x (IU8111DC.TreeGame.Challenge.residual T R b) ∧
+                        IU8111DC.TreeGame.Challenge.Phase.noWord T P k w b =
+                          IU8111DC.TreeGame.snoc y (IU8111DC.TreeGame.depth T h) (IU823FO.read M s y))) :
+    IU8111DC.TreeGame.Challenge.Phase.Transition T P k s Q w f X G t J h x
+structure IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M}
+  {P : M.obj} (c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P) (k : IU823FO.N M)
+  (s A z a Q w f B F X G t L J H : M.obj) : Prop
+number of parameters: 20
+fields:
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.policy : IU8111DC.TreeGame.Challenge.Phase.Policy c k s A z a Q w f B F
+      X G t L J
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.domain : ∀ (h : M.obj),
+      M.mem h H ↔
+        M.mem h T.nodes ∧
+          IU8111DC.TreeGame.Challenge.Below T f h ∧ IU8111DC.TreeGame.Obeys True J h (IU8111DC.TreeGame.depth T h).v
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.stem : M.mem f H ∧
+      IU823FO.read M J (IU8111DC.TreeGame.cut f (IU8111DC.TreeGame.Challenge.ask k)) = a ∧
+        IU823FO.read M s z = M.ordered a Q
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.reply : ∀ (x : M.obj),
+      IU8111DC.TreeGame.OptionAt T f x →
+        let h := IU8111DC.TreeGame.snoc f (IU8111DC.TreeGame.depth T f) x;
+        M.mem h H ∧
+          IU8111DC.TreeGame.depth T h = IU8111DC.TreeGame.Challenge.finish k ∧
+            IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) ∧
+              M.mem h Q ∧
+                IU8111DC.TreeGame.Challenge.Phase.Invariant c k s z a Q w f X h ∧
+                  (M.mem f X →
+                      ¬M.mem f (IU8111DC.TreeGame.Challenge.missing T P) →
+                        IU8111DC.TreeGame.Reachability.Lower M X G f h) ∧
+                    (M.mem f (IU8111DC.TreeGame.Challenge.missing T P) →
+                        M.mem h (IU8111DC.TreeGame.Challenge.missing T P)) ∧
+                      (M.mem h (IU8111DC.TreeGame.Challenge.missing T P) →
+                        IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h ∧
+                          IU8111DC.TreeGame.Challenge.Negative.first T P k h = IU8111DC.TreeGame.Challenge.finish k ∧
+                            IU8111DC.TreeGame.Challenge.Negative.witness T P k h = h)
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.trace : ∀ (h : M.obj),
+      M.mem h H → h = f ∨ IU8111DC.TreeGame.Challenge.Phase.Invariant c k s z a Q w f X h
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.cuts : ∀ (h : M.obj),
+      M.mem h H →
+        ∀ (i : IU823FO.N M),
+          IU8111DC.TreeGame.Challenge.finish k ≤ i →
+            i ≤ IU8111DC.TreeGame.depth T h →
+              M.mem (IU8111DC.TreeGame.cut h i) H ∧
+                IU8111DC.TreeGame.Challenge.Phase.Invariant c k s z a Q w f X (IU8111DC.TreeGame.cut h i)
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.edges : ∀ (h : M.obj),
+      M.mem h H →
+        IU8111DC.TreeGame.Challenge.finish k ≤ IU8111DC.TreeGame.depth T h →
+          ∀ (x : M.obj),
+            M.mem (IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x) H ↔
+              IU8111DC.TreeGame.Challenge.Phase.Transition T P k s Q w f X G t J h x
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.own : ∀ (h : M.obj),
+      M.mem h H →
+        IU8111DC.TreeGame.Challenge.finish k ≤ IU8111DC.TreeGame.depth T h →
+          IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) →
+            M.mem (IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) (IU823FO.read M J h)) H ∧
+              IU8111DC.TreeGame.Challenge.Phase.Transition T P k s Q w f X G t J h (IU823FO.read M J h)
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.other : ∀ (h : M.obj),
+      M.mem h H →
+        IU8111DC.TreeGame.Challenge.finish k ≤ IU8111DC.TreeGame.depth T h →
+          IU8111DC.TreeGame.Turn False (IU8111DC.TreeGame.depth T h) →
+            ∀ (x : M.obj),
+              IU8111DC.TreeGame.OptionAt T h x →
+                M.mem (IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x) H ∧
+                  IU8111DC.TreeGame.Challenge.Phase.Transition T P k s Q w f X G t J h x
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.descent : ∀ (h : M.obj),
+      M.mem h H →
+        ∀ (i : IU823FO.N M),
+          IU8111DC.TreeGame.Challenge.finish k ≤ i →
+            i < IU8111DC.TreeGame.depth T h →
+              IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X (IU8111DC.TreeGame.cut h i) →
+                IU8111DC.TreeGame.Reachability.Lower M X G (IU8111DC.TreeGame.cut h i)
+                  (IU8111DC.TreeGame.cut h (IU823FO.S i))
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.early_hit : ∀ (h : M.obj),
+      M.mem h H →
+        IU8111DC.TreeGame.Challenge.finish k ≤ IU8111DC.TreeGame.depth T h →
+          ∀ (i : IU823FO.N M),
+            i ≤ IU8111DC.TreeGame.Challenge.finish k →
+              M.mem (IU8111DC.TreeGame.cut h i) (IU8111DC.TreeGame.Challenge.missing T P) →
+                IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h ∧
+                  IU8111DC.TreeGame.Challenge.Negative.first T P k h = IU8111DC.TreeGame.Challenge.finish k ∧
+                    IU8111DC.TreeGame.Challenge.Negative.witness T P k h =
+                      IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.finish k)
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.permanent : ∀ (h : M.obj),
+      M.mem h H →
+        IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h →
+          ∀ (g : M.obj),
+            M.mem g T.nodes →
+              IU8111DC.TreeGame.Challenge.Below T h g →
+                IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q g ∧
+                  IU8111DC.TreeGame.Challenge.Negative.first T P k g =
+                      IU8111DC.TreeGame.Challenge.Negative.first T P k h ∧
+                    IU8111DC.TreeGame.Challenge.Negative.witness T P k g =
+                      IU8111DC.TreeGame.Challenge.Negative.witness T P k h
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.forced : ∀ (h : M.obj),
+      M.mem h H →
+        IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h →
+          ∀ (i : IU823FO.N M),
+            IU8111DC.TreeGame.Challenge.finish k ≤ i →
+              i < IU8111DC.TreeGame.Challenge.Negative.first T P k h →
+                let b := IU8111DC.TreeGame.Challenge.Negative.witness T P k h;
+                let y := IU8111DC.TreeGame.Challenge.Phase.noWord T P k w h;
+                (∀ (x : M.obj),
+                    M.mem x T.alphabet →
+                      M.mem (IU8111DC.TreeGame.snoc (IU8111DC.TreeGame.cut h i) i x)
+                          (IU8111DC.TreeGame.Challenge.Negative.cert T b) →
+                        x = IU823FO.read M h i.v) ∧
+                  (IU8111DC.TreeGame.Turn True i →
+                    IU8111DC.TreeGame.Challenge.Phase.raw M s (IU8111DC.TreeGame.cut y i) = IU823FO.read M h i.v ∧
+                      IU823FO.read M s (IU8111DC.TreeGame.cut y i) = IU823FO.read M y i.v)
+constructor:
+  IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch.mk.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+    {c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P} {k : IU823FO.N M} {s A z a Q w f B F X G t L J H : M.obj}
+    (policy : IU8111DC.TreeGame.Challenge.Phase.Policy c k s A z a Q w f B F X G t L J)
+    (domain :
+      ∀ (h : M.obj),
+        M.mem h H ↔
+          M.mem h T.nodes ∧
+            IU8111DC.TreeGame.Challenge.Below T f h ∧ IU8111DC.TreeGame.Obeys True J h (IU8111DC.TreeGame.depth T h).v)
+    (stem :
+      M.mem f H ∧
+        IU823FO.read M J (IU8111DC.TreeGame.cut f (IU8111DC.TreeGame.Challenge.ask k)) = a ∧
+          IU823FO.read M s z = M.ordered a Q)
+    (reply :
+      ∀ (x : M.obj),
+        IU8111DC.TreeGame.OptionAt T f x →
+          let h := IU8111DC.TreeGame.snoc f (IU8111DC.TreeGame.depth T f) x;
+          M.mem h H ∧
+            IU8111DC.TreeGame.depth T h = IU8111DC.TreeGame.Challenge.finish k ∧
+              IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) ∧
+                M.mem h Q ∧
+                  IU8111DC.TreeGame.Challenge.Phase.Invariant c k s z a Q w f X h ∧
+                    (M.mem f X →
+                        ¬M.mem f (IU8111DC.TreeGame.Challenge.missing T P) →
+                          IU8111DC.TreeGame.Reachability.Lower M X G f h) ∧
+                      (M.mem f (IU8111DC.TreeGame.Challenge.missing T P) →
+                          M.mem h (IU8111DC.TreeGame.Challenge.missing T P)) ∧
+                        (M.mem h (IU8111DC.TreeGame.Challenge.missing T P) →
+                          IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h ∧
+                            IU8111DC.TreeGame.Challenge.Negative.first T P k h = IU8111DC.TreeGame.Challenge.finish k ∧
+                              IU8111DC.TreeGame.Challenge.Negative.witness T P k h = h))
+    (trace : ∀ (h : M.obj), M.mem h H → h = f ∨ IU8111DC.TreeGame.Challenge.Phase.Invariant c k s z a Q w f X h)
+    (cuts :
+      ∀ (h : M.obj),
+        M.mem h H →
+          ∀ (i : IU823FO.N M),
+            IU8111DC.TreeGame.Challenge.finish k ≤ i →
+              i ≤ IU8111DC.TreeGame.depth T h →
+                M.mem (IU8111DC.TreeGame.cut h i) H ∧
+                  IU8111DC.TreeGame.Challenge.Phase.Invariant c k s z a Q w f X (IU8111DC.TreeGame.cut h i))
+    (edges :
+      ∀ (h : M.obj),
+        M.mem h H →
+          IU8111DC.TreeGame.Challenge.finish k ≤ IU8111DC.TreeGame.depth T h →
+            ∀ (x : M.obj),
+              M.mem (IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x) H ↔
+                IU8111DC.TreeGame.Challenge.Phase.Transition T P k s Q w f X G t J h x)
+    (own :
+      ∀ (h : M.obj),
+        M.mem h H →
+          IU8111DC.TreeGame.Challenge.finish k ≤ IU8111DC.TreeGame.depth T h →
+            IU8111DC.TreeGame.Turn True (IU8111DC.TreeGame.depth T h) →
+              M.mem (IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) (IU823FO.read M J h)) H ∧
+                IU8111DC.TreeGame.Challenge.Phase.Transition T P k s Q w f X G t J h (IU823FO.read M J h))
+    (other :
+      ∀ (h : M.obj),
+        M.mem h H →
+          IU8111DC.TreeGame.Challenge.finish k ≤ IU8111DC.TreeGame.depth T h →
+            IU8111DC.TreeGame.Turn False (IU8111DC.TreeGame.depth T h) →
+              ∀ (x : M.obj),
+                IU8111DC.TreeGame.OptionAt T h x →
+                  M.mem (IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) x) H ∧
+                    IU8111DC.TreeGame.Challenge.Phase.Transition T P k s Q w f X G t J h x)
+    (descent :
+      ∀ (h : M.obj),
+        M.mem h H →
+          ∀ (i : IU823FO.N M),
+            IU8111DC.TreeGame.Challenge.finish k ≤ i →
+              i < IU8111DC.TreeGame.depth T h →
+                IU8111DC.TreeGame.Challenge.Phase.Pending T P k Q X (IU8111DC.TreeGame.cut h i) →
+                  IU8111DC.TreeGame.Reachability.Lower M X G (IU8111DC.TreeGame.cut h i)
+                    (IU8111DC.TreeGame.cut h (IU823FO.S i)))
+    (early_hit :
+      ∀ (h : M.obj),
+        M.mem h H →
+          IU8111DC.TreeGame.Challenge.finish k ≤ IU8111DC.TreeGame.depth T h →
+            ∀ (i : IU823FO.N M),
+              i ≤ IU8111DC.TreeGame.Challenge.finish k →
+                M.mem (IU8111DC.TreeGame.cut h i) (IU8111DC.TreeGame.Challenge.missing T P) →
+                  IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h ∧
+                    IU8111DC.TreeGame.Challenge.Negative.first T P k h = IU8111DC.TreeGame.Challenge.finish k ∧
+                      IU8111DC.TreeGame.Challenge.Negative.witness T P k h =
+                        IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.finish k))
+    (permanent :
+      ∀ (h : M.obj),
+        M.mem h H →
+          IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h →
+            ∀ (g : M.obj),
+              M.mem g T.nodes →
+                IU8111DC.TreeGame.Challenge.Below T h g →
+                  IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q g ∧
+                    IU8111DC.TreeGame.Challenge.Negative.first T P k g =
+                        IU8111DC.TreeGame.Challenge.Negative.first T P k h ∧
+                      IU8111DC.TreeGame.Challenge.Negative.witness T P k g =
+                        IU8111DC.TreeGame.Challenge.Negative.witness T P k h)
+    (forced :
+      ∀ (h : M.obj),
+        M.mem h H →
+          IU8111DC.TreeGame.Challenge.Phase.Locked T P k Q h →
+            ∀ (i : IU823FO.N M),
+              IU8111DC.TreeGame.Challenge.finish k ≤ i →
+                i < IU8111DC.TreeGame.Challenge.Negative.first T P k h →
+                  let b := IU8111DC.TreeGame.Challenge.Negative.witness T P k h;
+                  let y := IU8111DC.TreeGame.Challenge.Phase.noWord T P k w h;
+                  (∀ (x : M.obj),
+                      M.mem x T.alphabet →
+                        M.mem (IU8111DC.TreeGame.snoc (IU8111DC.TreeGame.cut h i) i x)
+                            (IU8111DC.TreeGame.Challenge.Negative.cert T b) →
+                          x = IU823FO.read M h i.v) ∧
+                    (IU8111DC.TreeGame.Turn True i →
+                      IU8111DC.TreeGame.Challenge.Phase.raw M s (IU8111DC.TreeGame.cut y i) = IU823FO.read M h i.v ∧
+                        IU823FO.read M s (IU8111DC.TreeGame.cut y i) = IU823FO.read M y i.v)) :
+    IU8111DC.TreeGame.Challenge.Phase.FiniteSwitch c k s A z a Q w f B F X G t L J H
+'IU8111DC.TreeGame.Challenge.Phase.Setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.opponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.next_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.fits_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.availableD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.goodD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Safe.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Safe.no_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Pending.entered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Good.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.on_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.first_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.pending_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.first_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Locked.extends_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.committed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.witness_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.selected_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.yesWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.noWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.flexibleD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.yesD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.noD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.same_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.safe_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.locked_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.chooseAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.earlyD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.chooseD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.exact_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.early_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.at_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.default_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.from_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.from_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.from_locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.next_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.pending_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.safe_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Trace.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Trace.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Trace.child_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.trace_stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.trace_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.all_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.forced_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.AgreesFromAsk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.from_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.label_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.positive_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Setup.after_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.negative_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant.stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant.pending_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant.locked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant.pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Invariant.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Transition.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Transition.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Transition.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Transition.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Transition.pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Transition.commit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Transition.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Phase.Policy.edges' depends on axioms: [propext, Classical.choice, Quot.sound]

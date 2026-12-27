@@ -1,0 +1,703 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o original-workspace/seeddev/scan/verified.wdMoCDKE/Audit1077Scan.olean Audit1077Scan.lean
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.scanAt : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Address → ℕ → D.Occ :=
+fun {G} [Group G] {f} {x} {r} {P} D a k => (⇑D.blockNext)^[k] (D.site a)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.scanTime : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Address → ℕ :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match x_1 with
+  | Sum.inl (u, j) => if j = 2 then 2 * D.stemWidth u + 1 else 1
+  | Sum.inr val => 1
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.wrapSlot : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) →
+              (u : D.Face) → (k : ℕ) → k ≤ 2 * D.stemWidth u + 1 → D.LocalCorner u :=
+fun {G} [Group G] {f} {x} {r} {P} D u k hk =>
+  ⟨if k ≤ D.stemWidth u then D.stemWidth u + 2 + k else k - (D.stemWidth u + 1), ⋯⟩
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.FirstBlockReturn : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Address → ℕ → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D a m =>
+  0 < m ∧ D.FreeOcc (D.scanAt a m) ∧ ∀ (k : ℕ), 0 < k → k < m → ¬D.FreeOcc (D.scanAt a k)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.BlockHistory : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) →
+              D.Address → (m : ℕ) → (Fin (m + 1) → D.Occ) → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D a m q =>
+  0 < m ∧
+    q 0 = D.site a ∧
+      (∀ (k : ℕ) (hk : k < m), q ⟨k + 1, ⋯⟩ = D.blockNext (q ⟨k, ⋯⟩)) ∧
+        D.FreeOcc (q (Fin.last m)) ∧ ∀ (k : ℕ) (hk : k < m), 0 < k → ¬D.FreeOcc (q ⟨k, ⋯⟩)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.scanHistory : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) →
+              (a : D.Address) → Fin (D.scanTime a + 1) → D.Occ :=
+fun {G} [Group G] {f} {x} {r} {P} D a k => D.scanAt a ↑k
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.scanSurvivor : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Address → D.Survivor :=
+fun {G} [Group G] {f} {x} {r} {P} D a => ⋯.choose
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.wireLength : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Address → ℕ :=
+fun {G} [Group G] {f} {x} {r} {P} D a => (D.routeWord (D.scanSurvivor a)).length
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.orientedAt : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) →
+              (a : D.Address) → (k : ℕ) → k ≤ D.wireLength a → D.Occ :=
+fun {G} [Group G] {f} {x} {r} {P} D a k hk =>
+  if a = ↑(D.scanSurvivor a) then D.wireAt (D.scanSurvivor a) k hk
+  else D.wireAt (D.scanSurvivor a) (D.wireLength a - k) ⋯
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.orientedWire : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) →
+              (a : D.Address) → Fin (D.wireLength a + 1) → D.Occ × Bool :=
+fun {G} [Group G] {f} {x} {r} {P} D a k =>
+  (D.orientedAt a ↑k ⋯, IU1077.Cap.Development.Incidence.Sewing.Pattern.wireParity ↑k)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.scanFlag : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) →
+              (a : D.Address) → Fin (D.scanTime a + 1) → D.Occ × Bool :=
+fun {G} [Group G] {f} {x} {r} {P} D a k => (D.scanHistory a k, decide (↑k = 0))
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Pattern.BoundaryIndex : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Address → Type :=
+fun {G} [Group G] {f} {x} {r} {P} D a => Fin (D.wireLength a + D.scanTime (D.pair a) + 1)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.boundaryRun : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) →
+              (a : D.Address) → D.BoundaryIndex a → D.Occ × Bool :=
+fun {G} [Group G] {f} {x} {r} {P} D a p =>
+  if h : ↑p ≤ D.wireLength a then D.orientedWire a ⟨↑p, ⋯⟩ else D.scanFlag (D.pair a) ⟨↑p - D.wireLength a, ⋯⟩
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.boundarySlice : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) →
+              (a : D.Address) → Fin (D.scanTime (D.pair a) + 1) → D.Occ :=
+fun {G} [Group G] {f} {x} {r} {P} D a k => (D.boundaryRun a ⟨D.wireLength a + ↑k, ⋯⟩).1
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scanTime_pos : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), 0 < D.scanTime a
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scanTime_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_start : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.scanAt a 0 = D.site a
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_step : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (k : ℕ), D.scanAt a (k + 1) = D.blockNext (D.scanAt a k)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_power : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (k : ℕ), (D.blockNext ^ k) (D.site a) = D.scanAt a k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_rim_start : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3), D.site (D.onRim u j) = D.localOcc u (D.localRim u j)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_rim_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_in_face : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3) (k : ℕ), ∃! q, D.scanAt (D.onRim u j) k = D.localOcc u q
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_in_face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_in_bounds : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3) (k : ℕ),
+  have i := D.scanAt (D.onRim u j) k;
+  D.offset ↑u ≤ ↑i ∧ ↑i < D.offset (↑u + 1)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_in_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_nonfree_mate : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) {i j : D.Occ},
+  D.bankMate i = some j → D.StemOcc i ∧ ¬D.FreeOcc i
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_nonfree_mate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_local_free : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (q : D.LocalCorner u), D.FreeOcc (D.localOcc u q) ↔ D.stemWidth u ≤ ↑q ∧ ↑q ≤ D.stemWidth u + 2
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_local_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrapSlot_first : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face), D.wrapSlot u 0 ⋯ = D.localRim u 2
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrapSlot_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrapSlot_last : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face), D.wrapSlot u (2 * D.stemWidth u + 1) ⋯ = D.localRim u 0
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrapSlot_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrapSlot_next : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (k : ℕ) (hk : k < 2 * D.stemWidth u + 1), D.localNext u (D.wrapSlot u k ⋯) = D.wrapSlot u (k + 1) hk
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrapSlot_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_scan : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (k : ℕ) (hk : k ≤ 2 * D.stemWidth u + 1), D.scanAt (D.onRim u 2) k = D.localOcc u (D.wrapSlot u k hk)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_offset : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face),
+  ∀ k ≤ 2 * D.stemWidth u + 1,
+    ↑(D.scanAt (D.onRim u 2) k) =
+      D.offset ↑u + if k ≤ D.stemWidth u then D.stemWidth u + 2 + k else k - (D.stemWidth u + 1)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_injective : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (k l : ℕ),
+  k ≤ 2 * D.stemWidth u + 1 → l ≤ 2 * D.stemWidth u + 1 → (D.scanAt (D.onRim u 2) k = D.scanAt (D.onRim u 2) l ↔ k = l)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_free_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face), ∀ k ≤ 2 * D.stemWidth u + 1, D.FreeOcc (D.scanAt (D.onRim u 2) k) ↔ k = 0 ∨ k = 2 * D.stemWidth u + 1
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_free_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_finish : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face), D.scanAt (D.onRim u 2) (2 * D.stemWidth u + 1) = D.site (D.onRim u 0)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_rim_zero : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face), D.scanAt (D.onRim u 0) 1 = D.site (D.onRim u 1)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_rim_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_rim_one : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face), D.scanAt (D.onRim u 1) 1 = D.site (D.onRim u 2)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_rim_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_rear : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (t : D.Along u), D.scanAt (D.onRim u 2) (D.stemWidth u - ↑t) = D.localOcc u (D.localRear u t)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_rear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_front : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (t : D.Along u), D.scanAt (D.onRim u 2) (D.stemWidth u + 1 + ↑t) = D.localOcc u (D.localFront u t)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_order : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (t : D.Along u),
+  (D.scanAt (D.onRim u 2) (↑t + 1) = D.rearPos u (Fin.rev t) ∧
+      ↑(D.scanAt (D.onRim u 2) (↑t + 1)) = D.offset ↑u + (D.stemWidth u + 3 + ↑t)) ∧
+    D.scanAt (D.onRim u 2) (D.stemWidth u + 1 + ↑t) = D.frontPos u t ∧
+      ↑(D.scanAt (D.onRim u 2) (D.stemWidth u + 1 + ↑t)) = D.offset ↑u + ↑t
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_stem_read : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (t : D.Along u),
+  have a := D.onRim u 2;
+  have r_1 := D.scanAt a (D.stemWidth u - ↑t);
+  have l := D.scanAt a (D.stemWidth u + 1 + ↑t);
+  r_1 = D.rearPos u t ∧
+    l = D.frontPos u t ∧
+      r_1 ≠ l ∧
+        D.bankMate r_1 = some l ∧
+          D.bankMate l = some r_1 ∧
+            D.StemOcc r_1 ∧
+              ¬D.FreeOcc r_1 ∧
+                D.StemOcc l ∧
+                  ¬D.FreeOcc l ∧
+                    D.port r_1 = IU1077.Cap.Development.Incidence.Sewing.mate (D.rearPort u t) ∧
+                      D.port l = D.frontPort u t ∧ D.reading r_1 = D.reverseArrow (D.reading l)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_stem_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_interior : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (k : ℕ),
+  0 < k →
+    k < 2 * D.stemWidth u + 1 →
+      have i := D.scanAt (D.onRim u 2) k;
+      D.StemOcc i ∧
+        ¬D.FreeOcc i ∧
+          ((∃ t, k = ↑t + 1 ∧ i = D.rearPos u (Fin.rev t)) ∨ ∃ t, k = D.stemWidth u + 1 + ↑t ∧ i = D.frontPos u t)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_zero_width : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face),
+  D.stemWidth u = 0 →
+    IsEmpty (D.Along u) ∧
+      D.scanTime (D.onRim u 2) = 1 ∧
+        D.blockNext (D.site (D.onRim u 2)) = D.site (D.onRim u 0) ∧ ¬∃ k, 0 < k ∧ k < D.scanTime (D.onRim u 2)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.wrap_zero_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_finish : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.scanAt a (D.scanTime a) = D.site (D.sigma a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_early : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (k : ℕ), 0 < k → k < D.scanTime a → D.StemOcc (D.scanAt a k) ∧ ¬D.FreeOcc (D.scanAt a k)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_minimal : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (m : ℕ), 0 < m → D.FreeOcc (D.scanAt a m) → D.scanTime a ≤ m
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_first_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (m : ℕ), D.FirstBlockReturn a m ↔ m = D.scanTime a
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_first_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_first_unique : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address), ∃! m, D.FirstBlockReturn a m
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_first_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_hit_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a b : D.Address) (m : ℕ), D.FirstBlockReturn a m ∧ D.scanAt a m = D.site b ↔ m = D.scanTime a ∧ b = D.sigma a
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_hit_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_terminal_tag : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address),
+  D.normalAfter (D.site a) = D.normalBefore (D.scanAt a (D.scanTime a)) ∧
+    D.normalAfter (D.site a) ≠ D.rootTag ∧ D.normalBefore (D.scanAt a (D.scanTime a)) ≠ D.rootTag
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_terminal_tag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_triangle : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face),
+  (D.FirstBlockReturn (D.onRim u 0) 1 ∧ D.blockNext (D.site (D.onRim u 0)) = D.site (D.onRim u 1)) ∧
+    (D.FirstBlockReturn (D.onRim u 1) 1 ∧ D.blockNext (D.site (D.onRim u 1)) = D.site (D.onRim u 2)) ∧
+      D.FirstBlockReturn (D.onRim u 2) (2 * D.stemWidth u + 1) ∧
+        D.scanAt (D.onRim u 2) (2 * D.stemWidth u + 1) = D.site (D.onRim u 0)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_rim_read : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3),
+  have a := D.onRim u j;
+  have i := D.scanAt a (D.scanTime a);
+  i = D.rimPos u (IU1077.Cap.Development.Incidence.following j) ∧
+    ↑i = D.offset ↑u + (D.stemWidth u + ↑(IU1077.Cap.Development.Incidence.following j)) ∧
+      D.port i = (D.tile u).edge (IU1077.Cap.Development.Incidence.following j) ∧ D.reading i = D.atSide (D.sigma a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_rim_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_border_read : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (k : Fin D.perimeter.length),
+  have i := D.site (Sum.inr k);
+  D.FreeOcc i ∧
+    i = D.borderPos k ∧
+      ↑i = D.offset D.faces.length + (D.perimeter.length - 1 - ↑k) ∧
+        D.port i = IU1077.Cap.Development.Incidence.Sewing.mate (D.boundary.get (D.borderIndex k)) ∧
+          D.reading i = D.reverseArrow (D.perimeter.get k) ∧
+            D.FirstBlockReturn (Sum.inr k) 1 ∧
+              D.blockNext i = D.site (Sum.inr (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev k)) ∧
+                D.FreeOcc (D.blockNext i) ∧
+                  D.reading (D.blockNext i) =
+                    D.reverseArrow (D.perimeter.get (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev k))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_border_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_border_wrap : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (h : 0 < D.perimeter.length),
+  have first := ⟨0, h⟩;
+  have last := ⟨D.perimeter.length - 1, ⋯⟩;
+  D.FirstBlockReturn (Sum.inr first) 1 ∧
+    D.scanAt (Sum.inr first) 1 = D.site (Sum.inr last) ∧ ↑(D.scanAt (Sum.inr first) 1) = D.offset D.faces.length
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_border_wrap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_border_singleton : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  D.perimeter.length = 1 →
+    ∀ (k : Fin D.perimeter.length),
+      D.FirstBlockReturn (Sum.inr k) 1 ∧
+        D.blockNext (D.site (Sum.inr k)) = D.site (Sum.inr k) ∧ D.sigma (Sum.inr k) = Sum.inr k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_border_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_border_empty : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  D.perimeter.length = 0 →
+    IsEmpty (Fin D.perimeter.length) ∧
+      ∀ (a : D.Address),
+        ∃ u j,
+          a = D.onRim u j ∧
+            D.scanAt a (D.scanTime a) = D.site (D.onRim u (IU1077.Cap.Development.Incidence.following j))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_border_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_history : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.BlockHistory a (D.scanTime a) (D.scanHistory a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_history' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.BlockHistory.read : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  {D : IU1077.Cap.Development.Incidence.Sewing.Pattern P} {a : D.Address} {m : ℕ} {q : Fin (m + 1) → D.Occ},
+  D.BlockHistory a m q → ∀ (k : ℕ) (hk : k ≤ m), q ⟨k, ⋯⟩ = D.scanAt a k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.BlockHistory.read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.BlockHistory.first : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  {D : IU1077.Cap.Development.Incidence.Sewing.Pattern P} {a : D.Address} {m : ℕ} {q : Fin (m + 1) → D.Occ},
+  D.BlockHistory a m q → D.FirstBlockReturn a m
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.BlockHistory.first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.BlockHistory.identifies : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  {D : IU1077.Cap.Development.Incidence.Sewing.Pattern P} {a : D.Address} {m : ℕ} {q : Fin (m + 1) → D.Occ},
+  D.BlockHistory a m q → m = D.scanTime a ∧ q (Fin.last m) = D.site (D.sigma a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.BlockHistory.identifies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.BlockHistory.unique : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  {D : IU1077.Cap.Development.Incidence.Sewing.Pattern P} {a : D.Address} {m : ℕ} {q : Fin (m + 1) → D.Occ},
+  D.BlockHistory a m q → ∀ {z : Fin (m + 1) → D.Occ}, D.BlockHistory a m z → q = z
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.BlockHistory.unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_history_iff : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a b : D.Address) (m : ℕ),
+  (∃! q, D.BlockHistory a m q ∧ q (Fin.last m) = D.site b) ↔ m = D.scanTime a ∧ b = D.sigma a
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_history_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_orientation : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address),
+  a = ↑(D.scanSurvivor a) ∨ a = D.pair ↑(D.scanSurvivor a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_orientation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_wire_odd : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.wireLength a = 2 * D.bankHops ↑(D.scanSurvivor a) + 1
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_wire_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.oriented_start : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.orientedAt a 0 ⋯ = D.site a
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.oriented_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.oriented_end : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.orientedAt a (D.wireLength a) ⋯ = D.site (D.pair a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.oriented_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.oriented_stroke : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (k : ℕ) (hk : k < D.wireLength a),
+  D.Stroke (IU1077.Cap.Development.Incidence.Sewing.Pattern.wireHue k) (D.orientedAt a k ⋯) (D.orientedAt a (k + 1) hk)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.oriented_stroke' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_wire_start : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.orientedWire a 0 = (D.site a, false)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_wire_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_wire_end : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.orientedWire a (Fin.last (D.wireLength a)) = (D.site (D.pair a), true)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_wire_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_wire_step : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (k : ℕ) (hk : k < D.wireLength a), D.Crossed (D.orientedWire a ⟨k, ⋯⟩) (D.orientedWire a ⟨k + 1, ⋯⟩)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_wire_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scanFlag_start : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.scanFlag a 0 = (D.site a, true)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scanFlag_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scanFlag_end : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.scanFlag a (Fin.last (D.scanTime a)) = (D.site (D.sigma a), false)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scanFlag_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scanFlag_step : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (k : ℕ) (hk : k < D.scanTime a),
+  D.scanFlag a ⟨k + 1, ⋯⟩ = (D.blockNext (D.scanFlag a ⟨k, ⋯⟩).1, false)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scanFlag_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_join : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address),
+  D.orientedWire a (Fin.last (D.wireLength a)) = D.scanFlag (D.pair a) 0 ∧
+    Relation.EqvGen D.Crossed (D.orientedWire a 0) (D.scanFlag (D.pair a) 0)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_wire : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (k : ℕ) (hk : k ≤ D.wireLength a), D.boundaryRun a ⟨k, ⋯⟩ = D.orientedWire a ⟨k, ⋯⟩
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_wire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_scan : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (k : ℕ) (hk : k ≤ D.scanTime (D.pair a)),
+  D.boundaryRun a ⟨D.wireLength a + k, ⋯⟩ = D.scanFlag (D.pair a) ⟨k, ⋯⟩
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_scan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_start : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.boundaryRun a 0 = (D.site a, false)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_join : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.boundaryRun a ⟨D.wireLength a, ⋯⟩ = (D.site (D.pair a), true)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_join' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_end : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.boundaryRun a (Fin.last (D.wireLength a + D.scanTime (D.pair a))) = (D.site (D.rho a), false)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_crossing : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address) (k : ℕ) (hk : k < D.wireLength a),
+  D.Crossed (D.boundaryRun a ⟨k, ⋯⟩) (D.boundaryRun a ⟨k + 1, ⋯⟩)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_advance : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address) (k : ℕ) (hk : k < D.scanTime (D.pair a)),
+  D.boundaryRun a ⟨D.wireLength a + (k + 1), ⋯⟩ = (D.blockNext (D.boundaryRun a ⟨D.wireLength a + k, ⋯⟩).1, false)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_advance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundarySlice_read : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address), D.boundarySlice a = D.scanHistory (D.pair a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundarySlice_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_history : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address),
+  D.BlockHistory (D.pair a) (D.scanTime (D.pair a)) (D.boundarySlice a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_history' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_slice_at : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address) (k : ℕ) (hk : k ≤ D.scanTime (D.pair a)),
+  D.boundarySlice a ⟨k, ⋯⟩ = D.scanAt (D.pair a) k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_slice_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_stems : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (u : D.Face) (e : D.pair a = D.onRim u 2) (t : D.Along u),
+  let w := D.stemWidth u;
+  have h := ⋯;
+  have rear := D.boundarySlice a ⟨↑t + 1, ⋯⟩;
+  have front := D.boundarySlice a ⟨w + 1 + ↑t, ⋯⟩;
+  rear = D.rearPos u (Fin.rev t) ∧
+    front = D.frontPos u t ∧
+      ↑rear = D.offset ↑u + (w + 3 + ↑t) ∧ ↑front = D.offset ↑u + ↑t ∧ ¬D.FreeOcc rear ∧ ¬D.FreeOcc front
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_stems' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_local_zero : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face),
+  have i := D.scanAt (D.onRim u 2) (D.stemWidth u + 1);
+  i = D.localOcc u 0 ∧ ↑i = D.offset ↑u ∧ D.normalBefore i ≠ D.rootTag
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.scan_local_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_tags : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address),
+  have j := D.boundaryRun a ⟨D.wireLength a, ⋯⟩;
+  have z := D.boundaryRun a (Fin.last (D.wireLength a + D.scanTime (D.pair a)));
+  D.normalAfter j.1 = D.normalBefore z.1 ∧
+    ∀ (k : D.BoundaryIndex a),
+      D.normalBefore (D.boundaryRun a k).1 ≠ D.rootTag ∧ D.normalAfter (D.boundaryRun a k).1 ≠ D.rootTag
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.boundary_tags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.block_first_return : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address),
+  0 < D.scanTime a ∧
+    (D.blockNext ^ D.scanTime a) (D.site a) = D.site (D.sigma a) ∧
+      D.FreeOcc ((D.blockNext ^ D.scanTime a) (D.site a)) ∧
+        (∀ (k : ℕ),
+            0 < k →
+              k < D.scanTime a → D.StemOcc ((D.blockNext ^ k) (D.site a)) ∧ ¬D.FreeOcc ((D.blockNext ^ k) (D.site a))) ∧
