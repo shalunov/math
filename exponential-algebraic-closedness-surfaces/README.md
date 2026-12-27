@@ -12,7 +12,7 @@ $$
 
 **Yes.** In fact, the solutions are not confined by any further polynomial relation beyond those forced by the equations. This system appears in [Mantova and Masser, pp. 6–7](https://arxiv.org/pdf/2303.05592#page=7). It has three exponential arguments, but the arguments move on a surface: knowing the first two fixes the third.
 
-## Theorem 1: additive dimension at most two
+## Theorem 1: additive dimension at most two (unconditional)
 
 Regard the $n$ arguments $x$ and proposed exponential values $y$ as independent variables at first. Let $V$ be an irreducible algebraic set of allowed pairs, with every entry of $y$ nonzero. Assume:
 
@@ -23,21 +23,25 @@ If the arguments themselves have at most two algebraic degrees of freedom, then 
 
 This is a case of [Zilber’s exponential-algebraic closedness conjecture](https://arxiv.org/pdf/2105.12679#page=2). Solvability for two arguments was already known. The bound here is on the **dimension of the argument set**, not its number of coordinates. The proof also answers the unprojected density question for [Mantova and Masser’s example (1.13)](https://arxiv.org/pdf/2303.05592#page=6): on $z^9+w^9=1$ with $e^z+e^w=1$, no nonzero polynomial in $z,e^z$ vanishes on all solutions.
 
-## Theorem 2: a fourfold with three-dimensional additive image
+## Theorem 2: a fourfold with three-dimensional additive image (unconditional)
 
 Let $V$ be a closed irreducible free strictly rotund variety of dimension four in $(\mathbb{G}_a\times\mathbb{G}_m)^4$ over $\mathbb C$, and suppose its additive image closure has dimension three. The points of $V$ that are smooth on $V$ and meet the graph of complex exponentiation transversely are Zariski dense in the full variety of pairs. Here **strictly rotund** means the row-space dimension bounds are strict for $0<r<4$.
 
 The generic torus fiber is a curve. A cylinder over a plane curve is treated separately when the additive image is invariant along the kernel of the characters algebraic over the additive function field. Outside that case, the paper constructs a regular chart at infinity and lifts on the actual relative torus curve. Its quantitative corollary counts a selected family on those noncylindrical charts only. It does not count all solutions or give a common asymptotic for both branches.
 
+## Theorem 2A: the equality cases (conditional existence)
+
+Assume the local numerical hypothesis L3: every finite starting tuple extends to one over which each further rational-rank increment of at most three contributes at least that much transcendence degree for the arguments and their exponentials. Under L3, every closed irreducible free rotund fourfold in $(\mathbb{G}_a\times\mathbb{G}_m)^4$ with three-dimensional additive image closure has an exponential point. Strict rotundity is not required. Theorem 2A does not assert density or transversality in the equality cases.
+
 ## Proof and scope
 
 For Theorem 1, some arguments may grow much faster than others at infinity. The proof finds a region where the leading exponential terms balance, allowing ties on the boundary. When there is one growth scale, it matches the phases along a single path. At two different scales, it counts zeros on moving curves and shows that an unwanted algebraic condition cannot absorb them all.
 
-The proof uses [Ax’s differential theorem](https://doi.org/10.2307/1970774), not the numerical Schanuel conjecture. Theorem 2 does not cover arbitrary varieties of additive image dimension three. Neither theorem asserts strong exponential-algebraic closedness or joint density for every non-strict surface.
+Theorem 1 uses [Ax’s differential theorem](https://doi.org/10.2307/1970774), not the numerical Schanuel conjecture. Theorem 2 is also unconditional. Theorem 2A is conditional on L3 and concerns only the stated fourfolds. None of the results asserts strong exponential-algebraic closedness or covers arbitrary varieties of additive image dimension three.
 
 ## Status and reproduction
 
-The [Lean theorem](lean/EACSurfaceExistence16.lean) proves **only the existence part of Theorem 1, clause (i)**: every closed irreducible free rotund variety in positive ambient dimension whose additive projection has dimension at most two contains a point on the graph of complex exponentiation. [The formal statement](lean/Solution.lean) uses the usual complex exponential. This Lean result does not assert Zariski density and does not cover Theorem 2 or the noncylindrical count.
+The [Lean theorem](lean/EACSurfaceExistence16.lean) proves **only the existence part of Theorem 1, clause (i)**: every closed irreducible free rotund variety in positive ambient dimension whose additive projection has dimension at most two contains a point on the graph of complex exponentiation. [The formal statement](lean/Solution.lean) uses the usual complex exponential. This Lean result does not assert Zariski density and does not cover Theorems 2 or 2A, or the noncylindrical count.
 
 Stock Lean 4.35.0 accepted the headline theorem. Its [axiom report](lean/verification/EACSurfaceExistence16-stock.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. An [independent replay](lean/verification/replay43/receipt.json) checked all 101,057 reachable declarations in a fresh stock kernel at trust level zero. This is not a cold source-build or hosted Palomar result. See the [Lean project](lean/) for the pinned dependencies, build commands and historical Pass 13 materials. An OpenAI language model developed the arguments and drafted the note; the Lean proof was also AI-assisted.
 
