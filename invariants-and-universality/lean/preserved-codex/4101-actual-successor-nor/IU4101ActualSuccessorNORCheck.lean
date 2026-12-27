@@ -1,0 +1,9 @@
+import IU4101ActualSuccessorNOR
+#check IU4101ActualSuccessorNOR.before_read
+#print axioms IU4101ActualSuccessorNOR.before_read
+#check IU4101ActualSuccessorNOR.forward_read
+#print axioms IU4101ActualSuccessorNOR.forward_read
+#check IU4101ActualSuccessorNOR.parent_read
+#print axioms IU4101ActualSuccessorNOR.parent_read
+#check IU4101ActualSuccessorNOR.succ_read
+#print axioms IU4101ActualSuccessorNOR.succ_read

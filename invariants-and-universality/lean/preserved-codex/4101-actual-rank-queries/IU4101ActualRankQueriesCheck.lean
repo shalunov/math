@@ -1,0 +1,11 @@
+import IU4101ActualRankQueries
+#check IU4101ActualRankQueries.active_read
+#print axioms IU4101ActualRankQueries.active_read
+#check IU4101ActualRankQueries.index_at
+#print axioms IU4101ActualRankQueries.index_at
+#check IU4101ActualRankQueries.query_code
+#print axioms IU4101ActualRankQueries.query_code
+#check IU4101ActualRankQueries.raw_read
+#print axioms IU4101ActualRankQueries.raw_read
+#check IU4101ActualRankQueries.zero_read
+#print axioms IU4101ActualRankQueries.zero_read

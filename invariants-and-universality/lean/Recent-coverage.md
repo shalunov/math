@@ -625,6 +625,12 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §16.4.10 | [Actual unweighted signed-factor balanced evaluation tree](preserved-codex/16410-doucha-signed-balanced-tree/README.md) | Actual balanced unweighted tree for internally finite words on the original signed inclusions; no metric or whole. |
+| §4.10.1 | [Actual rank-local finite-block NOR closure](preserved-codex/4101-rank-local-nor/README.md) | Actual ordinal matrix closure from checked finite local gate blocks and earlier calls. |
+| §4.10.1 | [Actual ordinal queries for local NOR blocks](preserved-codex/4101-actual-rank-queries/README.md) | Exact original ordinal query and local root setup. |
+| §4.10.1 | [Actual successor NOR block](preserved-codex/4101-actual-successor-nor/README.md) | Actual ordinal successor block with genuine earlier-rank calls. |
+| §4.10.1 | [Actual limit NOR block](preserved-codex/4101-actual-limit-nor/README.md) | Actual ordinal limit block with genuine lower-rank rung calls. |
+| §4.10.1 | [Actual all-rank original-basis NOR comparison](preserved-codex/4101-all-rank-nor/README.md) | Actual all-rank original-basis equality and uniformly indexed rung comparison. |
 | §11.12.2 | [Probability lower bound for actual rational open covers](preserved-codex/11122-rational-open-cover-lower-bound/README.md) | Same-V ν(A) is contained in the actual cover-cost cut for measurable A ⊆ U. No reverse inequality, outer preservation or whole. |
 | §10.7.7 | [Actual signed address rotation and orbit readback](preserved-codex/1077-caprace-signed-address-rotation/README.md) | True original occurrence cycles and signed address orbit images, not planarity or whole. |
 | §16.4.10 | [Actual first-order interval-tree induction interface](preserved-codex/16410-doucha-fo-tree-induction/README.md) | Exact first-order tree and balance tests plus internal exterior-count induction; the step remains separate. |

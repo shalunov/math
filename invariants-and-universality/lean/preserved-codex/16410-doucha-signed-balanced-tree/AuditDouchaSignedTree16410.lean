@@ -1,0 +1,9 @@
+import DouchaBalancedTree16410
+
+open IU16410.DouchaMixed
+#check singleton_balanced_tree
+#print axioms singleton_balanced_tree
+#check signed_balanced_tree_step
+#print axioms signed_balanced_tree_step
+#check signed_balanced_evaluation_tree
+#print axioms signed_balanced_evaluation_tree

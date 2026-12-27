@@ -1,0 +1,1 @@
+Actual uniform limit NOR mode on the original physical diagram and basis: all digits of the exact finite path prefix, original word slot, then earlier fixed ladder query. Each child recursion is strictly prior in the given model ordinal, no independent pair chart. To be composed with the compiled whole-rank table.

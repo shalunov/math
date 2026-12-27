@@ -1,0 +1,7 @@
+import IU4101AllRankNOR
+#check IU4101AllRankNOR.entire_read
+#print axioms IU4101AllRankNOR.entire_read
+#check IU4101AllRankNOR.all_rank_original_eqv
+#print axioms IU4101AllRankNOR.all_rank_original_eqv
+#check IU4101AllRankNOR.actual_uniform_rung_eq
+#print axioms IU4101AllRankNOR.actual_uniform_rung_eq

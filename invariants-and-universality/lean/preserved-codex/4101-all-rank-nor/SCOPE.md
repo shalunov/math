@@ -1,0 +1,1 @@
+One actual founded original-basis NOR matrix for exact evaluator equality between every pair of slots of each same source at all internally indexed ordinal ranks. Actual zero, arbitrary successor/physical parent, and nonzero limit gates, with actual uniform lower-rung equality discharged. No new dense RangeInto, no cross-source simultaneous reindexing or whole §4.10.1.

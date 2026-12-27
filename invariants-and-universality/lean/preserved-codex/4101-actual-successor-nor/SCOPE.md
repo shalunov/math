@@ -1,0 +1,1 @@
+Actual uniform successor NOR macro on the original tower: both selected-slab inclusions use original physical mask bits and earlier rank Eqv; both roots or exact literal earlier parent coordinates. No out-of-layer or dense-range claim.

@@ -1,0 +1,1 @@
+Uniform literal local NOR calculus and exact global closure on the original ordinal gate constructor. Relations/terms/earlier query guards are model coded. Generic assembler only; next concrete zero/successor/limit node program must supply and discharge its exact local truth.
