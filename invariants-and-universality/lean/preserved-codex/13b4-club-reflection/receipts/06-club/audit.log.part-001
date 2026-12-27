@@ -1,0 +1,638 @@
+IUActualIndiscernibleClubTheory.lean: OK
+171b88dce1ac37f014ec41d6f2b7aeeb603c4858e691d1976a98c9bfdc27298e  IUActualIndiscernibleClubTheory.lean
+8838fbcfb99cbb9d4cdd4aefbefb830feba3f453028cd11769333c669442d04d  out/IUActualIndiscernibleClubTheory.olean
+de15a73a03fa1e45eba564d676b5630c2d3197ca4c07978b3e33808adcf8f5e1  audit.commands
+$ lean --deps audit.commands
+{original-workspace-root}/termwf/lean/lib/lean/Init.olean
+{original-workspace-root}/termwf/lean/lib/lean/Init.olean
+{original-workspace-root}/termwf/club/out/IUActualIndiscernibleClubTheory.olean
+$ lean -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -Ddebug.skipKernelTC=false --stdin < audit.commands
+structure IU.CardinalFoundation.Relative.LevelObservation.{u} (level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) : Prop
+number of parameters: 1
+fields:
+  IU.CardinalFoundation.Relative.LevelObservation.zero : ∀ (A : ZFSet.{u}), level A 0 = ∅
+  IU.CardinalFoundation.Relative.LevelObservation.succ : ∀ (A : ZFSet.{u}) (a : Ordinal.{u}) (y : ZFSet.{u}),
+      y ∈ level A (a + 1) ↔ IU.CardinalFoundation.Relative.DefinableOver A (level A a) y
+  IU.CardinalFoundation.Relative.LevelObservation.limit : ∀ (A : ZFSet.{u}) (a : Ordinal.{u}),
+      Order.IsSuccLimit a → level A a = ZFSet.iUnion fun b => level A ↑b
+constructor:
+  IU.CardinalFoundation.Relative.LevelObservation.mk.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+    (zero : ∀ (A : ZFSet.{u}), level A 0 = ∅)
+    (succ :
+      ∀ (A : ZFSet.{u}) (a : Ordinal.{u}) (y : ZFSet.{u}),
+        y ∈ level A (a + 1) ↔ IU.CardinalFoundation.Relative.DefinableOver A (level A a) y)
+    (limit : ∀ (A : ZFSet.{u}) (a : Ordinal.{u}), Order.IsSuccLimit a → level A a = ZFSet.iUnion fun b => level A ↑b) :
+    IU.CardinalFoundation.Relative.LevelObservation level
+def IU.CardinalFoundation.Relative.LevelGraph.{u} : (ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) →
+  ZFSet.{u} → ZFSet.{u} → Prop :=
+fun level A X => ∃ φ, ∀ (x : ↥X), (↑x).IsOrdinal → ∀ (y : ↥X), φ.Realize ![y, x] ↔ ↑y = level A (↑x).rank
+def IU.CardinalFoundation.Relative.DefinableOrder.{u} : ZFSet.{u} → ZFSet.{u} → Prop :=
+fun A X => ∃ r, ∃ (_ : IsWellOrder (↥X) r), ∃ θ, ∀ (x y : ↥X), θ.Realize ![x, y] ↔ r x y
+def IU.CardinalFoundation.Relative.Good.{u} : (ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) → ZFSet.{u} → Ordinal.{u} → Prop :=
+fun level A κ =>
+  ∃ p,
+    (∀ (i j : IU.CardinalFoundation.IndiscernibleTerms.Index), i < j → ↑(p i) ∈ ↑(p j)) ∧
+      IU.CardinalFoundation.Relative.TailType A p ∧
+        ∀ (c : IU.CardinalFoundation.IndiscernibleTerms.Index),
+          ∃ i < κ,
+            ↑(p c) = i.toZFSet ∧
+              IU.CardinalFoundation.Relative.Elementary (A ∩ i.toZFSet) (level (A ∩ i.toZFSet) i) A (level A κ)
+def IU.CardinalFoundation.HullConclusions.{u} : {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+  {A : ZFSet.{u}} →
+    {γ : Ordinal.{u}} →
+      {κ : Cardinal.{u}} →
+        {L : FirstOrder.Language} →
+          [inst : L.Structure ↥(level A κ.ord)] →
+            IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level →
+              (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) → B.Unary A → Prop :=
+fun {level} {A} {γ} {κ} {L} [L.Structure ↥(level A κ.ord)] E B U =>
+  IU.CardinalFoundation.Generated level B ∧
+    (∀ (a : Ordinal.{u}), U.predImage a = A) ∧
+      (∀ (a : Ordinal.{u}), WellFounded (B.Mem a)) ∧
+        (∀ (a : Ordinal.{u}), B.hull a = level A (IU.CardinalFoundation.Relative.height (B.hull a))) ∧
+          (∀ a < κ.ord,
+              B.hull a ∈ ZFSet.vonNeumann κ.ord ∧
+                (∃! b, b < κ.ord ∧ B.hull a = level A b) ∧ B.hull a ∈ level A κ.ord ∧ B.hull a ⊂ level A κ.ord) ∧
+            (∀ (a : Ordinal.{u}) (t : IU.CardinalFoundation.IndiscernibleTerms.Terms L (γ + 1).ToType a) (i : a.ToType),
+                (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < i) →
+                  (↑(B.atHull t)).IsOrdinal → B.Mem a ⟦t⟧ (B.generator i)) ∧
+              (∀ (a : Ordinal.{u}) (t : IU.CardinalFoundation.IndiscernibleTerms.Terms L (γ + 1).ToType a)
+                  (k : a.ToType) (c : IU.CardinalFoundation.IndiscernibleTerms.Index)
+                  (f g : a.ToType → IU.CardinalFoundation.IndiscernibleTerms.Index),
+                  StrictMonoOn f ↑(FirstOrder.Language.Term.varFinsetLeft t) →
+                    StrictMonoOn g ↑(FirstOrder.Language.Term.varFinsetLeft t) →
+                      (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < k → f j = g j ∧ f j < c) →
+                        (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, k ≤ j → c ≤ f j ∧ c ≤ g j) →
+                          ↑(B.eval f t) ∈ ↑(B.point c) → B.eval f t = B.eval g t) ∧
+                (∀ (a b : Ordinal.{u}),
+                    Order.IsSuccLimit a →
+                      ∀ (h : a ≤ b) (x : ↥(B.hull a)),
+                        ↑((B.hullMap ⋯ (IU.CardinalFoundation.IndiscernibleTerms.Bank.inc h)) x) = ↑x) ∧
+                  (∀ (i : IU.CardinalFoundation.LimitIndex κ),
+                      IU.CardinalFoundation.Relative.Elementary A (B.hull ↑↑i) A (level A κ.ord)) ∧
+                    (ZFSet.iUnion fun i => B.hull ↑↑i) = level A κ.ord ∧
+                      (∀ (n m : ℕ) (φ : IU.CardinalFoundation.Relative.language.Formula (Fin m))
+                          (t : Fin m → L.Term (Fin n ⊕ (γ + 1).ToType)),
+                          (B.truth A ⟨n, ⟨m, (φ.not, t)⟩⟩ ↔ ¬B.truth A ⟨n, ⟨m, (φ, t)⟩⟩) ∧
+                            (∀ (f : Fin n → IU.CardinalFoundation.IndiscernibleTerms.Index),
+                                StrictMono f →
+                                  (B.truth A ⟨n, ⟨m, (φ, t)⟩⟩ ↔
+                                    φ.Realize fun i =>
+                                      FirstOrder.Language.Term.realize (Sum.elim (⇑B.point ∘ f) B.param) (t i))) ∧
+                              ∀ (a : Ordinal.{u}) (p : Fin n → a.ToType),
+                                StrictMono p → (B.truth A ⟨n, ⟨m, (φ, t)⟩⟩ ↔ φ.Realize (B.instanceAt p ∘ t))) ∧
+                        ∃ δ < κ.ord,
+                          ∃ code,
+                            ∃ S ∈ ZFSet.vonNeumann κ.ord,
+                              S ⊆ δ.toZFSet ∧
+                                ∀ (t : IU.CardinalFoundation.IndiscernibleTerms.Bank.Test L (γ + 1).ToType),
+                                  (↑(code t).toOrd).toZFSet ∈ S ↔ B.truth A t
+def IU.CardinalFoundation.IndiscernibleClub.Club.{u} : Cardinal.{u} → Set Ordinal.{u} → Prop :=
+fun κ C =>
+  (∀ i ∈ C, i < κ.ord) ∧
+    (∀ i < κ.ord, ∃ j ∈ C, i < j) ∧ ∀ d < κ.ord, Order.IsSuccLimit d → (∀ i < d, ∃ j ∈ C, i < j ∧ j < d) → d ∈ C
+def IU.CardinalFoundation.IndiscernibleClub.fixedCuts.{u} : {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+  {A : ZFSet.{u}} →
+    {κ : Cardinal.{u}} →
+      {γ : Ordinal.{u}} →
+        {L : FirstOrder.Language} →
+          [inst : L.Structure ↥(level A κ.ord)] →
+            IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType → Set Ordinal.{u} :=
+fun {level} {A} {κ} {γ} {L} [L.Structure ↥(level A κ.ord)] B =>
+  {a |
+    ∃ (ha : a < κ.ord),
+      Order.IsSuccLimit a ∧
+        IU.CardinalFoundation.IndiscernibleClub.heightAt B (IU.CardinalFoundation.IndiscernibleClub.pos ha) = a}
+def IU.CardinalFoundation.IndiscernibleClub.TailOver.{u} : ZFSet.{u} →
+  ZFSet.{u} → ZFSet.{u} → Set Ordinal.{u} → Ordinal.{u} → Prop :=
+fun A X Y C a =>
+  ∀ {n m : ℕ} (f g : Fin n → Ordinal.{u}),
+    StrictMono f →
+      StrictMono g →
+        (∀ (i : Fin n), f i ∈ C ∧ a ≤ f i) →
+          (∀ (i : Fin n), g i ∈ C ∧ a ≤ g i) →
+            ∀ (φ : IU.CardinalFoundation.Relative.language.Formula (Fin m)) (v w : Fin m → ↥X),
+              (∀ (j : Fin m), v j = w j ∧ ↑(v j) ∈ Y ∨ ∃ i, ↑(v j) = (f i).toZFSet ∧ ↑(w j) = (g i).toZFSet) →
+                (φ.Realize v ↔ φ.Realize w)
+def IU.CardinalFoundation.IndiscernibleClub.OnTuples.{u} : {γ : Ordinal.{u}} →
+  {L : FirstOrder.Language} →
+    ZFSet.{u} →
+      (X : ZFSet.{u}) →
+        [L.Structure ↥X] →
+          Set Ordinal.{u} → IU.CardinalFoundation.IndiscernibleTerms.Bank.Test L (γ + 1).ToType → Prop :=
+fun {γ} {L} A X [L.Structure ↥X] C t =>
+  ∀ (f : Fin t.fst → Ordinal.{u}),
+    StrictMono f →
+      (∀ (i : Fin t.fst), f i ∈ C) →
+        ∀ (hx : ∀ (i : Fin t.fst), (f i).toZFSet ∈ X) (v : (γ + 1).ToType → ↥X),
+          (∀ (i : (γ + 1).ToType), ↑(v i) = (↑i.toOrd).toZFSet) →
+            t.snd.snd.1.Realize fun i =>
+              FirstOrder.Language.Term.realize (Sum.elim (fun j => ⟨(f j).toZFSet, ⋯⟩) v) (t.snd.snd.2 i)
+def IU.CardinalFoundation.IndiscernibleClub.ClubTruth.{u} : {γ : Ordinal.{u}} →
+  {L : FirstOrder.Language} →
+    Cardinal.{u} →
+      ZFSet.{u} →
+        (X : ZFSet.{u}) →
+          [L.Structure ↥X] → IU.CardinalFoundation.IndiscernibleTerms.Bank.Test L (γ + 1).ToType → Prop :=
+fun {γ} {L} κ A X [L.Structure ↥X] t =>
+  ∃ C, IU.CardinalFoundation.IndiscernibleClub.Club κ C ∧ IU.CardinalFoundation.IndiscernibleClub.OnTuples A X C t
+def IU.CardinalFoundation.IndiscernibleClub.clubTheory.{u} : Cardinal.{u} →
+  ZFSet.{u} →
+    (X : ZFSet.{u}) → [IU.CardinalFoundation.Relative.skolemLanguage.Structure ↥X] → Ordinal.{u} → ZFSet.{u} :=
+fun κ A X [IU.CardinalFoundation.Relative.skolemLanguage.Structure ↥X] γ =>
+  ZFSet.sep
+    (fun z =>
+      ∃ t, IU.CardinalFoundation.Inside.testCode γ t = z ∧ IU.CardinalFoundation.IndiscernibleClub.ClubTruth κ A X t)
+    (IU.CardinalFoundation.Inside.testUniverse γ)
+def IU.CardinalFoundation.IndiscernibleClub.inner.{u} : ZFSet.{u} →
+  (X : ZFSet.{u}) → IU.CardinalFoundation.Relative.language.Formula (Fin 2) → ↥X → ZFSet.{u} :=
+fun A X θ x => ZFSet.sep (fun z => ∃ (h : z ∈ X), θ.Realize ![⟨z, h⟩, x]) X
+def IU.CardinalFoundation.IndiscernibleClub.restrictTo : {n : ℕ} →
+  IU.CardinalFoundation.Relative.language.Formula (Fin 2) →
+    {k : ℕ} →
+      IU.CardinalFoundation.Relative.language.BoundedFormula (Fin n) k →
+        IU.CardinalFoundation.Relative.language.BoundedFormula (Fin (n + 1)) k :=
+fun {n} θ x x_1 =>
+  FirstOrder.Language.BoundedFormula.brecOn x_1 (IU.CardinalFoundation.IndiscernibleClub.restrictTo._f θ)
+def IU.CardinalFoundation.IndiscernibleClub.Collect.{u} : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun A X Y Z =>
+  ∀ {n : ℕ} (φ : IU.CardinalFoundation.Relative.language.Formula (Fin (n + 1))) (v : Fin n → ↥X),
+    (∀ (i : Fin n), ↑(v i) ∈ Y) → (∃ x, φ.Realize (Fin.cons x v)) → ∃ x, ↑x ∈ Z ∧ φ.Realize (Fin.cons x v)
+def IU.CardinalFoundation.IndiscernibleClub.reflecting.{u} : (ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) →
+  ZFSet.{u} → Cardinal.{u} → Set Ordinal.{u} :=
+fun level A κ =>
+  {d |
+    d < κ.ord ∧
+      Order.IsSuccLimit d ∧
+        ∀ i < d, IU.CardinalFoundation.IndiscernibleClub.Collect A (level A κ.ord) (level A i) (level A d)}
+structure IU.CardinalFoundation.IndiscernibleClub.Query.{u} (δ : Ordinal.{u}) : Type u
+number of parameters: 1
+fields:
+  IU.CardinalFoundation.IndiscernibleClub.Query.n : ℕ
+  IU.CardinalFoundation.IndiscernibleClub.Query.m : ℕ
+  IU.CardinalFoundation.IndiscernibleClub.Query.φ : IU.CardinalFoundation.Relative.language.Formula (Fin self.m)
+  IU.CardinalFoundation.IndiscernibleClub.Query.arg : Fin self.m → Fin self.n ⊕ (δ + 1).ToType
+constructor:
+  IU.CardinalFoundation.IndiscernibleClub.Query.mk.{u} {δ : Ordinal.{u}} (n m : ℕ)
+    (φ : IU.CardinalFoundation.Relative.language.Formula (Fin m)) (arg : Fin m → Fin n ⊕ (δ + 1).ToType) :
+    IU.CardinalFoundation.IndiscernibleClub.Query δ
+def IU.CardinalFoundation.IndiscernibleClub.Query.full.{u} : {δ : Ordinal.{u}} →
+  IU.CardinalFoundation.IndiscernibleClub.Query δ → Cardinal.{u} → ZFSet.{u} → ZFSet.{u} → Prop :=
+fun {δ} q κ A X =>
+  ∃ C,
+    IU.CardinalFoundation.IndiscernibleClub.Club κ C ∧
+      ∀ (f : Fin q.n → Ordinal.{u}),
+        StrictMono f →
+          (∀ (i : Fin q.n), f i ∈ C) → ∀ (v : Fin q.m → ↥X), (∀ (j : Fin q.m), ↑(v j) = q.input f j) → q.φ.Realize v
+def IU.CardinalFoundation.IndiscernibleClub.Query.stages.{u} : {A : ZFSet.{u}} →
+  {κ : Cardinal.{u}} →
+    {γ δ : Ordinal.{u}} →
+      IU.CardinalFoundation.IndiscernibleClub.Query δ →
+        (ZFSet.{u} → Ordinal.{u} → ZFSet.{u}) →
+          κ.IsInaccessible →
+            γ < κ.ord → A ∈ IU.CardinalFoundation.Inside.V κ → ↥(IU.CardinalFoundation.Inside.V κ) → Prop :=
+fun {A} {κ} {γ δ} q level hκ hg hA x =>
+  ∃ C,
+    IU.CardinalFoundation.IndiscernibleClub.Club κ C ∧
+      ∀ b ∈ C,
+        δ < b ∧
+          ∃ (hd : level (↑x) b ∈ IU.CardinalFoundation.Inside.V κ),
+            ∀ (f : Fin q.n → Ordinal.{u}),
+              StrictMono f →
+                (∀ (i : Fin q.n), f i ∈ C ∧ f i < b) →
+                  ∀ (v : Fin q.m → ↥(level (↑x) b)),
+                    (∀ (j : Fin q.m), ↑(v j) = q.input f j) →
+                      IU.CardinalFoundation.Inside.Holds κ (IU.CardinalFoundation.Inside.markedFormula hκ)
+                        (IU.CardinalFoundation.Inside.markedInputs hκ hg hA x hd q.φ v default)
+def IU.CardinalFoundation.IndiscernibleClub.ordinalTheory.{u} : Cardinal.{u} →
+  ZFSet.{u} → ZFSet.{u} → Ordinal.{u} → ZFSet.{u} :=
+fun κ A X δ =>
+  ZFSet.sep (fun z => ∃ q, IU.CardinalFoundation.Inside.testCode δ q.asTest = z ∧ q.full κ A X)
+    (IU.CardinalFoundation.Inside.testUniverse δ)
+def IU.CardinalFoundation.IndiscernibleClub.reductions.{u} : {A X : ZFSet.{u}} →
+  [inst : IU.CardinalFoundation.Relative.skolemLanguage.Structure ↥X] →
+    IU.CardinalFoundation.Relative.FunctionGraphs IU.CardinalFoundation.Relative.skolemLanguage X A →
+      Ordinal.{u} → ZFSet.{u} :=
+fun {A X} [IU.CardinalFoundation.Relative.skolemLanguage.Structure ↥X] G γ =>
+  IU.CardinalFoundation.Inside.graph (IU.CardinalFoundation.Inside.testCode γ) fun t =>
+    IU.CardinalFoundation.Inside.testCode γ (IU.CardinalFoundation.IndiscernibleClub.reduceTest ⋯ t).asTest
+def IU.CardinalFoundation.IndiscernibleClub.jointCuts.{u} : {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} →
+  {A : ZFSet.{u}} →
+    {κ : Cardinal.{u}} →
+      {γ : Ordinal.{u}} →
+        {L : FirstOrder.Language} →
+          [inst : L.Structure ↥(level A κ.ord)] →
+            IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType →
+              ↥(IU.CardinalFoundation.Inside.V κ) → Set Ordinal.{u} :=
+fun {level} {A} {κ} {γ} {L} [L.Structure ↥(level A κ.ord)] B x =>
+  IU.CardinalFoundation.IndiscernibleClub.fixedCuts B ∩ IU.CardinalFoundation.IndiscernibleClub.reflecting level (↑x) κ
+IU.CardinalFoundation.IndiscernibleClub.pos_val.{u} {a b : Ordinal.{u}} (h : a < b) :
+  ↑(IU.CardinalFoundation.IndiscernibleClub.pos h).toOrd = a
+IU.CardinalFoundation.IndiscernibleClub.before.{u} {a b : Ordinal.{u}} (h : a < b) (i : a.ToType) :
+  (IU.CardinalFoundation.IndiscernibleTerms.Bank.inc ⋯) i < IU.CardinalFoundation.IndiscernibleClub.pos h
+IU.CardinalFoundation.IndiscernibleClub.before_iff.{u} {a b : Ordinal.{u}} (h : a < b) (j : b.ToType) :
+  j < IU.CardinalFoundation.IndiscernibleClub.pos h ↔ ∃ i, (IU.CardinalFoundation.IndiscernibleTerms.Bank.inc ⋯) i = j
+IU.CardinalFoundation.IndiscernibleClub.lower_pattern.{u} {a b : Ordinal.{u}} (ha : Order.IsSuccLimit a) (h : a < b)
+  (S : Finset b.ToType) :
+  ∃ d,
+    StrictMonoOn d ↑S ∧
+      (∀ j ∈ S, j < IU.CardinalFoundation.IndiscernibleClub.pos h → d j = j) ∧
+        d (IU.CardinalFoundation.IndiscernibleClub.pos h) < IU.CardinalFoundation.IndiscernibleClub.pos h
+IU.CardinalFoundation.IndiscernibleClub.below_limit.{u} {a b : Ordinal.{u}} {L : FirstOrder.Language} {P : Type u}
+  {X : ZFSet.{u}} [L.Structure ↥X] (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L X P)
+  (hi : ∀ (i j : IU.CardinalFoundation.IndiscernibleTerms.Index), i < j → ↑(B.point i) ∈ ↑(B.point j))
+  (tail : B.TailEquality) (ha : Order.IsSuccLimit a) (h : a < b) (q : B.Model b)
+  (hq : B.Mem b q (B.generator (IU.CardinalFoundation.IndiscernibleClub.pos h))) :
+  ∃ i, B.Mem b q (B.generator ((IU.CardinalFoundation.IndiscernibleTerms.Bank.inc ⋯) i))
+IU.CardinalFoundation.IndiscernibleClub.generator_fixed.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {A : ZFSet.{u}} {κ : Cardinal.{u}} {γ a b : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (hl : Order.IsSuccLimit a) (h : a ≤ b) (i : a.ToType) :
+  B.collapse (B.generator ((IU.CardinalFoundation.IndiscernibleTerms.Bank.inc h) i)) = B.collapse (B.generator i)
+IU.CardinalFoundation.IndiscernibleClub.full_hull.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (hκ : κ.IsInaccessible) : B.hull κ.ord = level A κ.ord
+IU.CardinalFoundation.IndiscernibleClub.point_ord.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (i : κ.ord.ToType) :
+  (↑(IU.CardinalFoundation.IndiscernibleClub.point B i)).IsOrdinal
+IU.CardinalFoundation.IndiscernibleClub.point_eq.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (i : κ.ord.ToType) :
+  (IU.CardinalFoundation.IndiscernibleClub.heightAt B i).toZFSet = ↑(IU.CardinalFoundation.IndiscernibleClub.point B i)
+IU.CardinalFoundation.IndiscernibleClub.height_strict.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) : StrictMono (IU.CardinalFoundation.IndiscernibleClub.heightAt B)
+IU.CardinalFoundation.IndiscernibleClub.height_lt.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (i : κ.ord.ToType) : IU.CardinalFoundation.IndiscernibleClub.heightAt B i < κ.ord
+IU.CardinalFoundation.IndiscernibleClub.height_ge.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (i : κ.ord.ToType) :
+  ↑i.toOrd ≤ IU.CardinalFoundation.IndiscernibleClub.heightAt B i
+IU.CardinalFoundation.IndiscernibleClub.continuous.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (hl : Order.IsSuccLimit a) (ha : a < κ.ord) {δ : Ordinal.{u}} :
+  δ < IU.CardinalFoundation.IndiscernibleClub.heightAt B (IU.CardinalFoundation.IndiscernibleClub.pos ha) ↔
+    ∃ i,
+      δ < IU.CardinalFoundation.IndiscernibleClub.heightAt B ((IU.CardinalFoundation.IndiscernibleTerms.Bank.inc ⋯) i)
+IU.CardinalFoundation.IndiscernibleClub.cut_eq.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hl : Order.IsSuccLimit a) (ha : a < κ.ord) :
+  B.hull a =
+    level A (IU.CardinalFoundation.IndiscernibleClub.heightAt B (IU.CardinalFoundation.IndiscernibleClub.pos ha))
+IU.CardinalFoundation.IndiscernibleClub.cut_elementary.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hl : Order.IsSuccLimit a) (ha : a < κ.ord) :
+  IU.CardinalFoundation.Relative.Elementary A
+    (level A (IU.CardinalFoundation.IndiscernibleClub.heightAt B (IU.CardinalFoundation.IndiscernibleClub.pos ha))) A
+    (level A κ.ord)
+IU.CardinalFoundation.IndiscernibleClub.bounded_part.{u} {κ : Cardinal.{u}} {a : Ordinal.{u}} (C : Set Ordinal.{u})
+  (ha : a < κ.ord) : ∃ S ∈ IU.CardinalFoundation.Inside.V κ, ∀ (i : Ordinal.{u}), i.toZFSet ∈ S ↔ i < a ∧ i ∈ C
+IU.CardinalFoundation.IndiscernibleClub.iteration.{u} {κ : Cardinal.{u}} {a : Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (f : κ.ord.ToType → κ.ord.ToType) (hf : ∀ (i : κ.ord.ToType), i < f i) (ha : a < κ.ord) :
+  ∃ d < κ.ord, a < d ∧ Order.IsSuccLimit d ∧ ∀ i < d, ∃ j, i < ↑j.toOrd ∧ ↑(f j).toOrd < d
+IU.CardinalFoundation.IndiscernibleClub.Club.step.{u} {κ : Cardinal.{u}} {C : Set Ordinal.{u}}
+  (hc : IU.CardinalFoundation.IndiscernibleClub.Club κ C) : ∃ f, ∀ (i : κ.ord.ToType), i < f i ∧ ↑(f i).toOrd ∈ C
+IU.CardinalFoundation.IndiscernibleClub.Club.inter.{u} {κ : Cardinal.{u}} {C D : Set Ordinal.{u}}
+  (hκ : κ.IsInaccessible) (hc : IU.CardinalFoundation.IndiscernibleClub.Club κ C)
+  (hd : IU.CardinalFoundation.IndiscernibleClub.Club κ D) : IU.CardinalFoundation.IndiscernibleClub.Club κ (C ∩ D)
+IU.CardinalFoundation.IndiscernibleClub.height_fixed.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (hl : Order.IsSuccLimit a) (ha : a < κ.ord)
+  (h : ∀ (i : κ.ord.ToType), ↑i.toOrd < a → IU.CardinalFoundation.IndiscernibleClub.heightAt B i < a) :
+  IU.CardinalFoundation.IndiscernibleClub.heightAt B (IU.CardinalFoundation.IndiscernibleClub.pos ha) = a
+IU.CardinalFoundation.IndiscernibleClub.fixed_club.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) :
+  IU.CardinalFoundation.IndiscernibleClub.Club κ (IU.CardinalFoundation.IndiscernibleClub.fixedCuts B)
+IU.CardinalFoundation.IndiscernibleClub.fixed_hull.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (ha : a ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) : B.hull a = level A a
+IU.CardinalFoundation.IndiscernibleClub.fixed_elementary.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {A : ZFSet.{u}} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (ha : a ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) :
+  IU.CardinalFoundation.Relative.Elementary A (level A a) A (level A κ.ord)
+IU.CardinalFoundation.IndiscernibleClub.fixed_early.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (ha : a ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) : γ < a
+IU.CardinalFoundation.IndiscernibleClub.formula_relabel.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {A : ZFSet.{u}} {κ : Cardinal.{u}} {γ b : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) {m : ℕ}
+  (φ : IU.CardinalFoundation.Relative.language.Formula (Fin m))
+  (v : Fin m → IU.CardinalFoundation.IndiscernibleTerms.Terms L (γ + 1).ToType b) (d : b.ToType → b.ToType)
+  (hd :
+    ∀ (i j : Fin m),
+      ∀ x ∈ FirstOrder.Language.Term.varFinsetLeft (v i),
+        ∀ y ∈ FirstOrder.Language.Term.varFinsetLeft (v j), x < y → d x < d y) :
+  (φ.Realize fun i => B.atHull (FirstOrder.Language.Term.relabel (Sum.map d id) (v i))) ↔ φ.Realize (B.atHull ∘ v)
+IU.CardinalFoundation.IndiscernibleClub.move_tail.{u} {n : ℕ} {α : Type u} [LinearOrder α] (k : α) (f g : Fin n → α)
+  (hf : StrictMono f) (hg : StrictMono g) (ef : ∀ (i : Fin n), k ≤ f i) (eg : ∀ (i : Fin n), k ≤ g i) :
+  ∃ d, (∀ j < k, d j = j) ∧ (∀ (i : Fin n), d (f i) = g i) ∧ StrictMonoOn d {j | j < k ∨ j ∈ Set.range f}
+IU.CardinalFoundation.IndiscernibleClub.earlier_term.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a b : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (ha : a < b) (hl : Order.IsSuccLimit a) (x : ↥(B.hull b))
+  (hx : ↑x ∈ B.hull a) :
+  ∃ t,
+    B.atHull t = x ∧
+      (∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < IU.CardinalFoundation.IndiscernibleClub.pos ha) ∧
+        ∀ (d : b.ToType → b.ToType),
+          (∀ j < IU.CardinalFoundation.IndiscernibleClub.pos ha, d j = j) →
+            FirstOrder.Language.Term.relabel (Sum.map d id) t = t
+IU.CardinalFoundation.IndiscernibleClub.hull_tail.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) {n m : ℕ} (ha : a < κ.ord) (hl : Order.IsSuccLimit a)
+  (f g : Fin n → κ.ord.ToType) (hf : StrictMono f) (hg : StrictMono g)
+  (ef : ∀ (i : Fin n), IU.CardinalFoundation.IndiscernibleClub.pos ha ≤ f i)
+  (eg : ∀ (i : Fin n), IU.CardinalFoundation.IndiscernibleClub.pos ha ≤ g i)
+  (φ : IU.CardinalFoundation.Relative.language.Formula (Fin m)) (v w : Fin m → ↥(B.hull κ.ord))
+  (h :
+    ∀ (j : Fin m),
+      v j = w j ∧ ↑(v j) ∈ B.hull a ∨
+        ∃ i,
+          v j = IU.CardinalFoundation.IndiscernibleClub.point B (f i) ∧
+            w j = IU.CardinalFoundation.IndiscernibleClub.point B (g i)) :
+  φ.Realize v ↔ φ.Realize w
+IU.CardinalFoundation.IndiscernibleClub.index_strict.{u} {κ : Cardinal.{u}} {n : ℕ} {f : Fin n → Ordinal.{u}}
+  (hf : StrictMono f) (hb : ∀ (i : Fin n), f i < κ.ord) :
+  StrictMono fun i => IU.CardinalFoundation.IndiscernibleClub.pos ⋯
+IU.CardinalFoundation.IndiscernibleClub.actual_point.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (ha : a ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B)
+  (hb : a < κ.ord) :
+  ↑(IU.CardinalFoundation.IndiscernibleClub.point B (IU.CardinalFoundation.IndiscernibleClub.pos hb)) = a.toZFSet
+IU.CardinalFoundation.IndiscernibleClub.fixed_tail.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (ha : a ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) :
+  IU.CardinalFoundation.IndiscernibleClub.TailOver A (level A κ.ord) (level A a)
+    (IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) a
+IU.CardinalFoundation.IndiscernibleClub.fixed_restriction.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {A : ZFSet.{u}} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hA : A ⊆ γ.toZFSet) (ha : a ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) :
+  A ∩ a.toZFSet = A ∧
+    IU.CardinalFoundation.Relative.Elementary (A ∩ a.toZFSet) (level (A ∩ a.toZFSet) a) A (level A κ.ord)
+IU.CardinalFoundation.IndiscernibleClub.internal_cut.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (hA : A ∈ IU.CardinalFoundation.Inside.V κ)
+  (ha : a ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) {m k : ℕ}
+  (φ : IU.CardinalFoundation.Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥(level A a))
+  (w : Fin k → ↥(level A a)) :
+  ∃ (sub : level A a ⊆ level A κ.ord) (hd : level A a ∈ IU.CardinalFoundation.Inside.V κ),
+    IU.CardinalFoundation.Inside.Holds κ (IU.CardinalFoundation.Inside.satFormula hκ)
+        ![⟨level A a, hd⟩, ⟨A, hA⟩, ⟨IU.CardinalFoundation.Inside.row φ v w, ⋯⟩] ↔
+      φ.Realize (IU.CardinalFoundation.Mark.inclusion sub ∘ v) (IU.CardinalFoundation.Mark.inclusion sub ∘ w)
+IU.CardinalFoundation.IndiscernibleClub.application.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) {n : ℕ} {sub : B.hull a ⊆ level A κ.ord}
+  (he :
+    ∀ ⦃n : ℕ⦄ (φ : IU.CardinalFoundation.Relative.language.Formula (Fin n)) (v : Fin n → ↥(B.hull a)),
+      φ.Realize (IU.CardinalFoundation.Mark.inclusion sub ∘ v) ↔ φ.Realize v)
+  (k : L.Functions n) (t : Fin n → IU.CardinalFoundation.IndiscernibleTerms.Terms L (γ + 1).ToType a) :
+  IU.CardinalFoundation.Mark.inclusion sub (B.atHull (FirstOrder.Language.func k t)) =
+    FirstOrder.Language.Structure.funMap k (IU.CardinalFoundation.Mark.inclusion sub ∘ B.atHull ∘ t)
+IU.CardinalFoundation.IndiscernibleClub.term_realize.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) {sub : B.hull a ⊆ level A κ.ord}
+  (he :
+    ∀ ⦃n : ℕ⦄ (φ : IU.CardinalFoundation.Relative.language.Formula (Fin n)) (v : Fin n → ↥(B.hull a)),
+      φ.Realize (IU.CardinalFoundation.Mark.inclusion sub ∘ v) ↔ φ.Realize v)
+  (t : IU.CardinalFoundation.IndiscernibleTerms.Terms L (γ + 1).ToType a) :
+  IU.CardinalFoundation.Mark.inclusion sub (B.atHull t) =
+    FirstOrder.Language.Term.realize
+      (Sum.elim (fun i => IU.CardinalFoundation.Mark.inclusion sub (B.atHull (FirstOrder.Language.var (Sum.inl i))))
+        B.param)
+      t
+IU.CardinalFoundation.IndiscernibleClub.read_original.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (hκ : κ.IsInaccessible)
+  (t : IU.CardinalFoundation.IndiscernibleTerms.Bank.Test L (γ + 1).ToType) (x : Fin t.fst → ↥(level A κ.ord))
+  (p : Fin t.fst → κ.ord.ToType) (hp : StrictMono p)
+  (hx : ∀ (j : Fin t.fst), ↑(IU.CardinalFoundation.IndiscernibleClub.point B (p j)) = ↑(x j)) :
+  B.truth A t ↔ t.snd.snd.1.Realize fun i => FirstOrder.Language.Term.realize (Sum.elim x B.param) (t.snd.snd.2 i)
+IU.CardinalFoundation.IndiscernibleClub.Club.tuple.{u} {κ : Cardinal.{u}} {C : Set Ordinal.{u}} (hκ : κ.IsInaccessible)
+  (hc : IU.CardinalFoundation.IndiscernibleClub.Club κ C) (n : ℕ) : ∃ f, StrictMono f ∧ ∀ (i : Fin n), f i ∈ C
+IU.CardinalFoundation.IndiscernibleClub.truth_iff_club.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (t : IU.CardinalFoundation.IndiscernibleTerms.Bank.Test L (γ + 1).ToType) :
+  B.truth A t ↔ IU.CardinalFoundation.IndiscernibleClub.ClubTruth κ A (level A κ.ord) t
+IU.CardinalFoundation.IndiscernibleClub.clubTheory_mem.{u} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (A X : ZFSet.{u})
+  [IU.CardinalFoundation.Relative.skolemLanguage.Structure ↥X] (hκ : κ.IsInaccessible) (hγ : γ < κ.ord) :
+  IU.CardinalFoundation.IndiscernibleClub.clubTheory κ A X γ ∈ IU.CardinalFoundation.Inside.V κ
+IU.CardinalFoundation.IndiscernibleClub.clubTheory_eq.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) [IU.CardinalFoundation.Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {F : IU.CardinalFoundation.SourceExpansion IU.CardinalFoundation.Relative.skolemLanguage (level A κ.ord) A level}
+  (R :
+    IU.CardinalFoundation.IndiscernibleTerms.Bank IU.CardinalFoundation.Relative.skolemLanguage (level A κ.ord)
+      (γ + 1).ToType)
+  {W : R.Unary A} (hr : IU.CardinalFoundation.HullConclusions F R W) :
+  IU.CardinalFoundation.IndiscernibleClub.clubTheory κ A (level A κ.ord) γ = IU.CardinalFoundation.Inside.testTruth R A
+IU.CardinalFoundation.IndiscernibleClub.theory_independent.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {A : ZFSet.{u}} {κ : Cardinal.{u}} {γ : Ordinal.{u}} (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) [IU.CardinalFoundation.Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {F : IU.CardinalFoundation.SourceExpansion IU.CardinalFoundation.Relative.skolemLanguage (level A κ.ord) A level}
+  (R :
+    IU.CardinalFoundation.IndiscernibleTerms.Bank IU.CardinalFoundation.Relative.skolemLanguage (level A κ.ord)
+      (γ + 1).ToType)
+  {W : R.Unary A} (hr : IU.CardinalFoundation.HullConclusions F R W)
+  {F' : IU.CardinalFoundation.SourceExpansion IU.CardinalFoundation.Relative.skolemLanguage (level A κ.ord) A level}
+  (R' :
+    IU.CardinalFoundation.IndiscernibleTerms.Bank IU.CardinalFoundation.Relative.skolemLanguage (level A κ.ord)
+      (γ + 1).ToType)
+  {W' : R'.Unary A} (hr' : IU.CardinalFoundation.HullConclusions F' R' W') :
+  IU.CardinalFoundation.Inside.testTruth R A = IU.CardinalFoundation.Inside.testTruth R' A
+IU.CardinalFoundation.IndiscernibleClub.inner_spec.{u} (A X : ZFSet.{u})
+  (θ : IU.CardinalFoundation.Relative.language.Formula (Fin 2)) (x y : ↥X) :
+  ↑y ∈ IU.CardinalFoundation.IndiscernibleClub.inner A X θ x ↔ θ.Realize ![y, x]
+IU.CardinalFoundation.IndiscernibleClub.restriction.{u} {A X : ZFSet.{u}} {n k : ℕ}
+  (θ : IU.CardinalFoundation.Relative.language.Formula (Fin 2)) (x : ↥X)
+  (φ : IU.CardinalFoundation.Relative.language.BoundedFormula (Fin n) k)
+  (v : Fin n → ↥(IU.CardinalFoundation.IndiscernibleClub.inner A X θ x))
+  (w : Fin k → ↥(IU.CardinalFoundation.IndiscernibleClub.inner A X θ x)) :
+  (IU.CardinalFoundation.IndiscernibleClub.restrictTo θ φ).Realize
+      (Fin.cons x (IU.CardinalFoundation.IndiscernibleClub.up A X θ x ∘ v))
+      (IU.CardinalFoundation.IndiscernibleClub.up A X θ x ∘ w) ↔
+    φ.Realize v w
+IU.CardinalFoundation.IndiscernibleClub.restriction_formula.{u} {A X : ZFSet.{u}} {n : ℕ}
+  (θ : IU.CardinalFoundation.Relative.language.Formula (Fin 2)) (x : ↥X)
+  (φ : IU.CardinalFoundation.Relative.language.Formula (Fin n))
+  (v : Fin n → ↥(IU.CardinalFoundation.IndiscernibleClub.inner A X θ x)) :
+  FirstOrder.Language.Formula.Realize (IU.CardinalFoundation.IndiscernibleClub.restrictTo θ φ)
+      (Fin.cons x (IU.CardinalFoundation.IndiscernibleClub.up A X θ x ∘ v)) ↔
+    φ.Realize v
+IU.CardinalFoundation.IndiscernibleClub.inner_elementary.{u} {A X Y : ZFSet.{u}}
+  (θ : IU.CardinalFoundation.Relative.language.Formula (Fin 2)) (e : IU.CardinalFoundation.Relative.Elementary A Y A X)
+  (s : Y ⊆ X) (x : ↥Y) :
+  IU.CardinalFoundation.IndiscernibleClub.inner A Y θ x =
+      IU.CardinalFoundation.IndiscernibleClub.inner A X θ (IU.CardinalFoundation.Mark.inclusion s x) ∩ Y ∧
+    IU.CardinalFoundation.Relative.Elementary (↑x) (IU.CardinalFoundation.IndiscernibleClub.inner A Y θ x) (↑x)
+      (IU.CardinalFoundation.IndiscernibleClub.inner A X θ (IU.CardinalFoundation.Mark.inclusion s x))
+IU.CardinalFoundation.IndiscernibleClub.inner_tail.{u} {A : ZFSet.{u}} {a : Ordinal.{u}} {C : Set Ordinal.{u}}
+  {X Y : ZFSet.{u}} (θ : IU.CardinalFoundation.Relative.language.Formula (Fin 2))
+  (h : IU.CardinalFoundation.IndiscernibleClub.TailOver A X Y C a) (x : ↥X) (hx : ↑x ∈ Y) :
+  IU.CardinalFoundation.IndiscernibleClub.TailOver (↑x) (IU.CardinalFoundation.IndiscernibleClub.inner A X θ x) Y C a
+IU.CardinalFoundation.IndiscernibleClub.down_elementary.{u} {A X Y Z : ZFSet.{u}}
+  (ey : IU.CardinalFoundation.Relative.Elementary A Y A X) (ez : IU.CardinalFoundation.Relative.Elementary A Z A X)
+  (s : Y ⊆ Z) : IU.CardinalFoundation.Relative.Elementary A Y A Z
+IU.CardinalFoundation.IndiscernibleClub.down_tail.{u} {A : ZFSet.{u}} {a : Ordinal.{u}} {C D : Set Ordinal.{u}}
+  {X Y Z : ZFSet.{u}} (e : IU.CardinalFoundation.Relative.Elementary A Z A X)
+  (t : IU.CardinalFoundation.IndiscernibleClub.TailOver A X Y C a) (s : D ⊆ C) :
+  IU.CardinalFoundation.IndiscernibleClub.TailOver A Z Y D a
+IU.CardinalFoundation.IndiscernibleClub.early_tail.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} {p : IU.CardinalFoundation.IndiscernibleTerms.Index ↪ ↥(level A κ.ord)}
+  (early : IU.CardinalFoundation.Relative.EarlyPoints level A γ κ.ord p)
+  (c : IU.CardinalFoundation.IndiscernibleTerms.Index) :
+  IU.CardinalFoundation.IndiscernibleClub.TailOver A (level A κ.ord) (↑(p c))
+    (IU.CardinalFoundation.IndiscernibleClub.cutsOf p) (↑(p c)).rank
+IU.CardinalFoundation.IndiscernibleClub.marked_inner.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ : Ordinal.{u}} (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (good : ∀ D ⊆ κ.ord.toZFSet, IU.CardinalFoundation.Relative.Good level D κ.ord) (hA : A ⊆ γ.toZFSet)
+  (hγ : γ < κ.ord) :
+  ∃ p,
+    IU.CardinalFoundation.Relative.EarlyPoints level A γ κ.ord p ∧
+      ∀ (c : IU.CardinalFoundation.IndiscernibleTerms.Index),
+        have a := (↑(p c)).rank;
+        a < κ.ord ∧
+          γ < a ∧
+            A ∩ a.toZFSet = A ∧
+              IU.CardinalFoundation.Relative.Elementary (A ∩ a.toZFSet) (level (A ∩ a.toZFSet) a) A (level A κ.ord) ∧
+                IU.CardinalFoundation.IndiscernibleClub.TailOver A (level A κ.ord) a.toZFSet
+                    (IU.CardinalFoundation.IndiscernibleClub.cutsOf p) a ∧
+                  ∀ (θ : IU.CardinalFoundation.Relative.language.Formula (Fin 2)) (x : ↥(level A a)),
+                    ↑x ∈ a.toZFSet →
+                      ∃ y,
+                        ↑y = ↑x ∧
+                          IU.CardinalFoundation.IndiscernibleClub.inner A (level A a) θ x =
+                              IU.CardinalFoundation.IndiscernibleClub.inner A (level A κ.ord) θ y ∩ level A a ∧
+                            IU.CardinalFoundation.Relative.Elementary (↑x)
+                                (IU.CardinalFoundation.IndiscernibleClub.inner A (level A a) θ x) (↑x)
+                                (IU.CardinalFoundation.IndiscernibleClub.inner A (level A κ.ord) θ y) ∧
+                              IU.CardinalFoundation.IndiscernibleClub.TailOver (↑x)
+                                (IU.CardinalFoundation.IndiscernibleClub.inner A (level A κ.ord) θ y) a.toZFSet
+                                (IU.CardinalFoundation.IndiscernibleClub.cutsOf p) a
+IU.CardinalFoundation.IndiscernibleClub.between.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a b : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (ha : a ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B)
+  (hb : b ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) (ab : a < b) :
+  IU.CardinalFoundation.Relative.Elementary A (level A a) A (level A b) ∧
+    IU.CardinalFoundation.IndiscernibleClub.TailOver A (level A b) (level A a)
+      (IU.CardinalFoundation.IndiscernibleClub.fixedCuts B ∩ Set.Iio b) a
+IU.CardinalFoundation.IndiscernibleClub.inner_cuts.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} {A : ZFSet.{u}}
+  {κ : Cardinal.{u}} {γ a b : Ordinal.{u}} {L : FirstOrder.Language} [L.Structure ↥(level A κ.ord)]
+  {E : IU.CardinalFoundation.SourceExpansion L (level A κ.ord) A level}
+  (B : IU.CardinalFoundation.IndiscernibleTerms.Bank L (level A κ.ord) (γ + 1).ToType) {U : B.Unary A}
+  (laws : IU.CardinalFoundation.HullConclusions E B U) (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (ha : a ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B)
+  (hb : b ∈ IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) (ab : a < b)
+  (θ : IU.CardinalFoundation.Relative.language.Formula (Fin 2)) (x : ↥(level A a)) :
+  ∃ z y,
+    ∃ (hx : ↑x ∈ IU.CardinalFoundation.Inside.V κ),
+      ↑z = ↑x ∧
+        ↑y = ↑x ∧
+          have D := IU.CardinalFoundation.IndiscernibleClub.inner A (level A b) θ z;
+          have M := IU.CardinalFoundation.IndiscernibleClub.inner A (level A κ.ord) θ y;
+          D = M ∩ level A b ∧
+            IU.CardinalFoundation.Relative.Elementary (↑x) D (↑x) M ∧
+              IU.CardinalFoundation.IndiscernibleClub.TailOver (↑x) M (level A a)
+                  (IU.CardinalFoundation.IndiscernibleClub.fixedCuts B) a ∧
+                IU.CardinalFoundation.IndiscernibleClub.TailOver (↑x) D (level A a)
+                    (IU.CardinalFoundation.IndiscernibleClub.fixedCuts B ∩ Set.Iio b) a ∧
+                  ∃ (s : D ⊆ M) (hd : D ∈ IU.CardinalFoundation.Inside.V κ),
+                    ∀ (m k : ℕ) (φ : IU.CardinalFoundation.Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥D)
+                      (w : Fin k → ↥D),
+                      IU.CardinalFoundation.Inside.Holds κ (IU.CardinalFoundation.Inside.satFormula hκ)
+                          ![⟨D, hd⟩, ⟨↑x, hx⟩, ⟨IU.CardinalFoundation.Inside.row φ v w, ⋯⟩] ↔
+                        φ.Realize (IU.CardinalFoundation.Mark.inclusion s ∘ v)
+                          (IU.CardinalFoundation.Mark.inclusion s ∘ w)
+IU.CardinalFoundation.IndiscernibleClub.internal_theory.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {A : ZFSet.{u}} {κ : Cardinal.{u}} {γ a : Ordinal.{u}} (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) [IU.CardinalFoundation.Relative.skolemLanguage.Structure ↥(level A κ.ord)]
+  {F : IU.CardinalFoundation.SourceExpansion IU.CardinalFoundation.Relative.skolemLanguage (level A κ.ord) A level}
+  (R :
+    IU.CardinalFoundation.IndiscernibleTerms.Bank IU.CardinalFoundation.Relative.skolemLanguage (level A κ.ord)
+      (γ + 1).ToType)
+  {W : R.Unary A} (hr : IU.CardinalFoundation.HullConclusions F R W) (hγ : γ < κ.ord)
+  (hA : A ∈ IU.CardinalFoundation.Inside.V κ) (t : IU.CardinalFoundation.Inside.TestIndex γ) (ha : a < κ.ord)
+  (p : Fin t.fst → a.ToType) (hp : StrictMono p) :
+  (IU.CardinalFoundation.Inside.testCode γ t ∈
+        IU.CardinalFoundation.IndiscernibleClub.clubTheory κ A (level A κ.ord) γ ↔
+      IU.CardinalFoundation.IndiscernibleClub.ClubTruth κ A (level A κ.ord) t) ∧
+    (IU.CardinalFoundation.IndiscernibleClub.ClubTruth κ A (level A κ.ord) t ↔
+      IU.CardinalFoundation.Inside.Holds κ (IU.CardinalFoundation.Inside.satFormula hκ)
+        ![⟨R.hull a, ⋯⟩, ⟨A, hA⟩, ⟨IU.CardinalFoundation.Inside.testRow R t p, ⋯⟩])
+IU.CardinalFoundation.IndiscernibleClub.reflect_bd.{u} {A X Y : ZFSet.{u}} {m n : ℕ} (s : Y ⊆ X)
+  (c : IU.CardinalFoundation.IndiscernibleClub.Collect A X Y Y)
+  (φ : IU.CardinalFoundation.Relative.language.BoundedFormula (Fin m) n) (v : Fin m → ↥Y) (w : Fin n → ↥Y) :
+  φ.Realize (IU.CardinalFoundation.Mark.inclusion s ∘ v) (IU.CardinalFoundation.Mark.inclusion s ∘ w) ↔ φ.Realize v w
+IU.CardinalFoundation.IndiscernibleClub.reflect_level.{u} {A X Y : ZFSet.{u}} (s : Y ⊆ X)
+  (c : IU.CardinalFoundation.IndiscernibleClub.Collect A X Y Y) : IU.CardinalFoundation.Relative.Elementary A Y A X
+IU.CardinalFoundation.IndiscernibleClub.questions_lt.{u} {κ : Cardinal.{u}} {Y : ZFSet.{u}} (hκ : κ.IsInaccessible)
+  (hy : Y ∈ IU.CardinalFoundation.Inside.V κ) : Cardinal.mk (IU.CardinalFoundation.IndiscernibleClub.Questions Y) < κ
+IU.CardinalFoundation.IndiscernibleClub.collect_above.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {κ : Cardinal.{u}} {a : Ordinal.{u}} (H : IU.CardinalFoundation.Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (A : ZFSet.{u}) (ha : a < κ.ord) :

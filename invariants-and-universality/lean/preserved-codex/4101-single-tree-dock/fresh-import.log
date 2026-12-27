@@ -1,0 +1,119 @@
+IU4101SingleTreeDock.parent_code.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {a L W I : Γ → M.obj}
+  (da : IU823FO.V A a) (dL : IU823FO.V A L) (dW : IU823FO.V A W) (dI : IU823FO.V A I) {i j : Γ → IU823FO.N M}
+  (di : IU823FO.Num A i) (dj : IU823FO.Num A j) :
+  IU823FO.D A fun x => IU4101SingleTreeDock.Parent (a x) (L x) (W x) (I x) (i x) (j x)
+'IU4101SingleTreeDock.parent_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU4101SingleTreeDock.actual_parent_matrices.{u} {M : IU823FO.Model} (a L W I : M.obj) :
+  ∃ Tags Edges,
+    IU4101.Matrix M.omega Tags ∧
+      IU4101.Matrix M.omega Edges ∧
+        (∀ (i j : IU823FO.N M), IU4101SingleMatching.pairVal Tags i j ↔ IU4101SingleTreeDock.SameRank i j) ∧
+          ∀ (i j : IU823FO.N M), IU4101SingleMatching.pairVal Edges i j ↔ IU4101SingleTreeDock.Parent a L W I i j
+'IU4101SingleTreeDock.actual_parent_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU4101SingleTreeDock.slot_row_code.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {I T i : Γ → M.obj}
+  (dI : IU823FO.V A I) (dT : IU823FO.V A T) (di : IU823FO.V A i) :
+  IU823FO.V A fun x => IU4101SingleTreeDock.slotRow (I x) (T x) (i x)
+'IU4101SingleTreeDock.slot_row_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU4101SingleTreeDock.actual_tree_action.{u} {M : IU823FO.Model} {a L W I T : M.obj}
+  (ih : IU4102.graph I (IU4102.el a) (IU4102.el M.omega))
+  (iinj : ∀ (i j k : M.obj), IU4102.val I i k → IU4102.val I j k → i = j)
+  (tg : IU4102.graph T (IU4102.el M.omega) (IU4102.el M.omega))
+  (surj : ∀ (j : M.obj), M.mem j M.omega → ∃ i, IU4102.val T i j)
+  (inj : ∀ (i j k : M.obj), IU4102.val T i k → IU4102.val T j k → i = j)
+  (rad : ∀ (i j : IU823FO.N M), IU4102.val T i.v j.v → IU4101SingleTreeDock.SameRank i j)
+  (adj :
+    ∀ (i j k l : IU823FO.N M),
+      IU4102.val T i.v j.v →
+        IU4102.val T k.v l.v → (IU4101SingleTreeDock.Parent a L W I i k ↔ IU4101SingleTreeDock.Parent a L W I j l)) :
+  ∃ U,
+    IU4102.Native.TreeAction M.omega a L W U ∧
+      ∀ (i : M.obj),
+        M.mem i a →
+          ∀ (k l : IU823FO.N M),
+            IU4102.rel U i k.v l.v ↔
+              IU4102.val T (IU823FO.cp (IU4101RawPayload.idx I i) k).v (IU823FO.cp (IU4101RawPayload.idx I i) l).v
+'IU4101SingleTreeDock.actual_tree_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU4101SingleTreeDock.matching_tree_action.{u} {M : IU823FO.Model} {a L W I : M.obj}
+  (ih : IU4102.graph I (IU4102.el a) (IU4102.el M.omega))
+  (iinj : ∀ (i j k : M.obj), IU4102.val I i k → IU4102.val I j k → i = j) {Cert : IU823FO.N M → IU823FO.N M → Prop}
+  (defn : IU4101SingleMatching.Definable Cert) (start : IU823FO.N M)
+  (initial :
+    IU4101SingleMatching.Consistent start ∧
+      (∀ (i j : IU823FO.N M), IU4101SingleMatching.Meets start i j → IU4101SingleTreeDock.SameRank i j) ∧
+        ∀ (i j k l : IU823FO.N M),
+          IU4101SingleMatching.Meets start i j →
+            IU4101SingleMatching.Meets start k l →
+              (IU4101SingleTreeDock.Parent a L W I i k ↔ IU4101SingleTreeDock.Parent a L W I j l))
+  (extensions :
+    ∀ (i w : IU823FO.N M),
+      (IU4101SingleMatching.Consistent w ∧
+          (∀ (k l : IU823FO.N M), IU4101SingleMatching.Meets w k l → IU4101SingleTreeDock.SameRank k l) ∧
+            ∀ (k l u v : IU823FO.N M),
+              IU4101SingleMatching.Meets w k l →
+                IU4101SingleMatching.Meets w u v →
+                  (IU4101SingleTreeDock.Parent a L W I k u ↔ IU4101SingleTreeDock.Parent a L W I l v)) →
+        ∃ t,
+          IU823FO.Pre w t ∧
+            (IU4101SingleMatching.Consistent t ∧
+                (∀ (k l : IU823FO.N M), IU4101SingleMatching.Meets t k l → IU4101SingleTreeDock.SameRank k l) ∧
+                  ∀ (k l u v : IU823FO.N M),
+                    IU4101SingleMatching.Meets t k l →
+                      IU4101SingleMatching.Meets t u v →
+                        (IU4101SingleTreeDock.Parent a L W I k u ↔ IU4101SingleTreeDock.Parent a L W I l v)) ∧
+              IU4101SingleMatching.Cover t i ∧ Cert i t) :
+  ∃ Tags Edges T U,
+    IU4102.Native.TreeAction M.omega a L W U ∧
+      (∀ (i w : IU823FO.N M), IU4102.val Tags i.v w.v ↔ IU4101SingleTreeDock.SameRank i w) ∧
+        (∀ (i w : IU823FO.N M), IU4102.val Edges i.v w.v ↔ IU4101SingleTreeDock.Parent a L W I i w) ∧
+          (∀ (i j : IU823FO.N M),
+              IU4102.val T i.v j.v ↔
+                IU4101SingleMatching.UnionMatch (IU4101SingleMatching.chain Tags Edges Edges Cert start) i j) ∧
+            (∀ (i j : IU823FO.N M), IU4102.val T i.v j.v → IU4101SingleTreeDock.SameRank i j) ∧
+              (∀ (i : IU823FO.N M), Cert i (IU4101SingleMatching.chain Tags Edges Edges Cert start (IU823FO.S i))) ∧
+                ∀ (i : M.obj),
+                  M.mem i a →
+                    ∀ (k l : IU823FO.N M),
+                      IU4102.rel U i k.v l.v ↔
+                        IU4102.val T (IU823FO.cp (IU4101RawPayload.idx I i) k).v
+                          (IU823FO.cp (IU4101RawPayload.idx I i) l).v
+'IU4101SingleTreeDock.matching_tree_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU4101SingleTreeDock.completes_code.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {a I U : Γ → M.obj}
+  (da : IU823FO.V A a) (dI : IU823FO.V A I) (dU : IU823FO.V A U) {w : Γ → IU823FO.N M} (dw : IU823FO.Num A w) :
+  IU823FO.D A fun p => IU4101SingleTreeDock.Completes (a p) (I p) (U p) (w p)
+'IU4101SingleTreeDock.completes_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU4101SingleTreeDock.certifies_code.{u} {M : IU823FO.Model} (a L W I X B Tests Banks x : M.obj) :
+  IU4101SingleMatching.Definable (IU4101SingleTreeDock.Certifies a L W I X B Tests Banks x)
+'IU4101SingleTreeDock.certifies_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU4101SingleTreeDock.certifies_mono.{u} {M : IU823FO.Model} {a L W I X B Tests Banks x : M.obj} {n u v : IU823FO.N M}
+  (pre : IU823FO.Pre u v) :
+  IU4101SingleTreeDock.Certifies a L W I X B Tests Banks x n u →
+    IU4101SingleTreeDock.Certifies a L W I X B Tests Banks x n v
+'IU4101SingleTreeDock.certifies_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU4101SingleTreeDock.orbit_hits_core.{u} {M : IU823FO.Model} {a L W I C E Q P A G K Z X V F R Y q O B D x : M.obj}
+  (H : IU4102.ZF M.obj) (hw : IU4102.omega M.omega) (ha : IU4102.ord a) (lad : IU4102.ladder M.omega a L)
+  (tw : IU4102.tower M.omega a L C E Q) (data : IU4102.Native.FixedDiagram M.omega a L C E Q W P A G K Z X V F R Y q O)
+  (ih : IU4102.graph I (IU4102.el a) (IU4102.el M.omega))
+  (iinj : ∀ (i j k : M.obj), IU4102.val I i k → IU4102.val I j k → i = j) (core : IU4101.Core M.omega X B D)
+  (meetB :
+    ∀ (u v : IU823FO.N M) (x : M.obj),
+      IU4102.row B (IU4101FiniteBasis.joinWord u v).v x ↔ IU4102.row B u.v x ∧ IU4102.row B v.v x)
+  (hx : M.mem x X) (start : IU823FO.N M) (beg : IU4101SingleTreeDock.Shape a L W I start)
+  (extensions :
+    ∀ (Banks U Tests : M.obj),
+      (∀ (f : M.obj), M.mem f Banks ↔ IU4102.Native.TreeAction M.omega a L W f) →
+        (∀ (n w : IU823FO.N M), IU4101SingleMatching.pairVal Tests n w ↔ IU4101SingleMatching.Hit B U n w) →
+          (∀ (n w : IU823FO.N M),
+              (∃ x, IU4102.row B w.v x) →
+                ∃ v,
+                  IU4101SingleMatching.pairVal Tests n v ∧
+                    (∃ x, IU4102.row B v.v x) ∧ ∀ (x : M.obj), IU4102.row B v.v x → IU4102.row B w.v x) →
+            ∀ (i w : IU823FO.N M),
+              IU4101SingleTreeDock.Shape a L W I w →
+                ∃ t,
+                  IU823FO.Pre w t ∧
+                    IU4101SingleTreeDock.Shape a L W I t ∧
+                      IU4101SingleMatching.Cover t i ∧ IU4101SingleTreeDock.Certifies a L W I X B Tests Banks x i t) :
+  ∃ U y,
+    IU4102.Native.TreeAction M.omega a L W U ∧
+      M.mem y D ∧ IU4102.Native.MovedDiagram M.omega a L W U x y ∧ IU4102.meet R a x y
+'IU4101SingleTreeDock.orbit_hits_core' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,185 @@
+IU.CardinalFoundation.IUActualIndiscernibleTermWellFounded.{u, v, l, r, p} {L : FirstOrder.Language} {X : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type p} (B : Bank L X P) (a : Ordinal.{v}) : WellFounded (B.Mem a)
+IU.CardinalFoundation.IUActualIndiscernibleNamedBoundReadback.{u, v, l, r, p} {L : FirstOrder.Language} {X : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type p} (B : Bank L X P) {γ : Ordinal.{u}} (a : Ordinal.{v}) (β : P) (name : γ.ToType → P)
+  (hβ : ↑(B.param β) = γ.toZFSet) (hn : ∀ (ξ : γ.ToType), ↑(B.param (name ξ)) = (↑ξ.toOrd).toZFSet) {A : ZFSet.{u}}
+  (U : B.Unary A) :
+  (∀ (q : B.Model a), B.Mem a q (B.named a β) ↔ ∃! ξ, B.named a (name ξ) = q) ∧
+    (∀ (ξ : γ.ToType), B.Mem a (B.named a (name ξ)) (B.named a β)) ∧
+      (∀ (ξ η : γ.ToType), B.Mem a (B.named a (name ξ)) (B.named a (name η)) ↔ ξ < η) ∧
+        (∀ (ξ : γ.ToType), U.Pred a (B.named a (name ξ)) ↔ (↑ξ.toOrd).toZFSet ∈ A) ∧
+          ∀ (q : B.Model a),
+            B.Mem a q (B.named a β) → ∃! ξ, B.named a (name ξ) = q ∧ (U.Pred a q ↔ (↑ξ.toOrd).toZFSet ∈ A)
+IU.CardinalFoundation.IUActualIndiscernibleTransitiveCollapse.{u} {L : FirstOrder.Language} {P : Type u} {X : ZFSet.{u}}
+  [L.Structure ↥X] (B : Bank L X P) {γ : Ordinal.{u}} {s : L.Functions 2} (hs : Separates X s) (a : Ordinal.{u}) (β : P)
+  (name : γ.ToType → P) (hβ : ↑(B.param β) = γ.toZFSet)
+  (hn : ∀ (i : γ.ToType), ↑(B.param (name i)) = (↑i.toOrd).toZFSet) {A : ZFSet.{u}} (U : B.Unary A) :
+  (B.hull a).IsTransitive ∧
+    (∃ e, ∀ (q : B.Model a), ↑(e q) = B.collapse q) ∧
+      B.collapse (B.named a β) = γ.toZFSet ∧
+        (∀ (i : γ.ToType), B.collapse (B.named a (name i)) = (↑i.toOrd).toZFSet) ∧
+          (∀ (q : B.Model a), B.collapse q ∈ U.predImage a ↔ U.Pred a q) ∧
+            (γ.toZFSet ∈ U.predImage a ↔ γ.toZFSet ∈ A) ∧
+              (∀ z ∈ γ.toZFSet, z ∈ U.predImage a ↔ z ∈ A) ∧
+                U.predImage a ∩ γ.toZFSet = A ∩ γ.toZFSet ∧ (A ⊆ γ.toZFSet → U.predImage a = A)
+IU.CardinalFoundation.IUActualIndiscernibleRelativeHulls.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {A : ZFSet.{u}} {γ : Ordinal.{u}} {κ : Cardinal.{u}} {L : FirstOrder.Language} (H : Relative.LevelObservation level)
+  (hκ : κ.IsInaccessible) (good : ∀ D ⊆ κ.ord.toZFSet, Relative.Good level D κ.ord) (hA : A ⊆ γ.toZFSet)
+  (hγ : γ < κ.ord) [L.Structure ↥(level A κ.ord)] (E : SourceExpansion L (level A κ.ord) A level)
+  (hL : Cardinal.mk ((n : ℕ) × L.Functions n) < κ) : ∃ B U, HullConclusions E B U
+IU.CardinalFoundation.IUActualIndiscernibleInternalTests.{u} {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  {κ : Cardinal.{u}} (H : Relative.LevelObservation level) (hκ : κ.IsInaccessible)
+  (good : ∀ D ⊆ κ.ord.toZFSet, Relative.Good level D κ.ord) (x : ↥(Inside.V κ)) :
+  ∃ T,
+    ∃ (hT : T ∈ Inside.V κ),
+      T.IsTransitive ∧
+        ↑x ∈ T ∧
+          (∀ (S : ZFSet.{u}), S.IsTransitive → ↑x ∈ S → T ⊆ S) ∧
+            ∃ γ,
+              ∃ (hg : γ < κ.ord),
+                γ = T.card.ord ∧
+                  ∃ e r D,
+                    ↑(e r) = ↑x ∧
+                      (∀ (i j : γ.ToType), D i j ↔ ↑(e i) ∈ ↑(e j)) ∧
+                        Inside.Holds κ Inside.wfFormula ![⟨γ.toZFSet, ⋯⟩, ⟨Inside.ordRelation D, ⋯⟩] ∧
+                          (∀ (y : ↥(Inside.V κ)),
+                              Inside.Holds κ Inside.rootFormula
+                                  ![⟨γ.toZFSet, ⋯⟩, ⟨Inside.ordRelation D, ⋯⟩, ⟨(↑r.toOrd).toZFSet, ⋯⟩, y] ↔
+                                y = x) ∧
+                            ∃ A δ,
+                              ∃ (hδ : δ < κ.ord) (hA : A ∈ Inside.V κ),
+                                A = Presentation.ordinalTrack D r ∧
+                                  δ = Mark.tag (γ * γ) γ ∧
+                                    A ⊆ δ.toZFSet ∧
+                                      (∀ (y : ↥(Inside.V κ)) (m : ℕ) (φ : Relative.language.Formula (Fin m))
+                                          (j : Fin m → γ.ToType),
+                                          Inside.Holds κ (Inside.markedFormula hκ)
+                                              (Inside.markedInputs hκ hg hA y hT φ (⇑e ∘ j) default) ↔
+                                            y = x ∧ φ.Realize j) ∧
+                                        (∀ (Y : ZFSet.{u}) (hy : Y ∈ Inside.V κ) (m k : ℕ)
+                                            (φ : Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥Y)
+                                            (w : Fin k → ↥Y),
+                                            Inside.Holds κ (Inside.markedFormula hκ)
+                                                (Inside.markedInputs hκ hg hA x hy φ v w) ↔
+                                              φ.Realize v w) ∧
+                                          (∃ p, Relative.EarlyPoints level A δ κ.ord p) ∧
+                                            (Relative.LevelGraph level A (level A κ.ord) →
+                                              Relative.DefinableOrder A (level A κ.ord) →
+                                                ∃ F,
+                                                  have this := F.interpret;
+                                                  ∃ E B U,
+                                                    HullConclusions E B U ∧
+                                                      (∀ (a : Ordinal.{u}) (i j : γ.ToType),
+                                                          (Presentation.pairIndex i j).toZFSet ∈ U.predImage a ↔
+                                                            ↑(e i) ∈ ↑(e j)) ∧
+                                                        (∀ (a : Ordinal.{u}) (i : γ.ToType),
+                                                            (Mark.tag (γ * γ) ↑i.toOrd).toZFSet ∈ U.predImage a ↔
+                                                              i = r) ∧
+                                                          ∃ S,
+                                                            ↑S = Inside.testTruth B A ∧
+                                                              Inside.Holds κ (Inside.allLengthsFormula hκ)
+                                                                  (Inside.parameters hκ hδ hA S) ∧
+                                                                ∀ (a : Ordinal.{u}) (ha : a < κ.ord),
+                                                                  Inside.hullStages B a ∈ Inside.V κ ∧
+                                                                    Inside.Holds κ (Inside.stageFormula hκ)
+                                                                        (Inside.stageEnv (Inside.parameters hκ hδ hA S)
+                                                                          ⟨a.toZFSet, ⋯⟩
+                                                                          (Inside.witnesses B hκ hδ ha)) ∧
+                                                                      (∀ (w : Fin 11 → ↥(Inside.V κ)),
+                                                                          Inside.Holds κ (Inside.stageFormula hκ)
+                                                                              (Inside.stageEnv
+                                                                                (Inside.parameters hκ hδ hA S)
+                                                                                ⟨a.toZFSet, ⋯⟩ w) →
+                                                                            ↑(w 8) = Inside.termDomain a δ →
+                                                                              ↑(w 9) =
+                                                                                  Inside.syntaxMap a δ
+                                                                                    Inside.equalityTest →
+                                                                                ↑(w 10) =
+                                                                                    Inside.syntaxMap a δ
+                                                                                      Inside.membershipTest →
+                                                                                  ↑(w 6) = Inside.quotientGraph B a ∧
+                                                                                    ↑(w 0) = Inside.qDomain B a ∧
+                                                                                      ↑(w 1) = Inside.qRelation B a ∧
+                                                                                        ⋯) ∧
+                                                                        (Ordinal.omega0 ≤ a →
+                                                                            ∀ (Z : ↥(Inside.V κ)),
+                                                                              Inside.Holds κ (Inside.stageFormula hκ)
+                                                                                  (Inside.stageEnv
+                                                                                    (Inside.parameters hκ hδ hA Z)
+                                                                                    ⟨a.toZFSet, ⋯⟩
+                                                                                    (Inside.witnesses B hκ hδ ha)) ↔
+                                                                                Z = S) ∧
+                                                                          ∀ (m k : ℕ)
+                                                                            (φ :
+                                                                              Relative.language.BoundedFormula (Fin m)
+                                                                                k)
+                                                                            (v : Fin m → ↥(B.hull a))
+                                                                            (w : Fin k → ↥(B.hull a)),
+                                                                            Inside.Holds κ (Inside.markedFormula hκ)
+                                                                                (Inside.markedInputs hκ hg hA x ⋯ φ v
+                                                                                  w) ↔
+                                                                              φ.Realize v w)
+IU.CardinalFoundation.Relative.LevelObservation.early_points.{u} {A : ZFSet.{u}} {γ κ : Ordinal.{u}}
+  {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}} (H : Relative.LevelObservation level)
+  (good : ∀ D ⊆ κ.toZFSet, Relative.Good level D κ) (hA : A ⊆ γ.toZFSet) (hγ : γ < κ) :
+  ∃ p, Relative.EarlyPoints level A γ κ p
+IU.CardinalFoundation.Relative.LevelObservation.later_limit.{u} {κ : Cardinal.{u}} (hκ : κ.IsInaccessible)
+  {b : Ordinal.{u}} (hb : b < κ.ord) : ∃ a < κ.ord, Order.IsSuccLimit a ∧ b < a
+IU.CardinalFoundation.IndiscernibleTerms.Bank.finite_compression.{u} {a b : Ordinal.{u}} (ha : Order.IsSuccLimit a)
+  (h : a ≤ b) (i : a.ToType) (S : Finset b.ToType) :
+  ∃ r,
+    StrictMonoOn r ↑S ∧ (∀ j ∈ S, j < (Bank.inc h) i → (Bank.inc h) (r j) = j) ∧ ∀ j ∈ S, (Bank.inc h) i ≤ j → i ≤ r j
+IU.CardinalFoundation.IndiscernibleTerms.Bank.inc.{u} {a b : Ordinal.{u}} (h : a ≤ b) : a.ToType ↪o b.ToType
+IU.CardinalFoundation.IndiscernibleTerms.Bank.ordinal_below_generator.{u} {L : FirstOrder.Language} {X A : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} {B : Bank L X P} {a : Ordinal.{u}} {s : L.Functions 2}
+  (hi : ∀ (i j : Index), i < j → ↑(B.point i) ∈ ↑(B.point j)) {level : ZFSet.{u} → Ordinal.{u} → ZFSet.{u}}
+  (ho : ∀ (i : Index), (↑(B.point i)).IsOrdinal) (H : Relative.LevelObservation level) (hc : B.ClosedCuts level A)
+  (U : B.Unary A) (hs : Separates X s) (hwit : HasWitnesses L X A) (ht : X.IsTransitive) (ha : Order.IsSuccLimit a)
+  (q : B.Model a) (hq : (B.collapse q).IsOrdinal) : ∃ i, B.Mem a q (B.generator i)
+IU.CardinalFoundation.IndiscernibleTerms.Bank.remarkable.{u} {L : FirstOrder.Language} {X : ZFSet.{u}} [L.Structure ↥X]
+  {P : Type u} {B : Bank L X P} {a : Ordinal.{u}} (hi : ∀ (i j : Index), i < j → ↑(B.point i) ∈ ↑(B.point j))
+  (tail : B.TailEquality) (t : Terms L P a) (k : a.ToType) (c : Index) (f g : a.ToType → Index)
+  (hf : StrictMonoOn f ↑(FirstOrder.Language.Term.varFinsetLeft t))
+  (hg : StrictMonoOn g ↑(FirstOrder.Language.Term.varFinsetLeft t))
+  (early : ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, j < k → f j = g j ∧ f j < c)
+  (late : ∀ j ∈ FirstOrder.Language.Term.varFinsetLeft t, k ≤ j → c ≤ f j ∧ c ≤ g j)
+  (hv : ↑(B.eval f t) ∈ ↑(B.point c)) : B.eval f t = B.eval g t
+IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_cover.{u} {L : FirstOrder.Language} {P : Type u} {b : Ordinal.{u}}
+  {X : ZFSet.{u}} [L.Structure ↥X] (B : Bank L X P) {s : L.Functions 2} (hs : Separates X s) (hb : Order.IsSuccLimit b)
+  (y : ↥(B.hull b)) : ∃ a, ∃ (h : a < b), ∃ x, (B.hullMap hs (Bank.inc ⋯)) x = y
+IU.CardinalFoundation.IndiscernibleTerms.Bank.hullMap_trans.{u} {L : FirstOrder.Language} {X : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} (B : Bank L X P) {a b c : Ordinal.{u}} {s : L.Functions 2} (hs : Separates X s)
+  (e : a.ToType ↪o b.ToType) (d : b.ToType ↪o c.ToType) (x : ↥(B.hull a)) :
+  (B.hullMap hs (RelEmbedding.trans e d)) x = (B.hullMap hs d) ((B.hullMap hs e) x)
+IU.CardinalFoundation.IndiscernibleTerms.Bank.inc_trans.{u} {a b c : Ordinal.{u}} (h : a ≤ b) (k : b ≤ c) :
+  Bank.inc ⋯ = RelEmbedding.trans (Bank.inc h) (Bank.inc k)
+IU.CardinalFoundation.IndiscernibleTerms.Bank.collapse_named_le.{u} {L : FirstOrder.Language} {P : Type u}
+  {X : ZFSet.{u}} [L.Structure ↥X] (B : Bank L X P) {γ : Ordinal.{u}} (a : Ordinal.{u}) (name : γ.ToType → P)
+  (hn : ∀ (i : γ.ToType), ↑(B.param (name i)) = (↑i.toOrd).toZFSet) (δ : Ordinal.{u}) :
+  δ ≤ γ → ∀ (b : P), ↑(B.param b) = δ.toZFSet → B.collapse (B.named a b) = δ.toZFSet
+IU.CardinalFoundation.IndiscernibleTerms.Bank.le_generator_rank.{u} {L : FirstOrder.Language} {X : ZFSet.{u}}
+  [L.Structure ↥X] {P : Type u} (B : Bank L X P) {a : Ordinal.{u}}
+  (hi : ∀ (i j : Index), i < j → ↑(B.point i) ∈ ↑(B.point j)) (δ : Ordinal.{u}) (hδ : δ < a) :
+  δ ≤ (B.collapse (B.generator (Ordinal.ToType.mk ⟨δ, hδ⟩))).rank
+IU.CardinalFoundation.Inside.satisfaction.{u} {κ : Cardinal.{u}} {A D : ZFSet.{u}} {m k : ℕ} (hκ : κ.IsInaccessible)
+  (hd : D ∈ Inside.V κ) (ha : A ∈ Inside.V κ) (φ : Relative.language.BoundedFormula (Fin m) k) (v : Fin m → ↥D)
+  (w : Fin k → ↥D) : (Inside.satFormula hκ).Realize ![⟨D, hd⟩, ⟨A, ha⟩, ⟨Inside.row φ v w, ⋯⟩] ↔ φ.Realize v w
+IU.CardinalFoundation.Inside.hull_function.{u} {a γ : Ordinal.{u}} {X A : ZFSet.{u}} {n : ℕ}
+  (F : Relative.Selectors A X) (φ : Relative.language.Formula (Fin (n + 1)))
+  (B : Bank Relative.skolemLanguage X (γ + 1).ToType) (U : B.Unary A) {s : Relative.skolemLanguage.Functions 2} :
+  Separates X s →
+    HasWitnesses Relative.skolemLanguage X A →
+      U.predImage a = A →
+        ∀ (t : Fin n → Terms Relative.skolemLanguage (γ + 1).ToType a) (y : ↥(B.hull a)),
+          (Inside.graphFormula F φ).Realize (Fin.cons y (B.atHull ∘ t)) ↔
+            y = B.atHull (FirstOrder.Language.func { down := φ } t)
+Ordinal.iSup_lt_of_lt_cof.{u} {α : Type u} {f : α → Ordinal.{u}} {a : Ordinal.{u}} (ha : Cardinal.mk α < a.cof)
+  (hf : ∀ (i : α), f i < a) : ⨆ i, f i < a
+Ordinal.lt_iSup_iff.{u, u_3} {ι : Type u_3} {f : ι → Ordinal.{u}} {a : Ordinal.{u}} [Small.{u, u_3} ι] :
+  a < ⨆ i, f i ↔ ∃ i, a < f i
+Ordinal.le_iSup.{u, u_3} {ι : Type u_3} (f : ι → Ordinal.{u}) [Small.{u, u_3} ι] (i : ι) : f i ≤ ⨆ i, f i
+Order.isSuccLimit_iff.{u_1} {α : Type u_1} [Preorder α] (a : α) :
+  Order.IsSuccLimit a ↔ ¬IsMin a ∧ Order.IsSuccPrelimit a
+Order.IsSuccLimit.mk.{u_1} {α : Type u_1} [Preorder α] {a : α} (not_isMin : ¬IsMin a)
+  (isSuccPrelimit : Order.IsSuccPrelimit a) : Order.IsSuccLimit a
+actual C07 declaration present = false

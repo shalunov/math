@@ -1,0 +1,19 @@
+import IU4101SingleTreeDock
+#check IU4101SingleTreeDock.parent_code
+#print axioms IU4101SingleTreeDock.parent_code
+#check IU4101SingleTreeDock.actual_parent_matrices
+#print axioms IU4101SingleTreeDock.actual_parent_matrices
+#check IU4101SingleTreeDock.slot_row_code
+#print axioms IU4101SingleTreeDock.slot_row_code
+#check IU4101SingleTreeDock.actual_tree_action
+#print axioms IU4101SingleTreeDock.actual_tree_action
+#check IU4101SingleTreeDock.matching_tree_action
+#print axioms IU4101SingleTreeDock.matching_tree_action
+#check IU4101SingleTreeDock.completes_code
+#print axioms IU4101SingleTreeDock.completes_code
+#check IU4101SingleTreeDock.certifies_code
+#print axioms IU4101SingleTreeDock.certifies_code
+#check IU4101SingleTreeDock.certifies_mono
+#print axioms IU4101SingleTreeDock.certifies_mono
+#check IU4101SingleTreeDock.orbit_hits_core
+#print axioms IU4101SingleTreeDock.orbit_hits_core

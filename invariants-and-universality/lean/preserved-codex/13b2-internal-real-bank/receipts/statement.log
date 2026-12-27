@@ -1,0 +1,149 @@
+structure IU16410.ZFCModel.Bank13B2.Iteration.{u} (M : IU16410.ZFCModel) (P L T D : M.obj) : Prop
+number of parameters: 5
+fields:
+  IU16410.ZFCModel.Bank13B2.Iteration.conditions : ∀ (p : M.obj),
+      M.mem p P ↔
+        IU16410.ZFCModel.Bank13B2.graphCS M p ∧
+          ∀ (x v : M.obj), M.atPair p x v → IU16410.ZFCModel.Bank13B2.allows M T p x v
+  IU16410.ZFCModel.Bank13B2.Iteration.order : ∀ (p q : M.obj),
+      M.mem p P → M.mem q P → (M.atPair L p q ↔ IU16410.ZFCModel.Bank13B2.below M D p q)
+  IU16410.ZFCModel.Bank13B2.Iteration.transitive : ∀ (p q r : M.obj),
+      M.mem p P → M.mem q P → M.mem r P → M.atPair L p q → M.atPair L q r → M.atPair L p r
+  IU16410.ZFCModel.Bank13B2.Iteration.strengthen : ∀ (x v r s : M.obj),
+      M.mem x M.omegaTwo →
+        M.mem r P →
+          M.mem s P →
+            IU16410.ZFCModel.Bank13B2.early M r x →
+              IU16410.ZFCModel.Bank13B2.early M s x →
+                M.atPair L s r → M.atPair T r (M.ordered x v) → M.atPair T s (M.ordered x v)
+constructor:
+  IU16410.ZFCModel.Bank13B2.Iteration.mk.{u} {M : IU16410.ZFCModel} {P L T D : M.obj}
+    (conditions :
+      ∀ (p : M.obj),
+        M.mem p P ↔
+          IU16410.ZFCModel.Bank13B2.graphCS M p ∧
+            ∀ (x v : M.obj), M.atPair p x v → IU16410.ZFCModel.Bank13B2.allows M T p x v)
+    (order : ∀ (p q : M.obj), M.mem p P → M.mem q P → (M.atPair L p q ↔ IU16410.ZFCModel.Bank13B2.below M D p q))
+    (transitive :
+      ∀ (p q r : M.obj), M.mem p P → M.mem q P → M.mem r P → M.atPair L p q → M.atPair L q r → M.atPair L p r)
+    (strengthen :
+      ∀ (x v r s : M.obj),
+        M.mem x M.omegaTwo →
+          M.mem r P →
+            M.mem s P →
+              IU16410.ZFCModel.Bank13B2.early M r x →
+                IU16410.ZFCModel.Bank13B2.early M s x →
+                  M.atPair L s r → M.atPair T r (M.ordered x v) → M.atPair T s (M.ordered x v)) :
+    IU16410.ZFCModel.Bank13B2.Iteration M P L T D
+def IU16410.ZFCModel.Bank13B2.chain.{u} : (M : IU16410.ZFCModel) → M.obj → M.obj → Prop :=
+fun M P L => ∀ (U : M.obj), M.sub U P → IU16410.ZFCModel.Bank13B2.anti M P L U → M.AtMost U M.omegaOne
+def IU16410.ZFCModel.Bank13B2.system.{u} : (M : IU16410.ZFCModel) →
+  M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M P L I N F B =>
+  ∀ (x : M.obj),
+    M.mem x M.omegaTwo →
+      IU16410.ZFCModel.Bank13B2.reduction M P L I (M.app N x) (M.app F x) ∧
+        IU16410.ZFCModel.Bank13B2.bounded M (M.app F x) (M.app B x)
+structure IU16410.ZFCModel.Bank13B2.Meets.{u} (M : IU16410.ZFCModel) (P L : M.obj) (G : M.obj → Prop) : Prop
+number of parameters: 4
+fields:
+  IU16410.ZFCModel.Bank13B2.Meets.inside : ∀ (p : M.obj), G p → M.mem p P
+  IU16410.ZFCModel.Bank13B2.Meets.inhabited : ∃ p, G p
+  IU16410.ZFCModel.Bank13B2.Meets.weak : ∀ (p q : M.obj), G p → M.mem q P → M.atPair L p q → G q
+  IU16410.ZFCModel.Bank13B2.Meets.directed : ∀ (p q : M.obj), G p → G q → ∃ r, G r ∧ M.atPair L r p ∧ M.atPair L r q
+  IU16410.ZFCModel.Bank13B2.Meets.meets : ∀ (D : M.obj),
+      IU16410.ZFCModel.Bank13B2.DenseOn M P L D → ∃ p, M.mem p D ∧ G p
+constructor:
+  IU16410.ZFCModel.Bank13B2.Meets.mk.{u} {M : IU16410.ZFCModel} {P L : M.obj} {G : M.obj → Prop}
+    (inside : ∀ (p : M.obj), G p → M.mem p P) (inhabited : ∃ p, G p)
+    (weak : ∀ (p q : M.obj), G p → M.mem q P → M.atPair L p q → G q)
+    (directed : ∀ (p q : M.obj), G p → G q → ∃ r, G r ∧ M.atPair L r p ∧ M.atPair L r q)
+    (meets : ∀ (D : M.obj), IU16410.ZFCModel.Bank13B2.DenseOn M P L D → ∃ p, M.mem p D ∧ G p) :
+    IU16410.ZFCModel.Bank13B2.Meets M P L G
+def IU16410.ZFCModel.Bank13B2.reflected.{u} : (M : IU16410.ZFCModel) →
+  M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M P L a Q N i U =>
+  ∃ R S,
+    (∀ (p : M.obj), M.mem p R ↔ M.mem p P ∧ IU16410.ZFCModel.Bank13B2.fullEvent M P L N i p) ∧
+      (∀ (q : M.obj), M.mem q S ↔ M.mem q Q ∧ IU16410.ZFCModel.Bank13B2.cutEvent M Q L U q) ∧
+        ∀ (p q : M.obj), M.mem p P → IU16410.ZFCModel.Bank13B2.Prefix M p a q → (M.mem p R ↔ M.mem q S)
+def IU16410.ZFCModel.Bank13B2.atStage.{u} : (M : IU16410.ZFCModel) → M.obj → M.obj → M.obj → (M.obj → Prop) → Prop :=
+fun M N Q a G =>
+  ∀ (E : IU16410.ZFCModel) (e : IU16410.ZFCModel.Bank13B2.Inclusion M E) (H : E.obj),
+    (∀ (p : M.obj), M.mem p Q → (E.mem (e.j p) H ↔ G p)) →
+      ∃ Z,
+        IU16410.ZFCModel.Bank13B2.output E (e.j a) (e.j M.omegaOne) E.omega Z ∧
+          ∀ (x : M.obj),
+            M.mem x a →
+              ∀ (i : M.obj),
+                M.mem i M.omegaOne →
+                  ∀ (n : M.obj),
+                    M.mem n M.omega →
+                      (E.mem (e.j n) (E.app (E.app Z (e.j x)) (e.j i)) ↔
+                        IU16410.ZFCModel.Bank13B2.read M G (M.app N x) (M.ordered i n))
+theorem IU16410.ZFCModel.Bank13B2.internal_transfinite_real_bank.{u} : ∀ {M : IU16410.ZFCModel} {P L T D N A : M.obj},
+  IU16410.ZFCModel.Bank13B2.Iteration M P L T D →
+    IU16410.ZFCModel.Bank13B2.chain M P L →
+      M.Map N M.omegaTwo A →
+        ∃ I F Y B,
+          M.Product M.omegaOne M.omega I ∧
+            M.Map F M.omegaTwo Y ∧
+              M.Map B M.omegaTwo M.omegaTwo ∧
+                IU16410.ZFCModel.Bank13B2.system M P L I N F B ∧
+                  ∀ (C : M.obj),
+                    IU16410.ZFCModel.Bank13B2.Club M C →
+                      ∃ a Q W,
+                        M.mem a C ∧
+                          M.Cofinality M.omegaOne a ∧
+                            IU16410.ZFCModel.Bank13B2.closedUnder M B a ∧
+                              IU16410.ZFCModel.Bank13B2.Cut M P a Q ∧
+                                IU16410.ZFCModel.Bank13B2.atCut M Q I a W ∧
+                                  (∀ (x : M.obj), M.mem x a → M.app W x = M.app F x) ∧
+                                    (∀ (x : M.obj),
+                                        M.mem x a →
+                                          ∀ (i : M.obj),
+                                            M.mem i I →
+                                              IU16410.ZFCModel.Bank13B2.reflected M P L a Q (M.app N x) i
+                                                (M.app (M.app W x) i)) ∧
+                                      ∀ (G : M.obj → Prop),
+                                        IU16410.ZFCModel.Bank13B2.Meets M P L G →
+                                          (IU16410.ZFCModel.Bank13B2.Meets M Q L fun p => G p ∧ M.mem p Q) ∧
+                                            (∀ (x : M.obj),
+                                                M.mem x a →
+                                                  ∀ (i : M.obj),
+                                                    M.mem i I →
+                                                      (IU16410.ZFCModel.Bank13B2.read M G (M.app N x) i ↔
+                                                        IU16410.ZFCModel.Bank13B2.readEarly M (fun p => G p ∧ M.mem p Q)
+                                                          W x i)) ∧
+                                              IU16410.ZFCModel.Bank13B2.atStage M N Q a G :=
+fun {M} {P L T D N A} it hc hN =>
+  Exists.casesOn (IU16410.ZFCModel.cartesian M M.omegaOne M.omega) fun I hI =>
+    Exists.casesOn
+      (IU16410.ZFCModel.Bank13B2.transfinite_bank (IU16410.ZFCModel.Bank13B2.Iteration.orderOn it) hc
+        (IU16410.ZFCModel.Bank13B2.Iteration.supports it) (IU16410.ZFCModel.Bank13B2.Iteration.projections it) hI hN)
+      fun F h =>
+      Exists.casesOn h fun Y h =>
+        Exists.casesOn h fun B h =>
+          And.casesOn h fun hF right =>
+            And.casesOn right fun hB right =>
+              And.casesOn right fun sys choose =>
+                Exists.intro I
+                  (Exists.intro F
+                    (Exists.intro Y
+                      (Exists.intro B
+                        ⟨hI,
+                          ⟨hF,
+                            ⟨hB,
+                              ⟨sys, fun C hC =>
+                                Exists.casesOn (choose C hC) fun a h =>
+                                  Exists.casesOn h fun Q h =>
+                                    Exists.casesOn h fun W h =>
+                                      And.casesOn h fun ha right =>
+                                        And.casesOn right fun cf right =>
+                                          And.casesOn right fun cl right =>
+                                            And.casesOn right fun q right =>
+                                              And.casesOn right fun w right =>
+                                                And.casesOn right fun equal same =>
+                                                  Exists.intro a
+                                                    (Exists.intro Q
+                                                      (Exists.intro W ⟨ha, ⟨cf, ⟨cl, ⟨q, ⟨w, ⟨equal, ⋯⟩⟩⟩⟩⟩⟩))⟩⟩⟩⟩)))

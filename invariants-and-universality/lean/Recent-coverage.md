@@ -621,6 +621,13 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §13.B.4 | [Club indiscernibility and fixed-tuple reflection](preserved-codex/13b4-club-reflection/src/IUActualIndiscernibleClubTheory.lean#L1588) | Checked coding-predicate club and fixed-tuple actual decoded reflection only. |
+| §8.10.1 | [Internal fixed tuple and prefix identities](preserved-codex/8101-ad-fixed-tuple/src/IU8101ADPrefix.lean#L113) | Initial array, replacement and restriction on the supplied dense-metric presentation; no full internal finite detection. |
+| §13.B.2 | [Internal bounded names and real banks](preserved-codex/13b2-internal-real-bank/src/IU13B2InternalTransfinite.lean#L90) | Exact given-iteration result, not the construction of the dyadic iteration or consistency theorem. |
+| §4.10.1 | [Internal matching and Core certificates](preserved-codex/4101-single-matching/IU4101SingleMatching.lean) | Actual roster bijection and Core certificate matrix; not RangeInto. |
+| §2.2.2 | [Observation-local pointed block predictors](preserved-codex/222-conditional-digits/IU222PointedBlockPredictor.lean) | Genuine original finite conditional counts on the fair tape under the exact prefix-local hypothesis. |
+| §4.10.1 | [Physical single-tree docking](preserved-codex/4101-single-tree-dock/IU4101SingleTreeDock.lean) | Checked exact orbit-to-Core preserving the meet; no Borel RangeInto or number. |
+| §2.2.2 | [Conditional predictor tail budget](preserved-codex/222-predictor-tail-budget/IU222PredictorTailBudget.lean) | Exact prefix upper hull and limsup, conditional on the actual geometric budget. |
 | §8.8.1 | [Shifted laws and actual internal Fubini](preserved-codex/881-internal-fubini/src/IU881Fubini.lean) | Exact same-model fair interchange; lostRow remains. |
 | §8.9.1 | [First inversion](preserved-codex/891-ordered-prefix/inversion/src/IU891SameOutcome.lean) and [ordered-prefix laws](preserved-codex/891-ordered-prefix/prefix/src/IU891PrefixLaw.lean) | Exact scoped transport and represented laws; not full OrderedMatching. |
 | §8.6.3 | [Finite-excess reduction](preserved-codex/863-finite-excess/src/IU863Excess.lean) | Actual partial-oracle readout; second assertion remains open. |
