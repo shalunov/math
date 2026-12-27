@@ -1,0 +1,28 @@
+# Corollary 8.2.4 · Internal counterplays and coded selectors
+
+**Partial result, 26 December 2026.** Neither the coded ideal clause nor the real-function clause is proved. The proposition `Brief824.Corollary824` is preserved in the exact original candidate. There is no claim of a ZFC intermediate theorem.
+
+## Checked endpoint
+
+`Brief824.Game.coded_selector_transfer` in `IU824/selector/src/Selector824.lean` works with two arbitrary first-order membership models and an inclusion `Brief824.Inner N M`. Its image is closed under members. Each model satisfies the candidate's full ZF schemas. The hypotheses supply three codes in the inner model for the payoff, the selector and a domain. No existence of a winning selector or external completeness of the inner reals is assumed. Only the metatheory uses Lean's standard classical principles.
+
+The parameter r is the second input of the payoff, and x is the play. The selector and domain are evaluated at (r,r). The selector's bit zero specifies the side. Its remaining addressed bits give the responses. The constructed E contains zero and alternates at every successor in the model's omega, so true is the player moving first. The table W numbers finite bit patterns. A history is named by its length and the least matching word index. The choice of W is shared through the inclusion. A code for the selector is interpreted under that convention.
+
+* `as_strategy` and `as_real` construct total internal maps on finite binary histories from real codes and conversely. `ordinary_play` relates this to the replies along a play. These are histories of all internal finite lengths.
+* `failure_code` produces a single ordinary two-input Borel code per side. `failure_exact` represents the failure set by existential quantification over a play and parameter. The two models can choose their own auxiliary Borel test codes.
+* `project` gives one common graph per side for existential nonemptiness. Its projections search for a full satisfying assignment. Their external label need not equal the original parameter. The graph and its rank on emptiness are interpreted by the inclusion in both models. The selector, domain and payoff codes themselves are the very same codes in each model.
+* `fixed_strategy` compares the same individual strategy on every play in each model and gives a separate ranked search. `coded_selector_transfer` proves equivalence of winning throughout the given coded domain, also allowing new parameters in the larger model. The functions agree on old arguments. Each has a single code for all basic preimages.
+
+## Boundary of this result
+
+The first missing construction in the bare ZF reduction is a definable relativized constructible hierarchy in the given membership model, containing the supplied code, with its internal ZFC proof and the corresponding inclusion. The present theorem takes an inclusion. It constructs neither that hierarchy nor a random extension. In the ZFC part one still needs internal Borel determinacy, an almost-everywhere winning selector from the probability-algebra argument with selection and Borel reading, or a genuine alternative proof. No measure or genericity conclusion follows from the coded-domain equivalence alone. The invariant intersection, the inward argument for eventual membership with an arbitrary outer base, and the remaining degree and ideal arguments are also outstanding.
+
+## Provenance and verification
+
+The manuscript is `invariants-and-universality/Source/InvariantChoice.tex`, lines 205–255, at shalunov/math commit `6fcbf322f7427c66d562949b1380a8b2cf5c36c9`, Git blob `2cc034353cd9a50c6549fd7924becdadce71f143`. The original public import is `invariants-and-universality/lean/preserved-codex/16410-scoped/CohenModel.lean` at `21b297b0a1a54ae3f0ae92c1385e09e73a115425`, Git blob `cb3a1ef6538eeb0a4e4013d41cacaff9e6c59fd9`. The public coverage check used main `1c0e64a049f92c85189bf3eb685820ef40514e41` and Recent-coverage.md blob `363e4a1223c9c3e66b9ac73fda0996d377dfc2fb`. The compiler is Lean 4.35.0 commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The Mathlib lock is `56a005855ea17e0b0958f73ec801ae140b0a1679`. The actual Lean chain uses Init and the included nominal sources.
+
+The original candidate and public inputs are under scratch/brief, with paths relative to the original /workspace. IU824/src contains the 22 retained transfer sources, IU824/ordinary/src the 57 retained ordinary-code and cone sources. Their original receipts and manifests are at IU824/clean/receipts, IU824/ordinary/check/receipts and IU824/ordinary/final/receipts. Prior stage documents and verification scripts are historical records with paths to the original warm objects. No earlier source was changed, compiled or kernel-replayed in this stage.
+
+IU824/selector/src holds 28 new modules, 81,755 bytes. IU824/selector/checked/receipts holds the dependency traces, strict compiler logs, named stock kernel logs, types and 97 theorem audits. The new manifest SHA-256 is `3ba15908e85d966d5445b91764077ea0a6fdffbf1b1f026198e8de549754dfa1`. The Literal.log in IU824/selector prints the proof parameters explicitly. Each module used `lean -t0 -j1 -DwarningAsError=true` and `leanchecker -v ModuleName`. The axiom audit found only propext, Classical.choice and Quot.sound.
+
+The archive holds source and evidence, excluding compiled binaries. Paths and object hashes in the receipts identify the exact frozen environment. The source-to-object index lists imports and their object digests. Verify archive contents after extraction using `sha256sum -c SHA256SUMS` in the extracted root. This checks the stored bytes without invoking the historical build scripts.

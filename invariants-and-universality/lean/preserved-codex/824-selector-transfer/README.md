@@ -1,0 +1,5 @@
+# §8.2.4: Internal counterplays and coded selectors
+
+The exact [coded selector transfer](src/Selector824.lean#L14) compares two supplied membership models with a membership-initial inclusion, all original ZF schemas and the given common payoff, selector and domain codes. It constructs actual coded counterplays and ranked emptiness witnesses for the same codes and proves the winning-on-domain equivalence. This scope assumes the inclusion; it does not construct internal L[p], provide random-measure/determinacy transfer or prove either printed clause.
+
+The 28 new original source modules, each strict check and independent named kernel replay, 97 standard-only audits, and all prior 79 retained proof sources/evidence are preserved. SOURCE-DELIVERY.tsv binds the exact 109-module nominal graph; ARCHIVE-DELIVERY.tsv resolves original members to normal paths, with split text recorded in the relevant crosswalk. Original archive SHA-256 3a9f9305cd55e0b8226558305813d18816be40e3aa8714677154fd2b5fe1ca22. No checks were rerun.

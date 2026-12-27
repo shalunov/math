@@ -621,6 +621,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.2.4 | [Internal counterplays and coded selector transfer](preserved-codex/824-selector-transfer/src/Selector824.lean#L14) | Exact winning-on-domain equivalence for the supplied membership inclusion and shared codes; no L[p] producer or full printed clause. |
 | §11.12.2 | [Ordinary atom-bank receiver](preserved-codex/11122-ordinary-atom-bank/src/IU11122AtomBank.lean) | Exact measure-theoretic late-half scope; no forcing-name or same-model transfer. |
 | §4.10.1 | [IU4101BottomWords](preserved-codex/4101-bottom-words/IU4101BottomWords.lean) | Checked physical bottom-board scope, no RangeInto or whole proof. |
 | §4.10.1 | [IU4101AnchoredBoard](preserved-codex/4101-anchored-board/IU4101AnchoredBoard.lean) | Checked physical bottom-board scope, no RangeInto or whole proof. |
