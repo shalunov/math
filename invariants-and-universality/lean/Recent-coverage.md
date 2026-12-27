@@ -625,6 +625,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Second-prefix physical preserve/reflect](preserved-codex/4101-two-sort-separation/README.md) | Original second-prefix meet is preserved and reflected by the actual render under genuine re-enumerations. No dense re-enumeration or second RangeInto. |
+| §2.2.2 / §8.2.4 | [Same-parameter compact-to-open witness](preserved-codex/222-relative-cover-witness/README.md) | Actual original bound, normalized prefix counts and chosen finite/open cover in the same genuine parameter model. No completed measure law. |
 | Appendix A.2.1 | [Fresh-spacer loss estimate](preserved-codex/a21-fresh-spacer/README.md) | Actual fresh crop/twist name bound with fixed finite penalty. No inherited replacement or whole result. |
 | §4.10.1 | [Dual first-successor placement](preserved-codex/4101-dual-successor-placement/README.md), [physical alignment](preserved-codex/4101-lookup-pool-alignment/README.md) and [two-sort rendering](preserved-codex/4101-two-sort-physical/README.md) | Actual finite placements under one lookup, and the literal two-sort raw rendering. No arbitrary-Core fusion or second RangeInto. |
 | §2.2.2 / §8.2.4 | [Actual relative open cut and evaluation](preserved-codex/222-actual-relative-open/README.md) | Same-parameter genuine L[p] open dyadic cut, open evaluation and bounds for represented reals; not arbitrary Borel measure transfer. |

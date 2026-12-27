@@ -1,0 +1,11 @@
+import IU4101TwoSortSemantics
+#check IU4101TwoSortSemantics.restriction_record_extensional
+#print axioms IU4101TwoSortSemantics.restriction_record_extensional
+#check IU4101TwoSortSemantics.edge_index_extensional
+#print axioms IU4101TwoSortSemantics.edge_index_extensional
+#check IU4101TwoSortSemantics.canonical_upper_complete
+#print axioms IU4101TwoSortSemantics.canonical_upper_complete
+#check IU4101TwoSortSemantics.lower_record_sets_same
+#print axioms IU4101TwoSortSemantics.lower_record_sets_same
+#check IU4101TwoSortSemantics.render_preserves_second
+#print axioms IU4101TwoSortSemantics.render_preserves_second

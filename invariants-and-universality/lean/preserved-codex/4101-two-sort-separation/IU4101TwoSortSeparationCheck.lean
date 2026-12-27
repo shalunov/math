@@ -1,0 +1,13 @@
+import IU4101TwoSortSeparation
+#check IU4101TwoSortSeparation.relocated_mask_exact
+#print axioms IU4101TwoSortSeparation.relocated_mask_exact
+#check IU4101TwoSortSeparation.merge_includes
+#print axioms IU4101TwoSortSeparation.merge_includes
+#check IU4101TwoSortSeparation.complete_renders_separate_upper
+#print axioms IU4101TwoSortSeparation.complete_renders_separate_upper
+#check IU4101TwoSortSeparation.symbols_readable_from_records
+#print axioms IU4101TwoSortSeparation.symbols_readable_from_records
+#check IU4101TwoSortSeparation.render_reflects_second
+#print axioms IU4101TwoSortSeparation.render_reflects_second
+#check IU4101TwoSortSeparation.rendered_second_prefix_iff
+#print axioms IU4101TwoSortSeparation.rendered_second_prefix_iff
