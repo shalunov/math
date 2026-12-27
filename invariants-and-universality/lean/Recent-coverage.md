@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §17.9.6 | [Internal selectors](preserved-codex/1796-selector-evidence/README.md) and [represented completions and embeddings](preserved-codex/1796-represented-embeddings/README.md) | Actual same-generic selectors, rational Clarkson completions and named embeddings for represented inputs, not arbitrary internal-family realization or full relative consistency. |
 | §4.10.1 | [Actual first-cut RangeInto](preserved-codex/4101-first-prefix-range/README.md) | The original Borel physical map both preserves and reflects the designated prefix family at the first positive cut. No higher-rank range result. |
 | §2.2.2 | [Certified Borel index](preserved-codex/222-certified-borel-index/README.md) | Exact same-bank certified recognition and Borel recovery, not arbitrary observation change or FiniteSlices. |
 | §4.10.1 | [Bottom Borel circuits through the selected output bits](preserved-codex/4101-output-bit-circuit/README.md) | Actual raw-name, payload-bit, stage, least finite trace and selected-bit circuits on the original physical signed basis; no final Borel output graph. |
