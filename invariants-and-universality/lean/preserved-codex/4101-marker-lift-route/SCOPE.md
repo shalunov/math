@@ -1,0 +1,1 @@
+Actual all-rank canonical marker lift paths are internally finite and unique on the original ordinal. At successors use the original predecessor; at limits use exactly the direct earlier-owner marker. Exact Separation/Foundation proofs, not a hypothesis or external finite rank. Next apply this lift to actual parent words.

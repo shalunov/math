@@ -1,0 +1,13 @@
+import IU4101MarkerLiftRoute
+#check IU4101MarkerLiftRoute.route_exists
+#print axioms IU4101MarkerLiftRoute.route_exists
+#check IU4101MarkerLiftRoute.chosen_route_valid
+#print axioms IU4101MarkerLiftRoute.chosen_route_valid
+#check IU4101MarkerLiftRoute.unique_route
+#print axioms IU4101MarkerLiftRoute.unique_route
+#check IU4101MarkerLiftRoute.chosen_identity
+#print axioms IU4101MarkerLiftRoute.chosen_identity
+#check IU4101MarkerLiftRoute.chosen_step
+#print axioms IU4101MarkerLiftRoute.chosen_step
+#check IU4101MarkerLiftRoute.chosen_limit
+#print axioms IU4101MarkerLiftRoute.chosen_limit

@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §10.7.7 | [Actual marked-face local bank corner quotient](preserved-codex/1077-caprace-local-bank-corners/README.md) | Exact local quotient Fin(w+3), offsets and original reversed-bank endpoint readbacks; no global seams, planarity or whole. |
+| §16.4.10 | [Actual endpoint value update through one right transfer](preserved-codex/16410-doucha-right-endpoints/README.md) | Actual tree endpoint revaluation and exact identity readback after one right transfer. |
+| §4.10.1 | [Actual canonical ordinal marker-lift route](preserved-codex/4101-marker-lift-route/README.md) | Actual finite canonical marker route with genuine ordinal successor and limit cases. |
 | §11.12.2 | [Exact price on actual rational half-open intervals](preserved-codex/11122-rational-half-open-interval-price/README.md) | Same-V G(A)=ν(A)=μ(t) for literal rational half-open intervals including zero width and endpoint one; no arbitrary Borel equality or whole. |
 | §4.10.1 | [Actual marker spine on the original ordinal address plan](preserved-codex/4101-marker-spine/README.md) | Actual original address-plan marker roster. |
 | §4.10.1 | [Actual internally enumerated ordinal alphabet](preserved-codex/4101-ordinal-alphabet/README.md) | Actual ordinal alphabet combining original E classes and marker values. |

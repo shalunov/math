@@ -1,0 +1,71 @@
++ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true LocalBankHeads.lean
+def IU1077.Cap.Development.Incidence.Sewing.MarkedFace.contour : {G : Type} →
+  [inst : Group G] → {f : IU1077.Cap.E →* G} → {x : Node f} → MarkedFace f x → List (Port f) :=
+fun {G} [Group G] {f} {x} a => a.front ++ a.rim ++ turn a.rear
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Pattern.Along : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : Node f} → {r : List (Dart f)} → {P : PreDiagram f x r} → (D : Pattern P) → D.Face → Type :=
+fun {G} [Group G] {f} {x} {r} {P} D u => Fin (D.stemWidth u)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext : {n : ℕ} → Fin n → Fin n :=
+fun {n} i => ⟨if ↑i + 1 < n then ↑i + 1 else 0, ⋯⟩
+@Pattern.block_size : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face), (D.tile u).contour.length = D.stemWidth u + 3 + D.stemWidth u
+@Pattern.front_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (t : D.Along u), ↑(D.frontPos u t) = D.offset ↑u + ↑t
+@Pattern.rear_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (t : D.Along u),
+  ↑(D.rearPos u t) = D.offset ↑u + (D.stemWidth u + 3 + (D.stemWidth u - 1 - ↑t))
+@Pattern.rim_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (j : Fin 3), ↑(D.rimPos u j) = D.offset ↑u + (D.stemWidth u + ↑j)
+@Pattern.bank_some : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i j : D.Occ), D.bankMate i = some j ↔ D.BankStep i j
+@Pattern.bank_none : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i : D.Occ), D.bankMate i = none ↔ ∃! a, i = D.site a
+@Pattern.bank_partial : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i j : D.Occ), D.bankMate i = some j → i ≠ j ∧ D.bankMate j = some i
+@Pattern.BankStep.reverses : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} {D : Pattern P} {i j : D.Occ}, D.BankStep i j → D.reading j = D.reverseArrow (D.reading i)
+@Pattern.in_block : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) {i : ℕ} {a : Port f},
+  Raw.At (D.tile u).contour i a → Raw.At D.ports (D.offset ↑u + i) a
+@Pattern.full_offset : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P), D.offset D.faces.length = (List.flatMap MarkedFace.contour D.faces).length
+@Pattern.site_read : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (a : D.Address), D.reading (D.site a) = D.atSide a
+@Pattern.rotation_readback : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P),
+  (∀ (u : D.Face) (j : Fin 3),
+      D.sigma (Sum.inl (u, j)) = Sum.inl (u, following j) ∧
+        ∀ (b : D.Address), D.sigma.SameCycle (Sum.inl (u, j)) b ↔ ∃ k, b = Sum.inl (u, k)) ∧
+    (∀ (k : Fin D.perimeter.length),
+        D.sigma (Sum.inr k) = Sum.inr (Pattern.cyclicPrev k) ∧
+          ∀ (b : D.Address), D.sigma.SameCycle (Sum.inr k) b ↔ ∃ j, b = Sum.inr j) ∧
+      ((∃ q t, D.signedEquiv q = Sum.inr t) ↔ 0 < D.perimeter.length) ∧
+        (∀ (a : D.Address),
+            D.tau a = D.pair a ∧
+              D.tau (D.tau a) = a ∧
+                D.tau a ≠ a ∧
+                  D.rho a = D.sigma (D.tau a) ∧
+                    D.tail (D.atSide (D.sigma a)) = D.tip (D.atSide a) ∧
+                      D.joint ↑(D.site (D.sigma a)) = D.joint (↑(D.site a) + 1) ∧
+                        D.joint ↑(D.site (D.rho a)) = D.joint ↑(D.site a) ∧
+                          D.tail (D.atSide (D.rho a)) = D.tail (D.atSide a)) ∧
+          Finite D.RhoOrbit ∧
+            (∀ (a b : D.Address), D.orbit a = D.orbit b ↔ ∃ m < orderOf D.rho, (D.rho ^ m) a = b) ∧
+              (∀ (a : D.Address),
+                  D.orbitVertex (D.orbit a) = D.cornerEquiv (D.joint ↑(D.site a)) ∧
+                    ↑(D.orbitVertex (D.orbit a)) = D.tail (D.atSide a) ∧
+                      D.orbit (D.sigma a) = D.orbit (D.pair a) ∧
+                        ↑(D.orbitVertex (D.orbit (D.pair a))) = D.tip (D.atSide a) ∧
+                          ↑(D.orbitVertex (D.orbit (D.sigma a))) = D.tip (D.atSide a)) ∧
+                (∀ (y : ↑D.vertices), y ∈ Set.range D.orbitVertex ↔ ∃ a, D.tail (D.atSide a) = ↑y) ∧
+                  (D.ports = [] → IsEmpty D.RhoOrbit ∧ ∀ (y : ↑D.vertices), ↑y = D.root)
+@Quot.eqvGen_exact : ∀ {α : Type u_1} {r : α → α → Prop} {a b : α}, Quot.mk r a = Quot.mk r b → Relation.EqvGen r a b
+@Quot.eqvGen_sound : ∀ {α : Type u_1} {r : α → α → Prop} {a b : α}, Relation.EqvGen r a b → Quot.mk r a = Quot.mk r b
++ sha256sum LocalBankHeads.lean
+23d72b290043823588551e2e6f5fdc6a941b7da82de695ec4beae04c7769b8c6  LocalBankHeads.lean
++ echo 'lean exit=0'
+lean exit=0

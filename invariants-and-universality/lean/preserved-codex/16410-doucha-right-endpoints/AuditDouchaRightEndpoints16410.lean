@@ -1,0 +1,8 @@
+import DouchaRightEndpointValues16410
+
+open IU16410.DouchaMixed
+#check NodeValueReadback
+#check right_transfer_value_map
+#print axioms right_transfer_value_map
+#check right_transfer_tree_value_readback
+#print axioms right_transfer_tree_value_readback
