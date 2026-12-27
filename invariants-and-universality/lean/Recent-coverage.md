@@ -621,6 +621,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.7.3 | [Exact revealed-tail recovery](preserved-codex/873-revealed-tail/src/RevealResult.lean) | Actual internal cutoffs, decoder and inverse graphs; Borel indexing conditional on the given predictor. |
+| §2.2.2 | [Compact observation and exact prefix counts](preserved-codex/222-compact-observations/IU222CompactPrefixLaw.lean) | Conull closed pieces for actual observations and exact Thin criterion by finite count; no FiniteSlices claim. |
+| §17.9.4 | [Ordinary set-generic valuation and minima](preserved-codex/1794-ordinary-sets/src/IUOrdinarySets1794.lean#L83) | Checked ordinary fragment on actual set generics, both original given-ground branches. |
+| §4.10.1 | [Actual internal lookup table](preserved-codex/4101-lookup-bank/IU4101LookupBank.lean) | One genuine real realizes the finite offset prescriptions cofinally under eventual distinctness; not RangeInto. |
 | §13.B.4 | [Club indiscernibility and fixed-tuple reflection](preserved-codex/13b4-club-reflection/src/IUActualIndiscernibleClubTheory.lean#L1588) | Checked coding-predicate club and fixed-tuple actual decoded reflection only. |
 | §8.10.1 | [Internal fixed tuple and prefix identities](preserved-codex/8101-ad-fixed-tuple/src/IU8101ADPrefix.lean#L113) | Initial array, replacement and restriction on the supplied dense-metric presentation; no full internal finite detection. |
 | §13.B.2 | [Internal bounded names and real banks](preserved-codex/13b2-internal-real-bank/src/IU13B2InternalTransfinite.lean#L90) | Exact given-iteration result, not the construction of the dyadic iteration or consistency theorem. |
