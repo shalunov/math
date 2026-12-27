@@ -1,0 +1,1 @@
+Third-cut actual internal physical limit: diagonal in model-natural raw coordinates; inherits every signed row and belongs to the same original arbitrary dense Core. This does not yet assert semantic complete render, external Borel readback, or third-cut RangeInto.

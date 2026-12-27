@@ -1,0 +1,11 @@
+import IU4101ThreeSortLimit
+#check IU4101ThreeSortLimit.row_chain
+#print axioms IU4101ThreeSortLimit.row_chain
+#check IU4101ThreeSortLimit.initial_chain
+#print axioms IU4101ThreeSortLimit.initial_chain
+#check IU4101ThreeSortLimit.limit_agrees
+#print axioms IU4101ThreeSortLimit.limit_agrees
+#check IU4101ThreeSortLimit.limit_in_row
+#print axioms IU4101ThreeSortLimit.limit_in_row
+#check IU4101ThreeSortLimit.limit_in_core
+#print axioms IU4101ThreeSortLimit.limit_in_core

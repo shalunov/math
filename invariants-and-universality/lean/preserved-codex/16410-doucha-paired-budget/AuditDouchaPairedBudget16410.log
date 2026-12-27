@@ -1,0 +1,104 @@
+lean -t0 -DautoImplicit=false -DwarningAsError=true AuditDouchaPairedBudget16410.lean
+@budget_tape_exists : ∀ {M : IU16410.ZFCModel} {n Q e : M.obj},
+  M.mem n M.omega →
+    M.Product M.omega M.omega Q →
+      M.Map e n Q → (∀ (i : M.obj), M.mem i n → PositiveCode M M.omega M.empty (M.app e i)) → ∃ p, BudgetTape M e n Q p
+@budget_terminal_positive : ∀ {M : IU16410.ZFCModel} {n Q e p : M.obj},
+  M.mem n M.omega → n ≠ M.empty → BudgetTape M e n Q p → PositiveCode M M.omega M.empty (M.app p n)
+@budget_tape_one : ∀ {M : IU16410.ZFCModel} {Q e p : M.obj}, BudgetTape M e M.one Q p → M.app p M.one = M.app e M.empty
+@tape_code_iff : ∀ {M : IU16410.ZFCModel} {Q n e p m : M.obj},
+  M.mem n M.omega → M.Map e n Q → m = M.succ n → (TapeCode M M.omega M.empty M.one Q n m e p ↔ BudgetTape M e n Q p)
+dPairedBudget : ∀ (M : IU16410.ZFCModel) (o z one Q A mul id L R f g d h B x y a b : Nat),
+  M.D fun s =>
+    PairedBudget M (s o) (s z) (s one) (s Q) (s A) (s mul) (s id) (s L) (s R) (s f) (s g) (s d) (s h) (s B) (s x) (s y)
+      (s a) (s b)
+@paired_budget_graph : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M) (Q L R f g d h B : M.obj),
+  M.Product M.omega M.omega Q →
+    ∃ K F,
+      M.Product U.carrier U.carrier K ∧
+        M.Rel K Q F (BudgetOnPairs M M.omega M.empty M.one Q U.carrier U.mul U.id L R f g d h B) ∧
+          ∀ (x y : M.obj),
+            M.mem x U.carrier →
+              M.mem y U.carrier →
+                ∀ (q : IU16410.Radius M),
+                  q.small F x y ↔
+                    PairedBudget M M.omega M.empty M.one Q U.carrier U.mul U.id L R f g d h B x y q.num q.den
+@paired_columns_budget : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M) {Q L R f g d h B n l r e : M.obj},
+  M.Product M.omega M.omega Q →
+    M.mem n M.omega →
+      M.Map l n U.carrier →
+        M.Map r n U.carrier →
+          M.Map e n Q →
+            AllRows M M.omega M.empty L R f g d h B n l r e →
+              ∃ x y q,
+                M.mem x U.carrier ∧
+                  M.mem y U.carrier ∧
+                    PairedBudget M M.omega M.empty M.one Q U.carrier U.mul U.id L R f g d h B x y q.num q.den
+@paired_budget_one_row : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M) {Q L R f g d h B x y : M.obj},
+  M.Product M.omega M.omega Q →
+    M.mem x U.carrier →
+      M.mem y U.carrier →
+        ∀ (q : IU16410.Radius M),
+          PairedRow M M.omega M.empty L R f g d h B x y (M.ordered q.num q.den) →
+            PairedBudget M M.omega M.empty M.one Q U.carrier U.mul U.id L R f g d h B x y q.num q.den
+@paired_budget_left_edge : ∀ {M : IU16410.ZFCModel} {L U : IU16410.GroupCode M} {Q R f g d h B x y : M.obj},
+  M.Product M.omega M.omega Q →
+    IU16410.Embedding L U f →
+      M.mem x L.carrier →
+        M.mem y L.carrier →
+          ∀ (q : IU16410.Radius M),
+            q.small d x y →
+              PairedBudget M M.omega M.empty M.one Q U.carrier U.mul U.id L.carrier R f g d h B (M.app f x) (M.app f y)
+                q.num q.den
+@paired_budget_right_edge : ∀ {M : IU16410.ZFCModel} {R U : IU16410.GroupCode M} {Q L f g d h B x y : M.obj},
+  M.Product M.omega M.omega Q →
+    IU16410.Embedding R U g →
+      M.mem x R.carrier →
+        M.mem y R.carrier →
+          ∀ (q : IU16410.Radius M),
+            q.small h x y →
+              PairedBudget M M.omega M.empty M.one Q U.carrier U.mul U.id L R.carrier f g d h B (M.app g x) (M.app g y)
+                q.num q.den
+@graphs_from_inclusion_square : ∀ {M : IU16410.ZFCModel} {C L R U : IU16410.GroupCode M} {f g p v d h : M.obj},
+  IU16410.Embedding C L f →
+    IU16410.Embedding C R g →
+      IU16410.Embedding L U p →
+        IU16410.Embedding R U v →
+          CommonImage C f g p v →
+            IU16410.DouchaRoster.MetricCuts L d →
+              IU16410.DouchaRoster.MetricCuts R h →
+                Agrees M C.carrier d h f g →
+                  ∃ B Q K F,
+                    M.Product M.omega M.omega Q ∧
+                      M.Product U.carrier U.carrier K ∧
+                        (∀ (x y : M.obj),
+                            M.mem x L.carrier →
+                              M.mem y R.carrier →
+                                ∀ (q : IU16410.Radius M), q.small B x y ↔ Witness M C.carrier d h f g x y q) ∧
+                          (∀ (x y : M.obj),
+                              M.mem x U.carrier →
+                                M.mem y U.carrier →
+                                  ∀ (q : IU16410.Radius M),
+                                    q.small F x y ↔
+                                      PairedBudget M M.omega M.empty M.one Q U.carrier U.mul U.id L.carrier R.carrier p
+                                        v d h B x y q.num q.den) ∧
+                            (∀ (x y : M.obj),
+                                M.mem x L.carrier →
+                                  M.mem y L.carrier →
+                                    ∀ (q : IU16410.Radius M), q.small d x y → q.small F (M.app p x) (M.app p y)) ∧
+                              ∀ (x y : M.obj),
+                                M.mem x R.carrier →
+                                  M.mem y R.carrier →
+                                    ∀ (q : IU16410.Radius M), q.small h x y → q.small F (M.app v x) (M.app v y)
+'IU16410.DouchaMixed.budget_tape_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.budget_terminal_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.budget_tape_one' depends on axioms: [propext]
+'IU16410.DouchaMixed.tape_code_iff' depends on axioms: [propext]
+'IU16410.DouchaMixed.dPairedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.paired_budget_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.paired_columns_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.paired_budget_one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.paired_budget_left_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.paired_budget_right_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.graphs_from_inclusion_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

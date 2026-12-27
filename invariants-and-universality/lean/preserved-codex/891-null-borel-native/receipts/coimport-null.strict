@@ -1,0 +1,82 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean --trust=0 -DwarningAsError=true -j2 --stdin
+import IU891BudgetOuterNull
+import IU822FairExistence
+import IU862FairUnique
+import IU881Numeric
+open IU822Internal IU822Internal.DiagProb IU822Internal.Fair IU822Internal.Budget
+open IU862.Native.Bridge
+#check @native_fair_unique
+#check @descend_probability
+#check @coin_graph
+#check @regular_borel
+#check @FiniteContent.split
+#check @low_threshold
+#check @Num
+#check @Num.adds
+#check @Num.pos
+#check @Q.add_same
+#check @Q.gap
+#check @IU891.Timed.Budget.graph_cell
+#check @IU891.Timed.Budget.posD
+#check @IU891.Timed.Budget.attach_cell
+#check @IU881.Freeze.word_ind
+#check @IU881.Freeze.decode_inj
+#check @IU881.Freeze.level_mem
+#check @IU821FO.embeds_iff
+#check @IU.SmallTests.NullBorel
+open IU823FO (Model)
+attribute [local instance] IU891.Timed.structureOf
+#check (∀ (M : Model) (_ : IU823FO.AD M) (μ : M.obj), IU822Internal.fairCoin μ →
+  ∀ e : M.obj, IU.SmallTests.NullBorel μ e (bits M) M.omega → IU881.Fair M (fun z => ¬ M.mem (encode z) e))
+@native_fair_unique : ∀ {M : IU823FO.Model} {μ ν : M.obj}, NativeFair M μ → NativeFair M ν → μ = ν
+@descend_probability : ∀ {M : IU823FO.Model} {μ : M.obj},
+  borelProbability μ → ∃ ν, IU862.Native.Arithmetic.BorelProbability M ν ∧ lawLift M (translatedFamily M) ν = μ
+@coin_graph : ∀ {M : Type u_1} [inst : L.Structure M],
+  M ⊨ zf → ∃ μ D C, borelFamily D ∧ graph μ D C ∧ ∀ (X v : M), borel X → (app μ X v ↔ coinValue X v)
+@regular_borel : ∀ {M : Type u_1} [inst : L.Structure M] (h : M ⊨ zf),
+  internalAD M → FiniteContent h → ∀ {X : M}, borel X → regular X
+@FiniteContent.split : ∀ {M : Type u_1} [inst : L.Structure M] {h : M ⊨ zf},
+  FiniteContent h →
+    ∀ {X Y U : M},
+      regular X →
+        regular Y →
+          union2 X Y U →
+            (∀ (r : M), mem r X → ¬mem r Y) →
+              ∀ (t : Q h), below U t ↔ ∃ a b, (a = 0 ∨ below X a) ∧ (b = 0 ∨ below Y b) ∧ t < a + b
+@low_threshold : ∀ {M : Type u_1} [inst : L.Structure M] {h : M ⊨ zf} {X : M},
+  cantorSubset X → ∀ {e : Q h}, 0 < e → ∃ t, (t = 0 ∨ below X t) ∧ coverQ X (t + e)
+@Num : {M : Type u_1} → [inst : L.Structure M] → M ⊨ zf → Type u_1
+@Num.adds : ∀ {M : Type u_1} [inst : L.Structure M] {h : M ⊨ zf} (a b : Num h), add a.val b.val (a + b).val
+@Num.pos : ∀ {M : Type u_1} [inst : L.Structure M] {h : M ⊨ zf} {a : Num h}, ¬zero a.val → 0 < a
+@Q.add_same : ∀ {M : Type u_1} [inst : L.Structure M] {h : M ⊨ zf} (a c : Num h) {d : Num h} (hd : 0 < d),
+  { a := a, b := d, pos := hd } + { a := c, b := d, pos := hd } ≤ { a := a + c, b := d, pos := hd } ∧
+    { a := a + c, b := d, pos := hd } ≤ { a := a, b := d, pos := hd } + { a := c, b := d, pos := hd }
+@Q.gap : ∀ {M : Type u_1} [inst : L.Structure M] {h : M ⊨ zf} {x y : Q h}, x < y → ∃ e, 0 < e ∧ x + e + e < y
+@IU891.Timed.Budget.graph_cell : ∀ {M : IU823FO.Model} {w : M.obj} {n : IU823FO.N M},
+  M.sub w n.v → ∃ t, IU.SmallTests.MapTo t n.v M.two ∧ IU.SmallTests.Cylinder (IU891.Timed.Budget.cell n w) t (bits M)
+@IU891.Timed.Budget.posD : ∀ {M : IU823FO.Model} {Γ : Type u_1} {A : IU823FO.Ctx M Γ} {L : Γ → M.obj}
+  {p : Γ → IU823FO.N M},
+  IU823FO.V A L → IU823FO.Num A p → ∀ (μ d : M.obj), IU823FO.D A fun t => IU.SmallTests.PositiveAt μ (L t) (p t).v d
+@IU891.Timed.Budget.attach_cell : ∀ {M : IU823FO.Model} {X w : M.obj} (n : IU823FO.N M),
+  ¬M.mem w X →
+    IU.SmallTests.DisjointIn (IU891.Timed.Budget.cells n X) (IU891.Timed.Budget.cell n w) ∧
+      IU.SmallTests.JoinSet (IU891.Timed.Budget.cells n (IU881.tag M X w)) (IU891.Timed.Budget.cells n X)
+        (IU891.Timed.Budget.cell n w)
+@IU881.Freeze.word_ind : ∀ {M : IU823FO.Model} (n : IU823FO.N M) {p : M.obj → Prop} (X : M.obj),
+  M.sub X (IU881.Freeze.words n) →
+    (∀ {Γ : Type u_1} {A : IU823FO.Ctx M Γ} {f : Γ → M.obj}, IU823FO.V A f → IU823FO.D A fun t => p (f t)) →
+      p M.empty → (∀ (W w : M.obj), M.sub W X → M.mem w X → ¬M.mem w W → p W → p (IU881.tag M W w)) → p X
+@IU881.Freeze.decode_inj : ∀ {M : IU823FO.Model} {k n m : IU823FO.N M},
+  IU821FO.Level n m → IU821FO.Level n k → IU881.Freeze.decode n m = IU881.Freeze.decode n k → m = k
+@IU881.Freeze.level_mem : ∀ {M : IU823FO.Model} (O w : M.obj) (n : IU823FO.N M),
+  M.mem w (IU881.Freeze.level O n) ↔ IU881.seen M O w n
+@IU821FO.embeds_iff : ∀ {M : IU823FO.Model} {P Q : IU823FO.N M → Prop} {m n : IU823FO.N M},
+  IU821FO.Card P m → IU821FO.Card Q n → (IU821FO.Embeds P Q ↔ m ≤ n)
+@IU.SmallTests.NullBorel : {M : Type u_1} → [IU.SmallTests.L.Structure M] → M → M → M → M → Prop
+∀ (M : Model),
+  IU823FO.AD M →
+    ∀ (μ : M.obj),
+      fairCoin μ →
+        ∀ (e : M.obj), IU.SmallTests.NullBorel μ e (bits M) M.omega → IU881.Fair M fun z => ¬M.mem (encode z) e : Prop
+exit=0

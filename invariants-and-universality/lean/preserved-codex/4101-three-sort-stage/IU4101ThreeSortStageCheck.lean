@@ -1,0 +1,11 @@
+import IU4101ThreeSortStage
+#check IU4101ThreeSortStage.mid_target_complete
+#print axioms IU4101ThreeSortStage.mid_target_complete
+#check IU4101ThreeSortStage.image_code
+#print axioms IU4101ThreeSortStage.image_code
+#check IU4101ThreeSortStage.stage_exact_code
+#print axioms IU4101ThreeSortStage.stage_exact_code
+#check IU4101ThreeSortStage.legal_code
+#print axioms IU4101ThreeSortStage.legal_code
+#check IU4101ThreeSortStage.transition_code
+#print axioms IU4101ThreeSortStage.transition_code

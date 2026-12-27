@@ -1,0 +1,1 @@
+Third-cut scoped actual internal numerical transition compiled into first-order witnesses with the original source x still a variable, including signed Core containment, genuine exact three lists, coverage, and raw locks. This is the internal definability proof, not an external Borel proof.

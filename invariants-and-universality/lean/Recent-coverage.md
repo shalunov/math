@@ -625,6 +625,11 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual numbered three-frontier transition predicate](preserved-codex/4101-three-sort-stage/README.md) | Actual numbered internal states and transition code; not a Borel range. |
+| §4.10.1 | [Actual internal least three-sort run](preserved-codex/4101-three-sort-run/README.md) | Genuine internally chosen all-stage least run; no fused range. |
+| §4.10.1 | [Actual original physical three-sort diagonal limit](preserved-codex/4101-three-sort-limit/README.md) | Actual signed diagonal limit in the original Core; no third-cut range map. |
+| §8.9.1 | [Canonical Borel nullity gives actual native avoidance](preserved-codex/891-null-borel-native/README.md) | Same canonical μ and AD imply the literal IU881.Fair avoidance; no branch elimination or whole. |
+| §16.4.10 | [Actual paired rational-cut budget graphs](preserved-codex/16410-doucha-paired-budget/README.md) | Literal finite model columns and old/mixed graph inclusions; no metric/host or whole. |
 | §4.10.1 | [Actual joint dense stage and total top roster](preserved-codex/4101-three-sort-joint-stage/README.md) | Checked joint dense stage and top roster; no third-cut range. |
 | Appendix A.2.1 | [Actual physical separation at depth two](preserved-codex/a21-physical-join/README.md) | Exact physical apartness for distinct original pairs with both crop estimates; no variable rank, Q6, or whole. |
 | §4.10.1 | [Actual finite coverage of three original physical frontiers](preserved-codex/4101-three-sort-coverage/README.md) | Actual all-three finite coverage; no limit, Borel or third RangeInto. |

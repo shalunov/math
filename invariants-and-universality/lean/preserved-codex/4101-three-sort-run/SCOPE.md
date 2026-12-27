@@ -1,0 +1,1 @@
+Actual third-cut least finite-script fusion run in the original fixed model and physical basis. Every internally natural (including nonstandard) step is legal, covers all three valid-record feeds and meets the next dense test. The initial signed neighborhood is actually nonempty. No countable diagonal limit or external Borel/kernel statement yet.
