@@ -1,0 +1,7 @@
+import IU4101ThreeSortRowBorel
+#check IU4101ThreeSortRowBorel.positive_exact
+#print axioms IU4101ThreeSortRowBorel.positive_exact
+#check IU4101ThreeSortRowBorel.actual_positive
+#print axioms IU4101ThreeSortRowBorel.actual_positive
+#check IU4101ThreeSortRowBorel.actual_candidate_row
+#print axioms IU4101ThreeSortRowBorel.actual_candidate_row

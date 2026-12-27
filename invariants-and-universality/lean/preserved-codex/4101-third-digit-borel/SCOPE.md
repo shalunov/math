@@ -1,0 +1,1 @@
+Actual original-basis Borel numeric rank-two profile digit (genuine 0/1/2) on the exact preceding tagged semantic letter. Certified correct for all sectors. Only one query family, not full rendered Borel map.

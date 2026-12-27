@@ -1,0 +1,7 @@
+import IU4101ThirdAddressArithmetic
+#check IU4101ThirdAddressArithmetic.sim_address_code
+#print axioms IU4101ThirdAddressArithmetic.sim_address_code
+#check IU4101ThirdAddressArithmetic.sim_trace_exact
+#print axioms IU4101ThirdAddressArithmetic.sim_trace_exact
+#check IU4101ThirdAddressArithmetic.sim_address_exact
+#print axioms IU4101ThirdAddressArithmetic.sim_address_exact

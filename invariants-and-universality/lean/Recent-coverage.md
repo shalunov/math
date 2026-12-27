@@ -625,6 +625,12 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.9.1 | [Uniform selection at one actual fixed prefix](preserved-codex/891-fixed-prefix-uniform/README.md) | One fixed length gives the native ManyThin and bank-witness conclusion across every Fair avoidance event; no branch exclusion or whole. |
+| §4.10.1 | [Borel rank-two letter profiles](preserved-codex/4101-third-digit-borel/README.md) | Actual original-basis rank-two three-valued profile. |
+| §4.10.1 | [Exact numeric third-cut lookup addresses](preserved-codex/4101-third-address-arithmetic/README.md) | Actual internal finite trace computes exact lookup address. |
+| §4.10.1 | [Borel rank-two shared-table edge](preserved-codex/4101-third-edge/README.md) | Exact original-basis Borel rank-two table edge. |
+| §4.10.1 | [Three-frontier stage normal form](preserved-codex/4101-three-sort-normal/README.md) | Exact decomposition of the existing three-frontier stage. |
+| §4.10.1 | [Borel evaluation of three-sort candidate rows](preserved-codex/4101-three-sort-row-borel/README.md) | Actual founded original-basis row evaluator. |
 | §11.12.2 | [Actual same-model binary dyadic pushforward](preserved-codex/11122-binary-dyadic-pushforward/README.md) | Literal signed real evaluation and dyadic pushforward law; no old agreement/thinning or whole. |
 | §4.10.1 | [Actual founded Borel equality of all tagged rank-two symbols](preserved-codex/4101-third-symbol-borel/README.md) | Actual tagged rank-two Borel symbol equality; range remains. |
 | §4.10.1 | [Actual founded Borel validity and equality of original top records](preserved-codex/4101-third-record-borel/README.md) | Actual original-record equality and validity; no third-cut range. |

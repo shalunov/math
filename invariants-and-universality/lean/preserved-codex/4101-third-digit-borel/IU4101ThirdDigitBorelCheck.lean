@@ -1,0 +1,7 @@
+import IU4101ThirdDigitBorel
+#check IU4101ThirdDigitBorel.top_tag
+#print axioms IU4101ThirdDigitBorel.top_tag
+#check IU4101ThirdDigitBorel.rank_digit_expr
+#print axioms IU4101ThirdDigitBorel.rank_digit_expr
+#check IU4101ThirdDigitBorel.actual_digit
+#print axioms IU4101ThirdDigitBorel.actual_digit

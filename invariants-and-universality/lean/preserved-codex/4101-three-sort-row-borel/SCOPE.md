@@ -1,0 +1,1 @@
+Actual original-basis founded Borel tests of every three-sort numerical candidate’s fully rendered signed raw row, including non-top old read reuse, top physical positives, malformed coordinates and negative tests. No assumed row certificate and not yet external final graph.

@@ -1,0 +1,1 @@
+Third-cut actual finite transition normal form: separates source-independent signed row inclusion and pairwise raw locks from source-varying semantic clean rosters and true rendered row. Exact iff to actual internal transition, not an assumed Borel input and not full RangeInto.

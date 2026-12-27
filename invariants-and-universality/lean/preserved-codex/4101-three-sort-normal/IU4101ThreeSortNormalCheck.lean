@@ -1,0 +1,9 @@
+import IU4101ThreeSortNormal
+#check IU4101ThreeSortNormal.legal_iff
+#print axioms IU4101ThreeSortNormal.legal_iff
+#check IU4101ThreeSortNormal.uniform_iff
+#print axioms IU4101ThreeSortNormal.uniform_iff
+#check IU4101ThreeSortNormal.transition_iff
+#print axioms IU4101ThreeSortNormal.transition_iff
+#check IU4101ThreeSortNormal.fixed_code
+#print axioms IU4101ThreeSortNormal.fixed_code

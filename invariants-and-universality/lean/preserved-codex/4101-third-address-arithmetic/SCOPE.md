@@ -1,0 +1,1 @@
+Exact finite transcript simulation for the actual third-cut lookup: on a bounded internal array of genuine symbol equality and profile responses, the numerical code computes the original table address, including stable traversal of retained key indices. No external Borel classifier asserted here.

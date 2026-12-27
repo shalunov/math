@@ -1,0 +1,1 @@
+Actual founded third-cut Borel table edge with source-varying genuine rank-two semantic finite transcripts, checked over original signed basis; no source assumed, numerical finite witnesses only. Does not yet assert a Borel graph or RangeInto.
