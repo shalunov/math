@@ -1,0 +1,5 @@
+# Appendix A.2.1 — Smooth and symbolic tree families (scoped)
+
+[The smooth proof](smooth/src/IUTreeFamily.lean) builds the actual smooth area-preserving fixed-torus families from balanced preword data, with exact local twisting and summable derivative estimates in both directions. [The symbolic proof](symbolic/src/IUSymbolic.lean) constructs a concrete tree-indexed preword rule, with finite-language reflection and branch detection, and applies that exact smooth construction to its own parameters. This is not the full complexity/classification result or a parameter-match claim about any other construction.
+
+Both exact archives are represented as normal source and original textual receipts. The [smooth](smooth/receipts/run.log) and [symbolic](symbolic/receipts/run.log) checks have 12 and 23 strict/named modules respectively, with 699 and 647 separate replayed declarations. All 4,486 earlier provider rows agree with the first 4,486 actual later environment rows in module identity and source hash. The full original manifests and long evidence are preserved in [crosswalk reassembly order](ORIGINAL-CROSSWALK.tsv). No new run was performed for publication.

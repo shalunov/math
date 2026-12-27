@@ -1,0 +1,3 @@
+# §2.2.5 — Original orbit pair/base tests (scope only)
+
+[Exact checked source](IU225OrbitPairTest.lean) proves simultaneous paired base tests for the actual original internal Arrow and Pushes under AD. It gives a real target pair and common lower control on both fixed target bases, and places each tested source base below that fixed target base. This does not infer SingleMap, TwoReals, principal extraction or the numbered theorem. Original strict, separate named kernel and 21 standard-only type/axiom reports accompany the exact modules. The [crosswalk](ORIGINAL-CROSSWALK.tsv) gives the full original source order in reassembly order.

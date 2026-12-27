@@ -1,0 +1,149 @@
+62ed7e89c6104ae18afb70a2d0367528e9a65512178a819e68371d6dad4c332a  source.sha256
+3356c75633b9d5c712938c26bcdc891cde8006bcb369f125bdafaa8294d0a57e  objects.sha256
+8a597f4c92c027bc8d7ecc22eb1c3e63678430037a9e0477a16bacd1551d7200  checks/Axioms.lean
+ToralAbC.Symbolic.symbolic_tree_family (e : Tolerances) :
+  let B := Rule.book;
+  have R := B.path e;
+  have F := family B e;
+  (∀ (n : ℕ),
+      Rule.height e n = 2 ^ (12 + n) ∧
+        Rule.copies e n = 2 ∧
+          Rule.Criteria n (Rule.angle e n) (Rule.phase e n).s (Rule.rule e n) ∧
+            Rule.Skew n (Rule.angle e n) (Rule.phase e n).s (Rule.rule e n) ∧
+              Rule.Asymmetric n (Rule.angle e n) (Rule.phase e n).s (Rule.rule e n)) ∧
+    Filter.Tendsto (Rule.height e) Filter.atTop Filter.atTop ∧
+      StrictMono Rule.margin ∧
+        (∀ (n : ℕ), Nat.Prime (Rule.margin n)) ∧
+          (Summable fun n => 1 / ↑(Rule.margin n)) ∧
+            (∀ (n : ℕ),
+                2 * Rule.stripes e n * Rule.margin (n + 1) ^ 2 ∣ Rule.length e n ∧
+                  Rule.margin (n + 1) ^ 2 ∣ Rule.length e n / Rule.height e n ∧
+                    9 * Rule.ell e n ^ 2 + 2 ≤ Rule.ell e (n + 1) ∧
+                      ∑' (i : ℕ), Rule.loss e (n + i + 1) < Rule.loss e n) ∧
+              (∀ (n : ℕ) (w : Word Bits n) (j : Rule.Row e n),
+                  (Rule.κ e n w) ((Rule.indexEquiv e false n w) j) = (Rule.indexEquiv e true n w) j ∧
+                    (Rule.name e true n w j).length = (Rule.angle e n).q) ∧
+                (∀ (b : Bool) (n : ℕ) (T : Trees),
+                    ∀ᶠ (S : Trees) in nhds T, Rule.selected e b n S = Rule.selected e b n T) ∧
+                  (∀ (b : Bool) (n : ℕ) (T S : Trees) (j k : Rule.Row e n),
+                      Rule.selected e b n T j = Rule.selected e b n S k ↔ cut (bits T) n = cut (bits S) n ∧ j = k) ∧
+                    (∀ (T : Trees) (r : ℕ) (Q : Setoid (Rule.Row e r)) (m : ℕ),
+                        Rule.classes e T r Q false m = Rule.classes e T r Q true m) ∧
+                      (∀ (T : Trees) (n r : ℕ) (g : Rule.stageGroup T n r),
+                          Rule.Appears e T n r false g ↔ Rule.Appears e T n r true g) ∧
+                        (∀ (T : Trees) (b : Bool), Rule.ReflectionThread e T b ↔ Branch.HasBranch T) ∧
+                          Continuous F ∧
+                            (∀ (n : ℕ) (w : Word Bits (n + 1)),
+                                let D := B.entry e n;
+                                D.instruction.Implements e w ((R.step e n).h w) ∧
+                                  ∀
+                                    (z :
+                                      Fin (Twist.blocks n (B.program.phase e n).a.q * ↑D.instruction.c) ×
+                                        Fin ↑D.instruction.rows),
+                                    rowLabel ((D.instruction.perm w) z) = D.letters w z) ∧
+                              Summable e.d ∧
+                                (Summable fun n => 1 / ↑↑(R.ell e n)) ∧
+                                  (∀ (n : ℕ),
+                                      (R.step e n).lower ≤ ↑(R.ell e n) ∧
+                                        ↑(R.step e n).divisor ∣ ↑(R.ell e n) ∧
+                                          (R.phase e (n + 1)).a.val =
+                                            (R.phase e n).a.val +
+                                              1 / (↑↑(R.step e n).k * ↑↑(R.ell e n) * ↑(R.phase e n).a.q ^ 2)) ∧
+                                    (∀ (T : Trees) (n : ℕ),
+                                        Both (e.K n) (e.ε n / 16) (R.T e (bits T) n) (R.T e (bits T) (n + 1)) ∧
+                                          gap (R.T e (bits T) n) (R.T e (bits T) (n + 1)) < e.ε n / 4 ∧
+                                            Both (e.K n) (tail e.d n) (R.T e (bits T) n) (F T)) ∧
+                                      (∀ (T : Trees),
+                                          TendstoUniformly (fun n => (R.T e (bits T) n).up) (F T).up Filter.atTop ∧
+                                            TendstoUniformly (fun n => (R.T e (bits T) n).rev) (F T).rev Filter.atTop ∧
+                                              ContDiff ℝ (↑⊤) (F T).up ∧
+                                                ContDiff ℝ (↑⊤) (F T).rev ∧
+                                                  Function.LeftInverse (F T).rev (F T).up ∧
+                                                    Function.LeftInverse (F T).up (F T).rev ∧
+                                                      MeasureTheory.MeasurePreserving (⇑(F T).torus) area area ∧
+                                                        MeasureTheory.MeasurePreserving (⇑(F T).torus.symm) area area) ∧
+                                        ∀ (T S : Trees) (n : ℕ),
+                                          (∀ i < n, ↑T (node i) = ↑S (node i)) →
+                                            R.T e (bits T) n = R.T e (bits S) n ∧
+                                              Both (e.K n) (tail e.d n + tail e.d n) (F T) (F S) ∧
+                                                gap (F T) (F S) < e.ε n
+'ToralAbC.Symbolic.symbolic_tree_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Rule.reflected_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Rule.reflected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Rule.reverses_iff_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Rule.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Rule.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Rule.stage_criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Rule.stage_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Rule.ell_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Rule.branch_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Saturation.exact_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Feldman.matching_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Feldman.skew_readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Refinement.joint_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Symbolic.Branch.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ToralAbC.Symbolic.Rule.reflected_branch (e : Tolerances) (T : Trees) (b : Bool) :
+  Rule.ReflectionThread e T b ↔ Branch.HasBranch T
+ToralAbC.Symbolic.Saturation.exact_orbit {n D : ℕ} {s : Pos} (h : Expansion.letters (Rule.shape n) = ↑s) (hd : 4 ≤ D)
+  (w : Word Bits (n + 1)) (j : Fin (↑s * 2)) (z : Branch.Cube n) :
+  (∃ k,
+      ∀ (i : Fin (D * Expansion.width (Rule.shape n) D (Rows.count n ↑s))),
+        Saturation.word h w k i = (Branch.push z) (Saturation.word h w j ((Feldman.order (Branch.flip z)) i))) ↔
+    z ∈ Saturation.observed w
+ToralAbC.Symbolic.Feldman.matching_bound {s r R : ℕ} (hs : 1 ≤ s) (hr : 0 < r) (hg : s * s * r ≤ R) (x y : ℕ → ℕ)
+  (m : ℕ) (hx : ∀ i < m, x i < x (i + 1)) (hy : ∀ i < m, y i < y (i + 1))
+  (he : ∀ i ≤ m, Feldman.letter s r (x i) = Feldman.letter s R (y i)) :
+  s * s * m + s * x 0 + y 0 ≤ s * x m + y m + 2 * s * s * r
+def ToralAbC.Symbolic.Rule.ReflectionThread : Tolerances → Trees → Bool → Prop :=
+fun e T b =>
+  ∃ g,
+    (∀ (r t : ℕ), r ≤ t → Branch.rho r (g t) = g r) ∧
+      ∀ (r : ℕ), ∀ᶠ (n : ℕ) in Filter.atTop, ∃ z, ↑z = g r ∧ Rule.Appears e T n r b z
+def ToralAbC.Symbolic.Rule.Appears : Tolerances → (T : Trees) → (n r : ℕ) → Bool → Rule.stageGroup T n r → Prop :=
+fun e T n r b g =>
+  ∀ (j : Rule.Row e (n + 1)), Rule.reflected e T n r b g j ∈ Rule.language e b (n + 1) (cut (bits T) (n + 1))
+def ToralAbC.Symbolic.Rule.reflected : (e : Tolerances) →
+  (T : Trees) → (n r : ℕ) → Bool → Rule.stageGroup T n r → Rule.Row e (n + 1) → List Decoration.Letter :=
+fun e T n r b g j =>
+  Rule.join e b n fun i => Rule.selected e b n T ((Rule.relabel e T n r g) (Rule.child e T n j (Fin.rev i)))
+def ToralAbC.Symbolic.Rule.Criteria : (n : ℕ) → (a : Angle) → (s : Pos) → Words Bits n a s → Prop :=
+fun n a s F =>
+  (∀ (w : Word Bits (n + 1)), ToralAbC.Balanced (F.letters w)) ∧
+    (∀ (w w' : Word Bits (n + 1)) (j j' : Fin (↑s * ↑F.ratio)),
+        (∀ (i : Fin (Twist.blocks n a.q * ↑F.c)), F.letters w (i, j) = F.letters w' (i, j')) → w = w' ∧ j = j') ∧
+      (∀ (w : Word Bits (n + 1)) (j : Fin (↑s * ↑F.ratio)) (d : Fin (Twist.blocks n a.q)) (x y : Fin ↑s),
+          Fintype.card
+              { c //
+                (F.letters w (finProdFinEquiv (d, c), j),
+                    F.letters w (finProdFinEquiv ((finRotate (Twist.blocks n a.q)) d, c), j)) =
+                  (x, y) } =
+            ↑F.c / ↑s ^ 2) ∧
+        ∀ (w w' : Word Bits (n + 1)) (j j' : Fin (↑s * ↑F.ratio)) (u m : ℕ),
+          0 < u →
+            ∀ (hend : u + m ≤ Twist.blocks n a.q * ↑F.c),
+              Twist.blocks n a.q * ↑F.c / 2 ≤ m → ∃ i, F.letters w (⟨u + ↑i, ⋯⟩, j) ≠ F.letters w' (⟨↑i, ⋯⟩, j')
+def ToralAbC.Symbolic.Rule.Skew : (n : ℕ) → (a : Angle) → (s : Pos) → Words Bits n a s → Prop :=
+fun n a s F =>
+  ∀ (w : Word Bits (n + 1)) (r : ℕ),
+    ∃ U V,
+      U 0 = Equiv.refl (Fin (↑s * ↑F.ratio)) ∧
+        V 0 = Equiv.refl (Fin ↑s) ∧
+          (∀ (g t : Branch.GroupAt w r), U (g + t) = Equiv.trans (U t) (U g) ∧ V (g + t) = Equiv.trans (V t) (V g)) ∧
+            (∀ (g t : Branch.GroupAt w r) (j : Fin (↑s * ↑F.ratio)), (U g) j = (U t) j → g = t) ∧
+              (∀ (g t : Branch.GroupAt w r) (x : Fin ↑s), (V g) x = (V t) x → g = t) ∧
+                ∀ (g : Branch.GroupAt w r) (j : Fin (↑s * ↑F.ratio)) (i : Fin (Twist.blocks n a.q * ↑F.c)),
+                  F.letters w (i, (U g) j) = (V g) (F.letters w ((Feldman.order (Branch.odd ↑g)) i, j))
+def ToralAbC.Symbolic.Rule.productClass : (e : Tolerances) →
+  Trees → (r : ℕ) → Setoid (Rule.Row e r) → (m : ℕ) → Rule.Row e (r + m) → Rule.Row e (r + m) → Prop :=
+fun e T r Q x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => Rule.Row e (r + x) → Rule.Row e (r + x) → Prop) x (Rule.productClass._f e T r Q) x_1
+    x_2
+def ToralAbC.Symbolic.Rule.middle : (e : Tolerances) → (n : ℕ) → Rule.Position e n → Prop :=
+fun e n i =>
+  have k := Rule.length e n;
+  have J := Rule.stripes e n;
+  have d := k / (2 * Rule.margin (n + 1) * J);
+  d ≤ ↑i % (k / J) ∧ ↑i % (k / J) < k / J - d
+def ToralAbC.Symbolic.Branch.HasBranch : Trees → Prop :=
+fun T => ∃ b, ∀ (n : ℕ), ↑T (Branch.initial b n) = true
+PASS axioms exit 0
