@@ -6,7 +6,9 @@ This research monograph develops a restriction theory for countable Friedman–S
 
 A common finite-head theorem links compact quota repair, entropy-regularized coupling, and common-copy regret for countable junction trees under a finite-head approximation condition. The canonical entropy result also applies without a tail condition. Applications include bounded-degree planar host graphs, a counterexample to complete mixability from scalar projections, and an observable criterion for interval censoring.
 
-The 424-page manuscript has 126 indexed entries. The conservative ledger counts 88 full distinct answers and separates prior-only deductions, absorbed claims, and scoped results. This is not a claim of publication priority or a count of independent proof methods.
+The 431-page edition adds Theorem A.1.3: every Borel action of a countable nilpotent-by-polycyclic group has a hyperfinite orbit relation on the whole space. The proof allows arbitrary stabilizers and includes a wreath product with an infinite-rank kernel and an exponential-growth quotient. It does not settle Weiss’s conjecture for general countable amenable groups.
+
+The book now has 425 numbered results. The original 424-target formalization program is unchanged. The separate problem and credit ledger still has 126 indexed entries and counts 88 full distinct answers; those figures do not count this theorem as a solution of the full Weiss conjecture. The ledger separates prior-only deductions, absorbed claims, and scoped results. It is not a claim of publication priority or a count of independent proof methods.
 
 [Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Browse the TeX source](Source) · [Problem and credit ledger](Count-and-scope.md)
 
