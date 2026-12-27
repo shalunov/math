@@ -1,0 +1,5 @@
+import IU4101LowerWordReadback
+#check IU4101LowerWordReadback.emitted_lookup
+#print axioms IU4101LowerWordReadback.emitted_lookup
+#check IU4101LowerWordReadback.a_kept_key_separates
+#print axioms IU4101LowerWordReadback.a_kept_key_separates

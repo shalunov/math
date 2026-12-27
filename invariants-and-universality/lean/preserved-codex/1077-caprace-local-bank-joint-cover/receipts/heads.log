@@ -1,0 +1,179 @@
++ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true JointCoverHeads.lean
+inductive IU1077.Cap.Development.Incidence.Sewing.Pattern.LocalJoin : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : Pattern P) → (u : D.Face) → D.LocalCorner u → D.LocalCorner u → Prop
+number of parameters: 8
+constructors:
+IU1077.Cap.Development.Incidence.Sewing.Pattern.LocalJoin.tail : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P} {u : D.Face} (t : D.Along u),
+  D.LocalJoin u (D.localFront u t) (D.localNext u (D.localRear u t))
+IU1077.Cap.Development.Incidence.Sewing.Pattern.LocalJoin.tip : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P} {u : D.Face} (t : D.Along u),
+  D.LocalJoin u (D.localNext u (D.localFront u t)) (D.localRear u t)
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Pattern.LocalVertex : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → (D : Pattern P) → D.Face → Type :=
+fun {G} [Group G] {f} {x} {r} {P} D u => Quot (D.LocalJoin u)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.localEquiv : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : Pattern P) → (u : D.Face) → D.LocalVertex u ≃ Fin (D.stemWidth u + 3) :=
+fun {G} [Group G] {f} {x} {r} {P} D u =>
+  { toFun := D.localRank u, invFun := D.localChoose u, left_inv := ⋯, right_inv := ⋯ }
+@Pattern.local_bank_readback : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face),
+  (D.tile u).contour.length = 2 * D.stemWidth u + 3 ∧
+    (∀ (j : D.LocalCorner u),
+        ↑(D.localOcc u j) = D.offset ↑u + ↑j ∧
+          D.port (D.localOcc u j) = D.localPort u j ∧
+            ↑((D.localEquiv u) (D.localClass u j)) =
+              if ↑j ≤ D.stemWidth u + 2 then ↑j else 2 * D.stemWidth u + 3 - ↑j) ∧
+      (∀ (i j : D.LocalCorner u), Relation.EqvGen (D.LocalJoin u) i j ↔ D.z u i = D.z u j) ∧
+        (∀ (j : D.LocalCorner u), ∃! k, ↑k ≤ D.stemWidth u + 2 ∧ Relation.EqvGen (D.LocalJoin u) j k) ∧
+          (∀ (q : D.LocalVertex u), (D.localEquiv u).symm ((D.localEquiv u) q) = q) ∧
+            (∀ (k : Fin (D.stemWidth u + 3)), (D.localEquiv u) ((D.localEquiv u).symm k) = k) ∧
+              ↑((D.localEquiv u) (D.localClass u 0)) = 0 ∧
+                D.localNode u (D.localClass u 0) = x ∧
+                  (∀ (t : D.Along u),
+                      D.localClass u (D.localFront u t) = D.localClass u (D.localNext u (D.localRear u t)) ∧
+                        D.localClass u (D.localNext u (D.localFront u t)) = D.localClass u (D.localRear u t) ∧
+                          ↑((D.localEquiv u) (D.localClass u (D.localFront u t))) = ↑t ∧
+                            ↑((D.localEquiv u) (D.localClass u (D.localNext u (D.localFront u t)))) = ↑t + 1 ∧
+                              D.localClass u (D.localFront u t) ≠ D.localClass u (D.localNext u (D.localFront u t))) ∧
+                    Function.Injective (D.localTriangle u) ∧
+                      (∀ (i : Fin 3),
+                          D.localOcc u (D.localRim u i) = D.rimPos u i ∧
+                            ↑((D.localEquiv u) (D.localTriangle u i)) = D.stemWidth u + ↑i ∧
+                              D.localClass u (D.localNext u (D.localRim u i)) =
+                                  D.localTriangle u (IU1077.Cap.Development.Incidence.following i) ∧
+                                D.localNode u (D.localTriangle u i) = (D.tile u).face.corner i) ∧
+                        (D.stemWidth u = 0 →
+                          Function.Bijective (D.localTriangle u) ∧
+                            D.localClass u 0 = D.localTriangle u 0 ∧ ∀ (i j : D.LocalCorner u), ¬D.LocalJoin u i j)
+@Pattern.local_bank_ranks : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (t : D.Along u),
+  D.localOcc u (D.localFront u t) = D.frontPos u t ∧
+    D.localOcc u (D.localRear u t) = D.rearPos u t ∧
+      D.bankMate (D.frontPos u t) = some (D.rearPos u t) ∧
+        D.bankMate (D.rearPos u t) = some (D.frontPos u t) ∧
+          ↑(D.rearPos u t) = D.offset ↑u + (2 * D.stemWidth u + 2 - ↑t) ∧
+            ↑(D.z u (D.localFront u t)) = ↑t ∧
+              ↑(D.z u (D.localNext u (D.localFront u t))) = ↑t + 1 ∧
+                ↑(D.z u (D.localRear u t)) = ↑t + 1 ∧ ↑(D.z u (D.localNext u (D.localRear u t))) = ↑t
+@Pattern.local_triangle_edge : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (i : Fin 3),
+  D.localClass u (D.localNext u (D.localRim u i)) = D.localTriangle u (IU1077.Cap.Development.Incidence.following i)
+@Pattern.local_range : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face) (i : D.Occ),
+  (∃! j, D.localOcc u j = i) ↔ D.offset ↑u ≤ ↑i ∧ ↑i < D.offset (↑u + 1)
+inductive IU1077.Cap.Development.Incidence.Sewing.Pattern.Splice : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : Pattern P) → Raw.Vertex D.ports → Raw.Vertex D.ports → Prop
+number of parameters: 7
+constructors:
+IU1077.Cap.Development.Incidence.Sewing.Pattern.Splice.base : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P},
+  ∀ n ≤ D.faces.length, D.Splice (Raw.corner D.ports 0) (Raw.corner D.ports (D.offset n))
+IU1077.Cap.Development.Incidence.Sewing.Pattern.Splice.stem : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : Pattern P} (i j : D.Occ),
+  D.bankMate i = some j → D.Splice (Raw.corner D.ports ↑i) (Raw.corner D.ports (↑j + 1))
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Pattern.Joint : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → Pattern P → Type :=
+fun {G} [Group G] {f} {x} {r} {P} D => Quot D.Splice
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.joint : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → (D : Pattern P) → ℕ → D.Joint :=
+fun {G} [Group G] {f} {x} {r} {P} D n => D.project (Raw.corner D.ports n)
+@Pattern.joint_offset : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) {n : ℕ},
+  n ≤ D.faces.length → D.joint (D.offset n) = D.joint 0
+@Pattern.joint_stem : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) {i j : D.Occ},
+  D.bankMate i = some j → D.joint ↑i = D.joint (↑j + 1) ∧ D.joint (↑i + 1) = D.joint ↑j
+@Pattern.joint_represent : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (z : D.Joint),
+  ∃ n ≤ D.ports.length, z = D.joint n
+@Pattern.face_sequence : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (u : D.Face),
+  D.CutSequence (D.tile u).contour fun n => D.joint (D.offset ↑u + n)
+@Pattern.exterior_sequence : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P),
+  D.CutSequence D.boundary fun n => D.joint (D.offset D.faces.length + (D.boundary.length - n))
+@Pattern.border_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (k : Fin D.perimeter.length),
+  ↑(D.borderPos k) = (List.flatMap MarkedFace.contour D.faces).length + (D.boundary.length - 1 - ↑k)
+@Pattern.border_size : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P), D.perimeter.length = D.boundary.length
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.onExterior : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : Pattern P) → Fin D.perimeter.length → D.Address :=
+fun {G} [Group G] {f} {x} {r} {P} D i => Sum.inr i.rev
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.onRim : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → (D : Pattern P) → D.Face → Fin 3 → D.Address :=
+fun {G} [Group G] {f} {x} {r} {P} D u j => Sum.inl (u, j)
+@Pattern.orbit_corner : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (a : D.Address),
+  D.orbitCorner (D.orbit a) = D.joint ↑(D.site a) ∧
+    D.orbitCorner (D.orbit (D.pair a)) = D.joint (↑(D.site a) + 1) ∧
+      D.orbitCorner (D.orbit (D.sigma a)) = D.joint (↑(D.site a) + 1)
+@Pattern.orbit_image : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (y : ↑D.vertices),
+  y ∈ Set.range D.orbitVertex ↔ ∃ a, D.tail (D.atSide a) = ↑y
+@Pattern.empty_contour_orbits : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P),
+  D.ports = [] → IsEmpty D.RhoOrbit ∧ ∀ (y : ↑D.vertices), ↑y = D.root
+@Fin.val_rev : ∀ {n : ℕ} (i : Fin n), ↑i.rev = n - (↑i + 1)
+@Fin.rev_rev : ∀ {n : ℕ} (i : Fin n), i.rev.rev = i
++ sha256sum JointCoverHeads.lean
+ace5a61d8b091fbc1fffc0f2f270bcb2ebe8befb0a0eb7d27b64f81909ab8055  JointCoverHeads.lean
++ echo 'lean exit=0'
+lean exit=0

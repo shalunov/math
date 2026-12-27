@@ -1,0 +1,9 @@
+import IU4101LowerFamilyPlacement
+#check IU4101LowerFamilyPlacement.names_code
+#print axioms IU4101LowerFamilyPlacement.names_code
+#check IU4101LowerFamilyPlacement.covers_names
+#print axioms IU4101LowerFamilyPlacement.covers_names
+#check IU4101LowerFamilyPlacement.set_triples_read
+#print axioms IU4101LowerFamilyPlacement.set_triples_read
+#check IU4101LowerFamilyPlacement.actual_lower_family_separation
+#print axioms IU4101LowerFamilyPlacement.actual_lower_family_separation

@@ -1,0 +1,224 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/endpoint.stdin
+LEAN_PATH original-workspace/symbols/obj:original-workspace/thinning/obj:original-workspace/residual/obj:original-workspace/atomroster/obj:original-workspace/atomtier/obj:original-workspace/intervalprice/obj:original-workspace/coverlower/obj:original-workspace/openprice/obj:original-workspace/rational/obj:original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/endpoint.stdin 0768e0a3456177a17ae6e183ee8d89c830d4faa8f4f8974398a8bee185119d2a
+input obj/IU11122SymbolProjections.olean 30ccc0cc490994d05d9041b3bad621ddd1142b339d7ddb39d07dd6688ce8ca56
+def IU11122.SignedQ : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V s => ∃ a b, 0 < b ∧ (s = IU11122.plusQ a b ∨ 0 < a ∧ s = IU11122.minusQ a b)
+def IU11122.SignedCut : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V x =>
+  (∃ s, V.mem s x) ∧
+    (∃ t, IU11122.SignedQ V t ∧ ¬V.mem t x) ∧
+      (∀ (s : V.obj), V.mem s x → IU11122.SignedQ V s ∧ ∃ t, V.mem t x ∧ IU11122.SignedLT V s t) ∧
+        ∀ (s t : V.obj), IU11122.SignedQ V s → V.mem t x → IU11122.SignedLT V s t → V.mem s x
+def IU11122.ZeroCut : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V z => ∀ (s : V.obj), V.mem s z ↔ IU11122.SignedQ V s ∧ IU11122.SignedLT V s (IU11122.plusQ 0 1)
+def IU11122.Rays : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V X b => IU11121.Generated V.toSets X b (IU11122.SignedRay V X)
+def IU11121.Meas.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M x b y c f => M.Map f x y ∧ ∀ (a : M.obj), M.mem a c → ∃ s, M.mem s b ∧ IU11121.Pre M x f a s
+def IU11122.Slots : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V J Q B π ρ =>
+  V.Product V.omega V.omega J ∧
+    (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) ∧
+      V.Product V.omega Q B ∧ V.Map π J V.omega ∧ V.InjOn π J ∧ V.Map ρ B V.omega ∧ V.InjOn ρ B
+def IU11122.Address : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V π ρ tag n a t => ∃ u, IU11122.Slot V ρ n a u ∧ IU11122.Slot V π tag u t
+def IU11122.addr : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj :=
+fun V π ρ tag n a => V.app π (V.ordered tag (V.app ρ (V.ordered n a)))
+def IU11122.RealChart : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V d S b c E H =>
+  IU11122.SignedChart V d S E ∧
+    IU11122.InvertChart V S E H ∧
+      IU11122.Rays V (V.power V.omega) b ∧
+        IU11122.Rays V S c ∧
+          IU11121.Meas V.toSets (V.power V.omega) b S c E ∧ IU11121.Meas V.toSets S c (V.power V.omega) b H
+def IU11122.PairReader : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S π ρ Y G H =>
+  (∀ (w : V.obj), V.mem w Y ↔ ∃ e l, IU11122.ChartInput V S π ρ w e l) ∧
+    (∃ A, V.Map G Y A) ∧
+      (∃ B, V.Map H Y B) ∧ ∀ (w : V.obj), V.mem w Y → IU11122.ChartInput V S π ρ w (V.app G w) (V.app H w)
+def IU11122.CodeFor : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V E H Y F M e l x =>
+  (∃ a, V.mem a (V.power V.omega) ∧ V.app E a = x) ∧
+    V.mem (V.app H x) Y ∧ V.app F (V.app H x) = e ∧ V.app M (V.app H x) = l
+def IU11122.Observed : (V : IU16410.ZFCModel) → V.obj → V.obj → (V.obj → Prop) → Prop :=
+fun V X b P => ∃ a, V.mem a b ∧ ∀ (z : V.obj), V.mem z X → (V.mem z a ↔ P z)
+def IU11122.SymbolRow : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V Q π ρ H n x u => ∀ (q : V.obj), V.mem q u ↔ V.mem q Q ∧ V.mem (IU11122.addr V π ρ V.one n q) (V.app H x)
+def IU11122.RowFormula : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V Q π ρ H tag n x u =>
+  ∃ w, V.atPair H x w ∧ ∀ (q : V.obj), V.mem q u ↔ V.mem q Q ∧ ∃ t, IU11122.Address V π ρ tag n q t ∧ V.mem t w
+def IU11122.PoolCut : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V Q u =>
+  (∃ q, V.mem q Q ∧ V.mem q u) ∧
+    (∃ q, V.mem q Q ∧ ¬V.mem q u) ∧
+      (∀ (q : V.obj), V.mem q Q → V.mem q u → ∃ r, V.mem r Q ∧ IU11122.LessQ V q r ∧ V.mem r u) ∧
+        ∀ (q : V.obj), V.mem q Q → ∀ (r : V.obj), V.mem r Q → IU11122.LessQ V q r → V.mem r u → V.mem q u
+def IU11122.GoodSymbol : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V Q π ρ H n x => ∃ u, IU11122.SymbolRow V Q π ρ H n x u ∧ IU11122.SignedCut V u
+def IU11122.SymbolOutputRule : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S Q π ρ H tag dflt n x y =>
+  ∃ u, IU11122.RowFormula V Q π ρ H tag n x u ∧ (V.mem u S → y = u) ∧ (¬V.mem u S → y = dflt)
+def IU11122.ProjectionFormula : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S Q π ρ H tag dflt n f =>
+  ∀ (x : V.obj), V.mem x S → ∃ y, V.atPair f x y ∧ IU11122.SymbolOutputRule V S Q π ρ H tag dflt n x y
+structure IU11122.SymbolValues (V : IU16410.ZFCModel) (S β Q π ρ H Y M dflt n f : V.obj) : Prop
+number of parameters: 12
+fields:
+  IU11122.SymbolValues.guard : IU11122.Observed V S β (IU11122.GoodSymbol V Q π ρ H n)
+  IU11122.SymbolValues.row : ∀ (x : V.obj),
+      V.mem x S →
+        ∃! u,
+          IU11122.SymbolRow V Q π ρ H n x u ∧
+            (IU11122.SignedCut V u → V.app f x = u) ∧ (¬IU11122.SignedCut V u → V.app f x = dflt)
+  IU11122.SymbolValues.typed : ∀ (x : V.obj),
+      V.mem x S → V.mem (V.app H x) Y → IU11122.GoodSymbol V Q π ρ H n x ∧ V.app f x = V.app (V.app M (V.app H x)) n
+constructor:
+  IU11122.SymbolValues.mk {V : IU16410.ZFCModel} {S β Q π ρ H Y M dflt n f : V.obj}
+    (guard : IU11122.Observed V S β (IU11122.GoodSymbol V Q π ρ H n))
+    (row :
+      ∀ (x : V.obj),
+        V.mem x S →
+          ∃! u,
+            IU11122.SymbolRow V Q π ρ H n x u ∧
+              (IU11122.SignedCut V u → V.app f x = u) ∧ (¬IU11122.SignedCut V u → V.app f x = dflt))
+    (typed :
+      ∀ (x : V.obj),
+        V.mem x S →
+          V.mem (V.app H x) Y → IU11122.GoodSymbol V Q π ρ H n x ∧ V.app f x = V.app (V.app M (V.app H x)) n) :
+    IU11122.SymbolValues V S β Q π ρ H Y M dflt n f
+IU16410.ZFCModel.relate : ∀ (M : IU16410.ZFCModel) (A B : M.obj) (s : ℕ → M.obj) (P : (ℕ → M.obj) → Prop),
+  (M.D fun u => P (IU16410.push (u 0) (IU16410.push (u 1) fun i => u (i + 5)))) →
+    ∃ r, M.Rel A B r fun x y => P (IU16410.push x (IU16410.push y s))
+@IU16410.ZFCModel.select : ∀ {M : IU16410.ZFCModel} {A B r : M.obj} {P : M.obj → M.obj → Prop},
+  M.Rel A B r P →
+    (∀ (x : M.obj), M.mem x A → ∃ y, M.mem y B ∧ P x y) → ∃ f, M.Map f A B ∧ ∀ (x : M.obj), M.mem x A → P x (M.app f x)
+IU16410.ZFCModel.map_space : ∀ (M : IU16410.ZFCModel) (A B : M.obj), ∃ F, ∀ (f : M.obj), M.mem f F ↔ M.Map f A B
+@IU11122.obs_some : ∀ {V : IU16410.ZFCModel} {b X Y : V.obj},
+  IU11121.Sigma V.toSets X b →
+    IU11122.Enumerated V Y →
+      ∀ {rel : IU16410.CohenRealization.GroundRelation V},
+        IU16410.CohenRealization.InternallyCodedRelation V rel →
+          ∀ (env : ℕ → V.obj),
+            (∀ (i : V.obj), V.mem i Y → IU11122.Observed V X b (rel env i)) →
+              IU11122.Observed V X b fun z => ∃ i, V.mem i Y ∧ rel env i z
+@IU11122.obs_all : ∀ {V : IU16410.ZFCModel} {b X Y : V.obj},
+  IU11121.Sigma V.toSets X b →
+    IU11122.Enumerated V Y →
+      ∀ {rel : IU16410.CohenRealization.GroundRelation V},
+        IU16410.CohenRealization.InternallyCodedRelation V rel →
+          ∀ (env : ℕ → V.obj),
+            (∀ (i : V.obj), V.mem i Y → IU11122.Observed V X b (rel env i)) →
+              IU11122.Observed V X b fun z => ∀ (i : V.obj), V.mem i Y → rel env i z
+@IU11122.real_coordinates : ∀ {V : IU16410.ZFCModel} {d B E F M Q Y H S J α β π ρ : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealChart V d S α β E H → IU11122.PairReader V S π ρ Y F M → IU11122.RealCoordinates V S β H Y F M
+@IU11122.chart_readback : ∀ {V : IU16410.ZFCModel} {k d i z C E F K M Q X Y Z H S W J α β π ρ N O : V.obj},
+  IU11122.SymbolChart V k S z X J W C π Q K ρ N O Z d α β E H →
+    IU11122.PairReader V S π ρ Y F M →
+      V.mem i X →
+        have w := V.app H (V.app Z i);
+        V.mem w Y ∧ V.app F w = V.app C i ∧ V.app M w = V.app N i
+@IU11122.symbol_row_exists : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ α β d E H x n : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealChart V d S α β E H → V.mem n V.omega → V.mem x S → ∃! u, IU11122.SymbolRow V Q π ρ H n x u
+@IU11122.symbol_row_readback : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ H Y G M x n u : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+      IU11122.PairReader V S π ρ Y G M →
+        V.mem n V.omega → V.mem (V.app H x) Y → IU11122.SymbolRow V Q π ρ H n x u → u = V.app (V.app M (V.app H x)) n
+@IU11122.obs_signed_guard : ∀ {V : IU16410.ZFCModel} {Q J B π ρ δ : V.obj},
+  IU11122.Slots V J Q B π ρ → IU11122.Rays V (V.power Q) δ → IU11122.Observed V (V.power Q) δ (IU11122.SignedCut V)
+@IU11122.raw_symbol_graph : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ α β δ d E H n : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealChart V d S α β E H →
+      IU11122.Rays V (V.power Q) δ →
+        V.mem n V.omega →
+          ∃ L,
+            IU11121.Meas V.toSets S β (V.power Q) δ L ∧
+              ∀ (x : V.obj), V.mem x S → IU11122.SymbolRow V Q π ρ H n x (V.app L x)
+@IU11122.obs_good_symbol : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ α β d E H n : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealChart V d S α β E H → V.mem n V.omega → IU11122.Observed V S β (IU11122.GoodSymbol V Q π ρ H n)
+@IU11122.symbol_output_meas : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ α β d E H dflt n f : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+      IU11122.RealChart V d S α β E H →
+        V.mem n V.omega →
+          V.Map f S S →
+            (∀ (x : V.obj), V.mem x S → IU11122.SymbolOutputRule V S Q π ρ H V.one dflt n x (V.app f x)) →
+              IU11121.Meas V.toSets S β S β f
+@IU11122.projection_roster : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ α β d E H dflt : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    IU11122.RealChart V d S α β E H →
+      V.mem dflt S →
+        ∃ K F,
+          (∀ (f : V.obj), V.mem f K ↔ V.Map f S S) ∧
+            V.Map F V.omega K ∧
+              ∀ (n : V.obj),
+                V.mem n V.omega →
+                  ∀ (x : V.obj), V.mem x S → IU11122.SymbolOutputRule V S Q π ρ H V.one dflt n x (V.app (V.app F n) x)
+@IU11122.symbol_projection_readback : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ α β d E H Y G M dflt x y n : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+      IU11122.RealChart V d S α β E H →
+        IU11122.PairReader V S π ρ Y G M →
+          V.mem n V.omega →
+            V.mem x S →
+              IU11122.SymbolOutputRule V S Q π ρ H V.one dflt n x y →
+                V.mem (V.app H x) Y → IU11122.GoodSymbol V Q π ρ H n x ∧ y = V.app (V.app M (V.app H x)) n
+@IU11122.symbol_projections : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ α β d E H Y G M dflt : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+      IU11122.RealChart V d S α β E H →
+        IU11122.PairReader V S π ρ Y G M →
+          V.mem dflt S →
+            ∃ K F,
+              (∀ (f : V.obj), V.mem f K ↔ V.Map f S S) ∧
+                V.Map F V.omega K ∧
+                  ∀ (n : V.obj),
+                    V.mem n V.omega →
+                      IU11121.Meas V.toSets S β S β (V.app F n) ∧
+                        IU11122.SymbolValues V S β Q π ρ H Y M dflt n (V.app F n)
+@IU11122.projection_zero : ∀ {V : IU16410.ZFCModel} {S : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) → ∃ z, V.mem z S ∧ IU11122.ZeroCut V z
+@IU11122.zero_symbol_projections : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ α β d E H Y G M : V.obj},
+  IU11122.Slots V J Q B π ρ →
+    (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+      IU11122.RealChart V d S α β E H →
+        IU11122.PairReader V S π ρ Y G M →
+          ∃ dflt K F,
+            V.mem dflt S ∧
+              IU11122.ZeroCut V dflt ∧
+                (∀ (f : V.obj), V.mem f K ↔ V.Map f S S) ∧
+                  V.Map F V.omega K ∧
+                    ∀ (n : V.obj),
+                      V.mem n V.omega →
+                        IU11121.Meas V.toSets S β S β (V.app F n) ∧
+                          IU11122.SymbolValues V S β Q π ρ H Y M dflt n (V.app F n)
+@IU11122.projection_on_code : ∀ {V : IU16410.ZFCModel} {S Q π ρ β E H Y G M dflt x n f e l : V.obj},
+  V.mem x S →
+    IU11122.SymbolValues V S β Q π ρ H Y M dflt n f → IU11122.CodeFor V E H Y G M e l x → V.app f x = V.app l n
+@IU11122.symbol_chart_projections : ∀ {V : IU16410.ZFCModel} {S Q J B π ρ α β d E H Y G M z k X W C N O Z : V.obj},
+  IU11122.SymbolChart V k S z X J W C π Q B ρ N O Z d α β E H →
+    IU11122.PairReader V S π ρ Y G M →
+      ∃ dflt K F,
+        V.mem dflt S ∧
+          IU11122.ZeroCut V dflt ∧
+            (∀ (f : V.obj), V.mem f K ↔ V.Map f S S) ∧
+              V.Map F V.omega K ∧
+                ∀ (n : V.obj),
+                  V.mem n V.omega →
+                    IU11121.Meas V.toSets S β S β (V.app F n) ∧
+                      IU11122.SymbolValues V S β Q π ρ H Y M dflt n (V.app F n) ∧
+                        ∀ (i : V.obj), V.mem i X → V.app (V.app F n) (V.app Z i) = V.app (V.app N i) n
+'IU11122.obs_signed_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.projection_roster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.symbol_projection_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.symbol_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.zero_symbol_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU11122.symbol_chart_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

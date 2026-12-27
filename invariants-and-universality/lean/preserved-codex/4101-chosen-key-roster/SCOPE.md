@@ -1,0 +1,1 @@
+§4.10.1 scoped: actual internally finite triple roster with unique keys (first semantic appearance) and visible unique original-position numerals, covering every original key from the given internally finite list. Not upper full separation, free extensions or dense Core.

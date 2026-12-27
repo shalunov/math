@@ -1,0 +1,5 @@
+import DouchaCyclicPivotCut16410
+#print axioms IU16410.DouchaMixed.cyclic_pivot_mem
+#print axioms IU16410.DouchaMixed.cyclic_pivot_cancels
+#print axioms IU16410.DouchaMixed.cyclic_pivot_cut_iff
+#print axioms IU16410.DouchaMixed.same_factor_selected_pivot_bound

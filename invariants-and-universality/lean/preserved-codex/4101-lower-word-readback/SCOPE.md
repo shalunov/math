@@ -1,0 +1,1 @@
+§4.10.1 scoped lower visible separation: compare actual restrictions with full ordered key-position vectors. Any one genuine chosen key displayed at a distinguishing lower position forces separate whole restriction bodies when the actual triple integers distinguish original rows; dropping other triples cannot hide it. Actual finite covering-key roster not yet constructed here.

@@ -1,0 +1,9 @@
+import IU4101ChosenKeyRoster
+#check IU4101ChosenKeyRoster.first_code
+#print axioms IU4101ChosenKeyRoster.first_code
+#check IU4101ChosenKeyRoster.triples_code
+#print axioms IU4101ChosenKeyRoster.triples_code
+#check IU4101ChosenKeyRoster.triples_read
+#print axioms IU4101ChosenKeyRoster.triples_read
+#check IU4101ChosenKeyRoster.triples_spec
+#print axioms IU4101ChosenKeyRoster.triples_spec

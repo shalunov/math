@@ -1,0 +1,1 @@
+§4.10.1 scoped actual finite lower-neighbor family separation: concatenate every old finite word internally and produce one actual distinct-key physical augmentation with visible numerals. Distinct lower labels or an actual same-position difference force distinct full restriction bodies. Upper full record separation and unrestricted dense placement remain.
