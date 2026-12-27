@@ -1,0 +1,13 @@
+import IU4101ThirdRecordVisibility
+#check IU4101ThirdRecordVisibility.all_keys2_visible
+#print axioms IU4101ThirdRecordVisibility.all_keys2_visible
+#check IU4101ThirdRecordVisibility.full_trace2
+#print axioms IU4101ThirdRecordVisibility.full_trace2
+#check IU4101ThirdRecordVisibility.restriction2_readback
+#print axioms IU4101ThirdRecordVisibility.restriction2_readback
+#check IU4101ThirdRecordVisibility.restricted_word2_reflects
+#print axioms IU4101ThirdRecordVisibility.restricted_word2_reflects
+#check IU4101ThirdRecordVisibility.restricted_triple2_reflects
+#print axioms IU4101ThirdRecordVisibility.restricted_triple2_reflects
+#check IU4101ThirdRecordVisibility.actual_bounded_record2_separation
+#print axioms IU4101ThirdRecordVisibility.actual_bounded_record2_separation

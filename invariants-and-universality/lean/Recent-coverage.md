@@ -625,6 +625,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual finite rank-two record restriction](preserved-codex/4101-third-restriction/README.md) | Finite restriction preserving actual keys; no third range. |
+| §4.10.1 | [Actual rank-two record separation by one finite lower word](preserved-codex/4101-third-record-visibility/README.md) | Actual bounded visibility; no mixed placement or range theorem. |
 | §8.9.1 | [Actual timed AD, fair Borel probability and ordered obstruction](preserved-codex/891-timed-obstruction/README.md) | Genuine probability and scoped obstruction; does not eliminate RandomInCategory or prove the whole statement. |
 | §4.10.1 | [Actual third-prefix alphabet comparison](preserved-codex/4101-third-alphabet/README.md) | Exact next alphabet agreement, not physical placement. |
 | §4.10.1 | [Actual rank-two profile and finite visibility](preserved-codex/4101-third-profile/README.md) | Exact physical profile and bounded finite visibility; not a range map. |

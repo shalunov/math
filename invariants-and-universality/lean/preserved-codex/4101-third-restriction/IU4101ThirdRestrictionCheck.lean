@@ -1,0 +1,13 @@
+import IU4101ThirdRestriction
+#check IU4101ThirdRestriction.restrict_letter2_code
+#print axioms IU4101ThirdRestriction.restrict_letter2_code
+#check IU4101ThirdRestriction.restrict_word2_read
+#print axioms IU4101ThirdRestriction.restrict_word2_read
+#check IU4101ThirdRestriction.places2_read
+#print axioms IU4101ThirdRestriction.places2_read
+#check IU4101ThirdRestriction.restrict_record2_code
+#print axioms IU4101ThirdRestriction.restrict_record2_code
+#check IU4101ThirdRestriction.trace2_exact
+#print axioms IU4101ThirdRestriction.trace2_exact
+#check IU4101ThirdRestriction.trace2_order
+#print axioms IU4101ThirdRestriction.trace2_order

@@ -1,0 +1,1 @@
+Exactly the printed rank-two restriction to a lower finite word, genuine marker/actual tag vectors, exact visible keys and original order, numerical internal code. No finite table joint incidence, third-cut range or whole.

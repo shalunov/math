@@ -1,0 +1,1 @@
+The printed rank-two finite visibility producer: from any bounded original record bank actual finite lower word retains every true key and reflects equality of all semantic records from exact finite restrictions. Same original rank-one tagged alphabet, no fabricated chart assumption. Mixed table and output RangeInto not yet.
