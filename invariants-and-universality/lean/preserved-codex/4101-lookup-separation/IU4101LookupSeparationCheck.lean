@@ -1,0 +1,9 @@
+import IU4101LookupSeparation
+#check IU4101LookupSeparation.large_field_exact
+#print axioms IU4101LookupSeparation.large_field_exact
+#check IU4101LookupSeparation.lawful_from_visible_distinctions
+#print axioms IU4101LookupSeparation.lawful_from_visible_distinctions
+#check IU4101LookupSeparation.actual_lookup_from_visible_distinctions
+#print axioms IU4101LookupSeparation.actual_lookup_from_visible_distinctions
+#check IU4101LookupSeparation.finite_visible_restriction
+#print axioms IU4101LookupSeparation.finite_visible_restriction

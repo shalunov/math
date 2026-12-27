@@ -1,0 +1,9 @@
+import IU4101SuccessorCircuit
+#check IU4101SuccessorCircuit.actual_raw_mask_bit
+#print axioms IU4101SuccessorCircuit.actual_raw_mask_bit
+#check IU4101SuccessorCircuit.any_witness_exact
+#print axioms IU4101SuccessorCircuit.any_witness_exact
+#check IU4101SuccessorCircuit.truth_semantics
+#print axioms IU4101SuccessorCircuit.truth_semantics
+#check IU4101SuccessorCircuit.actual_successor_membership_circuit
+#print axioms IU4101SuccessorCircuit.actual_successor_membership_circuit

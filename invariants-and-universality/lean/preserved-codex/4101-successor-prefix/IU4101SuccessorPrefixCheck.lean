@@ -1,0 +1,13 @@
+import IU4101SuccessorPrefix
+#check IU4101SuccessorPrefix.first_successor_not_scheduled
+#print axioms IU4101SuccessorPrefix.first_successor_not_scheduled
+#check IU4101SuccessorPrefix.first_successor_has_no_parent
+#print axioms IU4101SuccessorPrefix.first_successor_has_no_parent
+#check IU4101SuccessorPrefix.designated_first_roster
+#print axioms IU4101SuccessorPrefix.designated_first_roster
+#check IU4101SuccessorPrefix.first_mask_payload_exact
+#print axioms IU4101SuccessorPrefix.first_mask_payload_exact
+#check IU4101SuccessorPrefix.first_families_exact
+#print axioms IU4101SuccessorPrefix.first_families_exact
+#check IU4101SuccessorPrefix.exact_second_prefix
+#print axioms IU4101SuccessorPrefix.exact_second_prefix

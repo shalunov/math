@@ -1,0 +1,9 @@
+import IU4101FirstSuccessorObservation
+#check IU4101FirstSuccessorObservation.tagged_hold_value
+#print axioms IU4101FirstSuccessorObservation.tagged_hold_value
+#check IU4101FirstSuccessorObservation.full_rho_same_set
+#print axioms IU4101FirstSuccessorObservation.full_rho_same_set
+#check IU4101FirstSuccessorObservation.test_word_exact
+#print axioms IU4101FirstSuccessorObservation.test_word_exact
+#check IU4101FirstSuccessorObservation.actual_first_successor_testword
+#print axioms IU4101FirstSuccessorObservation.actual_first_successor_testword
