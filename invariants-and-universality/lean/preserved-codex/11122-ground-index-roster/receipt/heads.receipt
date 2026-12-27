@@ -1,0 +1,190 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/heads.stdin
+LEAN_PATH original-workspace/indices/obj:original-workspace/groundjoin/obj:original-workspace/symbols/obj:original-workspace/thinning/obj:original-workspace/residual/obj:original-workspace/atomroster/obj:original-workspace/atomtier/obj:original-workspace/intervalprice/obj:original-workspace/coverlower/obj:original-workspace/openprice/obj:original-workspace/rational/obj:original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/heads.stdin 1c12dcee130945fd8f2c04ac4d33986255c57b3251167fca181dc549d7784aa4
+input obj/IU11122GroundIndexRoster.olean 1cb5289e5fa0a177eed2c0aaa3b907e38ec69945183fe06a63cb2c10125ec8f9
+structure IU11122.IndexRestriction (V : IU16410.ZFCModel) (k z C I C₀ f h : V.obj) : Prop
+number of parameters: 8
+fields:
+  IU11122.IndexRestriction.indices : ∀ (i : V.obj), V.mem i I ↔ V.mem i k ∧ ∃ y, V.atPair z i y ∧ V.mem y C
+  IU11122.IndexRestriction.values : ∀ (i : V.obj), V.mem i I ↔ V.mem i k ∧ V.mem (V.app z i) C
+  IU11122.IndexRestriction.codes : ∀ (y : V.obj), V.mem y C₀ ↔ V.mem y C ∧ ∃ i, V.mem i k ∧ V.atPair z i y
+  IU11122.IndexRestriction.graph : ∀ (i y : V.obj), V.atPair f i y ↔ V.mem i I ∧ V.atPair z i y
+  IU11122.IndexRestriction.forward : V.Map f I C₀
+  IU11122.IndexRestriction.injective : V.InjOn f I
+  IU11122.IndexRestriction.onto : V.Onto f I C₀
+  IU11122.IndexRestriction.entry : ∀ (i : V.obj), V.mem i I → V.app f i = V.app z i
+  IU11122.IndexRestriction.backward : V.Map h C₀ I
+  IU11122.IndexRestriction.back_inj : V.InjOn h C₀
+  IU11122.IndexRestriction.back_onto : V.Onto h C₀ I
+  IU11122.IndexRestriction.left : ∀ (i : V.obj), V.mem i I → V.app h (V.app f i) = i
+  IU11122.IndexRestriction.right : ∀ (y : V.obj), V.mem y C₀ → V.app f (V.app h y) = y
+  IU11122.IndexRestriction.count : V.AtMost I V.omega
+  IU11122.IndexRestriction.code_count : V.AtMost C₀ V.omega
+constructor:
+  IU11122.IndexRestriction.mk {V : IU16410.ZFCModel} {k z C I C₀ f h : V.obj}
+    (indices : ∀ (i : V.obj), V.mem i I ↔ V.mem i k ∧ ∃ y, V.atPair z i y ∧ V.mem y C)
+    (values : ∀ (i : V.obj), V.mem i I ↔ V.mem i k ∧ V.mem (V.app z i) C)
+    (codes : ∀ (y : V.obj), V.mem y C₀ ↔ V.mem y C ∧ ∃ i, V.mem i k ∧ V.atPair z i y)
+    (graph : ∀ (i y : V.obj), V.atPair f i y ↔ V.mem i I ∧ V.atPair z i y) (forward : V.Map f I C₀)
+    (injective : V.InjOn f I) (onto : V.Onto f I C₀) (entry : ∀ (i : V.obj), V.mem i I → V.app f i = V.app z i)
+    (backward : V.Map h C₀ I) (back_inj : V.InjOn h C₀) (back_onto : V.Onto h C₀ I)
+    (left : ∀ (i : V.obj), V.mem i I → V.app h (V.app f i) = i)
+    (right : ∀ (y : V.obj), V.mem y C₀ → V.app f (V.app h y) = y) (count : V.AtMost I V.omega)
+    (code_count : V.AtMost C₀ V.omega) : IU11122.IndexRestriction V k z C I C₀ f h
+@IU11122.restrict_symbol_indices : ∀ {V : IU16410.ZFCModel} {S C k z : V.obj},
+  IU11122.Symbols V k S z → V.AtMost C V.omega → ∃ I C₀ f h, IU11122.IndexRestriction V k z C I C₀ f h
+@IU11122.empty_index_restriction : ∀ {V : IU16410.ZFCModel} {C I C₀ f h k z : V.obj},
+  IU11122.IndexRestriction V k z C I C₀ f h → k = V.empty → I = V.empty ∧ C₀ = V.empty
+def IU11122.StoredIndices : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V k S z W A N x l =>
+  (∃ r s, V.app W x = V.ordered (V.app A x) (V.ordered l r) ∧ IU11122.Roster V k s l) ∧
+    IU11122.RowsAt V k S z l (V.app N x) ∧ ∀ (a m r : V.obj), V.app W x = V.ordered a (V.ordered m r) → l = m
+@IU11122.stored_indices : ∀ {V : IU16410.ZFCModel} {X S β K k z J W A π Q B ρ N O d α e R L T P x : V.obj},
+  IU11122.CodeMap V k X J L T W P A →
+    IU11122.SymbolChart V k S z X J W A π Q B ρ N O K d α β e R →
+      V.mem x X → ∃ l, IU11122.StoredIndices V k S z W A N x l
+@IU11122.stored_indices_empty : ∀ {V : IU16410.ZFCModel} {S k z W A N x l : V.obj},
+  IU11122.StoredIndices V k S z W A N x l →
+    k = V.empty → l = V.empty ∧ ∀ (n : V.obj), V.mem n V.omega → IU11122.ZeroCut V (V.app (V.app N x) n)
+def IU11122.RestrictedRow : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V I C₀ z h N x l =>
+  V.Map l V.omega I ∧
+    ∀ (n : V.obj),
+      V.mem n V.omega →
+        V.mem (V.app l n) I ∧
+          V.mem (V.app (V.app N x) n) C₀ ∧
+            V.app (V.app N x) n = V.app z (V.app l n) ∧ V.app h (V.app (V.app N x) n) = V.app l n
+@IU11122.restrict_stored_indices : ∀ {V : IU16410.ZFCModel} {S C I C₀ f h k z W A N x l : V.obj},
+  IU11122.IndexRestriction V k z C I C₀ f h →
+    IU11122.StoredIndices V k S z W A N x l →
+      k ≠ V.empty →
+        (∀ (n : V.obj), V.mem n V.omega → V.mem (V.app (V.app N x) n) C) → IU11122.RestrictedRow V I C₀ z h N x l
+def IU11122.IndexTargets : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V k I U => (k = V.empty → U = V.singleton V.empty) ∧ (k ≠ V.empty → ∀ (l : V.obj), V.mem l U ↔ V.Map l V.omega I)
+IU11122.index_targets : ∀ (V : IU16410.ZFCModel) (k I : V.obj), ∃ U, IU11122.IndexTargets V k I U
+def IU11122.ReadList : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V W x l => ∃ w a r u, V.atPair W x w ∧ w = V.ordered a u ∧ u = V.ordered l r
+IU11122.dReadList : ∀ (V : IU16410.ZFCModel) (W x l : ℕ), V.D fun s => IU11122.ReadList V (s W) (s x) (s l)
+structure IU11122.RetainedRosters (V : IU16410.ZFCModel) (k S z W A N E' I C₀ h U D : V.obj) : Prop
+number of parameters: 13
+fields:
+  IU11122.RetainedRosters.target : IU11122.IndexTargets V k I U
+  IU11122.RetainedRosters.family : V.Map D E' U
+  IU11122.RetainedRosters.stored : ∀ (x : V.obj), V.mem x E' → IU11122.StoredIndices V k S z W A N x (V.app D x)
+  IU11122.RetainedRosters.dummy : k = V.empty →
+      I = V.empty ∧
+        C₀ = V.empty ∧
+          ∀ (x : V.obj),
+            V.mem x E' → V.app D x = V.empty ∧ ∀ (n : V.obj), V.mem n V.omega → IU11122.ZeroCut V (V.app (V.app N x) n)
+  IU11122.RetainedRosters.active : k ≠ V.empty →
+      ∀ (x : V.obj), V.mem x E' → IU11122.RestrictedRow V I C₀ z h N x (V.app D x)
+  IU11122.RetainedRosters.vacant : k ≠ V.empty → I = V.empty → E' = V.empty
+constructor:
+  IU11122.RetainedRosters.mk {V : IU16410.ZFCModel} {k S z W A N E' I C₀ h U D : V.obj}
+    (target : IU11122.IndexTargets V k I U) (family : V.Map D E' U)
+    (stored : ∀ (x : V.obj), V.mem x E' → IU11122.StoredIndices V k S z W A N x (V.app D x))
+    (dummy :
+      k = V.empty →
+        I = V.empty ∧
+          C₀ = V.empty ∧
+            ∀ (x : V.obj),
+              V.mem x E' →
+                V.app D x = V.empty ∧ ∀ (n : V.obj), V.mem n V.omega → IU11122.ZeroCut V (V.app (V.app N x) n))
+    (active : k ≠ V.empty → ∀ (x : V.obj), V.mem x E' → IU11122.RestrictedRow V I C₀ z h N x (V.app D x))
+    (vacant : k ≠ V.empty → I = V.empty → E' = V.empty) : IU11122.RetainedRosters V k S z W A N E' I C₀ h U D
+@IU11122.retained_rosters : ∀ {V : IU16410.ZFCModel}
+  {X S β K C I C₀ f h E' k z J W A π Q B ρ N O d α e R L T P : V.obj},
+  IU11122.CodeMap V k X J L T W P A →
+    IU11122.SymbolChart V k S z X J W A π Q B ρ N O K d α β e R →
+      IU11122.IndexRestriction V k z C I C₀ f h →
+        V.sub E' X →
+          (∀ (x : V.obj), V.mem x E' → ∀ (n : V.obj), V.mem n V.omega → V.mem (V.app (V.app N x) n) C) →
+            ∃ U D, IU11122.RetainedRosters V k S z W A N E' I C₀ h U D
+@IU11122.checked_index_data : ∀ {V : IU16410.ZFCModel} {C I C₀ f h k z : V.obj} {ord : IU11121.Forcing.Order V.toSets}
+  (pres : IU11121.Extension.Presentation ord) {filterSet : Set V.obj} (gen : IU11121.Forcing.Generic ord filterSet),
+  IU11122.IndexRestriction V k z C I C₀ f h →
+    (IU11121.Extension.extension pres gen).AtMost (IU11121.Extension.check pres gen I)
+        (IU11121.Extension.extension pres gen).omega ∧
+      (IU11121.Extension.extension pres gen).AtMost (IU11121.Extension.check pres gen C₀)
+          (IU11121.Extension.extension pres gen).omega ∧
+        (IU11121.Extension.extension pres gen).Map (IU11121.Extension.check pres gen f)
+            (IU11121.Extension.check pres gen I) (IU11121.Extension.check pres gen C₀) ∧
+          (IU11121.Extension.extension pres gen).Map (IU11121.Extension.check pres gen h)
+              (IU11121.Extension.check pres gen C₀) (IU11121.Extension.check pres gen I) ∧
+            (∀ (i : V.obj),
+                (IU11121.Extension.extension pres gen).mem (IU11121.Extension.check pres gen i)
+                    (IU11121.Extension.check pres gen I) ↔
+                  V.mem i k ∧ V.mem (V.app z i) C) ∧
+              (∀ (i : V.obj),
+                  V.mem i I →
+                    (IU11121.Extension.extension pres gen).app (IU11121.Extension.check pres gen f)
+                        (IU11121.Extension.check pres gen i) =
+                      IU11121.Extension.check pres gen (V.app z i)) ∧
+                (∀ (y : V.obj),
+                    V.mem y C₀ →
+                      (IU11121.Extension.extension pres gen).app (IU11121.Extension.check pres gen h)
+                          (IU11121.Extension.check pres gen y) =
+                        IU11121.Extension.check pres gen (V.app h y)) ∧
+                  ∀ (i : V.obj),
+                    V.mem i I →
+                      (IU11121.Extension.extension pres gen).app (IU11121.Extension.check pres gen h)
+                          (IU11121.Extension.check pres gen (V.app z i)) =
+                        IU11121.Extension.check pres gen i
+@IU11122.checked_retained_sets : ∀ {V : IU16410.ZFCModel} {S E H I C₀ h D U E' k z W A N : V.obj}
+  {ord : IU11121.Forcing.Order V.toSets} (pres : IU11121.Extension.Presentation ord) {filterSet : Set V.obj}
+  (gen : IU11121.Forcing.Generic ord filterSet),
+  IU11121.Diff V.toSets E H E' →
+    IU11122.RetainedRosters V k S z W A N E' I C₀ h U D →
+      IU11121.Diff (IU11121.Extension.extension pres gen).toSets (IU11121.Extension.check pres gen E)
+          (IU11121.Extension.check pres gen H) (IU11121.Extension.check pres gen E') ∧
+        (∀ (x : V.obj),
+            (IU11121.Extension.extension pres gen).mem (IU11121.Extension.check pres gen x)
+                (IU11121.Extension.check pres gen H) ↔
+              V.mem x H) ∧
+          (∀ (x : V.obj),
+              (IU11121.Extension.extension pres gen).mem (IU11121.Extension.check pres gen x)
+                  (IU11121.Extension.check pres gen E') ↔
+                V.mem x E') ∧
+            (IU11121.Extension.extension pres gen).Map (IU11121.Extension.check pres gen D)
+                (IU11121.Extension.check pres gen E') (IU11121.Extension.check pres gen U) ∧
+              (∀ (x : V.obj),
+                  V.mem x E' →
+                    (IU11121.Extension.extension pres gen).app (IU11121.Extension.check pres gen D)
+                        (IU11121.Extension.check pres gen x) =
+                      IU11121.Extension.check pres gen (V.app D x)) ∧
+                (k ≠ V.empty →
+                  ∀ (x : V.obj),
+                    V.mem x E' →
+                      (IU11121.Extension.extension pres gen).Map
+                        ((IU11121.Extension.extension pres gen).app (IU11121.Extension.check pres gen D)
+                          (IU11121.Extension.check pres gen x))
+                        (IU11121.Extension.extension pres gen).omega (IU11121.Extension.check pres gen I))
+@IU11122.ground_index_roster : ∀ {V : IU16410.ZFCModel}
+  {X b μ S β g E K Z k z J W A π Q B ρ N O d α e R Y G M L T P : V.obj},
+  IU11122.CodeMap V k X J L T W P A →
+    IU11122.SymbolChart V k S z X J W A π Q B ρ N O K d α β e R →
+      IU11122.PairReader V S π ρ Y G M →
+        IU11121.Probability V.toSets X b μ →
+          IU11121.Meas V.toSets X b S β g →
+            V.sub E X →
+              (∀ (x : V.obj), V.mem x E → V.app g x = V.app K x) →
+                V.sub Z S →
+                  IU11122.UniversallyNullOn V S β Z →
+                    (∀ (x : V.obj), V.mem x X → ∀ (n : V.obj), V.mem n V.omega → V.mem (V.app (V.app N x) n) Z) →
+                      ∃ L' F H C E' I C₀ f h U D,
+                        IU11122.AgreedSymbols V X b S β Q π ρ R Y M N K g E L' F ∧
+                          V.mem H b ∧
+                            V.app μ H = V.empty ∧
+                              IU11121.Diff V.toSets E H E' ∧
+                                V.sub E' E ∧
+                                  V.sub C Z ∧
+                                    V.AtMost C V.omega ∧
+                                      V.mem C β ∧
+                                        (∀ (x : V.obj),
+                                            V.mem x E' →
+                                              ∀ (n : V.obj), V.mem n V.omega → V.mem (V.app (V.app N x) n) C) ∧
+                                          (IU11122.NoNullHull V b μ E → IU11122.NoNullHull V b μ E') ∧
+                                            IU11122.IndexRestriction V k z C I C₀ f h ∧
+                                              IU11122.RetainedRosters V k S z W A N E' I C₀ h U D
+exit 0

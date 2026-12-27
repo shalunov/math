@@ -626,6 +626,8 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Actual restricted ground index roster](preserved-codex/11122-ground-index-roster/README.md) | Exact original ground bijection, list recovery on E′, old membership and countability including the zero marker. No agreement, extension measurability, forcing or whole. |
+| §4.10.1 | [Actual single-roster matching completion](preserved-codex/4101-finite-permutation/README.md) | One original internal omega permutation completes the prescribed finite same-rank matching, with exact retained pairs. No whole-tree or Core action. |
 | §16.4.10 | [Actual one-node ambient tree reconstruction and budget](preserved-codex/16410-doucha-ambient-pivot-tree/README.md) | Actual single-node tree reconstruction with both products, all row roles and full budget; unchanged old tree law iff the selected endpoint tests, not automatic. No norm or whole. |
 | §4.10.1 | [Actual physical limit vertex](preserved-codex/4101-limit-actual-path/README.md) | One original physical limit path extends the prescribed prefix and realizes intrinsic parent/child incidences and consistent next-rank edges under old-digit agreement. No Core or whole. |
 | §8.11.1 | [Actual closed-challenge arena](preserved-codex/8111-closed-challenge-arena/README.md) | Actual pruned challenge tree and model-finite fixing/clopen decision for supplied internally closed payoff and Choice. No full cover, strategy lift or whole. |

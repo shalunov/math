@@ -1,0 +1,7 @@
+import IU4101FinitePermutation
+#check IU4101FinitePermutation.completed_code
+#print axioms IU4101FinitePermutation.completed_code
+#check IU4101FinitePermutation.completed_exact
+#print axioms IU4101FinitePermutation.completed_exact
+#check IU4101FinitePermutation.actual_permutation
+#print axioms IU4101FinitePermutation.actual_permutation

@@ -1,0 +1,18 @@
+# §11.12.2 · Ground index restriction and original lists
+
+The endpoint is IU11122.ground_index_roster at src/IU11122GroundIndexRoster.lean L16. It implements the ground index restriction step in geo:l:random, Geometry-of-Measure-Extensions.tex, Git blob da972ca469bce352e9ab5ee6363e88fdb1e833f6. The ground model V and its omega, maps and sets are used throughout.
+
+The input CodeMap and SymbolChart share W and A. The chart supplies the actual symbol injection z on k. As in ground_symbol_thinning the inputs include the same PairReader, probability on X, measurable g agreeing with K on E within X, and universally null Z in the signed space containing all the original symbol entries. The endpoint keeps the resulting measurable null patch H, difference E' and countable measurable C within Z. The no-null-hull implication stays with the original probability.
+
+* IU11122IndexRestriction L14–93. Two uses of Separation define I and C₀ via the graph of z. The graph of f is exactly the restriction of z to I. The inverse h is defined on C₀, the intersection of C with the image of k. Both inverse laws hold. The injection into C₀ and the bound inherited from C give internal countability of I.
+* IU11122StoredIndices L14–64. The existing original_roster and SymbolChart.rows give the actual list from the nested pair W(x). Ordered pair injectivity proves uniqueness. In the active case each retained entry belongs to I, its symbol belongs to C₀ and h recovers it at that same position. No position is discarded.
+* IU11122RetainedRosters L14–83. ReadList uses a graph witness for W and both ordered pairs. Its definability proof permits relate and select over E' into a bounded target U. For nonempty k this is the internal map space from omega to I. For empty k it is the singleton of the empty marker. The selected graph D is tied to the unique stored lists. Empty k gives empty I and C₀ and zero dummy symbols. If k is nonempty but I is empty then E' is empty. No surjection onto the empty set is used.
+* IU11122CheckedIndices L21–66. Two separate results under an actual Presentation and Generic check the old sets and maps. They cover injection bounds, membership, difference, application and the type of the old family. The main ground result requires no generic.
+
+Agreement existence, extension evaluation on random inputs, transfer of measurability or nullity, forcing preservation and the full numbered lemma are outside this result.
+
+## Source and checks
+
+The direct predecessor IU11122GroundSymbolThinning has Git blob 1979ce1f5ee04a952b431e4c0cf21687825bbf5c at shalunov/math 85e673446efa57f10e9585cabdf0b39ddbc78429. IU11122SymbolRoster has Git blob 1439190048830d2a7eaeae3ce4fa9a964e706ed8 at 700caccd49738ec55ec64a7bc64d3e31519dbad6. The 324 frozen providers in receipt/inputs.tsv have source and object identities, direct imports, public commit and path, and reachability. The 320 entries in receipt/order.txt are the 315 reachable predecessors followed by the five modules of modules.txt. The five new sources have 15,805 bytes in total.
+
+Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 are pinned in the receipts. check.py records strict trust-zero compilation and separate named leanchecker replay of each new module. export.py records the 40 declaration audits including 11 theorems, the heads and the expanded endpoint checks. inventory.py binds sources, objects, provider order and receipts in the original workspace. The portable delivery omits all compiled objects and unchanged public providers. Object digests remain in the original manifest and tables. INDEX/members.tsv lists the portable originals including the original manifest itself.

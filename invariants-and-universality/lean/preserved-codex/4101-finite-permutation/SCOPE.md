@@ -1,0 +1,1 @@
+Data-free temporary completion on a genuine old omega roster, by pairing the increasing enumerations of the two complements. Actual internal graph extends arbitrary consistent coded finite matching; no Core density claimed.
