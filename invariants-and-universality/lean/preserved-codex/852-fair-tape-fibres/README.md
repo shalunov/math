@@ -1,0 +1,3 @@
+# §8.5.2 — All fibres on an internal fair tape (scope only)
+
+[Exact checked endpoint](src/K852Final.lean#L56) bounds all points in each countable fibre along the original internally sampled graph with an actual supplied fair law and gives the resulting transfer for a matching representation and sampler. The general production of such sampling data is not asserted in this packet. [Original scope](README.original.md), [59 original provider pins](dependencies.tsv), [16 strict and named checks](final/manifest.tsv), and [150 audit reports](final/axioms.tsv) are all preserved. No replay was run for publication.

@@ -617,6 +617,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.5.2 | [All fibres on original fair tapes](preserved-codex/852-fair-tape-fibres/src/K852Final.lean) | Actual same-model bound for all points of each fibre under a supplied sampler graph and matching law; producing the general sampler remains. |
+| §8.11.1 | [Internal DC projection and board codes](preserved-codex/8111-dc-projection/src/D8111Boards.lean) | Actual Borel payoff/board and counterplay codes under the stated Borel incidence and section inputs. No DC lower or whole claim. |
+| §4.10.1 | [All local target charts](preserved-codex/4101-product-rows/IU4101ProductRows.lean) | Actual all earlier target charts and same-model local selection under the original ladders. Global RangeInto/Simultaneous remain. |
+| §2.2.5 | [Orbit block capture](preserved-codex/225-block-capture/IU225BlockCapture.lean) | Actual fixed block support conditional on FiniteSlices. No principal extraction or numbered credit. |
 | §A.2.1 | [Smooth family](preserved-codex/a21-smooth-symbolic/smooth/src/IUTreeFamily.lean), [symbolic finite-language family](preserved-codex/a21-smooth-symbolic/symbolic/src/IUSymbolic.lean) | Actual fixed-area-torus smooth family and concrete finite symbolic preword/branch reflection on its exact same parameters. Not infinite classification or the full appendix result. [Exact verification](preserved-codex/a21-smooth-symbolic/README.md). |
 | §4.10.1 | [Actual target C[1] chart and selection](preserved-codex/4101-target-rows/IU4101TargetRows.lean) | Literal Selects for every original full relation on arbitrary actual physical raw source height at the first positive target rank; higher ranks and RangeInto remain. |
 | §2.2.5 | [Paired orbit and base tests](preserved-codex/225-orbit-tests/IU225OrbitPairTest.lean) | Genuine sample comparisons for actual Arrow+Pushes under AD. No principal extraction or numbered conclusion. [Original checks](preserved-codex/225-orbit-tests/README.md). |

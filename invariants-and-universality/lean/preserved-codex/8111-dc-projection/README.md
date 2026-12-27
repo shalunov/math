@@ -1,0 +1,3 @@
+# §8.11.1 — Internal projection, Borel boards and DC strategy transfer (scope only)
+
+[Exact checked endpoint](src/D8111Boards.lean#L76) builds internal Borel payoff/evaluation and board codes under DC and the stated Borel incidence and section inputs. The separate checked transitive-common-ω comparison preserves those Borel code semantics and transfers strategies. This packet does not produce all winning strategies or the missing DC lower bound. [Original scope](README.original.md), [actual source order with 65 unchanged inputs and 37 new checked modules](source-order.tsv), [named proof audit](axioms.tsv), and source-bound strict/named logs are retained. The serialized objects are hash-recorded but not copied into Git. No checks were repeated for publication.

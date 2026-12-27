@@ -1,0 +1,261 @@
+all_fibres_on_fair_tapes : ∀ (M : Model),
+  AD M →
+    ∀ (Y q g s coin : M.obj),
+      IU851.Surjection M Y q →
+        IU851.CountableFibres M Y q →
+          Assignment M g →
+            IU851.Into M (IU851.C M) (IU851.C M) s →
+              IU851.Fair M coin →
+                ∃ H,
+                  Graph (val M H) H ∧
+                    Evidence M coin q g s (val M H) ∧
+                      IU851.CompletedAt M coin (IU851.pre M s (IU851.pre M q (good M Y q g (val M H)))) M.one ∧
+                        (∃ D,
+                            IU851.Borel M D ∧
+                              IU823FO.read M coin D = M.empty ∧
+                                ∀ (a : Real M),
+                                  ¬M.mem a.v D →
+                                    ∀ (t : M.obj),
+                                      M.mem t (IU851.C M) →
+                                        IU823FO.read M q t = IU823FO.read M q (IU823FO.read M s a.v) →
+                                          Graph (val M (IU823FO.read M g t)) (IU823FO.read M g t) ∧
+                                            ∃ k, ∀ (n : N M), k ≤ n → val M (IU823FO.read M g t) n ≤ val M H n) ∧
+                          ∀ (W μ : M.obj),
+                            RepresentsBy M Y q W μ →
+                              Samples M coin μ s →
+                                M.mem (good M Y q g (val M H)) W ∧
+                                  IU851.Often M W fun y =>
+                                    ∀ (t : M.obj),
+                                      M.mem t (IU851.fibre M q y) →
+                                        ∃ k, ∀ (n : N M), k ≤ n → val M (IU823FO.read M g t) n ≤ val M H n
+IU821FO.printed_local_selection_measure_821.{u} (M : Model) (ad : AD M) (R : M.obj) (_typed : Typed M R)
+  (total : Total M R) : MeasurePart M R
+IU852FO.diagonal.{u} {M : Model} {Y q y : M.obj} (g : M.obj) (small : IU851.CountableFibres M Y q) (hy : M.mem y Y) :
+  ∃ h, Inside h ∧ Dominates M q g y h
+IU852FO.all_fibres.{u} (M : Model) (ad : AD M) (Y q g s : M.obj) (onto : IU851.Surjection M Y q)
+  (small : IU851.CountableFibres M Y q) (map : IU851.Into M (IU851.C M) (IU851.C M) s) :
+  ∃ h,
+    Inside h ∧
+      ∃ B,
+        Small B ∧
+          Data M q g s h B ∧
+            ∀ (a : Real M),
+              ¬AllOpen B a →
+                M.mem (point M q s a) (good M Y q g h) ∧
+                  ∀ (t : M.obj), M.mem t (IU851.fibre M q (point M q s a)) → EventuallyLE (val M (IU823FO.read M g t)) h
+IU852FO.law_least.{u} {M : Model} {G μ : M.obj} {C : Real M} (ad : AD M) (law : IU851.Fair M μ) (c : Borel G C) :
+  ∃ h, Inside h ∧ LawQuantiles M μ G h
+IU852FO.law_series.{u} {M : Model} {G μ : M.obj} {C : Real M} {h : Fn M} (law : IU851.Fair M μ) (c : Borel G C)
+  (r : Inside h) (q : LawQuantiles M μ G h) (k : N M) :
+  BSet (Later M G h k) ∧ Upper M (IU823FO.read M μ (event (Later M G h k))) 1 (pow (S k))
+IU852FO.small_null.{u} {M : Model} {E : Real M} {μ : M.obj} (law : IU851.Fair M μ) (e : Small E) :
+  IU851.Borel M (event (AllOpen E)) ∧ IU823FO.read M μ (event (AllOpen E)) = M.empty
+IU852FO.law_exception.{u} {M : Model} {G μ : M.obj} {C : Real M} {h : Fn M} (law : IU851.Fair M μ) (c : Borel G C)
+  (r : Inside h) (q : LawQuantiles M μ G h) :
+  BSet (UnboundedAt M G h) ∧ IU823FO.read M μ (event (UnboundedAt M G h)) = M.empty
+IU852FO.induced_often.{u} {M : Model} {Y q g s coin W : M.obj} {h : Fn M} (map : IU851.Into M (IU851.C M) (IU851.C M) s)
+  (law : IU851.Fair M coin) (r : Inside h) (v : ConullOnFibres M coin Y q g s h)
+  (induced : ∀ (A : M.obj), M.sub A Y → IU851.CompletedAt M coin (IU851.pre M s (IU851.pre M q A)) (IU851.ind M W A)) :
+  IU851.Often M W (OnFibre M q g h)
+IU852FO.push_completed.{u} {M : Model} {Y W q g s μ coin : M.obj} {h : Fn M} (law : IU851.Fair M coin)
+  (map : IU851.Into M (IU851.C M) (IU851.C M) s) (r : Inside h) (v : ConullOnFibres M coin Y q g s h)
+  (rep : RepresentsBy M Y q W μ) (sample : Samples M coin μ s) :
+  M.mem (good M Y q g h) W ∧ IU851.Often M W (OnFibre M q g h)
+def IU852FO.Assignment.{u} : (M : Model) → M.obj → Prop :=
+fun M g =>
+  IU851.GraphOn M (IU851.C M) g ∧
+    ∀ (t : M.obj), M.mem t (IU851.C M) → Graph (val M (IU823FO.read M g t)) (IU823FO.read M g t)
+def IU852FO.Dominates.{u} : (M : Model) → M.obj → M.obj → M.obj → Fn M → Prop :=
+fun M q g y h =>
+  ∀ (t : M.obj), M.mem t (IU851.C M) → IU823FO.read M q t = y → EventuallyLE (val M (IU823FO.read M g t)) h
+def IU852FO.Evidence.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Fn M → Prop :=
+fun M coin q g s h =>
+  ∃ R G b C E,
+    Typed M R ∧
+      Total M R ∧
+        (∀ (a y : Real M), Rel R a y ↔ FibreRelation M q g s a y) ∧
+          Borel G C ∧
+            Small E ∧
+              (∀ (a y : Real M), ¬AllOpen E a → Rel G a y → Rel R a y) ∧
+                Assignment M b ∧
+                  (∀ (a : Real M), Graph (coordinate M G a) (IU823FO.read M b a.v)) ∧
+                    (∀ (a : Real M), ¬AllOpen E a → Dominates M q g (point M q s a) (coordinate M G a)) ∧
+                      (∀ (n m : N M), IU851.Borel M (event (Above M G n m))) ∧
+                        LawQuantiles M coin G h ∧
+                          (∀ (k : N M),
+                              IU851.Borel M (event (Later M G h k)) ∧
+                                Upper M (IU823FO.read M coin (event (Later M G h k))) 1 (pow (S k))) ∧
+                            IU851.Borel M (event (UnboundedAt M G h)) ∧
+                              IU823FO.read M coin (event (UnboundedAt M G h)) = M.empty
+def IU852FO.LawQuantiles.{u} : (M : Model) → M.obj → M.obj → Fn M → Prop :=
+fun M μ G h => ∀ (n : N M), Machine.Smallest (LawThreshold M μ G n) (h n)
+def IU852FO.LawThreshold.{u} : (M : Model) → M.obj → M.obj → N M → N M → Prop :=
+fun M μ G n m => Upper M (IU823FO.read M μ (event (Above M G n m))) 1 (pow (S (S n)))
+def IU852FO.Upper.{u} : (M : Model) → M.obj → N M → N M → Prop :=
+fun M X k r => ∀ (a b : N M), b ≠ 0 → IU851.Below M X a b → prod a r < prod k b
+def IU852FO.RepresentsBy.{u} : (M : Model) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M Y q W μ =>
+  IU851.BorelProb M μ ∧ ∀ (A : M.obj), M.sub A Y → IU851.CompletedAt M μ (IU851.pre M q A) (IU851.ind M W A)
+def IU852FO.Samples.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M coin μ s =>
+  ∀ (U : M.obj),
+    IU851.Borel M U → IU851.Borel M (IU851.pre M s U) ∧ IU823FO.read M coin (IU851.pre M s U) = IU823FO.read M μ U
+def IU851.Represents.{u} : (M : Model) → M.obj → M.obj → M.obj → Prop :=
+fun M Y q W =>
+  ∃ μ, IU851.BorelProb M μ ∧ ∀ (A : M.obj), M.sub A Y → IU851.CompletedAt M μ (IU851.pre M q A) (IU851.ind M W A)
+def IU851.Commutes.{u} : (M : Model) → M.obj → M.obj → Prop :=
+fun M Y W =>
+  ∃ coin,
+    IU851.Fair M coin ∧
+      ∀ (H : M.obj),
+        IU851.Rel M Y H → IU851.Often M W fun y => IU851.AEEqual M coin (IU851.hit M Y W H) (IU851.col M H y)
+'IU821FO.printed_local_selection_measure_821' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU851.completed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.EventuallyLE' does not depend on any axioms
+'IU852FO.eventual_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.dominatesD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.FinBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.finD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.finite_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.decodeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.decode_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.internalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.thin_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Numeric' does not depend on any axioms
+'IU852FO.BoundedOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.offD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.small_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.one_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.productD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mul0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.zmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mul1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.oneMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Pmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.nzPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.sumLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mulPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.pow_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.upperD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.below_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.below_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.below_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.upper_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.upper_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.upper_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mem_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.mem_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.eventD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.event_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.region_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.unites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.measurable_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.measurable_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.atomD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.atomR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.atom_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.local_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.event_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.same_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.split_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.atom_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.initialD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.initialL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.local_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.open_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.measurable_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.open_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.below_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.small_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.thin_in_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.small_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Quantiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.thresholdD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.least_quantiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.exceedance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.bad_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.null_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.eventualD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.FibreRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.relation_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.reads_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.chosen_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.coordinateD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.coordinate_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.common_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.all_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.BSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.empty_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.restrict_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.measurable_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.measurable_allN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.measurable_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.markedD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.measurable_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.aboveD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.measurable_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.LawThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.LawQuantiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.lawThresholdD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.upper_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.law_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.upper_either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.overD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.windowD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.winR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.laterD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.window_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.windowV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.window_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.law_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.UnboundedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.failR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.law_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.RepresentsBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.OnFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.ConullOnFibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.null_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.push_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.conull_of_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.Evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.full_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.induced_often' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU852FO.all_fibres_on_fair_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
