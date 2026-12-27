@@ -1,12 +1,13 @@
 # Partial formalization: new checked results
 
-Edition X has checked Lean proofs for **402 of 425** numbered results. This includes 401 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
+Edition X has checked Lean proofs for **403 of 425** numbered results. This includes 402 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
 
 The statement references below use the [published manuscript](https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf). The theorem labels and statements in this batch are unchanged from the source revision used for formalization. This is partial coverage, not a proof of every result in a listed section. Each row uses stock Lean 4.35.0 and pinned Mathlib with no nonstandard axioms. This is local Lean verification, not a hosted Palomar verdict.
 
 | Printed claims | Lean modules | Scope |
 | --- | --- | --- |
 | 1.2.1, 1.5.1–1.5.3 | [IUOrdinalConditionalSpine](ordinal/IUOrdinalConditionalSpine.lean) | Class restriction and the three ordinal enlargement and extremality criteria |
+| 8.2.4 | [Coded Borel version](preserved-codex/824-whole-coded-borel/src/CodedBorel824.lean#L23), [verification](preserved-codex/824-whole-coded-borel/README.md) | In arbitrary internal ZF, eventual membership in a coded Borel family of Turing ideals gives the diagonal cone conclusion. Coded Borel real functions preserving Turing cones are likewise above the identity on a cone. No choice, determinacy, or invariance premise in the ambient model. |
 | 8.9.1 | [Ordered matching](preserved-codex/891-whole-ordered-matching/src/IU891OrderedMatching.lean#L11), [verification](preserved-codex/891-whole-ordered-matching/README.md) | Under original internal AD, reduction between arbitrary normalized words holds exactly for distinct random-site assignments with the prescribed Turing comparison, category-block assignments, and preservation of strict opposite-type order. The same-model failure-code premise is discharged. |
 | 8.6.2 | [One-sided absorption](preserved-codex/862-whole-one-sided-absorption/src/IU862OneSidedAbsorption.lean#L18), [verification](preserved-codex/862-whole-one-sided-absorption/README.md) | Under internal AD, proves both directions of one-sided absorption, right-factor strictness on any carrier, strictness of the independent product of strict witnesses, and all equivalences for translated Lebesgue laws. |
 | 8.8.1 | [Martin measure as an outer factor](preserved-codex/881-whole-martin-outer/seal/src/IU881MartinOuter.lean#L52), [verification](preserved-codex/881-whole-martin-outer/README.md) | For all finite and countable lists under internal AD, the Martin-outer factor cancels in both directions of Rudin–Keisler comparison, and every internal intermediate ultrafilter on the original degree set equals Martin measure. |

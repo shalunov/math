@@ -1,0 +1,7 @@
+# Coded Borel version (§8.2.4)
+
+[Exact Lean declarations](src/CodedBorel824.lean#L13) · [Literal coded theorem](src/CodedBorel824.lean#L23) · [Original named kernel check](checked/receipts/CodedBorel824.kernel.log) · [Original verification guide](ORIGINAL-README.md)
+
+Both printed clauses hold in an arbitrary first-order membership model of ZF. The function takes one real code for all basic-open preimages. Preserving Turing cones means that the outputs are eventually above each fixed real; the result concludes that the function is above the input on a cone. Neither clause assumes invariance, external countability, ambient choice, or determinacy.
+
+The source-only package preserves 141 new original checked Lean modules and original separate compiler and named receipts. The original import order records 5,172 modules, with all 571 project inputs checked against their immutable public Git paths. All 1,097 normal original archive members are represented by the [ARCHIVE-DELIVERY.tsv.part-001](ARCHIVE-DELIVERY.tsv.part-001) and [ARCHIVE-DELIVERY.tsv.part-002](ARCHIVE-DELIVERY.tsv.part-002) delivery lists. Concatenate delivery table parts in order and any semicolon-separated published file pieces in order. When `restore_workspace_prefix` is 1, replace `@ORIGINAL_WORKSPACE_ROOT@/` by `/workspace/` before comparing the listed byte count, SHA-256 and Git blob. The workspace marker records the historical build root; it is not a replay requirement. Neither compiler objects nor private archive links are included.
