@@ -625,6 +625,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Fixed-condition cut bank](preserved-codex/11122-fixed-condition-cut-bank/README.md) | Actual same-name cuts and the positive-ratio reader on one genuine RandomOver factor. No finite evaluator or whole claim. |
+| Appendix A.2.1 | [Inherited denominator](preserved-codex/a21-inherited-denominator/README.md) | Actual inherited denominator and finite window and power-of-two trace control. Not the full smooth construction. |
+| §8.9.1 | [Ordered forward pushforward](preserved-codex/891-ordered-forward/README.md) | Full forward matching sufficiency for the original represented arrays; no reverse implication. |
+| §13.B.3 | [Bounded relative histories](preserved-codex/13b3-bounded-relative-history/README.md) | A genuine same-level history through each bounded ordinal, coherent restriction, and exact value readback; no global graph or order. |
 | §4.10.3 | [Native suprema and prefix program](preserved-codex/4103-native-suprema-prefix/README.md) | Actual supremum tables, optimal capped family and prefix program; known tower monotonicity proved, conditional on actual PrefixGeometry in this release. |
 | §13.B.3 | [Intrinsic relative definition](preserved-codex/13b3-intrinsic-relative-def/README.md) | Actual syntax, truth tables and successor Def on the same level, under the original bounded-predicate hypotheses. Not a global level graph or sharp. |
 | §4.10.2 | [Common-prefix comparison](preserved-codex/4102-common-prefix-comparison/README.md) | Actual pair numbering and per-family ChartTable/FullComparison on the original all-height carrier. Simultaneous remains conditional. |

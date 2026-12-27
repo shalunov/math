@@ -1,0 +1,42 @@
+labels_total : ∀ (V : ZFCModel) (C x : V.obj), ∃ u, Checked V C x u
+dChecked : ∀ (V : ZFCModel) (C x u : ℕ), V.D fun s => Checked V (s C) (s x) (s u)
+@check_eq : ∀ {V : ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj} (g : Generic R G) {x a : V.obj},
+  Checked V A.carrier x a → check A g x = g.name a
+dInterpret : ∀ (V : ZFCModel) (φ : Formula) (P p : ℕ) (ι : ℕ → ℕ),
+  V.D fun e => Interpret V (e P) (fun i => e (ι i)) φ (e p)
+@interpret_iff : ∀ {V : ZFCModel} {R : Order V.toSets} (A : Presentation R) (φ : Formula) (s : ℕ → V.obj) {p : V.obj},
+  R.valid p → (Interpret V A.edges s φ p ↔ Forces R s φ p)
+@satisfaction : ∀ {V : ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj} (g : Generic R G)
+  (φ : Formula) (s : ℕ → V.obj), Formula.holds g.mem (g.name ∘ s) φ ↔ ∃ p ∈ G, Interpret V A.edges s φ p
+@extension_spec : ∀ {V : ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj} (g : Generic R G),
+  (∀ (a : V.obj) (z : (extension A g).obj), (extension A g).mem z (check A g a) ↔ ∃ x, V.mem x a ∧ check A g x = z) ∧
+    Function.Injective (check A g) ∧
+      (∀ (z : (extension A g).obj), (extension A g).mem z (filterObj A g) ↔ ∃ p ∈ G, check A g p = z) ∧
+        (∀ (x : (extension A g).obj), ∃ τ, (extension A g).Val (filterObj A g) (check A g τ) x) ∧
+          (∀ (τ : V.obj), (extension A g).Val (filterObj A g) (check A g τ) (g.name τ)) ∧
+            ∀ (s : ℕ → V.obj) (φ : Formula), Formula.holds (extension A g).mem (g.name ∘ s) φ ↔ Seen G (Forces R s φ)
+@in_filter : ∀ {V : ZFCModel} {R : Order V.toSets} (A : Presentation R) {G : Set V.obj} (g : Generic R G) (p : V.obj),
+  (extension A g).mem (check A g p) (filterObj A g) ↔ p ∈ G
+@random_code : ∀ {V : ZFCModel} {x b ν : V.obj} (pr : Probability V.toSets x b ν),
+  Nonempty (Presentation (randomOrder ⋯ pr))
+@null_iff : ∀ {V : ZFCModel} {x b ν p : V.obj},
+  Probability V.toSets x b ν → V.mem p b → (V.atPair ν p V.empty ↔ V.app ν p = V.empty)
+relate : ∀ (M : ZFCModel) (A B : M.obj) (s : ℕ → M.obj) (P : (ℕ → M.obj) → Prop),
+  (M.D fun u => P (push (u 0) (push (u 1) fun i => u (i + 5)))) → ∃ r, M.Rel A B r fun x y => P (push x (push y s))
+structure IU11121.Forcing.Generic {M : Sets} (P : Order M) (G : Set M.obj) : Prop
+number of parameters: 3
+fields:
+  IU11121.Forcing.Generic.nonempty : G.Nonempty
+  IU11121.Forcing.Generic.valid : ∀ p ∈ G, P.valid p
+  IU11121.Forcing.Generic.weaker : ∀ p ∈ G, ∀ (q : M.obj), Forcing.Refines P p q → q ∈ G
+  IU11121.Forcing.Generic.directed : ∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, Forcing.Refines P r p ∧ Forcing.Refines P r q
+  IU11121.Forcing.Generic.ground : ∀ (d : M.obj), ∃ p ∈ G, DecidesAt P (fun x => M.mem x d) p
+  IU11121.Forcing.Generic.decide : ∀ (s : ℕ → M.obj) (a : Formula), ∃ p ∈ G, DecidesAt P (Forces P s a) p
+  IU11121.Forcing.Generic.failure : ∀ (s : ℕ → M.obj) (a : Formula), ∃ p ∈ G, DecidesAt P (Bad P s a) p
+constructor:
+  IU11121.Forcing.Generic.mk {M : Sets} {P : Order M} {G : Set M.obj} (nonempty : G.Nonempty)
+    (valid : ∀ p ∈ G, P.valid p) (weaker : ∀ p ∈ G, ∀ (q : M.obj), Forcing.Refines P p q → q ∈ G)
+    (directed : ∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, Forcing.Refines P r p ∧ Forcing.Refines P r q)
+    (ground : ∀ (d : M.obj), ∃ p ∈ G, DecidesAt P (fun x => M.mem x d) p)
+    (decide : ∀ (s : ℕ → M.obj) (a : Formula), ∃ p ∈ G, DecidesAt P (Forces P s a) p)
+    (failure : ∀ (s : ℕ → M.obj) (a : Formula), ∃ p ∈ G, DecidesAt P (Bad P s a) p) : Generic P G

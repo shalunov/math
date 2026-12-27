@@ -1,0 +1,336 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2df7ca1e81a18f9fec8ac122fc55c5bff280d11063fe07edbc646835cf55e8f1  source.sha256
+0d2f577ac9ec3a9e4df54bc8105f63037f5e7b79c8fcfd7929fa697923bb664e  objects.sha256
+a453bfcb5f83ada447819794ac5c1c2d35b1d680ea0add597b0d804e8d1ef8a9  checks/order
+25c06663b778810c83e69501527f7ba74ef466d0bfbe53c2c03be29032f38f04  frozen.sha256
+d98a0852a3e00d8a348d05e040fe7e4e3ed8dcba67e3a6ebc867f1583b3bfb82  checks/Axioms.lean
+lean --trust=0 -j2 -DwarningAsError=true checks/Axioms.lean
+ToralAbC.Nested.Budget.inherited_denominator :
+  (∀ (B : Book Bits) (e : Tolerances) (n b A : ℕ),
+      Certificate n b A ↑((B.path e).phase e n).s ↑(B.entry e n).c → Stage B e n b A) ∧
+    (∀ (n : ℕ), Targets n) ∧
+      (∀ (B : Book Bits) (e : Tolerances), OldPath B e) ∧
+        (∀ (ι : Type) [inst : Fintype ι] (F : Packet ι), PacketResult F) ∧
+          (∀ (n b : ℕ) (U : Phase Bits n),
+              ↑U.s = 2 ^ b → ∀ (d : Word Bits (n + 1) → Demand) (e : Tolerances), Observations n b U d e) ∧
+            ∀ (e : Tolerances), Power.Law e
+ToralAbC.Nested.Budget.stage {n b A : ℕ} (B : Book Bits) (e : Tolerances)
+  (h : Certificate n b A ↑((B.path e).phase e n).s ↑(B.entry e n).c) : Stage B e n b A
+ToralAbC.Nested.Budget.word_law {I : ℕ → Type} {n b A : ℕ} {u : Phase I n} (W : Words I n u.a u.s) (e : Tolerances)
+  (h : Certificate n b A ↑u.s ↑W.c) :
+  MoveLaw (Instruction.move u W.instruction e) b A ∧
+    (∀ (w : Word I (n + 1)), W.instruction.Implements e w ((Instruction.move u W.instruction e).h w)) ∧
+      ∀ (w : Word I (n + 1)) (j : Fin (↑u.s * ↑W.ratio)) (x : Fin ↑u.s),
+        Fintype.card { i // W.letters w (i, j) = x } = Budget.multiplicity n u.a b A
+ToralAbC.Nested.Budget.history_fit {n b v w : ℕ} (hv : 3 ≤ v) (U : Phase Bits n) (hs : ↑U.s = 2 ^ b)
+  (d : Word Bits (n + 1) → Demand) (e : Tolerances) :
+  let F := histories n b v w hv U d;
+  F.Law ∧
+    (∀ (W : Words Bits n U.a U.s), ↑W.c = F.c → F.Fit U e W) ∧
+      ∃ W, F.Fit U e W ∧ ∃ l, F.lower U ≤ ↑l ∧ (Instruction.move U W.instruction e).PowerChoice e l
+ToralAbC.Nested.Budget.Packet.per_history {ι : Type} [Fintype ι] (F : Packet ι) (i : ι) : F.PerHistory i
+ToralAbC.Nested.Budget.Packet.single_stage {ι : Type} [Fintype ι] (F : Packet ι) (U : Phase Bits F.n) (e : Tolerances)
+  (ha : U.a = F.a) (hs : ↑U.s = 2 ^ F.b) (ratio : Pos) (he : Even (↑U.s * ↑ratio)) :
+  ∃ W,
+    W.ratio = ratio ∧
+      F.Fit U e W ∧
+        W.lower = F.lower U ∧
+          ↑W.divisor = 1 ∧ ∃ l, F.lower U ≤ ↑l ∧ (Instruction.move U W.instruction e).PowerChoice e l
+ToralAbC.Move.select_pow2 {I : ℕ → Type} {n : ℕ} {u : Phase I n} (m : Move u) [∀ (i : ℕ), Finite (I i)] (e : Tolerances)
+  (hd : ∃ j, ↑m.divisor = 2 ^ j) : ∃ l, m.PowerChoice e l
+ToralAbC.Nested.Budget.trace_support {I : ℕ → Type} [∀ (i : ℕ), Finite (I i)] {n : ℕ} {u : Phase I n} {e : Tolerances}
+  (ht : Trace e u) {d : ℕ} (hd : Nat.Prime d) (ho : d ≠ 2) : d ∣ u.a.q ↔ ∃ i < n, d = prime i
+ToralAbC.Nested.Budget.layout {r L J k : ℕ} (hj : 0 < J) (hr : 0 < r) (hl : 0 < L) (hk : k = J * Window.width r L) :
+  Layout r J L k
+ToralAbC.Nested.Budget.column_power (S : Sizes) {u v : ℕ} (hu : S.U = 2 ^ u) (hv : S.V = 2 ^ v) (r : ℕ) :
+  S.C r = 2 ^ exponent u v S.M S.N * r ^ 2
+ToralAbC.Nested.Budget.carries_first_square (B : Book Bits) (e : Tolerances) :
+  Scale.p 1 ^ 2 * Scale.p 2 ^ 2 ∣ countAt (Plan.chosen.book B) e 1
+'ToralAbC.Nested.Budget.columns_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.column_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.cancel_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.odd_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.move_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.word_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.transport_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.margin_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.enough' depends on axioms: [propext, Quot.sound]
+'ToralAbC.Nested.Budget.old_power' depends on axioms: [propext]
+'ToralAbC.Nested.Budget.column_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.size_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.worked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.first_worked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.second_worked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.carries_first_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.aligned_pos' depends on axioms: [propext]
+'ToralAbC.Nested.Budget.length_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.aligned_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.aligned_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.printed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.sizes_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Move.select_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Move.dyadic_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.trace_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.le_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.window_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.Jpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.Jlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.z_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.repeat_adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.U₁_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.repeat_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.rank_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.coarse_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.fine_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.M_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.N_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.shape_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.input_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.X_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.N_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.M_to_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.X_to_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.per_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Power.divFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Power.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Power.divNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Power.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Power.first_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Power.next_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Power.traced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Power.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.cut_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.common_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.single_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.Packet.book_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.history_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.history_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.old_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.packet_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToralAbC.Nested.Budget.inherited_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure ToralAbC.Nested.Budget.Certificate (n b A s c : ℕ) : Prop
+number of parameters: 5
+fields:
+  ToralAbC.Nested.Budget.Certificate.alphabet : s = 2 ^ b
+  ToralAbC.Nested.Budget.Certificate.enough : 2 * b ≤ A
+  ToralAbC.Nested.Budget.Certificate.exactCols : c = columns n A
+constructor:
+  ToralAbC.Nested.Budget.Certificate.mk {n b A s c : ℕ} (alphabet : s = 2 ^ b) (enough : 2 * b ≤ A)
+    (exactCols : c = columns n A) : Certificate n b A s c
+def ToralAbC.Nested.Budget.multiplicity : ℕ → Angle → ℕ → ℕ → ℕ :=
+fun n a b A => 2 ^ (n + 2 + A - b) * a.q * prime n ^ 2
+def multiplicity.{u_1} : {α : Type u_1} → [Monoid α] → α → α → ℕ :=
+fun {α} [Monoid α] a b => (emultiplicity a b).toNat
+def ToralAbC.Nested.Budget.MoveLaw : {I : ℕ → Type} → {n : ℕ} → {u : Phase I n} → Move u → ℕ → ℕ → Prop :=
+fun {I} {n} {u} m b A =>
+  Certificate n b A ↑u.s ↑m.c ∧
+    ↑u.s ^ 2 ∣ ↑m.c ∧
+      ↑m.k = total n u.a A ∧
+        ↑m.k / ↑u.s = Budget.multiplicity n u.a b A ∧
+          (∀ (d : ℕ), Nat.Prime d → d ≠ 2 → (d ∣ ↑m.k / ↑u.s ↔ d ∣ u.a.q ∨ d = prime n)) ∧
+            ∀ (l : Pos),
+              (m.nextPhase l).a.q = total n u.a A * ↑l * u.a.q ^ 2 ∧
+                (m.nextPhase l).a.q = 2 ^ (n + 2) * u.a.q ^ 2 * (↑m.c * ↑l * u.a.q)
+def ToralAbC.Nested.Budget.Stage : Book Bits → Tolerances → ℕ → ℕ → ℕ → Prop :=
+fun B e n b A =>
+  let R := B.path e;
+  let U := R.phase e n;
+  have W := B.entry e n;
+  have m := R.step e n;
+  MoveLaw m b A ∧
+    countAt B e n = Budget.multiplicity n U.a b A ∧
+      (R.phase e (n + 1)).a.q = total n U.a A * ↑(R.ell e n) * U.a.q ^ 2 ∧
+        ∀ (w : Word Bits (n + 1)),
+          W.instruction.Implements e w (m.h w) ∧
+            (∀ (j : Fin (↑(B.program.phase e n).s * ↑W.ratio)) (x : Fin ↑(B.program.phase e n).s),
+                Fintype.card { i // W.letters w (i, j) = x } = Budget.multiplicity n U.a b A) ∧
+              ∀ (j : Fin ↑W.instruction.rows) (x : Fin ↑U.s),
+                Fintype.card { i // rowLabel ((W.instruction.perm w) (i, j)) = x } = Budget.multiplicity n U.a b A
+def ToralAbC.Nested.Budget.Worked : Book Bits → Tolerances → ℕ → Sizes → ℕ → ℕ → Prop :=
+fun B e n S u v =>
+  have R := B.path e;
+  S.D = Twist.blocks n (R.phase e n).a.q ∧
+    S.U = 2 ^ u ∧
+      S.V = 2 ^ v ∧
+        ↑(B.entry e n).c = S.C (prime n) ∧
+          Stage B e n (oldExponent v) (exponent u v S.M S.N) ∧ Layout (prime n) S.J S.L ↑(R.step e n).k
+def ToralAbC.Nested.Budget.OldPath : Book Bits → Tolerances → Prop :=
+fun B e =>
+  have Z := Plan.chosen.book B;
+  have U := Plan.chosen.frame B e 1;
+  have G := Z.path e;
+  Worked Z e 0 Plan.chosen.first (windowExponent 0) 5 ∧
+    Worked Z e 1 (Plan.chosen.S U.a) (windowExponent 1) secondV ∧
+      Scale.p 1 ^ 2 * Scale.p 2 ^ 2 ∣ countAt Z e 1 ∧
+        4 * Scale.R 2 ^ 2 + 2 ≤ ↑(G.ell e 0) ∧ max (4 * Scale.R 3 ^ 2) (9 * ↑(G.ell e 0) ^ 2) + 2 ≤ ↑(G.ell e 1)
+def ToralAbC.Nested.Budget.Targets : ℕ → Prop :=
+fun n =>
+  4 * Scale.R n < prime n ∧
+    40 * prime n * Scale.debt n ≤ Scale.R (n + 1) ∧
+      7 * Scale.debt n ≤ Scale.R n ∧
+        Scale.E n < Scale.E (n + 1) ∧
+          max (10 * Scale.R (n + 1)) (Fintype.card (Word Bits (n + 1))) < 2 ^ Scale.E (n + 1) ∧
+            4 * Scale.R (n + 1) < prime (n + 1) ∧ 40 ^ 2 * prime (n + 1) * prime n * Scale.debt n < Scale.R (n + 2)
+def ToralAbC.Nested.Budget.Layout : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun r J L k =>
+  k = J * Window.width r L ∧
+    2 * J * r ^ 2 ∣ k ∧
+      k / (2 * r * J) = L * r ∧
+        k / J = 2 * (L * r ^ 2) ∧
+          (∀ (b : Fin 2) (i : Fin (L * r ^ 2)), ↑((plainPack r L) (b, i)) = L * r ^ 2 * ↑b + ↑i) ∧
+            (∀ (i : Fin (Window.edge r L)), ↑((Window.pack r L) (Sum.inl i)) = ↑i) ∧
+              (∀ (b : Fin 2) (i : Fin (Window.inner r L)),
+                  ↑((Window.pack r L) (Sum.inr (Sum.inl (b, i)))) = L * r + L * (r ^ 2 - r) * ↑b + ↑i) ∧
+                (∀ (i : Fin (Window.edge r L)),
+                    ↑((Window.pack r L) (Sum.inr (Sum.inr i))) = L * r + 2 * (L * (r ^ 2 - r)) + ↑i) ∧
+                  (∀ (j : Fin J) (x : Window.Pieces r L), Window.central r J k ↑(Window.place j x) ↔ Window.within x) ∧
+                    margins r J k = J * (2 * (L * r)) ∧ margins r J k * r = k ∧ ↑(margins r J k) / ↑k = 1 / ↑r
+def ToralAbC.Nested.Budget.margins : ℕ → ℕ → ℕ → ℕ :=
+fun r J k => Nat.card { i // ¬Window.central r J k ↑i }
+def ToralAbC.Nested.Budget.Packet.Law : {ι : Type} → [Fintype ι] → Packet ι → Prop :=
+fun {ι} [Fintype ι] F =>
+  Certificate F.n F.b F.A (2 ^ F.b) F.c ∧
+    (2 ^ F.b) ^ 2 ∣ F.c ∧
+      0 < F.c ∧
+        0 < F.k ∧
+          F.k = Twist.blocks F.n F.a.q * F.c ∧
+            F.k / 2 ^ F.b = Budget.multiplicity F.n F.a F.b F.A ∧
+              Nat.Prime (prime F.n) ∧
+                Scale.p F.n < prime F.n ∧
+                  Scale.Jmin F.n ∣ F.J ∧
+                    2 * Scale.R (F.n + 1) ^ 2 < Scale.Jmin F.n ∧
+                      Layout (prime F.n) (Scale.Jmin F.n) (Twist.blocks F.n F.a.q * unitLength (windowExponent F.n) F.A)
+                          F.k ∧
+                        F.Regimes ∧
+                          (8 * F.J ^ 6 ≤ 2 ^ F.z ∧ 2 ^ (8 * Scale.E F.n) ≤ 2 ^ F.z ∧ 2 * F.b ≤ F.z) ∧
+                            (2 * Scale.R (F.n + 1) ^ 2 ≤ F.U₁ ∧
+                                2 * (2 * F.J ^ 3) ^ 2 ≤ F.U₁ ∧ 2 ^ (8 * Scale.E F.n) ≤ F.U₁) ∧
+                              (∀ (i : ι), F.PerHistory i) ∧
+                                Function.Injective ⇑F.coarseSlots ∧
+                                  Function.Injective ⇑F.fineSlots ∧
+                                    Function.Injective ⇑F.placeCoarse ∧
+                                      Function.Injective ⇑F.placeFine ∧ Function.Injective ⇑F.placeOriginalFine
+def ToralAbC.Nested.Budget.Packet.Regimes : {ι : Type} → [Fintype ι] → Packet ι → Prop :=
+fun {ι} [Fintype ι] F =>
+  have r := prime F.n;
+  (∀ (t : ℕ), F.T₁ t = t * 2 ^ (F.w * Symbolic.Feldman.digits F.N)) ∧
+    F.U₂ = F.U₁ * 2 ^ (F.v * Symbolic.Feldman.digits F.M) ∧
+      F.k = F.U₂ * F.T₁ (r ^ 2) ∧
+        F.k = F.U₂ * F.T₁ (r ^ 2 - r) + F.U₂ * F.T₁ r ∧
+          F.U₂ * F.T₁ (r ^ 2) = F.J * (2 * (F.L * r ^ 2)) ∧
+            F.U₂ * F.T₁ (r ^ 2 - r) = F.J * (2 * (F.L * (r ^ 2 - r))) ∧
+              F.U₂ * F.T₁ r = F.J * (2 * (F.L * r)) ∧ margins r F.J F.k = F.U₂ * F.T₁ r ∧ Layout r F.J F.L F.k
+def ToralAbC.Nested.Budget.Packet.PerHistory : {ι : Type} → [Fintype ι] → Packet ι → ι → Prop :=
+fun {ι} [Fintype ι] F i =>
+  have d := F.need i;
+  d.minWindowsExp ≤ F.u ∧
+    d.minColumnExp ≤ F.A ∧
+      Twist.blocks F.n F.a.q * 2 ^ (2 * d.kernel) ∣ F.U₁ ∧
+        d.minCoarse ≤ F.M ∧
+          d.minFine ≤ F.N ∧
+            2 * (F.v + d.extraClasses) ≤ F.v * Symbolic.Feldman.digits F.M ∧
+              ↑d.K * ↑d.P * F.U₁ * 2 ^ (F.v * Symbolic.Feldman.digits F.M) ≤ F.N ∧
+                (F.shape i).X ≤ F.X ∧
+                  (F.shape i).N ≤ F.nextRankSize i F.X ∧ (F.shape i).J = F.J ∧ 2 * (F.shape i).J * prime F.n ^ 2 ∣ F.k
+def ToralAbC.Nested.Budget.Packet.Fit : {ι : Type} →
+  [Fintype ι] → (F : Packet ι) → (U : Phase Bits F.n) → Tolerances → Words Bits F.n U.a U.s → Prop :=
+fun {ι} [Fintype ι] F U e W =>
+  have m := Instruction.move U W.instruction e;
+  ↑W.c = F.c ∧
+    ↑m.k = F.k ∧
+      MoveLaw m F.b F.A ∧
+        (∀ (w : Word Bits (F.n + 1)), W.instruction.Implements e w (m.h w)) ∧
+          ∀ (w : Word Bits (F.n + 1)) (j : Fin (↑U.s * ↑W.ratio)) (x : Fin ↑U.s),
+            Fintype.card { i // W.letters w (i, j) = x } = Budget.multiplicity F.n F.a F.b F.A
+def ToralAbC.Nested.Budget.PacketResult : {ι : Type} → [Fintype ι] → Packet ι → Prop :=
+fun {ι} [Fintype ι] F =>
+  F.Law ∧
+    (∀ (B : Book Bits) (e : Tolerances),
+        ((B.path e).phase e F.n).a = F.a →
+          ↑((B.path e).phase e F.n).s = 2 ^ F.b →
+            ↑(B.entry e F.n).c = F.c →
+              Stage B e F.n F.b F.A ∧
+                ↑((B.path e).step e F.n).k = F.k ∧ countAt B e F.n = Budget.multiplicity F.n F.a F.b F.A) ∧
+      ∀ (U : Phase Bits F.n) (e : Tolerances),
+        U.a = F.a →
+          ↑U.s = 2 ^ F.b →
+            ∀ (ratio : Pos),
+              Even (↑U.s * ↑ratio) →
+                ∃ W,
+                  W.ratio = ratio ∧
+                    F.Fit U e W ∧
+                      W.lower = F.lower U ∧
+                        ↑W.divisor = 1 ∧ ∃ l, F.lower U ≤ ↑l ∧ (Instruction.move U W.instruction e).PowerChoice e l
+def ToralAbC.Nested.Budget.Observations : (n : ℕ) →
+  ℕ → Phase Bits n → (Word Bits (n + 1) → Demand) → Tolerances → Prop :=
+fun n b U d e =>
+  let F := histories n b (4 * Scale.E n - 1) (4 * Scale.E n) ⋯ U d;
+  F.Law ∧
+    (∀ (W : Words Bits n U.a U.s), ↑W.c = F.c → F.Fit U e W) ∧
+      ∃ W, F.Fit U e W ∧ ∃ l, F.lower U ≤ ↑l ∧ (Instruction.move U W.instruction e).PowerChoice e l
+def ToralAbC.Move.PowerChoice : {I : ℕ → Type} → {n : ℕ} → {u : Phase I n} → Move u → Tolerances → Pos → Prop :=
+fun {I} {n} {u} m e l =>
+  (∃ j, ↑l = 2 ^ j) ∧
+    m.lower ≤ ↑l ∧
+      ↑m.divisor ∣ ↑l ∧ 2 ^ n ≤ ↑l ∧ ∀ (x : Codes I), Both (e.K n) (e.d n) (u.stage x) ((m.nextPhase l).stage x)
+def ToralAbC.Nested.Budget.Power.Law : Tolerances → Prop :=
+fun e =>
+  have U := Power.one Plan.chosen e;
+  have V := Power.two Plan.chosen e;
+  have m := Power.firstMove Plan.chosen e;
+  have m' := Power.nextMove Plan.chosen e;
+  have s := Power.l₀ Plan.chosen e;
+  have t := Power.l₁ Plan.chosen e;
+  m.PowerChoice e s ∧
+    m'.PowerChoice e t ∧
+      (4 * Plan.chosen.R₂ ^ 2 + 2 ≤ ↑s ∧ max (4 * Plan.chosen.R₃ ^ 2) (9 * ↑s ^ 2) + 2 ≤ ↑t) ∧
+        MoveLaw m (oldExponent 5) Power.A₀ ∧
+          MoveLaw m' (oldExponent secondV) (Power.A₁ e) ∧
+            (∀ (w : Word Bits (0 + 1)), Plan.chosen.entry₀.instruction.Implements e w (m.h w)) ∧
+              (∀ (w : Word Bits (1 + 1)), (Power.second Plan.chosen e).instruction.Implements e w (m'.h w)) ∧
+                (∀ (x : Codes Bits),
+                    Both (e.K 0) (e.d 0) (Power.startPhase.stage x) (U.stage x) ∧
+                      Both (e.K 1) (e.d 1) (U.stage x) (V.stage x)) ∧
+                  U.a.q = ↑m.k * ↑s * Power.startPhase.a.q * Power.startPhase.a.q ∧
+                    V.a.q = ↑m'.k * ↑t * U.a.q * U.a.q ∧
+                      ∀ (d : ℕ), Nat.Prime d → d ≠ 2 → (d ∣ V.a.q ↔ d = Scale.p 1 ∨ d = Scale.p 2)
+def ToralAbC.Nested.Budget.Packet.M : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => Fintype.card F.Coarse + 1 + Packet.upper fun i => 2 * (F.v + (F.need i).extraClasses)
+def ToralAbC.Nested.Budget.Packet.X : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => (2 ^ F.v) ^ Symbolic.Feldman.digits F.M
+def ToralAbC.Nested.Budget.Packet.N : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => Fintype.card F.Fine + 1
+def ToralAbC.Nested.Budget.Packet.Y : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => (2 ^ F.w) ^ Symbolic.Feldman.digits F.N
+def ToralAbC.Nested.Budget.Packet.u : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => max (windowExponent F.n) (Packet.upper fun i => (F.need i).minWindowsExp)
+def ToralAbC.Nested.Budget.Packet.z : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => F.baseNeed + 2 * F.b + Packet.upper fun i => 2 * (F.need i).kernel + (F.need i).minColumnExp
+def ToralAbC.Nested.Budget.Packet.A : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => F.u + 3 + F.z + F.v * Symbolic.Feldman.digits F.M + F.w * Symbolic.Feldman.digits F.N
+def ToralAbC.Nested.Budget.Packet.U₁ : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => F.J * (2 * (4 * 2 ^ F.z))
+def ToralAbC.Nested.Budget.Packet.U₂ : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => F.U₁ * F.X
+def ToralAbC.Nested.Budget.Packet.T₁ : {ι : Type} → [Fintype ι] → Packet ι → ℕ → ℕ :=
+fun {ι} [Fintype ι] F t => t * F.Y
+def ToralAbC.Nested.Budget.Packet.L : {ι : Type} → [Fintype ι] → Packet ι → ℕ :=
+fun {ι} [Fintype ι] F => 4 * 2 ^ F.z * F.X * F.Y
+def ToralAbC.Nested.Budget.Packet.placeCoarse : {ι : Type} →
+  [inst : Fintype ι] → (F : Packet ι) → (i : ι) × Fin (F.shape i).M × Fin (2 ^ F.z) ↪ Fin F.M :=
+fun {ι} [Fintype ι] F => (packRanks (fun i => (F.shape i).M) F.coarseSize (2 ^ F.z) ⋯).trans F.coarseSlots
+def ToralAbC.Nested.Budget.Packet.placeFine : {ι : Type} →
+  [inst : Fintype ι] → (F : Packet ι) → (i : ι) × Fin (F.nextRankSize i F.X) × Fin (2 ^ F.z) ↪ Fin F.N :=
+fun {ι} [Fintype ι] F => (packRanks (fun i => F.nextRankSize i F.X) F.fineSize (2 ^ F.z) ⋯).trans F.fineSlots
+PASS axiom reports exit 0

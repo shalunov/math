@@ -1,0 +1,177 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin < receipt/heads.stdin
+LEAN_PATH=original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input_sha256 940c9c395846e9c22758a354804b43e5c05883d04b33dfb5dfd78e05ae44b3fc
+def IU11122.RatioCodes : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V Q f => (∀ (q : V.obj), V.mem q Q ↔ IU11121.PosRat V.toSets q) ∧ V.Map f V.omega Q ∧ V.Onto f V.omega Q
+def IU11122.Step : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V C E p τ q r =>
+  V.atPair E r p ∧
+    ∃ a,
+      IU11121.Extension.Checked V C q a ∧
+        IU11121.Extension.Interpret V E (IU16410.push a (V.env τ)) (IU16410.Formula.mem 0 1) r
+def IU11122.Family : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V C E p τ q D => ∀ (r : V.obj), V.mem r D ↔ V.mem r C ∧ IU11122.Step V C E p τ q r
+def IU11122.Representative : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V b μ z p D e =>
+  V.mem e b ∧
+    V.sub e p ∧ IU11122.Rich V b μ z D e ∧ ∀ (d : V.obj), V.mem d D → ∃ t, IU11121.Diff V.toSets d e t ∧ V.atPair μ t z
+def IU11122.ListedRows : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V k s =>
+  (k = V.empty → s = V.empty) ∧
+    ∀ (pad : V.obj),
+      V.mem pad k →
+        ∃ l,
+          V.Map l V.omega k ∧
+            (∀ (i m : V.obj), V.mem (V.ordered i m) s → ∃ n, V.mem n V.omega ∧ V.app l n = i) ∧
+              ∀ (n : V.obj),
+                V.mem n V.omega → V.app l n = pad ∨ ∃ m, V.mem m V.omega ∧ V.mem (V.ordered (V.app l n) m) s
+def IU11122.Bank : {V : IU16410.ZFCModel} →
+  {j k x b μ : V.obj} →
+    (fair : IU11121.FairProduct V.toSets k j x b μ) →
+      IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun {V} {j k x b μ} fair A p τ q f =>
+  V.Map f V.omega b ∧
+    (∀ (n : V.obj),
+        V.mem n V.omega →
+          ∃ D,
+            IU11122.Family V A.carrier A.edges p τ (V.app q n) D ∧
+              IU11122.Representative V b μ V.empty p D (V.app f n) ∧
+                (∀ (d : V.obj), V.mem d D → IU11121.Stronger V.toSets μ d (V.app f n)) ∧
+                  (∀ (c : V.obj),
+                      V.mem c b →
+                        (∀ (d : V.obj), V.mem d D → IU11121.Stronger V.toSets μ d c) →
+                          IU11121.Stronger V.toSets μ (V.app f n) c) ∧
+                    (V.app μ (V.app f n) = V.empty ↔ D = V.empty)) ∧
+      ∃ s y c r h d e,
+        V.sub s j ∧
+          V.AtMost s V.omega ∧
+            IU11121.ProductSpace.Algebra V s y c ∧
+              IU11121.Meas V.toSets x b y c r ∧
+                IU11121.ProductSpace.Restricts V x s r ∧
+                  V.Map h V.omega c ∧
+                    (∀ (n : V.obj), V.mem n V.omega → IU11121.Pre V.toSets x r (V.app h n) (V.app f n)) ∧
+                      V.mem d c ∧
+                        IU11121.UnionSeq V.toSets h d ∧
+                          V.mem e b ∧
+                            IU11121.UnionSeq V.toSets f e ∧
+                              IU11121.Pre V.toSets x r d e ∧
+                                IU11122.ListedRows V k s ∧
+                                  (∀ (u v : V.obj),
+                                      V.mem u x →
+                                        V.mem v x →
+                                          (∀ (i : V.obj), V.mem i s → V.app u i = V.app v i) →
+                                            (∀ (n : V.obj),
+                                                V.mem n V.omega → (V.mem u (V.app f n) ↔ V.mem v (V.app f n))) ∧
+                                              (V.mem u e ↔ V.mem v e)) ∧
+                                    ∀ {G : Set V.obj} (g : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+                                      p ∈ G →
+                                        let T := IU11121.Extension.extension A g;
+                                        have O := IU11121.Extension.randomOver fair A g;
+                                        O.bits = j ∧
+                                          O.space = x ∧
+                                            O.events = b ∧
+                                              O.ν = μ ∧
+                                                O.old = IU11121.Extension.check A g ∧
+                                                  O.G = IU11121.Extension.filterObj A g ∧
+                                                    T.mem (O.old p) O.G ∧
+                                                      T.Val O.G (O.old τ) (g.name τ) ∧
+                                                        (∀ (n : V.obj),
+                                                            V.mem n V.omega →
+                                                              (V.app f n ∈ G ↔
+                                                                  T.mem (IU11121.Extension.check A g (V.app q n))
+                                                                    (g.name τ)) ∧
+                                                                (T.mem (O.old (V.app f n)) O.G ↔
+                                                                  T.mem (O.old (V.app q n)) (g.name τ))) ∧
+                                                          (T.mem (O.old e) O.G ↔
+                                                            ∃ n, V.mem n V.omega ∧ T.mem (O.old (V.app q n)) (g.name τ))
+IU11122.ratio_codes : ∀ (V : IU16410.ZFCModel), ∃ Q f, IU11122.RatioCodes V Q f
+@IU11122.RatioCodes.hits : ∀ {V : IU16410.ZFCModel} {Q q a f : V.obj},
+  IU11122.RatioCodes V Q f → IU11121.Cut V.toSets a → V.mem q a → ∃ n, V.mem n V.omega ∧ V.app f n = q
+@IU11122.exists_representative : ∀ {V : IU16410.ZFCModel} {j x b μ D p : V.obj},
+  IU11121.ProductSpace.Algebra V j x b →
+    IU11121.Probability V.toSets x b μ →
+      V.mem p b →
+        IU11122.Down V b μ D →
+          (∀ (d : V.obj), V.mem d D → IU11121.Stronger V.toSets μ d p) → ∃ e, IU11122.Representative V b μ V.empty p D e
+@IU11122.least : ∀ {V : IU16410.ZFCModel} {x b μ D c p e : V.obj},
+  IU11121.Probability V.toSets x b μ →
+    IU11122.Down V b μ D →
+      IU11122.Representative V b μ V.empty p D e →
+        V.mem c b → (∀ (d : V.obj), V.mem d D → IU11121.Stronger V.toSets μ d c) → IU11121.Stronger V.toSets μ e c
+@IU11122.generic_iff : ∀ {V : IU16410.ZFCModel} {x b μ D p e : V.obj} (pr : IU11121.Probability V.toSets x b μ),
+  IU11122.Down V b μ D →
+    IU11122.Representative V b μ V.empty p D e →
+      ∀ {G : Set V.obj}, IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ pr) G → (e ∈ G ↔ ∃ d ∈ G, V.mem d D)
+@IU11122.checked_unique : ∀ {V : IU16410.ZFCModel} {q a u : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (A : IU11121.Extension.Presentation R) {G : Set V.obj} (g : IU11121.Forcing.Generic R G),
+  IU11121.Extension.Checked V A.carrier q a → IU11121.Extension.Checked V A.carrier q u → g.name a = g.name u
+@IU11122.family_truth : ∀ {V : IU16410.ZFCModel} {D p q τ : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (A : IU11121.Extension.Presentation R) {G : Set V.obj},
+  IU11122.Family V A.carrier A.edges p τ q D →
+    ∀ (g : IU11121.Forcing.Generic R G),
+      p ∈ G → ((∃ r ∈ G, V.mem r D) ↔ (IU11121.Extension.extension A g).mem (IU11121.Extension.check A g q) (g.name τ))
+@IU11122.assemble : ∀ {V : IU16410.ZFCModel} {j x b μ p q Q : V.obj},
+  IU11121.ProductSpace.Algebra V j x b →
+    ∀ (pr : IU11121.Probability V.toSets x b μ) (A : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ pr)),
+      IU11121.Positive V.toSets b μ p →
+        ∀ (τ : V.obj),
+          V.Map q V.omega Q →
+            ∃ f,
+              V.Map f V.omega b ∧
+                ∀ (n : V.obj),
+                  V.mem n V.omega → IU11122.Value V A.carrier A.edges b μ V.empty p τ (V.app q n) (V.app f n)
+@IU11122.union_truth : ∀ {V : IU16410.ZFCModel} {j x b μ f e : V.obj},
+  IU11121.ProductSpace.Algebra V j x b →
+    ∀ (pr : IU11121.Probability V.toSets x b μ),
+      V.Map f V.omega b →
+        IU11121.UnionSeq V.toSets f e →
+          ∀ {G : Set V.obj},
+            IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ pr) G →
+              (e ∈ G ↔ ∃ n, V.mem n V.omega ∧ V.app f n ∈ G)
+@IU11122.list_rows : ∀ {V : IU16410.ZFCModel} {j k s : V.obj},
+  IU11121.ProdSet V.toSets k V.omega j → V.sub s j → V.AtMost s V.omega → IU11122.ListedRows V k s
+@IU11122.same_projection : ∀ {V : IU16410.ZFCModel} {x b s y c r u v : V.obj},
+  IU11121.ProductSpace.Algebra V s y c →
+    IU11121.Meas V.toSets x b y c r →
+      IU11121.ProductSpace.Restricts V x s r →
+        V.mem u x → V.mem v x → (∀ (i : V.obj), V.mem i s → V.app u i = V.app v i) → V.app r u = V.app r v
+@IU11122.read_bank : ∀ {V : IU16410.ZFCModel} {j k x b μ p q Q : V.obj} (fair : IU11121.FairProduct V.toSets k j x b μ)
+  (A : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)),
+  IU11121.Positive V.toSets b μ p → ∀ (τ : V.obj), V.Map q V.omega Q → ∃ f, IU11122.Bank fair A p τ q f
+@IU11122.positive_ratio_reader : ∀ {V : IU16410.ZFCModel} {j k x b μ p : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ)
+  (A : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)),
+  IU11121.Positive V.toSets b μ p →
+    ∀ (τ : V.obj),
+      ∃ Q q f,
+        IU11122.RatioCodes V Q q ∧
+          IU11122.Bank fair A p τ q f ∧
+            ∀ (z : V.obj),
+              IU11121.PosRat V.toSets z →
+                ∃ n,
+                  V.mem n V.omega ∧
+                    V.app q n = z ∧
+                      ∀ {G : Set V.obj} (g : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+                        p ∈ G →
+                          (V.app f n ∈ G ↔
+                              (IU11121.Extension.extension A g).mem (IU11121.Extension.check A g z) (g.name τ)) ∧
+                            ((IU11121.Extension.extension A g).mem
+                                ((IU11121.Extension.randomOver fair A g).old (V.app f n))
+                                (IU11121.Extension.randomOver fair A g).G ↔
+                              (IU11121.Extension.extension A g).mem ((IU11121.Extension.randomOver fair A g).old z)
+                                (g.name τ))
+@IU11122.realized_reader : ∀ {V : IU16410.ZFCModel} {j k x b μ p : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ),
+  IU11121.Positive V.toSets b μ p →
+    ∀ (τ : V.obj),
+      ∃ A Q q f,
+        IU11122.RatioCodes V Q q ∧
+          IU11122.Bank fair A p τ q f ∧
+            (Countable V.obj →
+              ∃ G,
+                ∃ (g : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+                  p ∈ G ∧
+                    Countable (IU11121.Extension.extension A g).obj ∧
+                      (IU11121.Extension.extension A g).mem ((IU11121.Extension.randomOver fair A g).old p)
+                        (IU11121.Extension.randomOver fair A g).G)
+exit 0

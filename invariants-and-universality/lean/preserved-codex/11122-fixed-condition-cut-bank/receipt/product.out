@@ -1,0 +1,71 @@
+@random_code : ∀ {V : ZFCModel} {x b ν : V.obj} (pr : Probability V.toSets x b ν),
+  Nonempty (Presentation (randomOrder ⋯ pr))
+@randomOver : {V : ZFCModel} →
+  {k j x b ν : V.obj} →
+    (fair : FairProduct V.toSets k j x b ν) →
+      (A : Presentation (randomOrder ⋯ ⋯)) →
+        {G : Set V.obj} → (g : Generic (randomOrder ⋯ ⋯) G) → RandomOver V (extension A g) k
+@sequence_readout : ∀ {V : ZFCModel} {j x b p : V.obj},
+  ProductSpace.Algebra V j x b →
+    V.Map p V.omega b →
+      ∃ s y c f q d e,
+        V.sub s j ∧
+          V.AtMost s V.omega ∧
+            ProductSpace.Algebra V s y c ∧
+              Meas V.toSets x b y c f ∧
+                Restricts V x s f ∧
+                  V.Map q V.omega c ∧
+                    (∀ (n : V.obj), V.mem n V.omega → Pre V.toSets x f (V.app q n) (V.app p n)) ∧
+                      V.mem d c ∧ UnionSeq V.toSets q d ∧ V.mem e b ∧ UnionSeq V.toSets p e ∧ Pre V.toSets x f d e
+@prefix_maps : ∀ {V : ZFCModel} {c p : V.obj},
+  V.Map p V.omega c →
+    (∀ (a d t : V.obj), V.mem a c → V.mem d c → UnionOf V.toSets a d t → V.mem t c) →
+      ∃ q,
+        V.Map q V.omega c ∧
+          Inc V.toSets q ∧ ∀ (n : V.obj), V.mem n V.omega → ProductSpace.Joined V p (V.succ n) (V.app q n)
+@prefix_un : ∀ {V : ZFCModel} {c a p q : V.obj},
+  V.Map p V.omega c →
+    UnionSeq V.toSets p a →
+      (∀ (n : V.obj), V.mem n V.omega → ProductSpace.Joined V p (V.succ n) (V.app q n)) → UnionSeq V.toSets q a
+@map_widen : ∀ {V : ZFCModel} {b c p i : V.obj}, V.Map p i c → V.sub c b → V.Map p i b
+@union_event : ∀ {V : ZFCModel} {x c g : V.obj},
+  IU11121.Sigma V.toSets x c → V.Map g V.omega c → ∃ t, V.mem t c ∧ UnionSeq V.toSets g t
+@event_cup : ∀ {V : ZFCModel} {j x b a d : V.obj},
+  ProductSpace.Algebra V j x b → V.mem a b → V.mem d b → ∃ e, V.mem e b ∧ UnionOf V.toSets a d e
+@sum_grid : ∀ {V : ZFCModel} {x y : V.obj} {M : N V} {z : V.obj},
+  Cut V.toSets x →
+    Cut V.toSets y →
+      Cut V.toSets z →
+        IU11121.Add V.toSets x y z →
+          0 < M → idx V x M + idx V y M ≤ idx V z M + 1 ∧ idx V z M ≤ idx V x M + idx V y M + 2
+@reflect_sub : ∀ {V : ZFCModel} {x y : V.obj},
+  Cut V.toSets x → Cut V.toSets y → ∀ (k : N V), (∀ (m : N V), 0 < m → idx V x m ≤ idx V y m + k) → V.sub x y
+@idx_mono : ∀ {V : ZFCModel} {x y : V.obj} {M : N V},
+  Cut V.toSets x → Cut V.toSets y → 0 < M → V.sub x y → idx V x M ≤ idx V y M
+idx_zero : ∀ (V : ZFCModel) {M : N V}, 0 < M → Cut V.toSets V.empty → idx V V.empty M = 0
+zero_cut : ∀ (V : ZFCModel), Cut V.toSets V.empty
+@add_mono : ∀ {V : ZFCModel} {x y u v w z : V.obj},
+  Cut V.toSets x →
+    Cut V.toSets y →
+      Cut V.toSets z →
+        Cut V.toSets u →
+          Cut V.toSets v →
+            Cut V.toSets w → IU11121.Add V.toSets x y z → IU11121.Add V.toSets u v w → V.sub x u → V.sub y v → V.sub z w
+actual_random_over : ∀ (V : ZFCModel) [Countable V.obj] (k : V.obj),
+  ∃ B,
+    Countable B.obj ∧
+      ∃ E,
+        FairProduct V.toSets k E.bits E.space E.events E.ν ∧
+          ∀ (p : V.obj),
+            V.Map p V.omega E.events →
+              ∃ s y c r q d e,
+                V.sub s E.bits ∧
+                  V.AtMost s V.omega ∧
+                    ProductSpace.Algebra V s y c ∧
+                      Meas V.toSets E.space E.events y c r ∧
+                        Restricts V E.space s r ∧
+                          V.Map q V.omega c ∧
+                            (∀ (n : V.obj), V.mem n V.omega → Pre V.toSets E.space r (V.app q n) (V.app p n)) ∧
+                              V.mem d c ∧
+                                UnionSeq V.toSets q d ∧
+                                  V.mem e E.events ∧ UnionSeq V.toSets p e ∧ Pre V.toSets E.space r d e
