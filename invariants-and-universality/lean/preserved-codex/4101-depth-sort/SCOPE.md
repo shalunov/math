@@ -1,0 +1,1 @@
+True internal finite sorting by numeric depth, retaining exactly same underlying finite roster in increasing key order, uniformly including nonstandard lengths; ancestor closure and Core still separate.

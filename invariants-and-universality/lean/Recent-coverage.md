@@ -626,6 +626,8 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Actual retained symbol and position lookup](preserved-codex/11122-retained-symbol-position-lookup/README.md) | Exact same-extension NamedBits and generic lookup including repeats, padding and empty default; no code transfer, original agreement or whole. |
+| §4.10.1 | [Actual model-finite depth sorting](preserved-codex/4101-depth-sort/README.md) | Genuine internally finite stable depth coverage, with every original physical slot retained. No entire Core range. |
 | §8.11.1 | [Actual set-alphabet open reachability](preserved-codex/8111-set-alphabet-open-reachability/README.md) | Genuine internal reachability ranks, relative parity and original defensive subtree outside Challenge.Second. No eventual strategy refinement, full cover, Borel or whole. |
 | §4.10.1 | [Actual one-step finite tree matching extension](preserved-codex/4101-finite-tree-extension/README.md) | Adds the next actual free/root/parent-aligned pair, preserving the existing ancestor-closed matching. No full schedule or Core range. |
 | §4.10.1 | [Actual ancestor-ordered temporary matching completion](preserved-codex/4101-ordered-temporary-completion/README.md) | One original TreeAction completes any genuine internally finite ancestor-ordered schedule, even with duplicates. No arbitrary reordering or Core range. |
