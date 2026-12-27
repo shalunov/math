@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source ./env
+m=$1
+test -f "$m.lean"
+if grep -nE '\b(sorry|axiom|admit|unsafe|partial|native_decide|implemented_by)\b' "$m.lean"; then exit 1; fi
+{
+lean --version
+echo "LEAN_PATH=$LEAN_PATH"
+sha256sum "$m.lean"
+echo "lean -t0 -DautoImplicit=false -DwarningAsError=true -o strict/$m.olean $m.lean"
+lean -t0 -DautoImplicit=false -DwarningAsError=true -o "strict/$m.olean" "$m.lean"
+echo "compiler exit 0"
+sha256sum "strict/$m.olean"
+} > "logs/$m.strict" 2>&1
+{
+lean --version
+sha256sum "$m.lean" "strict/$m.olean"
+echo "leanchecker -v $m"
+leanchecker -v "$m"
+echo "kernel exit 0"
+} > "logs/$m.kernel" 2>&1
