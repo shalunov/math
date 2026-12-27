@@ -1,0 +1,15 @@
+import IU4101RawCoordinates
+#check IU4101RawCoordinates.of_formula
+#print axioms IU4101RawCoordinates.of_formula
+#check IU4101RawCoordinates.limit_code
+#print axioms IU4101RawCoordinates.limit_code
+#check IU4101RawCoordinates.zero_code
+#print axioms IU4101RawCoordinates.zero_code
+#check IU4101RawCoordinates.actual_coordinate_sets
+#print axioms IU4101RawCoordinates.actual_coordinate_sets
+#check IU4101RawCoordinates.coordinate_class_at
+#print axioms IU4101RawCoordinates.coordinate_class_at
+#check IU4101RawCoordinates.coordinate_classes_disjoint
+#print axioms IU4101RawCoordinates.coordinate_classes_disjoint
+#check IU4101RawCoordinates.coordinate_classes_unbounded
+#print axioms IU4101RawCoordinates.coordinate_classes_unbounded

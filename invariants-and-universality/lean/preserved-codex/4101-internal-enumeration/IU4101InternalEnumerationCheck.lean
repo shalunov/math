@@ -1,0 +1,19 @@
+import IU4101InternalEnumeration
+#check IU4101InternalEnumeration.enum_code
+#print axioms IU4101InternalEnumeration.enum_code
+#check IU4101InternalEnumeration.enum_inside
+#print axioms IU4101InternalEnumeration.enum_inside
+#check IU4101InternalEnumeration.enum_mem
+#print axioms IU4101InternalEnumeration.enum_mem
+#check IU4101InternalEnumeration.enum_step
+#print axioms IU4101InternalEnumeration.enum_step
+#check IU4101InternalEnumeration.enum_above
+#print axioms IU4101InternalEnumeration.enum_above
+#check IU4101InternalEnumeration.enum_strict
+#print axioms IU4101InternalEnumeration.enum_strict
+#check IU4101InternalEnumeration.enum_onto
+#print axioms IU4101InternalEnumeration.enum_onto
+#check IU4101InternalEnumeration.enum_injective
+#print axioms IU4101InternalEnumeration.enum_injective
+#check IU4101InternalEnumeration.actual_enumeration
+#print axioms IU4101InternalEnumeration.actual_enumeration

@@ -1,0 +1,1 @@
+Actual model graph enumerates original positive raw tests and their complements relative to identical raw X; then every signed finite intersection using verified finite basis. In particular genuine absent-edge raw conditions now appear. Preserves singleton positives; no graph chart or whole result.

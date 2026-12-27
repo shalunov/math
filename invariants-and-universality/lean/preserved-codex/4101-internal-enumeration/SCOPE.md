@@ -1,0 +1,1 @@
+An actual internal increasing enumeration of every internal unbounded subset of model omega. Code, totality, order, internal graph, injectivity and all-target coverage. No external standardness, raw chart or number.
