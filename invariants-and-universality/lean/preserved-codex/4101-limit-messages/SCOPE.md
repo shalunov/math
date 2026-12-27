@@ -1,0 +1,1 @@
+§4.10.1 scope: true original ladder order plus actual lifted finite digit blocks; for every original internally finite limit word and every earlier-coordinate window at a genuine reached rung, ordered model-internal concatenation of exact lifted coordinate prefixes, with persistent block readback. No global physical record placement, dense range, or pair theorem.

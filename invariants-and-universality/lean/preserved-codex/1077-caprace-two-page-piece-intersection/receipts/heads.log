@@ -1,0 +1,133 @@
++ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true PieceHeads.lean
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.Stroke : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : Node f} →
+        {r : List (Dart f)} → {P : PreDiagram f x r} → (D : Pattern P) → Pattern.Hue → D.Occ → D.Occ → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match (motive := Pattern.Hue → D.Occ → D.Occ → Prop) x_1 with
+  | Pattern.Hue.raw => D.RawStep
+  | Pattern.Hue.bank => D.BankStep
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Pattern.SignedFace : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} → {x : Node f} → {r : List (Dart f)} → {P : PreDiagram f x r} → Pattern P → Type :=
+fun {G} [Group G] {f} {x} {r} {P} D => D.Face ⊕ PLift (0 < D.perimeter.length)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : Node f} → {r : List (Dart f)} → {P : PreDiagram f x r} → (D : Pattern P) → D.Address → D.SignedFace :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match x_1 with
+  | Sum.inl (u, snd) => Sum.inl u
+  | Sum.inr k => Sum.inr { down := ⋯ }
+@Pattern.raw_contour : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P),
+  (∀ (i j k l : Fin D.ports.length),
+      i < j → j < k → k < l → ¬(D.ports[k] = mate D.ports[i] ∧ D.ports[l] = mate D.ports[j])) ∧
+    Raw.Tree D.ports
+@Raw.opposite_exists : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {L : List (Port f)} {a : Port f} {i : ℕ},
+  Stitched f L → Raw.At L i a → ∃! j, Raw.At L j (mate a)
+@Pattern.bank_some : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i j : D.Occ), D.bankMate i = some j ↔ D.BankStep i j
+@Pattern.bank_noncrossing : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i j k l : D.Occ), i < j → j < k → k < l → ¬(D.BankStep i k ∧ D.BankStep j l)
+@Pattern.BankStep.ordered : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} {D : Pattern P} {i j : D.Occ},
+  D.BankStep i j → i < j → ∃ u t, i = D.frontPos u t ∧ j = D.rearPos u t
+@Pattern.local_bank_ranks : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (t : D.Along u),
+  D.localOcc u (D.localFront u t) = D.frontPos u t ∧
+    D.localOcc u (D.localRear u t) = D.rearPos u t ∧
+      D.bankMate (D.frontPos u t) = some (D.rearPos u t) ∧
+        D.bankMate (D.rearPos u t) = some (D.frontPos u t) ∧
+          ↑(D.rearPos u t) = D.offset ↑u + (2 * D.stemWidth u + 2 - ↑t) ∧
+            ↑(D.z u (D.localFront u t)) = ↑t ∧
+              ↑(D.z u (D.localNext u (D.localFront u t))) = ↑t + 1 ∧
+                ↑(D.z u (D.localRear u t)) = ↑t + 1 ∧ ↑(D.z u (D.localNext u (D.localRear u t))) = ↑t
+@Pattern.local_bounds : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (j : D.LocalCorner u),
+  D.offset ↑u ≤ ↑(D.localOcc u j) ∧ ↑(D.localOcc u j) < D.offset (↑u + 1)
+@Pattern.local_before : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) {v : D.Face},
+  u < v → ∀ (j : D.LocalCorner u) (k : D.LocalCorner v), D.localOcc u j < D.localOcc v k
+@Pattern.local_before_border : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (j : D.LocalCorner u) (k : Fin D.perimeter.length),
+  D.localOcc u j < D.borderPos k
+@Pattern.front_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (t : D.Along u), ↑(D.frontPos u t) = D.offset ↑u + ↑t
+@Pattern.rear_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (t : D.Along u),
+  ↑(D.rearPos u t) = D.offset ↑u + (D.stemWidth u + 3 + (D.stemWidth u - 1 - ↑t))
+@Pattern.rim_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (j : Fin 3), ↑(D.rimPos u j) = D.offset ↑u + (D.stemWidth u + ↑j)
+@Pattern.border_val : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (k : Fin D.perimeter.length),
+  ↑(D.borderPos k) = (List.flatMap MarkedFace.contour D.faces).length + (D.boundary.length - 1 - ↑k)
+@Pattern.site_free : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (a : D.Address), D.FreeOcc (D.site a)
+@Pattern.signedEquiv : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : Node f} → {r : List (Dart f)} → {P : PreDiagram f x r} → (D : Pattern P) → D.SigmaOrbit ≃ D.SignedFace
+@Pattern.local_bank_readback : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face),
+  (D.tile u).contour.length = 2 * D.stemWidth u + 3 ∧
+    (∀ (j : D.LocalCorner u),
+        ↑(D.localOcc u j) = D.offset ↑u + ↑j ∧
+          D.port (D.localOcc u j) = D.localPort u j ∧
+            ↑((D.localEquiv u) (D.localClass u j)) =
+              if ↑j ≤ D.stemWidth u + 2 then ↑j else 2 * D.stemWidth u + 3 - ↑j) ∧
+      (∀ (i j : D.LocalCorner u), Relation.EqvGen (D.LocalJoin u) i j ↔ D.z u i = D.z u j) ∧
+        (∀ (j : D.LocalCorner u), ∃! k, ↑k ≤ D.stemWidth u + 2 ∧ Relation.EqvGen (D.LocalJoin u) j k) ∧
+          (∀ (q : D.LocalVertex u), (D.localEquiv u).symm ((D.localEquiv u) q) = q) ∧
+            (∀ (k : Fin (D.stemWidth u + 3)), (D.localEquiv u) ((D.localEquiv u).symm k) = k) ∧
+              ↑((D.localEquiv u) (D.localClass u 0)) = 0 ∧
+                D.localNode u (D.localClass u 0) = x ∧
+                  (∀ (t : D.Along u),
+                      D.localClass u (D.localFront u t) = D.localClass u (D.localNext u (D.localRear u t)) ∧
+                        D.localClass u (D.localNext u (D.localFront u t)) = D.localClass u (D.localRear u t) ∧
+                          ↑((D.localEquiv u) (D.localClass u (D.localFront u t))) = ↑t ∧
+                            ↑((D.localEquiv u) (D.localClass u (D.localNext u (D.localFront u t)))) = ↑t + 1 ∧
+                              D.localClass u (D.localFront u t) ≠ D.localClass u (D.localNext u (D.localFront u t))) ∧
+                    Function.Injective (D.localTriangle u) ∧
+                      (∀ (i : Fin 3),
+                          D.localOcc u (D.localRim u i) = D.rimPos u i ∧
+                            ↑((D.localEquiv u) (D.localTriangle u i)) = D.stemWidth u + ↑i ∧
+                              D.localClass u (D.localNext u (D.localRim u i)) = D.localTriangle u (following i) ∧
+                                D.localNode u (D.localTriangle u i) = (D.tile u).face.corner i) ∧
+                        (D.stemWidth u = 0 →
+                          Function.Bijective (D.localTriangle u) ∧
+                            D.localClass u 0 = D.localTriangle u 0 ∧ ∀ (i j : D.LocalCorner u), ¬D.LocalJoin u i j)
+@Pattern.signed_triangle : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (u : D.Face) (j : Fin 3),
+  D.signedEquiv (D.sigmaClass (Sum.inl (u, j))) = Sum.inl u
+@Pattern.signed_exterior : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (k : Fin D.perimeter.length),
+  D.signedEquiv (D.sigmaClass (Sum.inr k)) = Sum.inr { down := ⋯ }
+@Pattern.occ_at : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i : D.Occ), Raw.At D.ports (↑i) (D.port i)
+@Pattern.onExterior_step : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i : Fin D.perimeter.length),
+  D.sigma (D.onExterior i) = D.onExterior (Pattern.cyclicNext i)
+@Nat.cast_lt : ∀ {α : Type u_1} [inst : AddMonoidWithOne α] [inst_1 : PartialOrder α] [AddLeftMono α] [ZeroLEOneClass α]
+  [CharZero α] {m n : ℕ}, ↑m < ↑n ↔ m < n
+@Nat.cast_le : ∀ {α : Type u_1} [inst : AddMonoidWithOne α] [inst_1 : PartialOrder α] [AddLeftMono α] [ZeroLEOneClass α]
+  [CharZero α] {m n : ℕ}, ↑m ≤ ↑n ↔ m ≤ n
+@mul_lt_mul : ∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c d : α} [PosMulMono α]
+  [MulPosStrictMono α], a < b → c ≤ d → 0 < c → 0 ≤ b → a * c < b * d
+@mul_lt_mul_of_pos_left : ∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c : α}
+  [PosMulStrictMono α], b < c → 0 < a → a * b < a * c
+@mul_nonneg : ∀ {α : Type u_1} [inst : MulZeroClass α] {a b : α} [inst_1 : Preorder α] [PosMulMono α],
+  0 ≤ a → 0 ≤ b → 0 ≤ a * b
+@mul_eq_zero : ∀ {M₀ : Type u_1} [inst : MulZeroClass M₀] [NoZeroDivisors M₀] {a b : M₀}, a * b = 0 ↔ a = 0 ∨ b = 0
+@mul_left_cancel₀ : ∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [IsLeftCancelMulZero M₀] {a b c : M₀},
+  a ≠ 0 → a * b = a * c → b = c
+Real.linearOrder
+Real.instField
+Real.instIsStrictOrderedRing
++ sha256sum PieceHeads.lean
+1757c8cccfe04861e998fe6f0c6fb171d6fa68c4b0d692d50ca2bfdd471e250a  PieceHeads.lean
++ echo 'lean exit=0'
+lean exit=0

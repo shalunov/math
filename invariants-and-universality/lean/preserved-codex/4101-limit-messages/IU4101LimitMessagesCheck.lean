@@ -1,0 +1,15 @@
+import IU4101LimitMessages
+#check IU4101LimitMessages.rung_mono
+#print axioms IU4101LimitMessages.rung_mono
+#check IU4101LimitMessages.lifted_digit_exact
+#print axioms IU4101LimitMessages.lifted_digit_exact
+#check IU4101LimitMessages.prefix_block_exact
+#print axioms IU4101LimitMessages.prefix_block_exact
+#check IU4101LimitMessages.message_initial
+#print axioms IU4101LimitMessages.message_initial
+#check IU4101LimitMessages.message_reads
+#print axioms IU4101LimitMessages.message_reads
+#check IU4101LimitMessages.main_word_code
+#print axioms IU4101LimitMessages.main_word_code
+#check IU4101LimitMessages.main_word_typed
+#print axioms IU4101LimitMessages.main_word_typed

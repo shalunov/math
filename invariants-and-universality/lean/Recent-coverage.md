@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §10.7.7 | [Actual two-page piece incidence and intersections](preserved-codex/1077-caprace-two-page-piece-intersection/README.md) | Exact original signed pieces, vertex coordinates and piece intersections; no concatenation, root weld, planarity or whole. |
+| §4.10.1 | [Actual complete local limit alphabet](preserved-codex/4101-limit-alphabet/README.md) | Actual local limit alphabet and one injective original ω-stream graph. |
+| §4.10.1 | [Actual finite prefix messages at reached limit rungs](preserved-codex/4101-limit-messages/README.md) | True finite original rung messages with canonical lifts and persistent exact readback. |
 | §4.10.1 | [Actual all-rank no-triples child record body](preserved-codex/4101-parented-children/README.md) | Actual no-triples child record with exact lifted parent, word and labels. |
 | §4.10.1 | [Actual native stream for a limit letter](preserved-codex/4101-limit-actual-digits/README.md) | Actual limit-letter stream and exact original whole-class equivalence. |
 | §4.10.1 | [Actual first-rung marker stream at a strict limit](preserved-codex/4101-limit-marker-digits/README.md) | Actual canonical limit marker stream and exact first-rung named value. |

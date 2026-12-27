@@ -1,0 +1,13 @@
+import IU4101LimitAlphabet
+#check IU4101LimitAlphabet.all_letters
+#print axioms IU4101LimitAlphabet.all_letters
+#check IU4101LimitAlphabet.letter_code_reflects
+#print axioms IU4101LimitAlphabet.letter_code_reflects
+#check IU4101LimitAlphabet.full_code_exact
+#print axioms IU4101LimitAlphabet.full_code_exact
+#check IU4101LimitAlphabet.read_name_spec
+#print axioms IU4101LimitAlphabet.read_name_spec
+#check IU4101LimitAlphabet.actual_limit_alphabet_code
+#print axioms IU4101LimitAlphabet.actual_limit_alphabet_code
+#check IU4101LimitAlphabet.digit_typed
+#print axioms IU4101LimitAlphabet.digit_typed
