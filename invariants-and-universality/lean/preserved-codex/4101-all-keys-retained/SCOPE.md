@@ -1,0 +1,1 @@
+§4.10.1 scoped: when the genuine test word contains every upper record key, actual emitted full restriction triples retain their exact original positions. Whole key-position vectors reflect the actual semantic keys given an occurrence; original integer and rendered word read back without censoring. No whole record or range.

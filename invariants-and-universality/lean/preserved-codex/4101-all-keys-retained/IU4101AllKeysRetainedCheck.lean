@@ -1,0 +1,9 @@
+import IU4101AllKeysRetained
+#check IU4101AllKeysRetained.every_position
+#print axioms IU4101AllKeysRetained.every_position
+#check IU4101AllKeysRetained.all_retained
+#print axioms IU4101AllKeysRetained.all_retained
+#check IU4101AllKeysRetained.all_key_readback
+#print axioms IU4101AllKeysRetained.all_key_readback
+#check IU4101AllKeysRetained.position_vectors_decode_key
+#print axioms IU4101AllKeysRetained.position_vectors_decode_key

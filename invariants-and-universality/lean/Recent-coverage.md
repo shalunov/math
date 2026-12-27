@@ -626,6 +626,8 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.11.1 | [Actual internal game-covering calculus](preserved-codex/8111-internal-game-coverings/README.md) | Internal set-alphabet tree covers, exact composition/play lifting and native Inside/Wins bridge, from supplied covers and covered winner. No nontrivial closed cover, Borel closure or whole. |
+| §4.10.1 | [Actual complete upper-key retention](preserved-codex/4101-all-keys-retained/README.md) | Retains every original upper triple when the test word contains all semantic keys, with exact original ordinal position readback. |
 | §4.10.1 | [Actual emitted upper-word split](preserved-codex/4101-upper-rendered-word/README.md) | Exact least distinguishing original digit or tag separates actual emitted upper words. No full record comparison or Core range. |
 | §4.10.1 | [Actual finite upper-word separator roster](preserved-codex/4101-upper-word-roster/README.md) | A single actual finite lower-test word separates all unequal emitted upper words in the given roster. No full upper fields or Core range. |
 | §4.10.1 | [Actual inserted main window](preserved-codex/4101-physical-main-window/README.md) | Exact physical main window under arbitrary addressed parent and later triples. No complete upper-field comparison or Core placement. |

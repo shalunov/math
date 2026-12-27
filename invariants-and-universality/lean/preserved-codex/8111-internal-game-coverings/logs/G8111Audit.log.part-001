@@ -1,0 +1,655 @@
+IU8111DC.TreeGame.board_wins_iff.{u} (M : IU823FO.Model) (W : M.obj) (r : Prop) :
+  IU8111DC.TreeGame.HasWin (IU8111DC.TreeGame.ordinary M) (IU8111DC.TreeGame.board M W) r ↔ IU823FO.Wins M W r
+IU8111DC.TreeGame.covered_board_wins.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {r : Prop}
+  (c : IU8111DC.TreeGame.Cover T (IU8111DC.TreeGame.ordinary M)) (W : M.obj)
+  (w : IU8111DC.TreeGame.HasWin T (IU8111DC.TreeGame.preimage c (IU8111DC.TreeGame.board M W)) r) : IU823FO.Wins M W r
+IU8111DC.TreeGame.covered_strategy.{u} {M : IU823FO.Model} {s : M.obj} {T : IU8111DC.TreeGame.Tree M} {r : Prop}
+  (c : IU8111DC.TreeGame.Cover T (IU8111DC.TreeGame.ordinary M)) (W : M.obj)
+  (v : IU8111DC.TreeGame.Winning T (IU8111DC.TreeGame.preimage c (IU8111DC.TreeGame.board M W)) r s) :
+  IU823FO.Inside (IU8111DC.TreeGame.decode M r (c.forward r s)) ∧
+    ∀ (w : IU8111.Plays M), ¬IU8111DC.counter W r (IU8111DC.TreeGame.decode M r (c.forward r s)) w
+IU8111DC.TreeGame.relative_cover_transfer.{u} (M : IU823FO.Model) (dc : IU8111.DC M) (F : M.obj)
+  (b : IU8111.BorelIncidence M F) (t : IU8111.Sections M F) :
+  ∃ p G H,
+    let I := IU8111DC.Packed.relative p;
+    have E := IU8111DC.Packed.inclusion p;
+    IU8111DC.BoardSequence M F p G H ∧
+      ∃ A u K J,
+        IU8111DC.Packed.Origin E p A ∧
+          E.real u = p ∧
+            IU8111DC.Packed.Copies E G K J ∧
+              ∀ (k a : IU823FO.N M) (W : M.obj),
+                IU8111.Board M F k a W →
+                  ∃ n U,
+                    E.num n = IU823FO.cp k a ∧
+                      E.real (IU821FO.entry I K n) = IU821FO.entry M G (IU823FO.cp k a) ∧
+                        IU8111DC.IsPayoff I U ∧
+                          IU8111DC.Reads (IU821FO.entry I K n) (IU8111.WinSet I U) ∧
+                            (∀ (x : (IU8111.plays I).X),
+                                (IU8111.plays I).test (IU823FO.read I (IU823FO.read I J n.v) (IU8111DC.nilW I).v) x ↔
+                                  IU8111.WinSet I U x) ∧
+                              ∀ (S : IU8111DC.TreeGame.Tree I)
+                                (c : IU8111DC.TreeGame.Cover S (IU8111DC.TreeGame.ordinary I)) (r : Prop) (s : I.obj),
+                                IU8111DC.TreeGame.Winning S (IU8111DC.TreeGame.preimage c (IU8111DC.TreeGame.board I U))
+                                    r s →
+                                  IU823FO.Wins I U r ∧ IU823FO.Wins M W r
+IU8111DC.TreeGame.covers_iff.{u} {M : IU823FO.Model} (T U : IU8111DC.TreeGame.Tree M) (x : M.obj) :
+  M.mem x (IU8111DC.TreeGame.covers T U) ↔ ∃ c, x = c.code
+IU8111DC.TreeGame.cover_codes_unique.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M}
+  {c d : IU8111DC.TreeGame.Cover T U} (h : c.code = d.code) : c = d
+IU8111DC.TreeGame.identity.{u} {M : IU823FO.Model} (T : IU8111DC.TreeGame.Tree M) : IU8111DC.TreeGame.Cover T T
+IU8111DC.TreeGame.Cover.comp.{u} {M : IU823FO.Model} {T U R : IU8111DC.TreeGame.Tree M}
+  (c : IU8111DC.TreeGame.Cover T U) (d : IU8111DC.TreeGame.Cover U R) : IU8111DC.TreeGame.Cover T R
+IU8111DC.TreeGame.Cover.lift.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M}
+  (self : IU8111DC.TreeGame.Cover T U) (r : Prop) (s : M.obj) :
+  IU8111DC.TreeGame.Strategy T r s →
+    ∀ (q : M.obj),
+      IU8111DC.TreeGame.Path U q →
+        IU8111DC.TreeGame.Follows M r
+            (IU8111DC.TreeGame.whole T U r (IU8111DC.TreeGame.chooseSide M r self.first self.second) s) q →
+          ∃ p,
+            IU8111DC.TreeGame.Path T p ∧ IU8111DC.TreeGame.Follows M r s p ∧ IU8111DC.TreeGame.project M self.node p = q
+IU8111DC.TreeGame.Cover.legal.{u} {M : IU823FO.Model} {s : M.obj} {T U : IU8111DC.TreeGame.Tree M} {r : Prop}
+  (c : IU8111DC.TreeGame.Cover T U) (a : IU8111DC.TreeGame.Strategy T r s) :
+  IU8111DC.TreeGame.Strategy U r (c.forward r s)
+IU8111DC.TreeGame.Cover.finite.{u} {M : IU823FO.Model} {s : M.obj} {T U : IU8111DC.TreeGame.Tree M} {r : Prop}
+  (c : IU8111DC.TreeGame.Cover T U) (a : IU8111DC.TreeGame.Strategy T r s) (n : IU823FO.N M) :
+  IU8111DC.TreeGame.trim U r (c.forward r s) n = IU8111DC.TreeGame.send (c.table r) n (IU8111DC.TreeGame.trim T r s n)
+IU8111DC.TreeGame.Cover.comp_forward.{u} {M : IU823FO.Model} {s : M.obj} {T U R : IU8111DC.TreeGame.Tree M} {r : Prop}
+  (c : IU8111DC.TreeGame.Cover T U) (d : IU8111DC.TreeGame.Cover U R) (a : IU8111DC.TreeGame.Strategy T r s) :
+  (c.comp d).forward r s = d.forward r (c.forward r s)
+IU8111DC.TreeGame.Cover.comp_send.{u} {M : IU823FO.Model} {s : M.obj} {n : IU823FO.N M}
+  {T U R : IU8111DC.TreeGame.Tree M} {r : Prop} (c : IU8111DC.TreeGame.Cover T U) (d : IU8111DC.TreeGame.Cover U R)
+  (v : IU8111DC.TreeGame.Legal T r n.v s) :
+  IU8111DC.TreeGame.send ((c.comp d).table r) n s =
+    IU8111DC.TreeGame.send (d.table r) n (IU8111DC.TreeGame.send (c.table r) n s)
+IU8111DC.TreeGame.Cover.left_unit.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M}
+  (c : IU8111DC.TreeGame.Cover T U) : (IU8111DC.TreeGame.identity T).comp c = c
+IU8111DC.TreeGame.Cover.right_unit.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M}
+  (c : IU8111DC.TreeGame.Cover T U) : c.comp (IU8111DC.TreeGame.identity U) = c
+IU8111DC.TreeGame.Cover.assoc.{u} {M : IU823FO.Model} {T U R Vt : IU8111DC.TreeGame.Tree M}
+  (c : IU8111DC.TreeGame.Cover T U) (d : IU8111DC.TreeGame.Cover U R) (e : IU8111DC.TreeGame.Cover R Vt) :
+  (c.comp d).comp e = c.comp (d.comp e)
+IU8111DC.TreeGame.Projection.at_cut.{u} {M : IU823FO.Model} {p : M.obj} {T U : IU8111DC.TreeGame.Tree M} {G : M.obj}
+  (e : IU8111DC.TreeGame.Projection T U G) (v : IU8111DC.TreeGame.Path T p) (n : IU823FO.N M) :
+  IU8111DC.TreeGame.cut (IU8111DC.TreeGame.project M G p) n = IU823FO.read M G (IU8111DC.TreeGame.cut p n)
+IU8111DC.TreeGame.Projection.graph.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M} {G : M.obj}
+  (e : IU8111DC.TreeGame.Projection T U G) :
+  ∃ J,
+    IU8111DC.TreeGame.Maps M (IU8111DC.TreeGame.paths T) (IU8111DC.TreeGame.paths U) J ∧
+      ∀ (p : M.obj), IU8111DC.TreeGame.Path T p → IU823FO.read M J p = IU8111DC.TreeGame.project M G p
+IU8111DC.TreeGame.Projection.comp_path.{u} {M : IU823FO.Model} {p : M.obj} {T U R : IU8111DC.TreeGame.Tree M}
+  {G H : M.obj} (e : IU8111DC.TreeGame.Projection T U G) (d : IU8111DC.TreeGame.Projection U R H)
+  (a : IU8111DC.TreeGame.Path T p) :
+  IU8111DC.TreeGame.project M (IU8111DC.TreeGame.chain M T.nodes G H) p =
+    IU8111DC.TreeGame.project M H (IU8111DC.TreeGame.project M G p)
+IU8111DC.TreeGame.Levels.whole_graph.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M} {r : Prop} {G : M.obj}
+  (e : IU8111DC.TreeGame.Levels T U r G) :
+  ∃ H,
+    IU8111DC.TreeGame.Maps M (IU8111DC.TreeGame.stock T r M.omega) (IU8111DC.TreeGame.stock U r M.omega) H ∧
+      ∀ (s : M.obj), IU8111DC.TreeGame.Strategy T r s → IU823FO.read M H s = IU8111DC.TreeGame.whole T U r G s
+IU8111DC.TreeGame.Levels.recover.{u} {M : IU823FO.Model} {s : M.obj} {T U : IU8111DC.TreeGame.Tree M} {r : Prop}
+  {G : M.obj} (e : IU8111DC.TreeGame.Levels T U r G) (a : IU8111DC.TreeGame.Strategy T r s) :
+  ∃ t,
+    IU8111DC.TreeGame.Strategy U r t ∧
+      (∀ (n : IU823FO.N M),
+          IU8111DC.TreeGame.trim U r t n = IU8111DC.TreeGame.send G n (IU8111DC.TreeGame.trim T r s n)) ∧
+        ∀ (y : M.obj),
+          IU8111DC.TreeGame.Strategy U r y →
+            (∀ (n : IU823FO.N M),
+                IU8111DC.TreeGame.trim U r y n = IU8111DC.TreeGame.send G n (IU8111DC.TreeGame.trim T r s n)) →
+              y = t
+IU8111DC.TreeGame.Levels.causal.{u} {M : IU823FO.Model} {s : M.obj} {n : IU823FO.N M} {T U : IU8111DC.TreeGame.Tree M}
+  {r : Prop} {t G : M.obj} (e : IU8111DC.TreeGame.Levels T U r G) (a : IU8111DC.TreeGame.Strategy T r s)
+  (b : IU8111DC.TreeGame.Strategy T r t) (l : IU8111DC.TreeGame.trim T r s n = IU8111DC.TreeGame.trim T r t n) :
+  IU8111DC.TreeGame.trim U r (IU8111DC.TreeGame.whole T U r G s) n =
+    IU8111DC.TreeGame.trim U r (IU8111DC.TreeGame.whole T U r G t) n
+IU8111DC.TreeGame.Levels.readback.{u} {M : IU823FO.Model} {s : M.obj} {T U : IU8111DC.TreeGame.Tree M} {r : Prop}
+  {G : M.obj} (e : IU8111DC.TreeGame.Levels T U r G) (a : IU8111DC.TreeGame.Strategy T r s) (n : IU823FO.N M) :
+  IU8111DC.TreeGame.trim U r (IU8111DC.TreeGame.whole T U r G s) n =
+    IU8111DC.TreeGame.send G n (IU8111DC.TreeGame.trim T r s n)
+IU8111DC.TreeGame.Levels.comp_whole.{u} {M : IU823FO.Model} {s : M.obj} {T U R : IU8111DC.TreeGame.Tree M} {r : Prop}
+  {G H : M.obj} (e : IU8111DC.TreeGame.Levels T U r G) (d : IU8111DC.TreeGame.Levels U R r H)
+  (a : IU8111DC.TreeGame.Strategy T r s) :
+  IU8111DC.TreeGame.whole T R r (IU8111DC.TreeGame.compositeLevels T r G H) s =
+    IU8111DC.TreeGame.whole U R r H (IU8111DC.TreeGame.whole T U r G s)
+IU8111DC.TreeGame.identity_whole.{u} {M : IU823FO.Model} {s : M.obj} {T : IU8111DC.TreeGame.Tree M} {r : Prop}
+  (a : IU8111DC.TreeGame.Strategy T r s) : IU8111DC.TreeGame.whole T T r (IU8111DC.TreeGame.identityLevels T r) s = s
+IU8111DC.TreeGame.matched_complement.{u} {M : IU823FO.Model} {X Y : M.obj} {T U : IU8111DC.TreeGame.Tree M}
+  {c : IU8111DC.TreeGame.Cover T U} (a : IU8111DC.TreeGame.Matched c X Y) :
+  IU8111DC.TreeGame.Matched c (IU8111DC.TreeGame.complement T X) (IU8111DC.TreeGame.complement U Y)
+IU8111DC.TreeGame.matched_comp.{u} {M : IU823FO.Model} {X Y Z : M.obj} {T U R : IU8111DC.TreeGame.Tree M}
+  {c : IU8111DC.TreeGame.Cover T U} {d : IU8111DC.TreeGame.Cover U R} (a : IU8111DC.TreeGame.Matched c X Y)
+  (b : IU8111DC.TreeGame.Matched d Y Z) : IU8111DC.TreeGame.Matched (c.comp d) X Z
+IU8111DC.TreeGame.preimage_matched.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M}
+  (c : IU8111DC.TreeGame.Cover T U) (Y : M.obj) : IU8111DC.TreeGame.Matched c (IU8111DC.TreeGame.preimage c Y) Y
+IU8111DC.TreeGame.descend.{u} {M : IU823FO.Model} {X Y s : M.obj} {T U : IU8111DC.TreeGame.Tree M} {r : Prop}
+  {c : IU8111DC.TreeGame.Cover T U} (a : IU8111DC.TreeGame.Matched c X Y) (w : IU8111DC.TreeGame.Winning T X r s) :
+  IU8111DC.TreeGame.Winning U Y r (c.forward r s)
+IU8111DC.TreeGame.descend_preimage.{u} {M : IU823FO.Model} {Y : M.obj} {T U : IU8111DC.TreeGame.Tree M} {r : Prop}
+  (c : IU8111DC.TreeGame.Cover T U) (w : IU8111DC.TreeGame.HasWin T (IU8111DC.TreeGame.preimage c Y) r) :
+  IU8111DC.TreeGame.HasWin U Y r
+IU8111DC.TreeGame.paths_iff.{u} {M : IU823FO.Model} (T : IU8111DC.TreeGame.Tree M) (p : M.obj) :
+  M.mem p (IU8111DC.TreeGame.paths T) ↔ IU8111DC.TreeGame.Path T p
+IU8111DC.TreeGame.stock_iff.{u} {M : IU823FO.Model} (T : IU8111DC.TreeGame.Tree M) (r : Prop) (X s : M.obj) :
+  M.mem s (IU8111DC.TreeGame.stock T r X) ↔ IU8111DC.TreeGame.Legal T r X s
+IU8111DC.TreeGame.finite_node.{u} {M : IU823FO.Model} {f : M.obj} {T : IU8111DC.TreeGame.Tree M} (v : M.mem f T.nodes) :
+  IU8111DC.TreeGame.Maps M (IU8111DC.TreeGame.depth T f).v T.alphabet f
+IU8111DC.TreeGame.Maps.split.{u} {M : IU823FO.Model} {A X f : M.obj} {n : IU823FO.N M}
+  (e : IU8111DC.TreeGame.Maps M X A f) (t : M.sub (IU823FO.S n).v X) :
+  IU8111DC.TreeGame.cut f (IU823FO.S n) = IU8111DC.TreeGame.snoc (IU8111DC.TreeGame.cut f n) n (IU823FO.read M f n.v)
+IU8111DC.TreeGame.Maps.drop_snoc.{u} {M : IU823FO.Model} {A f x : M.obj} {n : IU823FO.N M}
+  (e : IU8111DC.TreeGame.Maps M n.v A f) (t : M.mem x A) : IU8111DC.TreeGame.cut (IU8111DC.TreeGame.snoc f n x) n = f
+IU8111DC.TreeGame.compatible_iff.{u} {M : IU823FO.Model} {p : M.obj} {T : IU8111DC.TreeGame.Tree M}
+  (e : IU8111DC.TreeGame.Path T p) (s : M.obj) (r : Prop) (m : IU823FO.N M) :
+  IU8111DC.TreeGame.Obeys r (IU8111DC.TreeGame.trim T r s m) (IU8111DC.TreeGame.cut p m) m.v ↔
+    IU8111DC.TreeGame.Obeys r s p m.v
+IU8111DC.TreeGame.follows_iff.{u} {M : IU823FO.Model} {p : M.obj} {T : IU8111DC.TreeGame.Tree M}
+  (e : IU8111DC.TreeGame.Path T p) (r : Prop) (s : M.obj) :
+  IU8111DC.TreeGame.Follows M r s p ↔
+    ∀ (m : IU823FO.N M), IU8111DC.TreeGame.Obeys r (IU8111DC.TreeGame.trim T r s m) (IU8111DC.TreeGame.cut p m) m.v
+IU8111DC.TreeGame.restrictions.{u} {M : IU823FO.Model} {s : M.obj} {T : IU8111DC.TreeGame.Tree M} {r : Prop}
+  (a : IU8111DC.TreeGame.Strategy T r s) :
+  ∃ G, IU8111DC.TreeGame.Coherent T r G ∧ ∀ (n : IU823FO.N M), IU823FO.read M G n.v = IU8111DC.TreeGame.trim T r s n
+IU8111DC.TreeGame.assemble.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {r : Prop} {G : M.obj}
+  (e : IU8111DC.TreeGame.Coherent T r G) :
+  ∃ s,
+    IU8111DC.TreeGame.Strategy T r s ∧
+      (∀ (n : IU823FO.N M), IU8111DC.TreeGame.trim T r s n = IU823FO.read M G n.v) ∧
+        ∀ (t : M.obj),
+          IU8111DC.TreeGame.Strategy T r t →
+            (∀ (n : IU823FO.N M), IU8111DC.TreeGame.trim T r t n = IU823FO.read M G n.v) → t = s
+IU8111DC.TreeGame.extend_relative.{u} {M : IU823FO.Model} {r : Prop} (z : IU823FO.Real M)
+  {U : IU8111DC.TreeGame.Tree (IU8111DC.Packed.relative z)} {i : IU823FO.N (IU8111DC.Packed.relative z)}
+  {w : (IU8111DC.Packed.relative z).obj} (a : IU8111DC.TreeGame.Legal U r i.v w) :
+  ∃ y, IU8111DC.TreeGame.Strategy U r y ∧ IU8111DC.TreeGame.trim U r y i = w
+IU8111DC.TreeGame.strategy_alphabet.{u} {M : IU823FO.Model} {s : M.obj} {T : IU8111DC.TreeGame.Tree M} {r : Prop}
+  (v : IU8111DC.TreeGame.Strategy T r s) :
+  ∃ U,
+    U.alphabet = IU8111DC.TreeGame.stock T r M.omega ∧
+      ∀ (f : M.obj), IU8111DC.TreeGame.Strategy T r f ↔ M.mem (IU8111DC.TreeGame.snoc M.empty 0 f) U.nodes
+IU8111DC.TreeGame.relative_strategies.{u} {M : IU823FO.Model} (z : IU823FO.Real M)
+  (T : IU8111DC.TreeGame.Tree (IU8111DC.Packed.relative z)) (r : Prop) : ∃ s, IU8111DC.TreeGame.Strategy T r s
+IU8111DC.TreeGame.relative_path.{u} {M : IU823FO.Model} (z : IU823FO.Real M)
+  (T : IU8111DC.TreeGame.Tree (IU8111DC.Packed.relative z)) : ∃ p, IU8111DC.TreeGame.Path T p
+IU8111DC.TreeGame.transcript_unique.{u} {M : IU823FO.Model} (T : IU8111DC.TreeGame.Tree M) (s t : M.obj)
+  (n : IU823FO.N M) (f g : M.obj) :
+  IU8111DC.TreeGame.Transcript T s t n f → IU8111DC.TreeGame.Transcript T s t n g → f = g
+IU8111DC.TreeGame.transcript.{u} {M : IU823FO.Model} {s : M.obj} {T : IU8111DC.TreeGame.Tree M} {t : M.obj}
+  (l : IU8111DC.TreeGame.Strategy T True s) (d : IU8111DC.TreeGame.Strategy T False t) (n : IU823FO.N M) :
+  IU8111DC.TreeGame.Transcript T s t n (IU8111DC.TreeGame.playNode T s t n)
+IU8111DC.TreeGame.outcome_play.{u} {M : IU823FO.Model} {s : M.obj} {T : IU8111DC.TreeGame.Tree M} {t : M.obj}
+  (l : IU8111DC.TreeGame.Strategy T True s) (d : IU8111DC.TreeGame.Strategy T False t) :
+  IU8111DC.TreeGame.Path T (IU8111DC.TreeGame.outcome T s t) ∧
+    IU8111DC.TreeGame.Follows M True s (IU8111DC.TreeGame.outcome T s t) ∧
+      IU8111DC.TreeGame.Follows M False t (IU8111DC.TreeGame.outcome T s t)
+IU8111DC.TreeGame.outcome_unique.{u} {M : IU823FO.Model} {p s : M.obj} {T : IU8111DC.TreeGame.Tree M} {t : M.obj}
+  (l : IU8111DC.TreeGame.Strategy T True s) (d : IU8111DC.TreeGame.Strategy T False t) (v : IU8111DC.TreeGame.Path T p)
+  (a : IU8111DC.TreeGame.Follows M True s p) (b : IU8111DC.TreeGame.Follows M False t p) :
+  p = IU8111DC.TreeGame.outcome T s t
+IU8111DC.TreeGame.winner_exclusive.{u} {M : IU823FO.Model} {X : M.obj} {T : IU8111DC.TreeGame.Tree M}
+  (a : IU8111DC.TreeGame.HasWin T X True) (b : IU8111DC.TreeGame.HasWin T X False) : False
+IU8111DC.TreeGame.ordinary_open.{u} (M : IU823FO.Model) (W : M.obj) (o : (IU8111.plays M).IsOpen (IU8111.WinSet M W)) :
+  IU8111DC.TreeGame.HasWin (IU8111DC.TreeGame.ordinary M) (IU8111DC.TreeGame.board M W) True ∨
+    IU8111DC.TreeGame.HasWin (IU8111DC.TreeGame.ordinary M) (IU8111DC.TreeGame.board M W) False
+IU8111DC.TreeGame.weave_path.{u} {M : IU823FO.Model} (w : IU8111.Plays M) :
+  IU8111DC.TreeGame.Path (IU8111DC.TreeGame.ordinary M) (IU8111DC.TreeGame.weave w)
+IU8111DC.TreeGame.weave_separate.{u} {M : IU823FO.Model} {f : M.obj}
+  (e : IU8111DC.TreeGame.Path (IU8111DC.TreeGame.ordinary M) f) :
+  IU8111DC.TreeGame.weave (IU8111DC.TreeGame.separate M f) = f
+IU8111DC.TreeGame.separate_weave.{u} {M : IU823FO.Model} (w : IU8111.Plays M) :
+  IU8111DC.TreeGame.separate M (IU8111DC.TreeGame.weave w) = w
+IU8111DC.TreeGame.segment_mem.{u} {M : IU823FO.Model} (r : Prop) (w : IU8111.Plays M) (n : IU823FO.N M) :
+  M.mem (IU8111DC.TreeGame.segment r w n) (IU8111DC.TreeGame.turns (IU8111DC.TreeGame.ordinary M) r M.omega)
+IU8111DC.TreeGame.segment_read.{u} {M : IU823FO.Model} (r : Prop) (w : IU8111.Plays M) (n : IU823FO.N M) :
+  IU8111DC.TreeGame.address M r (IU8111DC.TreeGame.segment r w n) = IU8111DC.TreeGame.keyAt r w n
+IU8111DC.TreeGame.segment_surj.{u} {M : IU823FO.Model} {f : M.obj} {r : Prop}
+  (h : M.mem f (IU8111DC.TreeGame.turns (IU8111DC.TreeGame.ordinary M) r M.omega)) :
+  ∃ w n, IU8111DC.TreeGame.segment r w n = f
+IU8111DC.TreeGame.address_inj.{u} {M : IU823FO.Model} {f g : M.obj} {r : Prop}
+  (u : M.mem f (IU8111DC.TreeGame.turns (IU8111DC.TreeGame.ordinary M) r M.omega))
+  (v : M.mem g (IU8111DC.TreeGame.turns (IU8111DC.TreeGame.ordinary M) r M.omega))
+  (e : IU8111DC.TreeGame.address M r f = IU8111DC.TreeGame.address M r g) : f = g
+IU8111DC.TreeGame.encode_spec.{u} {M : IU823FO.Model} {σ : IU823FO.Fn M} (r : Prop) (v : IU823FO.Inside σ) :
+  IU8111DC.TreeGame.Represents M r σ (IU8111DC.TreeGame.encode r σ)
+IU8111DC.TreeGame.decode_spec.{u} {M : IU823FO.Model} {s : M.obj} {r : Prop}
+  (u : IU8111DC.TreeGame.Strategy (IU8111DC.TreeGame.ordinary M) r s) :
+  IU8111DC.TreeGame.Represents M r (IU8111DC.TreeGame.decode M r s) s
+IU8111DC.TreeGame.encode_decode.{u} {M : IU823FO.Model} {s : M.obj} {r : Prop}
+  (u : IU8111DC.TreeGame.Strategy (IU8111DC.TreeGame.ordinary M) r s) :
+  IU8111DC.TreeGame.encode r (IU8111DC.TreeGame.decode M r s) = s
+IU8111DC.TreeGame.decode_unused.{u} {M : IU823FO.Model} {n : IU823FO.N M} {r : Prop} (s : M.obj)
+  (e :
+    ¬∃ f,
+        M.mem f (IU8111DC.TreeGame.turns (IU8111DC.TreeGame.ordinary M) r M.omega) ∧
+          IU8111DC.TreeGame.address M r f = n) :
+  IU8111DC.TreeGame.decode M r s n = 0
+IU8111DC.TreeGame.Represents.follow.{u} {M : IU823FO.Model} {s : M.obj} {r : Prop} {σ : IU823FO.Fn M}
+  (a : IU8111DC.TreeGame.Represents M r σ s) (w : IU8111.Plays M) :
+  IU8111DC.TreeGame.Follows M r s (IU8111DC.TreeGame.weave w) ↔ IU8111DC.follows r σ w
+IU8111DC.TreeGame.Represents.winning.{u} {M : IU823FO.Model} {s : M.obj} {r : Prop} {σ : IU823FO.Fn M}
+  (a : IU8111DC.TreeGame.Represents M r σ s) (W : M.obj) :
+  IU8111DC.TreeGame.Winning (IU8111DC.TreeGame.ordinary M) (IU8111DC.TreeGame.board M W) r s ↔
+    ∀ (w : IU8111.Plays M), ¬IU8111DC.counter W r σ w
+IU8111DC.TreeGame.board_at.{u} {M : IU823FO.Model} (W : M.obj) (w : IU8111.Plays M) :
+  M.mem (IU8111DC.TreeGame.weave w) (IU8111DC.TreeGame.board M W) ↔ IU8111.WinSet M W w
+IU8111DC.TreeGame.validD.{u} {M : IU823FO.Model} {Γ : Type u} {C : IU823FO.Ctx M Γ} {a : Γ → M.obj}
+  (T U : IU8111DC.TreeGame.Tree M) (u : IU823FO.V C a) : IU823FO.D C fun z => IU8111DC.TreeGame.ValidCode T U (a z)
+def IU8111DC.TreeGame.Exact.{u} : (M : IU823FO.Model) → M.obj → (M.obj → M.obj) → M.obj → Prop :=
+fun M X F g => ∀ (z : M.obj), M.mem z g ↔ ∃ x, M.mem x X ∧ z = M.ordered x (F x)
+def IU8111DC.TreeGame.Maps.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj → Prop :=
+fun M X Y g =>
+  IU8111DC.TreeGame.Exact M X (IU823FO.read M g) g ∧ ∀ (x : M.obj), M.mem x X → M.mem (IU823FO.read M g x) Y
+structure IU8111DC.TreeGame.Tree.{u} (M : IU823FO.Model) : Type u
+number of parameters: 1
+fields:
+  IU8111DC.TreeGame.Tree.alphabet : M.obj
+  IU8111DC.TreeGame.Tree.nodes : M.obj
+  IU8111DC.TreeGame.Tree.finite : ∀ (f : M.obj), M.mem f self.nodes → ∃ n, IU8111DC.TreeGame.Maps M n.v self.alphabet f
+  IU8111DC.TreeGame.Tree.root : M.mem M.empty self.nodes
+  IU8111DC.TreeGame.Tree.closed : ∀ (f : M.obj),
+      M.mem f self.nodes →
+        ∀ (n : IU823FO.N M),
+          n ≤ IU8111DC.TreeGame.lengthAt M self.alphabet f → M.mem (IU8111DC.TreeGame.cut f n) self.nodes
+  IU8111DC.TreeGame.Tree.pruned : ∀ (f : M.obj),
+      M.mem f self.nodes →
+        ∃ x,
+          M.mem x self.alphabet ∧
+            M.mem (IU8111DC.TreeGame.snoc f (IU8111DC.TreeGame.lengthAt M self.alphabet f) x) self.nodes
+constructor:
+  IU8111DC.TreeGame.Tree.mk.{u} {M : IU823FO.Model} (alphabet nodes : M.obj)
+    (finite : ∀ (f : M.obj), M.mem f nodes → ∃ n, IU8111DC.TreeGame.Maps M n.v alphabet f) (root : M.mem M.empty nodes)
+    (closed :
+      ∀ (f : M.obj),
+        M.mem f nodes →
+          ∀ (n : IU823FO.N M), n ≤ IU8111DC.TreeGame.lengthAt M alphabet f → M.mem (IU8111DC.TreeGame.cut f n) nodes)
+    (pruned :
+      ∀ (f : M.obj),
+        M.mem f nodes →
+          ∃ x, M.mem x alphabet ∧ M.mem (IU8111DC.TreeGame.snoc f (IU8111DC.TreeGame.lengthAt M alphabet f) x) nodes) :
+    IU8111DC.TreeGame.Tree M
+def IU8111DC.TreeGame.Path.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj → Prop :=
+fun {M} T p =>
+  IU8111DC.TreeGame.Maps M M.omega T.alphabet p ∧ ∀ (n : IU823FO.N M), M.mem (IU8111DC.TreeGame.cut p n) T.nodes
+def IU8111DC.TreeGame.Turn.{u} : {M : IU823FO.Model} → Prop → IU823FO.N M → Prop :=
+fun {M} r n => IU823FO.hi (IU823FO.div2 n) = 0 ↔ r
+def IU8111DC.TreeGame.Legal.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → Prop → M.obj → M.obj → Prop :=
+fun {M} T r X s =>
+  IU8111DC.TreeGame.Maps M (IU8111DC.TreeGame.turns T r X) T.alphabet s ∧
+    ∀ (h : M.obj),
+      M.mem h (IU8111DC.TreeGame.turns T r X) →
+        M.mem (IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) (IU823FO.read M s h)) T.nodes
+def IU8111DC.TreeGame.Strategy.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → Prop → M.obj → Prop :=
+fun {M} T r s => IU8111DC.TreeGame.Legal T r M.omega s
+def IU8111DC.TreeGame.Coherent.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → Prop → M.obj → Prop :=
+fun {M} T r G =>
+  IU8111DC.ExactSeq M G ∧
+    (∀ (n : IU823FO.N M), IU8111DC.TreeGame.Legal T r n.v (IU823FO.read M G n.v)) ∧
+      ∀ (n m : IU823FO.N M), m ≤ n → IU8111DC.TreeGame.trim T r (IU823FO.read M G n.v) m = IU823FO.read M G m.v
+structure IU8111DC.TreeGame.Levels.{u} {M : IU823FO.Model} (T U : IU8111DC.TreeGame.Tree M) (r : Prop) (G : M.obj) :
+  Prop
+number of parameters: 5
+fields:
+  IU8111DC.TreeGame.Levels.sequence : IU8111DC.TreeGame.Exact M M.omega (IU823FO.read M G) G
+  IU8111DC.TreeGame.Levels.maps : ∀ (n : IU823FO.N M),
+      IU8111DC.TreeGame.Maps M (IU8111DC.TreeGame.stock T r n.v) (IU8111DC.TreeGame.stock U r n.v)
+        (IU823FO.read M G n.v)
+  IU8111DC.TreeGame.Levels.coherent : ∀ (n : IU823FO.N M) (s : M.obj),
+      IU8111DC.TreeGame.Legal T r n.v s →
+        ∀ (m : IU823FO.N M),
+          m ≤ n →
+            IU8111DC.TreeGame.trim U r (IU8111DC.TreeGame.send G n s) m =
+              IU8111DC.TreeGame.send G m (IU8111DC.TreeGame.trim T r s m)
+constructor:
+  IU8111DC.TreeGame.Levels.mk.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M} {r : Prop} {G : M.obj}
+    (sequence : IU8111DC.TreeGame.Exact M M.omega (IU823FO.read M G) G)
+    (maps :
+      ∀ (n : IU823FO.N M),
+        IU8111DC.TreeGame.Maps M (IU8111DC.TreeGame.stock T r n.v) (IU8111DC.TreeGame.stock U r n.v)
+          (IU823FO.read M G n.v))
+    (coherent :
+      ∀ (n : IU823FO.N M) (s : M.obj),
+        IU8111DC.TreeGame.Legal T r n.v s →
+          ∀ (m : IU823FO.N M),
+            m ≤ n →
+              IU8111DC.TreeGame.trim U r (IU8111DC.TreeGame.send G n s) m =
+                IU8111DC.TreeGame.send G m (IU8111DC.TreeGame.trim T r s m)) :
+    IU8111DC.TreeGame.Levels T U r G
+structure IU8111DC.TreeGame.Projection.{u} {M : IU823FO.Model} (T U : IU8111DC.TreeGame.Tree M) (G : M.obj) : Prop
+number of parameters: 4
+fields:
+  IU8111DC.TreeGame.Projection.maps : IU8111DC.TreeGame.Maps M T.nodes U.nodes G
+  IU8111DC.TreeGame.Projection.length : ∀ (f : M.obj),
+      M.mem f T.nodes → IU8111DC.TreeGame.depth U (IU823FO.read M G f) = IU8111DC.TreeGame.depth T f
+  IU8111DC.TreeGame.Projection.initial : ∀ (f : M.obj),
+      M.mem f T.nodes →
+        ∀ (n : IU823FO.N M),
+          n ≤ IU8111DC.TreeGame.depth T f →
+            IU8111DC.TreeGame.cut (IU823FO.read M G f) n = IU823FO.read M G (IU8111DC.TreeGame.cut f n)
+constructor:
+  IU8111DC.TreeGame.Projection.mk.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M} {G : M.obj}
+    (maps : IU8111DC.TreeGame.Maps M T.nodes U.nodes G)
+    (length :
+      ∀ (f : M.obj), M.mem f T.nodes → IU8111DC.TreeGame.depth U (IU823FO.read M G f) = IU8111DC.TreeGame.depth T f)
+    (initial :
+      ∀ (f : M.obj),
+        M.mem f T.nodes →
+          ∀ (n : IU823FO.N M),
+            n ≤ IU8111DC.TreeGame.depth T f →
+              IU8111DC.TreeGame.cut (IU823FO.read M G f) n = IU823FO.read M G (IU8111DC.TreeGame.cut f n)) :
+    IU8111DC.TreeGame.Projection T U G
+def IU8111DC.TreeGame.Follows.{u} : (M : IU823FO.Model) → Prop → M.obj → M.obj → Prop :=
+fun M r s p => IU8111DC.TreeGame.Obeys r s p M.omega
+structure IU8111DC.TreeGame.Cover.{u} {M : IU823FO.Model} (T U : IU8111DC.TreeGame.Tree M) : Type u
+number of parameters: 3
+fields:
+  IU8111DC.TreeGame.Cover.node : M.obj
+  IU8111DC.TreeGame.Cover.first : M.obj
+  IU8111DC.TreeGame.Cover.second : M.obj
+  IU8111DC.TreeGame.Cover.projection : IU8111DC.TreeGame.Projection T U self.node
+  IU8111DC.TreeGame.Cover.levels : ∀ (r : Prop),
+      IU8111DC.TreeGame.Levels T U r (IU8111DC.TreeGame.chooseSide M r self.first self.second)
+  IU8111DC.TreeGame.Cover.lift : ∀ (r : Prop) (s : M.obj),
+      IU8111DC.TreeGame.Strategy T r s →
+        ∀ (q : M.obj),
+          IU8111DC.TreeGame.Path U q →
+            IU8111DC.TreeGame.Follows M r
+                (IU8111DC.TreeGame.whole T U r (IU8111DC.TreeGame.chooseSide M r self.first self.second) s) q →
+              ∃ p,
+                IU8111DC.TreeGame.Path T p ∧
+                  IU8111DC.TreeGame.Follows M r s p ∧ IU8111DC.TreeGame.project M self.node p = q
+constructor:
+  IU8111DC.TreeGame.Cover.mk.{u} {M : IU823FO.Model} {T U : IU8111DC.TreeGame.Tree M} (node first second : M.obj)
+    (projection : IU8111DC.TreeGame.Projection T U node)
+    (levels : ∀ (r : Prop), IU8111DC.TreeGame.Levels T U r (IU8111DC.TreeGame.chooseSide M r first second))
+    (lift :
+      ∀ (r : Prop) (s : M.obj),
+        IU8111DC.TreeGame.Strategy T r s →
+          ∀ (q : M.obj),
+            IU8111DC.TreeGame.Path U q →
+              IU8111DC.TreeGame.Follows M r
+                  (IU8111DC.TreeGame.whole T U r (IU8111DC.TreeGame.chooseSide M r first second) s) q →
+                ∃ p,
+                  IU8111DC.TreeGame.Path T p ∧
+                    IU8111DC.TreeGame.Follows M r s p ∧ IU8111DC.TreeGame.project M node p = q) :
+    IU8111DC.TreeGame.Cover T U
+def IU8111DC.TreeGame.Matched.{u} : {M : IU823FO.Model} →
+  {T U : IU8111DC.TreeGame.Tree M} → IU8111DC.TreeGame.Cover T U → M.obj → M.obj → Prop :=
+fun {M} {T U} c X Y =>
+  ∀ (p : M.obj), IU8111DC.TreeGame.Path T p → (M.mem p X ↔ M.mem (IU8111DC.TreeGame.project M c.node p) Y)
+def IU8111DC.TreeGame.Winning.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj → Prop → M.obj → Prop :=
+fun {M} T X r s =>
+  IU8111DC.TreeGame.Strategy T r s ∧
+    ∀ (p : M.obj), IU8111DC.TreeGame.Path T p → IU8111DC.TreeGame.Follows M r s p → (M.mem p X ↔ r)
+def IU8111DC.TreeGame.HasWin.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj → Prop → Prop :=
+fun {M} T X r => ∃ s, IU8111DC.TreeGame.Winning T X r s
+def IU8111DC.TreeGame.keyAt.{u} : {M : IU823FO.Model} → Prop → IU8111.Plays M → IU823FO.N M → IU823FO.N M :=
+fun {M} r w n => if r then IU8111DC.Reach.key w n else IU823FO.cp (IU8111DC.Reach.key w n) (w.fst.val n)
+def IU8111DC.TreeGame.Represents.{u} : (M : IU823FO.Model) → Prop → IU823FO.Fn M → M.obj → Prop :=
+fun M r σ s =>
+  IU823FO.Inside σ ∧
+    IU8111DC.TreeGame.Strategy (IU8111DC.TreeGame.ordinary M) r s ∧
+      ∀ (f : M.obj),
+        M.mem f (IU8111DC.TreeGame.turns (IU8111DC.TreeGame.ordinary M) r M.omega) →
+          IU823FO.read M s f = (σ (IU8111DC.TreeGame.address M r f)).v
+def IU8111DC.TreeGame.board.{u} : (M : IU823FO.Model) → M.obj → M.obj :=
+fun M W =>
+  IU8111.Chart.part M (IU8111DC.TreeGame.paths (IU8111DC.TreeGame.ordinary M)) fun p =>
+    M.mem (IU8111DC.addr (IU8111DC.TreeGame.separate M p)) W
+'IU8111DC.TreeGame.Exact' does not depend on any axioms
+'IU8111DC.TreeGame.Maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.draw_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Exact.get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Exact.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.domSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.mapsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.drawD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.partD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.clipD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.clip_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.sub_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.extN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.extOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.lengthAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.lengthD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.root_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.snocD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.snoc_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.snoc_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.snoc_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.snoc_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.cutD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.cut_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.cut_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.cut_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Maps.drop_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Tree.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Tree.nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Tree.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Tree.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Tree.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Tree.pruned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.depthD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.finite_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.pathD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.box' does not depend on any axioms
+'IU8111DC.TreeGame.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.paths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Path.depth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Path.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.turn_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.turn_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.turnD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.turnsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.turns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.turns_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.legalD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.stockD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.stock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.trimD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.trim_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Legal.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Legal.trim_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.here' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.strategy_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Obeys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.obeysD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Path.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.follows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.imageAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.diagonalD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.wholeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.whole_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.whole_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.whole_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.unity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.unity_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.unity_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.chain_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.chain_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.rows_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.identityLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.identity_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.identity_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.identity_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.identity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.compositeLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.composite_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.composite_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Levels.comp_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.projectD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.project_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.project_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.play_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.path_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.identity_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.identity_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Projection.comp_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.chooseSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.id_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.identity_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.comp_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.comp_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Cover.comp_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.preimage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.complement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.preimage_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.matched_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.matched_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Winning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.HasWin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.descend_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.words_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.full_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.ordinary_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.firstSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.lastSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.firstD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.lastD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.separateD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.digitD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.weave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.weave_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.weave_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.weave_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.weave_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.separate_weave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.as_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.weave_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.weave_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.board_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.board_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.index_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.turn_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.round_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.round_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.keyAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.addressD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.segment_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.segment_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.segment_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.key_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.segment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.address_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.encode_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.keyNode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.keyNodeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.keyNode_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.decode_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.decode_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.decode_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.encode_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Represents.at_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.obey_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Represents.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Represents.winning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.board_wins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.covered_board_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.moveAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.moveD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.other_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.transcriptD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Transcript.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Transcript.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Transcript.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.playNode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.playNodeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.transcript_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Transcript.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.outcome_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.outcome_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.outcome_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.outcome_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.outcome_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.outcome_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.outcome_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.winner_exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.OptionAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.optionD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.LeastOption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.leastD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.selectD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.map_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.select_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
