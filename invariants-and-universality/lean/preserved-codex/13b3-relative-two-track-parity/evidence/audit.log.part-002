@@ -1,0 +1,843 @@
+'IU.CardinalFoundation.Relative.Internal.TwoTracks.read_twoTracks' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_gap.{u} : ∀ {i j : Ordinal.{u}},
+  LT.lt.{u + 1} i j →
+    LT.lt.{u + 1} (HAdd.hAdd.{u + 1, u + 1, u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i) 1)
+      (HMul.hMul.{u + 1, u + 1, u + 1} 2 j) :=
+fun {i j} h =>
+  Trans.trans.{0, 0, 0, u + 2, u + 2, u + 2}
+    (Trans.trans.{0, 0, 0, u + 2, u + 2, u + 2}
+      ((add_lt_add_iff_left.{u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i)).mpr one_lt_two.{u + 1})
+      (Eq.symm.{u + 2} (mul_add_one.{u + 1} 2 i)))
+    (mul_le_mul_right.{u + 1} (Order.add_one_le_iff.{u + 1}.mpr h) 2)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_bounds.{u} : ∀ (k : Bool) (i : Ordinal.{u}),
+  LE.le.{u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i)
+      (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i) ∧
+    LE.le.{u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)
+      (HAdd.hAdd.{u + 1, u + 1, u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i) 1) :=
+fun k i =>
+  have h := LT.lt.le.{u + 1} (lt_add_one.{u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i));
+  Bool.casesOn.{0} (motive := fun t =>
+    Eq.{1} k t →
+      LE.le.{u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i)
+          (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i) ∧
+        LE.le.{u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)
+          (HAdd.hAdd.{u + 1, u + 1, u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i) 1))
+    k (fun h_1 => Eq.ndrec.{0, 1} ⟨le_rfl.{u + 1}, h⟩ (Eq.symm.{1} h_1))
+    (fun h_1 => Eq.ndrec.{0, 1} ⟨h, le_rfl.{u + 1}⟩ (Eq.symm.{1} h_1)) (Eq.refl.{1} k)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.le_stripe.{u} : ∀ (k : Bool) (i : Ordinal.{u}),
+  LE.le.{u + 1} i (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i) :=
+fun k i =>
+  LE.le.trans.{u + 1} (Ordinal.le_mul_right.{u} i zero_lt_two.{u + 1})
+    (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_bounds.{u} k i).left
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_lt.{u} : ∀ {i j : Ordinal.{u}},
+  LT.lt.{u + 1} i j →
+    ∀ (k : Bool),
+      LT.lt.{u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)
+        (HMul.hMul.{u + 1, u + 1, u + 1} 2 j) :=
+fun {i j} h k =>
+  LE.le.trans_lt.{u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_bounds.{u} k i).right
+    (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_gap.{u} h)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_eq_iff.{u} : ∀ {k l : Bool} {i j : Ordinal.{u}},
+  Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)
+      (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} l j) ↔
+    Eq.{1} k l ∧ Eq.{u + 2} i j :=
+fun {k l} {i j} =>
+  {
+    mp := fun e =>
+      have h :=
+        Or.casesOn (lt_trichotomy.{u + 1} i j)
+          (fun h =>
+            False.elim.{0}
+              (LT.lt.ne.{u + 1}
+                (LT.lt.trans_le.{u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_lt.{u} h k)
+                  (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_bounds.{u} l j).left)
+                e))
+          fun h =>
+          Or.casesOn h (fun h => h) fun h =>
+            False.elim.{0}
+              (LT.lt.ne.{u + 1}
+                (LT.lt.trans_le.{u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_lt.{u} h l)
+                  (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_bounds.{u} k i).left)
+                (Eq.symm.{u + 2} e));
+      Eq.ndrec.{0, u + 2} (motive := fun {j} =>
+        Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)
+            (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} l j) →
+          Eq.{1} k l ∧ Eq.{u + 2} i j)
+        (fun e =>
+          ⟨Bool.casesOn.{0} (motive := fun t => Eq.{1} k t → Eq.{1} k l) k
+              (fun h =>
+                Eq.ndrec.{0, 1} (motive := fun {k} =>
+                  Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)
+                      (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} l i) →
+                    Eq.{1} k l)
+                  (fun e =>
+                    Bool.casesOn.{0} (motive := fun t => Eq.{1} l t → Eq.{1} false l) l
+                      (fun h =>
+                        Eq.ndrec.{0, 1} (motive := fun {l} =>
+                          Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} false i)
+                              (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} l i) →
+                            Eq.{1} false l)
+                          (fun e => Eq.refl.{1} false) (Eq.symm.{1} h) e)
+                      (fun h =>
+                        Eq.ndrec.{0, 1} (motive := fun {l} =>
+                          Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} false i)
+                              (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} l i) →
+                            Eq.{1} false l)
+                          (fun e =>
+                            False.elim.{0}
+                              (LT.lt.ne.{u + 1} (lt_add_one.{u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i)) e))
+                          (Eq.symm.{1} h) e)
+                      (Eq.refl.{1} l))
+                  (Eq.symm.{1} h) e)
+              (fun h =>
+                Eq.ndrec.{0, 1} (motive := fun {k} =>
+                  Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)
+                      (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} l i) →
+                    Eq.{1} k l)
+                  (fun e =>
+                    Bool.casesOn.{0} (motive := fun t => Eq.{1} l t → Eq.{1} true l) l
+                      (fun h =>
+                        Eq.ndrec.{0, 1} (motive := fun {l} =>
+                          Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} true i)
+                              (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} l i) →
+                            Eq.{1} true l)
+                          (fun e =>
+                            False.elim.{0}
+                              (LT.lt.ne.{u + 1} (lt_add_one.{u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i))
+                                (Eq.symm.{u + 2} e)))
+                          (Eq.symm.{1} h) e)
+                      (fun h =>
+                        Eq.ndrec.{0, 1} (motive := fun {l} =>
+                          Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} true i)
+                              (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} l i) →
+                            Eq.{1} true l)
+                          (fun e => Eq.refl.{1} true) (Eq.symm.{1} h) e)
+                      (Eq.refl.{1} l))
+                  (Eq.symm.{1} h) e)
+              (Eq.refl.{1} k),
+            rfl.{u + 2}⟩)
+        h e,
+    mpr := fun a =>
+      And.casesOn.{0} a fun left right =>
+        Eq.ndrec.{0, 1}
+          (Eq.ndrec.{0, u + 2} (Eq.refl.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i))
+            right)
+          left }
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.disjoint_tags.{u} : ∀ (i j : Ordinal.{u}),
+  Ne.{u + 2} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i)
+    (HAdd.hAdd.{u + 1, u + 1, u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 j) 1) :=
+fun i j e => Bool.false_ne_true (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_eq_iff.{u}.mp e).left
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.mem_tagged.{u} : ∀ {z S : ZFSet.{u}} {k : Bool},
+  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.tagged.{u} k S) z ↔
+    ∃ i,
+      Membership.mem.{u + 1, u + 1} S (Ordinal.toZFSet.{u} i) ∧
+        Eq.{u + 2} (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)) z :=
+fun {z S} {k} =>
+  Eq.mpr.{0}
+    (id.{0}
+      (congrArg.{u + 2, 1}
+        (fun _a =>
+          Membership.mem.{u + 1, u + 1} _a z ↔
+            ∃ i,
+              Membership.mem.{u + 1, u + 1} S (Ordinal.toZFSet.{u} i) ∧
+                Eq.{u + 2} (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)) z)
+        (IU.CardinalFoundation.Relative.Internal.TwoTracks.tagged.eq_1.{u} k S)))
+    (Eq.mpr.{0}
+      (id.{0}
+        (congrArg.{1, 1}
+          (fun _a =>
+            _a ↔
+              ∃ i,
+                Membership.mem.{u + 1, u + 1} S (Ordinal.toZFSet.{u} i) ∧
+                  Eq.{u + 2} (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)) z)
+          (propext ZFSet.mem_range.{u, u + 1})))
+      {
+        mp := fun a =>
+          Exists.casesOn.{u + 2} a fun x h =>
+            Eq.ndrec.{0, u + 2}
+              (And.casesOn.{0} (ZFSet.mem_sep.{u}.mp (Subtype.property.{u + 2} x)) fun hx ho =>
+                Exists.intro.{u + 2} (ZFSet.rank.{u} ↑x)
+                  ⟨Eq.mpr.{0}
+                      (id.{0}
+                        (congrArg.{u + 2, 1} (fun _a => Membership.mem.{u + 1, u + 1} S _a)
+                          (ZFSet.IsOrdinal.toZFSet_rank_eq.{u} ho)))
+                      hx,
+                    rfl.{u + 2}⟩)
+              h,
+        mpr := fun a =>
+          Exists.casesOn.{u + 2} a fun i h =>
+            And.casesOn.{0} h fun hi right =>
+              Eq.ndrec.{0, u + 2}
+                (Exists.intro.{u + 2}
+                  (Subtype.mk.{u + 2} (Ordinal.toZFSet.{u} i)
+                    (ZFSet.mem_sep.{u}.mpr ⟨hi, ZFSet.isOrdinal_toZFSet.{u} i⟩))
+                  (Eq.mpr.{0}
+                    (id.{0}
+                      (congrArg.{u + 2, 1}
+                        (fun _a =>
+                          Eq.{u + 2}
+                            (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k _a))
+                            (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)))
+                        (Ordinal.rank_toZFSet.{u} i)))
+                    (Eq.refl.{u + 2}
+                      (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)))))
+                right })
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe.{u} : ∀ (k : Bool) (i : Ordinal.{u})
+  (T M : ZFSet.{u}),
+  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave.{u} T M)
+      (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)) ↔
+    Membership.mem.{u + 1, u + 1} (ite.{u + 2} (Eq.{1} k true) M T) (Ordinal.toZFSet.{u} i) :=
+fun k i T M =>
+  Bool.casesOn.{0} (motive := fun t =>
+    Eq.{1} k t →
+      (Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave.{u} T M)
+          (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)) ↔
+        Membership.mem.{u + 1, u + 1} (ite.{u + 2} (Eq.{1} k true) M T) (Ordinal.toZFSet.{u} i)))
+    k
+    (fun h =>
+      Eq.ndrec.{0, 1}
+        (of_eq_true
+          (Eq.trans.{1}
+            (congr.{1, 1}
+              (congrArg.{1, 1} Iff
+                (Eq.trans.{1} ZFSet.mem_union._simp_1.{u}
+                  (Eq.trans.{1}
+                    (congr.{1, 1}
+                      (congrArg.{1, 1} Or
+                        (Eq.trans.{1} IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe._simp_1_2.{u}
+                          (Eq.trans.{1}
+                            (congrArg.{u + 2, 1} Exists.{u + 2}
+                              (funext.{u + 2, 1} fun i_1 =>
+                                congrArg.{1, 1} (And (Membership.mem.{u + 1, u + 1} T (Ordinal.toZFSet.{u} i_1)))
+                                  (Eq.trans.{1}
+                                    ((fun x_0 x_1 =>
+                                        propext
+                                          ((fun x_0 x_1 =>
+                                              Function.Injective.eq_iff.{u + 2, u + 2} Ordinal.toZFSet_injective.{u})
+                                            x_0 x_1))
+                                      (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} false i_1)
+                                      (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} false i))
+                                    (Eq.trans.{1}
+                                      IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe._simp_1_3.{u}
+                                      (Eq.trans.{1}
+                                        (congrFun'.{1, 1} (congrArg.{1, 1} And (eq_self.{1} false)) (Eq.{u + 2} i_1 i))
+                                        (true_and (Eq.{u + 2} i_1 i)))))))
+                            exists_eq_right._simp_1.{u + 2})))
+                      (Eq.trans.{1} IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe._simp_1_2.{u}
+                        (Eq.trans.{1}
+                          (congrArg.{u + 2, 1} Exists.{u + 2}
+                            (funext.{u + 2, 1} fun i_1 =>
+                              Eq.trans.{1}
+                                (congrArg.{1, 1} (And (Membership.mem.{u + 1, u + 1} M (Ordinal.toZFSet.{u} i_1)))
+                                  (Eq.trans.{1}
+                                    ((fun x_0 x_1 =>
+                                        propext
+                                          ((fun x_0 x_1 =>
+                                              Function.Injective.eq_iff.{u + 2, u + 2} Ordinal.toZFSet_injective.{u})
+                                            x_0 x_1))
+                                      (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} true i_1)
+                                      (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} false i))
+                                    (Eq.trans.{1}
+                                      IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe._simp_1_3.{u}
+                                      (Eq.trans.{1}
+                                        (congrFun'.{1, 1} (congrArg.{1, 1} And Bool.true_eq_false) (Eq.{u + 2} i_1 i))
+                                        (false_and (Eq.{u + 2} i_1 i))))))
+                                (and_false (Membership.mem.{u + 1, u + 1} M (Ordinal.toZFSet.{u} i_1)))))
+                          (exists_const._simp_1.{u + 2} Ordinal.{u}))))
+                    (or_false (Membership.mem.{u + 1, u + 1} T (Ordinal.toZFSet.{u} i))))))
+              (congrFun'.{u + 2, 1}
+                (congrArg.{u + 2, u + 2} Membership.mem.{u + 1, u + 1}
+                  (ite_eq_right_of_eq_false.{u + 2} M T Bool.false_eq_true))
+                (Ordinal.toZFSet.{u} i)))
+            (iff_self (Membership.mem.{u + 1, u + 1} T (Ordinal.toZFSet.{u} i)))))
+        (Eq.symm.{1} h))
+    (fun h =>
+      Eq.ndrec.{0, 1}
+        (of_eq_true
+          (Eq.trans.{1}
+            (congr.{1, 1}
+              (congrArg.{1, 1} Iff
+                (Eq.trans.{1} ZFSet.mem_union._simp_1.{u}
+                  (Eq.trans.{1}
+                    (congr.{1, 1}
+                      (congrArg.{1, 1} Or
+                        (Eq.trans.{1} IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe._simp_1_2.{u}
+                          (Eq.trans.{1}
+                            (congrArg.{u + 2, 1} Exists.{u + 2}
+                              (funext.{u + 2, 1} fun i_1 =>
+                                Eq.trans.{1}
+                                  (congrArg.{1, 1} (And (Membership.mem.{u + 1, u + 1} T (Ordinal.toZFSet.{u} i_1)))
+                                    (Eq.trans.{1}
+                                      ((fun x_0 x_1 =>
+                                          propext
+                                            ((fun x_0 x_1 =>
+                                                Function.Injective.eq_iff.{u + 2, u + 2} Ordinal.toZFSet_injective.{u})
+                                              x_0 x_1))
+                                        (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} false i_1)
+                                        (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} true i))
+                                      (Eq.trans.{1}
+                                        IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe._simp_1_3.{u}
+                                        (Eq.trans.{1}
+                                          (congrFun'.{1, 1} (congrArg.{1, 1} And Bool.false_eq_true) (Eq.{u + 2} i_1 i))
+                                          (false_and (Eq.{u + 2} i_1 i))))))
+                                  (and_false (Membership.mem.{u + 1, u + 1} T (Ordinal.toZFSet.{u} i_1)))))
+                            (exists_const._simp_1.{u + 2} Ordinal.{u}))))
+                      (Eq.trans.{1} IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe._simp_1_2.{u}
+                        (Eq.trans.{1}
+                          (congrArg.{u + 2, 1} Exists.{u + 2}
+                            (funext.{u + 2, 1} fun i_1 =>
+                              congrArg.{1, 1} (And (Membership.mem.{u + 1, u + 1} M (Ordinal.toZFSet.{u} i_1)))
+                                (Eq.trans.{1}
+                                  ((fun x_0 x_1 =>
+                                      propext
+                                        ((fun x_0 x_1 =>
+                                            Function.Injective.eq_iff.{u + 2, u + 2} Ordinal.toZFSet_injective.{u})
+                                          x_0 x_1))
+                                    (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} true i_1)
+                                    (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} true i))
+                                  (Eq.trans.{1}
+                                    IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe._simp_1_3.{u}
+                                    (Eq.trans.{1}
+                                      (congrFun'.{1, 1} (congrArg.{1, 1} And (eq_self.{1} true)) (Eq.{u + 2} i_1 i))
+                                      (true_and (Eq.{u + 2} i_1 i)))))))
+                          exists_eq_right._simp_1.{u + 2})))
+                    (false_or (Membership.mem.{u + 1, u + 1} M (Ordinal.toZFSet.{u} i))))))
+              (congrFun'.{u + 2, 1}
+                (congrArg.{u + 2, u + 2} Membership.mem.{u + 1, u + 1}
+                  (ite_eq_left_of_eq_true.{u + 2} M T (eq_self.{1} true)))
+                (Ordinal.toZFSet.{u} i)))
+            (iff_self (Membership.mem.{u + 1, u + 1} M (Ordinal.toZFSet.{u} i)))))
+        (Eq.symm.{1} h))
+    (Eq.refl.{1} k)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.read_even.{u} : ∀ (i : Ordinal.{u}) (T M : ZFSet.{u}),
+  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave.{u} T M)
+      (Ordinal.toZFSet.{u} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i)) ↔
+    Membership.mem.{u + 1, u + 1} T (Ordinal.toZFSet.{u} i) :=
+fun i T M => IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe.{u} false i T M
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.read_odd.{u} : ∀ (i : Ordinal.{u}) (T M : ZFSet.{u}),
+  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave.{u} T M)
+      (Ordinal.toZFSet.{u} (HAdd.hAdd.{u + 1, u + 1, u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i) 1)) ↔
+    Membership.mem.{u + 1, u + 1} M (Ordinal.toZFSet.{u} i) :=
+fun i T M => IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe.{u} true i T M
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.marked_bound.{u} : ∀ {γ : Ordinal.{u}} {A : ZFSet.{u}},
+  A ⊆ Ordinal.toZFSet.{u} γ →
+    IU.CardinalFoundation.Mark.marked.{u} γ A ⊆ Ordinal.toZFSet.{u} (HAdd.hAdd.{u + 1, u + 1, u + 1} γ 1) :=
+fun {γ} {A} hA =>
+  Eq.mpr.{0}
+    (id.{0}
+      (congrArg.{u + 2, 1} (fun _a => IU.CardinalFoundation.Mark.marked.{u} γ A ⊆ _a) (Ordinal.toZFSet_add_one.{u} γ)))
+    fun ⦃x⦄ hx => ZFSet.mem_insert_iff.{u}.mpr (Or.imp_right (fun h => hA h) (ZFSet.mem_insert_iff.{u}.mp hx))
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.tagged_bound.{u} : ∀ {δ : Ordinal.{u}} (k : Bool)
+  {S : ZFSet.{u}},
+  S ⊆ Ordinal.toZFSet.{u} δ →
+    IU.CardinalFoundation.Relative.Internal.TwoTracks.tagged.{u} k S ⊆
+      Ordinal.toZFSet.{u} (HMul.hMul.{u + 1, u + 1, u + 1} 2 δ) :=
+fun {δ} k {S} hs ⦃z⦄ hz =>
+  Exists.casesOn.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.mem_tagged.{u}.mp hz) fun i h =>
+    And.casesOn.{0} h fun hi right =>
+      Eq.ndrec.{0, u + 2} (motive := fun ⦃z⦄ =>
+        Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.tagged.{u} k S) z →
+          Membership.mem.{u + 1, u + 1} (Ordinal.toZFSet.{u} (HMul.hMul.{u + 1, u + 1, u + 1} 2 δ)) z)
+        (fun hz =>
+          Ordinal.toZFSet_mem_toZFSet_iff.{u}.mpr
+            (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe_lt.{u}
+              (Ordinal.toZFSet_mem_toZFSet_iff.{u}.mp (hs hi)) k))
+        right hz
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.pack_subset.{u} : ∀ {a γ : Ordinal.{u}} {A : ZFSet.{u}}
+  (E : Ordinal.ToType.{u} a → Ordinal.ToType.{u} a → Prop) (r : Ordinal.ToType.{u} a),
+  A ⊆ Ordinal.toZFSet.{u} γ →
+    IU.CardinalFoundation.Relative.Internal.TwoTracks.pack.{u} E r γ A ⊆
+      Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.packBound.{u} a γ) :=
+fun {a γ} {A} E r hA ⦃z⦄ hz =>
+  Or.casesOn (ZFSet.mem_union.{u}.mp hz)
+    (fun h =>
+      IU.CardinalFoundation.Relative.Internal.TwoTracks.tagged_bound.{u} false
+        (fun x hx =>
+          Ordinal.toZFSet_monotone.{u}
+            (le_max_left.{u + 1} (IU.CardinalFoundation.Mark.tag.{u} (HMul.hMul.{u + 1, u + 1, u + 1} a a) a)
+              (HAdd.hAdd.{u + 1, u + 1, u + 1} γ 1))
+            (IU.CardinalFoundation.Presentation.track_subset.{u} E r hx))
+        h)
+    fun h =>
+    IU.CardinalFoundation.Relative.Internal.TwoTracks.tagged_bound.{u} true
+      (fun x hx =>
+        Ordinal.toZFSet_monotone.{u}
+          (le_max_right.{u + 1} (IU.CardinalFoundation.Mark.tag.{u} (HMul.hMul.{u + 1, u + 1, u + 1} a a) a)
+            (HAdd.hAdd.{u + 1, u + 1, u + 1} γ 1))
+          (IU.CardinalFoundation.Relative.Internal.TwoTracks.marked_bound.{u} hA hx))
+      h
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.double_lt.{u} : ∀ {δ : Ordinal.{u}} {κ : Cardinal.{u}},
+  Cardinal.IsInaccessible.{u} κ →
+    LT.lt.{u + 1} δ (Cardinal.ord.{u} κ) → LT.lt.{u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 δ) (Cardinal.ord.{u} κ) :=
+fun {δ} {κ} hκ h =>
+  Eq.mpr.{0} (id.{0} (congrArg.{1, 1} (fun _a => _a) (propext Cardinal.lt_ord.{u})))
+    (Eq.mpr.{0} (id.{0} (congrArg.{u + 2, 1} (fun _a => LT.lt.{u + 1} _a κ) (Ordinal.card_mul.{u} 2 δ)))
+      (Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{u + 2, 1} (fun _a => LT.lt.{u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} _a (Ordinal.card.{u} δ)) κ)
+            (Ordinal.card_ofNat.{u} 2)))
+        (Cardinal.mul_lt_of_lt.{u} (LT.lt.le.{u + 1} (Cardinal.IsInaccessible.aleph0_lt.{u} hκ))
+          (Cardinal.IsInaccessible.nat_lt.{u} hκ 2) (Cardinal.lt_ord.{u}.mp h))))
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.coordinateBound_lt.{u} : ∀ {a γ : Ordinal.{u}}
+  {κ : Cardinal.{u}},
+  Cardinal.IsInaccessible.{u} κ →
+    LT.lt.{u + 1} a (Cardinal.ord.{u} κ) →
+      LT.lt.{u + 1} γ (Cardinal.ord.{u} κ) →
+        LT.lt.{u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.coordinateBound.{u} a γ)
+          (Cardinal.ord.{u} κ) :=
+fun {a γ} {κ} hκ ha hγ =>
+  max_lt.{u + 1} (IU.CardinalFoundation.Presentation.track_bound.{u} hκ ha)
+    (Order.IsSuccLimit.add_one_lt.{u + 1}
+      (Cardinal.isSuccLimit_ord.{u} (LT.lt.le.{u + 1} (Cardinal.IsInaccessible.aleph0_lt.{u} hκ))) hγ)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.packBound_lt.{u} : ∀ {a γ : Ordinal.{u}} {κ : Cardinal.{u}},
+  Cardinal.IsInaccessible.{u} κ →
+    LT.lt.{u + 1} a (Cardinal.ord.{u} κ) →
+      LT.lt.{u + 1} γ (Cardinal.ord.{u} κ) →
+        LT.lt.{u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.packBound.{u} a γ) (Cardinal.ord.{u} κ) :=
+fun {a γ} {κ} hκ ha hγ =>
+  IU.CardinalFoundation.Relative.Internal.TwoTracks.double_lt.{u} hκ
+    (IU.CardinalFoundation.Relative.Internal.TwoTracks.coordinateBound_lt.{u} hκ ha hγ)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag_ord.{u} : ∀ (k : Bool) (i : Ordinal.{u}),
+  Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag.{u} k (Ordinal.toZFSet.{u} i))
+    (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)) :=
+fun k i =>
+  Bool.casesOn.{0} (motive := fun t =>
+    Eq.{1} k t →
+      Eq.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag.{u} k (Ordinal.toZFSet.{u} i))
+        (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)))
+    k
+    (fun h =>
+      Eq.ndrec.{0, 1}
+        (of_eq_true
+          (Eq.trans.{1}
+            (congr.{u + 2, 1}
+              (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                (Eq.trans.{u + 2}
+                  (ite_eq_right_of_eq_false.{u + 2}
+                    (IU.CardinalFoundation.Relative.Internal.addressOp.{u}
+                      (fun x1 x2 => HAdd.hAdd.{u + 1, u + 1, u + 1} x1 x2)
+                      (IU.CardinalFoundation.Relative.Internal.addressOp.{u}
+                        (fun x1 x2 => HMul.hMul.{u + 1, u + 1, u + 1} x1 x2)
+                        (IU.CardinalFoundation.Inside.numeral.{u} 2) (Ordinal.toZFSet.{u} i))
+                      (IU.CardinalFoundation.Inside.numeral.{u} 1))
+                    (IU.CardinalFoundation.Relative.Internal.addressOp.{u}
+                      (fun x1 x2 => HMul.hMul.{u + 1, u + 1, u + 1} x1 x2) (IU.CardinalFoundation.Inside.numeral.{u} 2)
+                      (Ordinal.toZFSet.{u} i))
+                    Bool.false_eq_true)
+                  (IU.CardinalFoundation.Relative.Internal.addressOp_ord.{u}
+                    (fun x1 x2 => HMul.hMul.{u + 1, u + 1, u + 1} x1 x2) 2 i)))
+              (congrArg.{u + 2, u + 2} Ordinal.toZFSet.{u}
+                (ite_eq_right_of_eq_false.{u + 2}
+                  (HAdd.hAdd.{u + 1, u + 1, u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i) 1)
+                  (HMul.hMul.{u + 1, u + 1, u + 1} 2 i) Bool.false_eq_true)))
+            (eq_self.{u + 2} (Ordinal.toZFSet.{u} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i)))))
+        (Eq.symm.{1} h))
+    (fun h =>
+      Eq.ndrec.{0, 1}
+        (of_eq_true
+          (Eq.trans.{1}
+            (congr.{u + 2, 1}
+              (congrArg.{u + 2, u + 2} Eq.{u + 2}
+                (Eq.trans.{u + 2}
+                  (ite_eq_left_of_eq_true.{u + 2}
+                    (IU.CardinalFoundation.Relative.Internal.addressOp.{u}
+                      (fun x1 x2 => HAdd.hAdd.{u + 1, u + 1, u + 1} x1 x2)
+                      (IU.CardinalFoundation.Relative.Internal.addressOp.{u}
+                        (fun x1 x2 => HMul.hMul.{u + 1, u + 1, u + 1} x1 x2)
+                        (IU.CardinalFoundation.Inside.numeral.{u} 2) (Ordinal.toZFSet.{u} i))
+                      (IU.CardinalFoundation.Inside.numeral.{u} 1))
+                    (IU.CardinalFoundation.Relative.Internal.addressOp.{u}
+                      (fun x1 x2 => HMul.hMul.{u + 1, u + 1, u + 1} x1 x2) (IU.CardinalFoundation.Inside.numeral.{u} 2)
+                      (Ordinal.toZFSet.{u} i))
+                    (eq_self.{1} true))
+                  (Eq.trans.{u + 2}
+                    (Eq.trans.{u + 2}
+                      (congr.{u + 2, u + 2}
+                        (congrArg.{u + 2, u + 2}
+                          (IU.CardinalFoundation.Relative.Internal.addressOp.{u} fun x1 x2 =>
+                            HAdd.hAdd.{u + 1, u + 1, u + 1} x1 x2)
+                          (IU.CardinalFoundation.Relative.Internal.addressOp_ord.{u}
+                            (fun x1 x2 => HMul.hMul.{u + 1, u + 1, u + 1} x1 x2) 2 i))
+                        (congrArg.{u + 2, u + 2} Ordinal.toZFSet.{u} Nat.cast_one.{u + 1}))
+                      (IU.CardinalFoundation.Relative.Internal.addressOp_ord.{u}
+                        (fun x1 x2 => HAdd.hAdd.{u + 1, u + 1, u + 1} x1 x2) (HMul.hMul.{u + 1, u + 1, u + 1} 2 i) 1))
+                    (Ordinal.toZFSet_add_one.{u} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i)))))
+              (Eq.trans.{u + 2}
+                (congrArg.{u + 2, u + 2} Ordinal.toZFSet.{u}
+                  (ite_eq_left_of_eq_true.{u + 2}
+                    (HAdd.hAdd.{u + 1, u + 1, u + 1} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i) 1)
+                    (HMul.hMul.{u + 1, u + 1, u + 1} 2 i) (eq_self.{1} true)))
+                (Ordinal.toZFSet_add_one.{u} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i))))
+            (eq_self.{u + 2}
+              (insert.{u + 1, u + 1} (Ordinal.toZFSet.{u} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i))
+                (Ordinal.toZFSet.{u} (HMul.hMul.{u + 1, u + 1, u + 1} 2 i))))))
+        (Eq.symm.{1} h))
+    (Eq.refl.{1} k)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.union_ordinal.{u} : ∀ {B : ZFSet.{u}},
+  (∀ (y : ZFSet.{u}), Membership.mem.{u + 1, u + 1} B y → ZFSet.IsOrdinal.{u} y) →
+    ZFSet.IsOrdinal.{u} (ZFSet.sUnion.{u} B) :=
+fun {B} hb =>
+  ZFSet.isOrdinal_iff_forall_mem_isOrdinal.{u}.mpr
+    ⟨ZFSet.IsTransitive.sUnion'.{u} fun y hy => ZFSet.IsOrdinal.isTransitive.{u} (hb y hy), fun x hx =>
+      Exists.casesOn.{u + 2} (ZFSet.mem_sUnion.{u}.mp hx) fun y h =>
+        And.casesOn.{0} h fun hy h => ZFSet.IsOrdinal.mem.{u} (hb y hy) h⟩
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.bound_ordinal.{u} : ∀ {B : ZFSet.{u}},
+  (∀ (y : ZFSet.{u}), Membership.mem.{u + 1, u + 1} B y → ZFSet.IsOrdinal.{u} y) →
+    ZFSet.IsOrdinal.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u} B) :=
+fun {B} hb => ZFSet.isOrdinal_succ.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.union_ordinal.{u} hb)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.covers.{u} : ∀ {B : ZFSet.{u}},
+  (∀ (y : ZFSet.{u}), Membership.mem.{u + 1, u + 1} B y → ZFSet.IsOrdinal.{u} y) →
+    ∀ {i : Ordinal.{u}} {k : Bool},
+      Membership.mem.{u + 1, u + 1} B
+          (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)) →
+        Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u} B)
+          (Ordinal.toZFSet.{u} i) :=
+fun {B} hb {i} {k} h =>
+  have sub := fun x hx =>
+    ZFSet.mem_sUnion_of_mem.{u}
+      (Ordinal.toZFSet_monotone.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.le_stripe.{u} k i) hx) h;
+  ZFSet.mem_insert_iff.{u}.mpr
+    ((ZFSet.IsOrdinal.subset_iff_eq_or_mem.{u} (ZFSet.isOrdinal_toZFSet.{u} i)
+          (IU.CardinalFoundation.Relative.Internal.TwoTracks.union_ordinal.{u} hb)).mp
+      sub)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack_ord.{u} : ∀ {B : ZFSet.{u}},
+  (∀ (y : ZFSet.{u}), Membership.mem.{u + 1, u + 1} B y → ZFSet.IsOrdinal.{u} y) →
+    ∀ (k : Bool) (i : Ordinal.{u}),
+      Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.{u} k B)
+          (Ordinal.toZFSet.{u} i) ↔
+        Membership.mem.{u + 1, u + 1} B
+          (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)) :=
+fun {B} hb k i =>
+  Eq.mpr.{0}
+    (id.{0}
+      (congrArg.{u + 2, 1}
+        (fun _a =>
+          Membership.mem.{u + 1, u + 1} _a (Ordinal.toZFSet.{u} i) ↔
+            Membership.mem.{u + 1, u + 1} B
+              (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)))
+        (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.eq_1.{u} k B)))
+    (Eq.mpr.{0}
+      (id.{0}
+        (congrArg.{1, 1}
+          (fun _a =>
+            _a ↔
+              Membership.mem.{u + 1, u + 1} B
+                (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)))
+          (propext ZFSet.mem_sep.{u})))
+      (Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{u + 2, 1}
+            (fun _a =>
+              Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u} B)
+                    (Ordinal.toZFSet.{u} i) ∧
+                  ZFSet.IsOrdinal.{u} (Ordinal.toZFSet.{u} i) ∧ Membership.mem.{u + 1, u + 1} B _a ↔
+                Membership.mem.{u + 1, u + 1} B
+                  (Ordinal.toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} k i)))
+            (IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag_ord.{u} k i)))
+        { mp := fun h => h.right.right,
+          mpr := fun h =>
+            ⟨IU.CardinalFoundation.Relative.Internal.TwoTracks.covers.{u} hb h, ⟨ZFSet.isOrdinal_toZFSet.{u} i, h⟩⟩ }))
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave_ordinals.{u} : ∀ (T M z : ZFSet.{u}),
+  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave.{u} T M) z →
+    ZFSet.IsOrdinal.{u} z :=
+fun T M z hz =>
+  Or.casesOn (ZFSet.mem_union.{u}.mp hz)
+    (fun h =>
+      Exists.casesOn.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.mem_tagged.{u}.mp h) fun i h_1 =>
+        And.casesOn.{0} h_1 fun left right =>
+          Eq.ndrec.{0, u + 2} (motive := fun z =>
+            Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave.{u} T M) z →
+              Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.tagged.{u} false T) z →
+                ZFSet.IsOrdinal.{u} z)
+            (fun hz h =>
+              ZFSet.isOrdinal_toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} false i))
+            right hz h)
+    fun h =>
+    Exists.casesOn.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.mem_tagged.{u}.mp h) fun i h_1 =>
+      And.casesOn.{0} h_1 fun left right =>
+        Eq.ndrec.{0, u + 2} (motive := fun z =>
+          Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave.{u} T M) z →
+            Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.TwoTracks.tagged.{u} true M) z →
+              ZFSet.IsOrdinal.{u} z)
+          (fun hz h =>
+            ZFSet.isOrdinal_toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.TwoTracks.stripe.{u} true i))
+          right hz h
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.recover_track.{u} : ∀ {δ : Ordinal.{u}} (k : Bool)
+  (T M : ZFSet.{u}),
+  ite.{u + 2} (Eq.{1} k true) M T ⊆ Ordinal.toZFSet.{u} δ →
+    Eq.{u + 2}
+      (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.{u} k
+        (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave.{u} T M))
+      (ite.{u + 2} (Eq.{1} k true) M T) :=
+fun {δ} k T M hs =>
+  ZFSet.ext.{u} fun x =>
+    have test := fun ho =>
+      have h :=
+        Iff.trans
+          (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack_ord.{u}
+            (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave_ordinals.{u} T M) k (ZFSet.rank.{u} x))
+          (IU.CardinalFoundation.Relative.Internal.TwoTracks.read_stripe.{u} k (ZFSet.rank.{u} x) T M);
+      Eq.mp.{0}
+        (congrArg.{u + 2, 1}
+          (fun _a =>
+            Membership.mem.{u + 1, u + 1}
+                (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.{u} k
+                  (IU.CardinalFoundation.Relative.Internal.TwoTracks.interleave.{u} T M))
+                _a ↔
+              Membership.mem.{u + 1, u + 1} (ite.{u + 2} (Eq.{1} k true) M T) _a)
+          (ZFSet.IsOrdinal.toZFSet_rank_eq.{u} ho))
+        h;
+    { mp := fun h => (test (ZFSet.mem_sep.{u}.mp h).right.left).mp h,
+      mpr := fun h => (test (ZFSet.IsOrdinal.mem.{u} (ZFSet.isOrdinal_toZFSet.{u} δ) (hs h))).mpr h }
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.recover_even.{u} : ∀ {a : Ordinal.{u}}
+  (E : Ordinal.ToType.{u} a → Ordinal.ToType.{u} a → Prop) (r : Ordinal.ToType.{u} a) (γ : Ordinal.{u}) (A : ZFSet.{u}),
+  Eq.{u + 2}
+    (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.{u} false
+      (IU.CardinalFoundation.Relative.Internal.TwoTracks.pack.{u} E r γ A))
+    (IU.CardinalFoundation.Presentation.ordinalTrack.{u} E r) :=
+fun {a} E r γ A =>
+  IU.CardinalFoundation.Relative.Internal.TwoTracks.recover_track.{u} false
+    (IU.CardinalFoundation.Presentation.ordinalTrack.{u} E r) (IU.CardinalFoundation.Mark.marked.{u} γ A)
+    (IU.CardinalFoundation.Presentation.track_subset.{u} E r)
+theorem IU.CardinalFoundation.Relative.Internal.TwoTracks.recover_odd.{u} : ∀ {a γ : Ordinal.{u}} {A : ZFSet.{u}}
+  (E : Ordinal.ToType.{u} a → Ordinal.ToType.{u} a → Prop) (r : Ordinal.ToType.{u} a),
+  A ⊆ Ordinal.toZFSet.{u} γ →
+    Eq.{u + 2}
+      (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.{u} true
+        (IU.CardinalFoundation.Relative.Internal.TwoTracks.pack.{u} E r γ A))
+      (IU.CardinalFoundation.Mark.marked.{u} γ A) :=
+fun {a γ} {A} E r hA =>
+  IU.CardinalFoundation.Relative.Internal.TwoTracks.recover_track.{u} true
+    (IU.CardinalFoundation.Presentation.ordinalTrack.{u} E r) (IU.CardinalFoundation.Mark.marked.{u} γ A)
+    (IU.CardinalFoundation.Relative.Internal.TwoTracks.marked_bound.{u} hA)
+theorem IU.CardinalFoundation.Relative.Internal.DF.unionMembers.{u} : ∀ {I : Type}
+  {f : IU.CardinalFoundation.Relative.Internal.Fn.{u} I},
+  IU.CardinalFoundation.Relative.Internal.DF.{u} f →
+    IU.CardinalFoundation.Relative.Internal.DF.{u} fun W v => ZFSet.sUnion.{u} (f W v) :=
+fun {I} {f} hf =>
+  IU.CardinalFoundation.Relative.Internal.DF.ext.{u}
+    (fun W v => IU.CardinalFoundation.Relative.Internal.World.big.{u} W (hf.left W v))
+    (have x := IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inr.{0, 0} 0);
+    have y := IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inr.{0, 0} 0);
+    IU.CardinalFoundation.Relative.Internal.DP.congr.{u}
+      (IU.CardinalFoundation.Relative.Internal.DP.ex.{u}
+        (IU.CardinalFoundation.Relative.Internal.DP.and.{u}
+          (IU.CardinalFoundation.Relative.Internal.DF.mem.{u} y
+            (IU.CardinalFoundation.Relative.Internal.DF.up.{u} (IU.CardinalFoundation.Relative.Internal.DF.up.{u} hf)))
+          (IU.CardinalFoundation.Relative.Internal.DF.mem.{u} (IU.CardinalFoundation.Relative.Internal.DF.up.{u} x) y)))
+      fun W v =>
+      Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{1, 1}
+            (fun _a =>
+              (∃ x,
+                  Membership.mem.{u + 1, u + 1}
+                      (f W
+                        (Function.comp.{1, 1, u + 2}
+                          (Function.comp.{1, 1, u + 2} (Sum.elim.{0, 0, u + 2} v fun x_1 => x) Sum.inl.{0, 0})
+                          Sum.inl.{0, 0}))
+                      ↑(Sum.elim.{0, 0, u + 2} v (fun x_1 => x) (Sum.inr.{0, 0} 0)) ∧
+                    Membership.mem.{u + 1, u + 1} ↑(Sum.elim.{0, 0, u + 2} v (fun x_1 => x) (Sum.inr.{0, 0} 0))
+                      ↑(Function.comp.{1, 1, u + 2} (Sum.elim.{0, 0, u + 2} v fun x_1 => x) Sum.inl.{0, 0}
+                          (Sum.inr.{0, 0} 0))) ↔
+                _a)
+            (propext ZFSet.mem_sUnion.{u})))
+        {
+          mp := fun x =>
+            match x with
+            | Exists.intro.{u + 2} z ⟨hz, h⟩ => Exists.intro.{u + 2} ↑z ⟨hz, h⟩,
+          mpr := fun x =>
+            match x with
+            | Exists.intro.{u + 2} z ⟨hz, h⟩ =>
+              Exists.intro.{u + 2}
+                (Subtype.mk.{u + 2} z
+                  (ZFSet.IsTransitive.mem_trans.{u} (IU.CardinalFoundation.Relative.Internal.World.tr.{u} W) hz
+                    (hf.left W (Function.comp.{1, 1, u + 2} v Sum.inl.{0, 0}))))
+                ⟨hz, h⟩ })
+theorem IU.CardinalFoundation.Relative.Internal.DF.searchBound.{u} : ∀ {I : Type}
+  {f : IU.CardinalFoundation.Relative.Internal.Fn.{u} I},
+  IU.CardinalFoundation.Relative.Internal.DF.{u} f →
+    IU.CardinalFoundation.Relative.Internal.DF.{u} fun W v =>
+      IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u} (f W v) :=
+fun {I} {f} hf =>
+  IU.CardinalFoundation.Relative.Internal.DF.ins.{u} (IU.CardinalFoundation.Relative.Internal.DF.unionMembers.{u} hf)
+    (IU.CardinalFoundation.Relative.Internal.DF.unionMembers.{u} hf)
+theorem IU.CardinalFoundation.Relative.Internal.DF.setTag.{u} : ∀ {I : Type}
+  {f : IU.CardinalFoundation.Relative.Internal.Fn.{u} I} (k : Bool),
+  IU.CardinalFoundation.Relative.Internal.DF.{u} f →
+    IU.CardinalFoundation.Relative.Internal.DF.{u} fun W v =>
+      IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag.{u} k (f W v) :=
+fun {I} {f} k hf =>
+  have even :=
+    IU.CardinalFoundation.Relative.Internal.DF.addressMul.{u} (IU.CardinalFoundation.Relative.Internal.DF.num.{u} 2) hf;
+  Bool.casesOn.{0} (motive := fun t =>
+    Eq.{1} k t →
+      IU.CardinalFoundation.Relative.Internal.DF.{u} fun W v =>
+        IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag.{u} k (f W v))
+    k (fun h => Eq.ndrec.{0, 1} even (Eq.symm.{1} h))
+    (fun h =>
+      Eq.ndrec.{0, 1}
+        (IU.CardinalFoundation.Relative.Internal.DF.addressSum.{u} even
+          (IU.CardinalFoundation.Relative.Internal.DF.num.{u} 1))
+        (Eq.symm.{1} h))
+    (Eq.refl.{1} k)
+theorem IU.CardinalFoundation.Relative.Internal.DP.stripeTest.{u} : ∀ (k : Bool) {I : Type}
+  {f g : IU.CardinalFoundation.Relative.Internal.Fn.{u} I},
+  IU.CardinalFoundation.Relative.Internal.DF.{u} f →
+    IU.CardinalFoundation.Relative.Internal.DF.{u} g →
+      IU.CardinalFoundation.Relative.Internal.DP.{u} fun W v =>
+        ZFSet.IsOrdinal.{u} (f W v) ∧
+          Membership.mem.{u + 1, u + 1} (g W v)
+            (IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag.{u} k (f W v)) :=
+fun k {I} {f g} hf hg =>
+  IU.CardinalFoundation.Relative.Internal.DP.and.{u} (IU.CardinalFoundation.Relative.Internal.DP.ordinal.{u} hf)
+    (IU.CardinalFoundation.Relative.Internal.DF.mem.{u} (IU.CardinalFoundation.Relative.Internal.DF.setTag.{u} k hf) hg)
+theorem IU.CardinalFoundation.Relative.Internal.World.realize_stripeTest.{u} : ∀
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}) (k : Bool)
+  (x b : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+  FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} (IU.CardinalFoundation.Relative.Internal.stripeTestFormula.{u} k)
+      (Fin.cons.{u + 2} x (Matrix.vecCons.{u + 1} b Matrix.vecEmpty.{u + 1})) ↔
+    ZFSet.IsOrdinal.{u} ↑x ∧
+      Membership.mem.{u + 1, u + 1} (↑b) (IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag.{u} k ↑x) :=
+fun W k x b =>
+  Exists.choose_spec.{1}
+    (IU.CardinalFoundation.Relative.Internal.DP.stripeTest.{u} k (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 0)
+      (IU.CardinalFoundation.Relative.Internal.DF.var.{u} 1))
+    W (Fin.cons.{u + 2} x (Matrix.vecCons.{u + 1} b Matrix.vecEmpty.{u + 1}))
+theorem IU.CardinalFoundation.Relative.Internal.World.searchBound_mem.{u} : ∀
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u})
+  (b : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W)
+    (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u} ↑b) :=
+fun W b =>
+  IU.CardinalFoundation.Relative.Internal.World.ins.{u} W
+    (IU.CardinalFoundation.Relative.Internal.World.big.{u} W (Subtype.property.{u + 2} b))
+    (IU.CardinalFoundation.Relative.Internal.World.big.{u} W (Subtype.property.{u + 2} b))
+theorem IU.CardinalFoundation.Relative.Internal.World.predicate_searchBound.{u} : ∀
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}),
+  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W)
+      (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u}
+        (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)) ∧
+    ZFSet.IsOrdinal.{u}
+        (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u}
+          (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)) ∧
+      LT.lt.{u + 1}
+        (ZFSet.rank.{u}
+          (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u}
+            (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)))
+        (Cardinal.ord.{u} (IU.CardinalFoundation.Relative.Internal.World.κ.{u} W)) :=
+fun W =>
+  have h :=
+    IU.CardinalFoundation.Relative.Internal.World.searchBound_mem.{u} W
+      (Subtype.mk.{u + 2} (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)
+        (IU.CardinalFoundation.Relative.Internal.World.pred.{u} W));
+  have ho :=
+    IU.CardinalFoundation.Relative.Internal.TwoTracks.bound_ordinal.{u} fun x hy =>
+      ZFSet.IsOrdinal.mem.{u} (ZFSet.isOrdinal_toZFSet.{u} (IU.CardinalFoundation.Relative.Internal.World.γ.{u} W))
+        (IU.CardinalFoundation.Relative.Internal.World.bound.{u} W hy);
+  ⟨h,
+    ⟨ho,
+      IU.CardinalFoundation.Relative.Internal.World.rank_lt.{u} W
+        (Subtype.mk.{u + 2}
+          (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u}
+            ↑(Subtype.mk.{u + 2} (IU.CardinalFoundation.Relative.Internal.World.A.{u} W)
+                (IU.CardinalFoundation.Relative.Internal.World.pred.{u} W)))
+          h)
+        ho⟩⟩
+theorem IU.CardinalFoundation.Relative.Internal.World.selectTrack_mem.{u} : ∀
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u}) (k : Bool)
+  (b : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+  Membership.mem.{u + 1, u + 1} (IU.CardinalFoundation.Relative.Internal.World.X.{u} W)
+    (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.{u} k ↑b) :=
+fun W k b =>
+  have hd := IU.CardinalFoundation.Relative.Internal.World.searchBound_mem.{u} W b;
+  Exists.casesOn.{u + 2}
+    (IU.CardinalFoundation.Relative.LevelObservation.separation.{u}
+      (IU.CardinalFoundation.Relative.Internal.World.H.{u} W) (IU.CardinalFoundation.Relative.Internal.World.inc.{u} W)
+      (IU.CardinalFoundation.Relative.Internal.World.good.{u} W)
+      (IU.CardinalFoundation.Relative.Internal.World.bound.{u} W)
+      (IU.CardinalFoundation.Relative.Internal.World.small.{u} W)
+      (Subtype.mk.{u + 2} (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u} ↑b) hd)
+      (Matrix.vecCons.{u + 1} b Matrix.vecEmpty.{u + 1})
+      (IU.CardinalFoundation.Relative.Internal.stripeTestFormula.{u} k))
+    fun s hs =>
+    have test := fun x =>
+      Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{u + 2, 1} (fun _a => Membership.mem.{u + 1, u + 1} ↑s ↑x ↔ Membership.mem.{u + 1, u + 1} _a ↑x)
+            (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.eq_1.{u} k ↑b)))
+        (Eq.mpr.{0}
+          (id.{0} (congrArg.{1, 1} (fun _a => Membership.mem.{u + 1, u + 1} ↑s ↑x ↔ _a) (propext ZFSet.mem_sep.{u})))
+          (Iff.trans (hs x)
+            (and_congr_right fun x_1 => IU.CardinalFoundation.Relative.Internal.World.realize_stripeTest.{u} W k x b)));
+    have h :=
+      ZFSet.ext.{u} fun x =>
+        {
+          mp := fun hx =>
+            (test
+                  (Subtype.mk.{u + 2} x
+                    (ZFSet.IsTransitive.mem_trans.{u} (IU.CardinalFoundation.Relative.Internal.World.tr.{u} W) hx
+                      (Subtype.property.{u + 2} s)))).mp
+              hx,
+          mpr := fun hx =>
+            (test
+                  (Subtype.mk.{u + 2} x
+                    (ZFSet.IsTransitive.mem_trans.{u} (IU.CardinalFoundation.Relative.Internal.World.tr.{u} W)
+                      (ZFSet.mem_sep.{u}.mp hx).left hd))).mpr
+              hx };
+    Eq.rec.{0, u + 2} (Subtype.property.{u + 2} s) h
+theorem IU.CardinalFoundation.Relative.Internal.DF.selectTrack.{u} : ∀ {I : Type}
+  {f : IU.CardinalFoundation.Relative.Internal.Fn.{u} I} (k : Bool),
+  IU.CardinalFoundation.Relative.Internal.DF.{u} f →
+    IU.CardinalFoundation.Relative.Internal.DF.{u} fun W v =>
+      IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.{u} k (f W v) :=
+fun {I} {f} k hf =>
+  IU.CardinalFoundation.Relative.Internal.DF.ext.{u}
+    (fun W v =>
+      IU.CardinalFoundation.Relative.Internal.World.selectTrack_mem.{u} W k (Subtype.mk.{u + 2} (f W v) (hf.left W v)))
+    (have x := IU.CardinalFoundation.Relative.Internal.DF.var.{u} (Sum.inr.{0, 0} 0);
+    IU.CardinalFoundation.Relative.Internal.DP.congr.{u}
+      (IU.CardinalFoundation.Relative.Internal.DP.and.{u}
+        (IU.CardinalFoundation.Relative.Internal.DF.mem.{u} x
+          (IU.CardinalFoundation.Relative.Internal.DF.up.{u}
+            (IU.CardinalFoundation.Relative.Internal.DF.searchBound.{u} hf)))
+        (IU.CardinalFoundation.Relative.Internal.DP.stripeTest.{u} k x
+          (IU.CardinalFoundation.Relative.Internal.DF.up.{u} hf)))
+      fun W v =>
+      Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{u + 2, 1}
+            (fun _a =>
+              Membership.mem.{u + 1, u + 1}
+                    (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u}
+                      (f W (Function.comp.{1, 1, u + 2} v Sum.inl.{0, 0})))
+                    ↑(v (Sum.inr.{0, 0} 0)) ∧
+                  ZFSet.IsOrdinal.{u} ↑(v (Sum.inr.{0, 0} 0)) ∧
+                    Membership.mem.{u + 1, u + 1} (f W (Function.comp.{1, 1, u + 2} v Sum.inl.{0, 0}))
+                      (IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag.{u} k ↑(v (Sum.inr.{0, 0} 0))) ↔
+                Membership.mem.{u + 1, u + 1} _a ↑(v (Sum.inr.{0, 0} 0)))
+            (IU.CardinalFoundation.Relative.Internal.TwoTracks.selectTrack.eq_1.{u} k
+              ↑(Subtype.mk.{u + 2} (f W (Function.comp.{1, 1, u + 2} v Sum.inl.{0, 0}))
+                  (hf.left W (Function.comp.{1, 1, u + 2} v Sum.inl.{0, 0}))))))
+        (Eq.mpr.{0}
+          (id.{0}
+            (congrArg.{1, 1}
+              (fun _a =>
+                Membership.mem.{u + 1, u + 1}
+                      (IU.CardinalFoundation.Relative.Internal.TwoTracks.searchBound.{u}
+                        (f W (Function.comp.{1, 1, u + 2} v Sum.inl.{0, 0})))
+                      ↑(v (Sum.inr.{0, 0} 0)) ∧
+                    ZFSet.IsOrdinal.{u} ↑(v (Sum.inr.{0, 0} 0)) ∧
+                      Membership.mem.{u + 1, u + 1} (f W (Function.comp.{1, 1, u + 2} v Sum.inl.{0, 0}))
+                        (IU.CardinalFoundation.Relative.Internal.TwoTracks.setTag.{u} k ↑(v (Sum.inr.{0, 0} 0))) ↔
+                  _a)
+              (propext ZFSet.mem_sep.{u})))
+          Iff.rfl))
+theorem IU.CardinalFoundation.Relative.Internal.World.searchBoundFormula_iff.{u} : ∀
+  (W : IU.CardinalFoundation.Relative.Internal.World.{u})
+  (d : ↥(IU.CardinalFoundation.Relative.Internal.World.X.{u} W)),
+  FirstOrder.Language.Formula.Realize.{0, 0, u + 1, 0} IU.CardinalFoundation.Relative.Internal.searchBoundFormula.{u}
+      (Matrix.vecCons.{u + 1} d Matrix.vecEmpty.{u + 1}) ↔
+    Eq.{u + 2} (↑d)

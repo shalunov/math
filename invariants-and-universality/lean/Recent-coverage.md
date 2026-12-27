@@ -626,6 +626,8 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §13.B.3 | [Actual two-track parity on the same relative level](preserved-codex/13b3-relative-two-track-parity/README.md) | Actual left-ordinal tags and exact two-track split/readback of five original outputs using one formula on W.X. No higher hierarchy, forcing or whole result. |
+| §10.7.7 | [Actual Joint normal-form quotient equivalence](preserved-codex/1077-caprace-joint-normal-form/README.md) | Actual quotient equivalence with both inverse laws and the exact generated original seam/root-weld relation. No unique unquotiented representative, topology or whole. |
 | §4.10.1 | [Actual logical limit endpoint occurrence](preserved-codex/4101-limit-endpoint-placement/README.md) | The genuine typed internal logical limit branch keeps the exact previously realized prefix, reads the original lifted words plus complete upper tests and realizes the finite upper bits at an arbitrarily fresh numeral. It does not yet realize the physical omega path or arbitrary Core. |
 | §4.10.1 | [Actual original ordinal-zero wire](preserved-codex/4101-bottom-ordinal-wire/README.md) | At actual original rank zero there are no extra markers, the literal root and digit describe the original wire, and the same original causal RawEvaluation agrees with rawPath. This does not prove bottom physical placement into arbitrary Core. |
 | §17.9.5 | [Actual ordinary host normalization](preserved-codex/1795-ordinary-host-normalization/README.md) | Same-extension ordinary host structure and obstruction from an actual bounded presentation and indexed global bases. No arbitrary presentation synthesis, guest completion or whole. |
