@@ -1,0 +1,1 @@
+Actual original-basis founder circuit for exact raw branch digits of all fixed limit slots and all model natural positions. Does not declare varying semantic rung comparisons Borel or prove RangeInto.

@@ -1,0 +1,1 @@
+Original internal NOR matrix foundedness from actual ordinal membership-rank descent and checked model-natural phase descent, even when numeric code order does not follow rank. Next uniform rung circuit still needs actual finite gate alphabet/edge matrix and truth tests. No range or number credited.

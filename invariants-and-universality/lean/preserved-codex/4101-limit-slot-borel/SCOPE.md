@@ -1,0 +1,1 @@
+Original-basis bounded path-word circuit and all actual addressed raw slot values at a fixed nonzero internal limit. General Borel limit self-comparison splice consumes exactly one model-uniform previous-rung circuit; it does not infer it from distinct finite circuits, infer Borel of B/E, or prove any RangeInto/all-height/global reindexing.

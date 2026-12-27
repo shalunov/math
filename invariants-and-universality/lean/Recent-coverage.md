@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual limit digit family in the original Borel basis](preserved-codex/4101-limit-digit-borel/README.md) | Actual limit-coordinate digit readback on the original basis. |
+| §4.10.1 | [Actual original-basis limit-slot compiler](preserved-codex/4101-limit-slot-borel/README.md) | Actual address slot circuits and a conditional semantic equality splice. |
+| §4.10.1 | [True ordinal-rank gate foundation](preserved-codex/4101-ordinal-gate-foundation/README.md) | Actual ordinal and phase descent implies original Founded. |
 | §11.12.2 | [Actual same-model rational open-cover cost](preserved-codex/11122-rational-open-cover-cost/README.md) | Genuine internal rational-open catalog and bounded cover-cost cut; no ν comparison, outer preservation or whole. |
 | Appendix A.2.1 | [Actual scheduled aligned central rosters](preserved-codex/a21-scheduled-rosters/README.md) | One configured stage with exact prefix/central columns and fiber counts, not complete Q4–Q6 or whole. |
 | §4.10.1 | [Actual physical limit-path location decoder](preserved-codex/4101-limit-location/README.md) | The checked original same-model raw diagram has exact readback of the physical path slot and its genuine selected rung location. No semantic range map or whole. |

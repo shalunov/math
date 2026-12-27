@@ -1,0 +1,5 @@
+import IU4101OrdinalGateFoundation
+#check IU4101OrdinalGateFoundation.rank_set_mem
+#print axioms IU4101OrdinalGateFoundation.rank_set_mem
+#check IU4101OrdinalGateFoundation.founded
+#print axioms IU4101OrdinalGateFoundation.founded

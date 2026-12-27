@@ -1,0 +1,13 @@
+import IU4101LimitSlotBorel
+#check IU4101LimitSlotBorel.numeric_word_spec
+#print axioms IU4101LimitSlotBorel.numeric_word_spec
+#check IU4101LimitSlotBorel.raw_word_spec
+#print axioms IU4101LimitSlotBorel.raw_word_spec
+#check IU4101LimitSlotBorel.word_fits_presented
+#print axioms IU4101LimitSlotBorel.word_fits_presented
+#check IU4101LimitSlotBorel.actual_limit_slots
+#print axioms IU4101LimitSlotBorel.actual_limit_slots
+#check IU4101LimitSlotBorel.path_step_presented
+#print axioms IU4101LimitSlotBorel.path_step_presented
+#check IU4101LimitSlotBorel.limit_equality_presented
+#print axioms IU4101LimitSlotBorel.limit_equality_presented
