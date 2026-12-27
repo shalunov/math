@@ -1,0 +1,1 @@
+Actual in-model finite genealogies over original ordinal numbering for every successor and nonzero limit. Unique predecessor owner at successor and distinct earlier owner at limit; encoded snoc/trim operations. Not yet alphabet, record family or RangeInto.

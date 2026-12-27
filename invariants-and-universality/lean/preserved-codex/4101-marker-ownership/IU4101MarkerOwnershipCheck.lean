@@ -1,0 +1,13 @@
+import IU4101MarkerOwnership
+#check IU4101MarkerOwnership.path_eq
+#print axioms IU4101MarkerOwnership.path_eq
+#check IU4101MarkerOwnership.mark_owner
+#print axioms IU4101MarkerOwnership.mark_owner
+#check IU4101MarkerOwnership.marker_not_single
+#print axioms IU4101MarkerOwnership.marker_not_single
+#check IU4101MarkerOwnership.marker_graph
+#print axioms IU4101MarkerOwnership.marker_graph
+#check IU4101MarkerOwnership.separate_marker_owners
+#print axioms IU4101MarkerOwnership.separate_marker_owners
+#check IU4101MarkerOwnership.alphabet_cases
+#print axioms IU4101MarkerOwnership.alphabet_cases

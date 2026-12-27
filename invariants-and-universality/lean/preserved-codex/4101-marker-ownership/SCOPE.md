@@ -1,0 +1,1 @@
+Exact actual ordinal alphabet decomposition and reserved marker ownership on same original model: distinct owners/nested markers injective, disjoint from true dummy/actual bare symbols. Genuine marker graph; no free record continuation or RangeInto.

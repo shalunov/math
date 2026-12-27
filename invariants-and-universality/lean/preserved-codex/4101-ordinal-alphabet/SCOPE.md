@@ -1,0 +1,1 @@
+Actual one model-internal bank over all original ranks, enumerating exact evaluator classes with typed finite marker genealogies and distinct dummy. Marker map/ownership and first-occurrence Borel crosswalk are separate follow-ons. Not a record family or RangeInto.

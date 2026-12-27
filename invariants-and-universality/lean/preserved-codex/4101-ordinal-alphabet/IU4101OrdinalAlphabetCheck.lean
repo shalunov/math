@@ -1,0 +1,13 @@
+import IU4101OrdinalAlphabet
+#check IU4101OrdinalAlphabet.symbol_at_code
+#print axioms IU4101OrdinalAlphabet.symbol_at_code
+#check IU4101OrdinalAlphabet.alphabet_members
+#print axioms IU4101OrdinalAlphabet.alphabet_members
+#check IU4101OrdinalAlphabet.actual_alphabet_bank
+#print axioms IU4101OrdinalAlphabet.actual_alphabet_bank
+#check IU4101OrdinalAlphabet.dummy_root
+#print axioms IU4101OrdinalAlphabet.dummy_root
+#check IU4101OrdinalAlphabet.actual_root
+#print axioms IU4101OrdinalAlphabet.actual_root
+#check IU4101OrdinalAlphabet.class_eqv
+#print axioms IU4101OrdinalAlphabet.class_eqv
