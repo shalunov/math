@@ -1,0 +1,11 @@
+import IU4101ResidualScript
+#check IU4101ResidualScript.residual_code
+#print axioms IU4101ResidualScript.residual_code
+#check IU4101ResidualScript.residual_agrees
+#print axioms IU4101ResidualScript.residual_agrees
+#check IU4101ResidualScript.stage_bound_code
+#print axioms IU4101ResidualScript.stage_bound_code
+#check IU4101ResidualScript.rendered_script_row
+#print axioms IU4101ResidualScript.rendered_script_row
+#check IU4101ResidualScript.next_numeric_open
+#print axioms IU4101ResidualScript.next_numeric_open

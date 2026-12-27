@@ -1,0 +1,11 @@
+import IU4101TwoSortCoverage
+#check IU4101TwoSortCoverage.fill_one
+#print axioms IU4101TwoSortCoverage.fill_one
+#check IU4101TwoSortCoverage.occurs_mono
+#print axioms IU4101TwoSortCoverage.occurs_mono
+#check IU4101TwoSortCoverage.cover_both
+#print axioms IU4101TwoSortCoverage.cover_both
+#check IU4101TwoSortCoverage.grow_frontiers
+#print axioms IU4101TwoSortCoverage.grow_frontiers
+#check IU4101TwoSortCoverage.next_joint_stage
+#print axioms IU4101TwoSortCoverage.next_joint_stage

@@ -625,6 +625,12 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Corrected cardinal-threshold chart reduction](preserved-codex/4101-corrected-cardinal-thresholds/README.md) | Actual raw binary chart and fixed-code transport; interval/range/canonizer assumptions remain. Not a full result. |
+| §8.9.1 | [Physical fair cover transfer](preserved-codex/891-physical-fair-cover/README.md) | Actual native bounds from physical covers; not the reverse theorem. |
+| §17.9.6 | [Same-filter reverse graphs](preserved-codex/1796-reverse-graphs/README.md) | Actual readback for supplied dense and multiplication graphs; not arbitrary host construction. |
+| §4.10.1 | [Finite numeric witness for the next physical Core test](preserved-codex/4101-residual-script/README.md) | Actual scoped finite extension; no overall range. |
+| §4.10.1 | [Joint finite coverage of both actual semantic frontiers](preserved-codex/4101-two-sort-coverage/README.md) | Actual scoped finite extension; no overall range. |
+| §4.10.1 | [Internal least recursive run](preserved-codex/4101-two-sort-run/README.md) | Actual chosen internal transitions; no fused range into an arbitrary Core. |
 | §6.1.1 | [Inner model, ordinal decoding and obstruction analysis](preserved-codex/611-ordinal-decoder/README.md) | Actual inner-model and quotient-kernel transport, ordinal definitions, and two explicit remaining alternatives for (1) ⇒ (2). Not a whole result. |
 | §11.12.2 | [Same-condition signed pattern reader](preserved-codex/11122-signed-pattern-reader/README.md) | Actual signed readback for the fixed ground NormalName and the same p. Not a uniform old-family theorem or the whole claim. |
 | §4.10.1 | [Actual finite matching and rectangle preservation](preserved-codex/4101-two-sort-stage/README.md) | Exact original-range local scope; not the full theorem. |
