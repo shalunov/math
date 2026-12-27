@@ -1,0 +1,7 @@
+import IU4101ClosedPathFreeze
+#check IU4101ClosedPathFreeze.target_ancestor_slot
+#print axioms IU4101ClosedPathFreeze.target_ancestor_slot
+#check IU4101ClosedPathFreeze.freeze_target_closed
+#print axioms IU4101ClosedPathFreeze.freeze_target_closed
+#check IU4101ClosedPathFreeze.actual_closed_freeze_extension
+#print axioms IU4101ClosedPathFreeze.actual_closed_freeze_extension

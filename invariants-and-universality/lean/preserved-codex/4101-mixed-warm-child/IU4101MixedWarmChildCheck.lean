@@ -1,0 +1,5 @@
+import IU4101MixedWarmChild
+#check IU4101MixedWarmChild.before_eq_index
+#print axioms IU4101MixedWarmChild.before_eq_index
+#check IU4101MixedWarmChild.actual_mixed_placement
+#print axioms IU4101MixedWarmChild.actual_mixed_placement
