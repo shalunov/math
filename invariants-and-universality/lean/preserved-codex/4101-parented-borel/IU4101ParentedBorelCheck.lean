@@ -1,0 +1,13 @@
+import IU4101ParentedBorel
+#check IU4101ParentedBorel.roots_code
+#print axioms IU4101ParentedBorel.roots_code
+#check IU4101ParentedBorel.paths_code
+#print axioms IU4101ParentedBorel.paths_code
+#check IU4101ParentedBorel.parent_option_at
+#print axioms IU4101ParentedBorel.parent_option_at
+#check IU4101ParentedBorel.addressed_equality_presented
+#print axioms IU4101ParentedBorel.addressed_equality_presented
+#check IU4101ParentedBorel.first_six_equality_presented
+#print axioms IU4101ParentedBorel.first_six_equality_presented
+#check IU4101ParentedBorel.actual_sixth_coded_compare
+#print axioms IU4101ParentedBorel.actual_sixth_coded_compare

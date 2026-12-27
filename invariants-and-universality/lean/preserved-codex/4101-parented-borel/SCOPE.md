@@ -1,0 +1,1 @@
+Fixed actual original parent plane and internally bounded value bank support original-basis Borel self-comparison, including rank 6's first possible proper parent, and all source-exact comparisons. No fourth or subsequent RangeInto, no arbitrary-height or independent pair/Simultaneous proof.

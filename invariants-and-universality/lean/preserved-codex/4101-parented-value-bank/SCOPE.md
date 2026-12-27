@@ -1,0 +1,1 @@
+Actual internal addressed successor ValueBank with coded root-versus-single-parent set and bounded ordered pair. First genuinely possible physical parent at rank 6 is read on nominal fixed rank 3; original rank 6 equality matches these exact bounded values. No arbitrary height or new RangeInto.

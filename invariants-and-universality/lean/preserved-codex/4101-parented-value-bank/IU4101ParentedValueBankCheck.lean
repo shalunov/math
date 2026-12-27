@@ -1,0 +1,11 @@
+import IU4101ParentedValueBank
+#check IU4101ParentedValueBank.parent_coord_code
+#print axioms IU4101ParentedValueBank.parent_coord_code
+#check IU4101ParentedValueBank.parent_set_mem
+#print axioms IU4101ParentedValueBank.parent_set_mem
+#check IU4101ParentedValueBank.parent_set_option
+#print axioms IU4101ParentedValueBank.parent_set_option
+#check IU4101ParentedValueBank.addressed_equality
+#print axioms IU4101ParentedValueBank.addressed_equality
+#check IU4101ParentedValueBank.actual_sixth_compare
+#print axioms IU4101ParentedValueBank.actual_sixth_compare

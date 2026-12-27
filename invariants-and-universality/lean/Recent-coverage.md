@@ -625,6 +625,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.7.4 | [Actual nonempty internal finite-row closed sections](preserved-codex/874-internal-nonempty-sections/README.md) | Positive closed alternative on the original row space; no NoClosedSplit, final matching or whole. |
+| §16.4.10 | [Actual one-row collapse of a padded base return](preserved-codex/16410-doucha-padded-collapse/README.md) | Actual one-row product-preserving collapse with strictly fewer exterior positions and exact subwindow readback. |
+| §4.10.1 | [Actual addressed parent value bank at rank six](preserved-codex/4101-parented-value-bank/README.md) | Actual bounded parent value bank and exact sixth-rank original evaluator comparison. |
+| §4.10.1 | [Actual Borel self-comparison on the fixed sixth-ranked plane](preserved-codex/4101-parented-borel/README.md) | Actual fixed-sixth-rank Borel comparison for both root and true parented cases. |
 | §8.11.4 | [Actual native DC relative tests and closed recurrence](preserved-codex/8114-native-dc-tests/README.md) | Exact original internal-DC relative-test, jump mass and recurrence tools, not the three-way equivalence or whole. |
 | §4.10.1 | [Exact actual parented successor readout](preserved-codex/4101-parented-successor-readout/README.md) | Literal original physical successor value equality iff the selected neighbor sets and actual earlier parent option agree. |
 | §11.12.2 | [Actual same-model rational interval pushforward](preserved-codex/11122-rational-interval-pushforward/README.md) | Literal rational half-open pullback and signed-cut interval law; no old agreement/thinning or whole. |

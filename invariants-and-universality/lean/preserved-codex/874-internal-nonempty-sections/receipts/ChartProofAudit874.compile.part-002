@@ -1,0 +1,762 @@
+def IU874.Link.clockKey.{u} : {B : IU823FO.Model.{u}} →
+  Bool → IU823FO.Fn.{u} B → IU823FO.Fn.{u} B → IU823FO.N.{u} B → IU823FO.N.{u} B :=
+fun {B} first a b n =>
+  ite.{u + 1} (Eq.{1} first Bool.true) (IU823FO.cp.{u} n (IU823FO.history.{u} a b n))
+    (IU823FO.cp.{u} (IU823FO.cp.{u} n (IU823FO.history.{u} a b n)) (a n))
+def IU874.Link.segment.{u} : {B : IU823FO.Model.{u}} →
+  IU823FO.Fn.{u} B → IU823FO.N.{u} B → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) :=
+fun {B} p n => IU823FO.pick.{u} (IU16410.Sets.empty.{u} (IU823FO.Model.toSets.{u} B)) (IU823FO.Address.Seg.{u} p n)
+theorem IU874.Link.segment_d.{u} : ∀ {B : IU823FO.Model.{u}} {Γ : Type u} {A : IU823FO.Ctx.{u} B Γ}
+  {p : Γ → IU823FO.Fn.{u} B} {n : Γ → IU823FO.N.{u} B},
+  IU823FO.FnV.{u} A p → IU823FO.Num.{u} A n → IU823FO.V.{u} A fun t => IU874.Link.segment.{u} (p t) (n t) :=
+⋯
+theorem IU874.Link.segment_spec.{u} : ∀ {B : IU823FO.Model.{u}} {p : IU823FO.Fn.{u} B},
+  IU823FO.Inside.{u} p → ∀ (n : IU823FO.N.{u} B), IU823FO.Address.Seg.{u} p n (IU874.Link.segment.{u} p n) :=
+⋯
+def IU874.Link.roundAt.{u} : {B : IU823FO.Model.{u}} →
+  Bool → IU823FO.Fn.{u} B → IU823FO.Fn.{u} B → IU823FO.N.{u} B → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) :=
+fun {B} first p q n => IU874.Link.segment.{u} (IU874.Link.weave.{u} p q) (IU874.Link.cut.{u} first n)
+def IU874.Link.keyY.{u} : {B : IU823FO.Model.{u}} →
+  Bool → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) → IU823FO.N.{u} B → IU823FO.N.{u} B → Prop :=
+fun {B} first s k y =>
+  ∃ a b n,
+    Eq.{u + 1} (IU874.Link.clockKey.{u} first (IU823FO.val.{u} B a) (IU823FO.val.{u} B b) n) k ∧
+      Eq.{u + 1}
+        (IU823FO.asN.{u} B
+          (IU823FO.read.{u} B s (IU874.Link.roundAt.{u} first (IU823FO.val.{u} B a) (IU823FO.val.{u} B b) n)))
+        y
+def IU874.Link.reply.{u} : {B : IU823FO.Model.{u}} →
+  Bool → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) → IU823FO.Fn.{u} B :=
+fun {B} first s i => IU823FO.pick.{u} 0 (IU874.Link.keyY.{u} first s i)
+theorem IU874.Link.reply_in.{u} : ∀ {B : IU823FO.Model.{u}} (first : Bool)
+  (s : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)), IU823FO.Inside.{u} (IU874.Link.reply.{u} first s) :=
+⋯
+theorem IU874.Link.ev_below.{u} : ∀ {B : IU823FO.Model.{u}} {i j : IU823FO.N.{u} B},
+  LT.lt.{u} (IU823FO.ev.{u} i) (IU823FO.ev.{u} j) → LT.lt.{u} i j :=
+⋯
+theorem IU874.Link.history_unique.{u} : ∀ {B : IU823FO.Model.{u}} {p q : IU823FO.Fn.{u} B} {n : IU823FO.N.{u} B}
+  {a b : IU823FO.Fn.{u} B} {j : IU823FO.N.{u} B},
+  IU823FO.Inside.{u} p →
+    IU823FO.Inside.{u} q →
+      IU823FO.Inside.{u} a →
+        IU823FO.Inside.{u} b →
+          ∀ (first : Bool),
+            Eq.{u + 1} (IU874.Link.clockKey.{u} first p q n) (IU874.Link.clockKey.{u} first a b j) →
+              Eq.{u + 1} (IU874.Link.roundAt.{u} first p q n) (IU874.Link.roundAt.{u} first a b j) :=
+⋯
+theorem IU874.Link.reply_key.{u} : ∀ {B : IU823FO.Model.{u}} {p q : IU823FO.Fn.{u} B} (first : Bool)
+  (s : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+  IU823FO.Inside.{u} p →
+    IU823FO.Inside.{u} q →
+      ∀ (n : IU823FO.N.{u} B),
+        Eq.{u + 1} (IU874.Link.reply.{u} first s (IU874.Link.clockKey.{u} first p q n))
+          (IU823FO.asN.{u} B (IU823FO.read.{u} B s (IU874.Link.roundAt.{u} first p q n))) :=
+⋯
+def IU874.Link.player.{u} : (B : IU823FO.Model.{u}) → Bool → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) :=
+fun B first =>
+  ite.{u + 1} (Eq.{1} first Bool.true) (IU16410.Sets.empty.{u} (IU823FO.Model.toSets.{u} B))
+    (IU16410.Sets.one.{u} (IU823FO.Model.toSets.{u} B))
+theorem IU874.Link.index_of_turn.{u} : ∀ {B : IU823FO.Model.{u}} (first : Bool) (i : IU823FO.N.{u} B),
+  Eq.{u + 1} (IU874.Link.player.{u} B first) (IU823FO.N.v.{u} (IU874.Link.color.{u} i)) →
+    ∃ n, Eq.{u + 1} i (IU874.Link.cut.{u} first n) :=
+⋯
+theorem IU874.Link.follows_turn.{u} : ∀ {B : IU823FO.Model.{u}} {p q : IU823FO.Fn.{u} B},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {s H : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)} (first : Bool),
+      IU823FO.Inside.{u} p →
+        IU823FO.Inside.{u} q →
+          IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) s H (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+            (∀ (t : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t H ↔
+                  ∃ n,
+                    IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) n
+                        (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) ∧
+                      IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) t n
+                        (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))) →
+              (∀ (n : IU823FO.N.{u} B),
+                  Eq.{u + 1} (IU874.Link.weave.{u} p q (IU874.Link.cut.{u} first n))
+                    (IU874.Link.reply.{u} first s (IU874.Link.clockKey.{u} first p q n))) →
+                ∀ (i : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                  IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) i
+                      (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+                    IU874.turn.{u} (IU823FO.Model.toSets.{u} B) i (IU874.Link.player.{u} B first) →
+                      ∀ (v : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                        IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) v i
+                            (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+                          IU874.initial.{u} (IU823FO.Model.toSets.{u} B) v
+                              (IU823FO.graphOf.{u} (IU874.Link.weave.{u} p q)) i →
+                            Eq.{u + 1}
+                              (IU16410.Sets.app.{u} (IU823FO.Model.toSets.{u} B)
+                                (IU823FO.graphOf.{u} (IU874.Link.weave.{u} p q)) i)
+                              (IU16410.Sets.app.{u} (IU823FO.Model.toSets.{u} B) s v) :=
+⋯
+theorem IU874.Link.paired_ad.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) → IU874.AD.{u} (IU823FO.Model.toSets.{u} B) → IU823FO.AD.{u} B :=
+⋯
+theorem IU874.Link.paired_native.{u} : ∀ {M : IU16410.Sets.{u}} (z : IU874.ZF.{u} M),
+  IU874.AD.{u} M → IU823FO.AD.{u} (IU874.Link.carrier.{u} z) :=
+⋯
+@[instance_reducible] def IU874.Link.smallWorld.{u} : (B : IU823FO.Model.{u}) →
+  FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L (IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)) :=
+fun B =>
+  FirstOrder.Language.Structure.mk.{0, 0, u} (fun {n} x => nomatch x) fun {x} h =>
+    match (motive :=
+      (x : ℕ) →
+        FirstOrder.Language.Relations.{0, 0} IU.SmallTests.L x →
+          (Fin x → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)) → Prop)
+      x, h with
+    | .(2), IU.SmallTests.Rel.member => fun v => IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) (v 0) (v 1)
+theorem IU874.Link.sm_mem.{u} : ∀ {B : IU823FO.Model.{u}} {x y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU.SmallTests.In.{u} x y ↔ IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x y :=
+⋯
+theorem IU874.Link.term_d.{u} : ∀ {B : IU823FO.Model.{u}} {Γ : Type u} {A : IU823FO.Ctx.{u} B Γ} {α : Type u}
+  (t : FirstOrder.Language.Term.{0, 0, u} IU.SmallTests.L α)
+  {v : Γ → α → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  (∀ (i : α), IU823FO.V.{u} A fun a => v a i) →
+    IU823FO.V.{u} A fun a => FirstOrder.Language.Term.realize.{0, 0, u, u} (v a) t :=
+⋯
+theorem IU874.Link.bounded_d.{u} : ∀ {B : IU823FO.Model.{u}} {Γ : Type u} {A : IU823FO.Ctx.{u} B Γ} {α : Type u} {l : ℕ}
+  (t : FirstOrder.Language.BoundedFormula.{0, 0, u} IU.SmallTests.L α l)
+  {v : Γ → α → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)}
+  {b : Γ → Fin l → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  (∀ (i : α), IU823FO.V.{u} A fun a => v a i) →
+    (∀ (i : Fin l), IU823FO.V.{u} A fun a => b a i) →
+      IU823FO.D.{u} A fun a => FirstOrder.Language.BoundedFormula.Realize.{0, 0, u, u} t (v a) (b a) :=
+⋯
+theorem IU874.Link.formula_d.{u} : ∀ {B : IU823FO.Model.{u}} {Γ : Type u} {A : IU823FO.Ctx.{u} B Γ} {α : Type u}
+  (t : FirstOrder.Language.Formula.{0, 0, u} IU.SmallTests.L α)
+  {v : Γ → α → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  (∀ (i : α), IU823FO.V.{u} A fun a => v a i) →
+    IU823FO.D.{u} A fun a => FirstOrder.Language.Formula.Realize.{0, 0, u, u} t (v a) :=
+⋯
+theorem IU874.Link.sm_inductive.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ (a : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+      IU.SmallTests.InductiveSet.{u} a ↔ IU16410.Sets.inductiveSet.{u} (IU823FO.Model.toSets.{u} B) a :=
+⋯
+theorem IU874.Link.sm_omega.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    IU.SmallTests.Omega.{u} (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) :=
+⋯
+theorem IU874.Link.sm_sep.{u} : ∀ {B : IU823FO.Model.{u}} (a : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B))
+  (P : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) → Prop),
+  IU.SmallTests.Def1.{u} P →
+    ∃ b,
+      ∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+        IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x b ↔
+          IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x a ∧ P x :=
+⋯
+theorem IU874.Link.sm_repl.{u} : ∀ {B : IU823FO.Model.{u}} (a : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B))
+  (P : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) → Prop),
+  IU.SmallTests.Def2.{u} P →
+    (∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+        IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x a → ExistsUnique.{u + 1} fun y => P x y) →
+      ∃ b,
+        ∀ (y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+          IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) y b ↔
+            ∃ x, IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x a ∧ P x y :=
+⋯
+theorem IU874.Link.sm_zf.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    IU.SmallTests.ZF.{u} (IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)) :=
+⋯
+theorem IU874.Link.sm_order.{u} : ∀ {B : IU823FO.Model.{u}} (x y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+  IU.SmallTests.OP.{u} (IU16410.Sets.ordered.{u} (IU823FO.Model.toSets.{u} B) x y) x y :=
+⋯
+theorem IU874.Link.sm_eq.{u} : ∀ {B : IU823FO.Model.{u}} {x y p : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU.SmallTests.OP.{u} p x y → Eq.{u + 1} p (IU16410.Sets.ordered.{u} (IU823FO.Model.toSets.{u} B) x y) :=
+⋯
+theorem IU874.Link.sm_get.{u} : ∀ {B : IU823FO.Model.{u}} {f x y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU.SmallTests.Get.{u} f x y ↔ IU16410.Sets.atPair.{u} (IU823FO.Model.toSets.{u} B) f x y :=
+⋯
+theorem IU874.Link.sm_map.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {f R T : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU.SmallTests.MapTo.{u} f R T ↔ IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) f R T :=
+⋯
+theorem IU874.Link.sm_cantor.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {R : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+          (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) R →
+        IU.SmallTests.CantorSpace.{u} R (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) :=
+⋯
+theorem IU874.Link.maps_val.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {f : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) f (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+          (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+        IU823FO.Graph.{u} (IU823FO.val.{u} B f) f :=
+⋯
+def IU874.Link.act.{u} : {B : IU823FO.Model.{u}} →
+  Bool → IU823FO.Fn.{u} B → IU823FO.Fn.{u} B → IU823FO.N.{u} B → IU823FO.N.{u} B → IU823FO.N.{u} B :=
+fun {B} fst s p i h =>
+  ite.{u + 1} (Eq.{1} fst Bool.true) (s (IU823FO.cp.{u} i h)) (s (IU823FO.cp.{u} (IU823FO.cp.{u} i h) (p i)))
+def IU874.Link.advance.{u} : {B : IU823FO.Model.{u}} →
+  Bool → IU823FO.Fn.{u} B → IU823FO.Fn.{u} B → IU823FO.N.{u} B → IU823FO.N.{u} B → IU823FO.N.{u} B :=
+fun {B} fst s p i h =>
+  ite.{u + 1} (Eq.{1} fst Bool.true) (IU823FO.cp.{u} h (IU823FO.cp.{u} (IU874.Link.act.{u} fst s p i h) (p i)))
+    (IU823FO.cp.{u} h (IU823FO.cp.{u} (p i) (IU874.Link.act.{u} fst s p i h)))
+def IU874.Link.memory.{u} : {B : IU823FO.Model.{u}} →
+  Bool → IU823FO.Fn.{u} B → IU823FO.Fn.{u} B → IU823FO.N.{u} B → IU823FO.N.{u} B :=
+fun {B} fst s p => IU823FO.iter.{u} 0 (IU874.Link.advance.{u} fst s p)
+def IU874.Link.send.{u} : {B : IU823FO.Model.{u}} →
+  Bool → IU823FO.Fn.{u} B → IU823FO.Fn.{u} B → IU823FO.N.{u} B → IU823FO.N.{u} B :=
+fun {B} fst s p i => IU874.Link.act.{u} fst s p i (IU874.Link.memory.{u} fst s p i)
+theorem IU874.Link.act_d.{u} : ∀ {B : IU823FO.Model.{u}} {Γ : Type u} {A : IU823FO.Ctx.{u} B Γ} {s : IU823FO.Fn.{u} B}
+  {u : Γ → IU823FO.Fn.{u} B} {i h : Γ → IU823FO.N.{u} B} (fst : Bool),
+  IU823FO.Inside.{u} s →
+    IU823FO.FnV.{u} A u →
+      IU823FO.Num.{u} A i →
+        IU823FO.Num.{u} A h → IU823FO.Num.{u} A fun t => IU874.Link.act.{u} fst s (u t) (i t) (h t) :=
+⋯
+theorem IU874.Link.advance_d.{u} : ∀ {B : IU823FO.Model.{u}} {Γ : Type u} {A : IU823FO.Ctx.{u} B Γ}
+  {s : IU823FO.Fn.{u} B} {u : Γ → IU823FO.Fn.{u} B} {i h : Γ → IU823FO.N.{u} B} (fst : Bool),
+  IU823FO.Inside.{u} s →
+    IU823FO.FnV.{u} A u →
+      IU823FO.Num.{u} A i →
+        IU823FO.Num.{u} A h → IU823FO.Num.{u} A fun t => IU874.Link.advance.{u} fst s (u t) (i t) (h t) :=
+⋯
+theorem IU874.Link.memory_d.{u} : ∀ {B : IU823FO.Model.{u}} {Γ : Type u} {A : IU823FO.Ctx.{u} B Γ}
+  {s : IU823FO.Fn.{u} B} {u : Γ → IU823FO.Fn.{u} B} {i : Γ → IU823FO.N.{u} B} (fst : Bool),
+  IU823FO.Inside.{u} s →
+    IU823FO.FnV.{u} A u → IU823FO.Num.{u} A i → IU823FO.Num.{u} A fun t => IU874.Link.memory.{u} fst s (u t) (i t) :=
+⋯
+theorem IU874.Link.send_d.{u} : ∀ {B : IU823FO.Model.{u}} {Γ : Type u} {A : IU823FO.Ctx.{u} B Γ} {s : IU823FO.Fn.{u} B}
+  {u : Γ → IU823FO.Fn.{u} B} (fst : Bool),
+  IU823FO.Inside.{u} s → IU823FO.FnV.{u} A u → IU823FO.FnV.{u} A fun t => IU874.Link.send.{u} fst s (u t) :=
+⋯
+theorem IU874.Link.send_in.{u} : ∀ {B : IU823FO.Model.{u}} {p s : IU823FO.Fn.{u} B} (fst : Bool),
+  IU823FO.Inside.{u} s → IU823FO.Inside.{u} p → IU823FO.Inside.{u} (IU874.Link.send.{u} fst s p) :=
+⋯
+theorem IU874.Link.adv_step.{u} : ∀ {B : IU823FO.Model.{u}} {p s : IU823FO.Fn.{u} B} (fst : Bool),
+  IU823FO.Inside.{u} s → IU823FO.Inside.{u} p → IU823FO.Step.{u} (IU874.Link.advance.{u} fst s p) :=
+⋯
+theorem IU874.Link.mem_in.{u} : ∀ {B : IU823FO.Model.{u}} {p s : IU823FO.Fn.{u} B} (fst : Bool),
+  IU823FO.Inside.{u} s → IU823FO.Inside.{u} p → IU823FO.Inside.{u} (IU874.Link.memory.{u} fst s p) :=
+⋯
+theorem IU874.Link.send_first.{u} : ∀ {B : IU823FO.Model.{u}} {p s : IU823FO.Fn.{u} B},
+  IU823FO.Inside.{u} s →
+    IU823FO.Inside.{u} p →
+      ∀ (i : IU823FO.N.{u} B),
+        Eq.{u + 1} (IU874.Link.send.{u} Bool.true s p i)
+          (s (IU823FO.cp.{u} i (IU823FO.history.{u} (IU874.Link.send.{u} Bool.true s p) p i))) :=
+⋯
+theorem IU874.Link.send_second.{u} : ∀ {B : IU823FO.Model.{u}} {p s : IU823FO.Fn.{u} B},
+  IU823FO.Inside.{u} s →
+    IU823FO.Inside.{u} p →
+      ∀ (i : IU823FO.N.{u} B),
+        Eq.{u + 1} (IU874.Link.send.{u} Bool.false s p i)
+          (s
+            (IU823FO.cp.{u} (IU823FO.cp.{u} i (IU823FO.history.{u} p (IU874.Link.send.{u} Bool.false s p) i)) (p i))) :=
+⋯
+theorem IU874.Link.memory_agree.{u} : ∀ {B : IU823FO.Model.{u}} {p q : IU823FO.Fn.{u} B} {n : IU823FO.N.{u} B}
+  {s : IU823FO.Fn.{u} B} (fst : Bool),
+  IU823FO.Inside.{u} s →
+    IU823FO.Inside.{u} p →
+      IU823FO.Inside.{u} q →
+        (∀ (j : IU823FO.N.{u} B), LT.lt.{u} j n → Eq.{u + 1} (p j) (q j)) →
+          Eq.{u + 1} (IU874.Link.memory.{u} fst s p n) (IU874.Link.memory.{u} fst s q n) :=
+⋯
+theorem IU874.Link.script_map.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {s : IU823FO.Fn.{u} B} {R : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)} (fst : Bool),
+      IU823FO.Inside.{u} s →
+        IU.SmallTests.PowerOf.{u} R (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+            (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+          ∃ g,
+            IU.SmallTests.MapTo.{u} g R R ∧
+              ∀ (a b : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                IU.SmallTests.Get.{u} g a b →
+                  IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) a R ∧
+                    IU823FO.Graph.{u} (IU874.Link.send.{u} fst s (IU823FO.val.{u} B a)) b :=
+⋯
+theorem IU874.Link.sm_same.{u} : ∀ {B : IU823FO.Model.{u}} {p q : IU823FO.Fn.{u} B},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {x y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU823FO.Graph.{u} p x →
+        IU823FO.Graph.{u} q y →
+          ∀ (i : IU823FO.N.{u} B), IU.SmallTests.SameAt.{u} x y (IU823FO.N.v.{u} i) ↔ Eq.{u + 1} (p i) (q i) :=
+⋯
+theorem IU874.Link.sm_play.{u} : ∀ {B : IU823FO.Model.{u}} {p q : IU823FO.Fn.{u} B}
+  {x y W : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU823FO.Graph.{u} p x →
+    IU823FO.Graph.{u} q y →
+      ((∃ t, IU823FO.pairPlay.{u} p q t ∧ IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t W) ↔
+        IU.SmallTests.Get.{u} W x y) :=
+⋯
+theorem IU874.Link.sm_ad.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    IU874.AD.{u} (IU823FO.Model.toSets.{u} B) →
+      IU.SmallTests.AD.{u} (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) :=
+⋯
+theorem IU874.Link.fair_for_model.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    IU874.AD.{u} (IU823FO.Model.toSets.{u} B) → ExistsUnique.{u + 1} fun μ => IU862.Native.Bridge.NativeFair.{u} B μ :=
+⋯
+theorem IU874.Link.fair_carrier.{u} : ∀ {M : IU16410.Sets.{u}} (z : IU874.ZF.{u} M),
+  IU874.AD.{u} M → ExistsUnique.{u + 1} fun μ => IU862.Native.Bridge.NativeFair.{u} (IU874.Link.carrier.{u} z) μ :=
+⋯
+theorem IU874.Link.enumeration.{u} : ∀ {B : IU823FO.Model.{u}} {I : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    IU874.finite.{u} (IU823FO.Model.toSets.{u} B) I →
+      (∃ i, IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) i I) → ∃ k e, IU874.Link.Rows.{u} B I e k :=
+⋯
+theorem IU874.Link.join_cut.{u} : ∀ {B : IU823FO.Model.{u}} {n k : IU823FO.N.{u} B}
+  {I T C L e x y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {E : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU874.Link.Rows.{u} B I e k →
+        IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+            (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+          IU874.maps.{u} (IU823FO.Model.toSets.{u} B) T (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) E →
+            IU874.Link.Blocks.{u} B k T L →
+              IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) x (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+                  (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) →
+                IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) y L
+                    (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) →
+                  IU16410.Sets.sub.{u} (IU823FO.Model.toSets.{u} B) (IU823FO.N.v.{u} n) T →
+                    (IU874.same.{u} (IU823FO.Model.toSets.{u} B) I
+                        (IU874.Link.spread.{u} k I e (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) x)
+                        (IU874.Link.spread.{u} k I e T y) (IU823FO.N.v.{u} n) ↔
+                      IU874.initial.{u} (IU823FO.Model.toSets.{u} B) x y
+                        (IU823FO.N.v.{u} (IU862.Native.Arithmetic.times.{u} k n))) :=
+⋯
+theorem IU874.Link.word_cut.{u} : ∀ {B : IU823FO.Model.{u}} {n k : IU823FO.N.{u} B}
+  {I C e x y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {E : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU874.Link.Rows.{u} B I e k →
+        IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+            (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+          IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU823FO.N.v.{u} n)
+              (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) E →
+            IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) x (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+                (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) →
+              IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) y
+                  (IU823FO.N.v.{u} (IU862.Native.Arithmetic.times.{u} k n))
+                  (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) →
+                (IU874.same.{u} (IU823FO.Model.toSets.{u} B) I
+                    (IU874.Link.spread.{u} k I e (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) x)
+                    (IU874.Link.spread.{u} k I e (IU823FO.N.v.{u} n) y) (IU823FO.N.v.{u} n) ↔
+                  IU16410.Sets.sub.{u} (IU823FO.Model.toSets.{u} B) y x) :=
+⋯
+theorem IU874.Link.gather_cut.{u} : ∀ {B : IU823FO.Model.{u}} {k : IU823FO.N.{u} B}
+  {I C e x y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    IU874.Link.Rows.{u} B I e k →
+      IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+          (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+        IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) x I C →
+          IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) y I C →
+            ∀ (n : IU823FO.N.{u} B),
+              IU874.same.{u} (IU823FO.Model.toSets.{u} B) I x y (IU823FO.N.v.{u} n) ↔
+                IU874.initial.{u} (IU823FO.Model.toSets.{u} B)
+                  (IU874.Link.gather.{u} k I e (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+                    (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) x)
+                  (IU874.Link.gather.{u} k I e (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+                    (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) y)
+                  (IU823FO.N.v.{u} (IU862.Native.Arithmetic.times.{u} k n)) :=
+⋯
+theorem IU874.Link.closed_rows.{u} : ∀ {B : IU823FO.Model.{u}} {k : IU823FO.N.{u} B}
+  {I C Z e : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {K : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU874.Link.Rows.{u} B I e k →
+        IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+            (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+          IU874.maps.{u} (IU823FO.Model.toSets.{u} B) I C Z →
+            IU.SmallTests.DMeasure.Closed.{u} K C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+              ∃ U,
+                IU874.OpenEvent.{u} (IU823FO.Model.toSets.{u} B) C I U ∧
+                  ∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                    IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x U ↔
+                      IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x Z ∧
+                        ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B)
+                            (IU874.Link.gather.{u} k I e (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+                              (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) x)
+                            K :=
+⋯
+theorem IU874.Link.space_positive.{u} : ∀ {B : IU823FO.Model.{u}}
+  {C : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {μ : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU.SmallTests.Probability.{u} μ C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+        ¬IU.SmallTests.NullBorel.{u} μ C C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) :=
+⋯
+theorem IU874.Link.space_closed.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ (C : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+      IU.SmallTests.DMeasure.Closed.{u} C C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) :=
+⋯
+theorem IU874.Link.fine_diffuse.{u} : ∀ {B : IU823FO.Model.{u}} {C : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {μ : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+          (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+        IU.SmallTests.Probability.{u} μ C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+          IU.SmallTests.DMeasure.Fine.{u} μ C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+            IU.SmallTests.DMeasure.NoPointMass.{u} μ C C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) :=
+⋯
+theorem IU874.Link.positive_unit.{u} : ∀ {B : IU823FO.Model.{u}}
+  {C : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {K μ : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+          (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+        IU.SmallTests.Probability.{u} μ C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+          IU.SmallTests.DMeasure.Closed.{u} K C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+            ¬IU.SmallTests.NullBorel.{u} μ K C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+              ∃ d,
+                IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) d
+                    (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) ∧
+                  (∃ j, IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) j d) ∧
+                    IU.SmallTests.PositiveAt.{u} μ K (IU16410.Sets.one.{u} (IU823FO.Model.toSets.{u} B)) d :=
+⋯
+theorem IU874.Link.closed_section.{u} : ∀ {B : IU823FO.Model.{u}} {k : IU823FO.N.{u} B}
+  {I C Z F e : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {E μ : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU874.AD.{u} (IU823FO.Model.toSets.{u} B) →
+        IU874.Link.Rows.{u} B I e k →
+          IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+              (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+            IU874.maps.{u} (IU823FO.Model.toSets.{u} B) I C Z →
+              IU.SmallTests.Probability.{u} μ C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+                IU.SmallTests.DMeasure.Fine.{u} μ C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+                  (∀ (w : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                      IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) w F ↔
+                        IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) w Z ∧
+                          ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) w E) →
+                    ∃ K U d,
+                      IU.SmallTests.DMeasure.Closed.{u} K C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) ∧
+                        IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) d
+                            (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) ∧
+                          (∃ j, IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) j d) ∧
+                            IU.SmallTests.PositiveAt.{u} μ K (IU16410.Sets.one.{u} (IU823FO.Model.toSets.{u} B)) d ∧
+                              IU874.OpenEvent.{u} (IU823FO.Model.toSets.{u} B) C I U ∧
+                                (∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                                    IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x U ↔
+                                      IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x Z ∧
+                                        ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B)
+                                            (IU874.Link.gather.{u} k I e
+                                              (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+                                              (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) x)
+                                            K) ∧
+                                  ((∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                                      IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x Z →
+                                        ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x U →
+                                          IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x E) ∨
+                                    ∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                                      IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x Z →
+                                        ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x U →
+                                          IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x F) :=
+⋯
+theorem IU874.Link.to_dyadic.{u} : ∀ {X : Type u} [inst : FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L X]
+  {w mu c a : X} (Z : IU.SmallTests.ZF.{u} X) (hw : IU.SmallTests.Omega.{u} w),
+  IU.SmallTests.Probability.{u} mu c w →
+    ∀ (d : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)) (o : X),
+      IU.SmallTests.One.{u} o →
+        IU.SmallTests.PositiveAt.{u} mu a o (IU823FO.N.v.{u} d) →
+          IU.SmallTests.PositiveAt.{u} mu a (IU823FO.N.v.{u} 1) (IU823FO.N.v.{u} (IU821FO.pow.{u} d)) :=
+⋯
+theorem IU874.Link.fine_coin.{u} : ∀ {X : Type u} [inst : FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L X]
+  {w mu c : X} (Z : IU.SmallTests.ZF.{u} X) (hw : IU.SmallTests.Omega.{u} w),
+  IU.SmallTests.CantorSpace.{u} c w → IU892Transfer.Fair.{u} Z hw mu c → IU.SmallTests.DMeasure.Fine.{u} mu c w :=
+⋯
+theorem IU874.Link.paid_embedding.{u} : ∀ {X : Type u}
+  [inst : FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L X] {w mu c K : X} (Z : IU.SmallTests.ZF.{u} X)
+  (hw : IU.SmallTests.Omega.{u} w),
+  IU.SmallTests.CantorSpace.{u} c w →
+    IU892Transfer.Fair.{u} Z hw mu c →
+      IU.SmallTests.BorelSet.{u} K c w →
+        ∀ (d : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+          IU.SmallTests.PositiveAt.{u} mu K (IU823FO.N.v.{u} 1) (IU823FO.N.v.{u} (IU821FO.pow.{u} d)) →
+            ∀ (n : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+              ∃ P,
+                (∀ (v : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+                    P v →
+                      ∃ y,
+                        IU.SmallTests.In.{u} y K ∧ Eq.{u + 1} v (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw y) n)) ∧
+                  IU821FO.Embeds.{u} (IU821FO.Level.{u} n) (IU821FO.Copies.{u} P d) :=
+⋯
+theorem IU874.Link.partial_bits.{u} : ∀ {X : Type u} [inst : FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L X]
+  {w b s : X} (Z : IU.SmallTests.ZF.{u} X) (hw : IU.SmallTests.Omega.{u} w),
+  IU.SmallTests.Binary.{u} b →
+    ∀ (j : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+      IU.SmallTests.MapTo.{u} s (IU823FO.N.v.{u} j) b →
+        ∀ (i : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+          LT.lt.{u} i j →
+            IU.SmallTests.Get.{u} s (IU823FO.N.v.{u} i)
+              (IU823FO.N.v.{u} (IU823FO.bit.{u} (IU892Transfer.bits.{u} Z hw s) i)) :=
+⋯
+theorem IU874.Link.same_label.{u} : ∀ {X : Type u} [inst : FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L X]
+  {w b x y : X} (Z : IU.SmallTests.ZF.{u} X) (hw : IU.SmallTests.Omega.{u} w),
+  IU.SmallTests.Binary.{u} b →
+    ∀ (j : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+      IU.SmallTests.MapTo.{u} x (IU823FO.N.v.{u} j) b →
+        IU.SmallTests.MapTo.{u} y (IU823FO.N.v.{u} j) b →
+          Eq.{u + 1} (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw x) j)
+              (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw y) j) →
+            Eq.{u + 1} x y :=
+⋯
+theorem IU874.Link.word_label.{u} : ∀ {X : Type u} [inst : FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L X]
+  {w b s x : X} (Z : IU.SmallTests.ZF.{u} X) (hw : IU.SmallTests.Omega.{u} w),
+  IU.SmallTests.Binary.{u} b →
+    ∀ (j : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+      IU.SmallTests.MapTo.{u} s (IU823FO.N.v.{u} j) b →
+        IU.SmallTests.MapTo.{u} x w b →
+          IU.SmallTests.Sub.{u} s x →
+            Eq.{u + 1} (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw s) j)
+              (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw x) j) :=
+⋯
+theorem IU874.Link.word_of_tape.{u} : ∀ {X : Type u} [inst : FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L X]
+  {w b s x : X} (Z : IU.SmallTests.ZF.{u} X) (hw : IU.SmallTests.Omega.{u} w),
+  IU.SmallTests.Binary.{u} b →
+    ∀ (j : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+      IU.SmallTests.PowerOf.{u} s (IU823FO.N.v.{u} j) b →
+        IU.SmallTests.MapTo.{u} x w b →
+          ∃ u,
+            IU.SmallTests.In.{u} u s ∧
+              IU.SmallTests.Sub.{u} u x ∧
+                Eq.{u + 1} (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw u) j)
+                  (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw x) j) :=
+⋯
+def IU874.Link.redeem.{u} : (M : IU823FO.Model.{u}) →
+  IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} M) →
+    IU823FO.N.{u} M → IU823FO.N.{u} M → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} M) :=
+fun M W j i =>
+  IU823FO.pick.{u} (IU16410.Sets.empty.{u} (IU823FO.Model.toSets.{u} M)) fun x =>
+    IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} M) x W ∧
+      Eq.{u + 1} (IU821FO.Cyl.{u} (IU823FO.tape.{u} (IU823FO.val.{u} M x)) j) i
+theorem IU874.Link.dredeem.{u} : ∀ {B : IU823FO.Model.{u}} {Γ : Type u} {A : IU823FO.Ctx.{u} B Γ}
+  {v : Γ → IU823FO.N.{u} B} (W : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)) (j : IU823FO.N.{u} B),
+  IU823FO.Num.{u} A v → IU823FO.V.{u} A fun t => IU874.Link.redeem.{u} B W j (v t) :=
+⋯
+theorem IU874.Link.redeem_spec.{u} : ∀ {X : Type u} [inst : FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L X]
+  {w b s x : X} (Z : IU.SmallTests.ZF.{u} X) (hw : IU.SmallTests.Omega.{u} w),
+  IU.SmallTests.Binary.{u} b →
+    ∀ (j : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+      IU.SmallTests.PowerOf.{u} s (IU823FO.N.v.{u} j) b →
+        IU.SmallTests.MapTo.{u} x w b →
+          have u :=
+            IU874.Link.redeem.{u} (IU892Transfer.native.{u} Z hw) s j
+              (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw x) j);
+          IU.SmallTests.In.{u} u s ∧
+            IU.SmallTests.Sub.{u} u x ∧
+              Eq.{u + 1} (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw u) j)
+                (IU821FO.Cyl.{u} (IU892Transfer.bits.{u} Z hw x) j) :=
+⋯
+theorem IU874.Link.payment.{u} : ∀ {X : Type u} [inst : FirstOrder.Language.Structure.{0, 0, u} IU.SmallTests.L X]
+  {w mu c b s K : X} (Z : IU.SmallTests.ZF.{u} X) (hw : IU.SmallTests.Omega.{u} w),
+  IU.SmallTests.Binary.{u} b →
+    IU.SmallTests.PowerOf.{u} c w b →
+      IU892Transfer.Fair.{u} Z hw mu c →
+        IU.SmallTests.BorelSet.{u} K c w →
+          ∀ (d : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+            IU.SmallTests.PositiveAt.{u} mu K (IU823FO.N.v.{u} 1) (IU823FO.N.v.{u} (IU821FO.pow.{u} d)) →
+              ∀ (j : IU823FO.N.{u} (IU892Transfer.native.{u} Z hw)),
+                IU.SmallTests.PowerOf.{u} s (IU823FO.N.v.{u} j) b →
+                  ∃ g,
+                    IU823FO.V.{u} (IU823FO.base.{u} (IU892Transfer.native.{u} Z hw)) g ∧
+                      (∀ (t : X),
+                          IU.SmallTests.In.{u} t s →
+                            ∃ u i y,
+                              IU.SmallTests.In.{u} u s ∧
+                                IU.SmallTests.In.{u} i (IU823FO.N.v.{u} (IU821FO.pow.{u} d)) ∧
+                                  IU.SmallTests.In.{u} y K ∧
+                                    IU.SmallTests.Sub.{u} u y ∧ IU.SmallTests.OP.{u} (g t) u i) ∧
+                        ∀ (t t' : X),
+                          IU.SmallTests.In.{u} t s →
+                            IU.SmallTests.In.{u} t' s → Eq.{u + 1} (g t) (g t') → Eq.{u + 1} t t' :=
+⋯
+theorem IU874.Link.realize_paid.{u} : ∀ {B : IU823FO.Model.{u}} (z : IU874.ZF.{u} (IU823FO.Model.toSets.{u} B))
+  {f : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU823FO.V.{u} (IU823FO.base.{u} (IU892Transfer.native.{u} ⋯ ⋯)) f →
+    ∀ (X Y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+      (∀ (t : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+          IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t X →
+            IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) (f t) Y) →
+        ∃ g,
+          IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) g X Y ∧
+            ∀ (t : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+              IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t X →
+                Eq.{u + 1} (IU16410.Sets.app.{u} (IU823FO.Model.toSets.{u} B) g t) (f t) :=
+⋯
+theorem IU874.Link.word_pay.{u} : ∀ {B : IU823FO.Model.{u}} {U C : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)}
+  (z : IU874.ZF.{u} (IU823FO.Model.toSets.{u} B)) {K μ : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+      (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+    IU892Transfer.Fair.{u} ⋯ ⋯ μ C →
+      IU.SmallTests.DMeasure.Closed.{u} K C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+        ∀ (d : IU823FO.N.{u} (IU892Transfer.native.{u} ⋯ ⋯)),
+          IU.SmallTests.PositiveAt.{u} μ K (IU823FO.N.v.{u} 1) (IU823FO.N.v.{u} (IU821FO.pow.{u} d)) →
+            ∀ (l : IU823FO.N.{u} B),
+              IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU823FO.N.v.{u} l)
+                  (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) U →
+                ∃ g,
+                  IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) g U
+                      (IU16410.Sets.power.{u} (IU823FO.Model.toSets.{u} B)
+                        (IU16410.Sets.power.{u} (IU823FO.Model.toSets.{u} B)
+                          (IU16410.Sets.sUnion.{u} (IU823FO.Model.toSets.{u} B)
+                            (IU16410.Sets.pair.{u} (IU823FO.Model.toSets.{u} B) U
+                              (IU823FO.N.v.{u} (IU821FO.pow.{u} d)))))) ∧
+                    IU16410.Sets.InjOn.{u} (IU823FO.Model.toSets.{u} B) g U ∧
+                      ∀ (t : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                        IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t U →
+                          ∃ u i y,
+                            IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) u U ∧
+                              IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) i
+                                  (IU823FO.N.v.{u} (IU821FO.pow.{u} d)) ∧
+                                IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) y K ∧
+                                  IU16410.Sets.sub.{u} (IU823FO.Model.toSets.{u} B) u y ∧
+                                    Eq.{u + 1} (IU16410.Sets.app.{u} (IU823FO.Model.toSets.{u} B) g t)
+                                      (IU16410.Sets.ordered.{u} (IU823FO.Model.toSets.{u} B) u i) :=
+⋯
+theorem IU874.Link.survive.{u} : ∀ {B : IU823FO.Model.{u}} {n k : IU823FO.N.{u} B}
+  {I X U C Z H e x y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {E D K : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU874.Link.Rows.{u} B I e k →
+        IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+            (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+          IU.SmallTests.DMeasure.Closed.{u} K C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+            (∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x U ↔
+                  IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x Z ∧
+                    ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B)
+                        (IU874.Link.gather.{u} k I e (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+                          (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) x)
+                        K) →
+              IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU823FO.N.v.{u} n)
+                  (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) E →
+                IU874.maps.{u} (IU823FO.Model.toSets.{u} B) I E X →
+                  IU874.Level.{u} (IU823FO.Model.toSets.{u} B) C I U (IU823FO.N.v.{u} n) D X →
+                    (∀ (t : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                        IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t H ↔
+                          IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t X ∧
+                            ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t D) →
+                      IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) x
+                          (IU823FO.N.v.{u} (IU862.Native.Arithmetic.times.{u} k n))
+                          (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) →
+                        IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) y K →
+                          IU16410.Sets.sub.{u} (IU823FO.Model.toSets.{u} B) x y →
+                            IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B)
+                              (IU874.Link.spread.{u} k I e (IU823FO.N.v.{u} n) x) H :=
+⋯
+def IU874.Link.payRows.{u} : {B : IU823FO.Model.{u}} →
+  IU823FO.N.{u} B →
+    IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) →
+      IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) →
+        IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) →
+          IU823FO.N.{u} B →
+            IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) :=
+fun {B} k I e g n t =>
+  have p :=
+    IU823FO.read.{u} B g
+      (IU874.Link.gather.{u} k I e (IU823FO.N.v.{u} n) (IU823FO.N.v.{u} (IU862.Native.Arithmetic.times.{u} k n)) t);
+  IU16410.Sets.ordered.{u} (IU823FO.Model.toSets.{u} B)
+    (IU874.Link.spread.{u} k I e (IU823FO.N.v.{u} n) (IU882.First.{u} B p)) (IU882.Second.{u} B p)
+theorem IU874.Link.payRowsD.{u} : ∀ {B : IU823FO.Model.{u}} (k : IU823FO.N.{u} B)
+  (I e g : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)) (n : IU823FO.N.{u} B),
+  IU823FO.V.{u} (IU823FO.base.{u} B) (IU874.Link.payRows.{u} k I e g n) :=
+⋯
+theorem IU874.Link.payRowsAt.{u} : ∀ {B : IU823FO.Model.{u}} {n k : IU823FO.N.{u} B}
+  {I X T W e x y g : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {E Y' : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU874.Link.Rows.{u} B I e k →
+        IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU823FO.N.v.{u} n)
+            (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) E →
+          IU874.maps.{u} (IU823FO.Model.toSets.{u} B) I E X →
+            IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU823FO.N.v.{u} (IU862.Native.Arithmetic.times.{u} k n))
+                (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) Y' →
+              IU16410.Sets.Map.{u} (IU823FO.Model.toSets.{u} B) g Y' W →
+                IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x X →
+                  Eq.{u + 1}
+                      (IU16410.Sets.app.{u} (IU823FO.Model.toSets.{u} B) g
+                        (IU874.Link.gather.{u} k I e (IU823FO.N.v.{u} n)
+                          (IU823FO.N.v.{u} (IU862.Native.Arithmetic.times.{u} k n)) x))
+                      (IU16410.Sets.ordered.{u} (IU823FO.Model.toSets.{u} B) y T) →
+                    Eq.{u + 1} (IU874.Link.payRows.{u} k I e g n x)
+                      (IU16410.Sets.ordered.{u} (IU823FO.Model.toSets.{u} B)
+                        (IU874.Link.spread.{u} k I e (IU823FO.N.v.{u} n) y) T) :=
+⋯
+theorem IU874.Link.survive_bound.{u} : ∀ {B : IU823FO.Model.{u}} {k : IU823FO.N.{u} B}
+  {I X U C Z H e : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)} (z : IU874.ZF.{u} (IU823FO.Model.toSets.{u} B))
+  {D K μ S : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.Link.Rows.{u} B I e k →
+    IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+        (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+      IU892Transfer.Fair.{u} ⋯ ⋯ μ C →
+        IU.SmallTests.DMeasure.Closed.{u} K C (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+          ∀ (d : IU823FO.N.{u} (IU892Transfer.native.{u} ⋯ ⋯)),
+            IU.SmallTests.PositiveAt.{u} μ K (IU823FO.N.v.{u} 1) (IU823FO.N.v.{u} (IU821FO.pow.{u} d)) →
+              (∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                  IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x U ↔
+                    IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x Z ∧
+                      ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B)
+                          (IU874.Link.gather.{u} k I e (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+                            (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) x)
+                          K) →
+                ∀ (n : IU823FO.N.{u} B),
+                  IU874.Level.{u} (IU823FO.Model.toSets.{u} B) C I U (IU823FO.N.v.{u} n) D X →
+                    (∀ (t : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                        IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t H ↔
+                          IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t X ∧
+                            ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t D) →
+                      IU874.product.{u} (IU823FO.Model.toSets.{u} B) H (IU823FO.N.v.{u} (IU821FO.pow.{u} d)) S →
+                        IU16410.Sets.AtMost.{u} (IU823FO.Model.toSets.{u} B) X S :=
+⋯
+theorem IU874.Link.ordinal_kf.{u} : ∀ {B : IU823FO.Model.{u}},
+  IU874.ZF.{u} (IU823FO.Model.toSets.{u} B) →
+    ∀ {x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+      IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+        IU874.KF.{u} (IU823FO.Model.toSets.{u} B) x :=
+⋯
+theorem IU874.Link.finite_closed_alternative.{u} : ∀ {B : IU823FO.Model.{u}}
+  {I C Z F : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)} (z : IU874.ZF.{u} (IU823FO.Model.toSets.{u} B))
+  {E μ : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU874.AD.{u} (IU823FO.Model.toSets.{u} B) →
+    IU874.finite.{u} (IU823FO.Model.toSets.{u} B) I →
+      (∃ i, IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) i I) →
+        IU874.maps.{u} (IU823FO.Model.toSets.{u} B) (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B))
+            (IU16410.Sets.two.{u} (IU823FO.Model.toSets.{u} B)) C →
+          IU874.maps.{u} (IU823FO.Model.toSets.{u} B) I C Z →
+            IU892Transfer.Fair.{u} ⋯ ⋯ μ C →
+              (∀ (w : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                  IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) w F ↔
+                    IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) w Z ∧
+                      ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) w E) →
+                ∃ U T,
+                  IU874.OpenEvent.{u} (IU823FO.Model.toSets.{u} B) C I U ∧
+                    IU874.KF.{u} (IU823FO.Model.toSets.{u} B) T ∧
+                      (∃ t, IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) t T) ∧
+                        (∀ (n : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                            IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) n
+                                (IU16410.Sets.omega.{u} (IU823FO.Model.toSets.{u} B)) →
+                              ∀ (D X H S : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                                IU874.Level.{u} (IU823FO.Model.toSets.{u} B) C I U n D X →
+                                  (∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                                      IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x H ↔
+                                        IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x X ∧
+                                          ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x D) →
+                                    IU874.product.{u} (IU823FO.Model.toSets.{u} B) H T S →
+                                      IU16410.Sets.AtMost.{u} (IU823FO.Model.toSets.{u} B) X S) ∧
+                          ((∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                              IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x Z →
+                                ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x U →
+                                  IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x E) ∨
+                            ∀ (x : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)),
+                              IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x Z →
+                                ¬IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x U →
+                                  IU16410.Sets.mem.{u} (IU823FO.Model.toSets.{u} B) x F) :=
+⋯
+@[reducible] def IU874.Link.coinGraph.{u} : (B : IU823FO.Model.{u}) →
+  IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) → IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B) :=
+fun B μ => IU862.Native.Bridge.lawLift.{u} B (IU862.Native.Bridge.translatedFamily.{u} B) μ
+theorem IU874.Link.sm_app.{u} : ∀ {B : IU823FO.Model.{u}} {x y g : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)},
+  IU822Internal.app.{u} g x y ↔ IU.SmallTests.Get.{u} g x y :=
+⋯
+theorem IU874.Link.dyadic_power.{u} : ∀ {B : IU823FO.Model.{u}} {y : IU16410.Sets.obj.{u} (IU823FO.Model.toSets.{u} B)}
+  (j : IU823FO.N.{u} B),

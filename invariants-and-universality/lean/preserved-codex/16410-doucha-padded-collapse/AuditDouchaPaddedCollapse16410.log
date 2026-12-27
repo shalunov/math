@@ -1,0 +1,91 @@
+lean -t0 -DautoImplicit=false -DwarningAsError=true AuditDouchaPaddedCollapse16410.lean
+collapse_index : ∀ (M : IU16410.ZFCModel) {n a b : M.obj},
+  M.mem n M.omega → M.mem a b → M.mem b (M.succ n) → ∃ m s old next lift, CollapseIndex M n a b m s old next lift
+@collapse_index_boundaries : ∀ {M : IU16410.ZFCModel} {n a b m s old next lift : M.obj},
+  M.mem n M.omega →
+    M.mem a b →
+      M.mem b (M.succ n) →
+        CollapseIndex M n a b m s old next lift →
+          M.mem a m ∧ M.app lift M.empty = M.empty ∧ M.app lift m = n ∧ M.app lift a = a ∧ M.app lift (M.succ a) = b
+@collapse_subwindow_containment : ∀ {M : IU16410.ZFCModel} {n a b m s old next lift i j t : M.obj},
+  CollapseIndex M n a b m s old next lift →
+    M.mem i (M.succ m) →
+      M.mem j (M.succ m) →
+        M.mem t (M.succ m) →
+          (M.mem t j ∧ ¬M.mem t i ↔ M.mem (M.app lift t) (M.app lift j) ∧ ¬M.mem (M.app lift t) (M.app lift i))
+@collapse_tape : ∀ {M : IU16410.ZFCModel} {V n a b m s old next lift w v : M.obj},
+  M.mem n M.omega →
+    M.mem a b →
+      M.mem b (M.succ n) →
+        CollapseIndex M n a b m s old next lift →
+          M.Map w n V →
+            M.mem v V →
+              ∃ q,
+                M.Map q m V ∧
+                  M.app q a = v ∧
+                    (∀ (t : M.obj), M.mem t a → M.app q t = M.app w t) ∧
+                      ∀ (t : M.obj), M.mem t s → M.app q (M.app next t) = M.app w (M.app old t)
+@collapse_retained : ∀ {M : IU16410.ZFCModel} {n a b m s old next lift w q t : M.obj},
+  M.mem n M.omega →
+    M.mem a b →
+      M.mem b (M.succ n) →
+        CollapseIndex M n a b m s old next lift →
+          (∀ (t : M.obj), M.mem t a → M.app q t = M.app w t) →
+            (∀ (t : M.obj), M.mem t s → M.app q (M.app next t) = M.app w (M.app old t)) →
+              M.mem t m →
+                t ≠ a →
+                  M.mem (M.app lift t) n ∧
+                    (M.mem (M.app lift t) a ∨ ¬M.mem (M.app lift t) b) ∧
+                      M.app q t = M.app w (M.app lift t) ∧ M.app lift (M.succ t) = M.succ (M.app lift t)
+@collapse_supplied_window_multiplier : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {n w p a b k off cut s : M.obj},
+  M.mem n M.omega →
+    M.mem a b →
+      M.mem b (M.succ n) →
+        M.Map w n U.carrier →
+          IU16410.SINMetric.WordScan U w n p →
+            WordInterval M U.carrier w a b k off cut →
+              IU16410.SINMetric.WordScan U cut k s → U.prod (M.app p a) (M.app s k) = M.app p b
+@padded_collapse : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {B L R n w tags flags p a b k off cut scan colour : M.obj},
+  M.mem n M.omega →
+    M.mem a b →
+      M.mem b (M.succ n) →
+        TaggedFactorWord M L R U.carrier n w tags →
+          IU16410.SINMetric.WordScan U w n p →
+            M.Map flags n M.two →
+              (∀ (i : M.obj), M.mem i n → M.app flags i = M.empty → M.mem (M.app w i) B) →
+                WordInterval M U.carrier w a b k off cut →
+                  IU16410.SINMetric.WordScan U cut k scan →
+                    M.mem (M.app scan k) B →
+                      colour = M.empty ∧ M.mem (M.app scan k) L ∨ colour = M.one ∧ M.mem (M.app scan k) R →
+                        (∃ t, M.mem t n ∧ M.mem t b ∧ ¬M.mem t a ∧ OutsideAt M w B t) →
+                          ∃ m q tag' flag' p' lift before after,
+                            PaddedCollapse M U B L R n w tags flags p a b (M.app scan k) colour m q tag' flag' p' lift
+                              before after
+@collapse_subwindow_product : ∀ {M : IU16410.ZFCModel} (U : IU16410.GroupCode M)
+  {n a b m s old next lift w p q p' i j : M.obj},
+  M.mem n M.omega →
+    CollapseIndex M n a b m s old next lift →
+      M.Map w n U.carrier →
+        IU16410.SINMetric.WordScan U w n p →
+          M.Map q m U.carrier →
+            IU16410.SINMetric.WordScan U q m p' →
+              (∀ (t : M.obj), M.mem t (M.succ m) → M.app p' t = M.app p (M.app lift t)) →
+                M.mem i (M.succ m) →
+                  M.mem j (M.succ m) →
+                    i = j ∨ M.mem i j →
+                      ∃ c f l r d g h t,
+                        WordInterval M U.carrier q i j c f l ∧
+                          IU16410.SINMetric.WordScan U l c r ∧
+                            WordInterval M U.carrier w (M.app lift i) (M.app lift j) d g h ∧
+                              IU16410.SINMetric.WordScan U h d t ∧ M.app r c = M.app t d
+'IU16410.DouchaMixed.collapse_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.collapse_index_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.collapse_subwindow_containment' depends on axioms: [propext]
+'IU16410.DouchaMixed.collapse_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.collapse_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.collapse_supplied_window_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.padded_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU16410.DouchaMixed.collapse_subwindow_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
