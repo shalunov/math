@@ -1,0 +1,3 @@
+# §17.9.6: internal scalar graphs and realized selectors (scoped)
+
+[Checked selector](../1796-represented-embeddings/src/SelectorReadout1796.lean) produces the real-named scalar graphs and selectors for represented rational inputs. The corresponding older original audit proof is present here. Its [original 185-source order](SOURCE-DELIVERY.tsv) points to exact source and object identities. The 17 new strict/named checks and original audit plus reused providers are documented in [the original scope and replay notes](ORIGINAL-README.md). Original receipts shared by the two archives are stored once, with the [complete union crosswalk](../1796-represented-embeddings/README.md).
