@@ -417,6 +417,7 @@ See [the strict replay instructions](marked/MarkedRosterLookup943-replay.md).
 | 17.5.1 | [Lean source](sparse/StrongReflection.lean) | Strong reflection from a single universal host at a singular cardinal to eventual local universality. [Package notes](sparse/README.md) |
 | 17.5.2 | [Lean source](sparse/TwoPositionExactTheorem.lean) | Two-position equivalence at countable cofinality and under the printed uncountable accumulation condition; exact consecutive-layer reduction. [Package notes](sparse/README.md) |
 | 17.5.3 | [Lean source](sparse/TwoPositionColorAmalgamationJoin.lean) | One colored, labeled host with the printed per-color degree caps. [Package notes](sparse/README.md) |
+| 8.5.2 | [IU852FO.printed_bounding_8_5_2](preserved-codex/852-whole/src/S852Final.lean#L12) | One eventual bound for all representatives at law-many fibers in the original internal model under AD, with the sampler constructed rather than assumed. [Exact verification](preserved-codex/852-whole/README.md). |
 
 ## Separately replayed source packages
 

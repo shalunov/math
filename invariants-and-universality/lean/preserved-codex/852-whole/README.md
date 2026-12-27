@@ -1,0 +1,5 @@
+# §8.5.2: Bounding
+
+The exact endpoint is [IU852FO.printed_bounding_8_5_2](src/S852Final.lean#L12). In an arbitrary original membership model with AD, a single internal function bounds the assigned functions of every representative in each of a law-large set of fibers. The eventual threshold may vary with the representative. The proof constructs an actual internal sampler for the represented probability; it does not assume one. It uses the separately checked [representation](../851-whole/src/IU851Representation.lean) and [all-fiber bound](../852-fair-tape-fibres/src/K852Final.lean).
+
+The original Lean 4.35.0 receipt records 12 strict checks and independent named kernel checks, with 142 standard-axiom reports (141 distinct declarations). The original archive had SHA-256 `9545166441e455ad41468a6b21837ba87b069db3324ff83c569b23fb7a5c8bb1`. The original closure lists 688 unchanged inputs; `SOURCE-DELIVERY.tsv` maps them to public source paths and binds the 12 new source files to the original object digests. The crosswalk records the order for rejoining split tables and any normalized log path roots. No checks were rerun for publication.
