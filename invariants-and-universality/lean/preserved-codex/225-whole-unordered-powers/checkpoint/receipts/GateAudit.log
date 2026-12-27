@@ -1,0 +1,380 @@
+3d6879cf714f3af38a9d709159b46554c0bc8acaf24b303d9835e63e74878b94 receipts/GateAudit.lean
+lean -t0 -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true receipts/GateAudit.lean
+def IU225.Printed225.{u} : IU823FO.Model → Prop :=
+fun M =>
+  IU823FO.AD M →
+    ∀ (A B : IU225.ListCode M),
+      (∃ F, IU225.Arrow A B F ∧ ∀ (E : M.obj), IU225.Full (IU225.Pull A F E) ↔ IU225.Full (IU225.Event B E)) ↔
+        ∃ w, IU225.Weights A B w
+def IU225.PrintedNumeric.{u} : IU823FO.Model → Prop :=
+fun M => IU823FO.AD M → ∀ (A B : IU225.ListCode M), IU225.RKImage A B ↔ ∃ d v, IU225.Numeric A B d v
+def IU225.Numeric.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → M.obj → M.obj → Prop :=
+fun {M} A B d v =>
+  (∀ (p : IU823FO.N M),
+      IU225.Has A.dom p →
+        IU823FO.val M v p = 0 ∨
+          IU225.Has B.dom (IU823FO.val M d p) ∧
+            IU225.Legal A B p (IU823FO.val M d p) ∧ (IU823FO.val M v p = 1 ∨ IU823FO.val M v p = A.len p)) ∧
+    ∀ (q : IU823FO.N M), IU225.Has B.dom q → IU225.Count (IU225.summands A d v q) (B.len q)
+structure IU225.Weights.{u} {M : IU823FO.Model} (A B : IU225.ListCode M) (w : IU225.Plan M) : Prop
+number of parameters: 4
+fields:
+  IU225.Weights.assigned : ∀ (p : IU823FO.N M),
+      IU225.Has w.used p → IU225.Has A.dom p ∧ IU225.Has B.dom (w.dest p) ∧ IU225.Legal A B p (w.dest p)
+  IU225.Weights.totals : ∀ (q : IU823FO.N M), IU225.Has B.dom q → IU225.Count (w.tokens A q) (B.len q)
+constructor:
+  IU225.Weights.mk.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {w : IU225.Plan M}
+    (assigned :
+      ∀ (p : IU823FO.N M),
+        IU225.Has w.used p → IU225.Has A.dom p ∧ IU225.Has B.dom (w.dest p) ∧ IU225.Legal A B p (w.dest p))
+    (totals : ∀ (q : IU823FO.N M), IU225.Has B.dom q → IU225.Count (w.tokens A q) (B.len q)) : IU225.Weights A B w
+structure IU225.Match.{u} {M : IU823FO.Model} (A B : IU225.ListCode M) (U d : M.obj) : Prop
+number of parameters: 5
+fields:
+  IU225.Match.sub : ∀ (x : IU823FO.N M), IU225.Has U x → A.Pos x
+  IU225.Match.stable : ∀ (g : IU823FO.Fn M), IU225.Perm A g → ∀ (x : IU823FO.N M), IU225.Has U x → IU225.Has U (g x)
+  IU225.Match.maps : ∀ (x : IU823FO.N M), IU225.Has U x → B.Pos (IU823FO.val M d x)
+  IU225.Match.legal : ∀ (x : IU823FO.N M),
+      IU225.Has U x → IU225.Legal A B (IU823FO.lo x) (IU823FO.lo (IU823FO.val M d x))
+  IU225.Match.onto : ∀ (y : IU823FO.N M), B.Pos y → ∃ x, IU225.Has U x ∧ IU823FO.val M d x = y
+  IU225.Match.finite : ∀ (y : IU823FO.N M), B.Pos y → IU225.Small fun x => IU225.Has U x ∧ IU823FO.val M d x = y
+  IU225.Match.equiv : ∀ (g : IU823FO.Fn M),
+      IU225.Perm A g →
+        ∃ h, IU225.Perm B h ∧ ∀ (x : IU823FO.N M), IU225.Has U x → IU823FO.val M d (g x) = h (IU823FO.val M d x)
+constructor:
+  IU225.Match.mk.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {U d : M.obj}
+    (sub : ∀ (x : IU823FO.N M), IU225.Has U x → A.Pos x)
+    (stable : ∀ (g : IU823FO.Fn M), IU225.Perm A g → ∀ (x : IU823FO.N M), IU225.Has U x → IU225.Has U (g x))
+    (maps : ∀ (x : IU823FO.N M), IU225.Has U x → B.Pos (IU823FO.val M d x))
+    (legal : ∀ (x : IU823FO.N M), IU225.Has U x → IU225.Legal A B (IU823FO.lo x) (IU823FO.lo (IU823FO.val M d x)))
+    (onto : ∀ (y : IU823FO.N M), B.Pos y → ∃ x, IU225.Has U x ∧ IU823FO.val M d x = y)
+    (finite : ∀ (y : IU823FO.N M), B.Pos y → IU225.Small fun x => IU225.Has U x ∧ IU823FO.val M d x = y)
+    (equiv :
+      ∀ (g : IU823FO.Fn M),
+        IU225.Perm A g →
+          ∃ h, IU225.Perm B h ∧ ∀ (x : IU823FO.N M), IU225.Has U x → IU823FO.val M d (g x) = h (IU823FO.val M d x)) :
+    IU225.Match A B U d
+def IU225.RKImage.{u} : {M : IU823FO.Model} → IU225.ListCode M → IU225.ListCode M → Prop :=
+fun {M} A B => ∃ F, IU225.Arrow A B F ∧ IU225.Pushes A B F
+def IU225.Necessity.TwoReals.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (u v : IU823FO.Real M),
+    IU225.Full fun r =>
+      ∀ (t : IU823FO.Real M),
+        IU823FO.TLe t (IU823FO.join u (IU225.row r 0)) →
+          IU823FO.TLe t (IU823FO.join v (IU225.row r 1)) → IU823FO.TLe t u
+def IU225.Necessity.SingleMap.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (A : IU225.ListCode M) (R : M.obj),
+    IU225.Necessity.FiniteOutput A R →
+      ∃ S Z n,
+        (∀ (s : M.obj), M.mem s S → ∀ (i : IU823FO.N M), IU225.Has s i → i < n) ∧
+          IU225.Full fun r =>
+            ∀ (a : M.obj),
+              IU225.Draw A r a →
+                (∀ (s : M.obj), M.mem s S ↔ ∃ t, IU225.Necessity.Value M R a t ∧ IU225.Necessity.roots A a t = s) ∧
+                  ∀ (t : M.obj), M.mem t Z ↔ IU225.Necessity.Value M R a t ∧ IU225.Necessity.roots A a t = M.empty
+def IU222FO.Unordered.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (I K a H : M.obj),
+    IU222FO.CountableIn M I →
+      IU222FO.CountableIn M K → IU222FO.Rows M I a → IU222FO.FamilyInput M I K H → IU222FO.Decomposition M I K a H
+def IU222FO.FiniteSlices.{u} : IU823FO.Model → Prop :=
+fun M =>
+  ∀ (H : M.obj),
+    IU222FO.unary M H →
+      ∀ (a : IU823FO.Real M) (i : M.obj),
+        ∃ K,
+          IU222FO.FiniteIn M K ∧
+            IU222FO.DegreeSet M K ∧
+              IU222FO.Typical M (IU222FO.single M i) fun t =>
+                have x := IU823FO.join a (IU222FO.row M t i);
+                have B := IU823FO.read M H (IU823FO.degree x);
+                M.sub K B ∧ ∀ (d : M.obj), M.mem d B → ¬M.mem d K → IU222FO.Cone M x d
+def IU225.Necessity.Chart.Escapes.{u} : (M : IU823FO.Model) → M.obj → IU823FO.Real M → M.obj → M.obj → Prop :=
+fun M Q u j t =>
+  ∃ x,
+    M.mem (IU823FO.degree x) (IU823FO.read M Q (IU823FO.degree (IU823FO.join u (IU222FO.row M t j)))) ∧
+      ¬IU823FO.TLe (IU823FO.join u (IU222FO.row M t j)) x ∧
+        IU222FO.Null M (IU222FO.single M j) fun z =>
+          M.mem (IU823FO.degree x) (IU823FO.read M Q (IU823FO.degree (IU823FO.join u (IU222FO.row M z j))))
+def IU225.Necessity.BlockSlice.{u} : {M : IU823FO.Model} →
+  IU225.ListCode M → IU225.ListCode M → M.obj → IU823FO.N M → IU823FO.N M → M.obj → M.obj → Prop :=
+fun {M} A B F q i r Q =>
+  ∀ (x : IU823FO.Real M),
+    have a :=
+      IU222FO.pasteDegree M (IU225.AEToFull.nativeSites A) (IU225.AEToFull.nativeBases A) r i.v (IU823FO.degree x);
+    (∃ b, IU225.Necessity.Image A B F a b) ∧
+      ∀ (b : M.obj),
+        IU225.Necessity.Image A B F a b →
+          ∀ (t : M.obj), M.mem t (IU823FO.read M Q (IU823FO.degree x)) ↔ IU225.Necessity.Appears B q b t
+def IU225.Necessity.Obstruction.{u} : {M : IU823FO.Model} →
+  IU225.ListCode M → IU225.ListCode M → M.obj → IU823FO.N M → IU823FO.N M → Prop :=
+fun {M} A B F q i =>
+  IU225.Necessity.Blank A B F q ∧
+    IU222FO.Typical M (IU222FO.erase M (IU225.AEToFull.nativeSites A) i.v) fun r =>
+      ∃ Q,
+        IU222FO.unary M Q ∧
+          IU225.Necessity.BlockSlice A B F q i r Q ∧
+            IU222FO.Typical M (IU222FO.single M i.v) (IU225.Necessity.Chart.Escapes M Q (A.baseAt (IU823FO.lo i)) i.v)
+def IU225.Necessity.NativeEscape.{u} : (M : IU823FO.Model) → M.obj → IU823FO.Real M → Prop :=
+fun M Q u =>
+  IU225.Full fun t =>
+    ∃ x,
+      M.mem (IU823FO.degree x) (IU823FO.read M Q (IU823FO.degree (IU823FO.join u t))) ∧
+        ¬IU823FO.TLe (IU823FO.join u t) x ∧
+          IU225.Full fun z => ¬M.mem (IU823FO.degree x) (IU823FO.read M Q (IU823FO.degree (IU823FO.join u z)))
+IU225.Necessity.nativeTwoReals.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) : IU225.Necessity.TwoReals M
+IU225.Necessity.fibreV.{u} (M : IU823FO.Model) (R : M.obj) : IU823FO.V (IU823FO.base M) (IU225.Necessity.fibre M R)
+IU225.Necessity.graph_read.{u} {M : IU823FO.Model} {A : IU225.ListCode M} {a F : M.obj}
+  (h : IU225.Necessity.FiniteOutput A F) (p : IU225.Exact A a) (w : IU225.Rows A a) (d : M.obj) :
+  M.mem d (IU823FO.read M (IU225.Necessity.graphMap M F) a) ↔ IU225.Necessity.Value M F a d
+IU225.Necessity.native_exact_iff.{u} {M : IU823FO.Model} (A : IU225.ListCode M) (a : M.obj) :
+  IU222FO.ArrayOf M (IU225.AEToFull.nativeSites A) (IU823FO.read M a) a ↔ IU225.Exact A a
+IU225.Necessity.graph_finite.{u} {M : IU823FO.Model} {A : IU225.ListCode M} {F : M.obj}
+  (h : IU225.Necessity.FiniteOutput A F) :
+  IU222FO.FiniteOutput M (IU225.AEToFull.nativeSites A) (IU225.Necessity.graphMap M F)
+IU225.Necessity.stripeX.{u} {M : IU823FO.Model} (A : IU225.ListCode M) (r : IU823FO.Real M) (i : IU823FO.N M)
+  (hi : A.Pos i) :
+  IU222FO.X M (IU225.AEToFull.nativeBases A) (IU225.Necessity.stripeDraw A r) i.v =
+    IU823FO.join (A.baseAt (IU823FO.lo i)) (IU225.row r i)
+IU225.Necessity.sameDraw.{u} {M : IU823FO.Model} {A : IU225.ListCode M} {a : M.obj} {r : IU823FO.Real M}
+  (v : IU225.Draw A r a) :
+  IU222FO.draw M (IU225.AEToFull.nativeSites A) (IU225.AEToFull.nativeBases A) (IU225.Necessity.stripeDraw A r) = a
+IU225.Necessity.headBound.{u} {M : IU823FO.Model} {L : M.obj} (fin : IU222FO.FiniteIn M L)
+  (members : ∀ (s : M.obj), M.mem s L → IU222FO.FiniteIn M s) :
+  ∃ n, ∀ (s : M.obj), M.mem s L → ∀ (i : IU823FO.N M), IU225.Has s i → i < n
+IU225.Necessity.rootsExact.{u} {M : IU823FO.Model} {A : IU225.ListCode M} {a : M.obj} {r : IU823FO.Real M}
+  (v : IU225.Draw A r a) (t : IU823FO.Real M) :
+  IU222FO.Exact M (IU225.AEToFull.nativeSites A) (IU225.Necessity.roots A a (IU823FO.degree t))
+    (IU225.AEToFull.nativeBases A) (IU225.Necessity.stripeDraw A r) (IU823FO.degree t)
+IU225.Necessity.project_one.{u} {M : IU823FO.Model} {A : IU225.ListCode M} {F : M.obj} (h : IU222FO.Unordered M)
+  (g : IU222FO.FiniteOutput M (IU225.AEToFull.nativeSites A) F) :
+  ∃ L K Z,
+    IU222FO.Fixed M (IU225.AEToFull.nativeSites A) L K Z ∧
+      IU222FO.Typical M (IU225.AEToFull.nativeSites A) fun t =>
+        IU222FO.Partition M (IU225.AEToFull.nativeSites A) (IU225.AEToFull.nativeBases A) F L K Z t
+IU225.Necessity.read_partition.{u} {M : IU823FO.Model} {A : IU225.ListCode M} {a F Z L K : M.obj}
+  (g : IU225.Necessity.FiniteOutput A F) (w : IU222FO.Fixed M (IU225.AEToFull.nativeSites A) L K Z) {r : IU823FO.Real M}
+  (h :
+    IU222FO.Partition M (IU225.AEToFull.nativeSites A) (IU225.AEToFull.nativeBases A) (IU225.Necessity.graphMap M F) L K
+      Z (IU225.Necessity.stripeDraw A r))
+  (v : IU225.Draw A r a) :
+  (∀ (s : M.obj), M.mem s L ↔ ∃ t, IU225.Necessity.Value M F a t ∧ IU225.Necessity.roots A a t = s) ∧
+    ∀ (t : M.obj),
+      M.mem t (IU225.Necessity.contribution M (IU225.AEToFull.nativeBases A) L K) ↔
+        IU225.Necessity.Value M F a t ∧ IU225.Necessity.roots A a t = M.empty
+IU225.Necessity.single_of_unordered.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (k : IU222FO.Unordered M) :
+  IU225.Necessity.SingleMap M
+IU225.Necessity.single_of_finite_slices.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (s : IU222FO.FiniteSlices M) :
+  IU225.Necessity.SingleMap M
+IU225.Necessity.Chart.finiteRoots.{u} {M : IU823FO.Model} {H I : M.obj} (ad : IU823FO.AD M)
+  (c : IU222FO.CountableIn M I) (h : IU222FO.FiniteOutput M I H) (a : M.obj) :
+  IU222FO.Typical M I fun r => ∀ (s : M.obj), M.mem s (IU222FO.family M I a H r) → IU222FO.Head M I s
+IU225.Necessity.Chart.familyFlip.{u} {M : IU823FO.Model} {I t r : M.obj} (flip : IU222FO.FlipPair M I r t)
+  (a H : M.obj) : IU222FO.family M I a H r = IU222FO.family M I a H t
+IU225.Necessity.Chart.constantFamily.{u} {M : IU823FO.Model} {H I : M.obj} (ad : IU823FO.AD M)
+  (c : IU222FO.CountableIn M I) (h : IU222FO.FiniteOutput M I H) (a : M.obj) :
+  ∃ L,
+    IU222FO.FiniteIn M L ∧
+      (∀ (s : M.obj), M.mem s L → IU222FO.Head M I s) ∧ IU222FO.Typical M I fun r => IU222FO.family M I a H r = L
+IU225.Necessity.fixed_incidence.{u} {M : IU823FO.Model} {A : IU225.ListCode M} {F : M.obj} (ad : IU823FO.AD M)
+  (g : IU225.Necessity.FiniteOutput A F) :
+  ∃ L n,
+    (∀ (s : M.obj), M.mem s L → ∀ (i : IU823FO.N M), IU225.Has s i → i < n) ∧
+      IU225.Full fun r =>
+        ∀ (a : M.obj),
+          IU225.Draw A r a →
+            ∀ (s : M.obj), M.mem s L ↔ ∃ t, IU225.Necessity.Value M F a t ∧ IU225.Necessity.roots A a t = s
+IU225.Necessity.one_pattern.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} {q : IU823FO.N M}
+  (ad : IU823FO.AD M) (f : IU225.Arrow A B F) (hq : IU225.Has B.dom q) :
+  ∃ L n,
+    (∀ (s : M.obj), M.mem s L → ∀ (i : IU823FO.N M), IU225.Has s i → i < n) ∧
+      IU225.Full (IU225.Necessity.Observe A B F fun a b => ∀ (s : M.obj), M.mem s L ↔ IU225.Necessity.Seen A B a b q s)
+IU225.Necessity.positive_table.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} (ad : IU823FO.AD M)
+  (f : IU225.Arrow A B F) (k : ∀ (q : IU823FO.N M), IU225.Has B.dom q → ¬IU225.Necessity.Blank A B F q) :
+  ∃ H, IU225.Necessity.Heads A B F H
+IU225.Necessity.blank_iff.{u} {M : IU823FO.Model} (A B : IU225.ListCode M) (F : M.obj) (q : IU823FO.N M) :
+  IU225.Necessity.Blank A B F q ↔
+    IU225.Full
+      (IU225.Necessity.Observe A B F fun a b =>
+        ∃ y,
+          IU225.Necessity.InRow B q y ∧
+            ∀ (i : IU823FO.N M),
+              A.Pos i →
+                ∀ (x z : IU823FO.Real M),
+                  IU225.get a i = IU823FO.degree x → IU225.get b y = IU823FO.degree z → ¬IU823FO.TLe x z)
+IU225.Necessity.match_or_blank.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} (ad : IU823FO.AD M)
+  (f : IU225.Arrow A B F) (p : IU225.Pushes A B F) :
+  (∃ U d, IU225.Match A B U d) ∨ ∃ q, IU225.Has B.dom q ∧ IU225.Necessity.Blank A B F q
+IU225.Necessity.decoding_covers.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {a b d F U : M.obj}
+  (m : IU225.Match A B U d)
+  (k :
+    ∀ (a b : M.obj),
+      IU225.Rows A a → IU225.Decodes B U d a b → IU823FO.read M F (IU225.orbitOf A a) = IU225.orbitOf B b)
+  (v : IU225.Rows A a) (w : IU225.Necessity.Image A B F a b) (y : IU823FO.N M) (hy : B.Pos y) :
+  ∃ i, IU225.Has (IU225.Necessity.roots A a (IU225.get b y)) i
+IU225.Necessity.covered_iff.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (A B : IU225.ListCode M) :
+  (∃ F,
+      IU225.Arrow A B F ∧
+        IU225.Pushes A B F ∧ ∀ (q : IU823FO.N M), IU225.Has B.dom q → ¬IU225.Necessity.Blank A B F q) ↔
+    ∃ w, IU225.Weights A B w
+IU225.Necessity.empty_roster.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (A B : IU225.ListCode M)
+  (h : (∀ (p : IU823FO.N M), ¬IU225.Has A.dom p) ∨ ∀ (q : IU823FO.N M), ¬IU225.Has B.dom q) :
+  IU225.RKImage A B ↔ ∃ w, IU225.Weights A B w
+IU225.Necessity.Chart.lossD.{u} {M : IU823FO.Model} {Γ : Type u} {C : IU823FO.Ctx M Γ} {j r : Γ → M.obj} (I a H : M.obj)
+  (hj : IU823FO.V C j) (hr : IU823FO.V C r) : IU823FO.D C fun z => IU225.Necessity.Chart.Loss M I a H (j z) (r z)
+IU225.Necessity.Chart.last_address.{u} {M : IU823FO.Model} {A : IU225.ListCode M} {a H r : M.obj} {x : IU823FO.Real M}
+  (cap :
+    ∃ L,
+      IU222FO.Head M (IU225.AEToFull.nativeSites A) L ∧
+        IU222FO.Lives M (IU225.AEToFull.nativeSites A) L a H r (IU823FO.degree x))
+  (sh :
+    ∀ (L : M.obj),
+      IU222FO.Head M (IU225.AEToFull.nativeSites A) L →
+        ∀ (j : M.obj),
+          M.mem j (IU225.AEToFull.nativeSites A) → IU222FO.Shrink M (IU225.AEToFull.nativeSites A) L a H j r)
+  (nf : ¬IU222FO.Lives M (IU225.AEToFull.nativeSites A) M.empty a H r (IU823FO.degree x)) :
+  ∃ j,
+    M.mem j (IU225.AEToFull.nativeSites A) ∧
+      ¬IU222FO.Lives M (IU225.AEToFull.nativeSites A) (IU222FO.erase M (IU225.AEToFull.nativeSites A) j) a H r
+          (IU823FO.degree x)
+IU225.Necessity.Chart.empty_lives.{u} {M : IU823FO.Model} {a H I r t : M.obj} (h : IU222FO.Lives M I M.empty a H r t) :
+  IU222FO.Typical M I fun z => M.mem t (IU222FO.Output M I a H z)
+IU225.Necessity.Chart.omit_or_constant.{u} {M : IU823FO.Model} {a H : M.obj} (ad : IU823FO.AD M) (A : IU225.ListCode M)
+  (h : IU222FO.FiniteOutput M (IU225.AEToFull.nativeSites A) H)
+  (k :
+    IU222FO.Typical M (IU225.AEToFull.nativeSites A) fun r =>
+      M.mem M.empty (IU222FO.family M (IU225.AEToFull.nativeSites A) a H r)) :
+  (∃ x,
+      IU222FO.Typical M (IU225.AEToFull.nativeSites A) fun r =>
+        M.mem (IU823FO.degree x) (IU222FO.Output M (IU225.AEToFull.nativeSites A) a H r)) ∨
+    ∃ j,
+      M.mem j (IU225.AEToFull.nativeSites A) ∧
+        IU222FO.Positive M (IU225.AEToFull.nativeSites A)
+          (IU225.Necessity.Chart.Loss M (IU225.AEToFull.nativeSites A) a H j)
+IU225.Necessity.Chart.lossFlip.{u} {M : IU823FO.Model} {I r t : M.obj} (u : IU222FO.FlipPair M I r t) (a H j : M.obj)
+  (b : IU225.Necessity.Chart.Loss M I a H j r) : IU225.Necessity.Chart.Loss M I a H j t
+IU225.Necessity.Chart.lossTypical.{u} {M : IU823FO.Model} {a H I j : M.obj} (ad : IU823FO.AD M)
+  (c : IU222FO.CountableIn M I) (b : IU222FO.Positive M I (IU225.Necessity.Chart.Loss M I a H j)) :
+  IU222FO.Typical M I (IU225.Necessity.Chart.Loss M I a H j)
+IU225.Necessity.Chart.frozen_loss.{u} {M : IU823FO.Model} {a H I j : M.obj} (ad : IU823FO.AD M)
+  (c : IU222FO.CountableIn M I) (h : IU222FO.FiniteOutput M I H) (hj : M.mem j I)
+  (b : IU222FO.Positive M I (IU225.Necessity.Chart.Loss M I a H j)) :
+  IU222FO.Typical M (IU222FO.erase M I j) (IU225.Necessity.Chart.Frozen M I a H j)
+IU225.Necessity.Chart.refutes_slice.{u} {M : IU823FO.Model} {j : M.obj} {u : IU823FO.Real M} {Q : M.obj}
+  (ad : IU823FO.AD M) (h : IU222FO.Typical M (IU222FO.single M j) (IU225.Necessity.Chart.Escapes M Q u j)) :
+  ¬∃ K,
+      IU222FO.FiniteIn M K ∧
+        IU222FO.DegreeSet M K ∧
+          IU222FO.Typical M (IU222FO.single M j) fun t =>
+            have y := IU823FO.join u (IU222FO.row M t j);
+            have B := IU823FO.read M Q (IU823FO.degree y);
+            M.sub K B ∧ ∀ (d : M.obj), M.mem d B → ¬M.mem d K → IU222FO.Cone M y d
+IU225.Necessity.blank_loss.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} {q : IU823FO.N M} {R : M.obj}
+  (ad : IU823FO.AD M) (f : IU225.Arrow A B F) (p : IU225.Pushes A B F) (h : IU225.Necessity.Blank A B F q)
+  (g : IU225.Necessity.FiniteOutput A R) (e : IU225.Necessity.ReadsBlock A B F q R) :
+  ∃ i,
+    A.Pos i ∧
+      IU222FO.Positive M (IU225.AEToFull.nativeSites A)
+        (IU225.Necessity.Chart.Loss M (IU225.AEToFull.nativeSites A) (IU225.AEToFull.nativeBases A)
+          (IU225.Necessity.graphMap M R) i.v)
+IU225.Necessity.section_block.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} {q i : IU823FO.N M}
+  {R Q r : M.obj} (f : IU225.Arrow A B F) (g : IU225.Necessity.FiniteOutput A R)
+  (e : IU225.Necessity.ReadsBlock A B F q R)
+  (v :
+    ∀ (x : IU823FO.Real M),
+      IU823FO.read M Q (IU823FO.degree x) =
+        IU823FO.read M (IU225.Necessity.graphMap M R)
+          (IU222FO.pasteDegree M (IU225.AEToFull.nativeSites A) (IU225.AEToFull.nativeBases A) r i.v
+            (IU823FO.degree x))) :
+  IU225.Necessity.BlockSlice A B F q i r Q
+IU225.Necessity.blank_obstruction.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} {q : IU823FO.N M}
+  (ad : IU823FO.AD M) (f : IU225.Arrow A B F) (p : IU225.Pushes A B F) (hq : IU225.Has B.dom q)
+  (k : IU225.Necessity.Blank A B F q) : ∃ i, A.Pos i ∧ IU225.Necessity.Obstruction A B F q i
+IU225.Necessity.slice_length.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} {q i : IU823FO.N M}
+  {Q r : M.obj} (h : IU225.Necessity.BlockSlice A B F q i r Q) (hq : IU225.Has B.dom q) (x : IU823FO.Real M) :
+  ∃ g, IU222FO.RunsThrough M (IU823FO.read M Q (IU823FO.degree x)) g (B.len q)
+IU225.Necessity.escape_native.{u} {M : IU823FO.Model} {j Q : M.obj} {u : IU823FO.Real M}
+  (h : IU222FO.Typical M (IU222FO.single M j) (IU225.Necessity.Chart.Escapes M Q u j)) :
+  IU225.Necessity.NativeEscape M Q u
+IU225.Necessity.obstruction_section.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} {q i : IU823FO.N M}
+  (ad : IU823FO.AD M) (o : IU225.Necessity.Obstruction A B F q i) :
+  ∃ r Q,
+    IU222FO.Rows M (IU222FO.erase M (IU225.AEToFull.nativeSites A) i.v) r ∧
+      IU222FO.unary M Q ∧
+        IU225.Necessity.BlockSlice A B F q i r Q ∧
+          IU225.Necessity.NativeEscape M Q (A.baseAt (IU823FO.lo i)) ∧ ¬IU222FO.FiniteSlices M
+IU225.Necessity.extraction_alternative.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} (ad : IU823FO.AD M)
+  (f : IU225.Arrow A B F) (p : IU225.Pushes A B F) :
+  (∃ U d, IU225.Match A B U d) ∨ ∃ q i, IU225.Has B.dom q ∧ A.Pos i ∧ IU225.Necessity.Obstruction A B F q i
+IU225.Necessity.matching_weights.{u} {M : IU823FO.Model} (A B : IU225.ListCode M) :
+  (∃ U d, IU225.Match A B U d) ↔ ∃ w, IU225.Weights A B w
+IU225.Necessity.match_of_single.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (s : IU225.Necessity.SingleMap M)
+  (A B : IU225.ListCode M) : IU225.RKImage A B ↔ ∃ U d, IU225.Match A B U d
+IU225.Necessity.failure_witness.{u} {M : IU823FO.Model} {A B : IU225.ListCode M} {F : M.obj} (ad : IU823FO.AD M)
+  (f : IU225.Arrow A B F) (p : IU225.Pushes A B F) (no : ¬∃ w, IU225.Weights A B w) :
+  ¬IU225.Necessity.SingleMap M ∧
+    ¬IU222FO.Unordered M ∧
+      ∃ q i r Q,
+        IU225.Has B.dom q ∧
+          A.Pos i ∧
+            IU225.Necessity.Obstruction A B F q i ∧
+              IU222FO.Rows M (IU222FO.erase M (IU225.AEToFull.nativeSites A) i.v) r ∧
+                IU222FO.unary M Q ∧
+                  IU225.Necessity.BlockSlice A B F q i r Q ∧
+                    (∀ (x : IU823FO.Real M),
+                        ∃ g, IU222FO.RunsThrough M (IU823FO.read M Q (IU823FO.degree x)) g (B.len q)) ∧
+                      IU225.Necessity.NativeEscape M Q (A.baseAt (IU823FO.lo i)) ∧ ¬IU222FO.FiniteSlices M
+IU225.Necessity.from_projection.{u} (M : IU823FO.Model) (s : IU823FO.AD M → IU225.Necessity.SingleMap M) :
+  IU225.Printed225 M ∧ IU225.PrintedNumeric M
+IU225.Necessity.from_unordered.{u} (M : IU823FO.Model) (s : IU823FO.AD M → IU222FO.Unordered M) :
+  IU225.Printed225 M ∧ IU225.PrintedNumeric M
+IU225.Necessity.from_slices.{u} (M : IU823FO.Model) (s : IU823FO.AD M → IU222FO.FiniteSlices M) :
+  IU225.Printed225 M ∧ IU225.PrintedNumeric M
+'IU225.Necessity.nativeTwoReals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.fibreV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.graph_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.native_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.graph_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.stripeX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.sameDraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.headBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.rootsExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.project_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.read_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.single_of_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.single_of_finite_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.finiteRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.familyFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.constantFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.fixed_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.one_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.positive_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.blank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.match_or_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.decoding_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.covered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.empty_roster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.lossD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.last_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.empty_lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.omit_or_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.lossFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.lossTypical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.frozen_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.Chart.refutes_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.blank_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.section_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.blank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.slice_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.escape_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.obstruction_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.extraction_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.matching_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.match_of_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.failure_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.from_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.from_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU225.Necessity.from_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
