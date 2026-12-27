@@ -1,6 +1,6 @@
 # Partial formalization: new checked results
 
-Edition X has checked Lean proofs for **394 of 425** numbered results. This includes 393 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
+Edition X has checked Lean proofs for **396 of 425** numbered results. This includes 395 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
 
 The statement references below use the [published manuscript](https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf). The theorem labels and statements in this batch are unchanged from the source revision used for formalization. This is partial coverage, not a proof of every result in a listed section. Each row uses stock Lean 4.35.0 and pinned Mathlib with no nonstandard axioms. This is local Lean verification, not a hosted Palomar verdict.
 
@@ -624,6 +624,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 3.2.4 | [Ordinary ZFC](preserved-codex/324-whole/ordinary/ordinary/src/IU324Ordinary.lean#L282), [arbitrary-model ZF+AD](preserved-codex/324-whole/ad/ad/src/IU324Expanded.lean#L11) | Both printed sharp multiplicity readings, simultaneous upper and attained exact lower bounds, all six values, and the pair/triple versus quadruple contrast. [Original verification](preserved-codex/324-whole/README.md). |
 
+| 6.2.1 | [Simultaneous choice and preservation of perfect restrictions](preserved-codex/621-622-whole/src/IUChapterSixJoins.lean#L15), [verification](preserved-codex/621-622-whole/README.md) | Under internal ZF+AD⁺, all five equivalent conditions, the common class-indexed well-orders, and an injection of Q into a single failed row. The same-structure §6.1.1 input is proved and all the required codes are constructed from the rows. |
+| 6.2.2 | [A common omitted family](preserved-codex/621-622-whole/src/IUChapterSixJoins.lean#L45), [verification](preserved-codex/621-622-whole/README.md) | Under internal ordinary AD, disjoint Cantor witnesses simultaneously avoid both output modes on every tuple, including empty and repeated entries. The exact size conclusions on the same witnesses follow under AD⁺ and any of the five conditions. |
 | 6.3.1 | [IU631AProducts](preserved-codex/631-whole/IU631AProducts.lean#L59) | Exact ordered iff and unordered positive direction in all printed ordinal cases, arbitrary original internal AD models and nonstandard arities; the ω witnesses are unconditional in that context. [Original verification](preserved-codex/631-whole/README.md). |
 
 | 10.8.4 | [IU1084Final](preserved-codex/1084-whole/IU1084Final.lean#L683) | Reverse inclusion over one random ground, both printed equivalences on the full old domains, with the null-section and old-product inputs proved. [Exact verification](preserved-codex/1084-whole/README.md). |
