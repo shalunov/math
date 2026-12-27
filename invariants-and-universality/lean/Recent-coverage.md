@@ -626,6 +626,8 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §13.B.3 | [Actual same-level relative Def family](preserved-codex/13b3-relative-def-family/README.md) | Actual existence and uniqueness of the family on original same W.X for D,P, formula and decoded A. No recursion/history, transfer or whole. |
+| §4.10.1 | [Actual temporary Core trial](preserved-codex/4101-temporary-core-guard/README.md) | Genuine moved same-joint-class raw point and nonempty signed row in actual chosen Core test, preserving specified observations and physical path digits. No full old data or cover. |
 | §17.9.5 | [Actual ordinary weight-to-roster construction](preserved-codex/1795-ordinary-weight-roster/README.md) | Constructs internal bounded host roster and joint witnesses from the original internal tuple set, per-host weights and shorter lists. No omitted guest, membership-bit comparison or whole. |
 | §4.10.1 | [Actual original address-depth schedule](preserved-codex/4101-actual-address-depth/README.md) | The genuine original physical addresses and parents admit the internally finite earlier-ancestor order with every originally selected slot represented. No final map into arbitrary Core is claimed. |
 | §4.10.1 | [Actual ancestor-closed temporary physical matching](preserved-codex/4101-temporary-tree-completion/README.md) | One actual original same-carrier TreeAction completes every matched pair in an arbitrary genuine internally finite ancestor-closed source roster. The required order and parent exposure are derived, not assumptions. This temporary completion ignores data targets and does not land a graph in arbitrary dense Core or complete the printed claim. |

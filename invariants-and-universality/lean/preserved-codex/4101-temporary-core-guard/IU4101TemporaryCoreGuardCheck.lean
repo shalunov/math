@@ -1,0 +1,7 @@
+import IU4101TemporaryCoreGuard
+#check IU4101TemporaryCoreGuard.signed_word_exact
+#print axioms IU4101TemporaryCoreGuard.signed_word_exact
+#check IU4101TemporaryCoreGuard.actual_core_guard
+#print axioms IU4101TemporaryCoreGuard.actual_core_guard
+#check IU4101TemporaryCoreGuard.actual_temporary_core_trial
+#print axioms IU4101TemporaryCoreGuard.actual_temporary_core_trial
