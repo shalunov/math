@@ -1,0 +1,11 @@
+import IU4101TwoSortPoint
+#check IU4101TwoSortPoint.limit_zero
+#print axioms IU4101TwoSortPoint.limit_zero
+#check IU4101TwoSortPoint.limit_one
+#print axioms IU4101TwoSortPoint.limit_one
+#check IU4101TwoSortPoint.rendered_limit_core
+#print axioms IU4101TwoSortPoint.rendered_limit_core
+#check IU4101TwoSortPoint.actual_two_sort_point
+#print axioms IU4101TwoSortPoint.actual_two_sort_point
+#check IU4101TwoSortPoint.actual_pointwise_second_meet
+#print axioms IU4101TwoSortPoint.actual_pointwise_second_meet

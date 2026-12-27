@@ -1,0 +1,1 @@
+§4.10.1 single internal model graph on original designated carrier at second cut, exact cross-input first-order set-code family, actual Core/signed-row target, same-domain meet preserve and reflect. This is stronger than isolated pointwise choice. It still does not provide the original Borel certificate of that graph; no second-cut RangeInto, higher cuts, or whole-number credit.

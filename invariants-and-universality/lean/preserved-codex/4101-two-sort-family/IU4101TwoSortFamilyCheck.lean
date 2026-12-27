@@ -1,0 +1,15 @@
+import IU4101TwoSortFamily
+#check IU4101TwoSortFamily.transition_family
+#print axioms IU4101TwoSortFamily.transition_family
+#check IU4101TwoSortFamily.run_family
+#print axioms IU4101TwoSortFamily.run_family
+#check IU4101TwoSortFamily.least_initial_family
+#print axioms IU4101TwoSortFamily.least_initial_family
+#check IU4101TwoSortFamily.internal_output_code
+#print axioms IU4101TwoSortFamily.internal_output_code
+#check IU4101TwoSortFamily.actual_output_family
+#print axioms IU4101TwoSortFamily.actual_output_family
+#check IU4101TwoSortFamily.actual_model_graph
+#print axioms IU4101TwoSortFamily.actual_model_graph
+#check IU4101TwoSortFamily.actual_internal_second_graph
+#print axioms IU4101TwoSortFamily.actual_internal_second_graph

@@ -1,0 +1,19 @@
+import IU4101TwoSortLimit
+#check IU4101TwoSortLimit.row_chain
+#print axioms IU4101TwoSortLimit.row_chain
+#check IU4101TwoSortLimit.initial_chain
+#print axioms IU4101TwoSortLimit.initial_chain
+#check IU4101TwoSortLimit.limit_agrees
+#print axioms IU4101TwoSortLimit.limit_agrees
+#check IU4101TwoSortLimit.limit_in_row
+#print axioms IU4101TwoSortLimit.limit_in_row
+#check IU4101TwoSortLimit.limit_in_core
+#print axioms IU4101TwoSortLimit.limit_in_core
+#check IU4101TwoSortLimit.final_lower_inside
+#print axioms IU4101TwoSortLimit.final_lower_inside
+#check IU4101TwoSortLimit.final_upper_inside
+#print axioms IU4101TwoSortLimit.final_upper_inside
+#check IU4101TwoSortLimit.final_lower_complete
+#print axioms IU4101TwoSortLimit.final_lower_complete
+#check IU4101TwoSortLimit.final_upper_complete
+#print axioms IU4101TwoSortLimit.final_upper_complete

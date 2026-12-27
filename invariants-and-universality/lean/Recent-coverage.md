@@ -625,6 +625,12 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| Appendix A.2.1 | [Actual block replacement with slope separation](preserved-codex/a21-block-replacement/README.md) | Genuine cropping and name replacement under the stated OldApart premises; not Q6 or the full result. |
+| §16.4.11 | [Actual dense subgroup hull](preserved-codex/16411-dense-subgroup-hull/README.md) | Actual same-model dense subgroup at bounded size from supplied centers; no universal host or whole. |
+| §4.10.1 | [Two-sort limit in the actual signed Core](preserved-codex/4101-two-sort-limit/README.md) | Fused physical limit and complete reenumerations; not Borel selection or whole. |
+| §4.10.1 | [Pointwise second-cut preservation and reflection](preserved-codex/4101-two-sort-pointwise/README.md) | Actual physical output in each Core; no single Borel selection or whole. |
+| §4.10.1 | [Actual internal second-cut graph](preserved-codex/4101-two-sort-family/README.md) | Actual cross-input graph; Borel certificate and full range remain. |
+| §16.4.10 | [Actual mixed metric-cut restrictions](preserved-codex/16410-doucha-mixed-cut/README.md) | Explicit same-model finite through-C edge and both restrictions; not an amalgam carrier or whole. |
 | §4.10.1 | [Corrected cardinal-threshold chart reduction](preserved-codex/4101-corrected-cardinal-thresholds/README.md) | Actual raw binary chart and fixed-code transport; interval/range/canonizer assumptions remain. Not a full result. |
 | §8.9.1 | [Physical fair cover transfer](preserved-codex/891-physical-fair-cover/README.md) | Actual native bounds from physical covers; not the reverse theorem. |
 | §17.9.6 | [Same-filter reverse graphs](preserved-codex/1796-reverse-graphs/README.md) | Actual readback for supplied dense and multiplication graphs; not arbitrary host construction. |
