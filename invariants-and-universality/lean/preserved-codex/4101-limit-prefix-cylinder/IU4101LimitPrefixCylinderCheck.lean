@@ -1,0 +1,9 @@
+import IU4101LimitPrefixCylinder
+#check IU4101LimitPrefixCylinder.limit_digit_readback
+#print axioms IU4101LimitPrefixCylinder.limit_digit_readback
+#check IU4101LimitPrefixCylinder.limit_prefix_code
+#print axioms IU4101LimitPrefixCylinder.limit_prefix_code
+#check IU4101LimitPrefixCylinder.limit_prefix_cylinder
+#print axioms IU4101LimitPrefixCylinder.limit_prefix_cylinder
+#check IU4101LimitPrefixCylinder.prefix_cylinder_forces
+#print axioms IU4101LimitPrefixCylinder.prefix_cylinder_forces

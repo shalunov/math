@@ -1,0 +1,9 @@
+import IU4101FreezeRoster
+#check IU4101FreezeRoster.roster_code
+#print axioms IU4101FreezeRoster.roster_code
+#check IU4101FreezeRoster.roster_membership
+#print axioms IU4101FreezeRoster.roster_membership
+#check IU4101FreezeRoster.respects_coherence
+#print axioms IU4101FreezeRoster.respects_coherence
+#check IU4101FreezeRoster.whole_roster_freeze
+#print axioms IU4101FreezeRoster.whole_roster_freeze

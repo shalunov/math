@@ -1,0 +1,5 @@
+import DouchaFactorProductCut16410
+#print axioms IU16410.DouchaMixed.metric_product_cut
+#print axioms IU16410.DouchaMixed.dRawAccumulatedCut
+#print axioms IU16410.DouchaMixed.factor_cut_prefix_budget
+#print axioms IU16410.DouchaMixed.factor_product_terminal_cut

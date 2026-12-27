@@ -1,0 +1,9 @@
+import IU4101ContinuationSeparation
+#check IU4101ContinuationSeparation.prefix_slot_reflects
+#print axioms IU4101ContinuationSeparation.prefix_slot_reflects
+#check IU4101ContinuationSeparation.same_tree_after_split
+#print axioms IU4101ContinuationSeparation.same_tree_after_split
+#check IU4101ContinuationSeparation.distinct_trees_disjoint
+#print axioms IU4101ContinuationSeparation.distinct_trees_disjoint
+#check IU4101ContinuationSeparation.frozen_same_tree_injective
+#print axioms IU4101ContinuationSeparation.frozen_same_tree_injective

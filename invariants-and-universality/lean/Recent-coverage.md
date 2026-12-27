@@ -626,6 +626,12 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §16.4.10 | [Actual factor product cut from original budgets](preserved-codex/16410-doucha-factor-product-cut/README.md) | Actual within-factor product cut from the original row cuts and BudgetTape, including zero and positive branches. No mixed cut, norm or whole result. |
+| §4.10.1 | [Actual whole finite path-roster freeze](preserved-codex/4101-freeze-roster/README.md) | One genuine ancestor-closed finite roster matching preserves actual physical ranks and parents across paths under the supplied TreeAction. No arbitrary Core extension. |
+| §4.10.1 | [Actual ordinal rung spacing](preserved-codex/4101-rung-spacing/README.md) | Proves exact nonadjacency of actual allocated continuation rungs on the original ordinal schedule. No range theorem. |
+| §4.10.1 | [Actual continuation slot separation](preserved-codex/4101-continuation-separation/README.md) | Original finite slot numbers reflect prefixes and separate physical continuations after the chosen cutoff. No range theorem. |
+| §4.10.1 | [Actual limit-prefix raw cylinder](preserved-codex/4101-limit-prefix-cylinder/README.md) | One native finite limit path prefix compiles to a single exact signed physical basis cylinder; no Core placement. |
+| §4.10.1 | [Actual high-scalar successor candidate](preserved-codex/4101-physical-candidate/README.md) | Actual typed successor meets supplied separated mixed bit demands with fixed parent and free high visible scalar; no unrestricted separation or Core placement. |
 | §17.9.5 | [Actual ordinary product obstruction](preserved-codex/1795-ordinary-product-obstruction/README.md) | Same-extension graph decoding and product obstruction with supplied ordinary host basis, operations and guest laws. Does not produce arbitrary hosts or same-extension guests; no numbered credit. |
 | §8.9.1 | [Actual failure code for supplied NoComputedInput](preserved-codex/891-no-computed-input-failure-client/README.md) | AD plus the literal premise yields a native failure code without Realizes or a target event law. Does not exclude NoComputedInput or close the whole result. |
 | §16.4.10 | [Actual internal simple-row schedule and execution](preserved-codex/16410-doucha-execute-simple-rows/README.md) | Actual finite internal history removes the original base rows when each maximal residue component contains an exterior, preserving cuts, balance and products. No singleton cleanup, norm or whole result. |

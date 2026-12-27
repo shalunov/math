@@ -1,0 +1,11 @@
+import IU4101RungSpacing
+#check IU4101RungSpacing.run_step
+#print axioms IU4101RungSpacing.run_step
+#check IU4101RungSpacing.cancel_triples
+#print axioms IU4101RungSpacing.cancel_triples
+#check IU4101RungSpacing.painted_runs_no_incidence
+#print axioms IU4101RungSpacing.painted_runs_no_incidence
+#check IU4101RungSpacing.triple_ranks_not_adjacent
+#print axioms IU4101RungSpacing.triple_ranks_not_adjacent
+#check IU4101RungSpacing.allocated_slots_no_incidence
+#print axioms IU4101RungSpacing.allocated_slots_no_incidence

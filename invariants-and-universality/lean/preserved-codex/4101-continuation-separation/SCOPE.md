@@ -1,0 +1,1 @@
+§4.10.1 scoped: literal physical prefix equality reflects every earlier path digit via injection of word enumeration, so a single actual roster cutoff separates old paths at all later original slots; distinct allocated trees are disjoint. No claim of new free placement or arbitrary dense Core.

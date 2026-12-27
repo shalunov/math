@@ -1,0 +1,1 @@
+§4.10.1 scoped: combine all demanded original paths from a true common temporary completion into one actual internally finite roster matching, including across trees. It preserves rank, consistency and every parent relation, and closes under every active parent on left with actual right mates. No temporary-completion producer, new free placement or dense Core claim.

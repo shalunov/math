@@ -1,0 +1,1 @@
+§4.10.1 scoped: an actual named ordinary successor record on the original alphabet/ordered triple carrier realizes all separated mixed physical bit demands. Arbitrarily high viable exposed integer, unchanged parent field, exact scalar recovery and distinct realized records. Visible separation assumed from physical rows; no arbitrary Core claim.

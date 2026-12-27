@@ -1,0 +1,9 @@
+import IU4101PhysicalCandidate
+#check IU4101PhysicalCandidate.realize_code
+#print axioms IU4101PhysicalCandidate.realize_code
+#check IU4101PhysicalCandidate.realized_legal
+#print axioms IU4101PhysicalCandidate.realized_legal
+#check IU4101PhysicalCandidate.distinct_realized
+#print axioms IU4101PhysicalCandidate.distinct_realized
+#check IU4101PhysicalCandidate.actual_successor_candidate
+#print axioms IU4101PhysicalCandidate.actual_successor_candidate
