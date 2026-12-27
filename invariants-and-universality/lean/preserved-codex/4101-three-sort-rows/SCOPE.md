@@ -1,0 +1,1 @@
+Third-cut scoped physical finite-row theorem. From arbitrary consistent finite three frontiers and a valid original signed row, an actual common-table extension renders the row on the original raw chart. No arbitrary dense-set fusion or third RangeInto claim.

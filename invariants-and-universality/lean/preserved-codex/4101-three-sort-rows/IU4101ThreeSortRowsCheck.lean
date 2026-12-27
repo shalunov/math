@@ -1,0 +1,7 @@
+import IU4101ThreeSortRows
+#check IU4101ThreeSortRows.successor_patch_preserves_word
+#print axioms IU4101ThreeSortRows.successor_patch_preserves_word
+#check IU4101ThreeSortRows.rows_of_three_rectangles
+#print axioms IU4101ThreeSortRows.rows_of_three_rectangles
+#check IU4101ThreeSortRows.finite_three_sort_row_extension
+#print axioms IU4101ThreeSortRows.finite_three_sort_row_extension

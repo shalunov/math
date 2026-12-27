@@ -625,6 +625,7 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual signed raw rows from three legal frontiers](preserved-codex/4101-three-sort-rows/README.md) | Actual compatible signed row; no third-cut RangeInto. |
 | §4.10.1 | [Actual three-sort patch of the original raw carrier](preserved-codex/4101-three-sort-physical/README.md) | Actual three-sort raw patch; no dense map. |
 | §4.10.1 | [Actual original three-sort finite rectangle extension](preserved-codex/4101-three-sort-rectangle/README.md) | Actual compatible three-sort finite extension; not the third-cut map. |
 | Appendix A.2.1 | [Actual projected matching and separation](preserved-codex/a21-projected-separation/README.md) | Genuine projected bounds for the original depth-two labels; no physical assembly, Q6, or whole. |
