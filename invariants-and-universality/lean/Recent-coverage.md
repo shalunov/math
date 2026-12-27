@@ -625,6 +625,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §10.7.7 | [Actual oriented surviving occurrence chains](preserved-codex/1077-caprace-oriented-surviving-chains/README.md) | Exact finite occurrence-route intersections and degree-two complement; no topology or whole. |
+| §16.4.10 | [Actual first-order sweep state and bounded internal serial history](preserved-codex/16410-doucha-sweep-states/README.md) | Actual single-step state and bounded internal serial history, before any complete scheduler run. |
 | §4.10.1 | [Actual finite word separating chosen upper classes](preserved-codex/4101-upper-separation-word/README.md) | Actual finite lower-word separation of chosen genuine upper classes. |
 | §4.10.1 | [Actual native deleted-key restriction step](preserved-codex/4101-record-key-filter/README.md) | Actual native deleted-key filtering for the original triples. |
 | §8.11.1 | [Actual same-ω relative model and coded-board transfer](preserved-codex/8111-relative-board-transfer/README.md) | One genuine L[p] for the coded board family; any existing winner transfers. No inner determinacy, lower inequality or whole. |

@@ -1,0 +1,94 @@
++ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true RouteHeads.lean
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.Follows : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : Node f} →
+        {r : List (Dart f)} →
+          {P : PreDiagram f x r} → (D : Pattern P) → D.Occ → List (Pattern.Hue × D.Occ) → D.Occ → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D u x_1 x_2 =>
+  List.brecOn (motive := fun x_3 => D.Occ → D.Occ → Prop) x_1 (Pattern.Follows._f D) u x_2
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.Stroke : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : Node f} →
+        {r : List (Dart f)} → {P : PreDiagram f x r} → (D : Pattern P) → Pattern.Hue → D.Occ → D.Occ → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match (motive := Pattern.Hue → D.Occ → D.Occ → Prop) x_1 with
+  | Pattern.Hue.raw => D.RawStep
+  | Pattern.Hue.bank => D.BankStep
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.pageEnds : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : Node f} →
+        {r : List (Dart f)} → {P : PreDiagram f x r} → (D : Pattern P) → D.PagePiece → D.PageVertex × D.PageVertex :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match x_1 with
+  | Sum.inl e => (Sum.inl (↑e).1, Sum.inl (↑e).2)
+  | Sum.inr (Sum.inl e) => (Sum.inl (↑e).1, Sum.inl (↑e).2)
+  | Sum.inr (Sum.inr a) => (Sum.inr (D.faceLabel a), Sum.inl (D.site a))
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.OnPiece : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : Node f} → {r : List (Dart f)} → {P : PreDiagram f x r} → (D : Pattern P) → D.PagePiece → ℝ × ℝ → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match (motive := D.PagePiece → ℝ × ℝ → Prop) x_1 with
+  | Sum.inl e => D.OnArc e
+  | Sum.inr (Sum.inl e) => D.OnArc e
+  | Sum.inr (Sum.inr a) => D.OnSpoke a
+@Pattern.pair_certificate : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (a : D.Address),
+  ∃! w,
+    D.Follows (D.site a) w (D.site (D.pair a)) ∧
+      (∃ n, List.map Prod.fst w = Pattern.colours n ∧ w.length = 2 * n + 1) ∧
+        (D.site a :: List.map Prod.snd w).Nodup ∧
+          w.length < D.ports.length ∧
+            (∀ i ∈ List.map Prod.snd w, i ≠ D.site (D.pair a) → D.StemOcc i) ∧
+              D.reading (D.site (D.pair a)) = D.reverseArrow (D.reading (D.site a))
+@Pattern.Follows.toChain : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} {D : Pattern P} {i j : D.Occ} {w : List (Pattern.Hue × D.Occ)},
+  D.Follows i w j → ∀ {n : ℕ}, List.map Prod.fst w = Pattern.colours n → D.Chain i w j
+@Pattern.Stroke.symm : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} {D : Pattern P} {i j : D.Occ} {c : Pattern.Hue}, D.Stroke c i j → D.Stroke c j i
+@Pattern.Stroke.unique : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} {D : Pattern P} {i j k : D.Occ} {c : Pattern.Hue}, D.Stroke c i j → D.Stroke c i k → j = k
+@Pattern.Chain.history : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} {D : Pattern P} {i j : D.Occ} {w v : List (Pattern.Hue × D.Occ)},
+  D.Chain i w j → D.FreeOcc i → D.Chain i v j → w = v
+@Pattern.page_piece_readback : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P),
+  Finite D.PageVertex ∧
+    Finite D.PagePiece ∧
+      Function.Injective D.pagePoint ∧
+        (∀ (v : D.PageVertex), ∃ e, D.pageIncident e v) ∧
+          (∀ (e : D.PagePiece),
+              (D.pageEnds e).1 ≠ (D.pageEnds e).2 ∧
+                D.OnPiece e (D.pagePoint (D.pageEnds e).1) ∧ D.OnPiece e (D.pagePoint (D.pageEnds e).2)) ∧
+            (∀ (e : D.PagePiece) (v : D.PageVertex), D.OnPiece e (D.pagePoint v) ↔ D.pageIncident e v) ∧
+              (∀ (e g : D.PagePiece),
+                  e ≠ g →
+                    ∀ (p : ℝ × ℝ),
+                      D.OnPiece e p ∧ D.OnPiece g p ↔
+                        ∃ v, D.pageIncident e v ∧ D.pageIncident g v ∧ p = D.pagePoint v) ∧
+                ∀ (e g : D.PagePiece),
+                  e ≠ g →
+                    (Disjoint {p | D.OnPiece e p} {p | D.OnPiece g p} ↔ ¬∃ v, D.pageIncident e v ∧ D.pageIncident g v)
+@Pattern.site_free : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (a : D.Address), D.FreeOcc (D.site a)
+@Pattern.free_iff_site : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i : D.Occ), D.FreeOcc i ↔ ∃! a, i = D.site a
+@Pattern.bank_degree : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i : D.Occ), (∃! j, D.Stroke Pattern.Hue.bank i j) ↔ D.StemOcc i
+@Pattern.matching : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P), Function.Involutive D.pair ∧ ∀ (a : D.Address), D.pair a ≠ a
+@List.Nodup.get_inj_iff : ∀ {α : Type u_1} {l : List α}, l.Nodup → ∀ {i j : Fin l.length}, l.get i = l.get j ↔ i = j
+@List.get_of_mem : ∀ {α : Type u_1} {a : α} {l : List α}, a ∈ l → ∃ n, l.get n = a
+@List.getElem_cons_succ : ∀ {α : Type u_1} (a : α) (as : List α) (i : ℕ) (h : i + 1 < (a :: as).length),
+  (a :: as)[i + 1] = as[i]
+@List.getElem_map : ∀ {α : Type u_1} {β : Type u_2} (f : α → β) {l : List α} {i : ℕ} {h : i < (List.map f l).length},
+  (List.map f l)[i] = f l[i]
++ sha256sum RouteHeads.lean
+8c871ab4cf7c143845090c5c70d811fa21c76dc0d022fbfa815236b7c13227f9  RouteHeads.lean
++ echo 'lean exit=0'
+lean exit=0
