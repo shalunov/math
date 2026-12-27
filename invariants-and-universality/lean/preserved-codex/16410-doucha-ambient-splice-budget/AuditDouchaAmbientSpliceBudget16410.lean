@@ -1,0 +1,22 @@
+import DouchaAmbientSpliceBudget16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.token_mass_product_scale
+#print axioms IU16410.DouchaMixed.token_mass_zero
+#print axioms IU16410.DouchaMixed.token_mass_cost_add
+#print axioms IU16410.DouchaMixed.tape_mass_budget_step
+#print axioms IU16410.DouchaMixed.tagged_reassociate
+#print axioms IU16410.DouchaMixed.tagged_interchange
+#print axioms IU16410.DouchaMixed.dCommonMassBalanceAt
+#print axioms IU16410.DouchaMixed.two_mass_add_reprice
+#print axioms IU16410.DouchaMixed.mass_balance_change_denom
+#print axioms IU16410.DouchaMixed.mass_cross_step
+#print axioms IU16410.DouchaMixed.dRawSpliceBalance
+#print axioms IU16410.DouchaMixed.ambient_budget_cross_balance
+#print axioms IU16410.DouchaMixed.token_mass_reflect_order
+#print axioms IU16410.DouchaMixed.tagged_cancel_common_right
+#print axioms IU16410.DouchaMixed.radius_sum_strict_left
+#print axioms IU16410.DouchaMixed.cross_balance_upper
+#print axioms IU16410.DouchaMixed.cross_balance_equal_sums
+#print axioms IU16410.DouchaMixed.ambient_positive_splice_budget

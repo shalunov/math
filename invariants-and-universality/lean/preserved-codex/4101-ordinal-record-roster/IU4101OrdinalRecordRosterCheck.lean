@@ -1,0 +1,7 @@
+import IU4101OrdinalRecordRoster
+#check IU4101OrdinalRecordRoster.first_indices_unbounded
+#print axioms IU4101OrdinalRecordRoster.first_indices_unbounded
+#check IU4101OrdinalRecordRoster.ranked_record_code
+#print axioms IU4101OrdinalRecordRoster.ranked_record_code
+#check IU4101OrdinalRecordRoster.actual_record_fiber
+#print axioms IU4101OrdinalRecordRoster.actual_record_fiber

@@ -1,0 +1,7 @@
+import IU4101BottomPhysicalPlacement
+#check IU4101BottomPhysicalPlacement.names_word_code
+#print axioms IU4101BottomPhysicalPlacement.names_word_code
+#check IU4101BottomPhysicalPlacement.generic_pool_cylinder
+#print axioms IU4101BottomPhysicalPlacement.generic_pool_cylinder
+#check IU4101BottomPhysicalPlacement.actual_bottom_vertex
+#print axioms IU4101BottomPhysicalPlacement.actual_bottom_vertex
