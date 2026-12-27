@@ -1,0 +1,5 @@
+# §4.10.1: Conditional fusion and explicit comparison defects
+
+[Witness](src/IU4101FusionWitness.lean) verifies the internally coded Borel graph into an arbitrary Core given the actual aligned batch and the local extension producer. For each cut, failures of preservation or reflection have concrete lost-slot or lost-letter witnesses; the rank-zero-only comparison is proved. Assembly's range theorem also requires absence of explicit record faults. The new sources do not construct the missing general Local producer, discharge all comparison faults, or establish the full numbered theorem.
+
+The original scope, source/object bindings, strict and separate ordinary/paranoid kernel receipts, and fresh checks are preserved. The 716 public sources are independently bound to their archived Git identities at the two matching directory-tree pins. For ContinuationBlock the archived actual import order and source/object binding are authoritative; the earlier incomplete public parent table is retained unchanged. For original logs with location prefixes or numbered parts, see ARCHIVE-DELIVERY.tsv.
