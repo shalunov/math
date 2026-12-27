@@ -1,0 +1,18 @@
+import DouchaAmbientTreeAndBudget16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.selected_row_inside_class
+#print axioms IU16410.DouchaMixed.selected_row_unique_residue
+#print axioms IU16410.DouchaMixed.node_cuts_order
+#print axioms IU16410.DouchaMixed.selected_correction_equal_on_unhit_interval
+#print axioms IU16410.DouchaMixed.ancestor_cuts_outside_selected_node
+#print axioms IU16410.DouchaMixed.ambient_pivot_reconstruct_tree
+#print axioms IU16410.DouchaMixed.selected_first_row_only_own_node
+#print axioms IU16410.DouchaMixed.selected_last_row_only_own_node
+#print axioms IU16410.DouchaMixed.ambient_pivot_preserve_roles
+#print axioms IU16410.DouchaMixed.ambient_pivot_old_endpoint_flags
+#print axioms IU16410.DouchaMixed.ambient_pivot_local_law_iff
+#print axioms IU16410.DouchaMixed.ambient_pivot_pair_roles
+#print axioms IU16410.DouchaMixed.ambient_pivot_tree_from_exact_arms
+#print axioms IU16410.DouchaMixed.ambient_pivot_tree_and_budget

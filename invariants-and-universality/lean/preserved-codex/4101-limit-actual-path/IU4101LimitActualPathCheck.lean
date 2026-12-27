@@ -1,0 +1,9 @@
+import IU4101LimitActualPath
+#check IU4101LimitActualPath.rung_predecessor
+#print axioms IU4101LimitActualPath.rung_predecessor
+#check IU4101LimitActualPath.physical_path_code
+#print axioms IU4101LimitActualPath.physical_path_code
+#check IU4101LimitActualPath.actual_path_from_line
+#print axioms IU4101LimitActualPath.actual_path_from_line
+#check IU4101LimitActualPath.actual_physical_limit_vertex
+#print axioms IU4101LimitActualPath.actual_physical_limit_vertex
