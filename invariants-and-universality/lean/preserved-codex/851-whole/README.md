@@ -1,0 +1,5 @@
+# §8.5.1 — Representation
+
+[`IU851.printed_representation_8_5_1`](src/IU851Representation.lean#L35) proves the printed representation equivalence for arbitrary internal surjections with individually countable fibers in the original membership model with AD. It compares the actual indicator law on every subset in the completion, gives the represented probability, and identifies the canonical fair law using independently checked existence and uniqueness. It assumes neither a selected enumeration of all fibers nor a pre-existing represented law.
+
+The [exact new source order](source-order.tsv), [strict run](receipts/strict.txt), [separate named kernel checks](receipts/named-kernel.txt), [dependent type/axiom audit](receipts/strict-audit.txt), and [141 original named axiom checks](receipts/named-axioms.txt) are included. The 646-entry immutable import manifest is preserved byte-for-byte across its numbered parts; concatenate in the [original crosswalk](ORIGINAL-CROSSWALK.tsv) order to recover the original manifest. Machine path prefixes only were redacted in auxiliary logs with their original hashes retained. No compilation or replay was repeated for publication.

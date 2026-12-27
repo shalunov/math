@@ -599,6 +599,8 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 | 2.3.4 | [IU234Whole](preserved-codex/234-whole/src/IU234Whole.lean) | Both original simultaneous separation readings and both directed harmonic primeness implications. [Exact verification](preserved-codex/234-whole/README.md). |
 | 8.11.3 | [IU8113Whole](preserved-codex/8113-whole/next/src/IU8113Whole.lean#L73) | The actual four-way internal equivalence, with all degree events and moving rather than fixed oracles for the positive-closed and Schnorr tests. [Exact verification](preserved-codex/8113-whole/README.md). |
 
+| 8.5.1 | [IU851Representation](preserved-codex/851-whole/src/IU851Representation.lean#L35) | Printed representation for arbitrary internal countable-fiber surjections, with actual completed indicator law and the canonical fair probability in the same AD model. [Exact verification](preserved-codex/851-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
