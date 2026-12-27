@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.11.1 | [Actual same-ω relative model and coded-board transfer](preserved-codex/8111-relative-board-transfer/README.md) | One genuine L[p] for the coded board family; any existing winner transfers. No inner determinacy, lower inequality or whole. |
+| §4.10.1 | [Actual original-basis Borel successor rho](preserved-codex/4101-successor-digit-borel/README.md) | Actual uniform original-basis Borel successor digit, before record restriction. |
+| §4.10.1 | [Actual finite singleton marker separation](preserved-codex/4101-singleton-restriction/README.md) | Actual internal finite singleton tester separation with repeats. |
 | §16.4.10 | [Actual internal depth roster and four-way sweep schedule](preserved-codex/16410-doucha-sweep-schedule/README.md) | Actual four-way depth schedule, preservation and gapless last identity; no complete sweep or metric theorem. |
 | §4.10.1 | [Actual original successor digit and kernel readout](preserved-codex/4101-successor-digits/README.md) | Exact original successor digit and earlier-parent kernel on true lower letters. |
 | §11.12.2 | [Actual internally countable roster of all point atoms](preserved-codex/11122-countable-point-atoms/README.md) | Same-model roster and all-tier union with exact membership and internal countability; no atomless remainder or whole. |

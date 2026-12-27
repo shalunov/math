@@ -1,0 +1,1 @@
+§4.10.1 scoped original first finite lower restriction witness: actual lower word scanned by true reserved successor singleton markers, exact ordered finite indicator vectors and separation at any original internal finite length (including repetitions and nonstandard lengths). No full record b|U/upper finite witnesses or dense placement.

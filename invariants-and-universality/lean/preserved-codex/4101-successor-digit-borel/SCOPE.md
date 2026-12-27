@@ -1,0 +1,1 @@
+§4.10.1 scope: one genuine founded original-basis Borel digit reader at every true successor, for actual letter membership and literal canonically lifted physical parent. Exact same original rank numbering and raw slot leaf; all finite numeral output tests, no pointwise assumed family. Does not assemble arbitrary finite record restrictions or physical dense Core reindexing.

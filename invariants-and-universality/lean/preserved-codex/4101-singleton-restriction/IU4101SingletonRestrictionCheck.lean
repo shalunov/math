@@ -1,0 +1,9 @@
+import IU4101SingletonRestriction
+#check IU4101SingletonRestriction.profile_read
+#print axioms IU4101SingletonRestriction.profile_read
+#check IU4101SingletonRestriction.checked_profile_exact
+#print axioms IU4101SingletonRestriction.checked_profile_exact
+#check IU4101SingletonRestriction.singleton_word_separates
+#print axioms IU4101SingletonRestriction.singleton_word_separates
+#check IU4101SingletonRestriction.distinct_lower_words_separated
+#print axioms IU4101SingletonRestriction.distinct_lower_words_separated

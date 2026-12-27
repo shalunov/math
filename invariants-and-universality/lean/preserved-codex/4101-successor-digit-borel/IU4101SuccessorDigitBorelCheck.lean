@@ -1,0 +1,7 @@
+import IU4101SuccessorDigitBorel
+#check IU4101SuccessorDigitBorel.member_borel
+#print axioms IU4101SuccessorDigitBorel.member_borel
+#check IU4101SuccessorDigitBorel.parent_borel
+#print axioms IU4101SuccessorDigitBorel.parent_borel
+#check IU4101SuccessorDigitBorel.actual_rho_borel
+#print axioms IU4101SuccessorDigitBorel.actual_rho_borel
