@@ -1,0 +1,30 @@
+# Source and evidence guide
+
+This directory is a delta on the retained Positive1796 sources and immutable public inputs. SHA256SUMS defines the members to preserve together with the index itself. It covers the new normal Lean sources, their logs, dependency ledgers, metadata scripts, environment and check scripts, and the strict logs for missing import builds. Objects, toolchains, public import sources and the original Positive1796 files are external providers. Their hashes in the manifests identify exact external inputs.
+
+## Dependency order
+
+* manifest/pins.tsv gives the main pins. manifest/references.tsv records the printed source, the two ordinary templates and the existing ordinary Hilbert endpoint. manifest/joins.tsv records external comparisons and ledger origins. The ordinary and full Boolean 1795 comparisons are outside the compiled graph.
+* manifest/import-order.tsv gives the joint dependency order and all direct edges, including audit modules. The branch columns mark reachability from PositiveGroups1796, RealPositiveHost1796, ConsistentPositive1796 and JointBounds1796 respectively. manifest/combined-order.tsv is the import graph seen by the joint audit before adding the audit module itself or the separate earlier audits. manifest/group-order.tsv is the earlier group-specific graph.
+* manifest/new-source.tsv gives the 241 proof and 40 audit modules in successful local build order, their literal direct source imports, source paths, sizes, Git blob and SHA-256 values and object hashes. The 281 modules have 874,308 source bytes. Direct edges in import-order.tsv include Lean's implicit Init. Each provider below is resolved by module name and digest.
+* manifest/providers.tsv pins 76 immutable public modules and the 40 checked Positive1796 proof modules. Positive1796 is identified by the digest of its original checksum index in manifest/pins.tsv. Its object path and source-origin ledgers are identified in manifest/external.tsv. The three prior group import examples and ordinary external references are in manifest/retained.tsv. No prior named checks or proofs were replayed.
+* upstream/closure.tsv supplies InternalTopology16411 and its 55-module closure. Thirty-two are shared with Positive1796, two are identical retained objects from FixedCardinal and 21 were missing imports built here. The complete provider order counts the first 32 once. The strict import logs are under upstream/logs.
+* gch/source-order.tsv is the original public constructible GCH supplier ledger concatenated in the order of the two pinned parts. Its SHA-256 is 320afd487bfd48972cf12c2757a499ab75da0522afbaaf4b29e6bcb99e9b44e8. gch/closure.tsv gives the 240 reachable project modules, including 73 shared with Positive1796 and 167 missing objects built in isolation. All 240 local object hashes equal the public object hashes. The last module is ConstructibleGCH16410. The supplier's own separate audit is outside the reachability closure.
+* manifest/standard.tsv identifies 3,403 Lean and Mathlib ecosystem modules with source, object and package hashes or pins. The isolated Mathlib.Tactic.DeriveCountable object is under gch/library. The warm Mathlib installation lacked this object. The initial failed import attempt is preserved as gch/logs/SkolemSyntax16410.missing-derivation. The missing module was compiled from the exact Mathlib pin before the successful SkolemSyntax16410 build. This event concerns a public dependency. All final proof, audit and imported project objects have successful receipts or frozen input references.
+
+## Original verification
+
+Lean 4.35.0 and Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 are pinned. manifest/toolchain.tsv records the original binaries and shared library. The scripts check, checkTop and checkGCH select successively larger provider paths. Each new source was run at trust zero with warnings as errors and both forms of automatic implicits disabled. Each new module then had a separate stock named replay from the output directory. These commands are shown here for a clean verification environment with the specified providers already resolved.
+
+```sh
+cd "$source_directory"
+lean --trust=0 -j2 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$object_directory/$module.olean" "$module.lean"
+cd "$object_directory"
+leanchecker -v "$module"
+```
+
+For independent reconstruction use the package revisions and the ordered provider paths in the ledgers. Each nonstandard project module is a single file named after the module, with its parent directory as module root. Use the exact original retained Positive1796 files. For public modules use the given revision and repository path. Point LEAN_PATH at the fresh object directory, pinned Mathlib package object directories and stock Lean library. The import-order ledger is topological. The saved scripts refer to the original work paths and guard successful source checks. Do not regenerate the audit modules from scripts or overwrite any original evidence when checking elsewhere.
+
+receipts/checks.tsv links each new source to its object and both successful log hashes, byte lengths and exits. receipts/axioms.tsv gives each literal theorem name and reported result. receipts/named.tsv joins the theorem, source Git and SHA, object, strict log, kernel log Git and SHA, and original axiom output. receipts/audits.tsv links each of the 40 audits to the modules it independently inspected. The audits used explicit checks and axiom printouts for 772 named theorems and collected dependencies for 1,574 declarations across the 241 proof modules, rejecting unsafe declarations and any axiom outside propext, Classical.choice and Quot.sound. Kernel replay and the axiom audits are separate checks.
+
+The scripts checkpoint.py, resolve_closure.py and delivery.py derive the evidence indexes from existing files and logs. They do not invoke Lean. The scripts under upstream and gch record the original local provider resolution. The nonmember source directories for public imports can be populated from the pinned ledgers in a clean verification environment.
