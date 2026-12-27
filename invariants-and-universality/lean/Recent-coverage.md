@@ -620,6 +620,10 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.1 | [Exact internal fair product and RandomOver](preserved-codex/11121-internal-fair-product/src/IU11121GenuineProduct.lean) | Same-carrier internal measure and random step for the actual supplied ground data, not the full printed spectrum. |
+| §8.11.1 | [Internal Lusin–Novikov enumeration](preserved-codex/8111-internal-lusin-novikov/src/LN8111Enumeration.lean) | Disjoint partial Borel graphs enumerate all points of each internal countable section; no DC lower direction claimed. |
+| §16.4.11 | [Internal weight from dense centers](preserved-codex/16411-metric-density-basis/MetricDensityBasis16411.lean) | Checked scope only. [Verification](preserved-codex/16411-metric-density-basis/README.md). |
+| §2.2.5 | [Actual disjoint marks](preserved-codex/225-disjoint-marks/IU225DisjointMarks.lean) | Checked scope only. [Verification](preserved-codex/225-disjoint-marks/README.md). |
 | §4.10.1 | [One actual canonical target dictionary](preserved-codex/4101-dictionary/IU4101Dictionary.lean) | The original selector plus Levels/Clash truth sets on one target basis, with both exact basis roles retained in the threshold transfer. Global RangeInto and canonization remain. |
 | §8.5.2 | [All fibres on original fair tapes](preserved-codex/852-fair-tape-fibres/src/K852Final.lean) | Actual same-model bound for all points of each fibre under a supplied sampler graph and matching law; producing the general sampler remains. |
 | §8.11.1 | [Internal DC projection and board codes](preserved-codex/8111-dc-projection/src/D8111Boards.lean) | Actual Borel payoff/board and counterplay codes under the stated Borel incidence and section inputs. No DC lower or whole claim. |
