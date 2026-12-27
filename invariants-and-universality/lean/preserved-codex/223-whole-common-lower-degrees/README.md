@@ -1,0 +1,7 @@
+# Corollary 2.2.3: Common lower degrees
+
+See the [printed-form theorem](whole223/src/IU223Printed.lean#L15), [explicit law using arbitrary representative lifts](whole223/src/IU223Printed.lean#L28), and [original proof notes](whole223/README.md). The independent [named kernel replay](whole223/receipts/IU223Printed.kernel) and [statement and axiom audit](whole223/receipts/IU223PrintedAudit.strict) are unchanged. This is a local Lean 4.35.0 verification, not a hosted verdict.
+
+The three exact original source stages are [projection223](projection223/README.md), [fixed223](fixed223/README.md) and [whole223](whole223/README.md). The final import graph has 623 production modules: 543 exact already-public donors, 75 retained local predecessors and five final proof modules. Two final audit clients are recorded separately. No archive containers or compiled objects are tracked.
+
+[ARCHIVE-DELIVERY.tsv](ARCHIVE-DELIVERY.tsv) binds all 308 original normal files to ordered public paths, preserved byte lengths, and exact SHA-256 and Git identities. Concatenate listed parts in order and restore historical paths only when recorded: `@ORIGINAL_WORKSPACE_ROOT@/` to `/workspace/`, `@ORIGINAL_TMP_ROOT@/` to `/tmp/`, and `@ORIGINAL_SHARED_MEMORY_ROOT@/` to `/dev/shm/`. The three original checksums are [projection](projection223/SHA256SUMS), [fixed](fixed223/SHA256SUMS), and [whole](whole223/SHA256SUMS). All Lean bytes are unchanged.
