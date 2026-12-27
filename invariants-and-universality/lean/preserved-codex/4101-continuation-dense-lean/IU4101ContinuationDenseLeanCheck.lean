@@ -1,0 +1,7 @@
+import IU4101ContinuationDenseLean
+#check IU4101ContinuationDenseLean.raw_limit_maps
+#print axioms IU4101ContinuationDenseLean.raw_limit_maps
+#check IU4101ContinuationDenseLean.late_unequal
+#print axioms IU4101ContinuationDenseLean.late_unequal
+#check IU4101ContinuationDenseLean.run_extends_word
+#print axioms IU4101ContinuationDenseLean.run_extends_word

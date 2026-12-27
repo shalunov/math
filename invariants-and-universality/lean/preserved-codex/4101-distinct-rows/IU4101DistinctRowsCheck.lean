@@ -1,0 +1,7 @@
+import IU4101DistinctRows
+#check IU4101DistinctRows.projection
+#print axioms IU4101DistinctRows.projection
+#check IU4101DistinctRows.actual_rows
+#print axioms IU4101DistinctRows.actual_rows
+#check IU4101DistinctRows.canonical_rows_separate
+#print axioms IU4101DistinctRows.canonical_rows_separate

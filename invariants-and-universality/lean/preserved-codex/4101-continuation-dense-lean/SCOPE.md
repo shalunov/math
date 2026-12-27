@@ -1,0 +1,1 @@
+True old-path transport assembly: raw path maps on actual X; unique later slots after one physical difference; actual model-finite path run extends original word as a prefix. No arbitrary Core placement.

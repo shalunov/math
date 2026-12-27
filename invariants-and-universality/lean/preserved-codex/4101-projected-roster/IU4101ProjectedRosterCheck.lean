@@ -1,0 +1,3 @@
+import IU4101ProjectedRoster
+#check IU4101ProjectedRoster.projected_roster
+#print axioms IU4101ProjectedRoster.projected_roster

@@ -1,0 +1,1 @@
+Actually discharges all finite old-path continuation geometry using literal canonical old match dedup and true split below the original physical guard, without assuming fresh target slots or inventing copies.

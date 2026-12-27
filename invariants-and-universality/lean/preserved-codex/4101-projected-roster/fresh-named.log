@@ -1,0 +1,62 @@
+IU4101ProjectedRoster.projected_roster.{u} {M : IU823FO.Model} {P : IU4101PhysicalTopology.RawPlan M}
+  {L W V x v y : M.obj} (trees : IU4102.Native.AddressTrees M.omega P.a L W)
+  (act : IU4102.Native.TreeAction M.omega P.a L W V) {w k : IU823FO.N M}
+  (old : IU4101TemporaryTreeCompletion.ClosedShape P L W w)
+  (rows :
+    IU4101FreezeRoster.Rows P L W V (IU4101ExtractOldPaths.ranks P w) (IU4101ExtractOldPaths.traces P x w false)
+      (IU4101ExtractOldPaths.traces P v w true) (IU823FO.lo (IU4101ExtractOldPaths.chosen P w)))
+  (hy : M.mem y P.X)
+  (rankSafe :
+    ∀ (a j d : IU823FO.N M),
+      a < IU823FO.lo (IU4101WholeRosterCutoff.touchedRanks w) →
+        j < IU823FO.lo (IU4101ExtractOldPaths.chosen P w) →
+          IU823FO.S k ≤ d →
+            IU4101SafeRungCutoff.Safe
+              (IU4101RawPayload.rank P.I (IU823FO.look (IU4101WholeRosterCutoff.touchedRanks w) a))
+              (IU4101RawPayload.rank P.I
+                (IU4101LimitMarkerDigits.rungIndex P L (IU4101FreezeRoster.ranked (IU4101ExtractOldPaths.ranks P w) j)
+                  d)))
+  (separated :
+    ∀ (z : M.obj) (t : Bool),
+      z = x ∧ t = false ∨ z = v ∧ t = true →
+        ∀ (j l : IU823FO.N M),
+          j < IU823FO.lo (IU4101ExtractOldPaths.chosen P w) →
+            l < IU823FO.lo (IU4101ExtractOldPaths.chosen P w) →
+              IU4101FreezeRoster.ranked (IU4101ExtractOldPaths.ranks P w) j =
+                  IU4101FreezeRoster.ranked (IU4101ExtractOldPaths.ranks P w) l →
+                IU823FO.read M (IU4101ExtractOldPaths.traces P z w t) j.v ≠
+                    IU823FO.read M (IU4101ExtractOldPaths.traces P z w t) l.v →
+                  IU4101PhysicalFreeze.slot P L W (IU4101FreezeRoster.ranked (IU4101ExtractOldPaths.ranks P w) j)
+                      (IU823FO.read M (IU4101ExtractOldPaths.traces P z w t) j.v) k ≠
+                    IU4101PhysicalFreeze.slot P L W (IU4101FreezeRoster.ranked (IU4101ExtractOldPaths.ranks P w) l)
+                      (IU823FO.read M (IU4101ExtractOldPaths.traces P z w t) l.v) k)
+  (distinctSrc :
+    ∀ (j l : IU823FO.N M),
+      j < l →
+        l < IU4101DistinctRows.len P w →
+          IU4101FreezeRoster.ranked (IU4101DistinctRows.rankRows P w) j =
+              IU4101FreezeRoster.ranked (IU4101DistinctRows.rankRows P w) l →
+            IU823FO.read M (IU4101ProjectedRoster.Out P x w false) j.v ≠
+              IU823FO.read M (IU4101ProjectedRoster.Out P x w false) l.v)
+  (agree :
+    ∀ (j l : IU823FO.N M),
+      j < IU823FO.lo (IU4101ExtractOldPaths.chosen P w) →
+        l < IU823FO.S k →
+          IU823FO.read M
+              (IU4101LimitLocation.rawPath
+                (IU4101RawPayload.rank P.I (IU4101FreezeRoster.ranked (IU4101ExtractOldPaths.ranks P w) j)) y
+                (IU823FO.hi (IU823FO.hi (IU4101ExtractOldPaths.pairAt P w j))))
+              l.v =
+            IU823FO.read M
+              (IU4101LimitLocation.rawPath
+                (IU4101RawPayload.rank P.I (IU4101FreezeRoster.ranked (IU4101ExtractOldPaths.ranks P w) j)) v
+                (IU823FO.hi (IU823FO.hi (IU4101ExtractOldPaths.pairAt P w j))))
+              l.v) :
+  have ww :=
+    IU4101OrderedNumericWords.append w
+      (IU4101FreezeRoster.freezeRoster P L W (IU4101ExtractOldPaths.ranks P w)
+        (IU4101ExtractOldPaths.traces P x w false) (IU4101ExtractOldPaths.traces P v w true) (IU823FO.S k)
+        (IU823FO.lo (IU4101ExtractOldPaths.chosen P w)));
+  IU4101ContinuationRoster.Roster P L W (IU4101DistinctRows.rankRows P w) (IU4101ProjectedRoster.Out P x w false)
+    (IU4101ProjectedRoster.Out P y w true) ww (IU823FO.S k) (IU4101DistinctRows.len P w)
+'IU4101ProjectedRoster.projected_roster' depends on axioms: [propext, Classical.choice, Quot.sound]

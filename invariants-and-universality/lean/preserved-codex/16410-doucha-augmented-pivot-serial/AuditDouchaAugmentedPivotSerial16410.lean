@@ -1,0 +1,23 @@
+import DouchaAugmentedPivotSerial16410
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option warningAsError true
+#print axioms IU16410.DouchaMixed.dRawProcessedPivotMarks
+#print axioms IU16410.DouchaMixed.raw_processed_pivot_marks_iff
+#print axioms IU16410.DouchaMixed.dRawFuturePivotSeed
+#print axioms IU16410.DouchaMixed.raw_future_pivot_seed_iff
+#print axioms IU16410.DouchaMixed.augmented_pivot_box_exists
+#print axioms IU16410.DouchaMixed.AugmentedPivotBox.cover
+#print axioms IU16410.DouchaMixed.dRawAugmentedPivotGood
+#print axioms IU16410.DouchaMixed.raw_augmented_pivot_good_iff
+#print axioms IU16410.DouchaMixed.augmented_pivot_good_graph_exists
+#print axioms IU16410.DouchaMixed.augmented_pivot_stage_sub
+#print axioms IU16410.DouchaMixed.AugmentedPivotGoodGraph.read_pack
+#print axioms IU16410.DouchaMixed.AugmentedPivotGoodGraph.publish_pack
+#print axioms IU16410.DouchaMixed.dRawMarkedCorePivotEdge
+#print axioms IU16410.DouchaMixed.marked_core_pivot_edge_of_step
+#print axioms IU16410.DouchaMixed.dRawIndexedAugmentedPivotEdge
+#print axioms IU16410.DouchaMixed.indexed_augmented_pivot_graph_exists
+#print axioms IU16410.DouchaMixed.AugmentedPivotGoodGraph.decode_shape
+#print axioms IU16410.DouchaMixed.augmented_pivot_advance_pack
+#print axioms IU16410.DouchaMixed.augmented_pivot_stage_serial

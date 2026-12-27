@@ -1,0 +1,3 @@
+import IU4101FrozenSplitTrial
+#check IU4101FrozenSplitTrial.actual_split_trial
+#print axioms IU4101FrozenSplitTrial.actual_split_trial
