@@ -625,6 +625,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Probability lower bound for actual rational open covers](preserved-codex/11122-rational-open-cover-lower-bound/README.md) | Same-V ν(A) is contained in the actual cover-cost cut for measurable A ⊆ U. No reverse inequality, outer preservation or whole. |
+| §10.7.7 | [Actual signed address rotation and orbit readback](preserved-codex/1077-caprace-signed-address-rotation/README.md) | True original occurrence cycles and signed address orbit images, not planarity or whole. |
+| §16.4.10 | [Actual first-order interval-tree induction interface](preserved-codex/16410-doucha-fo-tree-induction/README.md) | Exact first-order tree and balance tests plus internal exterior-count induction; the step remains separate. |
 | §8.9.1 | [Actual AD excludes MissingSmallTest](preserved-codex/891-not-missing-small-test/README.md) | Genuine NullOutputs plus PrefixDetection in one small test; no NoComputedInput or whole. |
 | §4.10.1 | [Actual same-source truth equations at all internal ranks](preserved-codex/4101-uniform-rank-equations/README.md) | Actual root, arbitrary successor, and nonzero limit truth equations on the original slots. |
 | §4.10.1 | [Actual uniform original raw-test leaf circuit](preserved-codex/4101-uniform-raw-leaf/README.md) | Actual source-basis RawTest leaves uniformly over the original internal ordinal labels. |

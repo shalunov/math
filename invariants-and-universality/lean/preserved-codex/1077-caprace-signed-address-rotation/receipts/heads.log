@@ -1,0 +1,102 @@
++ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true RotationHeads.lean
+def IU1077.Cap.Development.Incidence.following : Fin 3 → Fin 3 :=
+fun x =>
+  match x with
+  | 0 => 1
+  | 1 => 2
+  | 2 => 0
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Pattern.Address : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} → {x : Node f} → {r : List (Dart f)} → {P : PreDiagram f x r} → Pattern P → Type :=
+fun {G} [Group G] {f} {x} {r} {P} D => D.Face × Fin 3 ⊕ Fin D.perimeter.length
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.atSide : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : Node f} → {r : List (Dart f)} → {P : PreDiagram f x r} → (D : Pattern P) → D.Address → D.Arrow :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match x_1 with
+  | Sum.inl (i, j) => D.side (D.tile i) j
+  | Sum.inr k => D.reverseArrow (D.perimeter.get k)
+@Pattern.matching : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P), Function.Involutive D.pair ∧ ∀ (a : D.Address), D.pair a ≠ a
+@Pattern.pair_read : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (a : D.Address), D.atSide (D.pair a) = D.reverseArrow (D.atSide a)
+@Pattern.oriented_tile : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (i : D.Face),
+  D.Walk D.root (D.corner (D.tile i) 0) (D.path (D.tile i)) ∧
+    List.map D.readArrow (D.path (D.tile i)) = (D.tile i).face.stem ∧
+      ∀ (j : Fin 3),
+        D.side (D.tile i) j ∈ D.edges ∧
+          D.tip (D.side (D.tile i) j) = D.corner (D.tile i) (following j) ∧
+            D.readArrow (D.side (D.tile i) j) = (D.tile i).face.side j ∧
+              D.readPoint (D.corner (D.tile i) j) = (D.tile i).face.corner j
+@Pattern.literal_boundary : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P), D.Walk D.root D.root D.perimeter ∧ List.map D.readArrow D.perimeter = r
+@Pattern.equiv_address : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (a : D.Address),
+  ↑(D.cornerEquiv (D.joint ↑(D.site a))) = D.tail (D.atSide a) ∧
+    ↑(D.cornerEquiv (D.joint (↑(D.site a) + 1))) = D.tip (D.atSide a)
+@Pattern.inverse_address : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (a : D.Address),
+  D.fromPoint (D.tail (D.atSide a)) = D.joint ↑(D.site a) ∧ D.fromPoint (D.tip (D.atSide a)) = D.joint (↑(D.site a) + 1)
+@Pattern.joint_pair : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P) (a : D.Address),
+  D.joint ↑(D.site (D.pair a)) = D.joint (↑(D.site a) + 1) ∧ D.joint (↑(D.site (D.pair a)) + 1) = D.joint ↑(D.site a)
+@Pattern.ordered_pairing : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P),
+  (∀ (i j k l : Fin D.ports.length),
+      i < j →
+        j < k →
+          k < l →
+            ¬(D.ports[k] = mate D.ports[i] ∧ D.ports[l] = mate D.ports[j]) ∧
+              ¬(D.bankMate i = some k ∧ D.bankMate j = some l)) ∧
+    (∀ (i : D.Occ), ∃! j, D.Stroke Pattern.Hue.raw i j) ∧
+      (∀ (i j : D.Occ), D.bankMate i = some j → i ≠ j ∧ D.bankMate j = some i) ∧
+        (∀ (i : D.Occ), (∃! j, D.Stroke Pattern.Hue.bank i j) ↔ D.StemOcc i) ∧
+          (∀ (i : D.Occ), D.bankMate i = none ↔ ∃! a, i = D.site a) ∧
+            (∀ (a : D.Address), D.reading (D.site a) = D.atSide a) ∧
+              (∀ (a b : D.Address),
+                  (∃ w n, D.Follows (D.site a) w (D.site b) ∧ List.map Prod.fst w = Pattern.colours n) ↔ b = D.pair a) ∧
+                ∀ (a : D.Address),
+                  ∃! w,
+                    D.Follows (D.site a) w (D.site (D.pair a)) ∧
+                      (∃ n, List.map Prod.fst w = Pattern.colours n ∧ w.length = 2 * n + 1) ∧
+                        (D.site a :: List.map Prod.snd w).Nodup ∧
+                          w.length < D.ports.length ∧
+                            (∀ i ∈ List.map Prod.snd w, i ≠ D.site (D.pair a) → D.StemOcc i) ∧
+                              D.reading (D.site (D.pair a)) = D.reverseArrow (D.reading (D.site a))
+@Pattern.corner_crosswalk : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : Node f} {r : List (Dart f)}
+  {P : PreDiagram f x r} (D : Pattern P),
+  (∀ (z : D.Joint), D.cornerEquiv.symm (D.cornerEquiv z) = z) ∧
+    (∀ (y : ↑D.vertices), D.cornerEquiv (D.cornerEquiv.symm y) = y) ∧
+      ↑(D.cornerEquiv (D.joint 0)) = D.root ∧
+        ↑(D.cornerEquiv (D.joint D.ports.length)) = D.root ∧
+          (∀ i ≤ D.faces.length, ↑(D.cornerEquiv (D.joint (D.offset i))) = D.root) ∧
+            (D.ports = [] → ∀ (y : ↑D.vertices), ↑y = D.root) ∧
+              (∀ (i : D.Occ),
+                  ↑(D.cornerEquiv (D.joint ↑i)) = D.point (some (D.port i)) ∧
+                    ↑(D.cornerEquiv (D.joint ↑i)) = D.tail (D.reading i) ∧
+                      ↑(D.cornerEquiv (D.joint (↑i + 1))) = D.tip (D.reading i)) ∧
+                (∀ (a : D.Address),
+                    ↑(D.cornerEquiv (D.joint ↑(D.site a))) = D.tail (D.atSide a) ∧
+                      ↑(D.cornerEquiv (D.joint (↑(D.site a) + 1))) = D.tip (D.atSide a)) ∧
+                  (∀ (v w : Raw.Vertex D.ports), Relation.EqvGen D.Splice v w ↔ D.rawPoint v = D.rawPoint w) ∧
+                    ∀ (u v : Option (Port f)), D.Tie u v → D.Used u ∧ D.Used v
+Equiv.Perm.SameCycle.exists_pow_eq'.{u_2} {α : Type u_2} {f : Equiv.Perm α} {x y : α} [Finite α] :
+  f.SameCycle x y → ∃ i < orderOf f, (f ^ i) x = y
+Equiv.Perm.SameCycle.exists_nat_pow_eq.{u_2} {α : Type u_2} {f : Equiv.Perm α} {x y : α} [Finite α]
+  (h : f.SameCycle x y) : ∃ i, (f ^ i) x = y
+Equiv.Perm.SameCycle.setoid.{u_2} {α : Type u_2} (f : Equiv.Perm α) : Setoid α
+Equiv.Perm.SameCycle.pow_right.{u_2} {α : Type u_2} {f : Equiv.Perm α} {x y : α} {n : ℕ} :
+  f.SameCycle x y → f.SameCycle x ((f ^ n) y)
+Equiv.Perm.mul_apply.{u_4} {α : Type u_4} (f g : Equiv.Perm α) (x : α) : (f * g) x = f (g x)
+Equiv.Perm.one_apply.{u_4} {α : Type u_4} (x : α) : 1 x = x
+Fin.val_rev {n : ℕ} (i : Fin n) : ↑i.rev = n - (↑i + 1)
+Quotient.inductionOn.{u} {α : Sort u} {s : Setoid α} {motive : Quotient s → Prop} (q : Quotient s)
+  (h : ∀ (a : α), motive ⟦a⟧) : motive q
++ sha256sum RotationHeads.lean
+9cb01502d2f4ab94a5cab6783e07714095c42ea085e48bb8fab13cc81978358e  RotationHeads.lean
++ echo 'lean exit=0'
+lean exit=0

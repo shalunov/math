@@ -1,0 +1,654 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o original-workspace/seeddev/rotation/verified.RrGBLIej/Audit1077Rotation.olean Audit1077Rotation.lean
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext : {n : ℕ} → Fin n → Fin n :=
+fun {n} i => ⟨if ↑i + 1 < n then ↑i + 1 else 0, ⋯⟩
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev : {n : ℕ} → Fin n → Fin n :=
+fun {n} i => ⟨if ↑i = 0 then n - 1 else ↑i - 1, ⋯⟩
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → Equiv.Perm D.Address :=
+fun {G} [Group G] {f} {x} {r} {P} D =>
+  {
+    toFun := fun x_1 =>
+      match x_1 with
+      | Sum.inl (u, j) => Sum.inl (u, IU1077.Cap.Development.Incidence.following j)
+      | Sum.inr k => Sum.inr (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev k),
+    invFun := fun x_1 =>
+      match x_1 with
+      | Sum.inl (u, j) =>
+        Sum.inl (u, IU1077.Cap.Development.Incidence.following (IU1077.Cap.Development.Incidence.following j))
+      | Sum.inr k => Sum.inr (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext k),
+    left_inv := ⋯, right_inv := ⋯ }
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.tau : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → Equiv.Perm D.Address :=
+fun {G} [Group G] {f} {x} {r} {P} D => { toFun := D.pair, invFun := D.pair, left_inv := ⋯, right_inv := ⋯ }
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.rho : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → Equiv.Perm D.Address :=
+fun {G} [Group G] {f} {x} {r} {P} D => Equiv.trans D.tau D.sigma
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.onRim : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Face → Fin 3 → D.Address :=
+fun {G} [Group G] {f} {x} {r} {P} D u j => Sum.inl (u, j)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.onExterior : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → Fin D.perimeter.length → D.Address :=
+fun {G} [Group G] {f} {x} {r} {P} D i => Sum.inr i.rev
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.walkCut : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Point → List D.Arrow → ℕ → D.Point :=
+fun {G} [Group G] {f} {x} {r} {P} D v l n => (Option.map D.tail l[n]?).getD v
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Pattern.SignedFace : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            IU1077.Cap.Development.Incidence.Sewing.Pattern P → Type :=
+fun {G} [Group G] {f} {x} {r} {P} D => D.Face ⊕ PLift (0 < D.perimeter.length)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Address → D.SignedFace :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match x_1 with
+  | Sum.inl (u, snd) => Sum.inl u
+  | Sum.inr k => Sum.inr { down := ⋯ }
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.faceStart : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.SignedFace → D.Address :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match x_1 with
+  | Sum.inl u => Sum.inl (u, 0)
+  | Sum.inr { down := hn } => D.onExterior ⟨0, hn⟩
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Pattern.SigmaOrbit : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            IU1077.Cap.Development.Incidence.Sewing.Pattern P → Type :=
+fun {G} [Group G] {f} {x} {r} {P} D => Quotient (Equiv.Perm.SameCycle.setoid D.sigma)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.sigmaClass : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Address → D.SigmaOrbit :=
+fun {G} [Group G] {f} {x} {r} {P} D a => ⟦a⟧
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.signedEquiv : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.SigmaOrbit ≃ D.SignedFace :=
+fun {G} [Group G] {f} {x} {r} {P} D =>
+  { toFun := Quotient.lift D.faceLabel ⋯, invFun := fun t => D.sigmaClass (D.faceStart t), left_inv := ⋯,
+    right_inv := ⋯ }
+@[reducible] def IU1077.Cap.Development.Incidence.Sewing.Pattern.RhoOrbit : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            IU1077.Cap.Development.Incidence.Sewing.Pattern P → Type :=
+fun {G} [Group G] {f} {x} {r} {P} D => Quotient (Equiv.Perm.SameCycle.setoid D.rho)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Address → D.RhoOrbit :=
+fun {G} [Group G] {f} {x} {r} {P} D a => ⟦a⟧
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.orbitCorner : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.RhoOrbit → D.Joint :=
+fun {G} [Group G] {f} {x} {r} {P} D => Quotient.lift (fun a => D.joint ↑(D.site a)) ⋯
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.orbitVertex : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.RhoOrbit → ↑D.vertices :=
+fun {G} [Group G] {f} {x} {r} {P} D q => D.cornerEquiv (D.orbitCorner q)
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.prev_next : ∀ {n : ℕ} (i : Fin n),
+  IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev
+      (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext i) =
+    i
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.prev_next' depends on axioms: [propext, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.next_prev : ∀ {n : ℕ} (i : Fin n),
+  IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext
+      (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev i) =
+    i
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.next_prev' depends on axioms: [propext, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.prev_rev : ∀ {n : ℕ} (i : Fin n),
+  IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev i.rev =
+    (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext i).rev
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.prev_rev' depends on axioms: [propext, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_triangle : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3), D.sigma (Sum.inl (u, j)) = Sum.inl (u, IU1077.Cap.Development.Incidence.following j)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_exterior : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (k : Fin D.perimeter.length),
+  D.sigma (Sum.inr k) = Sum.inr (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev k)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.inverse_triangle : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (u : D.Face) (j : Fin 3),
+  (Equiv.symm D.sigma) (Sum.inl (u, j)) =
+    Sum.inl (u, IU1077.Cap.Development.Incidence.following (IU1077.Cap.Development.Incidence.following j))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.inverse_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.inverse_exterior : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (k : Fin D.perimeter.length),
+  (Equiv.symm D.sigma) (Sum.inr k) = Sum.inr (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext k)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.inverse_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.tau_pair : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address),
+  D.tau a = D.pair a ∧ D.tau (D.tau a) = a ∧ D.tau a ≠ a ∧ D.atSide (D.tau a) = D.reverseArrow (D.atSide a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.tau_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_apply : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.rho a = D.sigma (D.pair a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_inverse : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), (Equiv.symm D.rho) a = D.pair ((Equiv.symm D.sigma) a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_index : ∀ {α : Type} {n : ℕ} (s : Equiv.Perm α) (c : Fin n → α),
+  (∀ (i : Fin n), s (c i) = c (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext i)) →
+    ∀ (hn : 0 < n) (i : Fin n), (s ^ ↑i) (c ⟨0, hn⟩) = c i
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_class : ∀ {α : Type} {n : ℕ} (s : Equiv.Perm α) (c : Fin n → α),
+  (∀ (i : Fin n), s (c i) = c (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext i)) →
+    ∀ [Finite α] (i : Fin n) (b : α), s.SameCycle (c i) b ↔ ∃ j, b = c j
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_least : ∀ {α : Type} {n : ℕ} (s : Equiv.Perm α) (c : Fin n → α),
+  (∀ (i : Fin n), s (c i) = c (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext i)) →
+    Function.Injective c → ∀ (i : Fin n), (s ^ n) (c i) = c i ∧ ∀ (m : ℕ), 0 < m → m < n → (s ^ m) (c i) ≠ c i
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.onRim_step : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3),
+  D.sigma (D.onRim u j) = D.onRim u (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext j)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.onRim_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_power : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3), (D.sigma ^ ↑j) (Sum.inl (u, 0)) = Sum.inl (u, j)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_class : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3) (b : D.Address), D.sigma.SameCycle (Sum.inl (u, j)) b ↔ ∃ k, b = Sum.inl (u, k)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_least : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3),
+  (D.sigma ^ 3) (Sum.inl (u, j)) = Sum.inl (u, j) ∧
+    ∀ (m : ℕ), 0 < m → m < 3 → (D.sigma ^ m) (Sum.inl (u, j)) ≠ Sum.inl (u, j)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_least' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.onExterior_step : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (i : Fin D.perimeter.length),
+  D.sigma (D.onExterior i) = D.onExterior (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext i)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.onExterior_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_power : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (hn : 0 < D.perimeter.length) (i : Fin D.perimeter.length), (D.sigma ^ ↑i) (Sum.inr ⟨0, hn⟩.rev) = Sum.inr i.rev
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_class : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (k : Fin D.perimeter.length) (b : D.Address), D.sigma.SameCycle (Sum.inr k) b ↔ ∃ j, b = Sum.inr j
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_least : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (k : Fin D.perimeter.length),
+  (D.sigma ^ D.perimeter.length) (Sum.inr k) = Sum.inr k ∧
+    ∀ (m : ℕ), 0 < m → m < D.perimeter.length → (D.sigma ^ m) (Sum.inr k) ≠ Sum.inr k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_least' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_wrap : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (hn : 0 < D.perimeter.length), D.sigma (Sum.inr ⟨0, hn⟩) = Sum.inr ⟨D.perimeter.length - 1, ⋯⟩
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_wrap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_singleton : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  D.perimeter.length = 1 → ∀ (k : Fin D.perimeter.length), D.sigma (Sum.inr k) = Sum.inr k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_exterior : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  D.perimeter.length = 0 → IsEmpty (Fin D.perimeter.length) ∧ ∀ (a : D.Address), ∃ u j, a = Sum.inl (u, j)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.first_cut : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : IU1077.Cap.Development.Incidence.Sewing.Pattern P}
+  {u v : D.Point} {l : List D.Arrow}, D.Walk u v l → D.walkCut v l 0 = u
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.first_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.after_cut : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : IU1077.Cap.Development.Incidence.Sewing.Pattern P}
+  {u v : D.Point} {l : List D.Arrow}, D.Walk u v l → ∀ (i : Fin l.length), D.walkCut v l (↑i + 1) = D.tip (l.get i)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.after_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.cyclic_cut : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} {D : IU1077.Cap.Development.Incidence.Sewing.Pattern P}
+  {v : D.Point} {l : List D.Arrow},
+  D.Walk v v l →
+    ∀ (i : Fin l.length),
+      D.tail (l.get (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicNext i)) = D.tip (l.get i)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.cyclic_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_walk : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  D.Walk D.root D.root (List.ofFn fun i => D.atSide (D.onExterior i)) ∧
+    (List.ofFn fun i => D.atSide (D.onExterior i)) = List.map D.reverseArrow D.perimeter.reverse
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_walk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.rim_walk : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face), D.Walk (D.corner (D.tile u) 0) (D.corner (D.tile u) 0) (List.ofFn fun j => D.atSide (D.onRim u j))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.rim_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_continuity : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (u : D.Face) (j : Fin 3),
+  D.tail (D.atSide (D.sigma (Sum.inl (u, j)))) = D.tip (D.atSide (Sum.inl (u, j)))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_continuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_continuity : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (k : Fin D.perimeter.length),
+  D.tail (D.atSide (D.sigma (Sum.inr k))) = D.tip (D.atSide (Sum.inr k))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_continuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_endpoints : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.tail (D.atSide (D.sigma a)) = D.tip (D.atSide a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_joint : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.joint ↑(D.site (D.sigma a)) = D.joint (↑(D.site a) + 1)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_joint : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.joint ↑(D.site (D.rho a)) = D.joint ↑(D.site a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_tail : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.tail (D.atSide (D.rho a)) = D.tail (D.atSide a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel_start : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (t : D.SignedFace), D.faceLabel (D.faceStart t) = t
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel_exact : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a b : D.Address), D.sigma.SameCycle a b ↔ D.faceLabel a = D.faceLabel b
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.signed_triangle : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face) (j : Fin 3), D.signedEquiv (D.sigmaClass (Sum.inl (u, j))) = Sum.inl u
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.signed_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.signed_exterior : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (k : Fin D.perimeter.length), D.signedEquiv (D.sigmaClass (Sum.inr k)) = Sum.inr { down := ⋯ }
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.signed_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_exists : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  (∃ q t, D.signedEquiv q = Sum.inr t) ↔ 0 < D.perimeter.length
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.zero_perimeter : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  D.perimeter.length = 0 →
+    IsEmpty (Fin D.perimeter.length) ∧
+      (∀ (a : D.Address), ∃ u j, a = Sum.inl (u, j)) ∧ ∀ (q : D.SigmaOrbit), ∃! u, D.signedEquiv q = Sum.inl u
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.zero_perimeter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.positive_perimeter : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  0 < D.perimeter.length → ∃! q, ∀ (k : Fin D.perimeter.length), D.sigmaClass (Sum.inr k) = q
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.positive_perimeter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.finite_orbits : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  Finite D.RhoOrbit
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.finite_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_eq_iff : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a b : D.Address), D.orbit a = D.orbit b ↔ ∃ m < orderOf D.rho, (D.rho ^ m) a = b
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_step : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.orbit (D.rho a) = D.orbit a
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.tip_orbit : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), D.orbit (D.sigma a) = D.orbit (D.pair a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.tip_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_power_joint : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address) (m : ℕ), D.joint ↑(D.site ((D.rho ^ m) a)) = D.joint ↑(D.site a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.rho_power_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_respects_joint : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a b : D.Address),
+  D.rho.SameCycle a b → D.joint ↑(D.site a) = D.joint ↑(D.site b)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_respects_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_corner : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address),
+  D.orbitCorner (D.orbit a) = D.joint ↑(D.site a) ∧
+    D.orbitCorner (D.orbit (D.pair a)) = D.joint (↑(D.site a) + 1) ∧
+      D.orbitCorner (D.orbit (D.sigma a)) = D.joint (↑(D.site a) + 1)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_corner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_tail : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address), ↑(D.orbitVertex (D.orbit a)) = D.tail (D.atSide a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_tip : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (a : D.Address),
+  ↑(D.orbitVertex (D.orbit (D.pair a))) = D.tip (D.atSide a) ∧
+    ↑(D.orbitVertex (D.orbit (D.sigma a))) = D.tip (D.atSide a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_image : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (y : ↑D.vertices), y ∈ Set.range D.orbitVertex ↔ ∃ a, D.tail (D.atSide a) = ↑y
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.no_side_orbits : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  D.faces.length = 0 → D.perimeter.length = 0 → IsEmpty D.RhoOrbit
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.no_side_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_contour_orbits : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  D.ports = [] → IsEmpty D.RhoOrbit ∧ ∀ (y : ↑D.vertices), ↑y = D.root
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_contour_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_lap : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face), (List.ofFn fun j => D.atSide ((D.sigma ^ ↑j) (Sum.inl (u, 0)))) = D.outline (D.tile u).rim
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_lap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_darts : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (u : D.Face),
+  (List.ofFn fun j => D.readArrow (D.atSide ((D.sigma ^ ↑j) (Sum.inl (u, 0))))) = List.ofFn (D.tile u).face.side
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_darts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_lap : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (hn : 0 < D.perimeter.length),
+  (List.ofFn fun i => D.atSide ((D.sigma ^ ↑i) (Sum.inr ⟨0, hn⟩.rev))) = List.map D.reverseArrow D.perimeter.reverse
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_lap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_darts : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (hn : 0 < D.perimeter.length),
+  List.map D.readArrow (List.ofFn fun i => D.atSide ((D.sigma ^ ↑i) (Sum.inr ⟨0, hn⟩.rev))) =
+    List.map (IU1077.Cap.Development.Incidence.flip f) r.reverse
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_darts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.rotation_readback : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  (∀ (u : D.Face) (j : Fin 3),
+      D.sigma (Sum.inl (u, j)) = Sum.inl (u, IU1077.Cap.Development.Incidence.following j) ∧
+        ∀ (b : D.Address), D.sigma.SameCycle (Sum.inl (u, j)) b ↔ ∃ k, b = Sum.inl (u, k)) ∧
+    (∀ (k : Fin D.perimeter.length),
+        D.sigma (Sum.inr k) = Sum.inr (IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev k) ∧
+          ∀ (b : D.Address), D.sigma.SameCycle (Sum.inr k) b ↔ ∃ j, b = Sum.inr j) ∧
+      ((∃ q t, D.signedEquiv q = Sum.inr t) ↔ 0 < D.perimeter.length) ∧
+        (∀ (a : D.Address),
+            D.tau a = D.pair a ∧
+              D.tau (D.tau a) = a ∧
+                D.tau a ≠ a ∧
+                  D.rho a = D.sigma (D.tau a) ∧
+                    D.tail (D.atSide (D.sigma a)) = D.tip (D.atSide a) ∧
+                      D.joint ↑(D.site (D.sigma a)) = D.joint (↑(D.site a) + 1) ∧
+                        D.joint ↑(D.site (D.rho a)) = D.joint ↑(D.site a) ∧
+                          D.tail (D.atSide (D.rho a)) = D.tail (D.atSide a)) ∧
+          Finite D.RhoOrbit ∧
+            (∀ (a b : D.Address), D.orbit a = D.orbit b ↔ ∃ m < orderOf D.rho, (D.rho ^ m) a = b) ∧
+              (∀ (a : D.Address),
+                  D.orbitVertex (D.orbit a) = D.cornerEquiv (D.joint ↑(D.site a)) ∧
+                    ↑(D.orbitVertex (D.orbit a)) = D.tail (D.atSide a) ∧
+                      D.orbit (D.sigma a) = D.orbit (D.pair a) ∧
+                        ↑(D.orbitVertex (D.orbit (D.pair a))) = D.tip (D.atSide a) ∧
+                          ↑(D.orbitVertex (D.orbit (D.sigma a))) = D.tip (D.atSide a)) ∧
+                (∀ (y : ↑D.vertices), y ∈ Set.range D.orbitVertex ↔ ∃ a, D.tail (D.atSide a) = ↑y) ∧
+                  (D.ports = [] → IsEmpty D.RhoOrbit ∧ ∀ (y : ↑D.vertices), ↑y = D.root)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.rotation_readback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Standard axiom audit passed on 121 declarations across 6 modules.
+CLOSED IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_exterior
+AXIOMS IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_exterior #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationOrbit IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_image
+AXIOMS IU1077RotationOrbit IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationOrbit IU1077.Cap.Development.Incidence.Sewing.Pattern.RhoOrbit
+AXIOMS IU1077RotationOrbit IU1077.Cap.Development.Incidence.Sewing.Pattern.RhoOrbit #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_lap
+AXIOMS IU1077RotationReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_lap #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_least._proof_1_1
+AXIOMS IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_least._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma._proof_2
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma._proof_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.rotation_readback
+AXIOMS IU1077RotationReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.rotation_readback #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.rim_walk
+AXIOMS IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.rim_walk #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_endpoints
+AXIOMS IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_endpoints #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel
+AXIOMS IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.prev_next._proof_1_3
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.prev_next._proof_1_3 #[propext, Quot.sound]
+CLOSED IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.faceStart.match_1
+AXIOMS IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.faceStart.match_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.positive_perimeter
+AXIOMS IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.positive_perimeter #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.tau
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.tau #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_class
+AXIOMS IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_class #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_continuity
+AXIOMS IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_continuity #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.tau_pair
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.tau_pair #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.walkCut.eq_1
+AXIOMS IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.walkCut.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma.match_1
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma.match_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.inverse_exterior
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.inverse_exterior #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.walkCut
+AXIOMS IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.walkCut #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev._proof_3
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.cyclicPrev._proof_3 #[propext, Quot.sound]
+CLOSED IU1077RotationOrbit IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_respects_joint
+AXIOMS IU1077RotationOrbit IU1077.Cap.Development.Incidence.Sewing.Pattern.orbit_respects_joint #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationOrbit IU1077.Cap.Development.Incidence.Sewing.Pattern.no_side_orbits
+AXIOMS IU1077RotationOrbit IU1077.Cap.Development.Incidence.Sewing.Pattern.no_side_orbits #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.inverse_triangle
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.inverse_triangle #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.next_prev
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.next_prev #[propext, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.next_prev._proof_1_4
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.next_prev._proof_1_4 #[propext, Quot.sound]
+CLOSED IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.cyclic_cut
+AXIOMS IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.cyclic_cut #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_joint
+AXIOMS IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.sigma_joint #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_least._proof_1_2
+AXIOMS IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.cycle_least._proof_1_2 #[propext, Quot.sound]
+CLOSED IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel_start
+AXIOMS IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel_start #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel_exact
+AXIOMS IU1077SignedFaces IU1077.Cap.Development.Incidence.Sewing.Pattern.faceLabel_exact #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.after_cut
+AXIOMS IU1077RotationWalk IU1077.Cap.Development.Incidence.Sewing.Pattern.Walk.after_cut #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_wrap._proof_1
+AXIOMS IU1077RotationCycles IU1077.Cap.Development.Incidence.Sewing.Pattern.exterior_wrap._proof_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.prev_rev
+AXIOMS IU1077Rotation IU1077.Cap.Development.Incidence.Sewing.Pattern.prev_rev #[propext, Quot.sound]
+CLOSED IU1077RotationReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_lap
+AXIOMS IU1077RotationReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.triangle_lap #[propext, Classical.choice, Quot.sound]
