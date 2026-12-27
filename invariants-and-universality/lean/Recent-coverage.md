@@ -621,6 +621,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §2.2.2 | [Compact dyadic cuts and addition](preserved-codex/222-compact-dyadic/IU222CompactDyadicAdd.lean) | Model-internal cut/floor bank and compact additivity within one grid unit; no global conditional-probability law. |
+| §A.2.1 | [Enlarged two-step symbolic family](preserved-codex/a21-nested-two-step/src/NTNNestedFamily.lean) | Checked original Q4/Q5/Q6 two-step construction and restricted prime obstruction; no full Appendix A.2.1 claim. |
 | §8.7.3 | [Exact revealed-tail recovery](preserved-codex/873-revealed-tail/src/RevealResult.lean) | Actual internal cutoffs, decoder and inverse graphs; Borel indexing conditional on the given predictor. |
 | §2.2.2 | [Compact observation and exact prefix counts](preserved-codex/222-compact-observations/IU222CompactPrefixLaw.lean) | Conull closed pieces for actual observations and exact Thin criterion by finite count; no FiniteSlices claim. |
 | §17.9.4 | [Ordinary set-generic valuation and minima](preserved-codex/1794-ordinary-sets/src/IUOrdinarySets1794.lean#L83) | Checked ordinary fragment on actual set generics, both original given-ground branches. |
