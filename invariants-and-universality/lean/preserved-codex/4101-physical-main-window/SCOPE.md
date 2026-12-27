@@ -1,0 +1,1 @@
+§4.10.1 scoped: any actual internally finite upper test word becomes one contiguous complete block of the exact original new record word U(b), including under addressed parents and arbitrary ordered triples. The insertion leaves the parent data/triple roster and original rank/visible numeral untouched. No arbitrary dense range.

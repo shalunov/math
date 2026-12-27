@@ -626,6 +626,9 @@ Earlier entries from this same table are in [Checked proof components history 01
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [Actual emitted upper-word split](preserved-codex/4101-upper-rendered-word/README.md) | Exact least distinguishing original digit or tag separates actual emitted upper words. No full record comparison or Core range. |
+| §4.10.1 | [Actual finite upper-word separator roster](preserved-codex/4101-upper-word-roster/README.md) | A single actual finite lower-test word separates all unequal emitted upper words in the given roster. No full upper fields or Core range. |
+| §4.10.1 | [Actual inserted main window](preserved-codex/4101-physical-main-window/README.md) | Exact physical main window under arbitrary addressed parent and later triples. No complete upper-field comparison or Core placement. |
 | §13.B.3 | [Actual marked single-track width-free readback](preserved-codex/13b3-relative-single-track-width/README.md) | On the same W.X and supplied original marked ordinal track, derives its unique genuine square width and reads relation and root without a width parameter. No combined tracks, forcing or whole result. |
 | §10.7.7 | [Actual forward Joint representative cover](preserved-codex/1077-caprace-local-bank-joint-cover/README.md) | Genuine forward localJoint/exterior descent and surjective orbit/root/strict-stem representative forms, with seams allowed to overlap. No reverse kernel, topology or whole. |
 | §11.12.2 | [Actual guarded total symbol projections](preserved-codex/11122-guarded-symbol-projections/README.md) | Exact internal total Borel coordinate maps, checked signed-zero default and original chart lookup. No ground agreement, preservation or whole. |

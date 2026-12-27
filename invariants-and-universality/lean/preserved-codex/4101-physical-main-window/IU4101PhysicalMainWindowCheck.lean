@@ -1,0 +1,9 @@
+import IU4101PhysicalMainWindow
+#check IU4101PhysicalMainWindow.initial_word_retained
+#print axioms IU4101PhysicalMainWindow.initial_word_retained
+#check IU4101PhysicalMainWindow.main_as_actual_block
+#print axioms IU4101PhysicalMainWindow.main_as_actual_block
+#check IU4101PhysicalMainWindow.set_main_exact
+#print axioms IU4101PhysicalMainWindow.set_main_exact
+#check IU4101PhysicalMainWindow.inserted_main_window
+#print axioms IU4101PhysicalMainWindow.inserted_main_window

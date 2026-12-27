@@ -1,0 +1,7 @@
+import IU4101UpperRenderedWord
+#check IU4101UpperRenderedWord.first_witness_code
+#print axioms IU4101UpperRenderedWord.first_witness_code
+#check IU4101UpperRenderedWord.real_split_witness
+#print axioms IU4101UpperRenderedWord.real_split_witness
+#check IU4101UpperRenderedWord.rendered_word_split
+#print axioms IU4101UpperRenderedWord.rendered_word_split

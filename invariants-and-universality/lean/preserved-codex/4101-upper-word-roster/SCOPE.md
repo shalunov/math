@@ -1,0 +1,1 @@
+§4.10.1 scoped: one actual internally finite lower test word simultaneously separates every genuine pair of unequal emitted upper words, across all ranks/letter kinds with exact original plane. No unrestricted full record scalar/key/parent splitter or dense Core claim.

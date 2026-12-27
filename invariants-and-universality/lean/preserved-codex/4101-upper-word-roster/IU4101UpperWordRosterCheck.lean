@@ -1,0 +1,9 @@
+import IU4101UpperWordRoster
+#check IU4101UpperWordRoster.first_split_read
+#print axioms IU4101UpperWordRoster.first_split_read
+#check IU4101UpperWordRoster.tests_for_words_code
+#print axioms IU4101UpperWordRoster.tests_for_words_code
+#check IU4101UpperWordRoster.tests_for_pair
+#print axioms IU4101UpperWordRoster.tests_for_pair
+#check IU4101UpperWordRoster.all_upper_words_separated
+#print axioms IU4101UpperWordRoster.all_upper_words_separated
