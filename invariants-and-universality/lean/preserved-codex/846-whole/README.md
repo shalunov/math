@@ -1,0 +1,5 @@
+# §8.4.6 — One test for two different obstructions
+
+[The given-space theorem](IU846Whole/wave/IU846Whole.lean#L32) and [canonical same-model construction](IU846Whole/wave/IU846Whole.lean#L67) give both original laws and one genuine shared test chosen before the competitor and mixture data. The test succeeds on every tape. For every permitted represented competitor and weights it gives the actual missing mass u+v. Both the given degree-space reading and the original canonical ZF+AD reading are checked.
+
+[Original endpoint and proof crosswalk](IU846Whole/README.md), [exact source delivery](SOURCE-DELIVERY.tsv), and [original new strict and named results](IU846Whole/waveLogs/) preserve 42 new and seven exact retained checked sources plus 418 immutable public inputs. [231 standard-only axioms](IU846Whole/waveLogs/Axioms.log) are recorded. The earlier original receipts and full actual provider records are preserved, with existing public byte-identical vendors referenced once. [The original crosswalk](ORIGINAL-CROSSWALK.tsv) gives lossless reassembly for long texts. No earlier proofs or new checks were replayed for publication.

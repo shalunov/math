@@ -611,12 +611,15 @@ See the [pinned dependencies and verification notes](preserved-pro/chapter-3/REA
 
 | 10.8.4 | [IU1084Final](preserved-codex/1084-whole/IU1084Final.lean#L683) | Reverse inclusion over one random ground, both printed equivalences on the full old domains, with the null-section and old-product inputs proved. [Exact verification](preserved-codex/1084-whole/README.md). |
 
+| 8.4.6 | [One common obstructions test](preserved-codex/846-whole/IU846Whole/wave/IU846Whole.lean#L32) | Original given-space and canonical same-model readings, one shared test before both law/mixture choices, every-tape success and exact missing mass u+v. [Original verification](preserved-codex/846-whole/README.md). |
+
 ## Checked proof components (not complete numbered results)
 
 These modules are published separately from the complete numbered results. They do not change the numbered coverage count. See the [verification and dependency summary](verified/components/README.md).
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.1 | [One actual canonical target dictionary](preserved-codex/4101-dictionary/IU4101Dictionary.lean) | The original selector plus Levels/Clash truth sets on one target basis, with both exact basis roles retained in the threshold transfer. Global RangeInto and canonization remain. |
 | §8.5.2 | [All fibres on original fair tapes](preserved-codex/852-fair-tape-fibres/src/K852Final.lean) | Actual same-model bound for all points of each fibre under a supplied sampler graph and matching law; producing the general sampler remains. |
 | §8.11.1 | [Internal DC projection and board codes](preserved-codex/8111-dc-projection/src/D8111Boards.lean) | Actual Borel payoff/board and counterplay codes under the stated Borel incidence and section inputs. No DC lower or whole claim. |
 | §4.10.1 | [All local target charts](preserved-codex/4101-product-rows/IU4101ProductRows.lean) | Actual all earlier target charts and same-model local selection under the original ladders. Global RangeInto/Simultaneous remain. |

@@ -1,0 +1,216 @@
+2026-12-26T23:18:26.680302+00:00 lean --trust=0 -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R audit audit/Types846.lean
+9d7cc096a8e7fa4f05cdf4d4907e45e747fc92916a9e6b47192216e11e1a755f audit/Types846.lean
+013d7ca884eeb6ea5ec0724ef1eeee266a420e836fd2ac482c8b16b19a643706 out/IU846Joint.olean
+def IU846.DegreeMap.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d => ∀ (t y : M), IU841.ap d.q t y → IU822Internal.degreeOf y t
+def IU846.twoValued.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d P => ∀ (A y : M), IU841.ap P A y → y = d.O ∨ y = d.I
+def IU846.MartinLaw.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d P =>
+  d.prob d.Y P ∧
+    IU846.twoValued d P ∧
+      ∀ (A : M),
+        IU841.sub A d.Y →
+          (IU841.ap P A d.I ↔ ∃ r, IU841.E r d.C ∧ ∀ (y : M), IU841.E y d.Y → IU822Internal.above y r → IU841.E y A)
+def IU846.BaireLaw.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d P =>
+  d.prob d.Y P ∧
+    IU846.twoValued d P ∧
+      ∀ (A : M),
+        IU841.sub A d.Y →
+          (IU841.ap P A d.I ↔
+            ∃ B, (IU841.spec B fun t => ∃ y, IU841.ap d.q t y ∧ IU841.E y A) ∧ IU822Internal.comeager B)
+def IU846.oracleRow.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d T x =>
+  ∀ (t : M), IU822Internal.turingLe x t → ∀ (n a : M), IU841.ap T n a → n ≠ d.z → IU841.Data.rect a x t
+def IU846.categoryRow.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d V x =>
+  ∃ B, IU822Internal.comeager B ∧ ∀ (t : M), IU841.E t B → ∀ (n a : M), IU841.ap V n a → n ≠ d.z → IU841.Data.rect a x t
+def IU846.dualRow.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d P Q U x =>
+  ∃ A, IU841.sub A d.Y ∧ IU841.spec A (d.hit U x) ∧ IU841.ap P A d.I ∧ IU841.ap Q A d.I
+IU846.pullSet.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M} (h : d.Inputs K)
+  (A : M) : ∃ B, IU841.spec B fun t => ∃ y, IU841.ap d.q t y ∧ IU841.E y A
+IU846.readRows.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K T V x : M}
+  (h : d.Inputs K) {P Q U : M} (q : IU846.DegreeMap d) (mp : IU846.MartinLaw d P) (bq : IU846.BaireLaw d Q)
+  (tu : d.covers U T) (vu : d.covers U V) (xc : IU841.E x d.C) (rt : IU846.oracleRow d T x)
+  (rv : IU846.categoryRow d V x) : IU846.dualRow d P Q U x
+def IU846.separating.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d N P Q A =>
+  IU841.sub A d.Y ∧ IU841.ap N A d.O ∧ IU841.ap P A d.I ∧ IU841.ap Q A d.I
+def IU846.jointlyAC.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d N P Q K =>
+  ∀ (A : M), IU841.ap N A d.O → IU841.ap P A d.O → IU841.ap Q A d.O → IU841.ap K A d.O
+IU846.difference.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M} (h : d.Inputs K)
+  (B A : M) : ∃ W, IU841.spec W fun t => IU841.E t B ∧ ¬IU841.E t A
+IU846.fullEq.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {P A : M} (F : d.FiniteOps)
+  (pr : d.prob d.Y P) (full : IU841.ap P A d.I) (B : M) (by' : IU841.sub B d.Y)
+  (apart : ∀ (i : M), IU841.E i B → ¬IU841.E i A) (reg : d.Regularity) : IU841.ap P B d.O
+IU846.offAC.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K P Q N A : M} (h : d.Inputs K)
+  (F : d.FiniteOps) (reg : d.Regularity) (pn : d.prob d.Y N) (pp : d.prob d.Y P) (pq : d.prob d.Y Q)
+  (ac : IU846.jointlyAC d N P Q K) (sa : IU846.separating d N P Q A) {S : M} (ls : d.finite S)
+  (res : IU841.Data.restrictOff K S A) : d.ac N S
+IU846.oneDifference.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K P Q N A B : M}
+  (h : d.Inputs K) (F : d.FiniteOps) (reg : d.Regularity) (pn : d.prob d.Y N) (pp : d.prob d.Y P) (pq : d.prob d.Y Q)
+  (ac : IU846.jointlyAC d N P Q K) (sa : IU846.separating d N P Q A) (sb : IU846.separating d N P Q B) :
+  d.Null K fun t => IU841.E t A ∧ ¬IU841.E t B
+IU846.separationUnique.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K P Q N A B L : M}
+  (h : d.Inputs K) (F : d.FiniteOps) (reg : d.Regularity) (ideal : d.Ideals L K) (pn : d.prob d.Y N) (pp : d.prob d.Y P)
+  (pq : d.prob d.Y Q) (ac : IU846.jointlyAC d N P Q K) (sa : IU846.separating d N P Q A)
+  (sb : IU846.separating d N P Q B) : d.Null K (IU841.Data.apart (IU841.el A) (IU841.el B))
+def IU846.reflects.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d K A S =>
+  d.finite S ∧
+    IU841.Data.restrictOff K S A ∧
+      IU841.below S K ∧
+        ∀ (p : M), d.represented p → (IU841.below p K ↔ IU841.below p S) ∧ (IU841.below p K → IU841.ap p A d.O)
+IU846.reflectAt.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K A R : M}
+  (F : d.FiniteOps) (reg : d.Regularity) (pk : d.prob d.Y K) (lr : d.largest K R) (ay : IU841.sub A d.Y)
+  (az : IU841.ap R A d.O) : ∃ S, IU846.reflects d K A S ∧ IU841.below R S
+IU846.exhaustAt.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K P Q N A L R : M}
+  (h : d.Inputs K) (F : d.FiniteOps) (reg : d.Regularity) (pr : d.Protected L) (lr : d.largest K R) (pn : d.prob d.Y N)
+  (pp : d.prob d.Y P) (pq : d.prob d.Y Q) (ac : IU846.jointlyAC d N P Q K) (no : d.noHit L N)
+  (sa : IU846.separating d N P Q A) (az : IU841.ap R A d.O) : IU846.reflects d K A R
+structure IU846.Components.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] (d : IU841.Data M)
+  (N P Q K W X Y S a b : M) : Prop
+number of parameters: 13
+fields:
+  IU846.Components.first : d.finite W
+  IU846.Components.second : d.finite X
+  IU846.Components.third : d.finite Y
+  IU846.Components.pair : d.finite S
+  IU846.Components.baseAC : d.ac N W
+  IU846.Components.leftAC : d.ac P X
+  IU846.Components.rightAC : d.ac Q Y
+  IU846.Components.leftMass : IU841.ap X d.Y a
+  IU846.Components.rightMass : IU841.ap Y d.Y b
+  IU846.Components.pairSum : d.plusLaw X Y S
+  IU846.Components.total : d.plusLaw W S K
+constructor:
+  IU846.Components.mk.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+    {N P Q K W X Y S a b : M} (first : d.finite W) (second : d.finite X) (third : d.finite Y) (pair : d.finite S)
+    (baseAC : d.ac N W) (leftAC : d.ac P X) (rightAC : d.ac Q Y) (leftMass : IU841.ap X d.Y a)
+    (rightMass : IU841.ap Y d.Y b) (pairSum : d.plusLaw X Y S) (total : d.plusLaw W S K) :
+    IU846.Components d N P Q K W X Y S a b
+IU846.sumNull.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K A X Y S : M}
+  (h : d.Inputs K) (ls : d.finite S) (add : d.plusLaw X Y S) (ay : IU841.sub A d.Y) (xz : IU841.ap X A d.O)
+  (yz : IU841.ap Y A d.O) : IU841.ap S A d.O
+IU846.Components.absolute.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {K N P Q W X Y S a b : M} (c : IU846.Components d N P Q K W X Y S a b) (h : d.Inputs K) (pn : d.prob d.Y N) :
+  IU846.jointlyAC d N P Q K
+IU846.fullTransfer.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K P A X a : M}
+  (h : d.Inputs K) (pp : d.prob d.Y P) (lx : d.finite X) (ac : d.ac P X) (xa : IU841.ap X d.Y a) (ay : IU841.sub A d.Y)
+  (pa : IU841.ap P A d.I) : IU841.ap X A a
+IU846.Components.rowValue.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {K N P Q A W X Y S a b e : M} (c : IU846.Components d N P Q K W X Y S a b) (h : d.Inputs K) (pp : d.prob d.Y P)
+  (pq : d.prob d.Y Q) (sa : IU846.separating d N P Q A) (ke : IU841.ap K A e) : d.plus a b e
+IU846.Components.restriction.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {K N P Q A W X Y S a b : M} (c : IU846.Components d N P Q K W X Y S a b) (h : d.Inputs K) (pp : d.prob d.Y P)
+  (pq : d.prob d.Y Q) (sa : IU846.separating d N P Q A) : IU841.Data.restrictOff K W A
+IU846.restrictionUnique.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K R A W : M}
+  (h : d.Inputs K) (lw : d.finite W) (lr : d.finite R) (ow : IU841.Data.restrictOff K W A)
+  (or' : IU841.Data.restrictOff K R A) : W = R
+IU846.smallProb.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K N : M} (h : d.Inputs K)
+  (pn : d.prob d.Y N) (v : M) : IU841.ap N d.Y v → IU841.le v d.I
+IU846.uniformCompetitors.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K N L T : M}
+  (h : d.Inputs K) (hl : d.fair L) (test : d.test L T) (pn : d.prob d.Y N) (rep : d.represented N) :
+  ∃ R,
+    d.largest K R ∧
+      d.AE L fun x =>
+        ∃ A S,
+          IU841.sub A d.Y ∧
+            IU841.spec A (d.hit T x) ∧ IU841.ap N A d.O ∧ IU841.ap R A d.O ∧ IU846.reflects d K A S ∧ IU841.below R S
+IU846.everySeparator.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K N P Q R L A B e : M}
+  (h : d.Inputs K) (hl : d.fair L) (pn : d.prob d.Y N) (rep : d.represented N) (pp : d.prob d.Y P) (pq : d.prob d.Y Q)
+  (ac : IU846.jointlyAC d N P Q K) (lr : d.largest K R) (sa : IU846.separating d N P Q A) (az : IU841.ap R A d.O)
+  (ka : IU841.ap K A e) (sb : IU846.separating d N P Q B) : IU841.ap K B e ∧ IU846.reflects d K B R
+IU846.separatorOptimal.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K R L T A Z m e : M}
+  (h : d.Inputs K) (hl : d.fair L) (lr : d.largest K R) (rm : IU841.ap R d.Y m) (sum : d.plus m e d.I)
+  (ha : d.AB L K T A Z) (ke : IU841.ap K A e) : d.Optimal L K T e
+def IU846.witnessFamily.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d L T N P Q K =>
+  ∃ R,
+    d.largest K R ∧
+      d.AE L fun x =>
+        ∃ A,
+          IU841.sub A d.Y ∧
+            IU841.spec A (d.hit T x) ∧
+              IU841.ap N A d.O ∧
+                IU841.ap R A d.O ∧
+                  (∀ (p : M), d.represented p → IU841.below p K → IU841.ap p A d.O) ∧
+                    (IU841.ap P A d.I →
+                      IU841.ap Q A d.I →
+                        ∀ (e : M),
+                          IU841.ap K A e →
+                            ∀ (B : M), IU846.separating d N P Q B → IU841.ap K B e ∧ IU846.reflects d K B R)
+IU846.actualEvents.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K N P Q L T : M}
+  (h : d.Inputs K) (hl : d.fair L) (t : d.test L T) (pn : d.prob d.Y N) (rep : d.represented N) (pp : d.prob d.Y P)
+  (pq : d.prob d.Y Q) (ac : IU846.jointlyAC d N P Q K) : IU846.witnessFamily d L T N P Q K
+def IU846.attained.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d L T N P Q K R m e =>
+  d.largest K R ∧
+    IU841.ap R d.Y m ∧
+      d.plus m e d.I ∧
+        d.Optimal L K T e ∧
+          (∀ (B : M), IU846.separating d N P Q B → IU841.ap K B e ∧ IU846.reflects d K B R) ∧
+            (∃ A Z, IU846.separating d N P Q A ∧ d.AB L K T A Z ∧ d.result L T A Z K) ∧
+              (∀ (p : M),
+                  d.prob d.Y p →
+                    d.represented p →
+                      d.AE L fun x =>
+                        ∃ B,
+                          IU841.spec B (d.hit T x) ∧
+                            IU846.separating d N P Q B ∧ IU841.ap K B e ∧ IU841.ap p B d.O ∧ IU846.reflects d K B R) ∧
+                ∃ J,
+                  d.event J ∧
+                    (∀ (x y : M), IU841.ap J x y ↔ IU841.E x d.C ∧ d.hit T x y) ∧
+                      d.row L K J e ∧ d.col L K J d.O ∧ d.gap L K J e
+IU846.evaluateRows.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K N P Q L T : M}
+  (h : d.Inputs K) (hl : d.fair L) (t : d.test L T) (pn : d.prob d.Y N) (rep : d.represented N) (pp : d.prob d.Y P)
+  (pq : d.prob d.Y Q) (ac : IU846.jointlyAC d N P Q K) (dual : ∀ (x : M), IU841.E x d.C → IU846.dualRow d P Q T x) :
+  ∃ R m e, IU846.attained d L T N P Q K R m e
+IU846.sectionValue.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {K N P Q R L A W X Y S a b : M} (h : d.Inputs K) (hl : d.fair L) (pn : d.prob d.Y N) (rep : d.represented N)
+  (mp : IU846.MartinLaw d P) (bq : IU846.BaireLaw d Q) (c : IU846.Components d N P Q K W X Y S a b) (lr : d.largest K R)
+  (ay : IU841.sub A d.Y) (na : IU841.ap N A d.O) (pa : IU841.ap P A d.I) (qa : IU841.ap Q A d.I)
+  (ra : IU841.ap R A d.O) :
+  W = R ∧ ∃ m e, IU841.ap W d.Y m ∧ d.plus m e d.I ∧ d.plus a b e ∧ IU841.ap K A e ∧ IU846.reflects d K A W
+IU846.evaluateComponents.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {K N P Q L U W X Y S a b : M} (h : d.Inputs K) (hl : d.fair L) (t : d.test L U) (pn : d.prob d.Y N)
+  (rep : d.represented N) (mp : IU846.MartinLaw d P) (bq : IU846.BaireLaw d Q)
+  (c : IU846.Components d N P Q K W X Y S a b) (dual : ∀ (x : M), IU841.E x d.C → IU846.dualRow d P Q U x) :
+  ∃ m e, d.plus a b e ∧ IU846.attained d L U N P Q K W m e
+def IU846.rawSuccess.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d T V x => IU846.oracleRow d T x ∧ IU846.categoryRow d V x
+def IU846.reflectedAt.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d N P Q K W U a b x =>
+  ∃ A m e,
+    IU841.spec A (d.hit U x) ∧
+      IU846.separating d N P Q A ∧
+        IU841.ap K A e ∧ d.plus a b e ∧ IU841.ap W d.Y m ∧ d.plus m e d.I ∧ d.largest K W ∧ IU846.reflects d K A W
+IU846.jointReflection.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {R L T V : M}
+  (h : d.Inputs R) (hl : d.fair L) (q : IU846.DegreeMap d) (t : d.test L T) (v : d.test L V) :
+  ∃ U,
+    d.test L U ∧
+      d.covers U T ∧
+        d.covers U V ∧
+          ∀ (P Q : M),
+            IU846.MartinLaw d P →
+              IU846.BaireLaw d Q →
+                (∀ (x : M), IU841.E x d.C → IU846.rawSuccess d T V x → IU846.dualRow d P Q U x) ∧
+                  ∀ (N : M),
+                    d.prob d.Y N →
+                      d.represented N →
+                        ∀ (K W X Y S a b : M),
+                          d.prob d.Y K →
+                            IU846.Components d N P Q K W X Y S a b →
+                              (d.AE L fun x => IU846.rawSuccess d T V x → IU846.reflectedAt d N P Q K W U a b x) ∧
+                                ((∀ (x : M), IU841.E x d.C → IU846.rawSuccess d T V x) →
+                                  ∃ m e, d.plus a b e ∧ IU846.attained d L U N P Q K W m e)
+2026-12-26T23:18:29.032837+00:00 exit 0
+

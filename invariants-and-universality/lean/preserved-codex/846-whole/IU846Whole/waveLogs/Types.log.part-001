@@ -1,0 +1,649 @@
+2026-12-27T01:04:55.463132+00:00 lean --trust=0 -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R waveAudit waveAudit/Types.lean
+bee0c5df4726899ec01f7be9fa6e176678d846b45d17311a75132825f98b620d waveAudit/Types.lean
+98edadd9dc322f2dd62489f7d229106863e14132af288f20bfee54908e6ef63f waveOut/IU846Whole.olean
+def IU846.Dense.mask.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d g i j => ∃ w, IU842.G g w i ∧ IU842.G w j d.o
+def IU846.Dense.flipAt.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d g i x y n =>
+  ∀ (j : M), IU842.e j n → (IU842.G x j d.o ↔ (IU842.G y j d.o ↔ ¬IU846.Dense.mask d g i j))
+IU846.Dense.bitTape.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M} (h : d.Inputs K)
+  (P : M → Prop) (defP : IU842.D₁ P) : ∃ y, IU841.E y d.C ∧ ∀ (j : M), d.N j → (IU841.ap y j d.o ↔ P j)
+IU846.Dense.xorTape.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M} (h : d.Inputs K)
+  (g i y : M) : ∃ x, IU841.E x d.C ∧ IU846.Dense.flipAt d g i x y d.w
+IU846.Dense.flipAt.symm.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {x y n g i : M}
+  (p : IU846.Dense.flipAt d g i x y n) : IU846.Dense.flipAt d g i y x n
+IU846.Dense.bitOfWord.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K x n s i : M}
+  (h : d.Inputs K) (cx : IU841.E x d.C) (fs : IU841.fn (IU841.el n) (IU841.el d.b) s) (sx : IU841.sub s x)
+  (jn : IU841.E i n) : IU841.ap s i d.o ↔ IU841.ap x i d.o
+IU846.Dense.denseMasks.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K x r n g : M}
+  (h : d.Inputs K) (ig : IU842.inj g (IU842.hist d.w) (IU842.N d.w)) (rc : IU841.E r d.C) (nn : d.N n) :
+  ∃ i y, d.N i ∧ IU841.E y d.C ∧ IU846.Dense.flipAt d g i x y d.w ∧ IU822Internal.DiagProb.agrees y r n
+def IU846.Dense.permitted.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d g i n s t =>
+  ∀ (x y : M), IU842.e x d.C → IU842.e y d.C → IU842.sub s x → IU842.sub t y → IU846.Dense.flipAt d g i x y n
+def IU846.Dense.level.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d H g i n a =>
+  IU842.rel a (IU842.members H) (IU842.members H) ∧
+    ∀ (s t : M), IU842.G a s t ↔ IU842.e s H ∧ IU842.e t H ∧ IU846.Dense.permitted d g i n s t
+IU846.Dense.levelExists.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M}
+  (h : d.Inputs K) (H g i n : M) : ∃! a, IU846.Dense.level d H g i n a
+IU846.Dense.levelRect.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K x y n g i a H : M}
+  (h : d.Inputs K) (wh : IU841.spec H d.word) (nn : d.N n) (la : IU846.Dense.level d H g i n a) (xc : IU841.E x d.C)
+  (yc : IU841.E y d.C) : IU841.Data.rect a x y ↔ IU846.Dense.flipAt d g i x y n
+IU846.Dense.xorCylinder.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {K x y r n s g i : M} (h : d.Inputs K) (nn : d.N n) (p : IU846.Dense.flipAt d g i r y d.w) (rc : IU841.E r d.C)
+  (fs : IU841.fn (IU841.el n) (IU841.el d.b) s) (sr : IU841.sub s r) (xc : IU841.E x d.C) :
+  IU846.Dense.flipAt d g i x y n ↔ IU841.sub s x
+IU846.Dense.levelSlot.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L y n g i a H : M}
+  (h : d.Inputs K) (hl : d.fair L) (wh : IU841.spec H d.word) (nn : d.N n) (la : IU846.Dense.level d H g i n a)
+  (yc : IU841.E y d.C) : d.slot L n fun x => IU841.Data.rect a x y
+def IU846.Dense.maskTest.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d H g i T =>
+  (IU842.rel T (IU842.N d.w) fun x => True) ∧ ∀ (n a : M), IU842.G T n a ↔ IU842.e n d.w ∧ IU846.Dense.level d H g i n a
+IU846.Dense.maskTestExists.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M}
+  (h : d.Inputs K) (H g i : M) : ∃! T, IU846.Dense.maskTest d H g i T
+IU846.Dense.validMask.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L H g i T : M}
+  (h : d.Inputs K) (hl : d.fair L) (wh : IU841.spec H d.word) (mt : IU846.Dense.maskTest d H g i T) : d.test L T
+IU846.Dense.maskArray.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L H : M}
+  (h : d.Inputs K) (hl : d.fair L) (wh : IU841.spec H d.word) (g : M) :
+  ∃ f, IU841.fn d.N (d.test L) f ∧ ∀ (i T : M), IU841.ap f i T → IU846.Dense.maskTest d H g i T
+IU846.Dense.unionRect.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {n f J a : M}
+  (eq : IU841.spec a (IU841.Data.combined f J n)) (x y : M) :
+  IU841.Data.rect a x y ↔ ∃ i b, IU841.Data.pieces f J n i b ∧ IU841.Data.rect b x y
+IU846.Dense.representativeUnion.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L f : M}
+  (h : d.Inputs K) (hl : d.fair L) (ff : IU841.fn d.N (d.test L) f) :
+  ∃ U,
+    d.test L U ∧
+      ∀ (n a : M),
+        IU841.ap U n a →
+          ∀ (i V : M),
+            IU841.ap f i V →
+              ∃ k b, d.N k ∧ k ≠ d.z ∧ IU841.ap V k b ∧ ∀ (x y : M), IU841.Data.rect b x y → IU841.Data.rect a x y
+def IU846.Dense.denseMaskHits.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d g x a =>
+  ∀ (i y : M), d.N i → IU841.E y d.C → IU846.Dense.flipAt d g i x y d.w → IU841.Data.rect a x y
+IU846.Dense.rectInterior.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K x a : M}
+  (h : d.Inputs K) (ra : IU841.rel d.word d.word a) {y : M} (yc : IU841.E y d.C) (p : IU841.Data.rect a x y) :
+  ∃ k, d.N k ∧ ∀ (z : M), IU841.E z d.C → IU822Internal.DiagProb.agrees z y k → IU841.Data.rect a x z
+IU846.Dense.denseSection.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K x a g : M}
+  (h : d.Inputs K) (ig : IU842.inj g (IU842.hist d.w) (IU842.N d.w)) (ra : IU841.rel d.word d.word a)
+  (many : IU846.Dense.denseMaskHits d g x a) :
+  ∃ B, IU822Internal.DiagProb.denseOpen B ∧ IU841.spec B fun y => IU841.E y d.C ∧ IU841.Data.rect a x y
+def IU846.Dense.missed.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d U x n A =>
+  ∀ (y : M), IU842.e y A ↔ IU842.e y d.C ∧ ¬∃ a, IU842.G U n a ∧ IU841.Data.rect a x y
+IU846.Dense.missedExists.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M}
+  (h : d.Inputs K) (U x n : M) : ∃! A, IU846.Dense.missed d U x n A
+IU846.Dense.sectionComeager.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L U g : M}
+  (h : d.Inputs K) (ig : IU842.inj g (IU842.hist d.w) (IU842.N d.w)) (tu : d.test L U) (x : M)
+  (hits : ∀ (n a : M), IU841.ap U n a → IU846.Dense.denseMaskHits d g x a) : IU846.categoryRow d U x
+IU846.Dense.categoryTest.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L : M}
+  (h : d.Inputs K) (hl : d.fair L) : ∃ V, d.test L V ∧ ∀ (x : M), IU841.E x d.C → IU846.categoryRow d V x
+IU846.Dense.categoryFull.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K U x Q : M}
+  (h : d.Inputs K) (law : IU846.BaireLaw d Q) (row : IU846.categoryRow d U x) :
+  ∃ A, IU841.sub A d.Y ∧ IU841.spec A (d.hit U x) ∧ IU841.ap Q A d.I
+IU846.Dense.allTapes.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M}
+  (h : d.Inputs K) :
+  ∃ L V,
+    d.fair L ∧
+      d.test L V ∧
+        (∀ (x : M), IU841.E x d.C → IU846.categoryRow d V x) ∧
+          ∀ (Q : M),
+            IU846.BaireLaw d Q →
+              ∀ (x : M), IU841.E x d.C → ∃ A, IU841.sub A d.Y ∧ IU841.spec A (d.hit V x) ∧ IU841.ap Q A d.I
+IU846.Machine.slot.{u} {M : Type u} {α : Type} {x : (α → M) → M} (hx : IU842.Coord x) (n : ℕ) (j : Fin n) (q : M) :
+  ∃ i a, ∀ (v : α → M) (p : Fin n → M), p j = a → x v = Sum.elim v p i
+IU846.Machine.formnat.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {α : Type} [Nonempty M] {x : (α → M) → M}
+  (hx : IU842.Coord x) : IU842.D fun v => IU822Internal.nat (x v)
+IU846.Machine.formpartialGraph.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {α : Type} [Nonempty M]
+  {x : (α → M) → M} (hx : IU842.Coord x) : IU842.D fun v => IU822Internal.Oracle.partialGraph (x v)
+IU846.Machine.formpairCode.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {α : Type} [Nonempty M]
+  {x y z : (α → M) → M} (hx : IU842.Coord x) (hy : IU842.Coord y) (hz : IU842.Coord z) :
+  IU842.D fun v => IU822Internal.Oracle.pairCode (x v) (y v) (z v)
+IU846.Machine.formprecRun.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {α : Type} [Nonempty M]
+  {x y z t : (α → M) → M} (hx : IU842.Coord x) (hy : IU842.Coord y) (hz : IU842.Coord z) (ht : IU842.Coord t) :
+  IU842.D fun v => IU822Internal.Oracle.precRun (x v) (y v) (z v) (t v)
+IU846.Machine.formsearchRun.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {α : Type} [Nonempty M]
+  {x y z : (α → M) → M} (hx : IU842.Coord x) (hy : IU842.Coord y) (hz : IU842.Coord z) :
+  IU842.D fun v => IU822Internal.Oracle.searchRun (x v) (y v) (z v)
+IU846.Machine.formMem.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {α : Type} [Nonempty M]
+  {x y : (α → M) → M} (hx : IU842.Coord x) (hy : IU842.Coord y) : IU842.D fun v => IU822Internal.mem (x v) (y v)
+IU846.Machine.formApp.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {α : Type} [Nonempty M]
+  {x y z : (α → M) → M} (hx : IU842.Coord x) (hy : IU842.Coord y) (hz : IU842.Coord z) :
+  IU842.D fun v => IU822Internal.app (x v) (y v) (z v)
+def IU846.Machine.index.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → (z : d.ZF) → ℕ → IU841.Link.NatI z :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z x => Nat.brecOn x (IU846.Machine.index._f z)
+IU846.Machine.indexInj.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (z : d.ZF) :
+  Function.Injective (IU846.Machine.index z)
+def IU846.Machine.stamp.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → ℕ → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z k i j e =>
+  ∃ p q, IU842.numPair d.z d.w i j p ∧ IU842.numPair d.z d.w (IU846.Machine.index z k).val p q ∧ IU842.succ q e
+IU846.Machine.stampExists.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {i j : M}
+  (z : d.ZF) (k : ℕ) (ni : d.N i) (nj : d.N j) : ∃ e, d.N e ∧ IU846.Machine.stamp z k i j e
+IU846.Machine.decode.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {i j p q e : M}
+  {z : d.ZF} {k l : ℕ} (a : IU846.Machine.stamp z k i j e) (b : IU846.Machine.stamp z l p q e) : k = l ∧ i = p ∧ j = q
+IU846.Machine.pairGrowth.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  (a b : IU841.Link.NatI z) : a + b ≤ (a + b) * (a + b) + a
+IU846.Machine.smaller.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {i j e : M} {z : d.ZF}
+  {k : ℕ} (a : IU846.Machine.stamp z k i j e) : IU841.E i e ∧ IU841.E j e
+def IU846.Machine.action.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → M → (M → M → Prop) → M → M → M → ℕ → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] t E i j f x =>
+  match x with
+  | 0 => f = t
+  | 1 => IU822Internal.Oracle.realizes f fun x y => IU822Internal.zero y
+  | 2 => IU822Internal.Oracle.realizes f IU822Internal.succ
+  | 3 => IU822Internal.Oracle.realizes f fun p x => ∃ y, IU822Internal.Oracle.pairCode x y p
+  | 4 => IU822Internal.Oracle.realizes f fun p y => ∃ x, IU822Internal.Oracle.pairCode x y p
+  | 5 =>
+    ∃ a b,
+      E i a ∧
+        E j b ∧
+          IU822Internal.Oracle.realizes f fun x y =>
+            ∃ u v, IU822Internal.app a x u ∧ IU822Internal.app b x v ∧ IU822Internal.Oracle.pairCode u v y
+  | 6 =>
+    ∃ a b,
+      E i a ∧ E j b ∧ IU822Internal.Oracle.realizes f fun x y => ∃ u, IU822Internal.app b x u ∧ IU822Internal.app a u y
+  | 7 => ∃ a b, E i a ∧ E j b ∧ IU822Internal.Oracle.realizes f (IU822Internal.Oracle.precRun a b)
+  | n.succ.succ.succ.succ.succ.succ.succ.succ =>
+    ∃ a, E i a ∧ IU822Internal.Oracle.realizes f (IU822Internal.Oracle.searchRun a)
+def IU846.Machine.node.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → (M → M → Prop) → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z t E e f =>
+  ∃ i j, ∃ k < 9, IU846.Machine.stamp z k i j e ∧ IU846.Machine.action t E i j f k
+def IU846.Machine.table.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z t A =>
+  ∀ (e f : M), IU841.ap A e f → IU846.Machine.node z t (IU841.ap A) e f
+def IU846.Machine.traced.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z t e f => ∃ A, IU846.Machine.table z t A ∧ IU841.ap A e f
+IU846.Machine.action.weaken.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {i j f t : M} {k : ℕ}
+  {C R : M → M → Prop} (a : IU846.Machine.action t C i j f k) (inc : ∀ (u v : M), C u v → R u v) :
+  IU846.Machine.action t R i j f k
+IU846.Machine.node.weaken.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {e f t : M}
+  {z : d.ZF} {C R : M → M → Prop} (a : IU846.Machine.node z t C e f) (inc : ∀ (u v : M), C u v → R u v) :
+  IU846.Machine.node z t R e f
+IU846.Machine.traced.invert.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {i j e f t : M}
+  {z : d.ZF} {k : ℕ} (a : IU846.Machine.traced z t e f) (s : IU846.Machine.stamp z k i j e) :
+  IU846.Machine.action t (IU846.Machine.traced z t) i j f k
+IU846.Machine.emptyTable.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (z : d.ZF)
+  (t : M) : IU846.Machine.table z t d.z
+IU846.Machine.mergeTables.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t A B : M}
+  {z : d.ZF} (a : IU846.Machine.table z t A) (b : IU846.Machine.table z t B) :
+  ∃ C, IU846.Machine.table z t C ∧ IU841.sub A C ∧ IU841.sub B C
+IU846.Machine.augment.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {e f t A : M}
+  {z : d.ZF} (a : IU846.Machine.table z t A) (b : IU846.Machine.node z t (IU841.ap A) e f) :
+  IU846.Machine.traced z t e f
+IU846.Machine.formFinite.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {α : Type} (z : M)
+  {P : (α → M) → ℕ → Prop} (n : ℕ) (h : ∀ k < n, IU842.D fun v => P v k) : IU842.D fun v => ∃ k < n, P v k
+IU846.Machine.formAction.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {α : Type} {t A f i j : (α → M) → M}
+  [Nonempty M] (ht : IU842.Coord t) (ha : IU842.Coord A) (hi : IU842.Coord i) (hj : IU842.Coord j) (hf : IU842.Coord f)
+  (k : ℕ) : IU842.D fun v => IU846.Machine.action (t v) (IU841.ap (A v)) (i v) (j v) (f v) k
+IU846.Machine.formStamp.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {α : Type}
+  {e i j : (α → M) → M} (z : d.ZF) (k : ℕ) (hi : IU842.Coord i) (hj : IU842.Coord j) (he : IU842.Coord e) :
+  IU842.D fun v => IU846.Machine.stamp z k (i v) (j v) (e v)
+IU846.Machine.formNode.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {α : Type}
+  {t A e f : (α → M) → M} (z : d.ZF) (ht : IU842.Coord t) (ha : IU842.Coord A) (he : IU842.Coord e)
+  (hf : IU842.Coord f) : IU842.D fun v => IU846.Machine.node z (t v) (IU841.ap (A v)) (e v) (f v)
+IU846.Machine.formTraced.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {α : Type}
+  {t e f : (α → M) → M} (z : d.ZF) (ht : IU842.Coord t) (he : IU842.Coord e) (hf : IU842.Coord f) :
+  IU842.D fun v => IU846.Machine.traced z (t v) (e v) (f v)
+IU846.Machine.internalTable.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t : M}
+  (z : d.ZF) (bt : IU822Internal.binary t) :
+  ∃ C,
+    IU822Internal.Oracle.closed C ∧
+      IU822Internal.mem t C ∧
+        ∀ (f : M),
+          IU822Internal.mem f C ↔ IU822Internal.Oracle.partialGraph f ∧ ∃ e, d.N e ∧ IU846.Machine.traced z t e f
+IU846.Machine.programFor.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t x : M}
+  (z : d.ZF) (xt : IU822Internal.turingLe x t) : ∃ e, d.N e ∧ IU846.Machine.traced z t e x
+def IU846.Machine.near.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → (M → Prop) → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d t P =>
+  ∃ n, d.N n ∧ ∀ (u : M), IU841.E u d.C → IU822Internal.DiagProb.agrees u t n → P u
+IU846.Machine.near.mono.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t : M}
+  {P Q : M → Prop} (p : IU846.Machine.near d t P) (f : ∀ (u : M), IU841.E u d.C → P u → Q u) : IU846.Machine.near d t Q
+IU846.Machine.near.top.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t : M}
+  {P : M → Prop} (z : d.ZF) (f : ∀ (u : M), IU841.E u d.C → P u) : IU846.Machine.near d t P
+IU846.Machine.near.both.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t : M}
+  {P Q : M → Prop} (z : d.ZF) (p : IU846.Machine.near d t P) (q : IU846.Machine.near d t Q) :
+  IU846.Machine.near d t fun u => P u ∧ Q u
+def IU846.Machine.internal₂.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → (M → M → Prop) → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] R =>
+  ∀ {α : Type} {a b : (α → M) → M}, IU842.Coord a → IU842.Coord b → IU842.D fun v => R (a v) (b v)
+IU846.Machine.near.all.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {n t : M} (z : d.ZF)
+  (nn : d.N n) (R : M → M → Prop) (r : IU846.Machine.internal₂ R)
+  (p : ∀ (i : M), IU841.E i n → IU846.Machine.near d t (R i)) :
+  IU846.Machine.near d t fun u => ∀ (i : M), IU841.E i n → R i u
+def IU846.Machine.safe.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z e x y u =>
+  ∀ (f : M), IU846.Machine.traced z u e f → ∀ (v : M), IU822Internal.app f x v → y = v
+def IU846.Machine.stable.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z t e f =>
+  IU822Internal.Oracle.partialGraph f ∧
+    ∀ (x y : M), IU822Internal.app f x y → IU846.Machine.near d t (IU846.Machine.safe z e x y)
+IU846.Machine.safeForm.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {α : Type} (z : d.ZF)
+  {e x y u : (α → M) → M} (ce : IU842.Coord e) (cx : IU842.Coord x) (cy : IU842.Coord y) (cu : IU842.Coord u) :
+  IU842.D fun v => IU846.Machine.safe z (e v) (x v) (y v) (u v)
+IU846.Machine.stableForm.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {α : Type}
+  (z : d.ZF) {t e f : (α → M) → M} (ct : IU842.Coord t) (ce : IU842.Coord e) (cf : IU842.Coord f) :
+  IU842.D fun v => IU846.Machine.stable z (t v) (e v) (f v)
+def IU846.Machine.stepOk.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z j a R m u =>
+  ∃ l v w p q,
+    IU822Internal.succ m l ∧
+      IU822Internal.app R m v ∧
+        IU822Internal.app R l w ∧
+          IU822Internal.Oracle.pairCode m v p ∧ IU822Internal.Oracle.pairCode a p q ∧ IU846.Machine.safe z j q w u
+IU846.Machine.stepForm.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (z : d.ZF)
+  (j a R : M) : IU846.Machine.internal₂ (IU846.Machine.stepOk z j a R)
+IU846.Machine.nearRec.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {i j t f g x y : M}
+  {z : d.ZF} (sf : IU846.Machine.stable z t i f) (sg : IU846.Machine.stable z t j g)
+  (run : IU822Internal.Oracle.precRun f g x y) :
+  IU846.Machine.near d t fun u =>
+    ∀ (F G : M),
+      IU846.Machine.traced z u i F →
+        IU846.Machine.traced z u j G → ∀ (Y : M), IU822Internal.Oracle.precRun F G x Y → y = Y
+def IU846.Machine.checkOk.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z i x R m u =>
+  ∃ p v, IU822Internal.Oracle.pairCode x m p ∧ IU822Internal.app R m v ∧ IU846.Machine.safe z i p v u
+IU846.Machine.checkForm.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (z : d.ZF)
+  (i x R : M) : IU846.Machine.internal₂ (IU846.Machine.checkOk z i x R)
+IU846.Machine.nearSearch.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {i t f x y : M}
+  {z : d.ZF} (sf : IU846.Machine.stable z t i f) (ny : IU822Internal.nat y)
+  (run : IU822Internal.Oracle.searchRun f x y) :
+  IU846.Machine.near d t fun u =>
+    ∀ (F : M),
+      IU846.Machine.traced z u i F → ∀ (Y : M), IU822Internal.nat Y → IU822Internal.Oracle.searchRun F x Y → y = Y
+IU846.Machine.stableNode.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {i j t f e : M}
+  {z : d.ZF} (bt : IU822Internal.binary t) (k : ℕ) (st : IU846.Machine.stamp z k i j e)
+  (a : IU846.Machine.action t (IU846.Machine.traced z t) i j f k)
+  (ih : ∀ (l : M), IU841.E l e → ∀ (F : M), IU846.Machine.traced z t l F → IU846.Machine.stable z t l F) :
+  IU846.Machine.stable z t e f
+IU846.Machine.stableProgram.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t f e : M}
+  (z : d.ZF) (bt : IU822Internal.binary t) (ne : d.N e) (et : IU846.Machine.traced z t e f) :
+  IU846.Machine.stable z t e f
+def IU846.Machine.certificate.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z e s v =>
+  (∃ u f, IU841.E u d.C ∧ IU841.sub v u ∧ IU846.Machine.traced z u e f ∧ IU841.sub s f) ∧
+    ∀ (u : M), IU841.E u d.C → IU841.sub v u → ∀ (j b : M), IU841.ap s j b → IU846.Machine.safe z e j b u
+IU846.Machine.prefixControl.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K k e t x : M}
+  (h : d.Inputs K) (tc : IU841.E t d.C) (xc : IU841.E x d.C) (ne : d.N e) (tx : IU846.Machine.traced ⋯ t e x)
+  (nk : d.N k) :
+  ∃ s v,
+    IU841.fn (IU841.el k) (IU841.el d.b) s ∧
+      d.word v ∧ IU841.sub s x ∧ IU841.sub v t ∧ IU846.Machine.certificate ⋯ e s v
+IU846.Machine.shortenWord.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K k m t s v : M}
+  (h : d.Inputs K) (tc : IU841.E t d.C) (fs : IU841.fn (IU841.el k) (IU841.el d.b) s)
+  (fv : IU841.fn (IU841.el m) (IU841.el d.b) v) (st : IU841.sub s t) (vt : IU841.sub v t) (km : IU841.sub k m) :
+  IU841.sub s v
+IU846.Machine.comparableWords.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K t s v : M}
+  (h : d.Inputs K) (tc : IU841.E t d.C) (ws : d.word s) (wv : d.word v) (st : IU841.sub s t) (vt : IU841.sub v t) :
+  IU841.sub s v ∨ IU841.sub v s
+IU846.Machine.certificate.compatible.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {e s w v r : M} {z : d.ZF} (cs : IU846.Machine.certificate z e s v) (cr : IU846.Machine.certificate z e r w)
+  (vw : IU841.sub v w) (j b a : M) (sb : IU841.ap s j b) (ra : IU841.ap r j a) : b = a
+def IU846.Machine.paid.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z t e s =>
+  ∃ v, d.word v ∧ IU841.sub v t ∧ IU846.Machine.certificate z e s v
+IU846.Machine.paid.agree.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K e t s r : M}
+  (h : d.Inputs K) (tc : IU841.E t d.C) (ps : IU846.Machine.paid ⋯ t e s) (pr : IU846.Machine.paid ⋯ t e r) (j b a : M)
+  (sb : IU841.ap s j b) (ra : IU841.ap r j a) : b = a
+IU846.Machine.paid.sub.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K n k e t s r : M}
+  (h : d.Inputs K) (tc : IU841.E t d.C) (ps : IU846.Machine.paid ⋯ t e s) (pr : IU846.Machine.paid ⋯ t e r)
+  (fs : IU841.fn (IU841.el k) (IU841.el d.b) s) (fr : IU841.fn (IU841.el n) (IU841.el d.b) r) (kn : IU841.sub k n) :
+  IU841.sub s r
+def IU846.Machine.lengthAt.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] J n i k => ∃ p, IU842.op n i p ∧ IU842.G J p k
+def IU846.Machine.atDepth.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d k s => IU842.fn s (IU842.members k) (IU842.members d.b)
+def IU846.Machine.reached.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z J n t x i =>
+  ∃ k s, IU846.Machine.lengthAt J n i k ∧ IU846.Machine.atDepth d k s ∧ IU841.sub s x ∧ IU846.Machine.paid z t i s
+def IU846.Machine.stopped.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z J n t x i =>
+  IU846.Machine.reached z J n t x i ∧ ∀ (j : M), IU841.E j i → ¬IU846.Machine.reached z J n t x j
+def IU846.Machine.trigger.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z J n s v =>
+  ∃ i k, d.N i ∧ IU846.Machine.lengthAt J n i k ∧ IU846.Machine.atDepth d k s ∧ IU846.Machine.certificate z i s v
+IU846.Machine.certForm.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {α : Type}
+  {e s v : (α → M) → M} (z : d.ZF) (ce : IU842.Coord e) (cs : IU842.Coord s) (cv : IU842.Coord v) :
+  IU842.D fun u => IU846.Machine.certificate z (e u) (s u) (v u)
+IU846.Machine.reachForm.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {α : Type}
+  (z : d.ZF) (J n t : M) {x i : (α → M) → M} (cx : IU842.Coord x) (ci : IU842.Coord i) :
+  IU842.D fun u => IU846.Machine.reached z J n t (x u) (i u)
+IU846.Machine.stopForm.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {α : Type} (z : d.ZF)
+  (J n t : M) {x i : (α → M) → M} (cx : IU842.Coord x) (ci : IU842.Coord i) :
+  IU842.D fun u => IU846.Machine.stopped z J n t (x u) (i u)
+IU846.Machine.firstCrossing.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {n t x J i : M}
+  (z : d.ZF) (ni : d.N i) (p : IU846.Machine.reached z J n t x i) : ∃ j, d.N j ∧ IU846.Machine.stopped z J n t x j
+IU846.Machine.depth.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K k J : M}
+  (h : d.Inputs K) (sj : d.shift J) (N I : IU841.Link.NatI ⋯) (p : IU846.Machine.lengthAt J N.val I.val k) :
+  k = (IU842.NN.next (N + I)).val
+IU846.Machine.hasDepth.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K J : M}
+  (h : d.Inputs K) (sj : d.shift J) (N I : IU841.Link.NatI ⋯) :
+  IU846.Machine.lengthAt J N.val I.val (IU842.NN.next (N + I)).val
+IU846.Machine.stoppedUnique.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {n t x J i j : M} (z : d.ZF) (ni : d.N i) (nj : d.N j) (p : IU846.Machine.stopped z J n t x i)
+  (q : IU846.Machine.stopped z J n t x j) : i = j
+IU846.Machine.oneCylinder.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K t x J : M}
+  (h : d.Inputs K) (sj : d.shift J) (tc : IU841.E t d.C) (N I : IU841.Link.NatI ⋯)
+  (p : IU846.Machine.reached ⋯ J N.val t x I.val) :
+  ∃ s,
+    IU841.fn (IU841.el (IU842.NN.next (N + I)).val) (IU841.el d.b) s ∧
+      ∀ (y : M), IU846.Machine.reached ⋯ J N.val t y I.val → IU841.sub s y
+def IU846.Machine.stopSet.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z J n t i a =>
+  IU841.spec a fun x => IU841.E x d.C ∧ IU846.Machine.stopped z J n t x i
+IU846.Machine.stopArray.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (z : d.ZF)
+  (J n t : M) :
+  ∃ F,
+    IU842.fn F (IU842.N d.w) (IU842.allY d.C) ∧ ∀ (i a : M), IU841.ap F i a ↔ d.N i ∧ IU846.Machine.stopSet z J n t i a
+IU846.Machine.charge.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L t a J : M}
+  (h : d.Inputs K) (hl : d.fair L) (sj : d.shift J) (tc : IU841.E t d.C) (N I : IU841.Link.NatI ⋯)
+  (sa : IU846.Machine.stopSet ⋯ J N.val t I.val a) {m : M} (c : IU841.Link.Coupled d (IU842.allY d.C) L m)
+  (lm : IU842.law d.z d.w (IU842.allY d.C) m) : IU842.mass ⋯ m a ≤ IU841.Link.grid h (IU842.NN.next (N + I)) 1
+IU846.Machine.verticalBudget.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L n t J : M}
+  (h : d.Inputs K) (hl : d.fair L) (sj : d.shift J) (nn : d.N n) (tc : IU841.E t d.C) :
+  d.slot L n fun x => ∃ i, d.N i ∧ IU846.Machine.reached ⋯ J n t x i
+def IU846.Machine.detector.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z H J n a =>
+  IU842.rel a (IU842.members H) (IU842.members H) ∧
+    ∀ (s v : M), IU841.ap a s v ↔ IU841.E s H ∧ IU841.E v H ∧ IU846.Machine.trigger z J n s v
+IU846.Machine.detectorForm.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (z : d.ZF)
+  (H J : M) : IU842.D₂ (IU846.Machine.detector z H J)
+IU846.Machine.detectorExists.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (z : d.ZF)
+  (H J n : M) : ∃! a, IU846.Machine.detector z H J n a
+IU846.Machine.detectorSection.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {K n a J H : M} (h : d.Inputs K) (wh : IU841.spec H d.word) (sj : d.shift J) (nn : d.N n)
+  (c : IU846.Machine.detector ⋯ H J n a) (t x : M) :
+  IU841.Data.rect a x t ↔ ∃ i, d.N i ∧ IU846.Machine.reached ⋯ J n t x i
+IU846.Machine.oracleTest.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L : M}
+  (h : d.Inputs K) (hl : d.fair L) :
+  ∃ T,
+    d.test L T ∧
+      (∀ (x : M), IU841.E x d.C → IU846.oracleRow d T x) ∧
+        ∃ J,
+          d.shift J ∧
+            ∀ (n a : M),
+              IU841.ap T n a → ∀ (t x : M), IU841.Data.rect a x t ↔ ∃ i, d.N i ∧ IU846.Machine.reached ⋯ J n t x i
+def IU846.Machine.ticket.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d x i => IU841.ap x i d.o ∧ ∀ (j : M), IU841.E j i → ¬IU841.ap x j d.o
+def IU846.Machine.reserve.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] → {d : IU841.Data M} → d.ZF → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} z t s n B =>
+  IU841.spec B fun x => IU841.E x d.C ∧ ∃ i, IU841.E i n ∧ IU846.Machine.ticket d x i ∧ IU846.Machine.paid z t i s
+IU846.Machine.reserveExists.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (z : d.ZF)
+  (t s n : M) : ∃! A, IU846.Machine.reserve z t s n A
+IU846.Machine.reserve.domain.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t s n A : M}
+  {z : d.ZF} (a : IU846.Machine.reserve z t s n A) : IU841.sub A d.C
+IU846.Machine.reserve.more.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t s n r A B : M}
+  {z : d.ZF} (a : IU846.Machine.reserve z t s n A) (b : IU846.Machine.reserve z t s r B) (nr : IU841.sub n r) :
+  IU841.sub A B
+IU846.Machine.paid.shorten.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t s v i : M}
+  {z : d.ZF} (p : IU846.Machine.paid z t i s) (vs : IU841.sub v s) : IU846.Machine.paid z t i v
+IU846.Machine.reserve.down.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {t s v n A B : M}
+  {z : d.ZF} (a : IU846.Machine.reserve z t s n A) (b : IU846.Machine.reserve z t v n B) (vs : IU841.sub v s) :
+  IU841.sub A B
+IU846.Machine.totalBudget.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {m t s n A : M}
+  (z : d.ZF) (pm : IU842.prob d.z d.w (IU842.allY d.C) d.C m) (a : IU846.Machine.reserve z t s n A) :
+  IU842.mass ⋯ m A ≤ 1
+IU846.Machine.children.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {K m t s v n r A B C j : M} (h : d.Inputs K) (tc : IU841.E t d.C) (lm : IU842.law d.z d.w (IU842.allY d.C) m)
+  (nw : IU841.sub n d.w) (a : IU846.Machine.reserve ⋯ t s n A) (b : IU846.Machine.reserve ⋯ t v n B)
+  (c : IU846.Machine.reserve ⋯ t r n C) (sv : IU841.sub s v) (sr : IU841.sub s r) (left : IU841.ap v j d.z)
+  (right : IU841.ap r j d.o) : IU842.mass ⋯ m B + IU842.mass ⋯ m C ≤ IU842.mass ⋯ m A
+IU846.Machine.lowerApprox.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {m t s A : M}
+  (z : d.ZF) (lm : IU842.law d.z d.w (IU842.allY d.C) m) (a : IU846.Machine.reserve z t s d.w A) :
+  ∃ F,
+    IU842.fn F (IU842.N d.w) (IU842.allY d.C) ∧
+      (∀ (i B : M), IU841.ap F i B ↔ d.N i ∧ IU846.Machine.reserve z t s i B) ∧
+        IU842.growing F ∧
+          IU842.unionSeq d.w F A ∧
+            ∀ (v : IU841.Link.Money z), IU842.mass ⋯ m A ≤ v ↔ ∀ (i B : M), IU841.ap F i B → IU842.mass ⋯ m B ≤ v
+IU846.Machine.cell.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L m : M}
+  (h : d.Inputs K) (hl : d.fair L) (c : IU841.Link.Coupled d (IU842.allY d.C) L m)
+  (lm : IU842.law d.z d.w (IU842.allY d.C) m) (Q : IU841.Link.NatI ⋯) (P : M → Prop) (dp : IU842.D₁ P) :
+  ∃ B,
+    (IU841.spec B fun y => IU841.E y d.C ∧ ∀ (j : M), IU841.E j Q.val → (IU841.ap y j d.o ↔ P j)) ∧
+      IU842.mass ⋯ m B = IU841.Link.grid h Q 1
+IU846.Machine.ticketMeasure.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L m : M}
+  (h : d.Inputs K) (hl : d.fair L) (c : IU841.Link.Coupled d (IU842.allY d.C) L m)
+  (lm : IU842.law d.z d.w (IU842.allY d.C) m) (I : IU841.Link.NatI ⋯) :
+  ∃ B,
+    (IU841.spec B fun y => IU841.E y d.C ∧ IU846.Machine.ticket d y I.val) ∧
+      IU842.mass ⋯ m B = IU841.Link.grid h (IU842.NN.next I) 1
+IU846.Machine.zeroCell.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L m : M}
+  (h : d.Inputs K) (hl : d.fair L) (c : IU841.Link.Coupled d (IU842.allY d.C) L m)
+  (lm : IU842.law d.z d.w (IU842.allY d.C) m) (Q : IU841.Link.NatI ⋯) :
+  ∃ B,
+    (IU841.spec B fun y => IU841.E y d.C ∧ ∀ (j : M), IU841.E j Q.val → ¬IU841.ap y j d.o) ∧
+      IU842.mass ⋯ m B = IU841.Link.grid h Q 1
+IU846.Machine.early.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L m t s A : M}
+  (h : d.Inputs K) (hl : d.fair L) (c : IU841.Link.Coupled d (IU842.allY d.C) L m)
+  (lm : IU842.law d.z d.w (IU842.allY d.C) m) (Q R : IU841.Link.NatI ⋯) (a : IU846.Machine.reserve ⋯ t s R.val A)
+  (rich : IU841.Link.grid h Q 1 ≤ IU842.mass ⋯ m A) : ∃ i, IU841.E i Q.val ∧ IU846.Machine.paid ⋯ t i s
+def IU846.Machine.capitalCross.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] →
+    {d : IU841.Data M} → {K : M} → (h : d.Inputs K) → M → M → M → IU841.Link.NatI ⋯ → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} {K} h m t x N =>
+  ∃ Q R s A,
+    IU841.fn (IU841.el (N + Q).val) (IU841.el d.b) s ∧
+      IU841.sub s x ∧ IU846.Machine.reserve ⋯ t s R.val A ∧ IU841.Link.grid h Q 1 ≤ IU842.mass ⋯ m A
+IU846.Machine.capitalIff.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L J m t x : M}
+  (h : d.Inputs K) (hl : d.fair L) (c : IU841.Link.Coupled d (IU842.allY d.C) L m)
+  (lm : IU842.law d.z d.w (IU842.allY d.C) m) (sj : d.shift J) (xc : IU841.E x d.C) (N : IU841.Link.NatI ⋯) :
+  IU846.Machine.capitalCross h m t x N ↔ ∃ i, d.N i ∧ IU846.Machine.reached ⋯ J N.val t x i
+IU846.Machine.firstCylinder.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K J t x : M}
+  (h : d.Inputs K) (sj : d.shift J) (tc : IU841.E t d.C) (_xc : IU841.E x d.C) (N I : IU841.Link.NatI ⋯)
+  (stop : IU846.Machine.stopped ⋯ J N.val t x I.val) :
+  ∃ s,
+    IU841.fn (IU841.el (IU842.NN.next (N + I)).val) (IU841.el d.b) s ∧
+      IU841.sub s x ∧ ∀ (y : M), IU841.E y d.C → (IU846.Machine.stopped ⋯ J N.val t y I.val ↔ IU841.sub s y)
+IU846.Machine.capitalDetector.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L : M}
+  (h : d.Inputs K) (hl : d.fair L) :
+  ∃ T,
+    d.test L T ∧
+      (∀ (x : M), IU841.E x d.C → IU846.oracleRow d T x) ∧
+        ∃ m,
+          IU841.Link.Coupled d (IU842.allY d.C) L m ∧
+            IU842.law d.z d.w (IU842.allY d.C) m ∧
+              ∀ (N : IU841.Link.NatI ⋯) (a : M),
+                IU841.ap T N.val a →
+                  ∀ (t x : M), IU841.E x d.C → (IU841.Data.rect a x t ↔ IU846.Machine.capitalCross h m t x N)
+IU846.actualTests.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K L : M} (h : d.Inputs K)
+  (hl : d.fair L) : ∃ T V, d.test L T ∧ d.test L V ∧ ∀ (x : M), IU841.E x d.C → IU846.rawSuccess d T V x
+IU846.sameTest.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M} (h : d.Inputs K)
+  (q : IU846.DegreeMap d) :
+  ∃ L U,
+    d.fair L ∧
+      d.test L U ∧
+        ∀ (P Q : M),
+          IU846.MartinLaw d P →
+            IU846.BaireLaw d Q →
+              (∀ (x : M), IU841.E x d.C → IU846.dualRow d P Q U x) ∧
+                ∀ (N : M),
+                  d.prob d.Y N →
+                    d.represented N →
+                      ∀ (D W X Y S a b : M),
+                        d.prob d.Y D →
+                          IU846.Components d N P Q D W X Y S a b →
+                            d.AE L (IU846.reflectedAt d N P Q D W U a b) ∧
+                              ∃ m e, d.plus a b e ∧ IU846.attained d L U N P Q D W m e
+def IU846.Weight.term.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d x b i j =>
+  ∃ u v r s,
+    IU842.rat d.z d.w u v ∧ u ≠ d.z ∧ IU842.G b u v ∧ IU842.nprod d.w i v r ∧ IU842.nprod d.w j u s ∧ IU842.G x r s
+def IU846.Weight.productCode.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d x b c =>
+  IU842.cut d.z d.w c ∧ ∀ (i j : M), IU842.rat d.z d.w i j → (IU842.G c i j ↔ IU846.Weight.term d x b i j)
+def IU846.Weight.entry.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] →
+    {d : IU841.Data M} → {z : d.ZF} → IU841.Link.Money z → IU841.Link.Money z → IU841.Link.Frac z → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} {z} x b p =>
+  ∃ t, ∃ (pt : 0 < t), IU842.Q.below t b.val ∧ IU842.Q.below (p * IU841.Link.recip t pt) x.val
+IU846.Weight.termIff.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  (x b : IU841.Link.Money z) (p : IU841.Link.Frac z) :
+  IU846.Weight.term d x.val b.val p.n.val p.d.val ↔ IU846.Weight.entry x b p
+IU846.Weight.aboveCut.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  {b : IU841.Link.Money z} {t v : IU841.Link.Frac z} (tb : IU842.Q.below t b.val) (vb : ¬IU842.Q.below v b.val) : t < v
+IU846.Weight.divLess.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  {t : IU841.Link.Frac z} (pt : 0 < t) (p q : IU841.Link.Frac z) : p * IU841.Link.recip t pt < q ↔ p < q * t
+IU846.Weight.productExists.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  (x b : IU841.Link.Money z) : ∃ c, ∀ (p : IU841.Link.Frac z), IU842.Q.below p c.val ↔ IU846.Weight.entry x b p
+def IU846.Weight.times.{u} : {M : Type u} →
+  [inst : FirstOrder.Language.graph.Structure M] →
+    {d : IU841.Data M} → {z : d.ZF} → IU841.Link.Money z → IU841.Link.Money z → IU841.Link.Money z :=
+fun {M} [FirstOrder.Language.graph.Structure M] {d} {z} x b => ⋯.choose
+IU846.Weight.readTimes.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  (x b : IU841.Link.Money z) (p : IU841.Link.Frac z) :
+  IU842.Q.below p (IU846.Weight.times x b).val ↔ IU846.Weight.entry x b p
+IU846.Weight.codeIff.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  (x b : IU841.Link.Money z) (c : M) : IU846.Weight.productCode d x.val b.val c ↔ c = (IU846.Weight.times x b).val
+IU846.Weight.timesZero.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  (b : IU841.Link.Money z) : IU846.Weight.times 0 b = 0
+IU846.Weight.timesUnit.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  (b : IU841.Link.Money z) : IU846.Weight.times 1 b = b
+IU846.Weight.multiplyPermit.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  {x b : IU841.Link.Money z} {t : IU841.Link.Frac z} (q : IU841.Link.Frac z) (a : IU842.permits x.val q) (pt : 0 < t)
+  (tb : IU842.Q.below t b.val) : IU842.permits (IU846.Weight.times x b).val (q * t)
+IU846.Weight.dividePermit.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  {x b : IU841.Link.Money z} {p : IU841.Link.Frac z} (a : IU842.permits (IU846.Weight.times x b).val p) (pb : 0 < b) :
+  ∃ v,
+    0 < v ∧
+      IU842.Q.below v b.val ∧
+        ∀ (t : IU841.Link.Frac z) (pt : 0 < t), v ≤ t → IU842.permits x.val (p * IU841.Link.recip t pt)
+IU846.Weight.timesRightZero.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  (x : IU841.Link.Money z) : IU846.Weight.times x 0 = 0
+IU846.Weight.timesAdd.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {z : d.ZF}
+  (x y b : IU841.Link.Money z) : IU846.Weight.times (x + y) b = IU846.Weight.times x b + IU846.Weight.times y b
+def IU846.Weight.product.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d x b y =>
+  ∃ X B Y,
+    IU841.Link.matchCut d x X ∧ IU841.Link.matchCut d b B ∧ IU841.Link.matchCut d y Y ∧ IU846.Weight.productCode d X B Y
+def IU846.Weight.multiple.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d N b W =>
+  d.finite W ∧ ∀ (A x y : M), IU841.ap N A x → IU841.ap W A y → IU846.Weight.product d x b y
+IU846.Weight.productUnique.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K x y b v : M}
+  (h : d.Inputs K) (p : IU846.Weight.product d x b y) (q : IU846.Weight.product d x b v) : y = v
+IU846.Weight.scaledCutLaw.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {m : M} (z : d.ZF)
+  (lm : IU842.law d.z d.w (IU842.allY d.Y) m) (B : IU841.Link.Money z) :
+  ∃ n,
+    IU842.law d.z d.w (IU842.allY d.Y) n ∧
+      ∀ (A : M), IU841.sub A d.Y → IU842.mass ⋯ n A = IU846.Weight.times (IU842.mass ⋯ m A) B
+IU846.Weight.scaledLaw.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K N b : M}
+  (h : d.Inputs K) (pn : d.prob d.Y N) (nb : d.num b) : ∃ W, IU846.Weight.multiple d N b W ∧ d.ac N W ∧ IU841.ap W d.Y b
+IU846.Weight.addLaws.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K W X : M}
+  (h : d.Inputs K) (lw : d.finite W) (lx : d.finite X) : ∃ S, d.finite S ∧ d.plusLaw W X S
+def IU846.Weight.affine.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d N P Q w u v D =>
+  d.prob d.Y D ∧
+    ∀ (A n p q r : M),
+      IU841.ap N A n →
+        IU841.ap P A p →
+          IU841.ap Q A q →
+            IU841.ap D A r →
+              ∃ x y z t,
+                IU846.Weight.product d n w x ∧
+                  IU846.Weight.product d p u y ∧ IU846.Weight.product d q v z ∧ d.plus y z t ∧ d.plus x t r
+IU846.Weight.complement.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K s : M}
+  (h : d.Inputs K) (ns : d.num s) (bound : IU841.le s d.I) : ∃! w, d.plus w s d.I
+IU846.Weight.affineUnique.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M}
+  {K N P Q D B u v w : M} (h : d.Inputs K) (pn : d.prob d.Y N) (pp : d.prob d.Y P) (pq : d.prob d.Y Q)
+  (a : IU846.Weight.affine d N P Q w u v D) (b : IU846.Weight.affine d N P Q w u v B) : D = B
+IU846.Weight.construct.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K N P Q u v s w : M}
+  (h : d.Inputs K) (pn : d.prob d.Y N) (pp : d.prob d.Y P) (pq : d.prob d.Y Q) (uv : d.plus u v s)
+  (ws : d.plus w s d.I) :
+  ∃ D W X Y S,
+    IU846.Weight.affine d N P Q w u v D ∧
+      IU846.Weight.multiple d N w W ∧
+        IU846.Weight.multiple d P u X ∧
+          IU846.Weight.multiple d Q v Y ∧ IU846.Components d N P Q D W X Y S u v ∧ IU841.ap W d.Y w
+def IU846.evaluation.{u} : {M : Type u} →
+  [FirstOrder.Language.graph.Structure M] → IU841.Data M → M → M → M → M → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d L U P Q =>
+  (∀ (x : M), IU841.E x d.C → IU846.dualRow d P Q U x) ∧
+    ∀ (N : M),
+      d.prob d.Y N →
+        d.represented N →
+          ∀ (u v s : M),
+            d.plus u v s →
+              IU841.le s d.I →
+                (∃! w, d.plus w s d.I) ∧
+                  ∀ (w : M),
+                    d.plus w s d.I →
+                      (∃! D, IU846.Weight.affine d N P Q w u v D) ∧
+                        ∀ (D : M),
+                          IU846.Weight.affine d N P Q w u v D →
+                            ∃ W,
+                              IU846.Weight.multiple d N w W ∧
+                                d.largest D W ∧
+                                  IU841.ap W d.Y w ∧
+                                    d.Optimal L D U s ∧
+                                      IU846.attained d L U N P Q D W w s ∧ d.AE L (IU846.reflectedAt d N P Q D W U u v)
+IU846.evaluate.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {K : M} (h : d.Inputs K)
+  (q : IU846.DegreeMap d) :
+  ∃ L U, d.fair L ∧ d.test L U ∧ ∀ (P Q : M), IU846.MartinLaw d P → IU846.BaireLaw d Q → IU846.evaluation d L U P Q
+structure IU846.Setting.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] (d : IU841.Data M) : Prop
+number of parameters: 3
+fields:
+  IU846.Setting.zf : d.ZF
+  IU846.Setting.ad : d.AD
+  IU846.Setting.cantor : IU841.spec d.C (IU841.fn d.N (IU841.el d.b))
+  IU846.Setting.zero : d.num d.O
+  IU846.Setting.zeroDigits : ∀ (n : M), d.N n → IU841.ap d.O n d.z
+  IU846.Setting.unitCode : d.eps d.z d.I
+  IU846.Setting.quotientMap : IU841.fn (IU841.el d.C) (IU841.el d.Y) d.q
+  IU846.Setting.fibers : ∀ (y : M),
+      IU841.E y d.Y →
+        (∃ x, IU841.ap d.q x y) ∧
+          ∃ f, IU841.fn (fun x => IU841.ap d.q x y) d.N f ∧ ∀ (x t n : M), IU841.ap f x n → IU841.ap f t n → x = t
+constructor:
+  IU846.Setting.mk.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (zf : d.ZF) (ad : d.AD)
+    (cantor : IU841.spec d.C (IU841.fn d.N (IU841.el d.b))) (zero : d.num d.O)
+    (zeroDigits : ∀ (n : M), d.N n → IU841.ap d.O n d.z) (unitCode : d.eps d.z d.I)
+    (quotientMap : IU841.fn (IU841.el d.C) (IU841.el d.Y) d.q)
+    (fibers :
+      ∀ (y : M),
+        IU841.E y d.Y →
+          (∃ x, IU841.ap d.q x y) ∧
+            ∃ f, IU841.fn (fun x => IU841.ap d.q x y) d.N f ∧ ∀ (x t n : M), IU841.ap f x n → IU841.ap f t n → x = t) :
+    IU846.Setting d
+def IU846.coherent.{u} : {M : Type u} → [FirstOrder.Language.graph.Structure M] → IU841.Data M → (M → Prop) → Prop :=
+fun {M} [FirstOrder.Language.graph.Structure M] d P =>
+  ∀ (f : M), IU841.fn d.N (IU842.allY d.Y) f → ∃ y, IU841.E y d.Y ∧ ∀ (i a : M), IU841.ap f i a → (P a ↔ IU841.E y a)
+IU846.coherent.extra.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {P : M → Prop}
+  (co : IU846.coherent d P) (z : d.ZF) {f a : M} (ff : IU841.fn d.N (IU842.allY d.Y) f) (ay : IU841.sub a d.Y) :
+  ∃ y, IU841.E y d.Y ∧ (P a ↔ IU841.E y a) ∧ ∀ (i b : M), IU841.ap f i b → (P b ↔ IU841.E y b)
+IU846.coherent.three.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} {P : M → Prop}
+  (co : IU846.coherent d P) (z : d.ZF) {a b c : M} (ay : IU841.sub a d.Y) (by' : IU841.sub b d.Y)
+  (cy : IU841.sub c d.Y) : ∃ y, IU841.E y d.Y ∧ (P a ↔ IU841.E y a) ∧ (P b ↔ IU841.E y b) ∧ (P c ↔ IU841.E y c)
+IU846.indicator.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (h : IU846.Setting d)
+  {P : M → Prop} (dp : IU842.D₁ P) (co : IU846.coherent d P) :
+  ∃ p, d.prob d.Y p ∧ IU846.twoValued d p ∧ ∀ (a : M), IU841.sub a d.Y → (IU841.ap p a d.I ↔ P a)
+IU846.Setting.inputs.{u} {M : Type u} [FirstOrder.Language.graph.Structure M] {d : IU841.Data M} (h : IU846.Setting d) :
