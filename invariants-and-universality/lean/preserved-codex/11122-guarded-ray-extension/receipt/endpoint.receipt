@@ -1,0 +1,645 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/endpoint.stdin
+LEAN_PATH original-workspace/rayeval/obj:original-workspace/rayrecipes/obj:original-workspace/depthtwo/obj:original-workspace/opentrace/obj:original-workspace/retainedbits/obj:original-workspace/indices/obj:original-workspace/groundjoin/obj:original-workspace/symbols/obj:original-workspace/thinning/obj:original-workspace/residual/obj:original-workspace/atomroster/obj:original-workspace/atomtier/obj:original-workspace/intervalprice/obj:original-workspace/coverlower/obj:original-workspace/openprice/obj:original-workspace/rational/obj:original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/endpoint.stdin 06b8f928e368c1d78c58c3a21b1bb2912796093de22381922c26ec2ee0b6a729
+input obj/IU11122GuardedRayExtension.olean 084129e743e5f3fb525917c5dbd0df35bcdc229f7fb5c5b00a5e6afbe0aa69e0
+def IU11122.SignedQ : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V s => ∃ a b, 0 < b ∧ (s = IU11122.plusQ a b ∨ 0 < a ∧ s = IU11122.minusQ a b)
+def IU11122.SignedCut : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V x =>
+  (∃ s, V.mem s x) ∧
+    (∃ t, IU11122.SignedQ V t ∧ ¬V.mem t x) ∧
+      (∀ (s : V.obj), V.mem s x → IU11122.SignedQ V s ∧ ∃ t, V.mem t x ∧ IU11122.SignedLT V s t) ∧
+        ∀ (s t : V.obj), IU11122.SignedQ V s → V.mem t x → IU11122.SignedLT V s t → V.mem s x
+def IU11122.Rays : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V X b => IU11121.Generated V.toSets X b (IU11122.SignedRay V X)
+def IU11122.ZeroCut : (V : IU16410.ZFCModel) → V.obj → Prop :=
+fun V z => ∀ (s : V.obj), V.mem s z ↔ IU11122.SignedQ V s ∧ IU11122.SignedLT V s (IU11122.plusQ 0 1)
+def IU11122.PoolCut : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V Q u =>
+  (∃ q, V.mem q Q ∧ V.mem q u) ∧
+    (∃ q, V.mem q Q ∧ ¬V.mem q u) ∧
+      (∀ (q : V.obj), V.mem q Q → V.mem q u → ∃ r, V.mem r Q ∧ IU11122.LessQ V q r ∧ V.mem r u) ∧
+        ∀ (q : V.obj), V.mem q Q → ∀ (r : V.obj), V.mem r Q → IU11122.LessQ V q r → V.mem r u → V.mem q u
+structure IU11122.GroundRayRecipes (V : IU16410.ZFCModel) (X b S c Q g K H e R A t B : V.obj) : Prop
+number of parameters: 14
+fields:
+  IU11122.GroundRayRecipes.book : IU11122.OpenBook V X b K H
+  IU11122.GroundRayRecipes.enumeration : V.Map e V.omega K
+  IU11122.GroundRayRecipes.onto : V.Onto e V.omega K
+  IU11122.GroundRayRecipes.evaluator : IU11122.RecipeEvaluator V X b K H R t
+  IU11122.GroundRayRecipes.family : V.Map A Q R
+  IU11122.GroundRayRecipes.guarded : ∀ (q : V.obj), V.mem q Q → IU11122.RecipeAt V X g e q (V.app A q)
+  IU11122.GroundRayRecipes.choice : ∀ (q : V.obj),
+      V.mem q Q → ∀ (n : V.obj), V.mem n V.omega → IU11122.RayChoice V X g q (V.app e n) (V.app (V.app A q) n)
+  IU11122.GroundRayRecipes.intervals : ∀ (q : V.obj),
+      V.mem q Q →
+        ∀ (n : V.obj),
+          V.mem n V.omega →
+            ∀ (l r : V.obj),
+              V.app (V.app A q) n = IU11122.openPair V l r ↔
+                V.app e n = IU11122.openPair V l r ∧
+                  IU11122.LessQ V l r ∧ ∀ (y : V.obj), V.mem y X → IU11122.OpenTest V l r y → V.mem q (V.app g y)
+  IU11122.GroundRayRecipes.repeated : ∀ (q : V.obj),
+      V.mem q Q →
+        ∀ (n m : V.obj),
+          V.mem n V.omega → V.mem m V.omega → V.app e n = V.app e m → V.app (V.app A q) n = V.app (V.app A q) m
+  IU11122.GroundRayRecipes.padding : ∀ (q : V.obj),
+      V.mem q Q →
+        ∀ (n : V.obj), V.mem n V.omega → V.app e n = IU11122.openPad V → V.app (V.app A q) n = IU11122.openPad V
+  IU11122.GroundRayRecipes.events : V.Map B Q b
+  IU11122.GroundRayRecipes.evaluated : ∀ (q : V.obj), V.mem q Q → V.app B q = V.app t (V.app A q)
+  IU11122.GroundRayRecipes.run : ∀ (q : V.obj),
+      V.mem q Q → ∃ L, IU11122.OpenRecipeRun V X b K H (V.app A q) L (V.app B q)
+  IU11122.GroundRayRecipes.exactRay : ∀ (q : V.obj),
+      V.mem q Q → ∀ (x : V.obj), V.mem x (V.app B q) ↔ V.mem x X ∧ V.mem q (V.app g x)
+  IU11122.GroundRayRecipes.signedRay : ∀ (q : V.obj),
+      IU11122.SignedQ V q → ∀ (x : V.obj), V.mem x (V.app B q) ↔ IU11122.SignedCut V x ∧ V.mem q (V.app g x)
+  IU11122.GroundRayRecipes.emptyRay : ∀ (q : V.obj),
+      V.mem q Q → (∀ (x : V.obj), V.mem x X → ¬V.mem q (V.app g x)) → V.app B q = V.empty
+  IU11122.GroundRayRecipes.measurable : IU11121.Meas V.toSets X b S c g
+constructor:
+  IU11122.GroundRayRecipes.mk {V : IU16410.ZFCModel} {X b S c Q g K H e R A t B : V.obj}
+    (book : IU11122.OpenBook V X b K H) (enumeration : V.Map e V.omega K) (onto : V.Onto e V.omega K)
+    (evaluator : IU11122.RecipeEvaluator V X b K H R t) (family : V.Map A Q R)
+    (guarded : ∀ (q : V.obj), V.mem q Q → IU11122.RecipeAt V X g e q (V.app A q))
+    (choice :
+      ∀ (q : V.obj),
+        V.mem q Q → ∀ (n : V.obj), V.mem n V.omega → IU11122.RayChoice V X g q (V.app e n) (V.app (V.app A q) n))
+    (intervals :
+      ∀ (q : V.obj),
+        V.mem q Q →
+          ∀ (n : V.obj),
+            V.mem n V.omega →
+              ∀ (l r : V.obj),
+                V.app (V.app A q) n = IU11122.openPair V l r ↔
+                  V.app e n = IU11122.openPair V l r ∧
+                    IU11122.LessQ V l r ∧ ∀ (y : V.obj), V.mem y X → IU11122.OpenTest V l r y → V.mem q (V.app g y))
+    (repeated :
+      ∀ (q : V.obj),
+        V.mem q Q →
+          ∀ (n m : V.obj),
+            V.mem n V.omega → V.mem m V.omega → V.app e n = V.app e m → V.app (V.app A q) n = V.app (V.app A q) m)
+    (padding :
+      ∀ (q : V.obj),
+        V.mem q Q →
+          ∀ (n : V.obj), V.mem n V.omega → V.app e n = IU11122.openPad V → V.app (V.app A q) n = IU11122.openPad V)
+    (events : V.Map B Q b) (evaluated : ∀ (q : V.obj), V.mem q Q → V.app B q = V.app t (V.app A q))
+    (run : ∀ (q : V.obj), V.mem q Q → ∃ L, IU11122.OpenRecipeRun V X b K H (V.app A q) L (V.app B q))
+    (exactRay : ∀ (q : V.obj), V.mem q Q → ∀ (x : V.obj), V.mem x (V.app B q) ↔ V.mem x X ∧ V.mem q (V.app g x))
+    (signedRay :
+      ∀ (q : V.obj),
+        IU11122.SignedQ V q → ∀ (x : V.obj), V.mem x (V.app B q) ↔ IU11122.SignedCut V x ∧ V.mem q (V.app g x))
+    (emptyRay : ∀ (q : V.obj), V.mem q Q → (∀ (x : V.obj), V.mem x X → ¬V.mem q (V.app g x)) → V.app B q = V.empty)
+    (measurable : IU11121.Meas V.toSets X b S c g) : IU11122.GroundRayRecipes V X b S c Q g K H e R A t B
+def IU11122.OpenBook : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V S c K H => IU11122.OpenCatalog V K ∧ V.Map H K c ∧ ∀ (i : V.obj), V.mem i K → IU11122.OpenDecode V S i (V.app H i)
+def IU11122.RecipeSpace : (V : IU16410.ZFCModel) → V.obj → V.obj → Prop :=
+fun V K R => ∀ (p : V.obj), V.mem p R ↔ V.Map p V.omega K
+structure IU11122.OpenRecipeRun (V : IU16410.ZFCModel) (S c K H p L U : V.obj) : Prop
+number of parameters: 8
+fields:
+  IU11122.OpenRecipeRun.events : IU11122.EventList V K H c p L
+  IU11122.OpenRecipeRun.decoded : ∀ (n : V.obj), V.mem n V.omega → IU11122.OpenDecode V S (V.app p n) (V.app L n)
+  IU11122.OpenRecipeRun.measured : V.mem U c
+  IU11122.OpenRecipeRun.union : IU11121.UnionSeq V.toSets L U
+  IU11122.OpenRecipeRun.literal : ∀ (x : V.obj),
+      V.mem x U ↔ V.mem x S ∧ ∃ n l r, V.mem n V.omega ∧ V.app p n = IU11122.openPair V l r ∧ IU11122.OpenTest V l r x
+  IU11122.OpenRecipeRun.padded : (∀ (n : V.obj), V.mem n V.omega → V.app p n = IU11122.openPad V) →
+      (∀ (n : V.obj), V.mem n V.omega → V.app L n = V.empty) ∧ U = V.empty
+constructor:
+  IU11122.OpenRecipeRun.mk {V : IU16410.ZFCModel} {S c K H p L U : V.obj} (events : IU11122.EventList V K H c p L)
+    (decoded : ∀ (n : V.obj), V.mem n V.omega → IU11122.OpenDecode V S (V.app p n) (V.app L n)) (measured : V.mem U c)
+    (union : IU11121.UnionSeq V.toSets L U)
+    (literal :
+      ∀ (x : V.obj),
+        V.mem x U ↔
+          V.mem x S ∧ ∃ n l r, V.mem n V.omega ∧ V.app p n = IU11122.openPair V l r ∧ IU11122.OpenTest V l r x)
+    (padded :
+      (∀ (n : V.obj), V.mem n V.omega → V.app p n = IU11122.openPad V) →
+        (∀ (n : V.obj), V.mem n V.omega → V.app L n = V.empty) ∧ U = V.empty) :
+    IU11122.OpenRecipeRun V S c K H p L U
+structure IU11122.RecipeEvaluator (V : IU16410.ZFCModel) (S c K H R t : V.obj) : Prop
+number of parameters: 7
+fields:
+  IU11122.RecipeEvaluator.space : IU11122.RecipeSpace V K R
+  IU11122.RecipeEvaluator.graph : V.Map t R c
+  IU11122.RecipeEvaluator.raw : ∀ (p : V.obj), V.mem p R → IU11122.RawRecipeValue V K H c p (V.app t p)
+  IU11122.RecipeEvaluator.run : ∀ (p : V.obj), V.mem p R → ∃ L, IU11122.OpenRecipeRun V S c K H p L (V.app t p)
+constructor:
+  IU11122.RecipeEvaluator.mk {V : IU16410.ZFCModel} {S c K H R t : V.obj} (space : IU11122.RecipeSpace V K R)
+    (graph : V.Map t R c) (raw : ∀ (p : V.obj), V.mem p R → IU11122.RawRecipeValue V K H c p (V.app t p))
+    (run : ∀ (p : V.obj), V.mem p R → ∃ L, IU11122.OpenRecipeRun V S c K H p L (V.app t p)) :
+    IU11122.RecipeEvaluator V S c K H R t
+structure IU11122.OpenRecipeTrace {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G) (S c K H p L U : V.obj)
+  (S' c' K' H' L' U' : (IU11121.Extension.extension P gen).obj) : Prop
+number of parameters: 18
+fields:
+  IU11122.OpenRecipeTrace.book : IU11122.OpenBook (IU11121.Extension.extension P gen) S' c' K' H'
+  IU11122.OpenRecipeTrace.catalog : IU11121.Extension.check P gen K = K'
+  IU11122.OpenRecipeTrace.syntaxMap : (IU11121.Extension.extension P gen).Map (IU11121.Extension.check P gen p)
+      (IU11121.Extension.extension P gen).omega K'
+  IU11122.OpenRecipeTrace.atOld : ∀ (n : V.obj),
+      V.mem n V.omega →
+        (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen p) (IU11121.Extension.check P gen n) =
+          IU11121.Extension.check P gen (V.app p n)
+  IU11122.OpenRecipeTrace.allIndices : ∀ (m : (IU11121.Extension.extension P gen).obj),
+      (IU11121.Extension.extension P gen).mem m (IU11121.Extension.extension P gen).omega →
+        ∃ n,
+          V.mem n V.omega ∧
+            IU11121.Extension.check P gen n = m ∧
+              (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen p) m =
+                IU11121.Extension.check P gen (V.app p n)
+  IU11122.OpenRecipeTrace.tag : ∀ (i : V.obj),
+      V.mem i K →
+        ∀ (x : V.obj),
+          V.mem x S →
+            ((IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x)
+                ((IU11121.Extension.extension P gen).app H' (IU11121.Extension.check P gen i)) ↔
+              V.mem x (V.app H i))
+  IU11122.OpenRecipeTrace.ground : IU11122.OpenRecipeRun V S c K H p L U
+  IU11122.OpenRecipeTrace.fresh : IU11122.OpenRecipeRun (IU11121.Extension.extension P gen) S' c' K' H'
+      (IU11121.Extension.check P gen p) L' U'
+  IU11122.OpenRecipeTrace.position : ∀ (n : V.obj),
+      V.mem n V.omega →
+        ∀ (x : V.obj),
+          V.mem x S →
+            ((IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x)
+                ((IU11121.Extension.extension P gen).app L' (IU11121.Extension.check P gen n)) ↔
+              V.mem x (V.app L n))
+  IU11122.OpenRecipeTrace.trace : ∀ (x : V.obj),
+      V.mem x S → ((IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x) U' ↔ V.mem x U)
+  IU11122.OpenRecipeTrace.padding : (∀ (n : V.obj), V.mem n V.omega → V.app p n = IU11122.openPad V) →
+      U = V.empty ∧
+        U' = (IU11121.Extension.extension P gen).empty ∧
+          ∀ (m : (IU11121.Extension.extension P gen).obj),
+            (IU11121.Extension.extension P gen).mem m (IU11121.Extension.extension P gen).omega →
+              (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen p) m =
+                  IU11122.openPad (IU11121.Extension.extension P gen) ∧
+                (IU11121.Extension.extension P gen).app L' m = (IU11121.Extension.extension P gen).empty
+constructor:
+  IU11122.OpenRecipeTrace.mk {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+    {P : IU11121.Extension.Presentation R} {G : Set V.obj} {gen : IU11121.Forcing.Generic R G} {S c K H p L U : V.obj}
+    {S' c' K' H' L' U' : (IU11121.Extension.extension P gen).obj}
+    (book : IU11122.OpenBook (IU11121.Extension.extension P gen) S' c' K' H')
+    (catalog : IU11121.Extension.check P gen K = K')
+    (syntaxMap :
+      (IU11121.Extension.extension P gen).Map (IU11121.Extension.check P gen p)
+        (IU11121.Extension.extension P gen).omega K')
+    (atOld :
+      ∀ (n : V.obj),
+        V.mem n V.omega →
+          (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen p) (IU11121.Extension.check P gen n) =
+            IU11121.Extension.check P gen (V.app p n))
+    (allIndices :
+      ∀ (m : (IU11121.Extension.extension P gen).obj),
+        (IU11121.Extension.extension P gen).mem m (IU11121.Extension.extension P gen).omega →
+          ∃ n,
+            V.mem n V.omega ∧
+              IU11121.Extension.check P gen n = m ∧
+                (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen p) m =
+                  IU11121.Extension.check P gen (V.app p n))
+    (tag :
+      ∀ (i : V.obj),
+        V.mem i K →
+          ∀ (x : V.obj),
+            V.mem x S →
+              ((IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x)
+                  ((IU11121.Extension.extension P gen).app H' (IU11121.Extension.check P gen i)) ↔
+                V.mem x (V.app H i)))
+    (ground : IU11122.OpenRecipeRun V S c K H p L U)
+    (fresh :
+      IU11122.OpenRecipeRun (IU11121.Extension.extension P gen) S' c' K' H' (IU11121.Extension.check P gen p) L' U')
+    (position :
+      ∀ (n : V.obj),
+        V.mem n V.omega →
+          ∀ (x : V.obj),
+            V.mem x S →
+              ((IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x)
+                  ((IU11121.Extension.extension P gen).app L' (IU11121.Extension.check P gen n)) ↔
+                V.mem x (V.app L n)))
+    (trace :
+      ∀ (x : V.obj),
+        V.mem x S → ((IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x) U' ↔ V.mem x U))
+    (padding :
+      (∀ (n : V.obj), V.mem n V.omega → V.app p n = IU11122.openPad V) →
+        U = V.empty ∧
+          U' = (IU11121.Extension.extension P gen).empty ∧
+            ∀ (m : (IU11121.Extension.extension P gen).obj),
+              (IU11121.Extension.extension P gen).mem m (IU11121.Extension.extension P gen).omega →
+                (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen p) m =
+                    IU11122.openPad (IU11121.Extension.extension P gen) ∧
+                  (IU11121.Extension.extension P gen).app L' m = (IU11121.Extension.extension P gen).empty) :
+    IU11122.OpenRecipeTrace P gen S c K H p L U S' c' K' H' L' U'
+def IU11122.Observed : (V : IU16410.ZFCModel) → V.obj → V.obj → (V.obj → Prop) → Prop :=
+fun V X b P => ∃ a, V.mem a b ∧ ∀ (z : V.obj), V.mem z X → (V.mem z a ↔ P z)
+def IU11121.Meas.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M x b y c f => M.Map f x y ∧ ∀ (a : M.obj), M.mem a c → ∃ s, M.mem s b ∧ IU11121.Pre M x f a s
+def IU11122.RayEventRow : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V Q B x u => ∀ (q : V.obj), V.mem q u ↔ V.mem q Q ∧ ∃ a, V.atPair B q a ∧ V.mem x a
+def IU11122.GuardRayValue : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V U S z x y => ∃ u, V.atPair U x u ∧ (V.mem u S → y = u) ∧ (¬V.mem u S → y = z)
+structure IU11122.RayTableDecoder (V : IU16410.ZFCModel) (X b S c Q B z δ U f : V.obj) : Prop
+number of parameters: 11
+fields:
+  IU11122.RayTableDecoder.cylinders : IU11122.Rays V (V.power Q) δ
+  IU11122.RayTableDecoder.zero : V.mem z S ∧ IU11122.ZeroCut V z
+  IU11122.RayTableDecoder.raw : IU11121.Meas V.toSets X b (V.power Q) δ U
+  IU11122.RayTableDecoder.formula : ∀ (x : V.obj), V.mem x X → IU11122.RayEventRow V Q B x (V.app U x)
+  IU11122.RayTableDecoder.member : ∀ (x : V.obj),
+      V.mem x X → ∀ (q : V.obj), V.mem q (V.app U x) ↔ V.mem q Q ∧ V.mem x (V.app B q)
+  IU11122.RayTableDecoder.outside : ∀ (q : V.obj), ¬V.mem q Q → ∀ (x : V.obj), V.mem x X → ¬V.mem q (V.app U x)
+  IU11122.RayTableDecoder.validity : IU11122.Observed V (V.power Q) δ (IU11122.SignedCut V)
+  IU11122.RayTableDecoder.guard : IU11122.Observed V X b fun x => IU11122.SignedCut V (V.app U x)
+  IU11122.RayTableDecoder.total : IU11121.Meas V.toSets X b S c f
+  IU11122.RayTableDecoder.valid : ∀ (x : V.obj), V.mem x X → IU11122.SignedCut V (V.app U x) → V.app f x = V.app U x
+  IU11122.RayTableDecoder.invalid : ∀ (x : V.obj), V.mem x X → ¬IU11122.SignedCut V (V.app U x) → V.app f x = z
+constructor:
+  IU11122.RayTableDecoder.mk {V : IU16410.ZFCModel} {X b S c Q B z δ U f : V.obj}
+    (cylinders : IU11122.Rays V (V.power Q) δ) (zero : V.mem z S ∧ IU11122.ZeroCut V z)
+    (raw : IU11121.Meas V.toSets X b (V.power Q) δ U)
+    (formula : ∀ (x : V.obj), V.mem x X → IU11122.RayEventRow V Q B x (V.app U x))
+    (member : ∀ (x : V.obj), V.mem x X → ∀ (q : V.obj), V.mem q (V.app U x) ↔ V.mem q Q ∧ V.mem x (V.app B q))
+    (outside : ∀ (q : V.obj), ¬V.mem q Q → ∀ (x : V.obj), V.mem x X → ¬V.mem q (V.app U x))
+    (validity : IU11122.Observed V (V.power Q) δ (IU11122.SignedCut V))
+    (guard : IU11122.Observed V X b fun x => IU11122.SignedCut V (V.app U x)) (total : IU11121.Meas V.toSets X b S c f)
+    (valid : ∀ (x : V.obj), V.mem x X → IU11122.SignedCut V (V.app U x) → V.app f x = V.app U x)
+    (invalid : ∀ (x : V.obj), V.mem x X → ¬IU11122.SignedCut V (V.app U x) → V.app f x = z) :
+    IU11122.RayTableDecoder V X b S c Q B z δ U f
+structure IU11122.CheckedRayTable {V : IU16410.ZFCModel} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord) {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G)
+  (X b Q g K H R A B : V.obj) (X' b' K' H' R' t' B' : (IU11121.Extension.extension P gen).obj) : Prop
+number of parameters: 21
+fields:
+  IU11122.CheckedRayTable.pool : ∀ (u : (IU11121.Extension.extension P gen).obj),
+      (IU11121.Extension.extension P gen).mem u (IU11121.Extension.check P gen Q) ↔
+        IU11122.SignedQ (IU11121.Extension.extension P gen) u
+  IU11122.CheckedRayTable.book : IU11122.OpenBook (IU11121.Extension.extension P gen) X' b' K' H'
+  IU11122.CheckedRayTable.evaluator : IU11122.RecipeEvaluator (IU11121.Extension.extension P gen) X' b' K' H' R' t'
+  IU11122.CheckedRayTable.inclusion : (IU11121.Extension.extension P gen).sub (IU11121.Extension.check P gen R) R'
+  IU11122.CheckedRayTable.family : (IU11121.Extension.extension P gen).Map (IU11121.Extension.check P gen A)
+      (IU11121.Extension.check P gen Q) R'
+  IU11122.CheckedRayTable.code : ∀ (q : V.obj),
+      V.mem q Q →
+        (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen A) (IU11121.Extension.check P gen q) =
+          IU11121.Extension.check P gen (V.app A q)
+  IU11122.CheckedRayTable.events : (IU11121.Extension.extension P gen).Map B' (IU11121.Extension.check P gen Q) b'
+  IU11122.CheckedRayTable.value : ∀ (u : (IU11121.Extension.extension P gen).obj),
+      (IU11121.Extension.extension P gen).mem u (IU11121.Extension.check P gen Q) →
+        (IU11121.Extension.extension P gen).app B' u =
+          (IU11121.Extension.extension P gen).app t'
+            ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen A) u)
+  IU11122.CheckedRayTable.run : ∀ (u : (IU11121.Extension.extension P gen).obj),
+      (IU11121.Extension.extension P gen).mem u (IU11121.Extension.check P gen Q) →
+        ∃ L',
+          IU11122.OpenRecipeRun (IU11121.Extension.extension P gen) X' b' K' H'
+            ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen A) u) L'
+            ((IU11121.Extension.extension P gen).app B' u)
+  IU11122.CheckedRayTable.trace : ∀ (q : V.obj),
+      V.mem q Q →
+        ∃ L L',
+          IU11122.OpenRecipeTrace P gen X b K H (V.app A q) L (V.app B q) X' b' K' H' L'
+            ((IU11121.Extension.extension P gen).app B' (IU11121.Extension.check P gen q))
+  IU11122.CheckedRayTable.old : ∀ (q : V.obj),
+      V.mem q Q →
+        ∀ (x : V.obj),
+          V.mem x X →
+            ((IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x)
+                ((IU11121.Extension.extension P gen).app B' (IU11121.Extension.check P gen q)) ↔
+              V.mem q (V.app g x))
+constructor:
+  IU11122.CheckedRayTable.mk {V : IU16410.ZFCModel} {ord : IU11121.Forcing.Order V.toSets}
+    {P : IU11121.Extension.Presentation ord} {G : Set V.obj} {gen : IU11121.Forcing.Generic ord G}
+    {X b Q g K H R A B : V.obj} {X' b' K' H' R' t' B' : (IU11121.Extension.extension P gen).obj}
+    (pool :
+      ∀ (u : (IU11121.Extension.extension P gen).obj),
+        (IU11121.Extension.extension P gen).mem u (IU11121.Extension.check P gen Q) ↔
+          IU11122.SignedQ (IU11121.Extension.extension P gen) u)
+    (book : IU11122.OpenBook (IU11121.Extension.extension P gen) X' b' K' H')
+    (evaluator : IU11122.RecipeEvaluator (IU11121.Extension.extension P gen) X' b' K' H' R' t')
+    (inclusion : (IU11121.Extension.extension P gen).sub (IU11121.Extension.check P gen R) R')
+    (family :
+      (IU11121.Extension.extension P gen).Map (IU11121.Extension.check P gen A) (IU11121.Extension.check P gen Q) R')
+    (code :
+      ∀ (q : V.obj),
+        V.mem q Q →
+          (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen A) (IU11121.Extension.check P gen q) =
+            IU11121.Extension.check P gen (V.app A q))
+    (events : (IU11121.Extension.extension P gen).Map B' (IU11121.Extension.check P gen Q) b')
+    (value :
+      ∀ (u : (IU11121.Extension.extension P gen).obj),
+        (IU11121.Extension.extension P gen).mem u (IU11121.Extension.check P gen Q) →
+          (IU11121.Extension.extension P gen).app B' u =
+            (IU11121.Extension.extension P gen).app t'
+              ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen A) u))
+    (run :
+      ∀ (u : (IU11121.Extension.extension P gen).obj),
+        (IU11121.Extension.extension P gen).mem u (IU11121.Extension.check P gen Q) →
+          ∃ L',
+            IU11122.OpenRecipeRun (IU11121.Extension.extension P gen) X' b' K' H'
+              ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen A) u) L'
+              ((IU11121.Extension.extension P gen).app B' u))
+    (trace :
+      ∀ (q : V.obj),
+        V.mem q Q →
+          ∃ L L',
+            IU11122.OpenRecipeTrace P gen X b K H (V.app A q) L (V.app B q) X' b' K' H' L'
+              ((IU11121.Extension.extension P gen).app B' (IU11121.Extension.check P gen q)))
+    (old :
+      ∀ (q : V.obj),
+        V.mem q Q →
+          ∀ (x : V.obj),
+            V.mem x X →
+              ((IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x)
+                  ((IU11121.Extension.extension P gen).app B' (IU11121.Extension.check P gen q)) ↔
+                V.mem q (V.app g x))) :
+    IU11122.CheckedRayTable P gen X b Q g K H R A B X' b' K' H' R' t' B'
+structure IU11122.GuardedRayExtension {V : IU16410.ZFCModel} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord) {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G)
+  (X b S Q g K H R A B z : V.obj) (X' b' S' c' K' H' R' t' B' δ' U' g' : (IU11121.Extension.extension P gen).obj) : Prop
+number of parameters: 28
+fields:
+  IU11122.GuardedRayExtension.groundZero : V.mem z S ∧ IU11122.ZeroCut V z
+  IU11122.GuardedRayExtension.table : IU11122.CheckedRayTable P gen X b Q g K H R A B X' b' K' H' R' t' B'
+  IU11122.GuardedRayExtension.decoder : IU11122.RayTableDecoder (IU11121.Extension.extension P gen) X' b' S' c'
+      (IU11121.Extension.check P gen Q) B' (IU11121.Extension.check P gen z) δ' U' g'
+  IU11122.GuardedRayExtension.oldSource : ∀ (x : V.obj),
+      V.mem x X → (IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x) X'
+  IU11122.GuardedRayExtension.oldRow : ∀ (x : V.obj),
+      V.mem x X →
+        (IU11121.Extension.extension P gen).app U' (IU11121.Extension.check P gen x) =
+          IU11121.Extension.check P gen (V.app g x)
+  IU11122.GuardedRayExtension.passes : ∀ (x : V.obj),
+      V.mem x X →
+        IU11122.SignedCut (IU11121.Extension.extension P gen)
+          ((IU11121.Extension.extension P gen).app U' (IU11121.Extension.check P gen x))
+  IU11122.GuardedRayExtension.oldValue : ∀ (x : V.obj),
+      V.mem x X →
+        (IU11121.Extension.extension P gen).app g' (IU11121.Extension.check P gen x) =
+          IU11121.Extension.check P gen (V.app g x)
+constructor:
+  IU11122.GuardedRayExtension.mk {V : IU16410.ZFCModel} {ord : IU11121.Forcing.Order V.toSets}
+    {P : IU11121.Extension.Presentation ord} {G : Set V.obj} {gen : IU11121.Forcing.Generic ord G}
+    {X b S Q g K H R A B z : V.obj} {X' b' S' c' K' H' R' t' B' δ' U' g' : (IU11121.Extension.extension P gen).obj}
+    (groundZero : V.mem z S ∧ IU11122.ZeroCut V z)
+    (table : IU11122.CheckedRayTable P gen X b Q g K H R A B X' b' K' H' R' t' B')
+    (decoder :
+      IU11122.RayTableDecoder (IU11121.Extension.extension P gen) X' b' S' c' (IU11121.Extension.check P gen Q) B'
+        (IU11121.Extension.check P gen z) δ' U' g')
+    (oldSource :
+      ∀ (x : V.obj), V.mem x X → (IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x) X')
+    (oldRow :
+      ∀ (x : V.obj),
+        V.mem x X →
+          (IU11121.Extension.extension P gen).app U' (IU11121.Extension.check P gen x) =
+            IU11121.Extension.check P gen (V.app g x))
+    (passes :
+      ∀ (x : V.obj),
+        V.mem x X →
+          IU11122.SignedCut (IU11121.Extension.extension P gen)
+            ((IU11121.Extension.extension P gen).app U' (IU11121.Extension.check P gen x)))
+    (oldValue :
+      ∀ (x : V.obj),
+        V.mem x X →
+          (IU11121.Extension.extension P gen).app g' (IU11121.Extension.check P gen x) =
+            IU11121.Extension.check P gen (V.app g x)) :
+    IU11122.GuardedRayExtension P gen X b S Q g K H R A B z X' b' S' c' K' H' R' t' B' δ' U' g'
+IU16410.ZFCModel.relate : ∀ (M : IU16410.ZFCModel) (A B : M.obj) (s : ℕ → M.obj) (P : (ℕ → M.obj) → Prop),
+  (M.D fun u => P (IU16410.push (u 0) (IU16410.push (u 1) fun i => u (i + 5)))) →
+    ∃ r, M.Rel A B r fun x y => P (IU16410.push x (IU16410.push y s))
+@IU16410.ZFCModel.select : ∀ {M : IU16410.ZFCModel} {A B r : M.obj} {P : M.obj → M.obj → Prop},
+  M.Rel A B r P →
+    (∀ (x : M.obj), M.mem x A → ∃ y, M.mem y B ∧ P x y) → ∃ f, M.Map f A B ∧ ∀ (x : M.obj), M.mem x A → P x (M.app f x)
+@IU11122.compose_internal : ∀ {V : IU16410.ZFCModel} {f g X Y Z : V.obj},
+  V.Map f X Y → V.Map g Y Z → ∃ h, V.Map h X Z ∧ ∀ (i : V.obj), V.mem i X → V.app h i = V.app g (V.app f i)
+@IU11122.ray_meas : ∀ {V : IU16410.ZFCModel} {b c f X Y : V.obj},
+  IU11121.Sigma V.toSets X b →
+    IU11122.Rays V Y c →
+      V.Map f X Y →
+        (∀ (i : V.obj), IU11122.Observed V X b fun z => V.mem i (V.app f z)) → IU11121.Meas V.toSets X b Y c f
+@IU11122.pull_observed : ∀ {V : IU16410.ZFCModel} {b c f X Y : V.obj} {P : V.obj → Prop},
+  IU11121.Meas V.toSets X b Y c f → IU11122.Observed V Y c P → IU11122.Observed V X b fun z => P (V.app f z)
+IU11122.signed_borel : ∀ (V : IU16410.ZFCModel) (S : V.obj), ∃ c, IU11121.Generated V.toSets S c (IU11122.SignedRay V S)
+IU11122.signed_enumeration : ∀ (V : IU16410.ZFCModel),
+  ∃ Q, (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) ∧ IU11122.Enumerated V Q
+@IU11122.obs_some : ∀ {V : IU16410.ZFCModel} {b X Y : V.obj},
+  IU11121.Sigma V.toSets X b →
+    IU11122.Enumerated V Y →
+      ∀ {rel : IU16410.CohenRealization.GroundRelation V},
+        IU16410.CohenRealization.InternallyCodedRelation V rel →
+          ∀ (env : ℕ → V.obj),
+            (∀ (i : V.obj), V.mem i Y → IU11122.Observed V X b (rel env i)) →
+              IU11122.Observed V X b fun z => ∃ i, V.mem i Y ∧ rel env i z
+@IU11122.obs_pool_round : ∀ {V : IU16410.ZFCModel} {Q δ : V.obj},
+  IU11122.Rays V (V.power Q) δ →
+    IU11122.Enumerated V Q →
+      IU11122.Observed V (V.power Q) δ fun u =>
+        ∀ (q : V.obj), V.mem q Q → V.mem q u → ∃ r, V.mem r Q ∧ IU11122.LessQ V q r ∧ V.mem r u
+@IU11122.obs_pool_down : ∀ {V : IU16410.ZFCModel} {Q δ : V.obj},
+  IU11122.Rays V (V.power Q) δ →
+    IU11122.Enumerated V Q →
+      IU11122.Observed V (V.power Q) δ fun u =>
+        ∀ (q : V.obj), V.mem q Q → ∀ (r : V.obj), V.mem r Q → IU11122.LessQ V q r → V.mem r u → V.mem q u
+@IU11122.pool_cut_iff : ∀ {V : IU16410.ZFCModel} {Q u : V.obj},
+  (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) → V.sub u Q → (IU11122.PoolCut V Q u ↔ IU11122.SignedCut V u)
+@IU11122.projection_zero : ∀ {V : IU16410.ZFCModel} {S : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) → ∃ z, V.mem z S ∧ IU11122.ZeroCut V z
+@IU11122.checked_zero_cut : ∀ {V : IU16410.ZFCModel} {x : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11122.ZeroCut V x → IU11122.ZeroCut (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen x)
+@IU11122.signed_old : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  {u : (IU11121.Extension.extension P gen).obj},
+  IU11122.SignedQ (IU11121.Extension.extension P gen) u → ∃ s, IU11122.SignedQ V s ∧ IU11121.Extension.check P gen s = u
+@IU11122.signedQ_check : ∀ {V : IU16410.ZFCModel} {q : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11122.SignedQ V q → IU11122.SignedQ (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen q)
+@IU11122.signedCut_check : ∀ {V : IU16410.ZFCModel} {x : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  IU11122.SignedCut V x → IU11122.SignedCut (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen x)
+@IU11122.open_book : ∀ {V : IU16410.ZFCModel} {S c : V.obj}, IU11122.Rays V S c → ∃ K H, IU11122.OpenBook V S c K H
+IU11122.recipe_space : ∀ (V : IU16410.ZFCModel) (K : V.obj), ∃ R, IU11122.RecipeSpace V K R
+@IU11122.recipe_evaluator : ∀ {V : IU16410.ZFCModel} {S c K H R : V.obj},
+  IU11122.Rays V S c →
+    IU11122.OpenBook V S c K H → IU11122.RecipeSpace V K R → ∃ t, IU11122.RecipeEvaluator V S c K H R t
+@IU11122.check_open_recipe : ∀ {V : IU16410.ZFCModel} {K p : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  {K' : (IU11121.Extension.extension P gen).obj},
+  IU11122.OpenCatalog V K →
+    IU11122.OpenCatalog (IU11121.Extension.extension P gen) K' →
+      V.Map p V.omega K →
+        (IU11121.Extension.extension P gen).Map (IU11121.Extension.check P gen p)
+            (IU11121.Extension.extension P gen).omega K' ∧
+          (∀ (n : V.obj),
+              V.mem n V.omega →
+                (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen p)
+                    (IU11121.Extension.check P gen n) =
+                  IU11121.Extension.check P gen (V.app p n)) ∧
+            ∀ (m : (IU11121.Extension.extension P gen).obj),
+              (IU11121.Extension.extension P gen).mem m (IU11121.Extension.extension P gen).omega →
+                ∃ n,
+                  V.mem n V.omega ∧
+                    IU11121.Extension.check P gen n = m ∧
+                      (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen p) m =
+                        IU11121.Extension.check P gen (V.app p n)
+@IU11122.supplied_open_book_trace : ∀ {V : IU16410.ZFCModel} {c S K H p : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G)
+  {S' c' K' H' : (IU11121.Extension.extension P gen).obj},
+  (∀ (x : V.obj), V.mem x S ↔ IU11122.SignedCut V x) →
+    IU11122.Rays V S c →
+      (∀ (y : (IU11121.Extension.extension P gen).obj),
+          (IU11121.Extension.extension P gen).mem y S' ↔ IU11122.SignedCut (IU11121.Extension.extension P gen) y) →
+        IU11122.Rays (IU11121.Extension.extension P gen) S' c' →
+          IU11122.OpenBook V S c K H →
+            IU11122.OpenBook (IU11121.Extension.extension P gen) S' c' K' H' →
+              V.Map p V.omega K → ∃ L U L' U', IU11122.OpenRecipeTrace P gen S c K H p L U S' c' K' H' L' U'
+@IU11122.recipe_result_unique : ∀ {V : IU16410.ZFCModel} {c K H p L U M W : V.obj},
+  IU11122.EventList V K H c p L →
+    IU11121.UnionSeq V.toSets L U → IU11122.EventList V K H c p M → IU11121.UnionSeq V.toSets M W → L = M ∧ U = W
+@IU11122.check_map : ∀ {V : IU16410.ZFCModel} {b a f : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  V.Map f a b →
+    (IU11121.Extension.extension P gen).Map (IU11121.Extension.check P gen f) (IU11121.Extension.check P gen a)
+      (IU11121.Extension.check P gen b)
+@IU11122.check_app : ∀ {V : IU16410.ZFCModel} {b a f i : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  V.Map f a b →
+    V.mem i a →
+      (IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen f) (IU11121.Extension.check P gen i) =
+        IU11121.Extension.check P gen (V.app f i)
+@IU11121.Extension.old_members : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (A : IU11121.Extension.Presentation R) {G : Set V.obj} (g : IU11121.Forcing.Generic R G) (x : V.obj) (z : g.Domain),
+  g.mem z (IU11121.Extension.check A g x) ↔ ∃ y, V.mem y x ∧ IU11121.Extension.check A g y = z
+@IU11121.Extension.old_iff : ∀ {V : IU16410.ZFCModel} {R : IU11121.Forcing.Order V.toSets}
+  (A : IU11121.Extension.Presentation R) {G : Set V.obj} (g : IU11121.Forcing.Generic R G) (x y : V.obj),
+  g.mem (IU11121.Extension.check A g x) (IU11121.Extension.check A g y) ↔ V.mem x y
+IU11122.dRayEventRow : ∀ (V : IU16410.ZFCModel) (Q B x u : ℕ),
+  V.D fun s => IU11122.RayEventRow V (s Q) (s B) (s x) (s u)
+'IU11122.dRayEventRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU11122.ray_event_row_exists : ∀ (V : IU16410.ZFCModel) (Q B x : V.obj),
+  ∃! u, V.mem u (V.power Q) ∧ IU11122.RayEventRow V Q B x u
+'IU11122.ray_event_row_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.ray_event_row_iff : ∀ {V : IU16410.ZFCModel} {b Q B x u : V.obj},
+  V.Map B Q b → IU11122.RayEventRow V Q B x u → ∀ (q : V.obj), V.mem q u ↔ V.mem q Q ∧ V.mem x (V.app B q)
+'IU11122.ray_event_row_iff' depends on axioms: [propext]
+IU11122.ray_event_row_graph : ∀ (V : IU16410.ZFCModel) (X Q B : V.obj),
+  ∃ U, V.Map U X (V.power Q) ∧ ∀ (x : V.obj), V.mem x X → IU11122.RayEventRow V Q B x (V.app U x)
+'IU11122.ray_event_row_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.ray_event_row_meas : ∀ {V : IU16410.ZFCModel} {X b Q B U δ : V.obj},
+  IU11121.Sigma V.toSets X b →
+    IU11122.Rays V (V.power Q) δ →
+      V.Map B Q b →
+        V.Map U X (V.power Q) →
+          (∀ (x : V.obj), V.mem x X → IU11122.RayEventRow V Q B x (V.app U x)) →
+            IU11121.Meas V.toSets X b (V.power Q) δ U
+'IU11122.ray_event_row_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.obs_signed_pool : ∀ {V : IU16410.ZFCModel} {Q δ : V.obj},
+  (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) →
+    IU11122.Rays V (V.power Q) δ → IU11122.Observed V (V.power Q) δ (IU11122.SignedCut V)
+'IU11122.obs_signed_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU11122.dGuardRayValue : ∀ (V : IU16410.ZFCModel) (U S z x y : ℕ),
+  V.D fun s => IU11122.GuardRayValue V (s U) (s S) (s z) (s x) (s y)
+'IU11122.dGuardRayValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.guard_ray_graph : ∀ {V : IU16410.ZFCModel} {X S Q U z : V.obj},
+  (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) →
+    V.mem z S →
+      V.Map U X (V.power Q) →
+        ∃ f,
+          V.Map f X S ∧
+            ∀ (x : V.obj),
+              V.mem x X →
+                (IU11122.SignedCut V (V.app U x) → V.app f x = V.app U x) ∧
+                  (¬IU11122.SignedCut V (V.app U x) → V.app f x = z)
+'IU11122.guard_ray_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.guard_ray_meas : ∀ {V : IU16410.ZFCModel} {X b S c Q U z δ f : V.obj},
+  IU11121.Sigma V.toSets X b →
+    IU11122.Rays V S c →
+      IU11122.Rays V (V.power Q) δ →
+        IU11121.Meas V.toSets X b (V.power Q) δ U →
+          (IU11122.Observed V X b fun x => IU11122.SignedCut V (V.app U x)) →
+            V.Map f X S →
+              (∀ (x : V.obj),
+                  V.mem x X →
+                    (IU11122.SignedCut V (V.app U x) → V.app f x = V.app U x) ∧
+                      (¬IU11122.SignedCut V (V.app U x) → V.app f x = z)) →
+                IU11121.Meas V.toSets X b S c f
+'IU11122.guard_ray_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.ray_table_decoder : ∀ {V : IU16410.ZFCModel} {X b S c Q B z : V.obj},
+  IU11121.Sigma V.toSets X b →
+    (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) →
+      IU11122.Rays V S c →
+        (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) →
+          V.Map B Q b → V.mem z S → IU11122.ZeroCut V z → ∃ δ U f, IU11122.RayTableDecoder V X b S c Q B z δ U f
+'IU11122.ray_table_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.checked_signed_pool : ∀ {V : IU16410.ZFCModel} {Q : V.obj} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord) {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G),
+  (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) →
+    ∀ (u : (IU11121.Extension.extension P gen).obj),
+      (IU11121.Extension.extension P gen).mem u (IU11121.Extension.check P gen Q) ↔
+        IU11122.SignedQ (IU11121.Extension.extension P gen) u
+'IU11122.checked_signed_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.checked_ray_table : ∀ {V : IU16410.ZFCModel} {X b S c g Q K H R A B e t : V.obj}
+  {ord : IU11121.Forcing.Order V.toSets} (P : IU11121.Extension.Presentation ord) {G : Set V.obj}
+  (gen : IU11121.Forcing.Generic ord G) {X' b' : (IU11121.Extension.extension P gen).obj},
+  (∀ (x : V.obj), V.mem x X ↔ IU11122.SignedCut V x) →
+    IU11122.Rays V X b →
+      (∀ (y : (IU11121.Extension.extension P gen).obj),
+          (IU11121.Extension.extension P gen).mem y X' ↔ IU11122.SignedCut (IU11121.Extension.extension P gen) y) →
+        IU11122.Rays (IU11121.Extension.extension P gen) X' b' →
+          (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) →
+            IU11122.GroundRayRecipes V X b S c Q g K H e R A t B →
+              ∃ K' H' R' t' B', IU11122.CheckedRayTable P gen X b Q g K H R A B X' b' K' H' R' t' B'
+'IU11122.checked_ray_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.old_ray_row : ∀ {V : IU16410.ZFCModel} {X b g Q K H R A B x : V.obj} {ord : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation ord) {G : Set V.obj} (gen : IU11121.Forcing.Generic ord G)
+  {X' b' K' H' R' t' B' S' c' z' δ' U' f' : (IU11121.Extension.extension P gen).obj},
+  IU11122.CheckedRayTable P gen X b Q g K H R A B X' b' K' H' R' t' B' →
+    IU11122.RayTableDecoder (IU11121.Extension.extension P gen) X' b' S' c' (IU11121.Extension.check P gen Q) B' z' δ'
+        U' f' →
+      V.mem x X →
+        (IU11121.Extension.extension P gen).mem (IU11121.Extension.check P gen x) X' →
+          IU11122.SignedCut V (V.app g x) →
+            (IU11121.Extension.extension P gen).app U' (IU11121.Extension.check P gen x) =
+              IU11121.Extension.check P gen (V.app g x)
+'IU11122.old_ray_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.guarded_ray_extension : ∀ {V : IU16410.ZFCModel} {X b S c g Q K H R A B e t : V.obj}
+  {ord : IU11121.Forcing.Order V.toSets} (P : IU11121.Extension.Presentation ord) {G : Set V.obj}
+  (gen : IU11121.Forcing.Generic ord G) {X' b' S' c' : (IU11121.Extension.extension P gen).obj},
+  (∀ (x : V.obj), V.mem x X ↔ IU11122.SignedCut V x) →
+    IU11122.Rays V X b →
+      (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) →
+        (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) →
+          IU11122.GroundRayRecipes V X b S c Q g K H e R A t B →
+            (∀ (y : (IU11121.Extension.extension P gen).obj),
+                (IU11121.Extension.extension P gen).mem y X' ↔
+                  IU11122.SignedCut (IU11121.Extension.extension P gen) y) →
+              IU11122.Rays (IU11121.Extension.extension P gen) X' b' →
+                (∀ (y : (IU11121.Extension.extension P gen).obj),
+                    (IU11121.Extension.extension P gen).mem y S' ↔
+                      IU11122.SignedCut (IU11121.Extension.extension P gen) y) →
+                  IU11122.Rays (IU11121.Extension.extension P gen) S' c' →
+                    ∃ z K' H' R' t' B' δ' U' g',
+                      IU11122.GuardedRayExtension P gen X b S Q g K H R A B z X' b' S' c' K' H' R' t' B' δ' U' g'
+'IU11122.guarded_ray_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU11122.fair_guarded_ray_extension : ∀ {V : IU16410.ZFCModel} {X b S c g Q K H R A B e t : V.obj} {G : Set V.obj}
+  {k j w a μ : V.obj} (fair : IU11121.FairProduct V.toSets k j w a μ)
+  (P₀ : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  (gen₀ : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G)
+  {X' b' S' c' : (IU11121.Extension.extension P₀ gen₀).obj},
+  (∀ (x : V.obj), V.mem x X ↔ IU11122.SignedCut V x) →
+    IU11122.Rays V X b →
+      (∀ (y : V.obj), V.mem y S ↔ IU11122.SignedCut V y) →
+        (∀ (q : V.obj), V.mem q Q ↔ IU11122.SignedQ V q) →
+          IU11122.GroundRayRecipes V X b S c Q g K H e R A t B →
+            (∀ (y : (IU11121.Extension.extension P₀ gen₀).obj),
+                (IU11121.Extension.extension P₀ gen₀).mem y X' ↔
+                  IU11122.SignedCut (IU11121.Extension.extension P₀ gen₀) y) →
+              IU11122.Rays (IU11121.Extension.extension P₀ gen₀) X' b' →
+                (∀ (y : (IU11121.Extension.extension P₀ gen₀).obj),
+                    (IU11121.Extension.extension P₀ gen₀).mem y S' ↔
+                      IU11122.SignedCut (IU11121.Extension.extension P₀ gen₀) y) →
+                  IU11122.Rays (IU11121.Extension.extension P₀ gen₀) S' c' →
+                    ∃ z K' H' R' t' B' δ' U' g',
+                      IU11122.GuardedRayExtension P₀ gen₀ X b S Q g K H R A B z X' b' S' c' K' H' R' t' B' δ' U' g'
+'IU11122.fair_guarded_ray_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
