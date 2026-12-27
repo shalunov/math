@@ -1,0 +1,5 @@
+# §8.11.1: Cone content
+
+[The checked whole theorem](src/I8111Result.lean#L37) establishes both clauses of the [printed result](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/InvariantChoice.tex#L1682-L1699): the same strict upper cut for cone outer infimum and admissible content at all degrees above one cone base. The AD clause is for an arbitrary internal family; the DC clause is for Borel incidence with internally countable sections. The latter has no supplied determinacy premise. [The actual fixed-board receiver](src/I8111Transfer.lean#L13) can be reused independently.
+
+The 58 original source files (57 proof modules and one audit), strict and separate named checks, 456 audited declarations, and 365 immutable provider bindings are preserved. Compiled binaries are not redistributed. Their original exact identities remain in source-order.tsv and receipts.tsv. See ORIGINAL-README.md for the complete proof guide and original reproducibility notes.

@@ -1,0 +1,686 @@
+fun {M} T k y p => IU8111DC.TreeGame.draw M M.omega (IU8111DC.TreeGame.Challenge.One.row T k y p)
+def IU8111DC.TreeGame.Challenge.One.resume.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → IU823FO.N M → M.obj → M.obj → M.obj :=
+fun {M} T k y h =>
+  IU8111DC.TreeGame.draw M (IU8111DC.TreeGame.depth T h).v (IU8111DC.TreeGame.Challenge.One.row T k y h)
+structure IU8111DC.TreeGame.Challenge.One.Frame.{u} {M : IU823FO.Model} (T : IU8111DC.TreeGame.Tree M) (P : M.obj)
+  (k : IU823FO.N M) (E y p : M.obj) : Prop
+number of parameters: 7
+fields:
+  IU8111DC.TreeGame.Challenge.One.Frame.path : IU8111DC.TreeGame.Path T p
+  IU8111DC.TreeGame.Challenge.One.Frame.replyAt : IU8111DC.TreeGame.Challenge.One.Response T P k E y
+  IU8111DC.TreeGame.Challenge.One.Frame.front : IU8111DC.TreeGame.Challenge.plain y
+        (IU8111DC.TreeGame.Challenge.finish k) =
+      IU8111DC.TreeGame.cut p (IU8111DC.TreeGame.Challenge.finish k)
+constructor:
+  IU8111DC.TreeGame.Challenge.One.Frame.mk.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+    {k : IU823FO.N M} {E y p : M.obj} (path : IU8111DC.TreeGame.Path T p)
+    (replyAt : IU8111DC.TreeGame.Challenge.One.Response T P k E y)
+    (front :
+      IU8111DC.TreeGame.Challenge.plain y (IU8111DC.TreeGame.Challenge.finish k) =
+        IU8111DC.TreeGame.cut p (IU8111DC.TreeGame.Challenge.finish k)) :
+    IU8111DC.TreeGame.Challenge.One.Frame T P k E y p
+def IU8111DC.TreeGame.Challenge.One.Place.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → IU823FO.N M → M.obj → M.obj → IU823FO.N M → Prop :=
+fun {M} T P k y p n =>
+  IU8111DC.TreeGame.Challenge.Run T P k n (IU8111DC.TreeGame.cut (IU8111DC.TreeGame.Challenge.One.weave T k y p) n)
+def IU8111DC.TreeGame.Challenge.One.Seen.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj → M.obj → Prop :=
+fun {M} T H h => ∃ i, i ≤ IU8111DC.TreeGame.depth T h ∧ M.mem (IU8111DC.TreeGame.cut h i) H
+def IU8111DC.TreeGame.Challenge.One.whenHit.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → M.obj → IU823FO.N M :=
+fun {M} T H h =>
+  IU823FO.pick 0
+    (IU823FO.Machine.Smallest fun i => i ≤ IU8111DC.TreeGame.depth T h ∧ M.mem (IU8111DC.TreeGame.cut h i) H)
+def IU8111DC.TreeGame.Challenge.One.hitNode.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → M.obj → M.obj :=
+fun {M} T H h => IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.One.whenHit T H h)
+def IU8111DC.TreeGame.Challenge.One.route.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → IU823FO.N M → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj :=
+fun {M} T P k L K E s h =>
+  have H := IU8111DC.TreeGame.Challenge.One.goal T P k E;
+  if IU8111DC.TreeGame.Challenge.One.Seen T H h then
+    IU8111DC.TreeGame.Challenge.Phase.raw M s
+      (IU8111DC.TreeGame.Challenge.One.resume T k
+        (IU8111DC.TreeGame.Challenge.One.chosen T P k K E (IU8111DC.TreeGame.Challenge.One.hitNode T H h)) h)
+  else
+    if M.mem h (IU8111DC.TreeGame.Challenge.One.zone T H) then IU8111DC.TreeGame.Challenge.One.advance T L H h
+    else
+      if IU8111DC.TreeGame.depth T h = IU8111DC.TreeGame.Challenge.reply k then
+        IU8111DC.TreeGame.Challenge.Phase.raw M E (IU8111DC.TreeGame.Challenge.One.offer T k H h)
+      else
+        IU8111DC.TreeGame.Challenge.Phase.raw M s
+          (IU8111DC.TreeGame.Challenge.One.resume T k
+            (IU8111DC.TreeGame.Challenge.One.response T P k E
+              (IU8111DC.TreeGame.cut h (IU8111DC.TreeGame.Challenge.reply k)))
+            h)
+def IU8111DC.TreeGame.Challenge.One.headTable.{u} : {M : IU823FO.Model} →
+  {T : IU8111DC.TreeGame.Tree M} →
+    {P : M.obj} → IU8111DC.TreeGame.Challenge.ClosedPayoff T P → IU823FO.N M → M.obj → M.obj :=
+fun {M} {T} {P} c k s =>
+  IU8111DC.TreeGame.trim (IU8111DC.TreeGame.Challenge.arena c k) False s (IU8111DC.TreeGame.Challenge.finish k)
+def IU8111DC.TreeGame.Challenge.One.window.{u} : {M : IU823FO.Model} →
+  {T : IU8111DC.TreeGame.Tree M} →
+    {P : M.obj} → IU8111DC.TreeGame.Challenge.ClosedPayoff T P → IU823FO.N M → M.obj → IU823FO.N M → M.obj :=
+fun {M} {T} {P} c k s n => IU8111DC.TreeGame.trim (IU8111DC.TreeGame.Challenge.arena c k) False s (IU823FO.S n)
+def IU8111DC.TreeGame.Challenge.One.action.{u} : {M : IU823FO.Model} →
+  {T : IU8111DC.TreeGame.Tree M} →
+    {P : M.obj} → IU8111DC.TreeGame.Challenge.ClosedPayoff T P → IU823FO.N M → M.obj → M.obj → M.obj → M.obj → M.obj :=
+fun {M} {T} {P} c k L K s h =>
+  if IU8111DC.TreeGame.depth T h ≤ IU8111DC.TreeGame.Challenge.ask k then
+    IU8111DC.TreeGame.Challenge.Phase.raw M s (IU823FO.read M (IU8111DC.TreeGame.Challenge.inverseGraph T k) h)
+  else
+    have x :=
+      IU8111DC.TreeGame.Challenge.One.route T P k L K (IU8111DC.TreeGame.Challenge.One.headTable c k s)
+        (IU8111DC.TreeGame.Challenge.One.window c k s (IU8111DC.TreeGame.depth T h)) h;
+    if IU8111DC.TreeGame.OptionAt T h x then x else IU8111DC.TreeGame.select T L h
+structure IU8111DC.TreeGame.Challenge.One.Adheres.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+  (c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P) (k : IU823FO.N M) (L K s p : M.obj) : Prop
+number of parameters: 9
+fields:
+  IU8111DC.TreeGame.Challenge.One.Adheres.strategy : IU8111DC.TreeGame.Strategy (IU8111DC.TreeGame.Challenge.arena c k)
+      False s
+  IU8111DC.TreeGame.Challenge.One.Adheres.path : IU8111DC.TreeGame.Path T p
+  IU8111DC.TreeGame.Challenge.One.Adheres.law : IU8111DC.TreeGame.Challenge.Zero.Responds M False
+      (IU8111DC.TreeGame.Challenge.One.action c k L K) s p
+constructor:
+  IU8111DC.TreeGame.Challenge.One.Adheres.mk.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+    {c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P} {k : IU823FO.N M} {L K s p : M.obj}
+    (strategy : IU8111DC.TreeGame.Strategy (IU8111DC.TreeGame.Challenge.arena c k) False s)
+    (path : IU8111DC.TreeGame.Path T p)
+    (law : IU8111DC.TreeGame.Challenge.Zero.Responds M False (IU8111DC.TreeGame.Challenge.One.action c k L K) s p) :
+    IU8111DC.TreeGame.Challenge.One.Adheres c k L K s p
+def IU8111DC.TreeGame.Challenge.One.target.{u} : {M : IU823FO.Model} →
+  {T : IU8111DC.TreeGame.Tree M} →
+    {P : M.obj} → IU8111DC.TreeGame.Challenge.ClosedPayoff T P → IU823FO.N M → M.obj → M.obj :=
+fun {M} {T} {P} c k s => IU8111DC.TreeGame.Challenge.One.goal T P k (IU8111DC.TreeGame.Challenge.One.headTable c k s)
+def IU8111DC.TreeGame.Challenge.Pushes.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → IU8111DC.TreeGame.Tree M → Prop → IU823FO.N M → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun {M} _D T r n G J s t =>
+  ∀ (h : M.obj),
+    M.mem h (IU8111DC.TreeGame.turns T r n.v) →
+      have z := IU823FO.read M J h;
+      IU823FO.read M G (IU8111DC.TreeGame.snoc z (IU8111DC.TreeGame.depth T h) (IU823FO.read M s z)) =
+        IU8111DC.TreeGame.snoc h (IU8111DC.TreeGame.depth T h) (IU823FO.read M t h)
+structure IU8111DC.TreeGame.Challenge.Fixing.{u} {M : IU823FO.Model} {T D : IU8111DC.TreeGame.Tree M}
+  (d : IU8111DC.TreeGame.Cover D T) (n : IU823FO.N M) (J : M.obj) : Prop
+number of parameters: 6
+fields:
+  IU8111DC.TreeGame.Challenge.Fixing.nodes : IU8111DC.TreeGame.Challenge.Fixes D T n d.node J
+  IU8111DC.TreeGame.Challenge.Fixing.levels : ∀ (r : Prop) (m : IU823FO.N M),
+      m ≤ n →
+        ∀ (s : M.obj),
+          IU8111DC.TreeGame.Legal D r m.v s →
+            IU8111DC.TreeGame.Challenge.Pushes D T r m d.node J s (IU8111DC.TreeGame.send (d.table r) m s)
+constructor:
+  IU8111DC.TreeGame.Challenge.Fixing.mk.{u} {M : IU823FO.Model} {T D : IU8111DC.TreeGame.Tree M}
+    {d : IU8111DC.TreeGame.Cover D T} {n : IU823FO.N M} {J : M.obj}
+    (nodes : IU8111DC.TreeGame.Challenge.Fixes D T n d.node J)
+    (levels :
+      ∀ (r : Prop) (m : IU823FO.N M),
+        m ≤ n →
+          ∀ (s : M.obj),
+            IU8111DC.TreeGame.Legal D r m.v s →
+              IU8111DC.TreeGame.Challenge.Pushes D T r m d.node J s (IU8111DC.TreeGame.send (d.table r) m s)) :
+    IU8111DC.TreeGame.Challenge.Fixing d n J
+def IU8111DC.TreeGame.Challenge.closedCover.{u} : {M : IU823FO.Model} →
+  {T : IU8111DC.TreeGame.Tree M} →
+    {K L P : M.obj} →
+      (c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P) →
+        (k : IU823FO.N M) →
+          Brief824.Relative.choice M.toSets →
+            IU8111DC.TreeGame.Challenge.Zero.Ordered T L →
+              IU8111DC.TreeGame.Challenge.One.Index T P k K →
+                IU8111DC.TreeGame.Cover (IU8111DC.TreeGame.Challenge.arena c k) T :=
+fun {M} {T} {K L P} c k ac o j =>
+  { node := IU8111DC.TreeGame.Challenge.projectionGraph T P k,
+    first :=
+      IU8111DC.TreeGame.Challenge.Zero.table (IU8111DC.TreeGame.Challenge.arena c k) T True
+        (IU8111DC.TreeGame.Challenge.Zero.action T P k L),
+    second :=
+      IU8111DC.TreeGame.Challenge.Zero.table (IU8111DC.TreeGame.Challenge.arena c k) T False
+        (IU8111DC.TreeGame.Challenge.One.action c k L K),
+    projection := ⋯, levels := ⋯, lift := ⋯ }
+structure IU8111DC.TreeGame.Challenge.Resolves.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+  (c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P) (k : IU823FO.N M)
+  (d : IU8111DC.TreeGame.Cover (IU8111DC.TreeGame.Challenge.arena c k) T) : Prop
+number of parameters: 6
+fields:
+  IU8111DC.TreeGame.Challenge.Resolves.projection : d.node = IU8111DC.TreeGame.Challenge.projectionGraph T P k
+  IU8111DC.TreeGame.Challenge.Resolves.coded : M.mem d.code
+      (IU8111DC.TreeGame.covers (IU8111DC.TreeGame.Challenge.arena c k) T)
+  IU8111DC.TreeGame.Challenge.Resolves.fixed : IU8111DC.TreeGame.Challenge.Fixing d (IU8111DC.TreeGame.Challenge.ask k)
+      (IU8111DC.TreeGame.Challenge.inverseGraph T k)
+  IU8111DC.TreeGame.Challenge.Resolves.pre : IU8111DC.TreeGame.preimage d P = IU8111DC.TreeGame.Challenge.payoff T P k
+  IU8111DC.TreeGame.Challenge.Resolves.clopen : (IU8111DC.TreeGame.Challenge.chart
+            (IU8111DC.TreeGame.Challenge.arena c k)).IsOpen
+        ((IU8111DC.TreeGame.Challenge.chart (IU8111DC.TreeGame.Challenge.arena c k)).test
+          (IU8111DC.TreeGame.preimage d P)) ∧
+      IU8111DC.TreeGame.Challenge.ClosedPayoff (IU8111DC.TreeGame.Challenge.arena c k) (IU8111DC.TreeGame.preimage d P)
+  IU8111DC.TreeGame.Challenge.Resolves.lifts : ∀ (r : Prop) (s : M.obj),
+      IU8111DC.TreeGame.Strategy (IU8111DC.TreeGame.Challenge.arena c k) r s →
+        ∀ (p : M.obj),
+          IU8111DC.TreeGame.Path T p →
+            IU8111DC.TreeGame.Follows M r (d.forward r s) p → ∃ y, IU8111DC.TreeGame.Challenge.Zero.Lifts c k r s p y
+constructor:
+  IU8111DC.TreeGame.Challenge.Resolves.mk.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {P : M.obj}
+    {c : IU8111DC.TreeGame.Challenge.ClosedPayoff T P} {k : IU823FO.N M}
+    {d : IU8111DC.TreeGame.Cover (IU8111DC.TreeGame.Challenge.arena c k) T}
+    (projection : d.node = IU8111DC.TreeGame.Challenge.projectionGraph T P k)
+    (coded : M.mem d.code (IU8111DC.TreeGame.covers (IU8111DC.TreeGame.Challenge.arena c k) T))
+    (fixed :
+      IU8111DC.TreeGame.Challenge.Fixing d (IU8111DC.TreeGame.Challenge.ask k)
+        (IU8111DC.TreeGame.Challenge.inverseGraph T k))
+    (pre : IU8111DC.TreeGame.preimage d P = IU8111DC.TreeGame.Challenge.payoff T P k)
+    (clopen :
+      (IU8111DC.TreeGame.Challenge.chart (IU8111DC.TreeGame.Challenge.arena c k)).IsOpen
+          ((IU8111DC.TreeGame.Challenge.chart (IU8111DC.TreeGame.Challenge.arena c k)).test
+            (IU8111DC.TreeGame.preimage d P)) ∧
+        IU8111DC.TreeGame.Challenge.ClosedPayoff (IU8111DC.TreeGame.Challenge.arena c k)
+          (IU8111DC.TreeGame.preimage d P))
+    (lifts :
+      ∀ (r : Prop) (s : M.obj),
+        IU8111DC.TreeGame.Strategy (IU8111DC.TreeGame.Challenge.arena c k) r s →
+          ∀ (p : M.obj),
+            IU8111DC.TreeGame.Path T p →
+              IU8111DC.TreeGame.Follows M r (d.forward r s) p →
+                ∃ y, IU8111DC.TreeGame.Challenge.Zero.Lifts c k r s p y) :
+    IU8111DC.TreeGame.Challenge.Resolves c k d
+def IU8111DC.TreeGame.Challenge.Determined.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj → Prop :=
+fun {M} T P => IU8111DC.TreeGame.HasWin T P True ∨ IU8111DC.TreeGame.HasWin T P False
+def IU8111DC.TreeGame.Challenge.Anchored.{u} : {M : IU823FO.Model} →
+  {T D : IU8111DC.TreeGame.Tree M} → IU8111DC.TreeGame.Cover D T → IU823FO.N M → Prop :=
+fun {M} {T D} d n =>
+  (∀ (h : M.obj),
+      M.mem h T.nodes →
+        IU8111DC.TreeGame.depth T h ≤ n →
+          ∃ z,
+            M.mem z D.nodes ∧
+              IU823FO.read M d.node z = h ∧ ∀ (y : M.obj), M.mem y D.nodes → IU823FO.read M d.node y = h → y = z) ∧
+    ∀ (r : Prop) (m : IU823FO.N M),
+      m ≤ n →
+        ∀ (s : M.obj),
+          IU8111DC.TreeGame.Legal D r m.v s →
+            ∀ (z : M.obj),
+              M.mem z (IU8111DC.TreeGame.turns D r m.v) →
+                IU823FO.read M d.node (IU8111DC.TreeGame.snoc z (IU8111DC.TreeGame.depth D z) (IU823FO.read M s z)) =
+                  IU8111DC.TreeGame.snoc (IU823FO.read M d.node z) (IU8111DC.TreeGame.depth D z)
+                    (IU823FO.read M (IU8111DC.TreeGame.send (d.table r) m s) (IU823FO.read M d.node z))
+def IU8111DC.TreeGame.Challenge.OpenOn.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → (M.obj → Prop) → Prop :=
+fun {M} T A =>
+  ∀ (p : M.obj),
+    IU8111DC.TreeGame.Path T p →
+      A p → ∃ n, ∀ (q : M.obj), IU8111DC.TreeGame.Path T q → IU8111DC.TreeGame.cut p n = IU8111DC.TreeGame.cut q n → A q
+def IU8111DC.TreeGame.Challenge.Resoluble.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → (M.obj → Prop) → Prop :=
+fun {M} T U =>
+  ∀ (n : IU823FO.N M),
+    ∃ D d,
+      IU8111DC.TreeGame.Challenge.Anchored d n ∧
+        IU8111DC.TreeGame.Challenge.OpenOn D fun p => U (IU8111DC.TreeGame.project M d.node p)
+def IU8111DC.TreeGame.Challenge.Good.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj → Prop :=
+fun {M} T P =>
+  ∀ (D : IU8111DC.TreeGame.Tree M) (G : M.obj),
+    IU8111DC.TreeGame.Projection D T G →
+      IU8111DC.TreeGame.Challenge.Resoluble D fun p => M.mem (IU8111DC.TreeGame.project M G p) P
+def IU8111DC.TreeGame.Challenge.back.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj → M.obj → M.obj :=
+fun {M} D G P => IU8111.Chart.part M (IU8111DC.TreeGame.paths D) fun p => M.mem (IU8111DC.TreeGame.project M G p) P
+def IU8111DC.TreeGame.Challenge.Presents.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M A B =>
+  (∀ (f : M.obj), M.mem f B → ∃ n, IU8111DC.TreeGame.Maps M n.v A f) ∧
+    M.mem M.empty B ∧
+      (∀ (f : M.obj),
+          M.mem f B → ∀ (n : IU823FO.N M), n ≤ IU8111DC.TreeGame.lengthAt M A f → M.mem (IU8111DC.TreeGame.cut f n) B) ∧
+        ∀ (f : M.obj),
+          M.mem f B → ∃ x, M.mem x A ∧ M.mem (IU8111DC.TreeGame.snoc f (IU8111DC.TreeGame.lengthAt M A f) x) B
+def IU8111DC.TreeGame.Challenge.treeCode.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj :=
+fun {M} T => M.ordered T.alphabet T.nodes
+def IU8111DC.TreeGame.Challenge.unpack.{u} : (M : IU823FO.Model) → M.obj → IU8111DC.TreeGame.Tree M :=
+fun M z =>
+  if h : IU8111DC.TreeGame.Challenge.Presents M (IU8111.firstObj M z) (IU8111.secondObj M z) then
+    { alphabet := IU8111.firstObj M z, nodes := IU8111.secondObj M z, finite := ⋯, root := ⋯, closed := ⋯, pruned := ⋯ }
+  else IU8111DC.TreeGame.ordinary M
+structure IU8111DC.TreeGame.Challenge.TV.{u} {M : IU823FO.Model} {Γ : Type u} (C : IU823FO.Ctx M Γ)
+  (R : Γ → IU8111DC.TreeGame.Tree M) : Prop
+number of parameters: 4
+fields:
+  IU8111DC.TreeGame.Challenge.TV.alphabet : IU823FO.V C fun i => (R i).alphabet
+  IU8111DC.TreeGame.Challenge.TV.nodes : IU823FO.V C fun i => (R i).nodes
+constructor:
+  IU8111DC.TreeGame.Challenge.TV.mk.{u} {M : IU823FO.Model} {Γ : Type u} {C : IU823FO.Ctx M Γ}
+    {R : Γ → IU8111DC.TreeGame.Tree M} (alphabet : IU823FO.V C fun i => (R i).alphabet)
+    (nodes : IU823FO.V C fun i => (R i).nodes) : IU8111DC.TreeGame.Challenge.TV C R
+def IU8111DC.TreeGame.Challenge.transfer.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → IU8111DC.TreeGame.Tree M → M.obj → M.obj → Prop → IU823FO.N M → Prop :=
+fun {M} T _T₀ G H r n =>
+  ∀ (m : IU823FO.N M),
+    m ≤ n →
+      ∀ (s : M.obj),
+        IU8111DC.TreeGame.Legal T r m.v s →
+          ∀ (z : M.obj),
+            M.mem z (IU8111DC.TreeGame.turns T r m.v) →
+              IU823FO.read M G (IU8111DC.TreeGame.snoc z (IU8111DC.TreeGame.depth T z) (IU823FO.read M s z)) =
+                IU8111DC.TreeGame.snoc (IU823FO.read M G z) (IU8111DC.TreeGame.depth T z)
+                  (IU823FO.read M (IU8111DC.TreeGame.send H m s) (IU823FO.read M G z))
+def IU8111DC.TreeGame.Challenge.inverseAt.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → IU8111DC.TreeGame.Tree M → M.obj → IU823FO.N M → Prop :=
+fun {M} T T₀ G n =>
+  ∀ (h : M.obj),
+    M.mem h T₀.nodes →
+      IU8111DC.TreeGame.depth T₀ h ≤ n →
+        ∃ z, M.mem z T.nodes ∧ IU823FO.read M G z = h ∧ ∀ (y : M.obj), M.mem y T.nodes → IU823FO.read M G y = h → y = z
+def IU8111DC.TreeGame.Challenge.ValidAtLevel.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → IU8111DC.TreeGame.Tree M → IU823FO.N M → M.obj → Prop :=
+fun {M} T T₀ n x =>
+  IU8111DC.TreeGame.ValidCode T T₀ x ∧
+    IU8111DC.TreeGame.Challenge.inverseAt T T₀ (IU8111.firstObj M x) n ∧
+      IU8111DC.TreeGame.Challenge.transfer T T₀ (IU8111.firstObj M x) (IU8111.firstObj M (IU8111.secondObj M x)) True
+          n ∧
+        IU8111DC.TreeGame.Challenge.transfer T T₀ (IU8111.firstObj M x) (IU8111.secondObj M (IU8111.secondObj M x))
+          False n
+def IU8111DC.TreeGame.Challenge.OpensOver.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → M.obj → M.obj → Prop :=
+fun {M} T G H P =>
+  IU8111DC.TreeGame.Challenge.OpenOn T fun p =>
+    M.mem (IU8111DC.TreeGame.project M H (IU8111DC.TreeGame.project M G p)) P
+def IU8111DC.TreeGame.Challenge.bank.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj :=
+fun {M} T => IU8111.Chart.part M (M.power (IU8111DC.TreeGame.paths T)) (IU8111DC.TreeGame.Challenge.Good T)
+def IU8111DC.TreeGame.Challenge.Internal.FunctionD.{u} : (M : IU823FO.Model) → (M.obj → M.obj) → Prop :=
+fun M φ => ∀ {Γ : Type u} {C : IU823FO.Ctx M Γ} {u : Γ → M.obj}, IU823FO.V C u → IU823FO.V C fun i => φ (u i)
+def IU8111DC.TreeGame.Challenge.Internal.RelationD.{u} : (M : IU823FO.Model) → (M.obj → M.obj → Prop) → Prop :=
+fun M R =>
+  ∀ {Γ : Type u} {C : IU823FO.Ctx M Γ} {u v : Γ → M.obj},
+    IU823FO.V C u → IU823FO.V C v → IU823FO.D C fun i => R (u i) (v i)
+def IU8111DC.TreeGame.Challenge.Internal.Steps.{u} : (M : IU823FO.Model) →
+  (M.obj → M.obj) → M.obj → IU823FO.N M → M.obj → Prop :=
+fun M φ a n g =>
+  IU823FO.read M g (IU823FO.N.v 0) = a ∧
+    ∀ (i : IU823FO.N M), i < n → IU823FO.read M g (IU823FO.S i).v = φ (IU823FO.read M g i.v)
+def IU8111DC.TreeGame.Challenge.Internal.iter.{u} : (M : IU823FO.Model) →
+  (M.obj → M.obj) → M.obj → IU823FO.N M → M.obj :=
+fun M φ a n =>
+  IU823FO.pick M.empty fun x => ∃ g, IU8111DC.TreeGame.Challenge.Internal.Steps M φ a n g ∧ IU823FO.read M g n.v = x
+def IU8111DC.TreeGame.Challenge.Internal.image.{u} : (M : IU823FO.Model) → M.obj → (M.obj → M.obj) → M.obj :=
+fun M A φ => IU823FO.pick M.empty fun B => ∀ (z : M.obj), M.mem z B ↔ ∃ x, M.mem x A ∧ z = φ x
+def IU8111DC.TreeGame.Challenge.Internal.layer.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj :=
+fun M G δ => M.sUnion (IU8111DC.TreeGame.Challenge.Internal.image M δ fun x => M.power (IU823FO.read M G x))
+def IU8111DC.TreeGame.Challenge.Internal.Builds.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M G δ => ∀ (ε : M.obj), M.mem ε δ → IU823FO.read M G ε = IU8111DC.TreeGame.Challenge.Internal.layer M G ε
+def IU8111DC.TreeGame.Challenge.Internal.cumulative.{u} : (M : IU823FO.Model) → M.obj → M.obj :=
+fun M δ =>
+  IU823FO.pick M.empty fun x =>
+    ∃ G, IU8111DC.TreeGame.Challenge.Internal.Builds M G δ ∧ x = IU8111DC.TreeGame.Challenge.Internal.layer M G δ
+def IU8111DC.TreeGame.Challenge.Internal.minimal.{u} : (M : IU823FO.Model) →
+  (M.obj → M.obj → Prop) → M.obj → M.obj → Prop :=
+fun M R x δ => M.Ordinal δ ∧ R x δ ∧ ∀ (ε : M.obj), M.mem ε δ → ¬R x ε
+def IU8111DC.TreeGame.Challenge.Internal.index.{u} : (M : IU823FO.Model) → (M.obj → M.obj → Prop) → M.obj → M.obj :=
+fun M R x => IU823FO.pick M.empty (IU8111DC.TreeGame.Challenge.Internal.minimal M R x)
+def IU8111DC.TreeGame.Challenge.Internal.contains.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M x δ => M.mem x (IU8111DC.TreeGame.Challenge.Internal.cumulative M δ)
+def IU8111DC.TreeGame.Challenge.Internal.pool.{u} : (M : IU823FO.Model) → (M.obj → M.obj → Prop) → M.obj → M.obj :=
+fun M R x =>
+  IU8111DC.TreeGame.Challenge.Internal.cumulative M
+    (IU8111DC.TreeGame.Challenge.Internal.index M
+      (fun x δ => ∃ y, IU8111DC.TreeGame.Challenge.Internal.contains M y δ ∧ R x y) x)
+def IU8111DC.TreeGame.Challenge.Internal.best.{u} : (M : IU823FO.Model) →
+  (M.obj → M.obj → Prop) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M R B L x y =>
+  M.mem y B ∧ R x y ∧ ∀ (z : M.obj), M.mem z B → R x z → ¬M.mem (IU823FO.read M L z) (IU823FO.read M L y)
+def IU8111DC.TreeGame.Challenge.Internal.choose.{u} : (M : IU823FO.Model) →
+  (M.obj → M.obj → Prop) → M.obj → M.obj → M.obj → M.obj :=
+fun M R B L x => IU823FO.pick M.empty (IU8111DC.TreeGame.Challenge.Internal.best M R B L x)
+def IU8111DC.TreeGame.Challenge.Tower.pack.{u} : {M : IU823FO.Model} →
+  IU823FO.N M → IU8111DC.TreeGame.Tree M → M.obj → M.obj → M.obj :=
+fun {M} i T G x => M.ordered i.v (M.ordered (IU8111DC.TreeGame.Challenge.treeCode T) (M.ordered G x))
+def IU8111DC.TreeGame.Challenge.Tower.idx.{u} : (M : IU823FO.Model) → M.obj → IU823FO.N M :=
+fun M z => IU823FO.asN M (IU8111.firstObj M z)
+def IU8111DC.TreeGame.Challenge.Tower.tree.{u} : (M : IU823FO.Model) → M.obj → IU8111DC.TreeGame.Tree M :=
+fun M z => IU8111DC.TreeGame.Challenge.unpack M (IU8111.firstObj M (IU8111.secondObj M z))
+def IU8111DC.TreeGame.Challenge.Tower.ground.{u} : (M : IU823FO.Model) → M.obj → M.obj :=
+fun M z => IU8111.firstObj M (IU8111.secondObj M (IU8111.secondObj M z))
+def IU8111DC.TreeGame.Challenge.Tower.link.{u} : (M : IU823FO.Model) → M.obj → M.obj :=
+fun M z => IU8111.secondObj M (IU8111.secondObj M (IU8111.secondObj M z))
+def IU8111DC.TreeGame.Challenge.Tower.Valid.{u} : {M : IU823FO.Model} → IU8111DC.TreeGame.Tree M → M.obj → Prop :=
+fun {M} T z =>
+  IU8111DC.TreeGame.Projection (IU8111DC.TreeGame.Challenge.Tower.tree M z) T
+    (IU8111DC.TreeGame.Challenge.Tower.ground M z)
+def IU8111DC.TreeGame.Challenge.Tower.Next.{u} : {M : IU823FO.Model} → IU823FO.N M → M.obj → M.obj → M.obj → Prop :=
+fun {M} k E z y =>
+  IU8111DC.TreeGame.Challenge.Tower.idx M y = IU823FO.S (IU8111DC.TreeGame.Challenge.Tower.idx M z) ∧
+    IU8111DC.TreeGame.Challenge.ValidAtLevel (IU8111DC.TreeGame.Challenge.Tower.tree M y)
+        (IU8111DC.TreeGame.Challenge.Tower.tree M z) (IU823FO.plus k (IU8111DC.TreeGame.Challenge.Tower.idx M z))
+        (IU8111DC.TreeGame.Challenge.Tower.link M y) ∧
+      IU8111DC.TreeGame.Challenge.Tower.ground M y =
+          IU8111DC.TreeGame.chain M (IU8111DC.TreeGame.Challenge.Tower.tree M y).nodes
+            (IU8111.firstObj M (IU8111DC.TreeGame.Challenge.Tower.link M y))
+            (IU8111DC.TreeGame.Challenge.Tower.ground M z) ∧
+        IU8111DC.TreeGame.Challenge.OpensOver (IU8111DC.TreeGame.Challenge.Tower.tree M y)
+          (IU8111.firstObj M (IU8111DC.TreeGame.Challenge.Tower.link M y))
+          (IU8111DC.TreeGame.Challenge.Tower.ground M z)
+          (IU823FO.read M E (IU8111DC.TreeGame.Challenge.Tower.idx M z).v)
+def IU8111DC.TreeGame.Challenge.Tower.atRow.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → M.obj :=
+fun {M} A i => IU823FO.read M A i.v
+def IU8111DC.TreeGame.Challenge.Tower.stage.{u} : {M : IU823FO.Model} →
+  M.obj → IU823FO.N M → IU8111DC.TreeGame.Tree M :=
+fun {M} A i => IU8111DC.TreeGame.Challenge.Tower.tree M (IU8111DC.TreeGame.Challenge.Tower.atRow A i)
+def IU8111DC.TreeGame.Challenge.Tower.baseMap.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → M.obj :=
+fun {M} A i => IU8111DC.TreeGame.Challenge.Tower.ground M (IU8111DC.TreeGame.Challenge.Tower.atRow A i)
+def IU8111DC.TreeGame.Challenge.Tower.edge.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → M.obj :=
+fun {M} A i => IU8111DC.TreeGame.Challenge.Tower.link M (IU8111DC.TreeGame.Challenge.Tower.atRow A (IU823FO.S i))
+structure IU8111DC.TreeGame.Challenge.Tower.System.{u} {M : IU823FO.Model} (T : IU8111DC.TreeGame.Tree M)
+  (k : IU823FO.N M) (E A : M.obj) : Prop
+number of parameters: 5
+fields:
+  IU8111DC.TreeGame.Challenge.Tower.System.exact : IU8111DC.ExactSeq M A
+  IU8111DC.TreeGame.Challenge.Tower.System.numbered : ∀ (i : IU823FO.N M),
+      IU8111DC.TreeGame.Challenge.Tower.idx M (IU8111DC.TreeGame.Challenge.Tower.atRow A i) = i
+  IU8111DC.TreeGame.Challenge.Tower.System.projects : ∀ (i : IU823FO.N M),
+      IU8111DC.TreeGame.Projection (IU8111DC.TreeGame.Challenge.Tower.stage A i) T
+        (IU8111DC.TreeGame.Challenge.Tower.baseMap A i)
+  IU8111DC.TreeGame.Challenge.Tower.System.next : ∀ (i : IU823FO.N M),
+      IU8111DC.TreeGame.Challenge.Tower.Next k E (IU8111DC.TreeGame.Challenge.Tower.atRow A i)
+        (IU8111DC.TreeGame.Challenge.Tower.atRow A (IU823FO.S i))
+constructor:
+  IU8111DC.TreeGame.Challenge.Tower.System.mk.{u} {M : IU823FO.Model} {T : IU8111DC.TreeGame.Tree M} {k : IU823FO.N M}
+    {E A : M.obj} (exact : IU8111DC.ExactSeq M A)
+    (numbered :
+      ∀ (i : IU823FO.N M), IU8111DC.TreeGame.Challenge.Tower.idx M (IU8111DC.TreeGame.Challenge.Tower.atRow A i) = i)
+    (projects :
+      ∀ (i : IU823FO.N M),
+        IU8111DC.TreeGame.Projection (IU8111DC.TreeGame.Challenge.Tower.stage A i) T
+          (IU8111DC.TreeGame.Challenge.Tower.baseMap A i))
+    (next :
+      ∀ (i : IU823FO.N M),
+        IU8111DC.TreeGame.Challenge.Tower.Next k E (IU8111DC.TreeGame.Challenge.Tower.atRow A i)
+          (IU8111DC.TreeGame.Challenge.Tower.atRow A (IU823FO.S i))) :
+    IU8111DC.TreeGame.Challenge.Tower.System T k E A
+def IU8111DC.TreeGame.Challenge.Tower.Test.{u} : (M : IU823FO.Model) → (IU823FO.N M → M.obj → Prop) → Prop :=
+fun M Φ =>
+  ∀ {Γ : Type u} {C : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M} {u : Γ → M.obj},
+    IU823FO.Num C i → IU823FO.V C u → IU823FO.D C fun j => Φ (i j) (u j)
+def IU8111DC.TreeGame.Challenge.Tower.Operation.{u} : (M : IU823FO.Model) → (IU823FO.N M → M.obj → M.obj) → Prop :=
+fun M π =>
+  ∀ {Γ : Type u} {C : IU823FO.Ctx M Γ} {i : Γ → IU823FO.N M} {u : Γ → M.obj},
+    IU823FO.Num C i → IU823FO.V C u → IU823FO.V C fun j => π (i j) (u j)
+def IU8111DC.TreeGame.Challenge.Tower.Along.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → M.obj → Prop) → (IU823FO.N M → M.obj → M.obj) → M.obj → IU823FO.N M → Prop :=
+fun {M} Φ π b i =>
+  Φ i (IU8111DC.TreeGame.Challenge.Tower.atRow b i) ∧
+    π i (IU8111DC.TreeGame.Challenge.Tower.atRow b (IU823FO.S i)) = IU8111DC.TreeGame.Challenge.Tower.atRow b i
+def IU8111DC.TreeGame.Challenge.Tower.Thread.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → M.obj → Prop) → (IU823FO.N M → M.obj → M.obj) → M.obj → Prop :=
+fun {M} Φ π b => IU8111DC.ExactSeq M b ∧ ∀ (i : IU823FO.N M), IU8111DC.TreeGame.Challenge.Tower.Along Φ π b i
+def IU8111DC.TreeGame.Challenge.Tower.Partial.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → M.obj → Prop) → (IU823FO.N M → M.obj → M.obj) → M.obj → IU823FO.N M → Prop :=
+fun {M} Φ π b i => ∀ (j : IU823FO.N M), j < i → IU8111DC.TreeGame.Challenge.Tower.Along Φ π b j
+structure IU8111DC.TreeGame.Challenge.Tower.Diagram.{u} {M : IU823FO.Model} (Φ : IU823FO.N M → M.obj → Prop)
+  (π : IU823FO.N M → M.obj → M.obj) (l : IU823FO.N M) : Prop
+number of parameters: 4
+fields:
+  IU8111DC.TreeGame.Challenge.Tower.Diagram.test : IU8111DC.TreeGame.Challenge.Tower.Test M Φ
+  IU8111DC.TreeGame.Challenge.Tower.Diagram.op : IU8111DC.TreeGame.Challenge.Tower.Operation M π
+  IU8111DC.TreeGame.Challenge.Tower.Diagram.maps : ∀ (i : IU823FO.N M) (y : M.obj), Φ (IU823FO.S i) y → Φ i (π i y)
+  IU8111DC.TreeGame.Challenge.Tower.Diagram.unique : ∀ (i : IU823FO.N M),
+      l ≤ i →
+        ∀ (x : M.obj), Φ i x → ∃ y, Φ (IU823FO.S i) y ∧ π i y = x ∧ ∀ (z : M.obj), Φ (IU823FO.S i) z → π i z = x → z = y
+constructor:
+  IU8111DC.TreeGame.Challenge.Tower.Diagram.mk.{u} {M : IU823FO.Model} {Φ : IU823FO.N M → M.obj → Prop}
+    {π : IU823FO.N M → M.obj → M.obj} {l : IU823FO.N M} (test : IU8111DC.TreeGame.Challenge.Tower.Test M Φ)
+    (op : IU8111DC.TreeGame.Challenge.Tower.Operation M π)
+    (maps : ∀ (i : IU823FO.N M) (y : M.obj), Φ (IU823FO.S i) y → Φ i (π i y))
+    (unique :
+      ∀ (i : IU823FO.N M),
+        l ≤ i →
+          ∀ (x : M.obj),
+            Φ i x → ∃ y, Φ (IU823FO.S i) y ∧ π i y = x ∧ ∀ (z : M.obj), Φ (IU823FO.S i) z → π i z = x → z = y) :
+    IU8111DC.TreeGame.Challenge.Tower.Diagram Φ π l
+def IU8111DC.TreeGame.Challenge.Tower.arrow.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → M.obj :=
+fun {M} A i => IU8111.firstObj M (IU8111DC.TreeGame.Challenge.Tower.edge A i)
+def IU8111DC.TreeGame.Challenge.Tower.bonding.{u} : {M : IU823FO.Model} → M.obj → Prop → IU823FO.N M → M.obj :=
+fun {M} A r i =>
+  IU8111DC.TreeGame.chooseSide M r (IU8111.firstObj M (IU8111.secondObj M (IU8111DC.TreeGame.Challenge.Tower.edge A i)))
+    (IU8111.secondObj M (IU8111.secondObj M (IU8111DC.TreeGame.Challenge.Tower.edge A i)))
+def IU8111DC.TreeGame.Challenge.Tower.Fibre.{u} : {M : IU823FO.Model} →
+  M.obj → IU823FO.N M → IU823FO.N M → M.obj → Prop :=
+fun {M} A n i x =>
+  M.mem x (IU8111DC.TreeGame.Challenge.Tower.stage A i).nodes ∧
+    IU8111DC.TreeGame.depth (IU8111DC.TreeGame.Challenge.Tower.stage A i) x = n
+def IU8111DC.TreeGame.Challenge.Tower.lower.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → M.obj → M.obj :=
+fun {M} A i x => IU823FO.read M (IU8111DC.TreeGame.Challenge.Tower.arrow A i) x
+def IU8111DC.TreeGame.Challenge.Tower.Nodes.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → M.obj → Prop :=
+fun {M} A n =>
+  IU8111DC.TreeGame.Challenge.Tower.Thread (IU8111DC.TreeGame.Challenge.Tower.Fibre A n)
+    (IU8111DC.TreeGame.Challenge.Tower.lower A)
+def IU8111DC.TreeGame.Challenge.Tower.poolNodes.{u} : {M : IU823FO.Model} → M.obj → M.obj :=
+fun {M} A =>
+  M.sUnion
+    (IU8111DC.TreeGame.Challenge.Internal.image M M.omega fun x =>
+      (IU8111DC.TreeGame.Challenge.Tower.stage A (IU823FO.asN M x)).nodes)
+def IU8111DC.TreeGame.Challenge.Tower.letters.{u} : {M : IU823FO.Model} → M.obj → M.obj :=
+fun {M} A => IU8111DC.TreeGame.box M M.omega (IU8111DC.TreeGame.Challenge.Tower.poolNodes A)
+def IU8111DC.TreeGame.Challenge.Tower.shorten.{u} : (M : IU823FO.Model) → M.obj → IU823FO.N M → M.obj :=
+fun M b n => IU8111DC.TreeGame.rows M fun i => IU8111DC.TreeGame.cut (IU8111DC.TreeGame.Challenge.Tower.atRow b i) n
+def IU8111DC.TreeGame.Challenge.Tower.write.{u} : (M : IU823FO.Model) → M.obj → M.obj → M.obj :=
+fun M b X =>
+  IU8111DC.TreeGame.draw M X fun t => IU8111DC.TreeGame.Challenge.Tower.shorten M b (IU823FO.S (IU823FO.asN M t))
+def IU8111DC.TreeGame.Challenge.Tower.positions.{u} : {M : IU823FO.Model} → M.obj → M.obj :=
+fun {M} A =>
+  IU8111.Chart.part M (IU8111DC.TreeGame.words M (IU8111DC.TreeGame.Challenge.Tower.letters A)) fun h =>
+    ∃ n b, IU8111DC.TreeGame.Challenge.Tower.Nodes A n b ∧ IU8111DC.TreeGame.Challenge.Tower.write M b n.v = h
+def IU8111DC.TreeGame.Challenge.Tower.limit.{u} : {M : IU823FO.Model} →
+  {T : IU8111DC.TreeGame.Tree M} →
+    {A : M.obj} →
+      {k : IU823FO.N M} →
+        {E : M.obj} →
+          IU8111DC.TreeGame.Challenge.Tower.System T k E A →
+            Brief824.Relative.choice M.toSets → IU8111DC.TreeGame.Tree M :=
+fun {M} {T} {A} {k} {E} d ac =>
+  { alphabet := IU8111DC.TreeGame.Challenge.Tower.letters A, nodes := IU8111DC.TreeGame.Challenge.Tower.positions A,
+    finite := ⋯, root := ⋯, closed := ⋯, pruned := ⋯ }
+def IU8111DC.TreeGame.Challenge.Tower.column.{u} : {M : IU823FO.Model} → M.obj → M.obj → M.obj :=
+fun {M} A h =>
+  IU823FO.pick M.empty fun b =>
+    IU8111DC.TreeGame.Challenge.Tower.Nodes A
+        (IU8111DC.TreeGame.lengthAt M (IU8111DC.TreeGame.Challenge.Tower.letters A) h) b ∧
+      IU8111DC.TreeGame.Challenge.Tower.write M b
+          (IU8111DC.TreeGame.lengthAt M (IU8111DC.TreeGame.Challenge.Tower.letters A) h).v =
+        h
+def IU8111DC.TreeGame.Challenge.Tower.coord.{u} : {M : IU823FO.Model} → M.obj → IU823FO.N M → M.obj :=
+fun {M} A i =>
+  IU8111DC.TreeGame.draw M (IU8111DC.TreeGame.Challenge.Tower.positions A) fun h =>
+    IU8111DC.TreeGame.Challenge.Tower.atRow (IU8111DC.TreeGame.Challenge.Tower.column A h) i
+def IU8111DC.TreeGame.Challenge.Tower.Natural.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → Prop → M.obj → IU823FO.N M → M.obj → M.obj → Prop :=
+fun {M} T r G n s t =>
+  ∀ (z : M.obj),
+    M.mem z (IU8111DC.TreeGame.turns T r n.v) →
+      IU823FO.read M G (IU8111DC.TreeGame.snoc z (IU8111DC.TreeGame.depth T z) (IU823FO.read M s z)) =
+        IU8111DC.TreeGame.snoc (IU823FO.read M G z) (IU8111DC.TreeGame.depth T z)
+          (IU823FO.read M t (IU823FO.read M G z))
+def IU8111DC.TreeGame.Challenge.Tower.StrategyAt.{u} : {M : IU823FO.Model} →
+  M.obj → Prop → IU823FO.N M → IU823FO.N M → M.obj → Prop :=
+fun {M} A r n i => IU8111DC.TreeGame.Legal (IU8111DC.TreeGame.Challenge.Tower.stage A i) r n.v
+def IU8111DC.TreeGame.Challenge.Tower.downAt.{u} : {M : IU823FO.Model} →
+  M.obj → Prop → IU823FO.N M → IU823FO.N M → M.obj → M.obj :=
+fun {M} A r n i s => IU8111DC.TreeGame.send (IU8111DC.TreeGame.Challenge.Tower.bonding A r i) n s
+def IU8111DC.TreeGame.Challenge.Tower.Prescribed.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → Prop → IU823FO.N M → IU823FO.N M → M.obj → IU823FO.N M → M.obj → Prop :=
+fun {M} T₀ A r k n s i t =>
+  IU8111DC.TreeGame.Challenge.Tower.StrategyAt A r n i t ∧
+    (n ≤ IU823FO.plus k i →
+      IU8111DC.TreeGame.Challenge.Tower.Natural T₀ r (IU8111DC.TreeGame.Challenge.Tower.coord A i) n s t)
+def IU8111DC.TreeGame.Challenge.Tower.Transports.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → Prop → IU823FO.N M → IU823FO.N M → M.obj → M.obj → Prop :=
+fun {M} T₀ A r k n s =>
+  IU8111DC.TreeGame.Challenge.Tower.Thread (IU8111DC.TreeGame.Challenge.Tower.Prescribed T₀ A r k n s)
+    (IU8111DC.TreeGame.Challenge.Tower.downAt A r n)
+def IU8111DC.TreeGame.Challenge.Tower.bundle.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → Prop → IU823FO.N M → IU823FO.N M → M.obj → M.obj :=
+fun {M} T₀ A r k n s => IU823FO.pick M.empty (IU8111DC.TreeGame.Challenge.Tower.Transports T₀ A r k n s)
+def IU8111DC.TreeGame.Challenge.Tower.sendTo.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → Prop → IU823FO.N M → IU823FO.N M → IU823FO.N M → M.obj → M.obj :=
+fun {M} T₀ A r k i n s =>
+  IU8111DC.TreeGame.Challenge.Tower.atRow (IU8111DC.TreeGame.Challenge.Tower.bundle T₀ A r k n s) i
+def IU8111DC.TreeGame.Challenge.Tower.systemMap.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → Prop → IU823FO.N M → IU823FO.N M → M.obj :=
+fun {M} T₀ A r k i =>
+  IU8111DC.TreeGame.rows M fun n =>
+    IU8111DC.TreeGame.draw M (IU8111DC.TreeGame.stock T₀ r n.v) (IU8111DC.TreeGame.Challenge.Tower.sendTo T₀ A r k i n)
+def IU8111DC.TreeGame.Challenge.Tower.forwarded.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → Prop → IU823FO.N M → M.obj → IU823FO.N M → M.obj :=
+fun {M} T₀ A r k s i =>
+  IU8111DC.TreeGame.whole T₀ (IU8111DC.TreeGame.Challenge.Tower.stage A i) r
+    (IU8111DC.TreeGame.Challenge.Tower.systemMap T₀ A r k i) s
+def IU8111DC.TreeGame.Challenge.Tower.FollowAt.{u} : {M : IU823FO.Model} →
+  IU8111DC.TreeGame.Tree M → M.obj → Prop → IU823FO.N M → M.obj → IU823FO.N M → M.obj → Prop :=
+fun {M} T₀ A r k s i q =>
+  IU8111DC.TreeGame.Path (IU8111DC.TreeGame.Challenge.Tower.stage A i) q ∧
+    IU8111DC.TreeGame.Follows M r (IU8111DC.TreeGame.Challenge.Tower.forwarded T₀ A r k s i) q
+def IU8111DC.TreeGame.Challenge.Tower.Paths.{u} : {M : IU823FO.Model} → M.obj → M.obj → Prop :=
+fun {M} A b =>
+  IU8111DC.TreeGame.Challenge.Tower.Thread
+    (fun i => IU8111DC.TreeGame.Path (IU8111DC.TreeGame.Challenge.Tower.stage A i))
+    (fun i => IU8111DC.TreeGame.project M (IU8111DC.TreeGame.Challenge.Tower.arrow A i)) b
+def IU8111DC.TreeGame.Challenge.Tower.inverse.{u} : {M : IU823FO.Model} →
+  {T : IU8111DC.TreeGame.Tree M} →
+    {A : M.obj} →
+      {k : IU823FO.N M} →
+        {E : M.obj} →
+          (sys : IU8111DC.TreeGame.Challenge.Tower.System T k E A) →
+            (ac : Brief824.Relative.choice M.toSets) →
+              IU8111DC.TreeGame.Cover (IU8111DC.TreeGame.Challenge.Tower.limit sys ac)
+                (IU8111DC.TreeGame.Challenge.Tower.stage A 0) :=
+fun {M} {T} {A} {k} {E} sys ac =>
+  { node := IU8111DC.TreeGame.Challenge.Tower.coord A 0,
+    first := IU8111DC.TreeGame.Challenge.Tower.systemMap (IU8111DC.TreeGame.Challenge.Tower.limit sys ac) A True k 0,
+    second := IU8111DC.TreeGame.Challenge.Tower.systemMap (IU8111DC.TreeGame.Challenge.Tower.limit sys ac) A False k 0,
+    projection := ⋯, levels := ⋯, lift := ⋯ }
+def IU8111DC.TreeGame.Challenge.separation.{u} : (M : IU823FO.Model) →
+  (IU8111DC.TreeGame.Challenge.chart (IU8111DC.TreeGame.ordinary M)).Continuous (IU8111.plays M) :=
+fun M =>
+  { map := fun p => IU8111DC.TreeGame.separate M p.val, raw := fun z => IU8111DC.addr (IU8111DC.TreeGame.separate M z),
+    defn := ⋯, correct := ⋯, mod := ⋯ }
+def IU8111.graph_incidence.{u} : (M : IU823FO.Model) → M.obj → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun M G x y => ∃ U, M.atPair G (IU823FO.degree x) U ∧ M.mem y.v U
+'IU8111DC.TreeGame.Challenge.Zero.Through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Through.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Through.stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Through.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.trace_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.NoLock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.pending_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.ranks_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.ranks_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.safe_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.safe_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.lock_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.thread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.thread_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.path_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.projects_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.lift_of_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Chain.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.fixed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.option' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.forceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.won' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.rankGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.targetsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.optD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.rowD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.supportD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.stageD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.wonD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.regionD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.heightD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.rankGraphD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.region_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.suitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.fav' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.suitableD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.favD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.selectorD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.uniform_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.localRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.variableWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.varClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.varGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.ruleD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.actionD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.uniform_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.short_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.action_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.action_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.restricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.move_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.table_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Causal.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.Responds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.responds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.action_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.follow_stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.Zero.global_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.Response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.Cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.responseD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.certD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.goalD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.goal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.Better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.Index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.chosenD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.chosen_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.varyingStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.zoneD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.ranksD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.variableEligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.advanceD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.advance_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.guardTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.guardD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.guard_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.no_goal_in_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IU8111DC.TreeGame.Challenge.One.response' depends on axioms: [propext, Classical.choice, Quot.sound]
