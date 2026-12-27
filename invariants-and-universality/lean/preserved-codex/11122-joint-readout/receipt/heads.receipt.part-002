@@ -1,0 +1,197 @@
+          (∀ (z : V.obj), V.mem z X → IU11122.OutputRule V L V.omega Q o I g a z (V.app E z)) →
+            IU11122.SignedQ V s → IU11122.Observed V X b fun z => V.mem s (V.app E z)
+structure IU11122.JointReader (V : IU16410.ZFCModel) (J L X b S c E : V.obj) : Prop
+number of parameters: 8
+fields:
+  IU11122.JointReader.source : IU11122.BorelProduct V J X b
+  IU11122.JointReader.signed : ∀ (x : V.obj), V.mem x S ↔ IU11122.SignedCut V x
+  IU11122.JointReader.rays : IU11121.Generated V.toSets S c (IU11122.SignedRay V S)
+  IU11122.JointReader.measurable : IU11121.Meas V.toSets X b S c E
+  IU11122.JointReader.reads : ∀ (z : V.obj),
+      V.mem z X → ∀ (y : V.obj), IU11122.Normalized V y → IU11122.Tends V L z y → IU11122.Psi V y (V.app E z)
+  IU11122.JointReader.fallback : ∀ (z : V.obj),
+      V.mem z X → (¬∃ y, IU11122.Normalized V y ∧ IU11122.Tends V L z y) → IU11122.ZeroCut V (V.app E z)
+constructor:
+  IU11122.JointReader.mk {V : IU16410.ZFCModel} {J L X b S c E : V.obj} (source : IU11122.BorelProduct V J X b)
+    (signed : ∀ (x : V.obj), V.mem x S ↔ IU11122.SignedCut V x)
+    (rays : IU11121.Generated V.toSets S c (IU11122.SignedRay V S)) (measurable : IU11121.Meas V.toSets X b S c E)
+    (reads :
+      ∀ (z : V.obj),
+        V.mem z X → ∀ (y : V.obj), IU11122.Normalized V y → IU11122.Tends V L z y → IU11122.Psi V y (V.app E z))
+    (fallback :
+      ∀ (z : V.obj),
+        V.mem z X → (¬∃ y, IU11122.Normalized V y ∧ IU11122.Tends V L z y) → IU11122.ZeroCut V (V.app E z)) :
+    IU11122.JointReader V J L X b S c E
+@IU11122.joint_reader : ∀ {V : IU16410.ZFCModel} {A L J : V.obj},
+  IU11122.Lexicon V J A L → ∃ X b S c E, IU11122.JointReader V J L X b S c E
+def IU11122.RealGraphs : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V X C J π R =>
+  V.Map π J V.omega ∧
+    V.InjOn π J ∧
+      V.Map R X (V.power V.omega) ∧
+        ∀ (i : V.obj),
+          V.mem i X →
+            ∀ (n a : V.obj),
+              V.mem n V.omega →
+                V.mem a V.omega → (V.atPair (V.app C i) n a ↔ V.mem (V.app π (V.ordered n a)) (V.app R i))
+@IU11122.real_graphs : ∀ {V : IU16410.ZFCModel} {k B C L T X W J : V.obj},
+  V.Product V.omega V.omega J → IU11122.CodeMap V k X J L T W B C → ∃ π R, IU11122.RealGraphs V X C J π R
+@IU11122.read_real_graph : ∀ {V : IU16410.ZFCModel} {f r i B C X J : V.obj} {R : IU11121.Forcing.Order V.toSets}
+  (P : IU11121.Extension.Presentation R) {G : Set V.obj} (gen : IU11121.Forcing.Generic R G),
+  V.Product V.omega V.omega J →
+    V.Map C X B →
+      IU11122.RealGraphs V X C J f r →
+        V.mem i X →
+          ∀ (n a : (IU11121.Extension.extension P gen).obj),
+            (IU11121.Extension.extension P gen).mem n (IU11121.Extension.extension P gen).omega →
+              (IU11121.Extension.extension P gen).mem a (IU11121.Extension.extension P gen).omega →
+                ((IU11121.Extension.extension P gen).atPair
+                    ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen C)
+                      (IU11121.Extension.check P gen i))
+                    n a ↔
+                  (IU11121.Extension.extension P gen).mem
+                    ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen f)
+                      ((IU11121.Extension.extension P gen).ordered n a))
+                    ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen r)
+                      (IU11121.Extension.check P gen i)))
+@IU11122.total_reader : ∀ {V : IU16410.ZFCModel} {b c E L X S J : V.obj},
+  IU11122.JointReader V J L X b S c E →
+    ∀ (Y : V.obj),
+      ∃ R,
+        V.Map R Y S ∧
+          ∀ (z : V.obj),
+            V.mem z Y →
+              (V.mem z X → V.app R z = V.app E z) ∧
+                (¬V.mem z X → IU11122.ZeroCut V (V.app R z)) ∧
+                  ((¬∃ y, IU11122.Normalized V y ∧ IU11122.Tends V L z y) → IU11122.ZeroCut V (V.app R z))
+@IU11122.divergent_zero : ∀ {V : IU16410.ZFCModel} {b c z A E L Q X S J : V.obj},
+  IU11122.JointReader V J L X b S c E →
+    IU11122.Lexicon V J A L →
+      IU11122.PositiveCodes V Q → V.mem z X → ¬IU11122.GapCauchy V L Q z → IU11122.ZeroCut V (V.app E z)
+@IU11122.evaluate_signed : ∀ {V : IU16410.ZFCModel} {x y b c d e E L X S W J : V.obj},
+  IU11122.JointReader V J L X b S c E →
+    V.Map e V.omega V.omega →
+      V.Map d J V.two →
+        (∀ (n : V.obj), V.mem n V.omega → IU11122.Lookup V L e d n (V.app W n)) →
+          IU11122.Normalized V y →
+            IU11122.CutLimit V W y → IU11122.Psi V y x → V.mem (V.ordered e d) X ∧ V.app E (V.ordered e d) = x
+def IU11122.NamedBits : {V : IU16410.ZFCModel} →
+  {j k x b μ : V.obj} →
+    (fair : IU11121.FairProduct V.toSets k j x b μ) →
+      (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)) →
+        {G : Set V.obj} →
+          (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) →
+            (IU11121.Extension.extension P gen).obj → Prop :=
+fun {V} {j k x b μ} fair P {G} gen F =>
+  IU11122.ArrayRead fair P gen F ∧
+    ∀ (i v : V.obj),
+      V.mem i j →
+        V.mem v V.two →
+          ((IU11121.Extension.extension P gen).app F (IU11121.Extension.check P gen i) =
+              IU11121.Extension.check P gen v ↔
+            ∃ e ∈ G, IU11121.Forcing.BitEvent V.toSets x i v e)
+@IU11122.one_array : ∀ {V : IU16410.ZFCModel} {j k x b μ : V.obj} (fair : IU11121.FairProduct V.toSets k j x b μ)
+  (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)) {G : Set V.obj}
+  (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G), ∃ F, IU11122.NamedBits fair P gen F
+@IU11122.named_unique : ∀ {V : IU16410.ZFCModel} {j k x b μ : V.obj} (fair : IU11121.FairProduct V.toSets k j x b μ)
+  (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)) {G : Set V.obj}
+  (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) {F H : (IU11121.Extension.extension P gen).obj},
+  IU11122.NamedBits fair P gen F → IU11122.NamedBits fair P gen H → F = H
+def IU11122.GroundCodes : {V : IU16410.ZFCModel} →
+  {j k x b μ : V.obj} →
+    (fair : IU11121.FairProduct V.toSets k j x b μ) →
+      IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯) →
+        V.obj →
+          V.obj →
+            V.obj →
+              V.obj →
+                V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun {V} {j k x b μ} fair P p X τ Q q F M T J A L W B C π R =>
+  IU11122.GroundFamily fair P p X τ Q q F M T ∧
+    IU11122.Lexicon V J A L ∧ IU11122.CodeMap V k X J L T W B C ∧ IU11122.RealGraphs V X C J π R
+def IU11122.JointReadout : {V : IU16410.ZFCModel} →
+  {j k x b μ : V.obj} →
+    (fair : IU11121.FairProduct V.toSets k j x b μ) →
+      (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)) →
+        {G : Set V.obj} →
+          (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) →
+            V.obj →
+              V.obj →
+                V.obj →
+                  V.obj →
+                    V.obj →
+                      V.obj →
+                        V.obj →
+                          V.obj →
+                            V.obj →
+                              V.obj →
+                                (IU11121.Extension.extension P gen).obj →
+                                  (IU11121.Extension.extension P gen).obj →
+                                    (IU11121.Extension.extension P gen).obj → Prop :=
+fun {V} {j k x b μ} fair P {G} gen p X τ F M T J L W C Y E bits =>
+  ∀ (i : V.obj),
+    V.mem i X →
+      ∃ e s y c r h d f U H Z l ρ,
+        V.app T i = IU11122.stamp V e s y c r h d f U H Z ∧
+          V.app W i = V.ordered (V.app C i) (V.ordered l ρ) ∧
+            IU11122.Serialized V k J L s d U Z l ρ (V.app C i) ∧
+              IU11122.ReadsSigned fair P gen p (V.app F i) (V.app M i) d U Z ∧
+                gen.name (V.app F i) =
+                    (IU11121.Extension.extension P gen).app (gen.name τ) (IU11121.Extension.check P gen i) ∧
+                  ∃ D stream,
+                    IU11122.BitStream (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen k)
+                        (IU11121.Extension.check P gen J) (IU11121.Extension.check P gen l) bits D ∧
+                      IU11122.Eval (IU11121.Extension.extension P gen) bits (IU11121.Extension.check P gen d)
+                          (IU11121.Extension.check P gen U) (IU11121.Extension.check P gen Z) stream ∧
+                        (∀ (n : (IU11121.Extension.extension P gen).obj),
+                            (IU11121.Extension.extension P gen).mem n (IU11121.Extension.extension P gen).omega →
+                              IU11122.Lookup (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen L)
+                                ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen C)
+                                  (IU11121.Extension.check P gen i))
+                                D n ((IU11121.Extension.extension P gen).app stream n)) ∧
+                          IU11122.Tends (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen L)
+                              ((IU11121.Extension.extension P gen).ordered
+                                ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen C)
+                                  (IU11121.Extension.check P gen i))
+                                D)
+                              (gen.name (V.app M i)) ∧
+                            (IU11121.Extension.extension P gen).mem
+                                ((IU11121.Extension.extension P gen).ordered
+                                  ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen C)
+                                    (IU11121.Extension.check P gen i))
+                                  D)
+                                Y ∧
+                              (IU11121.Extension.extension P gen).app E
+                                  ((IU11121.Extension.extension P gen).ordered
+                                    ((IU11121.Extension.extension P gen).app (IU11121.Extension.check P gen C)
+                                      (IU11121.Extension.check P gen i))
+                                    D) =
+                                (IU11121.Extension.extension P gen).app (gen.name τ) (IU11121.Extension.check P gen i)
+@IU11122.read_ground_codes : ∀ {V : IU16410.ZFCModel} {j k x b p q μ A B C F M L Q T X W J R₀ τ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ) (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯))
+  {G : Set V.obj} (gen : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G) {π : V.obj},
+  IU11122.GroundCodes fair P p X τ Q q F M T J A L W B C π R₀ →
+    p ∈ G →
+      ∀ {Y β S γ E bits : (IU11121.Extension.extension P gen).obj},
+        IU11122.NamedBits fair P gen bits →
+          IU11122.JointReader (IU11121.Extension.extension P gen) (IU11121.Extension.check P gen J)
+              (IU11121.Extension.check P gen L) Y β S γ E →
+            IU11122.JointReadout fair P gen p X τ F M T J L W C Y E bits
+@IU11122.joint_graph_reader : ∀ {V : IU16410.ZFCModel} {j k x b p μ X τ : V.obj}
+  (fair : IU11121.FairProduct V.toSets k j x b μ)
+  (P : IU11121.Extension.Presentation (IU11121.Forcing.randomOrder ⋯ ⋯)),
+  IU11121.Positive V.toSets b μ p →
+    IU11122.GraphBelow P p X τ →
+      ∃ Q q F M T J A L W B C π R,
+        IU11122.GroundCodes fair P p X τ Q q F M T J A L W B C π R ∧
+          (∃ Y β S γ E, IU11122.JointReader V J L Y β S γ E) ∧
+            ∀ {G : Set V.obj} (g : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder ⋯ ⋯) G),
+              p ∈ G →
+                let N := IU11121.Extension.extension P g;
+                have chk := IU11121.Extension.check P g;
+                IU11122.Lexicon N (chk J) (chk A) (chk L) ∧
+                  ∃ Y β S γ E bits,
+                    IU11122.NamedBits fair P g bits ∧
+                      IU11122.JointReader N (chk J) (chk L) Y β S γ E ∧
+                        IU11122.JointReadout fair P g p X τ F M T J L W C Y E bits
+exit 0

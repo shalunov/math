@@ -1,0 +1,5 @@
+# §8.10.1: actual AD Borel charts and finite saturation (scoped)
+
+The original [complete checked import](src/IU8101Boxes.lean) constructs the actual finite chart and saturation, fixed tuple windows, Borel section/failure records and open failure cylinders on the same internal model. Its [choice audit](src/IU8101ADEnumeration.lean) specializes the actual Lusin–Novikov choice leaf to AD. No internal Fubini or Kuratowski–Ulam negligibility, whole numbered result, or change to the published ordinary theorem. [Exact scope](SCOPE.md).
+
+Original 22 strict/named module checks, 244 independent named replays and 339 standard-only axiom reports. Exact archived lines and original source order are retained. For repeated tables, concatenate canonical numbered parts, keep the stated bytes, and append the optional suffix in [reconstruction](RECONSTRUCT-HEADER-TABLES.tsv). Byte-identical public sources are linked in [delivery](SOURCE-DELIVERY.tsv) rather than copied. [Original verification notes](ORIGINAL-README.md).

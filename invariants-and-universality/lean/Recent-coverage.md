@@ -625,6 +625,11 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §8.10.1 | [Actual AD chart, saturation and Borel failure records](preserved-codex/8101-ad-chart-saturation/README.md) | Actual AD enumeration, windows and saturation; no same-model completed-measure/category theorem. |
+| §11.12.2 | [Joint same-condition internal graph readout](preserved-codex/11122-joint-readout/README.md) | Actual fixed p, FairProduct, normalized graph evaluation at each old argument; not whole. |
+| §17.7.2 | [Actual signed marked union and product](preserved-codex/1772-marked-union-and-product/README.md) | Actual generic marked quotient and graph in one omitted-site extension; no Display/whole. |
+| §16.4.10 | [Actual internal word product and both unit laws](preserved-codex/16410-native-word-product/README.md) | Real operation graph under normalization; no associativity, group structure, or whole. |
+| §16.4.10 | [Associative internal normalized-word monoid](preserved-codex/16410-native-word-monoid/README.md) | The actual product is associative on the original carrier; no inverse table, norm, host or whole. |
 | Appendix A.2.1 | [Distinct anchors in one actual depth-one fiber](preserved-codex/a21-depth-one-anchor/README.md) | Checked same-push restricted separation; no higher-depth or whole result. |
 | §13.B.1 | [Actual finite failure search tree](preserved-codex/13b1-grounded-finite-search/README.md) | Genuine ground search/certificate and ground-coded paths; no outer well-foundedness transfer or whole. |
 | §4.10.1 | [Founded Borel circuit for packed upper records](preserved-codex/4101-packed-equality-circuit/README.md) | Actual Borel equality and key validity for packed records; not the full range. |
