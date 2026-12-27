@@ -1,0 +1,37 @@
+import IU4101PhysicalTopology
+#check IU4101PhysicalTopology.oldRow_test
+#print axioms IU4101PhysicalTopology.oldRow_test
+#check IU4101PhysicalTopology.oldRow_blank
+#print axioms IU4101PhysicalTopology.oldRow_blank
+#check IU4101PhysicalTopology.agree_code
+#print axioms IU4101PhysicalTopology.agree_code
+#check IU4101PhysicalTopology.single_control
+#print axioms IU4101PhysicalTopology.single_control
+#check IU4101PhysicalTopology.controls_code
+#print axioms IU4101PhysicalTopology.controls_code
+#check IU4101PhysicalTopology.bound_code
+#print axioms IU4101PhysicalTopology.bound_code
+#check IU4101PhysicalTopology.bound_spec
+#print axioms IU4101PhysicalTopology.bound_spec
+#check IU4101PhysicalTopology.actual_refined
+#print axioms IU4101PhysicalTopology.actual_refined
+#check IU4101PhysicalTopology.finite_control
+#print axioms IU4101PhysicalTopology.finite_control
+#check IU4101PhysicalTopology.force_natural
+#print axioms IU4101PhysicalTopology.force_natural
+#check IU4101PhysicalTopology.force_binary
+#print axioms IU4101PhysicalTopology.force_binary
+#check IU4101PhysicalTopology.secures_code
+#print axioms IU4101PhysicalTopology.secures_code
+#check IU4101PhysicalTopology.secure_join
+#print axioms IU4101PhysicalTopology.secure_join
+#check IU4101PhysicalTopology.prefix_force
+#print axioms IU4101PhysicalTopology.prefix_force
+#check IU4101PhysicalTopology.fullCantor_dense
+#print axioms IU4101PhysicalTopology.fullCantor_dense
+#check IU4101PhysicalTopology.actual_raw_chart
+#print axioms IU4101PhysicalTopology.actual_raw_chart
+#check IU4101PhysicalTopology.chart_from_actual_basis
+#print axioms IU4101PhysicalTopology.chart_from_actual_basis
+#check IU4101PhysicalTopology.chart_of_physical_carrier
+#print axioms IU4101PhysicalTopology.chart_of_physical_carrier

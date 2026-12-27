@@ -1,0 +1,713 @@
+                    IU11121.InternalTree.Growth M k (IU16410.Sets.app.{0} M (IU16410.Sets.app.{0} M Φ k) i)
+                      (IU16410.Sets.app.{0} M (IU16410.Sets.app.{0} M Φ k) (IU16410.Sets.succ.{0} M i))) ∧
+                ∃ e n,
+                  IU11121.InternalTree.powerNat M (IU16410.Sets.two.{0} M) e n ∧
+                    IU16410.Sets.sub.{0} M n
+                        (IU16410.Sets.app.{0} M (IU16410.Sets.app.{0} M Φ k) (IU16410.Sets.succ.{0} M k)) ∧
+                      IU16410.Sets.mem.{0} M
+                          (IU16410.Sets.app.{0} M (IU16410.Sets.app.{0} M Φ k) (IU16410.Sets.succ.{0} M k))
+                          (IU16410.Sets.app.{0} M N k) ∧
+                        IU11121.InternalTree.powerNat M (IU16410.Sets.two.{0} M) (IU16410.Sets.succ.{0} M e)
+                          (IU16410.Sets.app.{0} M N k)
+def IU11121.InternalTree.arity : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M :=
+fun M d N k =>
+  match d with
+  | IU11121.Measured.Kind.star => IU16410.Sets.app.{0} M N k
+  | IU11121.Measured.Kind.random => IU16410.Sets.one.{0} M
+def IU11121.InternalTree.Node : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M d N s k =>
+  IU16410.Sets.mem.{0} M k (IU16410.Sets.omega.{0} M) ∧
+    (∃ r, IU16410.Sets.Map.{0} M s k r) ∧
+      ∀ (i : IU16410.Sets.obj.{0} M),
+        IU16410.Sets.mem.{0} M i k →
+          IU16410.Sets.Map.{0} M (IU16410.Sets.app.{0} M s i) (IU11121.InternalTree.arity M d N i)
+            (IU16410.Sets.two.{0} M)
+def IU11121.InternalTree.Mask : (M : IU16410.Sets.{0}) → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M m g => ∃ u, IU16410.Sets.sub.{0} M u m ∧ IU16410.Sets.Map.{0} M g u (IU16410.Sets.two.{0} M)
+def IU11121.InternalTree.Creature : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind →
+    IU16410.Sets.obj.{0} M →
+      IU16410.Sets.obj.{0} M →
+        IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M d Φ N k n g P =>
+  IU16410.Sets.mem.{0} M n (IU16410.Sets.omega.{0} M) ∧
+    IU16410.Sets.sub.{0} M n k ∧
+      IU11121.InternalTree.Mask M (IU11121.InternalTree.arity M d N k) g ∧
+        Ne.{1} P (IU16410.Sets.empty.{0} M) ∧
+          (∀ (w : IU16410.Sets.obj.{0} M),
+              IU16410.Sets.mem.{0} M w P →
+                IU16410.Sets.Map.{0} M w (IU11121.InternalTree.arity M d N k) (IU16410.Sets.two.{0} M) ∧
+                  IU16410.Sets.sub.{0} M g w) ∧
+            (Eq.{1} d IU11121.Measured.Kind.random → Eq.{1} n k ∧ Eq.{1} g (IU16410.Sets.empty.{0} M)) ∧
+              (Eq.{1} d IU11121.Measured.Kind.star →
+                ∃ i,
+                  IU16410.Sets.mem.{0} M i (IU16410.Sets.omega.{0} M) ∧
+                    IU11121.NatAdd.{0} M n i k ∧
+                      IU16410.Sets.AtMost.{0} M g (IU16410.Sets.app.{0} M (IU16410.Sets.app.{0} M Φ k) i))
+def IU11121.InternalTree.Cell : (M : IU16410.Sets.{0}) →
+  IU16410.Sets.obj.{0} M →
+    IU16410.Sets.obj.{0} M →
+      IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M p s k n g P =>
+  Eq.{1} (IU16410.Sets.app.{0} M p s)
+    (IU16410.Sets.ordered.{0} M k (IU16410.Sets.ordered.{0} M n (IU16410.Sets.ordered.{0} M g P)))
+def IU11121.InternalTree.Child : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind →
+    IU16410.Sets.obj.{0} M →
+      IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M d N T s k v =>
+  IU16410.Sets.mem.{0} M v T ∧
+    IU11121.InternalTree.Node M d N v (IU16410.Sets.succ.{0} M k) ∧ IU16410.Sets.sub.{0} M s v
+def IU11121.InternalTree.Tree : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind →
+    IU16410.Sets.obj.{0} M →
+      IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M d Φ N p T root =>
+  (∃ r, IU16410.Sets.Map.{0} M p T r) ∧
+    IU16410.Sets.mem.{0} M root T ∧
+      ∀ (s : IU16410.Sets.obj.{0} M),
+        IU16410.Sets.mem.{0} M s T →
+          IU16410.Sets.sub.{0} M root s ∧
+            (∀ (v i : IU16410.Sets.obj.{0} M),
+                IU11121.InternalTree.Node M d N v i →
+                  IU16410.Sets.sub.{0} M root v → IU16410.Sets.sub.{0} M v s → IU16410.Sets.mem.{0} M v T) ∧
+              ∃ k n g P,
+                IU11121.InternalTree.Cell M p s k n g P ∧
+                  IU11121.InternalTree.Node M d N s k ∧
+                    IU11121.InternalTree.Creature M d Φ N k n g P ∧
+                      ∀ (w : IU16410.Sets.obj.{0} M),
+                        IU16410.Sets.mem.{0} M w P ↔
+                          ∃ v, IU11121.InternalTree.Child M d N T s k v ∧ Eq.{1} (IU16410.Sets.app.{0} M v k) w
+def IU11121.InternalTree.Norms : (M : IU16410.Sets.{0}) → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M T p =>
+  ∀ (m : IU16410.Sets.obj.{0} M),
+    IU16410.Sets.mem.{0} M m (IU16410.Sets.omega.{0} M) →
+      ∃ N,
+        IU16410.Sets.mem.{0} M N (IU16410.Sets.omega.{0} M) ∧
+          ∀ (s k n g P : IU16410.Sets.obj.{0} M),
+            IU16410.Sets.mem.{0} M s T →
+              IU11121.InternalTree.Cell M p s k n g P → IU16410.Sets.sub.{0} M N k → IU16410.Sets.sub.{0} M m n
+def IU11121.InternalTree.Check : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind →
+    IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M d N k g h =>
+  IU11121.InternalTree.Mask M (IU11121.InternalTree.arity M d N k) h ∧
+    IU16410.Sets.sub.{0} M g h ∧
+      (Eq.{1} d IU11121.Measured.Kind.random → Eq.{1} h (IU16410.Sets.empty.{0} M)) ∧
+        (Eq.{1} d IU11121.Measured.Kind.star →
+          ∃ a b z,
+            IU11121.NatAdd.{0} M k (IU11121.InternalTree.numeral M 3) a ∧
+              IU11121.InternalTree.powerNat M (IU16410.Sets.two.{0} M) a b ∧
+                IU11121.Diff.{0} M h g z ∧ IU16410.Sets.AtMost.{0} M z b)
+def IU11121.InternalTree.LocalBound : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind →
+    IU16410.Sets.obj.{0} M →
+      IU16410.Sets.obj.{0} M →
+        IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M d N T W s k g =>
+  ∀ (h : IU16410.Sets.obj.{0} M),
+    IU11121.InternalTree.Check M d N k g h →
+      ∃ D S,
+        (∀ (w : IU16410.Sets.obj.{0} M),
+            IU16410.Sets.mem.{0} M w D ↔
+              IU16410.Sets.Map.{0} M w (IU11121.InternalTree.arity M d N k) (IU16410.Sets.two.{0} M) ∧
+                IU16410.Sets.sub.{0} M h w) ∧
+          (∀ (z : IU16410.Sets.obj.{0} M),
+              IU16410.Sets.mem.{0} M z S ↔
+                ∃ v i,
+                  IU11121.InternalTree.Child M d N T s k v ∧
+                    IU16410.Sets.sub.{0} M h (IU16410.Sets.app.{0} M v k) ∧
+                      IU16410.Sets.mem.{0} M i (IU16410.Sets.app.{0} M W v) ∧
+                        Eq.{1} z (IU16410.Sets.ordered.{0} M v i)) ∧
+            ∃ prod, IU11121.ProdSet.{0} M D (IU16410.Sets.app.{0} M W s) prod ∧ IU16410.Sets.AtMost.{0} M prod S
+def IU11121.InternalTree.Positive : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind →
+    IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M d N p T root =>
+  ∃ m,
+    IU16410.Sets.mem.{0} M m (IU16410.Sets.omega.{0} M) ∧
+      Ne.{1} m (IU16410.Sets.empty.{0} M) ∧
+        ∀ (L : IU16410.Sets.obj.{0} M),
+          IU16410.Sets.mem.{0} M L (IU16410.Sets.omega.{0} M) →
+            ∃ W base total,
+              IU16410.Sets.Map.{0} M W T (IU16410.Sets.omega.{0} M) ∧
+                IU16410.Sets.mem.{0} M base (IU16410.Sets.omega.{0} M) ∧
+                  Ne.{1} base (IU16410.Sets.empty.{0} M) ∧
+                    IU11121.NatMul.{0} M m (IU16410.Sets.app.{0} M W root) total ∧
+                      IU16410.Sets.sub.{0} M base total ∧
+                        (∀ (s : IU16410.Sets.obj.{0} M),
+                            IU16410.Sets.mem.{0} M s T → IU16410.Sets.sub.{0} M (IU16410.Sets.app.{0} M W s) base) ∧
+                          ∀ (s k n g P : IU16410.Sets.obj.{0} M),
+                            IU16410.Sets.mem.{0} M s T →
+                              IU11121.InternalTree.Cell M p s k n g P →
+                                IU16410.Sets.mem.{0} M k L → IU11121.InternalTree.LocalBound M d N T W s k g
+def IU11121.InternalTree.Condition : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M d Φ N p =>
+  ∃ T r,
+    IU11121.InternalTree.Tree M d Φ N p T r ∧
+      IU11121.InternalTree.Norms M T p ∧ IU11121.InternalTree.Positive M d N p T r
+def IU11121.InternalTree.Refines : (M : IU16410.Sets.{0}) → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → Prop :=
+fun M p q =>
+  ∀ (s : IU16410.Sets.obj.{0} M),
+    (∃ v, IU16410.Sets.atPair.{0} M p s v) →
+      (∃ v, IU16410.Sets.atPair.{0} M q s v) ∧
+        ∀ (k n g P : IU16410.Sets.obj.{0} M),
+          IU11121.InternalTree.Cell M p s k n g P →
+            ∃ l h R,
+              IU11121.InternalTree.Cell M q s k l h R ∧
+                IU16410.Sets.sub.{0} M n l ∧ IU16410.Sets.sub.{0} M h g ∧ IU16410.Sets.sub.{0} M P R
+def IU11121.InternalTree.order : (M : IU16410.Sets.{0}) →
+  IU11121.Measured.Kind → IU16410.Sets.obj.{0} M → IU16410.Sets.obj.{0} M → IU11121.Forcing.Order M :=
+fun M d Φ N =>
+  { valid := IU11121.InternalTree.Condition M d Φ N, below := IU11121.InternalTree.Refines M, refl := ⋯, trans := ⋯ }
+def IU11121.InternalTree.StageMeaning : (M : IU16410.Sets.{0}) →
+  IU11121.Forcing.Stage M → IU11121.Measured.Kind → Prop :=
+fun M st d =>
+  ∀ (G : Set.{0} (IU16410.Sets.obj.{0} M)) (h : IU11121.Forcing.Generic st.forcing G),
+    ∃ V e Φ N,
+      (∀ (u v : h.Domain), h.mem u v ↔ IU16410.Sets.mem.{0} (IU16410.ZFCModel.toSets.{0} V) (e u) (e v)) ∧
+        IU11121.InternalTree.Scale (IU16410.ZFCModel.toSets.{0} V) Φ N ∧
+          (∀ (a : h.Domain),
+              h.mem a (h.name st.carrier) ↔
+                IU11121.InternalTree.Condition (IU16410.ZFCModel.toSets.{0} V) d Φ N (e a)) ∧
+            ∀ (a b : h.Domain),
+              IU11121.Forcing.HasEdge h.mem (h.name st.relation) a b ↔
+                IU11121.InternalTree.Condition (IU16410.ZFCModel.toSets.{0} V) d Φ N (e a) ∧
+                  IU11121.InternalTree.Condition (IU16410.ZFCModel.toSets.{0} V) d Φ N (e b) ∧
+                    IU11121.InternalTree.Refines (IU16410.ZFCModel.toSets.{0} V) (e a) (e b)
+def IU11121.InternalTree.System : (M : IU16410.Sets.{0}) →
+  IU16410.Sets.obj.{0} M → (IU16410.Sets.obj.{0} M → IU11121.Forcing.Stage M) → Prop :=
+fun M Z st =>
+  IU11121.Forcing.Split M Z ∧
+    ∀ (i : IU16410.Sets.obj.{0} M),
+      IU16410.Sets.mem.{0} M i (IU16410.Sets.omegaTwo.{0} M) →
+        IU11121.InternalTree.StageMeaning M (st i) (IU11121.Forcing.kind M Z i) ∧
+          (∀ (p : IU16410.Sets.obj.{0} M), (st i).forcing.valid p ↔ IU11121.Forcing.Condition st i p) ∧
+            ∀ (p q : IU16410.Sets.obj.{0} M),
+              (st i).forcing.valid p →
+                (st i).forcing.valid q → ((st i).forcing.below p q ↔ IU11121.Forcing.Extension st i p q)
+def IU11121.Forcing.QuotientLaws : {M : IU16410.Sets.{0}} →
+  {P : IU11121.Forcing.Order M} → {G : Set.{0} (IU16410.Sets.obj.{0} M)} → IU11121.Forcing.Generic P G → Prop :=
+fun {M} {P} {G} h =>
+  (∃ z, ∀ (w : h.Domain), ¬h.mem w z) ∧
+    (∀ (u v : h.Domain), ∃ z, ∀ (a : h.Domain), h.mem a z ↔ Eq.{1} a u ∨ Eq.{1} a v) ∧
+      ∀ (z : h.Domain), ∃ a, ∀ (w : h.Domain), h.mem w a ↔ ∃ u, h.mem u z ∧ h.mem w u
+def IU11121.Forcing.ProductConclusion : (A : IU16410.ZFCModel.{0}) →
+  (k j x b ν : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)) →
+    IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A) →
+      IU11121.FairProduct.{0} (IU16410.ZFCModel.toSets.{0} A) k j x b ν → Prop :=
+fun A k j x b ν p fair =>
+  have R := IU11121.Forcing.randomOrder ⋯ ⋯;
+  ∃ G,
+    Membership.mem.{0, 0} G p ∧
+      IU11121.GroundFilter.{0} (IU16410.ZFCModel.toSets.{0} A) b ν G ∧
+        ∃ (h : IU11121.Forcing.Generic R G),
+          IU11121.Forcing.QuotientLaws h ∧
+            (∀ (s : ℕ → IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)) (φ : IU16410.Formula),
+                IU16410.Formula.holds.{0} h.mem (Function.comp.{1, 1, 1} h.name s) φ ↔
+                  IU11121.Forcing.Seen G (IU11121.Forcing.Forces R s φ)) ∧
+              (∀ (u t : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)),
+                  IU16410.Sets.mem.{0} (IU16410.ZFCModel.toSets.{0} A) u b →
+                    IU11121.Diff.{0} (IU16410.ZFCModel.toSets.{0} A) x u t → (Membership.mem.{0, 0} G t ↔ u ∉ G)) ∧
+                (∀ (u v a : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)),
+                    IU16410.Sets.mem.{0} (IU16410.ZFCModel.toSets.{0} A) u b →
+                      IU16410.Sets.mem.{0} (IU16410.ZFCModel.toSets.{0} A) v b →
+                        IU11121.Forcing.Intersection (IU16410.ZFCModel.toSets.{0} A) u v a →
+                          (Membership.mem.{0, 0} G a ↔ Membership.mem.{0, 0} G u ∧ Membership.mem.{0, 0} G v)) ∧
+                  (∀ (f a : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)),
+                      IU16410.Sets.Map.{0} (IU16410.ZFCModel.toSets.{0} A) f
+                          (IU16410.Sets.omega.{0} (IU16410.ZFCModel.toSets.{0} A)) b →
+                        IU11121.Inc.{0} (IU16410.ZFCModel.toSets.{0} A) f →
+                          IU11121.UnionSeq.{0} (IU16410.ZFCModel.toSets.{0} A) f a →
+                            (Membership.mem.{0, 0} G a ↔
+                              ∃ n,
+                                IU16410.Sets.mem.{0} (IU16410.ZFCModel.toSets.{0} A) n
+                                    (IU16410.Sets.omega.{0} (IU16410.ZFCModel.toSets.{0} A)) ∧
+                                  Membership.mem.{0, 0} G (IU16410.Sets.app.{0} (IU16410.ZFCModel.toSets.{0} A) f n))) ∧
+                    ∃ bits,
+                      (∀ (i : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A))
+                          (hi : IU16410.Sets.mem.{0} (IU16410.ZFCModel.toSets.{0} A) i j),
+                          IU16410.Sets.mem.{0} (IU16410.ZFCModel.toSets.{0} A) (bits i hi)
+                              (IU16410.Sets.two.{0} (IU16410.ZFCModel.toSets.{0} A)) ∧
+                            ∃ D,
+                              Membership.mem.{0, 0} G D ∧
+                                IU11121.Forcing.BitEvent (IU16410.ZFCModel.toSets.{0} A) x i (bits i hi) D) ∧
+                        ∀ (u a e : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)),
+                          IU11121.FiniteSubset.{0} (IU16410.ZFCModel.toSets.{0} A) u j →
+                            IU16410.Sets.Map.{0} (IU16410.ZFCModel.toSets.{0} A) a u
+                                (IU16410.Sets.two.{0} (IU16410.ZFCModel.toSets.{0} A)) →
+                              IU11121.Cylinder.{0} (IU16410.ZFCModel.toSets.{0} A) x u a e →
+                                Membership.mem.{0, 0} G e →
+                                  ∀ (i : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A))
+                                    (hi : IU16410.Sets.mem.{0} (IU16410.ZFCModel.toSets.{0} A) i j),
+                                    IU16410.Sets.mem.{0} (IU16410.ZFCModel.toSets.{0} A) i u →
+                                      Eq.{1} (bits i hi) (IU16410.Sets.app.{0} (IU16410.ZFCModel.toSets.{0} A) a i)
+inductive IU11121.Carlson.Code : Type → Type
+number of parameters: 1
+constructors:
+IU11121.Carlson.Code.zero : {A : Type} → IU11121.Carlson.Code A
+IU11121.Carlson.Code.atom : {A : Type} → A → IU11121.Carlson.Code A
+IU11121.Carlson.Code.neg : {A : Type} → IU11121.Carlson.Code A → IU11121.Carlson.Code A
+IU11121.Carlson.Code.join : {A : Type} → (ℕ → IU11121.Carlson.Code A) → IU11121.Carlson.Code A
+def IU11121.Carlson.value : {X A : Type} → (A → Set.{0} X) → IU11121.Carlson.Code A → Set.{0} X :=
+fun {X A} g x => IU11121.Carlson.Code.brecOn.{1} x (IU11121.Carlson.value._f g)
+def IU11121.Carlson.Supports : {X J : Type} → Set.{0} J → Set.{0} (J → X) → Prop :=
+fun {X J} s D =>
+  ∀ (x y : J → X),
+    (∀ (i : J), Membership.mem.{0, 0} s i → Eq.{1} (x i) (y i)) →
+      (Membership.mem.{0, 0} D x ↔ Membership.mem.{0, 0} D y)
+@[reducible] def IU11121.Carlson.law : {X : Type} →
+  [inst : MeasurableSpace.{0} X] → MeasureTheory.Measure.{0} X → (J : Type) → MeasureTheory.Measure.{0} (J → X) :=
+fun {X} [MeasurableSpace.{0} X] μ J => MeasureTheory.Measure.infinitePi.{0, 0} fun x => μ
+def IU11121.Carlson.meetCode : {A : Type} → IU11121.Carlson.Code A → IU11121.Carlson.Code A → IU11121.Carlson.Code A :=
+fun {A} p q => (IU11121.Carlson.Code.join fun i => ite.{1} (Eq.{1} i 0) p.neg q.neg).neg
+structure IU11121.Carlson.Readings {X A I Ω : Type} [MeasurableSpace.{0} Ω] (g : A → Set.{0} X) (L : Filter.{0} I)
+  (μ : MeasureTheory.Measure.{0} Ω) : Type
+number of parameters: 8
+fields:
+  IU11121.Carlson.Readings.read : I → A → Set.{0} Ω
+  IU11121.Carlson.Readings.measurable : ∀ (i : I) (a : A), MeasurableSet.{0} (self.read i a)
+  IU11121.Carlson.Readings.sound : ∀ (c d : IU11121.Carlson.Code A),
+      Eq.{1} (IU11121.Carlson.value g c) (IU11121.Carlson.value g d) →
+        ∀ᶠ (i : I) in L, IU11121.Carlson.value (self.read i) c =ᵐ[μ] IU11121.Carlson.value (self.read i) d
+  IU11121.Carlson.Readings.stable : ∀ (c : IU11121.Carlson.Code A),
+      ∃ r, ∀ᶠ (i : I) in L, Eq.{1} (μ (IU11121.Carlson.value (self.read i) c)) r
+constructor:
+  IU11121.Carlson.Readings.mk {X A I Ω : Type} [MeasurableSpace.{0} Ω] {g : A → Set.{0} X} {L : Filter.{0} I}
+    {μ : MeasureTheory.Measure.{0} Ω} (read : I → A → Set.{0} Ω)
+    (measurable : ∀ (i : I) (a : A), MeasurableSet.{0} (read i a))
+    (sound :
+      ∀ (c d : IU11121.Carlson.Code A),
+        Eq.{1} (IU11121.Carlson.value g c) (IU11121.Carlson.value g d) →
+          ∀ᶠ (i : I) in L, IU11121.Carlson.value (read i) c =ᵐ[μ] IU11121.Carlson.value (read i) d)
+    (stable : ∀ (c : IU11121.Carlson.Code A), ∃ r, ∀ᶠ (i : I) in L, Eq.{1} (μ (IU11121.Carlson.value (read i) c)) r) :
+    IU11121.Carlson.Readings g L μ
+@[reducible] def IU11121.Carlson.Readings.events : {X A : Type} → (A → Set.{0} X) → MeasurableSpace.{0} X :=
+fun {X A} f => MeasurableSpace.generateFrom.{0} (Set.range.{0, 1} f)
+def IU11121.Carlson.Readings.mass : {X A I Ω : Type} →
+  [inst : MeasurableSpace.{0} Ω] →
+    {g : A → Set.{0} X} →
+      {L : Filter.{0} I} →
+        {μ : MeasureTheory.Measure.{0} Ω} →
+          IU11121.Carlson.Readings g L μ → (s : Set.{0} X) → MeasurableSet.{0} s → ENNReal :=
+fun {X A I Ω} [MeasurableSpace.{0} Ω] {g} {L} {μ} R s h => Exists.choose.{1} ⋯
+def IU11121.Carlson.Readings.extension : {X A I Ω : Type} →
+  [inst : MeasurableSpace.{0} Ω] →
+    {g : A → Set.{0} X} →
+      {L : Filter.{0} I} →
+        {μ : MeasureTheory.Measure.{0} Ω} →
+          IU11121.Carlson.Readings g L μ →
+            [Filter.NeBot.{0} L] → [CountableInterFilter.{0} L] → MeasureTheory.Measure.{0} X :=
+fun {X A I Ω} [MeasurableSpace.{0} Ω] {g} {L} {μ} R [Filter.NeBot.{0} L] [CountableInterFilter.{0} L] =>
+  MeasureTheory.Measure.ofMeasurable.{0} R.mass ⋯ ⋯
+def IU11121.Carlson.symbols : {A : Type} → IU11121.Carlson.Code A → Set.{0} A :=
+fun {A} x => IU11121.Carlson.Code.brecOn.{1} x IU11121.Carlson.symbols._f
+def IU11121.Carlson.reindex : {J H : Type} → Function.Embedding.{1, 1} H J → (J → Bool) → H → Bool :=
+fun {J H} e x => Function.comp.{1, 1, 1} x ⇑e
+def IU11121.Carlson.Pattern : {J A I : Type} → Filter.{0} I → (I → A → Set.{0} (J → Bool)) → Prop :=
+fun {J A I} L R =>
+  ∀ (u : Set.{0} A),
+    Set.Countable.{0} u →
+      ∃ b,
+        (∀ (a : A), MeasurableSet.{0} (b a)) ∧
+          ∀ᶠ (i : I) in L,
+            ∃ e,
+              ∀ (a : A),
+                Membership.mem.{0, 0} u a →
+                  R i a =ᵐ[InvariantsUniversality.Transport.Transfer.fair.{0} J]
+                    Set.preimage.{0, 0} (IU11121.Carlson.reindex e) (b a)
+@[reducible] def IU11121.Carlson.Baire : Type → Type :=
+fun J => Subtype.{1} fun s => MeasurableSet.{0} s
+@[reducible] def IU11121.Carlson.Alphabet : Type → Type :=
+fun J => Sum.{0, 0} (IU11121.Carlson.Baire J) ℕ
+def IU11121.Carlson.add : {J : Type} → (ℕ → Set.{0} (J → Bool)) → IU11121.Carlson.Alphabet J → Set.{0} (J → Bool) :=
+fun {J} extra x =>
+  match x with
+  | Sum.inl.{0, 0} s => ↑s
+  | Sum.inr.{0, 0} n => extra n
+structure IU11121.Carlson.ColumnData {J I : Type} (L : Filter.{0} I) (H : Type) (extra : ℕ → Set.{0} (J → Bool)) : Type
+number of parameters: 5
+fields:
+  IU11121.Carlson.ColumnData.read : I → IU11121.Carlson.Alphabet J → Set.{0} (H → Bool)
+  IU11121.Carlson.ColumnData.measurable : ∀ (i : I) (a : IU11121.Carlson.Alphabet J), MeasurableSet.{0} (self.read i a)
+  IU11121.Carlson.ColumnData.sound : ∀ (c d : IU11121.Carlson.Code (IU11121.Carlson.Alphabet J)),
+      Eq.{1} (IU11121.Carlson.value (IU11121.Carlson.add extra) c)
+          (IU11121.Carlson.value (IU11121.Carlson.add extra) d) →
+        ∀ᶠ (i : I) in L,
+          IU11121.Carlson.value (self.read i) c =ᵐ[InvariantsUniversality.Transport.Transfer.fair.{0} H]
+            IU11121.Carlson.value (self.read i) d
+  IU11121.Carlson.ColumnData.pattern : IU11121.Carlson.Pattern L self.read
+  IU11121.Carlson.ColumnData.base : ∀ (s : Finset.{0} J),
+      ∀ᶠ (i : I) in L,
+        ∃ e,
+          ∀ (t : J → Set.{0} Bool) (h : MeasurableSet.{0} (Set.pi.{0, 0} (↑s) t)),
+            self.read i
+                (Sum.inl.{0, 0}
+                  (Subtype.mk.{1} (Set.pi.{0, 0} (↑s) t) h)) =ᵐ[InvariantsUniversality.Transport.Transfer.fair.{0} H]
+              Set.preimage.{0, 0} (IU11121.Carlson.reindex e) (Set.pi.{0, 0} (↑s) t)
+constructor:
+  IU11121.Carlson.ColumnData.mk {J I : Type} {L : Filter.{0} I} {H : Type} {extra : ℕ → Set.{0} (J → Bool)}
+    (read : I → IU11121.Carlson.Alphabet J → Set.{0} (H → Bool))
+    (measurable : ∀ (i : I) (a : IU11121.Carlson.Alphabet J), MeasurableSet.{0} (read i a))
+    (sound :
+      ∀ (c d : IU11121.Carlson.Code (IU11121.Carlson.Alphabet J)),
+        Eq.{1} (IU11121.Carlson.value (IU11121.Carlson.add extra) c)
+            (IU11121.Carlson.value (IU11121.Carlson.add extra) d) →
+          ∀ᶠ (i : I) in L,
+            IU11121.Carlson.value (read i) c =ᵐ[InvariantsUniversality.Transport.Transfer.fair.{0} H]
+              IU11121.Carlson.value (read i) d)
+    (pattern : IU11121.Carlson.Pattern L read)
+    (base :
+      ∀ (s : Finset.{0} J),
+        ∀ᶠ (i : I) in L,
+          ∃ e,
+            ∀ (t : J → Set.{0} Bool) (h : MeasurableSet.{0} (Set.pi.{0, 0} (↑s) t)),
+              read i
+                  (Sum.inl.{0, 0}
+                    (Subtype.mk.{1} (Set.pi.{0, 0} (↑s) t) h)) =ᵐ[InvariantsUniversality.Transport.Transfer.fair.{0} H]
+                Set.preimage.{0, 0} (IU11121.Carlson.reindex e) (Set.pi.{0, 0} (↑s) t)) :
+    IU11121.Carlson.ColumnData L H extra
+def IU11121.Carlson.Enlargements : {X : Type} → [m : MeasurableSpace.{0} X] → MeasureTheory.Measure.{0} X → Prop :=
+fun {X} [m : MeasurableSpace.{0} X] μ =>
+  ∀ (v : MeasurableSpace.{0} X),
+    LE.le.{0} m v → MeasurableSpace.CountablyGenerated.{0} X → ∃ τ, Eq.{1} (MeasureTheory.Measure.map.{0, 0} id.{1} τ) μ
+def IU11121.Carlson.Columns : Type → Type → Type → Prop :=
+fun J H B =>
+  ∀ (extra : ℕ → Set.{0} (J → Bool)),
+    ∃ L, Filter.NeBot.{0} L ∧ CountableInterFilter.{0} L ∧ Nonempty.{1} (IU11121.Carlson.ColumnData L H extra)
+IU11121.Forcing.Refines.trans {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M} {p q r : IU16410.Sets.obj.{0} M}
+  (h : IU11121.Forcing.Refines P p q) (g : IU11121.Forcing.Refines P q r) : IU11121.Forcing.Refines P p r
+IU11121.Forcing.self {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M} {p : IU16410.Sets.obj.{0} M}
+  (hp : P.valid p) : IU11121.Forcing.Refines P p p
+IU11121.Forcing.Entry.mono {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M} {p q x y : IU16410.Sets.obj.{0} M}
+  (h : IU11121.Forcing.Entry P p x y) (le : IU11121.Forcing.Refines P q p) : IU11121.Forcing.Entry P q x y
+IU11121.Forcing.Matches.mono {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M} {p q x y : IU16410.Sets.obj.{0} M}
+  (h : IU11121.Forcing.Matches P p x y) (le : IU11121.Forcing.Refines P q p) : IU11121.Forcing.Matches P q x y
+IU11121.Forcing.InName.mono {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M} {p q x y : IU16410.Sets.obj.{0} M}
+  (h : IU11121.Forcing.InName P p x y) (le : IU11121.Forcing.Refines P q p) : IU11121.Forcing.InName P q x y
+IU11121.Forcing.compose_forward {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M} {p x y z : IU16410.Sets.obj.{0} M}
+  (h : IU11121.Forcing.Forward P (IU11121.Forcing.Matches P) p x y)
+  (g : IU11121.Forcing.Forward P (IU11121.Forcing.Matches P) p y z) :
+  IU11121.Forcing.Forward P (IU11121.Forcing.Matches P) p x z
+IU11121.Forcing.Matches.children {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M} {p x y : IU16410.Sets.obj.{0} M}
+  (h : IU11121.Forcing.Matches P p x y) :
+  IU11121.Forcing.Forward P (IU11121.Forcing.Matches P) p x y ∧
+    IU11121.Forcing.Forward P (IU11121.Forcing.Matches P) p y x
+IU11121.Forcing.monotone {M : IU16410.Sets.{0}} (P : IU11121.Forcing.Order M) {p q : IU16410.Sets.obj.{0} M}
+  (s : ℕ → IU16410.Sets.obj.{0} M) (a : IU16410.Formula) (h : IU11121.Forcing.Forces P s a p)
+  (le : IU11121.Forcing.Refines P q p) : IU11121.Forcing.Forces P s a q
+IU11121.Forcing.finite {M : IU16410.Sets.{0}} (P : IU11121.Forcing.Order M) (a : IU16410.Formula)
+  (s t : ℕ → IU16410.Sets.obj.{0} M) (h : IU11121.Hull.Agree.{0} (IU11121.Hull.width a) s t) :
+  Eq.{1} (IU11121.Forcing.Forces P s a) (IU11121.Forcing.Forces P t a)
+IU11121.Forcing.generate {M : IU16410.Sets.{0}} (P : IU11121.Forcing.Order M) [Countable.{1} (IU16410.Sets.obj.{0} M)]
+  {p : IU16410.Sets.obj.{0} M} (hp : P.valid p) : ∃ G, IU11121.Forcing.Generic P G ∧ Membership.mem.{0, 0} G p
+IU11121.Forcing.Generic.meets {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (h : IU11121.Forcing.Generic P G) {d : IU16410.Sets.obj.{0} M}
+  (dense :
+    ∀ (p : IU16410.Sets.obj.{0} M), P.valid p → ∃ q, IU16410.Sets.mem.{0} M q d ∧ IU11121.Forcing.Refines P q p) :
+  ∃ p, Membership.mem.{0, 0} G p ∧ IU16410.Sets.mem.{0} M p d
+IU11121.Forcing.random_filter {M : IU16410.Sets.{0}} {G : Set.{0} (IU16410.Sets.obj.{0} M)}
+  (laws : IU16410.Sets.ZFC.{0} M) {x b ν : IU16410.Sets.obj.{0} M} (pr : IU11121.Probability.{0} M x b ν)
+  (h : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder laws pr) G) : IU11121.GroundFilter.{0} M b ν G
+IU11121.Forcing.Generic.meet_below {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (h : IU11121.Forcing.Generic P G) {R : IU16410.Sets.obj.{0} M → Prop}
+  {p : IU16410.Sets.obj.{0} M} (hp : Membership.mem.{0, 0} G p)
+  (d : ∃ q, Membership.mem.{0, 0} G q ∧ IU11121.Forcing.DecidesAt P R q)
+  (below : ∀ (q : IU16410.Sets.obj.{0} M), IU11121.Forcing.Refines P q p → ∃ r, IU11121.Forcing.Refines P r q ∧ R r) :
+  IU11121.Forcing.Seen G R
+IU11121.Forcing.Generic.equiv {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (h : IU11121.Forcing.Generic P G) : Equivalence.{1} (IU11121.Forcing.Equal P G)
+IU11121.Forcing.Generic.change_member {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (h : IU11121.Forcing.Generic P G) {a b x y : IU16410.Sets.obj.{0} M}
+  (e : IU11121.Forcing.Equal P G x y) (d : IU11121.Forcing.Equal P G a b) (m : IU11121.Forcing.Member P G x a) :
+  IU11121.Forcing.Member P G y b
+IU11121.Forcing.Generic.name_eq {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (h : IU11121.Forcing.Generic P G) {x y : IU16410.Sets.obj.{0} M} :
+  Eq.{1} (h.name x) (h.name y) ↔ IU11121.Forcing.Equal P G x y
+IU11121.Forcing.Generic.members {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (h : IU11121.Forcing.Generic P G) (v : h.Domain) (x : IU16410.Sets.obj.{0} M) :
+  h.mem v (h.name x) ↔ ∃ w t, Membership.mem.{0, 0} G t ∧ IU16410.Sets.atPair.{0} M x w t ∧ Eq.{1} (h.name w) v
+IU11121.Forcing.Generic.imp {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M} {G : Set.{0} (IU16410.Sets.obj.{0} M)}
+  (h : IU11121.Forcing.Generic P G) (s : ℕ → IU16410.Sets.obj.{0} M) (φ ψ : IU16410.Formula) :
+  IU11121.Forcing.Seen G (IU11121.Forcing.Forces P s (φ.imp ψ)) ↔
+    IU11121.Forcing.Seen G (IU11121.Forcing.Forces P s φ) → IU11121.Forcing.Seen G (IU11121.Forcing.Forces P s ψ)
+IU11121.Forcing.Generic.all {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M} {G : Set.{0} (IU16410.Sets.obj.{0} M)}
+  (h : IU11121.Forcing.Generic P G) (s : ℕ → IU16410.Sets.obj.{0} M) (φ : IU16410.Formula) :
+  IU11121.Forcing.Seen G (IU11121.Forcing.Forces P s φ.all) ↔
+    ∀ (x : IU16410.Sets.obj.{0} M), IU11121.Forcing.Seen G (IU11121.Forcing.Forces P (IU16410.push.{0} x s) φ)
+IU11121.Forcing.Generic.truth {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (h : IU11121.Forcing.Generic P G) (s : ℕ → IU16410.Sets.obj.{0} M)
+  (φ : IU16410.Formula) :
+  IU16410.Formula.holds.{0} h.mem (Function.comp.{1, 1, 1} h.name s) φ ↔
+    IU11121.Forcing.Seen G (IU11121.Forcing.Forces P s φ)
+IU11121.Forcing.product_truth {M : IU16410.Sets.{0}} [Countable.{1} (IU16410.Sets.obj.{0} M)]
+  (laws : IU16410.Sets.ZFC.{0} M) {k j x b ν p : IU16410.Sets.obj.{0} M} (fair : IU11121.FairProduct.{0} M k j x b ν)
+  (hp : IU11121.Positive.{0} M b ν p) :
+  have R := IU11121.Forcing.randomOrder laws ⋯;
+  ∃ G,
+    Membership.mem.{0, 0} G p ∧
+      IU11121.GroundFilter.{0} M b ν G ∧
+        ∃ (h : IU11121.Forcing.Generic R G),
+          ∀ (s : ℕ → IU16410.Sets.obj.{0} M) (φ : IU16410.Formula),
+            IU16410.Formula.holds.{0} h.mem (Function.comp.{1, 1, 1} h.name s) φ ↔
+              IU11121.Forcing.Seen G (IU11121.Forcing.Forces R s φ)
+IU11121.Forcing.first_field {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) {a b x y : IU16410.Sets.obj.{0} M}
+  (h : Eq.{1} (IU16410.Sets.ordered.{0} M a b) (IU16410.Sets.ordered.{0} M x y)) : Eq.{1} a x
+IU11121.Forcing.second_field {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) {a b x y : IU16410.Sets.obj.{0} M}
+  (h : Eq.{1} (IU16410.Sets.ordered.{0} M a b) (IU16410.Sets.ordered.{0} M x y)) : Eq.{1} b y
+IU11121.Forcing.map_unique {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) {f a b i y : IU16410.Sets.obj.{0} M}
+  (m : IU16410.Sets.Map.{0} M f a b) (h : IU16410.Sets.atPair.{0} M f i y) : Eq.{1} y (IU16410.Sets.app.{0} M f i)
+IU11121.Forcing.Syntax.holds_ex (M : IU16410.Sets.{0}) (s : ℕ → IU16410.Sets.obj.{0} M) (p : IU16410.Formula) :
+  IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s (IU11121.Forcing.Syntax.ex p) ↔
+    ∃ x, IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) (IU16410.push.{0} x s) p
+IU11121.Forcing.Syntax.holds_both (M : IU16410.Sets.{0}) (s : ℕ → IU16410.Sets.obj.{0} M) (p q : IU16410.Formula) :
+  IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s (IU11121.Forcing.Syntax.both p q) ↔
+    IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s p ∧ IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s q
+IU11121.Forcing.Syntax.holds_either (M : IU16410.Sets.{0}) (s : ℕ → IU16410.Sets.obj.{0} M) (p q : IU16410.Formula) :
+  IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s (IU11121.Forcing.Syntax.either p q) ↔
+    IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s p ∨ IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s q
+IU11121.Forcing.Syntax.holds_iff (M : IU16410.Sets.{0}) (s : ℕ → IU16410.Sets.obj.{0} M) (p q : IU16410.Formula) :
+  IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s (IU11121.Forcing.Syntax.iffF p q) ↔
+    (IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s p ↔ IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s q)
+IU11121.Forcing.Syntax.holds_pair (M : IU16410.Sets.{0}) (s : ℕ → IU16410.Sets.obj.{0} M)
+  (laws : IU16410.Sets.ZFC.{0} M) (i j k : ℕ) :
+  IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s (IU11121.Forcing.Syntax.pair i j k) ↔
+    Eq.{1} (s k) (IU16410.Sets.pair.{0} M (s i) (s j))
+IU11121.Forcing.Syntax.holds_ordered (M : IU16410.Sets.{0}) (s : ℕ → IU16410.Sets.obj.{0} M)
+  (laws : IU16410.Sets.ZFC.{0} M) (i j k : ℕ) :
+  IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s (IU11121.Forcing.Syntax.ordered i j k) ↔
+    Eq.{1} (s k) (IU16410.Sets.ordered.{0} M (s i) (s j))
+IU11121.Forcing.Syntax.holds_entry (M : IU16410.Sets.{0}) (s : ℕ → IU16410.Sets.obj.{0} M)
+  (laws : IU16410.Sets.ZFC.{0} M) (f i j : ℕ) :
+  IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s (IU11121.Forcing.Syntax.entry f i j) ↔
+    IU16410.Sets.atPair.{0} M (s f) (s i) (s j)
+IU11121.Forcing.Syntax.holds_cap (M : IU16410.Sets.{0}) (s : ℕ → IU16410.Sets.obj.{0} M) (a b c : ℕ) :
+  IU16410.Formula.holds.{0} (IU16410.Sets.mem.{0} M) s (IU11121.Forcing.Syntax.cap a b c) ↔
+    ∀ (z : IU16410.Sets.obj.{0} M),
+      IU16410.Sets.mem.{0} M z (s c) ↔ IU16410.Sets.mem.{0} M z (s a) ∧ IU16410.Sets.mem.{0} M z (s b)
+IU11121.Forcing.intersection {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) (p a : IU16410.Sets.obj.{0} M) :
+  ∃ c, IU11121.Forcing.Intersection M p a c
+IU11121.Forcing.cap_event {M : IU16410.Sets.{0}} {x b p a c : IU16410.Sets.obj.{0} M} (laws : IU16410.Sets.ZFC.{0} M)
+  (sig : IU11121.Sigma.{0} M x b) (mp : IU16410.Sets.mem.{0} M p b) (ma : IU16410.Sets.mem.{0} M a b)
+  (hc : IU11121.Forcing.Intersection M p a c) : IU16410.Sets.mem.{0} M c b
+IU11121.Forcing.downward_code {M : IU16410.Sets.{0}} {b f : IU16410.Sets.obj.{0} M} (laws : IU16410.Sets.ZFC.{0} M)
+  (mf : IU16410.Sets.Map.{0} M f (IU16410.Sets.omega.{0} M) b) :
+  ∃ d,
+    ∀ (q : IU16410.Sets.obj.{0} M),
+      IU16410.Sets.mem.{0} M q d ↔
+        IU16410.Sets.mem.{0} M q b ∧
+          ∃ n,
+            IU16410.Sets.mem.{0} M n (IU16410.Sets.omega.{0} M) ∧ IU16410.Sets.sub.{0} M q (IU16410.Sets.app.{0} M f n)
+IU11121.Forcing.restricted_sequence {M : IU16410.Sets.{0}} {x b f p : IU16410.Sets.obj.{0} M}
+  (laws : IU16410.Sets.ZFC.{0} M) (sig : IU11121.Sigma.{0} M x b) (mp : IU16410.Sets.mem.{0} M p b)
+  (mf : IU16410.Sets.Map.{0} M f (IU16410.Sets.omega.{0} M) b) :
+  ∃ g,
+    IU16410.Sets.Map.{0} M g (IU16410.Sets.omega.{0} M) b ∧
+      ∀ (n : IU16410.Sets.obj.{0} M),
+        IU16410.Sets.mem.{0} M n (IU16410.Sets.omega.{0} M) →
+          IU11121.Forcing.Intersection M p (IU16410.Sets.app.{0} M f n) (IU16410.Sets.app.{0} M g n)
+IU11121.Forcing.agrees_sub {M : IU16410.Sets.{0}} {x b ν p q : IU16410.Sets.obj.{0} M} (laws : IU16410.Sets.ZFC.{0} M)
+  (pr : IU11121.Probability.{0} M x b ν) (sub : IU16410.Sets.sub.{0} M p q) : IU11121.Stronger.{0} M ν p q
+IU11121.Forcing.lift_event {M : IU16410.Sets.{0}} {x b ν p q : IU16410.Sets.obj.{0} M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (laws : IU16410.Sets.ZFC.{0} M) (pr : IU11121.Probability.{0} M x b ν)
+  (h : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder laws pr) G) (hp : Membership.mem.{0, 0} G p)
+  (mq : IU16410.Sets.mem.{0} M q b) (le : IU11121.Stronger.{0} M ν p q) : Membership.mem.{0, 0} G q
+IU11121.Forcing.filter_cap {M : IU16410.Sets.{0}} {x b ν p q a : IU16410.Sets.obj.{0} M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (laws : IU16410.Sets.ZFC.{0} M) (pr : IU11121.Probability.{0} M x b ν)
+  (h : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder laws pr) G) (mp : IU16410.Sets.mem.{0} M p b)
+  (mq : IU16410.Sets.mem.{0} M q b) (i : IU11121.Forcing.Intersection M p q a) :
+  Membership.mem.{0, 0} G a ↔ Membership.mem.{0, 0} G p ∧ Membership.mem.{0, 0} G q
+IU11121.Forcing.filter_complement {M : IU16410.Sets.{0}} {x b ν a t : IU16410.Sets.obj.{0} M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (laws : IU16410.Sets.ZFC.{0} M) (pr : IU11121.Probability.{0} M x b ν)
+  (h : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder laws pr) G) (ma : IU16410.Sets.mem.{0} M a b)
+  (comp : IU11121.Diff.{0} M x a t) : Membership.mem.{0, 0} G t ↔ a ∉ G
+IU11121.Forcing.filter_limit {M : IU16410.Sets.{0}} {x b ν f a : IU16410.Sets.obj.{0} M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (laws : IU16410.Sets.ZFC.{0} M) (pr : IU11121.Probability.{0} M x b ν)
+  (h : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder laws pr) G)
+  (mf : IU16410.Sets.Map.{0} M f (IU16410.Sets.omega.{0} M) b) (inc : IU11121.Inc.{0} M f)
+  (join : IU11121.UnionSeq.{0} M f a) :
+  Membership.mem.{0, 0} G a ↔
+    ∃ n, IU16410.Sets.mem.{0} M n (IU16410.Sets.omega.{0} M) ∧ Membership.mem.{0, 0} G (IU16410.Sets.app.{0} M f n)
+IU11121.Forcing.singleton_iff {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) (a z : IU16410.Sets.obj.{0} M) :
+  IU16410.Sets.mem.{0} M z (IU16410.Sets.singleton.{0} M a) ↔ Eq.{1} z a
+IU11121.Forcing.successor_iff {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) (a z : IU16410.Sets.obj.{0} M) :
+  IU16410.Sets.mem.{0} M z (IU16410.Sets.succ.{0} M a) ↔ IU16410.Sets.mem.{0} M z a ∨ Eq.{1} z a
+IU11121.Forcing.one_iff {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) (z : IU16410.Sets.obj.{0} M) :
+  IU16410.Sets.mem.{0} M z (IU16410.Sets.one.{0} M) ↔ Eq.{1} z (IU16410.Sets.empty.{0} M)
+IU11121.Forcing.two_iff {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) (z : IU16410.Sets.obj.{0} M) :
+  IU16410.Sets.mem.{0} M z (IU16410.Sets.two.{0} M) ↔
+    Eq.{1} z (IU16410.Sets.empty.{0} M) ∨ Eq.{1} z (IU16410.Sets.one.{0} M)
+IU11121.Forcing.one_ne {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) :
+  Ne.{1} (IU16410.Sets.one.{0} M) (IU16410.Sets.empty.{0} M)
+IU11121.Forcing.singleton_map {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) (i : IU16410.Sets.obj.{0} M)
+  {a y : IU16410.Sets.obj.{0} M} (hy : IU16410.Sets.mem.{0} M y a) :
+  IU16410.Sets.Map.{0} M (IU16410.Sets.singleton.{0} M (IU16410.Sets.ordered.{0} M i y))
+      (IU16410.Sets.singleton.{0} M i) a ∧
+    Eq.{1} (IU16410.Sets.app.{0} M (IU16410.Sets.singleton.{0} M (IU16410.Sets.ordered.{0} M i y)) i) y
+IU11121.Forcing.finite_singleton {M : IU16410.Sets.{0}} {j i : IU16410.Sets.obj.{0} M} (laws : IU16410.Sets.ZFC.{0} M)
+  (hi : IU16410.Sets.mem.{0} M i j) : IU11121.FiniteSubset.{0} M (IU16410.Sets.singleton.{0} M i) j
+IU11121.Forcing.bit_event {M : IU16410.Sets.{0}} {k j x b ν i y : IU16410.Sets.obj.{0} M}
+  (laws : IU16410.Sets.ZFC.{0} M) (fair : IU11121.FairProduct.{0} M k j x b ν) (hi : IU16410.Sets.mem.{0} M i j)
+  (hy : IU16410.Sets.mem.{0} M y (IU16410.Sets.two.{0} M)) :
+  ∃ D, IU16410.Sets.mem.{0} M D b ∧ IU11121.Forcing.BitEvent M x i y D
+IU11121.Forcing.bit_decision {M : IU16410.Sets.{0}} {k j x b ν i : IU16410.Sets.obj.{0} M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (laws : IU16410.Sets.ZFC.{0} M) (fair : IU11121.FairProduct.{0} M k j x b ν)
+  (h : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder laws ⋯) G) (hi : IU16410.Sets.mem.{0} M i j) :
+  ∃ y,
+    IU16410.Sets.mem.{0} M y (IU16410.Sets.two.{0} M) ∧
+      ∃ D, Membership.mem.{0, 0} G D ∧ IU11121.Forcing.BitEvent M x i y D
+IU11121.Forcing.array {M : IU16410.Sets.{0}} {k j x b ν : IU16410.Sets.obj.{0} M} {G : Set.{0} (IU16410.Sets.obj.{0} M)}
+  (laws : IU16410.Sets.ZFC.{0} M) (fair : IU11121.FairProduct.{0} M k j x b ν)
+  (h : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder laws ⋯) G) :
+  ∃ bits,
+    (∀ (i : IU16410.Sets.obj.{0} M) (hi : IU16410.Sets.mem.{0} M i j),
+        IU16410.Sets.mem.{0} M (bits i hi) (IU16410.Sets.two.{0} M) ∧
+          ∃ D, Membership.mem.{0, 0} G D ∧ IU11121.Forcing.BitEvent M x i (bits i hi) D) ∧
+      ∀ (u a e : IU16410.Sets.obj.{0} M),
+        IU11121.FiniteSubset.{0} M u j →
+          IU16410.Sets.Map.{0} M a u (IU16410.Sets.two.{0} M) →
+            IU11121.Cylinder.{0} M x u a e →
+              Membership.mem.{0, 0} G e →
+                ∀ (i : IU16410.Sets.obj.{0} M) (hi : IU16410.Sets.mem.{0} M i j),
+                  IU16410.Sets.mem.{0} M i u → Eq.{1} (bits i hi) (IU16410.Sets.app.{0} M a i)
+IU11121.Forcing.empty_quotient {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (laws : IU16410.Sets.ZFC.{0} M) (h : IU11121.Forcing.Generic P G) :
+  ∃ z, ∀ (w : h.Domain), ¬h.mem w z
+IU11121.Forcing.pairing_quotient {M : IU16410.Sets.{0}} {P : IU11121.Forcing.Order M}
+  {G : Set.{0} (IU16410.Sets.obj.{0} M)} (laws : IU16410.Sets.ZFC.{0} M) (h : IU11121.Forcing.Generic P G)
+  (x y : h.Domain) : ∃ z, ∀ (a : h.Domain), h.mem a z ↔ Eq.{1} a x ∨ Eq.{1} a y
+IU11121.Forcing.bound_first {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) {a t v : IU16410.Sets.obj.{0} M}
+  (m : IU16410.Sets.atPair.{0} M a v t) : IU16410.Sets.mem.{0} M v (IU11121.Forcing.twice M a)
+IU11121.Forcing.bound_pair {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) {a x y : IU16410.Sets.obj.{0} M}
+  (hx : IU16410.Sets.mem.{0} M x a) (hy : IU16410.Sets.mem.{0} M y a) :
+  IU16410.Sets.mem.{0} M (IU16410.Sets.ordered.{0} M x y) (IU16410.Sets.power.{0} M (IU16410.Sets.power.{0} M a))
+IU11121.Forcing.union_name {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) (b z : IU16410.Sets.obj.{0} M) :
+  ∃ a, ∀ (w r : IU16410.Sets.obj.{0} M), IU16410.Sets.atPair.{0} M a w r ↔ IU11121.Forcing.unionEntry M b z w r
+IU11121.Forcing.union_quotient {M : IU16410.Sets.{0}} {G : Set.{0} (IU16410.Sets.obj.{0} M)}
+  {x b ν : IU16410.Sets.obj.{0} M} (laws : IU16410.Sets.ZFC.{0} M) (pr : IU11121.Probability.{0} M x b ν)
+  (h : IU11121.Forcing.Generic (IU11121.Forcing.randomOrder laws pr) G) (z : h.Domain) :
+  ∃ a, ∀ (w : h.Domain), h.mem w a ↔ ∃ u, h.mem u z ∧ h.mem w u
+IU11121.Measured.growth (k i : ℕ) :
+  LT.lt.{0} (IU11121.Measured.threshold k (IU11121.Measured.phi k i))
+    ↑(IU11121.Measured.phi k (HAdd.hAdd.{0, 0, 0} i 1))
+IU11121.Measured.completions_mem {d : IU11121.Measured.Kind} {k : ℕ} (g : IU11121.Measured.Mask d k)
+  (x : IU11121.Measured.Word d k) : Membership.mem.{0, 0} (IU11121.Measured.completions g) x ↔ IU11121.Measured.Fits g x
+IU11121.Measured.inhabited_mask {d : IU11121.Measured.Kind} {k : ℕ} (g : IU11121.Measured.Mask d k) :
+  Finset.Nonempty.{0} (IU11121.Measured.completions g)
+IU11121.Measured.Stronger.refl {d : IU11121.Measured.Kind} {k : ℕ} (t : IU11121.Measured.Creature d k) :
+  IU11121.Measured.Stronger t t
+IU11121.Measured.Stronger.trans {d : IU11121.Measured.Kind} {k : ℕ} {s t u : IU11121.Measured.Creature d k}
+  (h : IU11121.Measured.Stronger s t) (e : IU11121.Measured.Stronger t u) : IU11121.Measured.Stronger s u
+IU11121.Measured.checking {d : IU11121.Measured.Kind} {k : ℕ} (t : IU11121.Measured.Creature d k) :
+  Finset.Nonempty.{0} (IU11121.Measured.checks t)
+IU11121.Measured.mono {d : IU11121.Measured.Kind} {k : ℕ} (t : IU11121.Measured.Creature d k)
+  {r s : IU11121.Measured.Word d k → ℝ}
+  (h : ∀ (x : IU11121.Measured.Word d k), Membership.mem.{0, 0} t.pos x → LE.le.{0} (r x) (s x)) :
+  LE.le.{0} (IU11121.Measured.F t r) (IU11121.Measured.F t s)
+IU11121.Measured.nonnegative {d : IU11121.Measured.Kind} {k : ℕ} (t : IU11121.Measured.Creature d k)
+  {r : IU11121.Measured.Word d k → ℝ}
+  (h : ∀ (x : IU11121.Measured.Word d k), Membership.mem.{0, 0} t.pos x → LE.le.{0} 0 (r x)) :
+  LE.le.{0} 0 (IU11121.Measured.F t r)
+IU11121.Measured.at_most_one {d : IU11121.Measured.Kind} {k : ℕ} (t : IU11121.Measured.Creature d k)
+  {r : IU11121.Measured.Word d k → ℝ}
+  (h : ∀ (x : IU11121.Measured.Word d k), Membership.mem.{0, 0} t.pos x → LE.le.{0} (r x) 1) :
+  LE.le.{0} (IU11121.Measured.F t r) 1
+IU11121.Measured.full_average (d : IU11121.Measured.Kind) (k : ℕ) :
+  Eq.{1} (IU11121.Measured.F (IU11121.Measured.full d k) fun x => 1) 1
+IU11121.Measured.Proper.next {d : IU11121.Measured.Kind} {s : IU11121.Measured.Node d} (hs : IU11121.Measured.Proper s)
+  (w : IU11121.Measured.Word d (List.length.{0} s)) : IU11121.Measured.Proper (IU11121.Measured.next s w)
+IU11121.Measured.Proper.prefix {d : IU11121.Measured.Kind} {s t : IU11121.Measured.Node d}
+  (hs : IU11121.Measured.Proper s) (ht : List.IsPrefix.{0} t s) : IU11121.Measured.Proper t
+IU11121.Measured.refines.refl {d : IU11121.Measured.Kind} (T : IU11121.Measured.Q d) : IU11121.Measured.refines T T
+IU11121.Measured.refines.trans {d : IU11121.Measured.Kind} {R S T : IU11121.Measured.Q d}
+  (l : IU11121.Measured.refines R S) (m : IU11121.Measured.refines S T) : IU11121.Measured.refines R T
+IU11121.Measured.allTree_norm (d : IU11121.Measured.Kind) : IU11121.Measured.Growing (IU11121.Measured.allTree d)
+IU11121.Measured.allTree_cut (d : IU11121.Measured.Kind) (A : Set.{0} (IU11121.Measured.Node d)) (n : ℕ)
+  (s : IU11121.Measured.Node d) : Eq.{1} (IU11121.Measured.cut (IU11121.Measured.allTree d) A n s) 1
+IU11121.Measured.toTop {d : IU11121.Measured.Kind} (T : IU11121.Measured.Q d) :
+  IU11121.Measured.refines T (IU11121.Measured.fullCondition d)
+IU11121.Measured.cut_bounds {d : IU11121.Measured.Kind} (T : IU11121.Measured.Tree d)
+  (A : Set.{0} (IU11121.Measured.Node d)) (n : ℕ) (s : IU11121.Measured.Node d) :
+  LE.le.{0} 0 (IU11121.Measured.cut T A n s) ∧ LE.le.{0} (IU11121.Measured.cut T A n s) 1
+IU11121.Measured.cut_decreasing {d : IU11121.Measured.Kind} (T : IU11121.Measured.Tree d)
+  (A : Set.{0} (IU11121.Measured.Node d)) (n : ℕ) (s : IU11121.Measured.Node d) :
+  LE.le.{0} (IU11121.Measured.cut T A (HAdd.hAdd.{0, 0, 0} n 1) s) (IU11121.Measured.cut T A n s)
+IU11121.Measured.level_front {d : IU11121.Measured.Kind} (T : IU11121.Measured.Tree d) {n : ℕ}
+  (h : LE.le.{0} (List.length.{0} T.root) n) : IU11121.Measured.Front T (IU11121.Measured.level T n) n
+IU11121.Measured.norms_iff {d : IU11121.Measured.Kind} (T : IU11121.Measured.Tree d) :
+  IU11121.Measured.Growing T ↔
+    ∀ (n : ℕ),
+      ∃ N,
+        ∀ (s : IU11121.Measured.Node d),
+          Membership.mem.{0, 0} T.nodes s → LE.le.{0} N (List.length.{0} s) → LE.le.{0} n (T.creature s).n
+IU11121.Measured.empty_le_cut {d : IU11121.Measured.Kind} (T : IU11121.Measured.Tree d)
+  (A : Set.{0} (IU11121.Measured.Node d)) (n : ℕ) (s : IU11121.Measured.Node d) :
+  LE.le.{0} (IU11121.Measured.cut T EmptyCollection.emptyCollection.{0} n s) (IU11121.Measured.cut T A n s)
+IU11121.Measured.level_cut {d : IU11121.Measured.Kind} (T : IU11121.Measured.Tree d) (L n : ℕ)
+  (s : IU11121.Measured.Node d) (h : LE.le.{0} (HAdd.hAdd.{0, 0, 0} (List.length.{0} s) n) L) :
+  Eq.{1} (IU11121.Measured.cut T (IU11121.Measured.level T L) n s)
+    (IU11121.Measured.cut T EmptyCollection.emptyCollection.{0} n s)
+IU11121.Measured.positive_iff {d : IU11121.Measured.Kind} (T : IU11121.Measured.Tree d) :
+  IU11121.Measured.Positive T ↔
+    ∃ ε, LT.lt.{0} 0 ε ∧ ∀ (n : ℕ), LE.le.{0} ε (IU11121.Measured.cut T EmptyCollection.emptyCollection.{0} n T.root)
+IU11121.Forcing.both_stages {M : IU16410.Sets.{0}} (Z : IU16410.Sets.obj.{0} M) (h : IU11121.Forcing.Split M Z)
+  (c : IU16410.Sets.obj.{0} M) (hc : IU11121.Forcing.Club M (IU16410.Sets.omegaTwo.{0} M) c) :
+  (∃ i,
+      IU16410.Sets.mem.{0} M i c ∧
+        IU16410.Sets.Cofinality.{0} M (IU16410.Sets.omegaOne.{0} M) i ∧
+          Eq.{1} (IU11121.Forcing.kind M Z i) IU11121.Measured.Kind.random) ∧
+    ∃ j,
+      IU16410.Sets.mem.{0} M j c ∧
+        IU16410.Sets.Cofinality.{0} M (IU16410.Sets.omegaOne.{0} M) j ∧
+          Eq.{1} (IU11121.Forcing.kind M Z j) IU11121.Measured.Kind.star
+IU11121.Forcing.unique_prefix {M : IU16410.Sets.{0}} (laws : IU16410.Sets.ZFC.{0} M) {p i x y : IU16410.Sets.obj.{0} M}
+  (u : IU11121.Forcing.Prefix M p i x) (v : IU11121.Forcing.Prefix M p i y) : Eq.{1} x y
+IU11121.Forcing.segment_semantics {M : IU16410.Sets.{0}} (st : IU16410.Sets.obj.{0} M → IU11121.Forcing.Stage M)
+  (α : IU16410.Sets.obj.{0} M) [Countable.{1} (IU16410.Sets.obj.{0} M)] (laws : IU16410.Sets.ZFC.{0} M)
+  {p : IU16410.Sets.obj.{0} M} (hp : IU11121.Forcing.Condition st α p) :
+  ∃ G,
+    Membership.mem.{0, 0} G p ∧
+      ∃ (h : IU11121.Forcing.Generic (IU11121.Forcing.segment st α laws) G),
+        (∀ (s : ℕ → IU16410.Sets.obj.{0} M) (φ : IU16410.Formula),
+            IU16410.Formula.holds.{0} h.mem (Function.comp.{1, 1, 1} h.name s) φ ↔
+              IU11121.Forcing.Seen G (IU11121.Forcing.Forces (IU11121.Forcing.segment st α laws) s φ)) ∧
+          ∀ (d : IU16410.Sets.obj.{0} M),
+            (∀ (q : IU16410.Sets.obj.{0} M),
+                IU11121.Forcing.Condition st α q →
+                  ∃ r,
+                    IU16410.Sets.mem.{0} M r d ∧
+                      IU11121.Forcing.Condition st α r ∧ IU11121.Forcing.Extension st α r q) →
+              ∃ t, Membership.mem.{0, 0} G t ∧ IU16410.Sets.mem.{0} M t d
+IU11121.InternalTree.refl (M : IU16410.Sets.{0}) (p : IU16410.Sets.obj.{0} M) : IU11121.InternalTree.Refines M p p
+IU11121.InternalTree.trans (M : IU16410.Sets.{0}) {p q r : IU16410.Sets.obj.{0} M}
+  (a : IU11121.InternalTree.Refines M p q) (b : IU11121.InternalTree.Refines M q r) : IU11121.InternalTree.Refines M p r
+IU11121.Forcing.product_consequences (A : IU16410.ZFCModel.{0})
+  [Countable.{1} (IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A))]
+  {k j x b ν p : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)}
+  (fair : IU11121.FairProduct.{0} (IU16410.ZFCModel.toSets.{0} A) k j x b ν)
+  (start : IU11121.Positive.{0} (IU16410.ZFCModel.toSets.{0} A) b ν p) :
+  IU11121.Forcing.ProductConclusion A k j x b ν p fair
+IU11121.Forcing.ground_reduction (con : IU16410.ConZFC) :
+  ∃ A,
+    Countable.{1} (IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)) ∧
+      (∀ (k j x b ν p : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A))
+          (fair : IU11121.FairProduct.{0} (IU16410.ZFCModel.toSets.{0} A) k j x b ν),
+          IU11121.Positive.{0} (IU16410.ZFCModel.toSets.{0} A) b ν p →
+            IU11121.Forcing.ProductConclusion A k j x b ν p fair) ∧
+        ∀
+          (st :
+            IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A) →
+              IU11121.Forcing.Stage (IU16410.ZFCModel.toSets.{0} A))
+          (p : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)),
+          IU11121.Forcing.Condition st (IU16410.Sets.omegaTwo.{0} (IU16410.ZFCModel.toSets.{0} A)) p →
+            ∃ G,
+              Membership.mem.{0, 0} G p ∧
+                ∃ (h :
+                  IU11121.Forcing.Generic
+                    (IU11121.Forcing.segment st (IU16410.Sets.omegaTwo.{0} (IU16410.ZFCModel.toSets.{0} A)) ⋯) G),
+                  (∀ (s : ℕ → IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)) (φ : IU16410.Formula),
+                      IU16410.Formula.holds.{0} h.mem (Function.comp.{1, 1, 1} h.name s) φ ↔
+                        IU11121.Forcing.Seen G

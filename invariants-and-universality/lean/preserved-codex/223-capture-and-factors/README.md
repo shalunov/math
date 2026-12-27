@@ -1,0 +1,5 @@
+# §2.2.3 — Internal list capture and finite factors (scope only)
+
+[`IU223FO.Lists.capture_of_ad`](src/S223Capture.lean#L27) proves the original `CaptureFor` for every internally countable family in the same actual membership model with AD. This proof is independent of the later conditional factor assembly. The previously uncompiled [J223Internal](src/J223Internal.lean) was unchanged in source and now has genuine original strict and separate named-kernel receipts. The attached exact source also proves least finite factors and the finite-slice-or-obstruction alternatives. FiniteSlices and ObstructedOne remain open, so this is not a numbered theorem release.
+
+The [exact delivered source closure](SOURCE-DELIVERY.tsv), [independent capture scope/order](CAPTURE-ORDER.tsv), and [separate original checks for actual fresh sources](RECEIPTS.tsv) retain the original bytes and receipts. Long raw text is losslessly split, with [crosswalk](ORIGINAL-CROSSWALK.tsv) naming ordered parts. Only one auxiliary workspace path in the [original scope](README.original.md) was redacted. No checks were rerun for release.

@@ -1,0 +1,745 @@
+    IU11121.RandomOver.{u} A B k
+def IU11121.ThreeModels : Prop :=
+∃ A B H C,
+  Nonempty.{1} (IU11121.RandomOver.{0} A B (IU16410.Sets.omegaOne.{0} (IU16410.ZFCModel.toSets.{0} A))) ∧
+    IU16410.Sets.GCH.{0} (IU16410.ZFCModel.toSets.{0} H) ∧
+      Nonempty.{1} (IU11121.RandomOver.{0} H C (IU16410.Sets.omegaTwo.{0} (IU16410.ZFCModel.toSets.{0} H))) ∧
+        IU16410.Sets.Equinum.{0} (IU16410.ZFCModel.toSets.{0} C)
+            (IU16410.Sets.power.{0} (IU16410.ZFCModel.toSets.{0} C)
+              (IU16410.Sets.omega.{0} (IU16410.ZFCModel.toSets.{0} C)))
+            (IU16410.Sets.omegaTwo.{0} (IU16410.ZFCModel.toSets.{0} C)) ∧
+          (∃ i b l, IU11121.First.{0} (IU16410.ZFCModel.toSets.{0} A) i b l) ∧
+            (∃ i b l, IU11121.Second.{0} (IU16410.ZFCModel.toSets.{0} B) i b l) ∧
+              ∃ i b l, IU11121.Third.{0} (IU16410.ZFCModel.toSets.{0} C) i b l
+def IU11121.RealizationSpectra : Prop :=
+IU16410.ConZFC → IU11121.ThreeModels
+def IU11121.ContinuousI.{u} : (M : IU16410.Sets.{u}) → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M i g =>
+  IU16410.Sets.Map.{u} M g i i ∧
+    ∀ (x a b : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.mem.{u} M x i →
+        IU16410.Sets.mem.{u} M a i →
+          IU16410.Sets.mem.{u} M b i →
+            IU11121.LT.{u} M a (IU16410.Sets.app.{u} M g x) →
+              IU11121.LT.{u} M (IU16410.Sets.app.{u} M g x) b →
+                ∃ u v,
+                  IU16410.Sets.mem.{u} M u i ∧
+                    IU16410.Sets.mem.{u} M v i ∧
+                      IU11121.LT.{u} M u x ∧
+                        IU11121.LT.{u} M x v ∧
+                          ∀ (y : IU16410.Sets.obj.{u} M),
+                            IU16410.Sets.mem.{u} M y i →
+                              IU11121.LT.{u} M u y →
+                                IU11121.LT.{u} M y v →
+                                  IU11121.LT.{u} M a (IU16410.Sets.app.{u} M g y) ∧
+                                    IU11121.LT.{u} M (IU16410.Sets.app.{u} M g y) b
+def IU11121.Agreement.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M i b l =>
+  ∀ (f : IU16410.Sets.obj.{u} M),
+    IU16410.Sets.Map.{u} M f i i →
+      ∃ g,
+        IU11121.ContinuousI.{u} M i g ∧
+          ¬IU11121.AE.{u} M i b l fun x => Ne.{u + 1} (IU16410.Sets.app.{u} M g x) (IU16410.Sets.app.{u} M f x)
+def IU11121.UniversalNull.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M i b z =>
+  IU16410.Sets.sub.{u} M z i ∧
+    ∀ (μ : IU16410.Sets.obj.{u} M),
+      IU11121.Probability.{u} M i b μ →
+        IU11121.Atomless.{u} M i μ → IU11121.AE.{u} M i b μ fun x => ¬IU16410.Sets.mem.{u} M x z
+def IU11121.PreservationOfAgreement : Prop :=
+∀ (A B : IU16410.ZFCModel.{0}) (k : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)),
+  Nonempty.{1} (IU11121.RandomOver.{0} A B k) →
+    ∀ (i b l z : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)),
+      IU11121.Leb.{0} (IU16410.ZFCModel.toSets.{0} A) i b l →
+        IU11121.Agreement.{0} (IU16410.ZFCModel.toSets.{0} A) i b l →
+          IU11121.UniversalNull.{0} (IU16410.ZFCModel.toSets.{0} A) i b z →
+            IU16410.Sets.AtMost.{0} (IU16410.ZFCModel.toSets.{0} A) k z →
+              ∀ (i' b' l' : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} B)),
+                IU11121.Leb.{0} (IU16410.ZFCModel.toSets.{0} B) i' b' l' →
+                  IU11121.Agreement.{0} (IU16410.ZFCModel.toSets.{0} B) i' b' l'
+def IU11121.CountableNull.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M i b μ =>
+  ∀ (c : IU16410.Sets.obj.{u} M),
+    IU16410.Sets.sub.{u} M c i →
+      IU16410.Sets.AtMost.{u} M c (IU16410.Sets.omega.{u} M) →
+        IU11121.AE.{u} M i b μ fun x => ¬IU16410.Sets.mem.{u} M x c
+def IU11121.SparseTrace.{u} : (M : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} M →
+    IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → IU16410.Sets.obj.{u} M → Prop :=
+fun M i y d Q f =>
+  ∀ (a : IU16410.Sets.obj.{u} M),
+    IU16410.Sets.mem.{u} M a d →
+      (∃ c,
+          IU16410.Sets.sub.{u} M c i ∧
+            IU16410.Sets.AtMost.{u} M c (IU16410.Sets.omega.{u} M) ∧
+              ∀ (x : IU16410.Sets.obj.{u} M),
+                IU16410.Sets.mem.{u} M x i →
+                  IU11121.VerticalNull.{u} M y Q a x →
+                    IU16410.Sets.mem.{u} M (IU16410.Sets.ordered.{u} M x (IU16410.Sets.app.{u} M f x)) a →
+                      IU16410.Sets.mem.{u} M x c) ∧
+        (¬IU11121.Hit.{u} M i f a →
+          ∃ c,
+            IU16410.Sets.sub.{u} M c i ∧
+              IU16410.Sets.AtMost.{u} M c (IU16410.Sets.omega.{u} M) ∧
+                ∀ (x : IU16410.Sets.obj.{u} M),
+                  IU16410.Sets.mem.{u} M x i → ¬IU16410.Sets.mem.{u} M x c → IU11121.VerticalNull.{u} M y Q a x)
+def IU11121.GroundFilter.{u} : (A : IU16410.Sets.{u}) →
+  IU16410.Sets.obj.{u} A → IU16410.Sets.obj.{u} A → Set.{u} (IU16410.Sets.obj.{u} A) → Prop :=
+fun A events law G =>
+  Set.Nonempty.{u} G ∧
+    (∀ (p : IU16410.Sets.obj.{u} A), Membership.mem.{u, u} G p → IU11121.Positive.{u} A events law p) ∧
+      (∀ (p : IU16410.Sets.obj.{u} A),
+          Membership.mem.{u, u} G p →
+            ∀ (q : IU16410.Sets.obj.{u} A),
+              IU11121.Positive.{u} A events law q → IU11121.Stronger.{u} A law p q → Membership.mem.{u, u} G q) ∧
+        (∀ (p : IU16410.Sets.obj.{u} A),
+            Membership.mem.{u, u} G p →
+              ∀ (q : IU16410.Sets.obj.{u} A),
+                Membership.mem.{u, u} G q →
+                  ∃ r, Membership.mem.{u, u} G r ∧ IU11121.Stronger.{u} A law r p ∧ IU11121.Stronger.{u} A law r q) ∧
+          ∀ (D : IU16410.Sets.obj.{u} A),
+            IU11121.Dense.{u} A events law D → ∃ p, Membership.mem.{u, u} G p ∧ IU16410.Sets.mem.{u} A p D
+def IU11121.Hull.width : IU16410.Formula → ℕ :=
+fun x => IU16410.Formula.brecOn.{1} x IU11121.Hull.width._f
+def IU11121.Hull.Agree.{u} : {X : Type u} → ℕ → (ℕ → X) → (ℕ → X) → Prop :=
+fun {X} n s t => ∀ (i : ℕ), LT.lt.{0} i n → Eq.{u + 1} (s i) (t i)
+inductive IU11121.Hull.Request : Type
+number of parameters: 0
+constructors:
+IU11121.Hull.Request.nil : IU11121.Hull.Request
+IU11121.Hull.Request.nat : IU11121.Hull.Request
+IU11121.Hull.Request.first : IU11121.Hull.Request
+IU11121.Hull.Request.second : IU11121.Hull.Request
+IU11121.Hull.Request.high : IU11121.Hull.Request
+IU11121.Hull.Request.pair : IU11121.Hull.Request
+IU11121.Hull.Request.union : IU11121.Hull.Request
+IU11121.Hull.Request.power : IU11121.Hull.Request
+IU11121.Hull.Request.app : IU11121.Hull.Request
+IU11121.Hull.Request.ext : IU11121.Hull.Request
+IU11121.Hull.Request.member : IU11121.Hull.Request
+IU11121.Hull.Request.subset : IU11121.Hull.Request
+IU11121.Hull.Request.induction : IU11121.Hull.Request
+IU11121.Hull.Request.foundation : IU11121.Hull.Request
+IU11121.Hull.Request.application : IU11121.Hull.Request
+IU11121.Hull.Request.trans : IU11121.Hull.Request
+IU11121.Hull.Request.hereditary : IU11121.Hull.Request
+IU11121.Hull.Request.linear : IU11121.Hull.Request
+IU11121.Hull.Request.linear' : IU11121.Hull.Request
+IU11121.Hull.Request.graph : IU11121.Hull.Request
+IU11121.Hull.Request.entry : IU11121.Hull.Request
+IU11121.Hull.Request.image : IU11121.Hull.Request
+IU11121.Hull.Request.inj : IU11121.Hull.Request
+IU11121.Hull.Request.inj' : IU11121.Hull.Request
+IU11121.Hull.Request.missing : IU11121.Hull.Request
+IU11121.Hull.Request.preimage : IU11121.Hull.Request
+IU11121.Hull.Request.equinum : IU11121.Hull.Request
+IU11121.Hull.Request.ordinal : IU11121.Hull.Request
+IU11121.Hull.Request.smaller : IU11121.Hull.Request
+IU11121.Hull.Request.aleph : IU11121.Hull.Request
+IU11121.Hull.Request.enumerate : IU11121.Hull.Request
+IU11121.Hull.Request.counter : IU11121.Hull.Request
+IU11121.Hull.Request.sep : IU11121.Hull.Request
+IU11121.Hull.Request.repl : IU11121.Hull.Request
+IU11121.Hull.Request.badfun : IU11121.Hull.Request
+IU11121.Hull.Request.collision : IU11121.Hull.Request
+inductive IU11121.Hull.Code : Type
+number of parameters: 0
+constructors:
+IU11121.Hull.Code.nil : IU11121.Hull.Code
+IU11121.Hull.Code.cons : IU11121.Hull.Code → IU11121.Hull.Code → IU11121.Hull.Code
+IU11121.Hull.Code.get : IU11121.Hull.Request → IU16410.Formula → IU11121.Hull.Code → IU11121.Hull.Code
+def IU11121.Hull.req.{u} : (M : IU16410.Sets.{u}) →
+  IU11121.Hull.Request → IU16410.Formula → (ℕ → IU16410.Sets.obj.{u} M) → IU16410.Sets.obj.{u} M → Prop :=
+fun M op p s z =>
+  match op with
+  | IU11121.Hull.Request.nil => Eq.{u + 1} z (IU16410.Sets.empty.{u} M)
+  | IU11121.Hull.Request.nat => Eq.{u + 1} z (IU16410.Sets.omega.{u} M)
+  | IU11121.Hull.Request.first => Eq.{u + 1} z (IU16410.Sets.omegaOne.{u} M)
+  | IU11121.Hull.Request.second => Eq.{u + 1} z (IU16410.Sets.omegaTwo.{u} M)
+  | IU11121.Hull.Request.high => Eq.{u + 1} z (IU16410.Sets.K.{u} M)
+  | IU11121.Hull.Request.pair => Eq.{u + 1} z (IU16410.Sets.pair.{u} M (s 0) (s 1))
+  | IU11121.Hull.Request.union => Eq.{u + 1} z (IU16410.Sets.sUnion.{u} M (s 0))
+  | IU11121.Hull.Request.power => Eq.{u + 1} z (IU16410.Sets.power.{u} M (s 0))
+  | IU11121.Hull.Request.app => Eq.{u + 1} z (IU16410.Sets.app.{u} M (s 0) (s 1))
+  | IU11121.Hull.Request.ext => ¬(IU16410.Sets.mem.{u} M z (s 0) ↔ IU16410.Sets.mem.{u} M z (s 1))
+  | IU11121.Hull.Request.member => IU16410.Sets.mem.{u} M z (s 0) ∧ IU16410.Sets.mem.{u} M (s 1) z
+  | IU11121.Hull.Request.subset => IU16410.Sets.mem.{u} M z (s 0) ∧ ¬IU16410.Sets.mem.{u} M z (s 1)
+  | IU11121.Hull.Request.induction =>
+    IU16410.Sets.mem.{u} M z (s 0) ∧ ¬IU16410.Sets.mem.{u} M (IU16410.Sets.succ.{u} M z) (s 0)
+  | IU11121.Hull.Request.foundation =>
+    IU16410.Sets.mem.{u} M z (s 0) ∧
+      ∀ (t : IU16410.Sets.obj.{u} M), IU16410.Sets.mem.{u} M t z → ¬IU16410.Sets.mem.{u} M t (s 0)
+  | IU11121.Hull.Request.application => IU16410.Sets.atPair.{u} M (s 0) (s 1) z ∧ Ne.{u + 1} z (s 2)
+  | IU11121.Hull.Request.trans => IU16410.Sets.mem.{u} M z (s 0) ∧ ¬IU16410.Sets.sub.{u} M z (s 0)
+  | IU11121.Hull.Request.hereditary => IU16410.Sets.mem.{u} M z (s 0) ∧ ¬IU16410.Sets.isTrans.{u} M z
+  | IU11121.Hull.Request.linear =>
+    IU16410.Sets.mem.{u} M z (s 0) ∧
+      ∃ t, IU16410.Sets.mem.{u} M t (s 0) ∧ ¬(Eq.{u + 1} z t ∨ IU16410.Sets.mem.{u} M z t ∨ IU16410.Sets.mem.{u} M t z)
+  | IU11121.Hull.Request.linear' =>
+    IU16410.Sets.mem.{u} M z (s 0) ∧
+      ¬(Eq.{u + 1} (s 1) z ∨ IU16410.Sets.mem.{u} M (s 1) z ∨ IU16410.Sets.mem.{u} M z (s 1))
+  | IU11121.Hull.Request.graph =>
+    IU16410.Sets.mem.{u} M z (s 0) ∧
+      ¬∃ x,
+          IU16410.Sets.mem.{u} M x (s 1) ∧ Eq.{u + 1} z (IU16410.Sets.ordered.{u} M x (IU16410.Sets.app.{u} M (s 0) x))
+  | IU11121.Hull.Request.entry =>
+    IU16410.Sets.mem.{u} M z (s 1) ∧ Eq.{u + 1} (s 2) (IU16410.Sets.ordered.{u} M z (IU16410.Sets.app.{u} M (s 0) z))
+  | IU11121.Hull.Request.image =>
+    IU16410.Sets.mem.{u} M z (s 1) ∧
+      ¬(IU16410.Sets.mem.{u} M (IU16410.Sets.app.{u} M (s 0) z) (s 2) ∧
+          IU16410.Sets.atPair.{u} M (s 0) z (IU16410.Sets.app.{u} M (s 0) z))
+  | IU11121.Hull.Request.inj =>
+    IU16410.Sets.mem.{u} M z (s 1) ∧
+      ∃ t,
+        IU16410.Sets.mem.{u} M t (s 1) ∧
+          Eq.{u + 1} (IU16410.Sets.app.{u} M (s 0) z) (IU16410.Sets.app.{u} M (s 0) t) ∧ Ne.{u + 1} z t
+  | IU11121.Hull.Request.inj' =>
+    IU16410.Sets.mem.{u} M z (s 1) ∧
+      Eq.{u + 1} (IU16410.Sets.app.{u} M (s 0) (s 2)) (IU16410.Sets.app.{u} M (s 0) z) ∧ Ne.{u + 1} (s 2) z
+  | IU11121.Hull.Request.missing =>
+    IU16410.Sets.mem.{u} M z (s 2) ∧
+      ¬∃ x, IU16410.Sets.mem.{u} M x (s 1) ∧ Eq.{u + 1} (IU16410.Sets.app.{u} M (s 0) x) z
+  | IU11121.Hull.Request.preimage => IU16410.Sets.mem.{u} M z (s 1) ∧ Eq.{u + 1} (IU16410.Sets.app.{u} M (s 0) z) (s 2)
+  | IU11121.Hull.Request.equinum =>
+    IU16410.Sets.Map.{u} M z (s 0) (s 1) ∧ IU16410.Sets.InjOn.{u} M z (s 0) ∧ IU16410.Sets.Onto.{u} M z (s 0) (s 1)
+  | IU11121.Hull.Request.ordinal => IU16410.Sets.Ordinal.{u} M z ∧ IU16410.Sets.Equinum.{u} M (s 0) z
+  | IU11121.Hull.Request.smaller => IU16410.Sets.mem.{u} M z (s 0) ∧ IU16410.Sets.Equinum.{u} M z (s 0)
+  | IU11121.Hull.Request.aleph =>
+    IU16410.Sets.Map.{u} M z (IU16410.Sets.omegaOne.{u} M) (IU16410.Sets.K.{u} M) ∧
+      (∀ (i j : IU16410.Sets.obj.{u} M),
+          IU16410.Sets.mem.{u} M i (IU16410.Sets.omegaOne.{u} M) →
+            IU16410.Sets.mem.{u} M j (IU16410.Sets.omegaOne.{u} M) →
+              (IU16410.Sets.mem.{u} M i j ↔
+                IU16410.Sets.mem.{u} M (IU16410.Sets.app.{u} M z i) (IU16410.Sets.app.{u} M z j))) ∧
+        ∀ (c : IU16410.Sets.obj.{u} M),
+          IU16410.Sets.mem.{u} M c (IU16410.Sets.K.{u} M) ∧ IU16410.Sets.InfiniteCard.{u} M c ↔
+            ∃ i, IU16410.Sets.mem.{u} M i (IU16410.Sets.omegaOne.{u} M) ∧ Eq.{u + 1} (IU16410.Sets.app.{u} M z i) c
+  | IU11121.Hull.Request.enumerate =>
+    IU16410.Sets.mem.{u} M z (s 0) ∧
+      IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M)
+        (IU16410.push.{u} (s 1) (IU16410.push.{u} z fun n => s (HAdd.hAdd.{0, 0, 0} n 2))) p
+  | IU11121.Hull.Request.badfun =>
+    IU16410.Sets.mem.{u} M z (s 0) ∧
+      ¬∃ y,
+          IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M)
+              (IU16410.push.{u} y (IU16410.push.{u} z fun n => s (HAdd.hAdd.{0, 0, 0} n 1))) p ∧
+            ∀ (w : IU16410.Sets.obj.{u} M),
+              IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M)
+                  (IU16410.push.{u} w (IU16410.push.{u} z fun n => s (HAdd.hAdd.{0, 0, 0} n 1))) p →
+                Eq.{u + 1} w y
+  | IU11121.Hull.Request.collision =>
+    IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M)
+        (IU16410.push.{u} z (IU16410.push.{u} (s 0) fun n => s (HAdd.hAdd.{0, 0, 0} n 2))) p ∧
+      Ne.{u + 1} z (s 1)
+  | IU11121.Hull.Request.counter => ¬IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M) (IU16410.push.{u} z s) p
+  | IU11121.Hull.Request.sep =>
+    ∀ (x : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.mem.{u} M x z ↔
+        IU16410.Sets.mem.{u} M x (s 0) ∧
+          IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M) (IU16410.push.{u} x fun n => s (HAdd.hAdd.{0, 0, 0} n 1)) p
+  | IU11121.Hull.Request.repl =>
+    ∀ (y : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.mem.{u} M y z ↔
+        ∃ x,
+          IU16410.Sets.mem.{u} M x (s 0) ∧
+            IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M)
+              (IU16410.push.{u} y (IU16410.push.{u} x fun n => s (HAdd.hAdd.{0, 0, 0} n 1))) p
+def IU11121.Hull.choose.{u} : (M : IU16410.Sets.{u}) →
+  IU11121.Hull.Request → IU16410.Formula → (ℕ → IU16410.Sets.obj.{u} M) → IU16410.Sets.obj.{u} M :=
+fun M op p s => if h : ∃ z, IU11121.Hull.req.{u} M op p s z then Exists.choose.{u + 1} h else IU16410.Sets.empty.{u} M
+def IU11121.Hull.run.{u} : (M : IU16410.Sets.{u}) → IU11121.Hull.Code → ℕ → IU16410.Sets.obj.{u} M :=
+fun M x =>
+  IU11121.Hull.Code.brecOn.{u + 1} (motive := fun x => ℕ → IU16410.Sets.obj.{u} M) x (IU11121.Hull.run._f.{u} M)
+def IU11121.Hull.E.{u} : (M : IU16410.Sets.{u}) → Set.{u} (IU16410.Sets.obj.{u} M) :=
+fun M => Set.range.{u, 1} fun c => IU11121.Hull.run.{u} M c 0
+def IU11121.Hull.rep.{u} : (M : IU16410.Sets.{u}) → ↑(IU11121.Hull.E.{u} M) → IU11121.Hull.Code :=
+fun M a => Exists.choose.{1} ⋯
+def IU11121.Hull.params.{u} : (M : IU16410.Sets.{u}) → (ℕ → ↑(IU11121.Hull.E.{u} M)) → ℕ → IU11121.Hull.Code :=
+fun M s x =>
+  Nat.brecOn.{u + 1} (motive := fun x => (ℕ → ↑(IU11121.Hull.E.{u} M)) → IU11121.Hull.Code) x
+    (IU11121.Hull.params._f.{u} M) s
+def IU11121.Hull.zero.{u} : (M : IU16410.Sets.{u}) → ↑(IU11121.Hull.E.{u} M) :=
+fun M => Subtype.mk.{u + 1} (IU16410.Sets.empty.{u} M) ⋯
+@[reducible] def IU11121.Hull.small.{u} : IU16410.Sets.{u} → IU16410.Sets.{u} :=
+fun M =>
+  IU16410.Sets.mk.{u} (↑(IU11121.Hull.E.{u} M)) (fun x y => IU16410.Sets.mem.{u} M ↑x ↑y) (IU11121.Hull.zero.{u} M)
+    (fun a b => Subtype.mk.{u + 1} (IU16410.Sets.pair.{u} M ↑a ↑b) ⋯)
+    (fun a => Subtype.mk.{u + 1} (IU16410.Sets.sUnion.{u} M ↑a) ⋯)
+    (fun a => Subtype.mk.{u + 1} (IU16410.Sets.power.{u} M ↑a) ⋯)
+    (fun a b => Subtype.mk.{u + 1} (IU16410.Sets.app.{u} M ↑a ↑b) ⋯) (Subtype.mk.{u + 1} (IU16410.Sets.omega.{u} M) ⋯)
+    (Subtype.mk.{u + 1} (IU16410.Sets.omegaOne.{u} M) ⋯) (Subtype.mk.{u + 1} (IU16410.Sets.omegaTwo.{u} M) ⋯)
+    (Subtype.mk.{u + 1} (IU16410.Sets.K.{u} M) ⋯)
+def IU11121.Colored.live : {X : Type} → Set.{0} (Prod.{0, 0} X ↑unitInterval) → Set.{0} X :=
+fun {X} D =>
+  Set.ofPred.{0} fun x => Ne.{1} (MeasureTheory.MeasureSpace.volume.{0} (Set.preimage.{0, 0} (Prod.mk.{0, 0} x) D)) 0
+def IU11121.Colored.Requests : (X : Type) → [MeasurableSpace.{0} X] → Type :=
+fun X [MeasurableSpace.{0} X] => Subtype.{1} fun D => MeasurableSet.{0} D ∧ ¬Set.Countable.{0} (IU11121.Colored.live D)
+def IU11121.Colored.ColoredSeed : {X J : Type} → [MeasurableSpace.{0} X] → (X → ↑unitInterval) → (X → J) → Prop :=
+fun {X J} [MeasurableSpace.{0} X] s color =>
+  (∀ (D : Set.{0} (Prod.{0, 0} X ↑unitInterval)),
+      MeasurableSet.{0} D →
+        ¬Set.Countable.{0} (IU11121.Colored.live D) →
+          ∀ (j : J), ∃ x, Eq.{1} (color x) j ∧ Membership.mem.{0, 0} D (Prod.mk.{0, 0} x (s x))) ∧
+    ∀ (D : Set.{0} (Prod.{0, 0} X ↑unitInterval)),
+      MeasurableSet.{0} D →
+        Set.Countable.{0}
+          (Set.ofPred.{0} fun x =>
+            Membership.mem.{0, 0} D (Prod.mk.{0, 0} x (s x)) ∧
+              Eq.{1} (MeasureTheory.MeasureSpace.volume.{0} (Set.preimage.{0, 0} (Prod.mk.{0, 0} x) D)) 0)
+def IU11121.Colored.active : {X Y : Type} →
+  [inst : MeasurableSpace.{0} X] →
+    [inst_1 : MeasurableSpace.{0} Y] → ProbabilityTheory.Kernel.{0, 0} X Y → Set.{0} (Prod.{0, 0} X Y) → Set.{0} X :=
+fun {X Y} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] Q D =>
+  Set.ofPred.{0} fun x => Ne.{1} ((Q x) (Set.preimage.{0, 0} (Prod.mk.{0, 0} x) D)) 0
+def IU11121.Colored.read : {X Y : Type} → (X → Y) → Set.{0} (Prod.{0, 0} X Y) → Set.{0} X :=
+fun {X Y} f D => Set.ofPred.{0} fun x => Membership.mem.{0, 0} D (Prod.mk.{0, 0} x (f x))
+def IU11121.Colored.UniversalTrace : {X Y : Type} →
+  [inst : MeasurableSpace.{0} X] →
+    [inst_1 : MeasurableSpace.{0} Y] → ProbabilityTheory.Kernel.{0, 0} X Y → (X → Y) → Prop :=
+fun {X Y} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] Q f =>
+  ∀ (D : Set.{0} (Prod.{0, 0} X Y)),
+    MeasurableSet.{0} D →
+      Set.Countable.{0} (SDiff.sdiff.{0} (IU11121.Colored.read f D) (IU11121.Colored.active Q D)) ∧
+        (Set.Countable.{0} (IU11121.Colored.read f D) ↔ Set.Countable.{0} (IU11121.Colored.active Q D))
+def IU11121.Colored.diffuse : {X Y : Type} →
+  [inst : MeasurableSpace.{0} X] →
+    [inst_1 : MeasurableSpace.{0} Y] → ProbabilityTheory.Kernel.{0, 0} X Y → Set.{0} (Prod.{0, 0} X Y) :=
+fun {X Y} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] Q =>
+  Set.ofPred.{0} fun z => Eq.{1} ((Q z.1) (Singleton.singleton.{0, 0} z.2)) 0
+def IU11121.Colored.AtomicAE : {X Y : Type} →
+  [inst : MeasurableSpace.{0} X] →
+    [inst_1 : MeasurableSpace.{0} Y] → MeasureTheory.Measure.{0} X → ProbabilityTheory.Kernel.{0, 0} X Y → Prop :=
+fun {X Y} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] μ Q =>
+  ∀ᵐ (x : X) ∂μ, ∃ A, Set.Countable.{0} A ∧ Eq.{1} ((Q x) A) 1
+def IU11121.Colored.SupRegular : {X : Type} → [inst : MeasurableSpace.{0} X] → MeasureTheory.Measure.{0} X → Prop :=
+fun {X} [MeasurableSpace.{0} X] μ =>
+  ∀ (A : Set.{0} (Prod.{0, 0} X X)),
+    (∀ (g : X → X),
+        AEMeasurable.{0, 0} g μ →
+          MeasureTheory.NullMeasurableSet.{0} (Set.ofPred.{0} fun x => Membership.mem.{0, 0} A (Prod.mk.{0, 0} x (g x)))
+            μ) →
+      MeasureTheory.NullMeasurableSet.{0} A (MeasureTheory.Measure.prod.{0, 0} μ μ)
+def IU11121.Colored.Principal : {X Y : Type} →
+  [inst : MeasurableSpace.{0} X] →
+    [inst_1 : MeasurableSpace.{0} Y] →
+      MeasureTheory.Measure.{0} X →
+        ProbabilityTheory.Kernel.{0, 0} X Y → Set.{0} (MeasureTheory.Measure.{0} (Prod.{0, 0} X Y)) :=
+fun {X Y} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] μ Q =>
+  Set.ofPred.{0} fun ρ =>
+    MeasureTheory.Measure.AbsolutelyContinuous.{0} ρ (MeasureTheory.Measure.compProd.{0, 0} μ Q) ∧
+      Eq.{1} (MeasureTheory.Measure.map.{0, 0} Prod.fst.{0, 0} ρ) μ
+def IU11121.Colored.BlockHits : {X J : Type} →
+  [inst : MeasurableSpace.{0} X] → MeasureTheory.Measure.{0} X → (J → X) → (Prod.{0, 0} J ℕ → J) → Prop :=
+fun {X J} [MeasurableSpace.{0} X] μ r block =>
+  Function.Injective.{1, 1} block ∧
+    ∀ (S : Set.{0} X),
+      MeasurableSet.{0} S →
+        Ne.{1} (μ S) 0 →
+          ∃ C, Set.Countable.{0} C ∧ ∀ j ∉ C, ∃ n, Membership.mem.{0, 0} S (r (block (Prod.mk.{0, 0} j n)))
+def IU11121.Colored.Simultaneous : {X : Type} → [MeasurableSpace.{0} X] → (X → ↑unitInterval) → Prop :=
+fun {X} [MeasurableSpace.{0} X] s =>
+  ∀ {Z : Type} [inst_1 : MeasurableSpace.{0} Z] [StandardBorelSpace.{0} Z] [Nonempty.{1} Z]
+    (Q : ProbabilityTheory.Kernel.{0, 0} X Z) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q],
+    ∃ T,
+      Measurable.{0, 0} (Function.uncurry.{0, 0, 1} T) ∧
+        (∀ (x : X), Eq.{1} (MeasureTheory.Measure.map.{0, 0} (T x) MeasureTheory.MeasureSpace.volume.{0}) (Q x)) ∧
+          (IU11121.Colored.UniversalTrace Q fun x => T x (s x)) ∧
+            ∀ (μ : MeasureTheory.Measure.{0} X),
+              MeasureTheory.IsProbabilityMeasure.{0} μ →
+                MeasureTheory.NullSingletonClass.{0} μ →
+                  Eq.{1} (InvariantsAndUniversality.MeasureGeometry.rawGraphFamily.{0, 0} μ fun x => T x (s x))
+                    (IU11121.Colored.Principal μ Q)
+@[reducible] def IU11121.Colored.Test : (X : Type) → [MeasurableSpace.{0} X] → Type :=
+fun X [MeasurableSpace.{0} X] => InvariantsAndUniversality.MeasureGeometry.GraphOriginalEvent.{0} X
+@[reducible] def IU11121.Colored.TraceTest : {X Y : Type} →
+  [MeasurableSpace.{0} X] → [MeasurableSpace.{0} Y] → (X → Y) → Type :=
+fun {X Y} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] f => IU11121.Colored.Test X
+def IU11121.Colored.disagreement : {A : Type} → Set.{0} A → Set.{0} A → Set.{0} A :=
+fun {A} s t => Union.union.{0} (SDiff.sdiff.{0} s t) (SDiff.sdiff.{0} t s)
+def IU11121.Colored.countRel : {X Y : Type} →
+  [inst : MeasurableSpace.{0} X] →
+    [inst_1 : MeasurableSpace.{0} Y] → (f : X → Y) → Setoid.{1} (IU11121.Colored.TraceTest f) :=
+fun {X Y} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] f =>
+  Setoid.mk.{1} (fun a b => Set.Countable.{0} (IU11121.Colored.disagreement ↑a ↑b)) ⋯
+def IU11121.Colored.pull : {X Y : Type} →
+  [inst : MeasurableSpace.{0} X] →
+    [inst_1 : MeasurableSpace.{0} Y] →
+      (f : X → Y) → IU11121.Colored.Test (Prod.{0, 0} X Y) → IU11121.Colored.TraceTest f :=
+fun {X Y} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] f a => Subtype.mk.{1} (IU11121.Colored.read f ↑a) ⋯
+def IU11121.Colored.pullRel : {X Y : Type} →
+  [inst : MeasurableSpace.{0} X] →
+    [inst_1 : MeasurableSpace.{0} Y] → (X → Y) → Setoid.{1} (IU11121.Colored.Test (Prod.{0, 0} X Y)) :=
+fun {X Y} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] f =>
+  Setoid.comap.{0, 0} (IU11121.Colored.pull f) (IU11121.Colored.countRel f)
+def IU11121.Colored.compTest : {A : Type} →
+  [inst : MeasurableSpace.{0} A] → IU11121.Colored.Test A → IU11121.Colored.Test A :=
+fun {A} [MeasurableSpace.{0} A] a => Subtype.mk.{1} (Compl.compl.{0} ↑a) ⋯
+def IU11121.Colored.joinTests : {A : Type} →
+  [inst : MeasurableSpace.{0} A] → (ℕ → IU11121.Colored.Test A) → IU11121.Colored.Test A :=
+fun {A} [MeasurableSpace.{0} A] a => Subtype.mk.{1} (⋃ n, ↑(a n)) ⋯
+@[reducible] def IU11121.Colored.U : Type :=
+↑InvariantsAndUniversality.MeasureGeometry.openUniformUnit
+def IU11121.Colored.leb : MeasureTheory.Measure.{0} IU11121.Colored.U :=
+MeasureTheory.Measure.comap.{0, 0} Subtype.val.{1} MeasureTheory.MeasureSpace.volume.{0}
+def IU11121.Colored.intoI : IU11121.Colored.U → ↑unitInterval :=
+fun x => Subtype.mk.{1} ↑x ⋯
+def IU11121.Colored.OpenSimultaneous : (IU11121.Colored.U → IU11121.Colored.U) → Prop :=
+fun s =>
+  ∀ {Y : Type} [inst : MeasurableSpace.{0} Y] [StandardBorelSpace.{0} Y] [Nonempty.{1} Y]
+    (Q : ProbabilityTheory.Kernel.{0, 0} IU11121.Colored.U Y) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q],
+    ∃ T,
+      Measurable.{0, 0} (Function.uncurry.{0, 0, 1} T) ∧
+        (∀ (x : IU11121.Colored.U), Eq.{1} (MeasureTheory.Measure.map.{0, 0} (T x) IU11121.Colored.leb) (Q x)) ∧
+          (IU11121.Colored.UniversalTrace Q fun x => T x (s x)) ∧
+            ∀ (μ : MeasureTheory.Measure.{0} IU11121.Colored.U),
+              MeasureTheory.IsProbabilityMeasure.{0} μ →
+                MeasureTheory.NullSingletonClass.{0} μ →
+                  Eq.{1} (InvariantsAndUniversality.MeasureGeometry.rawGraphFamily.{0, 0} μ fun x => T x (s x))
+                    (IU11121.Colored.Principal μ Q)
+InvariantsAndUniversality.MeasureGeometry.rawGraphBand_iff_null_avoidance.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+  [MeasurableSpace.{u_1} X] [MeasurableSpace.{u_2} Y] (f : X → Y)
+  (θ : MeasureTheory.Measure.{max u_2 u_1} (Prod.{u_1, u_2} X Y)) [MeasureTheory.IsFiniteMeasure.{max u_1 u_2} θ] :
+  Membership.mem.{max u_1 u_2, max u_2 u_1} (InvariantsAndUniversality.MeasureGeometry.rawGraphBand.{u_1, u_2} f) θ ↔
+    ∀ (C : Set.{max u_2 u_1} (Prod.{u_1, u_2} X Y)),
+      MeasurableSet.{max u_1 u_2} C →
+        Disjoint.{max u_1 u_2} C (InvariantsAndUniversality.MeasureGeometry.rawGraph.{u_1, u_2} f) → Eq.{1} (θ C) 0
+InvariantsAndUniversality.MeasureGeometry.rawGraphFamily_extreme_is_borel_selector.{u_1, u_2} {X : Type u_1}
+  {Y : Type u_2} [MeasurableSpace.{u_1} X] [MeasurableSpace.{u_2} Y] [StandardBorelSpace.{u_2} Y] [Nonempty.{u_2 + 1} Y]
+  (μ : MeasureTheory.Measure.{u_1} X) [MeasureTheory.IsFiniteMeasure.{u_1} μ] (f : X → Y)
+  (θ : MeasureTheory.Measure.{max u_2 u_1} (Prod.{u_1, u_2} X Y))
+  (hθ :
+    Membership.mem.{max u_1 u_2, max u_2 u_1} (InvariantsAndUniversality.MeasureGeometry.rawGraphFamily.{u_1, u_2} μ f)
+      θ) :
+  InvariantsAndUniversality.MeasureExtensions.AffineExtremeLift.{max u_2 u_1}
+      (InvariantsAndUniversality.MeasureGeometry.rawGraphFamily.{u_1, u_2} μ f) θ ↔
+    ∃ g,
+      Measurable.{u_1, u_2} g ∧
+        Eq.{max (u_1 + 1) (u_2 + 1)} θ
+            (MeasureTheory.Measure.map.{u_1, max u_2 u_1} (fun x => Prod.mk.{u_1, u_2} x (g x)) μ) ∧
+          Eq.{1} (μ (Set.ofPred.{u_1} fun x => Eq.{u_2 + 1} (g x) (f x))) (μ Set.univ.{u_1})
+InvariantsAndUniversality.MeasureGeometry.printed_graph_alternatives_full :
+  (InvariantsAndUniversality.MeasureGeometry.rawGraphAllJointNull.{0, 0}
+        InvariantsUniversality.Transport.ConditionalRead.uniformReal ℝ ↔
+      InvariantsAndUniversality.MeasureGeometry.rawProductGraphNull
+        InvariantsUniversality.Transport.ConditionalRead.uniformReal) ∧
+    (InvariantsAndUniversality.MeasureGeometry.rawGraphAllJointNull.{0, 0}
+          InvariantsUniversality.Transport.ConditionalRead.uniformReal ℝ ↔
+        InvariantsAndUniversality.MeasureGeometry.RawGraphAvailabilityEquality
+          InvariantsUniversality.Transport.ConditionalRead.uniformReal) ∧
+      (InvariantsAndUniversality.MeasureGeometry.rawGraphAllJointNull.{0, 0}
+            InvariantsUniversality.Transport.ConditionalRead.uniformReal ℝ ↔
+          InvariantsAndUniversality.MeasureGeometry.RawGraphEverySetwiseDense
+            InvariantsUniversality.Transport.ConditionalRead.uniformReal) ∧
+        (InvariantsAndUniversality.MeasureGeometry.rawGraphAllJointNull.{0, 0}
+              InvariantsUniversality.Transport.ConditionalRead.uniformReal ℝ ↔
+            InvariantsAndUniversality.MeasureGeometry.RawGraphEveryPartitionPurifies
+              InvariantsUniversality.Transport.ConditionalRead.uniformReal) ∧
+          (InvariantsAndUniversality.MeasureGeometry.rawGraphAllJointNull.{0, 0}
+                InvariantsUniversality.Transport.ConditionalRead.uniformReal ℝ ↔
+              InvariantsAndUniversality.MeasureGeometry.RawGraphUniqueExtremeSingleton
+                InvariantsUniversality.Transport.ConditionalRead.uniformReal) ∧
+            (InvariantsAndUniversality.MeasureGeometry.positiveContinuousAgreementOnReal ↔
+                InvariantsAndUniversality.MeasureGeometry.printedEveryCountablyGeneratedExtensionHasExtreme) ∧
+              (InvariantsAndUniversality.MeasureGeometry.printedGraphSquare ↔
+                ¬InvariantsAndUniversality.MeasureGeometry.positiveContinuousAgreementOnReal ∧
+                  ¬InvariantsAndUniversality.MeasureGeometry.rawGraphAllJointNull.{0, 0}
+                      InvariantsUniversality.Transport.ConditionalRead.uniformReal ℝ)
+InvariantsAndUniversality.MeasureGeometry.printed_positive_continuous_agreement_iff_extreme_enlargement :
+  InvariantsAndUniversality.MeasureGeometry.positiveContinuousAgreementOnReal ↔
+    InvariantsAndUniversality.MeasureGeometry.printedEveryCountablyGeneratedExtensionHasExtreme
+InvariantsAndUniversality.MeasureGeometry.positiveBorelAgreementOnUnit_full_selector.{u_1} {Y : Type u_1}
+  [MeasurableSpace.{u_1} Y] [StandardBorelSpace.{u_1} Y] [Nonempty.{u_1 + 1} Y]
+  (h : InvariantsAndUniversality.MeasureGeometry.positiveBorelAgreementOnUnit) (f : ℝ → Y) :
+  ∃ g,
+    Measurable.{0, u_1} g ∧
+      Eq.{1}
+        (InvariantsUniversality.Transport.ConditionalRead.uniformReal
+          (Set.ofPred.{0} fun x => Eq.{u_1 + 1} (g x) (f x)))
+        1
+InvariantsAndUniversality.MeasureGeometry.raw_graph_law_actual_membership.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+  [MeasurableSpace.{u_1} X] [MeasurableSpace.{u_2} Y] [MeasurableEq.{u_2} Y] (μ : MeasureTheory.Measure.{u_1} X)
+  (f g : X → Y) (mg : Measurable.{u_1, u_2} g) :
+  Membership.mem.{max u_2 u_1, max u_2 u_1} (InvariantsAndUniversality.MeasureGeometry.rawGraphFamily.{u_1, u_2} μ f)
+      (MeasureTheory.Measure.map.{u_1, max u_2 u_1} (fun x => Prod.mk.{u_1, u_2} x (g x)) μ) ↔
+    Eq.{1} (μ (Set.ofPred.{u_1} fun x => Eq.{u_2 + 1} (g x) (f x))) (μ Set.univ.{u_1})
+InvariantsAndUniversality.MeasureGeometry.rawGraphSigma_measurable.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+  [mx : MeasurableSpace.{u_1} X] [MeasurableSpace.{u_2} Y] (f : X → Y) :
+  Measurable.{u_1, max u_2 u_1} fun x => Prod.mk.{u_1, u_2} x (f x)
+ProbabilityTheory.Kernel.exists_measurable_map_eq_unitInterval.{u_1, u_2} {X : Type u_1} {Y : Type u_2}
+  {mX : MeasurableSpace.{u_1} X} [Nonempty.{u_2 + 1} Y] {mY : MeasurableSpace.{u_2} Y} [StandardBorelSpace.{u_2} Y]
+  (κ : ProbabilityTheory.Kernel.{u_1, u_2} X Y) [ProbabilityTheory.IsMarkovKernel.{u_1, u_2} κ] :
+  ∃ f,
+    Measurable.{u_1, u_2} (Function.uncurry.{u_1, 0, u_2 + 1} f) ∧
+      ∀ (a : X), Eq.{u_2 + 1} (MeasureTheory.Measure.map.{0, u_2} (f a) MeasureTheory.MeasureSpace.volume.{0}) (κ a)
+IU11121.difference.{u} {M : IU16410.Sets.{u}} (laws : IU16410.Sets.ZFC.{u} M) (a t : IU16410.Sets.obj.{u} M) :
+  ∃ z, IU11121.Diff.{u} M a t z
+IU11121.split_null.{u} {M : IU16410.Sets.{u}} {p d : IU16410.Sets.obj.{u} M} (laws : IU16410.Sets.ZFC.{u} M)
+  {ν a t : IU16410.Sets.obj.{u} M} (prob : IU11121.Probability.{u} M p d ν) (ha : IU16410.Sets.mem.{u} M a d)
+  (ht : IU16410.Sets.mem.{u} M t d) (zero : Eq.{u + 1} (IU16410.Sets.app.{u} M ν t) (IU16410.Sets.empty.{u} M))
+  (off :
+    ∀ (z : IU16410.Sets.obj.{u} M),
+      IU16410.Sets.mem.{u} M z d →
+        IU11121.Diff.{u} M a t z → Eq.{u + 1} (IU16410.Sets.app.{u} M ν z) (IU16410.Sets.empty.{u} M)) :
+  Eq.{u + 1} (IU16410.Sets.app.{u} M ν a) (IU16410.Sets.empty.{u} M)
+IU11121.internal_two_tests.{u} {M : IU16410.Sets.{u}} {i b y c p d μ Q f : IU16410.Sets.obj.{u} M}
+  (laws : IU16410.Sets.ZFC.{u} M) (sy : IU11121.Sigma.{u} M y c) (prod : IU11121.Product.{u} M i b y c p d)
+  (hf : IU16410.Sets.Map.{u} M f i y) (tests : IU11121.GraphTests.{u} M i b y d μ Q f) :
+  IU11121.Realizes.{u} M i b y p d μ Q f
+IU11121.commonSeed_specialize.{u} {S : IU16410.Sets.{u}} {i b l : IU16410.Sets.obj.{u} S}
+  (seed : IU11121.CommonSeed.{u} S i b l) (prob : IU11121.Probability.{u} S i b l)
+  (diffuse : IU11121.Atomless.{u} S i l) (y c p d Q : IU16410.Sets.obj.{u} S) (std : IU11121.Standard.{u} S i b y c)
+  (prod : IU11121.Product.{u} S i b y c p d) (ker : IU11121.Kernel.{u} S i b y c Q) :
+  ∃ f, IU11121.Realizes.{u} S i b y p d l Q f
+IU11121.middle_agreement (upstream : IU11121.PreservationOfAgreement) {A B : IU16410.ZFCModel.{0}}
+  (ext : IU11121.RandomOver.{0} A B (IU16410.Sets.omegaOne.{0} (IU16410.ZFCModel.toSets.{0} A)))
+  {i b l z : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)}
+  (leb : IU11121.Leb.{0} (IU16410.ZFCModel.toSets.{0} A) i b l)
+  (agr : IU11121.Agreement.{0} (IU16410.ZFCModel.toSets.{0} A) i b l)
+  (nul : IU11121.UniversalNull.{0} (IU16410.ZFCModel.toSets.{0} A) i b z)
+  (size :
+    IU16410.Sets.AtMost.{0} (IU16410.ZFCModel.toSets.{0} A) (IU16410.Sets.omegaOne.{0} (IU16410.ZFCModel.toSets.{0} A))
+      z)
+  {i' b' l' : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} B)}
+  (leb' : IU11121.Leb.{0} (IU16410.ZFCModel.toSets.{0} B) i' b' l') :
+  IU11121.Agreement.{0} (IU16410.ZFCModel.toSets.{0} B) i' b' l'
+IU11121.combine.{u} {M : IU16410.Sets.{u}} {i b μ : IU16410.Sets.obj.{u} M} (laws : IU16410.Sets.ZFC.{u} M)
+  (pr : IU11121.Probability.{u} M i b μ) {P R : IU16410.Sets.obj.{u} M → Prop} (h : IU11121.AE.{u} M i b μ P)
+  (g : IU11121.AE.{u} M i b μ R) : IU11121.AE.{u} M i b μ fun x => P x ∧ R x
+IU11121.internal_sparse_realizes.{u} {M : IU16410.Sets.{u}} {i b μ y c p d Q f : IU16410.Sets.obj.{u} M}
+  (laws : IU16410.Sets.ZFC.{u} M) (pr : IU11121.Probability.{u} M i b μ) (small : IU11121.CountableNull.{u} M i b μ)
+  (sy : IU11121.Sigma.{u} M y c) (prod : IU11121.Product.{u} M i b y c p d) (hf : IU16410.Sets.Map.{u} M f i y)
+  (sparse : IU11121.SparseTrace.{u} M i y d Q f) : IU11121.Realizes.{u} M i b y p d μ Q f
+IU11121.internal_common.{u} {M : IU16410.Sets.{u}} {i b l : IU16410.Sets.obj.{u} M} (laws : IU16410.Sets.ZFC.{u} M)
+  (small :
+    ∀ (μ : IU16410.Sets.obj.{u} M),
+      IU11121.Probability.{u} M i b μ → IU11121.Atomless.{u} M i μ → IU11121.CountableNull.{u} M i b μ)
+  {s : IU16410.Sets.obj.{u} M} (map : IU16410.Sets.Map.{u} M s i i)
+  (reads :
+    ∀ (y c p d Q : IU16410.Sets.obj.{u} M),
+      IU11121.Standard.{u} M i b y c →
+        IU11121.Product.{u} M i b y c p d →
+          IU11121.Kernel.{u} M i b y c Q →
+            ∃ w e t f,
+              IU11121.Sampler.{u} M i b l y c Q w e t ∧
+                IU11121.Read.{u} M i y s t f ∧ IU11121.SparseTrace.{u} M i y d Q f) :
+  IU11121.CommonSeed.{u} M i b l
+IU11121.stronger_self.{u} {M : IU16410.Sets.{u}} {x b ν : IU16410.Sets.obj.{u} M} (laws : IU16410.Sets.ZFC.{u} M)
+  (pr : IU11121.Probability.{u} M x b ν) (a : IU16410.Sets.obj.{u} M) : IU11121.Stronger.{u} M ν a a
+IU11121.stronger_trans.{u} {M : IU16410.Sets.{u}} {x b ν p q r : IU16410.Sets.obj.{u} M} (laws : IU16410.Sets.ZFC.{u} M)
+  (pr : IU11121.Probability.{u} M x b ν) (hp : IU16410.Sets.mem.{u} M p b) (hq : IU16410.Sets.mem.{u} M q b)
+  (hr : IU16410.Sets.mem.{u} M r b) (pq : IU11121.Stronger.{u} M ν p q) (qr : IU11121.Stronger.{u} M ν q r) :
+  IU11121.Stronger.{u} M ν p r
+IU11121.generic_below.{u} {M : IU16410.Sets.{u}} {x b ν p : IU16410.Sets.obj.{u} M}
+  [Countable.{u + 1} (IU16410.Sets.obj.{u} M)] (laws : IU16410.Sets.ZFC.{u} M) (pr : IU11121.Probability.{u} M x b ν)
+  (start : IU11121.Positive.{u} M b ν p) : ∃ G, IU11121.GroundFilter.{u} M b ν G ∧ Membership.mem.{u, u} G p
+IU11121.generic_for_product.{u} {M : IU16410.Sets.{u}} {x b ν k j : IU16410.Sets.obj.{u} M}
+  [Countable.{u + 1} (IU16410.Sets.obj.{u} M)] (laws : IU16410.Sets.ZFC.{u} M)
+  (fair : IU11121.FairProduct.{u} M k j x b ν) {i a : IU16410.Sets.obj.{u} M} (unit : IU11121.Interval.{u} M i)
+  (real : IU16410.Sets.mem.{u} M a i) : ∃ G, IU11121.GroundFilter.{u} M b ν G ∧ Membership.mem.{u, u} G x
+IU11121.Hull.extend.{u} {X : Type u} {n : ℕ} {s t : ℕ → X} (h : IU11121.Hull.Agree.{u} n s t) (x : X) :
+  IU11121.Hull.Agree.{u} n (IU16410.push.{u} x s) (IU16410.push.{u} x t)
+IU11121.Hull.finite.{u} (M : IU16410.Sets.{u}) (p : IU16410.Formula) (s t : ℕ → IU16410.Sets.obj.{u} M)
+  (h : IU11121.Hull.Agree.{u} (IU11121.Hull.width p) s t) :
+  IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M) s p ↔ IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M) t p
+IU11121.Hull.rep_ok.{u} (M : IU16410.Sets.{u}) (a : ↑(IU11121.Hull.E.{u} M)) :
+  Eq.{u + 1} (IU11121.Hull.run.{u} M (IU11121.Hull.rep.{u} M a) 0) ↑a
+IU11121.Hull.params_ok.{u} (M : IU16410.Sets.{u}) (s : ℕ → ↑(IU11121.Hull.E.{u} M)) (n : ℕ) :
+  IU11121.Hull.Agree.{u} n (IU11121.Hull.run.{u} M (IU11121.Hull.params.{u} M s n)) fun i => ↑(s i)
+IU11121.Hull.wit.{u} (M : IU16410.Sets.{u}) (op : IU11121.Hull.Request) (p : IU16410.Formula) (c : IU11121.Hull.Code)
+  (h : ∃ z, IU11121.Hull.req.{u} M op p (IU11121.Hull.run.{u} M c) z) :
+  ∃ z, IU11121.Hull.req.{u} M op p (IU11121.Hull.run.{u} M c) ↑z
+IU11121.Hull.wit3.{u} (M : IU16410.Sets.{u}) (op : IU11121.Hull.Request) (a b c : ↑(IU11121.Hull.E.{u} M))
+  (h :
+    ∃ z,
+      IU11121.Hull.req.{u} M op IU16410.Formula.bot
+        (IU16410.push.{u} (↑a) (IU16410.push.{u} (↑b) (IU16410.push.{u} ↑c fun x => IU16410.Sets.empty.{u} M))) z) :
+  ∃ z,
+    IU11121.Hull.req.{u} M op IU16410.Formula.bot
+      (IU16410.push.{u} (↑a) (IU16410.push.{u} (↑b) (IU16410.push.{u} ↑c fun x => IU16410.Sets.empty.{u} M))) ↑z
+IU11121.Hull.holds.{u} (M : IU16410.Sets.{u}) (p : IU16410.Formula) (s : ℕ → ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} (IU11121.Hull.small.{u} M)) s p ↔
+    IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} M) (fun i => ↑(s i)) p
+IU11121.Hull.sub.{u} (M : IU16410.Sets.{u}) (a b : ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Sets.sub.{u} (IU11121.Hull.small.{u} M) a b ↔ IU16410.Sets.sub.{u} M ↑a ↑b
+IU11121.Hull.trans.{u} (M : IU16410.Sets.{u}) (a : ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Sets.isTrans.{u} (IU11121.Hull.small.{u} M) a ↔ IU16410.Sets.isTrans.{u} M ↑a
+IU11121.Hull.ord.{u} (M : IU16410.Sets.{u}) (a : ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Sets.Ordinal.{u} (IU11121.Hull.small.{u} M) a ↔ IU16410.Sets.Ordinal.{u} M ↑a
+IU11121.Hull.map.{u} (M : IU16410.Sets.{u}) (f a b : ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Sets.Map.{u} (IU11121.Hull.small.{u} M) f a b ↔ IU16410.Sets.Map.{u} M ↑f ↑a ↑b
+IU11121.Hull.inj.{u} (M : IU16410.Sets.{u}) (f a : ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Sets.InjOn.{u} (IU11121.Hull.small.{u} M) f a ↔ IU16410.Sets.InjOn.{u} M ↑f ↑a
+IU11121.Hull.onto.{u} (M : IU16410.Sets.{u}) (f a b : ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Sets.Onto.{u} (IU11121.Hull.small.{u} M) f a b ↔ IU16410.Sets.Onto.{u} M ↑f ↑a ↑b
+IU11121.Hull.equinum.{u} (M : IU16410.Sets.{u}) (a b : ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Sets.Equinum.{u} (IU11121.Hull.small.{u} M) a b ↔ IU16410.Sets.Equinum.{u} M ↑a ↑b
+IU11121.Hull.card.{u} (M : IU16410.Sets.{u}) (a : ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Sets.Card.{u} (IU11121.Hull.small.{u} M) a ↔ IU16410.Sets.Card.{u} M ↑a
+IU11121.Hull.infcard.{u} (M : IU16410.Sets.{u}) (a : ↑(IU11121.Hull.E.{u} M)) :
+  IU16410.Sets.InfiniteCard.{u} (IU11121.Hull.small.{u} M) a ↔ IU16410.Sets.InfiniteCard.{u} M ↑a
+IU11121.Hull.next.{u} (M : IU16410.Sets.{u}) (a b : ↑(IU11121.Hull.E.{u} M)) (h : IU16410.Sets.Next.{u} M ↑a ↑b) :
+  IU16410.Sets.Next.{u} (IU11121.Hull.small.{u} M) a b
+IU11121.Hull.high.{u} (M : IU16410.Sets.{u}) (laws : IU16410.Sets.ZFC.{u} M) :
+  IU16410.Sets.IsAleph.{u} (IU11121.Hull.small.{u} M) (IU16410.Sets.omegaOne.{u} (IU11121.Hull.small.{u} M))
+    (IU16410.Sets.K.{u} (IU11121.Hull.small.{u} M))
+IU11121.Hull.wit1p.{u} (M : IU16410.Sets.{u}) (op : IU11121.Hull.Request) (p : IU16410.Formula)
+  (a : ↑(IU11121.Hull.E.{u} M)) (c : IU11121.Hull.Code)
+  (h : ∃ z, IU11121.Hull.req.{u} M op p (IU16410.push.{u} (↑a) (IU11121.Hull.run.{u} M c)) z) :
+  ∃ z, IU11121.Hull.req.{u} M op p (IU16410.push.{u} (↑a) (IU11121.Hull.run.{u} M c)) ↑z
+IU11121.Hull.wit2p.{u} (M : IU16410.Sets.{u}) (op : IU11121.Hull.Request) (p : IU16410.Formula)
+  (a b : ↑(IU11121.Hull.E.{u} M)) (c : IU11121.Hull.Code)
+  (h : ∃ z, IU11121.Hull.req.{u} M op p (IU16410.push.{u} (↑a) (IU16410.push.{u} (↑b) (IU11121.Hull.run.{u} M c))) z) :
+  ∃ z, IU11121.Hull.req.{u} M op p (IU16410.push.{u} (↑a) (IU16410.push.{u} (↑b) (IU11121.Hull.run.{u} M c))) ↑z
+IU11121.Hull.push_eq.{u} (M : IU16410.Sets.{u}) (s : ℕ → ↑(IU11121.Hull.E.{u} M)) (x : ↑(IU11121.Hull.E.{u} M)) :
+  Eq.{u + 1} (fun n => ↑(IU16410.push.{u} x s n)) (IU16410.push.{u} ↑x fun n => ↑(s n))
+IU11121.Hull.separation.{u} (M : IU16410.Sets.{u}) (laws : IU16410.Sets.ZFC.{u} M) (p : IU16410.Formula)
+  (s : ℕ → ↑(IU11121.Hull.E.{u} M)) (a : ↑(IU11121.Hull.E.{u} M)) :
+  ∃ b,
+    ∀ (x : ↑(IU11121.Hull.E.{u} M)),
+      IU16410.Sets.mem.{u} M ↑x ↑b ↔
+        IU16410.Sets.mem.{u} M ↑x ↑a ∧
+          IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} (IU11121.Hull.small.{u} M)) (IU16410.push.{u} x s) p
+IU11121.Hull.replacement.{u} (M : IU16410.Sets.{u}) (laws : IU16410.Sets.ZFC.{u} M) (p : IU16410.Formula)
+  (s : ℕ → ↑(IU11121.Hull.E.{u} M)) (a : ↑(IU11121.Hull.E.{u} M))
+  (h :
+    ∀ (x : ↑(IU11121.Hull.E.{u} M)),
+      IU16410.Sets.mem.{u} M ↑x ↑a →
+        ∃ y,
+          IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} (IU11121.Hull.small.{u} M))
+              (IU16410.push.{u} y (IU16410.push.{u} x s)) p ∧
+            ∀ (z : ↑(IU11121.Hull.E.{u} M)),
+              IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} (IU11121.Hull.small.{u} M))
+                  (IU16410.push.{u} z (IU16410.push.{u} x s)) p →
+                Eq.{u + 1} z y) :
+  ∃ b,
+    ∀ (y : ↑(IU11121.Hull.E.{u} M)),
+      IU16410.Sets.mem.{u} M ↑y ↑b ↔
+        ∃ x,
+          IU16410.Sets.mem.{u} M ↑x ↑a ∧
+            IU16410.Formula.holds.{u} (IU16410.Sets.mem.{u} (IU11121.Hull.small.{u} M))
+              (IU16410.push.{u} y (IU16410.push.{u} x s)) p
+IU11121.Hull.laws.{u} (M : IU16410.Sets.{u}) (L : IU16410.Sets.ZFC.{u} M) :
+  IU16410.Sets.ZFC.{u} (IU11121.Hull.small.{u} M)
+IU11121.Hull.countable_model (h : IU16410.ConZFC) :
+  ∃ A, Countable.{1} (IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A))
+IU11121.Hull.countable_ground (h : IU16410.ConZFC) :
+  ∃ A,
+    Countable.{1} (IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)) ∧
+      ∀ (k j x b ν p : IU16410.Sets.obj.{0} (IU16410.ZFCModel.toSets.{0} A)),
+        IU11121.FairProduct.{0} (IU16410.ZFCModel.toSets.{0} A) k j x b ν →
+          IU11121.Positive.{0} (IU16410.ZFCModel.toSets.{0} A) b ν p →
+            ∃ G, IU11121.GroundFilter.{0} (IU16410.ZFCModel.toSets.{0} A) b ν G ∧ Membership.mem.{0, 0} G p
+IU11121.Colored.fresh.{u} {A B : Type u} (V : A → Set.{u} B)
+  (h : ∀ (a : A), LE.le.{u + 1} (Cardinal.mk.{u} A) (Cardinal.mk.{u} ↑(V a))) :
+  ∃ f, Function.Injective.{u + 1, u + 1} f ∧ ∀ (a : A), Membership.mem.{u, u} (V a) (f a)
+IU11121.Colored.assign.{u} {X D J : Type u} [Nonempty.{u + 1} J] (good : D → Set.{u} X) (allowed : X → D → Set.{u} J)
+  (avoid : X → Set.{u} J) (hd : LE.le.{u + 1} (Cardinal.mk.{u} (Prod.{u, u} D J)) (Cardinal.mk.{u} X))
+  (hx : LT.lt.{u + 1} Cardinal.aleph0.{u} (Cardinal.mk.{u} X))
+  (hgood : ∀ (d : D), LE.le.{u + 1} (Cardinal.mk.{u} X) (Cardinal.mk.{u} ↑(good d)))
+  (room : LE.le.{u + 1} (Cardinal.mk.{u} X) (Cardinal.mk.{u} J))
+  (hlarge :
+    ∀ (x : X) (d : D),
+      Membership.mem.{u, u} (good d) x → LE.le.{u + 1} (Cardinal.mk.{u} X) (Cardinal.mk.{u} ↑(allowed x d)))
+  (hsmall : ∀ (x : X), Set.Countable.{u} (avoid x)) :
+  ∃ index color,
+    Function.Injective.{u + 1, u + 1} index ∧
+      (∀ (x : X), index x ∉ avoid x) ∧
+        ∀ (d : D) (j : J),
+          ∃ x, Membership.mem.{u, u} (good d) x ∧ Eq.{u + 1} (color x) j ∧ Membership.mem.{u, u} (allowed x d) (index x)
+IU11121.Colored.sizeOfUncountable {A : Type} [MeasurableSpace.{0} A] [StandardBorelSpace.{0} A] (h : ¬Countable.{1} A) :
+  Eq.{2} (Cardinal.mk.{0} A) Cardinal.continuum.{0}
+IU11121.Colored.sizeOfBorel (A : Type) [MeasurableSpace.{0} A] [StandardBorelSpace.{0} A] :
+  LE.le.{1} (Cardinal.mk.{0} ↑(Set.ofPred.{0} fun s => MeasurableSet.{0} s)) Cardinal.continuum.{0}
+IU11121.Colored.shared {X J : Type} [MeasurableSpace.{0} X] [StandardBorelSpace.{0} X] [Nonempty.{1} J]
+  (hX : ¬Countable.{1} X) (hJ : Eq.{2} (Cardinal.mk.{0} J) Cardinal.continuum.{0}) (r : J → ↑unitInterval)
+  (support : X → Set.{0} J) (small : ∀ (x : X), Set.Countable.{0} (support x))
+  (hits :
+    ∀ (S : Set.{0} ↑unitInterval),
+      MeasurableSet.{0} S →
+        Ne.{1} (MeasureTheory.MeasureSpace.volume.{0} S) 0 →
+          LE.le.{1} Cardinal.continuum.{0} (Cardinal.mk.{0} ↑(Set.preimage.{0, 0} r S)))
+  (avoidance :
+    ∀ (D : Set.{0} (Prod.{0, 0} X ↑unitInterval)),
+      MeasurableSet.{0} D →
+        ∃ C,
+          Set.Countable.{0} C ∧
+            ∀ (x : X),
+              ∀ j ∉ support x,
+                j ∉ C →
+                  Eq.{1} (MeasureTheory.MeasureSpace.volume.{0} (Set.preimage.{0, 0} (Prod.mk.{0, 0} x) D)) 0 →
+                    Prod.mk.{0, 0} x (r j) ∉ D) :
+  ∃ idx color,
+    Function.Injective.{1, 1} idx ∧
+      (∀ (x : X), idx x ∉ support x) ∧ IU11121.Colored.ColoredSeed (Function.comp.{1, 1, 1} r idx) color
+IU11121.Colored.active_measurable {X Y : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y]
+  (Q : ProbabilityTheory.Kernel.{0, 0} X Y) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q] {D : Set.{0} (Prod.{0, 0} X Y)}
+  (h : MeasurableSet.{0} D) : MeasurableSet.{0} (IU11121.Colored.active Q D)
+IU11121.Colored.active_iff {X Y : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y]
+  (Q : ProbabilityTheory.Kernel.{0, 0} X Y) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q]
+  (μ : MeasureTheory.Measure.{0} X) [MeasureTheory.IsProbabilityMeasure.{0} μ] {D : Set.{0} (Prod.{0, 0} X Y)}
+  (h : MeasurableSet.{0} D) :
+  Eq.{1} ((MeasureTheory.Measure.compProd.{0, 0} μ Q) D) 0 ↔ Eq.{1} (μ (IU11121.Colored.active Q D)) 0
+IU11121.Colored.supporting {X : Type} [MeasurableSpace.{0} X] [StandardBorelSpace.{0} X] {S : Set.{0} X}
+  (h : MeasurableSet.{0} S) (big : ¬Set.Countable.{0} S) :
+  ∃ μ, MeasureTheory.IsProbabilityMeasure.{0} μ ∧ MeasureTheory.NullSingletonClass.{0} μ ∧ Eq.{1} (μ S) 1
+IU11121.Colored.common_ideal {X Y : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] [StandardBorelSpace.{0} X]
+  (Q : ProbabilityTheory.Kernel.{0, 0} X Y) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q] {D : Set.{0} (Prod.{0, 0} X Y)}
+  (h : MeasurableSet.{0} D) :
+  Set.Countable.{0} (IU11121.Colored.active Q D) ↔
+    ∀ (μ : MeasureTheory.Measure.{0} X),
+      MeasureTheory.IsProbabilityMeasure.{0} μ →
+        MeasureTheory.NullSingletonClass.{0} μ → Eq.{1} ((MeasureTheory.Measure.compProd.{0, 0} μ Q) D) 0
+IU11121.Colored.readout {X Y J : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] [StandardBorelSpace.{0} Y]
+  [Nonempty.{1} Y] {s : X → ↑unitInterval} {col : X → J} (hcol : ¬Countable.{1} J)
+  (seed : IU11121.Colored.ColoredSeed s col) (Q : ProbabilityTheory.Kernel.{0, 0} X Y)
+  [ProbabilityTheory.IsMarkovKernel.{0, 0} Q] :
+  ∃ T,
+    Measurable.{0, 0} (Function.uncurry.{0, 0, 1} T) ∧
+      (∀ (x : X), Eq.{1} (MeasureTheory.Measure.map.{0, 0} (T x) MeasureTheory.MeasureSpace.volume.{0}) (Q x)) ∧
+        IU11121.Colored.UniversalTrace Q fun x => T x (s x)
+IU11121.Colored.diffuse_measurable {X Y : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y]
+  [StandardBorelSpace.{0} Y] (Q : ProbabilityTheory.Kernel.{0, 0} X Y) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q] :
+  MeasurableSet.{0} (IU11121.Colored.diffuse Q)
+IU11121.Colored.selector_constraint {X Y : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y]
+  [StandardBorelSpace.{0} Y] (μ : MeasureTheory.Measure.{0} X) [MeasureTheory.IsProbabilityMeasure.{0} μ]
+  (Q : ProbabilityTheory.Kernel.{0, 0} X Y) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q] (g : X → Y)
+  (mg : Measurable.{0, 0} g)
+  (hac :
+    MeasureTheory.Measure.AbsolutelyContinuous.{0}
+      (MeasureTheory.Measure.map.{0, 0} (fun x => Prod.mk.{0, 0} x (g x)) μ)
+      (MeasureTheory.Measure.compProd.{0, 0} μ Q)) :
+  Eq.{1} ((MeasureTheory.Measure.map.{0, 0} (fun x => Prod.mk.{0, 0} x (g x)) μ) (IU11121.Colored.diffuse Q)) 0 ∧
+    ∀ᵐ (x : X) ∂μ, ∃ y, Ne.{1} ((Q x) (Singleton.singleton.{0, 0} y)) 0
+IU11121.Colored.pure_of_no_diffuse {X Y : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y]
+  [StandardBorelSpace.{0} Y] (μ : MeasureTheory.Measure.{0} X) [MeasureTheory.IsProbabilityMeasure.{0} μ]
+  (Q : ProbabilityTheory.Kernel.{0, 0} X Y) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q]
+  (h : Eq.{1} ((MeasureTheory.Measure.compProd.{0, 0} μ Q) (IU11121.Colored.diffuse Q)) 0) :
+  IU11121.Colored.AtomicAE μ Q
+IU11121.Colored.horizontal {X : Type} [MeasurableSpace.{0} X] (μ : MeasureTheory.Measure.{0} X)
+  [MeasureTheory.IsProbabilityMeasure.{0} μ] (reg : IU11121.Colored.SupRegular μ) (A : Set.{0} (Prod.{0, 0} X X))
+  (tr :
+    ∀ (g : X → X),
+      Measurable.{0, 0} g → Eq.{1} (μ (Set.ofPred.{0} fun x => Membership.mem.{0, 0} A (Prod.mk.{0, 0} x (g x)))) 0) :
+  Eq.{1} ((MeasureTheory.Measure.prod.{0, 0} μ μ) A) 0
+IU11121.Colored.trace_realizes {X Y : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y]
+  [MeasurableSingletonClass.{0} X] (Q : ProbabilityTheory.Kernel.{0, 0} X Y) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q]
+  (f : X → Y) (trace : IU11121.Colored.UniversalTrace Q f) (μ : MeasureTheory.Measure.{0} X)
+  [MeasureTheory.IsProbabilityMeasure.{0} μ] [MeasureTheory.NullSingletonClass.{0} μ] :
+  Eq.{1} (InvariantsAndUniversality.MeasureGeometry.rawGraphFamily.{0, 0} μ f) (IU11121.Colored.Principal μ Q)
+IU11121.Colored.extreme_constraint {X Y : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y]
+  [StandardBorelSpace.{0} Y] [Nonempty.{1} Y] (μ : MeasureTheory.Measure.{0} X)
+  [MeasureTheory.IsProbabilityMeasure.{0} μ] (Q : ProbabilityTheory.Kernel.{0, 0} X Y)
+  [ProbabilityTheory.IsMarkovKernel.{0, 0} Q] (f : X → Y)
+  (eq : Eq.{1} (InvariantsAndUniversality.MeasureGeometry.rawGraphFamily.{0, 0} μ f) (IU11121.Colored.Principal μ Q))
+  (θ : MeasureTheory.Measure.{0} (Prod.{0, 0} X Y))
+  (hm : Membership.mem.{0, 0} (InvariantsAndUniversality.MeasureGeometry.rawGraphFamily.{0, 0} μ f) θ)
+  (he :
+    InvariantsAndUniversality.MeasureExtensions.AffineExtremeLift.{0}
+      (InvariantsAndUniversality.MeasureGeometry.rawGraphFamily.{0, 0} μ f) θ) :
+  Eq.{1} (θ (IU11121.Colored.diffuse Q)) 0 ∧ ∀ᵐ (x : X) ∂μ, ∃ y, Ne.{1} ((Q x) (Singleton.singleton.{0, 0} y)) 0
+IU11121.Colored.dense_necessary {X Y : Type} [MeasurableSpace.{0} X] [MeasurableSpace.{0} Y] [StandardBorelSpace.{0} Y]
+  [Nonempty.{1} Y] (μ : MeasureTheory.Measure.{0} X) [MeasureTheory.IsProbabilityMeasure.{0} μ]
+  (Q : ProbabilityTheory.Kernel.{0, 0} X Y) [ProbabilityTheory.IsMarkovKernel.{0, 0} Q] (f : X → Y)
