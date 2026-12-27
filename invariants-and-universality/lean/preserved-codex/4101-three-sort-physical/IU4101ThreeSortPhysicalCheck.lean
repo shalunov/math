@@ -1,0 +1,9 @@
+import IU4101ThreeSortPhysical
+#check IU4101ThreeSortPhysical.edge_index2_code
+#print axioms IU4101ThreeSortPhysical.edge_index2_code
+#check IU4101ThreeSortPhysical.mask_bank2_spec
+#print axioms IU4101ThreeSortPhysical.mask_bank2_spec
+#check IU4101ThreeSortPhysical.render3_code
+#print axioms IU4101ThreeSortPhysical.render3_code
+#check IU4101ThreeSortPhysical.render3_actual
+#print axioms IU4101ThreeSortPhysical.render3_actual

@@ -1,0 +1,13 @@
+import IU4101ThreeSortRectangle
+#check IU4101ThreeSortRectangle.matches3_code
+#print axioms IU4101ThreeSortRectangle.matches3_code
+#check IU4101ThreeSortRectangle.extend_bottom3
+#print axioms IU4101ThreeSortRectangle.extend_bottom3
+#check IU4101ThreeSortRectangle.extend_middle3
+#print axioms IU4101ThreeSortRectangle.extend_middle3
+#check IU4101ThreeSortRectangle.extend_top3
+#print axioms IU4101ThreeSortRectangle.extend_top3
+#check IU4101ThreeSortRectangle.no_initial_demands
+#print axioms IU4101ThreeSortRectangle.no_initial_demands
+#check IU4101ThreeSortRectangle.fill_rectangle3
+#print axioms IU4101ThreeSortRectangle.fill_rectangle3

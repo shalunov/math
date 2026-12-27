@@ -1,0 +1,1 @@
+Actual three-sort simultaneous physical rendering in the unchanged raw original FixedDiagram carrier. Both adjacent edge matrices literal, remaining physical coordinates preserved. Code produced inside the model and concrete raw readback established; not yet third-cut range or Borel end.
