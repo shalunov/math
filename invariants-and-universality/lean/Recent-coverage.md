@@ -623,6 +623,8 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §4.10.2 | [Common-prefix comparison](preserved-codex/4102-common-prefix-comparison/README.md) | Actual pair numbering and per-family ChartTable/FullComparison on the original all-height carrier. Simultaneous remains conditional. |
+| §4.10.1 | [Bottom fusion](preserved-codex/4101-bottom-fusion/README.md), [certificate bank](preserved-codex/4101-bottom-certificates/README.md), [witnessed extension](preserved-codex/4101-witnessed-extension/README.md) | Actual internal graph with exact bottom records, a fixed countable certificate bank, and finite capture. No Borel or full range conclusion. |
 | §13.B.1 | [Finite tables and rank/Borel reading](preserved-codex/13b1-tables-rank-reader/src/IU13BTables.lean) | Local checked coding, agreement and nonreductions; actual ground tabular interpretation and full iteration remain. |
 | §13.B.2 | [Actual internal dyadic stages](preserved-codex/13b2-dyadic-stages/src/DyaStages.lean#L18) | Genuine first and second stages on the original model; no complete trace iteration, properness or numbered result. |
 | §4.10.1 | [IU4101BottomRecords](preserved-codex/4101-bottom-records/IU4101BottomRecords.lean) | Exact bottom-alphabet scope; no higher-rank RangeInto. |

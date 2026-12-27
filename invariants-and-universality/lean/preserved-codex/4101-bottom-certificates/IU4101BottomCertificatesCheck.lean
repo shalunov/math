@@ -1,0 +1,9 @@
+import IU4101BottomCertificates
+#check IU4101BottomCertificates.witness_bank_code
+#check IU4101BottomCertificates.witness_bank_exact
+#check IU4101BottomCertificates.code_cylinder
+#check IU4101BottomCertificates.actual_witness_bank
+#print axioms IU4101BottomCertificates.witness_bank_code
+#print axioms IU4101BottomCertificates.witness_bank_exact
+#print axioms IU4101BottomCertificates.code_cylinder
+#print axioms IU4101BottomCertificates.actual_witness_bank

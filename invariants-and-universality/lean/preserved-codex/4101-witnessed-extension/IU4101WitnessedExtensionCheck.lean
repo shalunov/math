@@ -1,0 +1,15 @@
+import IU4101WitnessedExtension
+#check IU4101WitnessedExtension.slot_small
+#check IU4101WitnessedExtension.word_width_bound
+#check IU4101WitnessedExtension.realize_witness
+#check IU4101WitnessedExtension.actual_witnessed_step
+#check IU4101WitnessedExtension.witnessed_stage_code
+#check IU4101WitnessedExtension.witnessed_stage_exists
+#check IU4101WitnessedExtension.witnessed_stage_to_stage
+#print axioms IU4101WitnessedExtension.slot_small
+#print axioms IU4101WitnessedExtension.word_width_bound
+#print axioms IU4101WitnessedExtension.realize_witness
+#print axioms IU4101WitnessedExtension.actual_witnessed_step
+#print axioms IU4101WitnessedExtension.witnessed_stage_code
+#print axioms IU4101WitnessedExtension.witnessed_stage_exists
+#print axioms IU4101WitnessedExtension.witnessed_stage_to_stage

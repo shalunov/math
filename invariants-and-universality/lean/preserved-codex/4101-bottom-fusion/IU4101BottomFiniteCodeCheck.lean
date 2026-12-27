@@ -1,0 +1,23 @@
+import IU4101BottomFiniteCode
+#check IU4101BottomFiniteCode.printed_index_exact
+#check IU4101BottomFiniteCode.encode_mark
+#check IU4101BottomFiniteCode.record_mark_code
+#check IU4101BottomFiniteCode.stage_exists
+#check IU4101BottomFiniteCode.chosen_stage
+#check IU4101BottomFiniteCode.plan_actual
+#check IU4101BottomFiniteCode.final_board_code
+#check IU4101BottomFiniteCode.completed_bottom_board
+#check IU4101BottomFiniteCode.completed_from_empty
+#check IU4101BottomFiniteCode.actual_bottom_fusion_into_core
+#check IU4101BottomFiniteCode.actual_bottom_image_graph
+#print axioms IU4101BottomFiniteCode.printed_index_exact
+#print axioms IU4101BottomFiniteCode.encode_mark
+#print axioms IU4101BottomFiniteCode.record_mark_code
+#print axioms IU4101BottomFiniteCode.stage_exists
+#print axioms IU4101BottomFiniteCode.chosen_stage
+#print axioms IU4101BottomFiniteCode.plan_actual
+#print axioms IU4101BottomFiniteCode.final_board_code
+#print axioms IU4101BottomFiniteCode.completed_bottom_board
+#print axioms IU4101BottomFiniteCode.completed_from_empty
+#print axioms IU4101BottomFiniteCode.actual_bottom_fusion_into_core
+#print axioms IU4101BottomFiniteCode.actual_bottom_image_graph
