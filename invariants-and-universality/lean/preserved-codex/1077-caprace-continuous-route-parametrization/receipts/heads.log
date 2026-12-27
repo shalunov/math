@@ -1,0 +1,106 @@
++ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true CurveHeads.lean
+@Pattern.route_sequence : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P) (s : D.Survivor),
+  Finite (D.RouteIndex s) ∧
+    D.site ↑s < D.site (D.pair ↑s) ∧
+      D.Follows (D.site ↑s) (D.routeWord s) (D.site (D.pair ↑s)) ∧
+        (∃ n, List.map Prod.fst (D.routeWord s) = Pattern.colours n ∧ (D.routeWord s).length = 2 * n + 1) ∧
+          (D.routeOcc s).Nodup ∧
+            D.routePass s 0 = (Sum.inr (Sum.inr ↑s), true) ∧
+              (∀ (k : ℕ) (h : k < (D.routeWord s).length), D.routePass s ⟨k + 1, ⋯⟩ = D.strokePass ⋯) ∧
+                D.routePass s (Fin.last (D.routeOcc s).length) = (Sum.inr (Sum.inr (D.pair ↑s)), false) ∧
+                  (∀ (k : D.RouteIndex s), D.passEnds (D.routePass s k) = (D.routeAt s ↑k, D.routeAt s (↑k + 1))) ∧
+                    Function.Injective (D.routePiece s) ∧
+                      (∀ (v : D.PageVertex), D.routeVertex s v ↔ ∃ k, D.pageIncident (D.routePiece s k) v) ∧
+                        ∀ (v : D.PageVertex), D.pagePoint v ∈ D.routeImage s ↔ D.routeVertex s v
+@Pattern.surviving_chains : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P),
+  Finite D.Survivor ∧
+    (∀ (a : D.Address), D.site a ≠ D.site (D.pair a) ∧ ∃! s, a = ↑s ∨ a = D.pair ↑s) ∧
+      (∀ (s t : D.Survivor), ∀ i ∈ D.routeOcc s, i ∈ D.routeOcc t → s = t) ∧
+        (∀ (s : D.Survivor) (i j : D.RouteIndex s),
+            i < j →
+              ∀ (p : ℝ × ℝ),
+                D.OnPiece (D.routePiece s i) p ∧ D.OnPiece (D.routePiece s j) p ↔
+                  ↑i + 1 = ↑j ∧ p = D.pagePoint (D.routeAt s ↑j) ∨
+                    ↑i = 0 ∧
+                      ↑j = (D.routeOcc s).length ∧
+                        D.faceLabel ↑s = D.faceLabel (D.pair ↑s) ∧ p = D.pagePoint (Sum.inr (D.faceLabel ↑s))) ∧
+          (∀ (s t : D.Survivor),
+              s ≠ t →
+                ∀ (p : ℝ × ℝ),
+                  p ∈ D.routeImage s ∧ p ∈ D.routeImage t ↔
+                    ∃ q, D.hasCenter s q ∧ D.hasCenter t q ∧ p = D.pagePoint (Sum.inr q)) ∧
+            (∀ (i : D.Occ), i ∈ D.unusedOcc ↔ ∀ (s : D.Survivor), i ∉ D.routeOcc s) ∧
+              ∀ i ∈ D.unusedOcc, D.StemOcc i ∧ ∀ (c : Pattern.Hue), ∃! j, D.Stroke c i j ∧ j ∈ D.unusedOcc
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.passEnds : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : Pattern P) → D.Pass → D.PageVertex × D.PageVertex :=
+fun {G} [Group G] {f} {x} {r} {P} D p => if p.2 = true then D.pageEnds p.1 else (D.pageEnds p.1).swap
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.OnPiece : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → (D : Pattern P) → D.PagePiece → ℝ × ℝ → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match (motive := D.PagePiece → ℝ × ℝ → Prop) x_1 with
+  | Sum.inl e => D.OnArc e
+  | Sum.inr (Sum.inl e) => D.OnArc e
+  | Sum.inr (Sum.inr a) => D.OnSpoke a
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.OnArc : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : Pattern P) → {c : Pattern.Hue} → D.PageArc c → ℝ × ℝ → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D {c} e p =>
+  D.posX (↑e).1 ≤ p.1 ∧ p.1 ≤ D.posX (↑e).2 ∧ p.2 = Pattern.pageSign c (D.arcHeight e p.1)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.spokePoint : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} → (D : Pattern P) → D.Address → ℝ → ℝ × ℝ :=
+fun {G} [Group G] {f} {x} {r} {P} D a t => ((1 - t) * D.centerX (D.faceLabel a) + t * D.posX (D.site a), (t - 1) / 2)
+@Pattern.image_mem : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : Pattern P) (s : D.Survivor) (p : ℝ × ℝ), p ∈ D.routeImage s ↔ ∃ k, D.OnPiece (D.routePiece s k) p
+@Pattern.no_survivors : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : Pattern P),
+  IsEmpty D.Address → IsEmpty D.Survivor ∧ D.unusedOcc = Set.univ
+@ContinuousOn.union_of_isClosed : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α]
+  [inst_1 : TopologicalSpace β] {s t : Set α} {f : α → β},
+  ContinuousOn f s → ContinuousOn f t → IsClosed s → IsClosed t → ContinuousOn f (s ∪ t)
+@ContinuousOn.congr : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α] [inst_1 : TopologicalSpace β]
+  {f g : α → β} {s : Set α}, ContinuousOn f s → Set.EqOn g f s → ContinuousOn g s
+@Continuous.prodMk : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {f : Z → X} {g : Z → Y},
+  Continuous f → Continuous g → Continuous fun x => (f x, g x)
+@isClosed_Icc : ∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : Preorder α] [t : OrderClosedTopology α]
+  {a b : α}, IsClosed (Set.Icc a b)
+@Continuous.mul : ∀ {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : Mul M] [ContinuousMul M] {X : Type u_2}
+  [inst_3 : TopologicalSpace X] {f g : X → M}, Continuous f → Continuous g → Continuous (f * g)
+@Continuous.sub : ∀ {G : Type u_1} {X : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace G]
+  [inst_2 : Sub G] [ContinuousSub G] {f g : X → G}, Continuous f → Continuous g → Continuous (f - g)
+@Set.mem_iUnion : ∀ {α : Type u_1} {ι : Sort u_2} {x : α} {s : ι → Set α}, x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i
+@Finset.set_biUnion_insert : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq α] (a : α) (s : Finset α)
+  (t : α → Set β), ⋃ x ∈ insert a s, t x = t a ∪ ⋃ x ∈ s, t x
+@mul_right_cancel₀ : ∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [IsRightCancelMulZero M₀] {a b c : M₀},
+  b ≠ 0 → a * b = c * b → a = c
+@Nat.cast_le : ∀ {α : Type u_1} [inst : AddMonoidWithOne α] [inst_1 : PartialOrder α] [AddLeftMono α] [ZeroLEOneClass α]
+  [CharZero α] {m n : ℕ}, ↑m ≤ ↑n ↔ m ≤ n
++ sha256sum CurveHeads.lean
+b4007a2b5a6ff8d9789c1f7e3abab829aa4958ac63ec56a913882bf64ac35b6d  CurveHeads.lean
++ echo 'lean exit=0'
+lean exit=0

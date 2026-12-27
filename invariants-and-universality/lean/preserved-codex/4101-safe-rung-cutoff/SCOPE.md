@@ -1,0 +1,1 @@
+§4.10.1 scoped: all rungs past one genuine internally finite cutoff on the original arbitrary ordinal limit ladder are neither equal nor adjacent (either direction) to any occupied active rank. Cutoff also preserves old lower bound. This discharges rank avoidance, not path separation, matching, or arbitrary dense Core.

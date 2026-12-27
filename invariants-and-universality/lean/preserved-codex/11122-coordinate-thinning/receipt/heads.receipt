@@ -1,0 +1,198 @@
+command lean --trust=0 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Ddebug.skipKernelTC=false -j3 --stdin <receipt/heads.stdin
+LEAN_PATH original-workspace/thinning/obj:original-workspace/residual/obj:original-workspace/atomroster/obj:original-workspace/atomtier/obj:original-workspace/intervalprice/obj:original-workspace/coverlower/obj:original-workspace/openprice/obj:original-workspace/rational/obj:original-workspace/binary/obj:original-workspace/chart/obj:original-workspace/serial/obj:original-workspace/signed/obj:original-workspace/approx/obj:original-workspace/reader/obj:original-workspace/claim/math/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Cli/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/Qq/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/aesop/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/batteries/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/importGraph/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/plausible/.lake/build/lib/lean:original-workspace/claim/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+input receipt/heads.stdin f42ad2efb5dcaca323af2851e7e37ef2a6bcbab1f775ca8aa0fa02c268e5e5d0
+input obj/IU11122CoordinateThinning.olean b88e4860c46d2ce6f92de8c0836e403a48832353b982dc2857ccdfe7ec54d443
+def IU11122.UniversallyNullOn : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → Prop :=
+fun V S c Z =>
+  ∀ (h : V.obj),
+    IU11121.Probability V.toSets S c h →
+      IU11121.Atomless V.toSets S h →
+        ∀ (ε : V.obj),
+          IU11121.Cut V.toSets ε → ε ≠ V.empty → ∃ H, V.mem H c ∧ V.sub Z H ∧ IU11121.LT V.toSets (V.app h H) ε
+def IU11122.ReciprocalCover : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V Z h zero one m H =>
+  V.sub Z H ∧
+    ∃ t,
+      V.atPair h H t ∧
+        (m ≠ zero → ∃ e, (∀ (q : V.obj), V.mem q e ↔ IU11121.ProductSpace.Low V one m q) ∧ V.sub t e ∧ t ≠ e)
+IU11122.dReciprocalCover : ∀ (V : IU16410.ZFCModel) (Z h zeroIdx one m H : ℕ),
+  V.D fun s => IU11122.ReciprocalCover V (s Z) (s h) (s zeroIdx) (s one) (s m) (s H)
+@IU11122.reciprocal_covers : ∀ {V : IU16410.ZFCModel} {S c Z h : V.obj},
+  V.sub Z S →
+    IU11122.UniversallyNullOn V S c Z →
+      IU11121.Probability V.toSets S c h →
+        IU11121.Atomless V.toSets S h →
+          ∃ F,
+            V.Map F V.omega c ∧
+              (∀ (n : V.obj), V.mem n V.omega → V.sub Z (V.app F n)) ∧
+                ∀ (m : IU11121.ProductSpace.N V),
+                  0 < m → ∃ e, IU11121.ProductSpace.Weight 1 m e ∧ IU11121.LT V.toSets (V.app h (V.app F m.val)) e
+@IU11122.cover_intersection : ∀ {V : IU16410.ZFCModel} {S c F : V.obj},
+  IU11121.Sigma V.toSets S c →
+    V.Map F V.omega c →
+      ∃ H, V.mem H c ∧ ∀ (z : V.obj), V.mem z H ↔ V.mem z S ∧ ∀ (n : V.obj), V.mem n V.omega → V.mem z (V.app F n)
+@IU11122.universal_null_hull : ∀ {V : IU16410.ZFCModel} {S c Z h : V.obj},
+  V.sub Z S →
+    IU11122.UniversallyNullOn V S c Z →
+      IU11121.Probability V.toSets S c h →
+        IU11121.Atomless V.toSets S h → ∃ H, V.mem H c ∧ V.sub Z H ∧ V.app h H = V.empty
+@IU11122.off_atom_hull : ∀ {V : IU16410.ZFCModel} {S c η Z : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      V.sub Z S →
+        IU11122.UniversallyNullOn V S c Z →
+          IU11121.Probability V.toSets S c η →
+            ∃ B H,
+              (∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ V.app η (V.singleton z) ≠ V.empty) ∧
+                V.AtMost B V.omega ∧
+                  V.mem B c ∧
+                    V.mem H c ∧
+                      V.app η H = V.empty ∧
+                        IU11121.Disjoint V.toSets H B ∧ ∀ (z : V.obj), V.mem z Z → ¬V.mem z B → V.mem z H
+structure IU11122.SymbolPatch (V : IU16410.ZFCModel) (X b μ S c Z f B D : V.obj) : Prop
+number of parameters: 10
+fields:
+  IU11122.SymbolPatch.small : V.AtMost B V.omega
+  IU11122.SymbolPatch.atoms_event : V.mem B c
+  IU11122.SymbolPatch.event : V.mem D b
+  IU11122.SymbolPatch.zero : V.app μ D = V.empty
+  IU11122.SymbolPatch.law : ∃ η H,
+      IU11121.Probability V.toSets S c η ∧
+        IU11122.PushLaw V X b μ c f η ∧
+          (∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ V.app η (V.singleton z) ≠ V.empty) ∧
+            V.mem H c ∧
+              V.app η H = V.empty ∧
+                IU11121.Disjoint V.toSets H B ∧
+                  (∀ (z : V.obj), V.mem z Z → ¬V.mem z B → V.mem z H) ∧ IU11121.Pre V.toSets X f H D
+constructor:
+  IU11122.SymbolPatch.mk {V : IU16410.ZFCModel} {X b μ S c Z f B D : V.obj} (small : V.AtMost B V.omega)
+    (atoms_event : V.mem B c) (event : V.mem D b) (zero : V.app μ D = V.empty)
+    (law :
+      ∃ η H,
+        IU11121.Probability V.toSets S c η ∧
+          IU11122.PushLaw V X b μ c f η ∧
+            (∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ V.app η (V.singleton z) ≠ V.empty) ∧
+              V.mem H c ∧
+                V.app η H = V.empty ∧
+                  IU11121.Disjoint V.toSets H B ∧
+                    (∀ (z : V.obj), V.mem z Z → ¬V.mem z B → V.mem z H) ∧ IU11121.Pre V.toSets X f H D) :
+    IU11122.SymbolPatch V X b μ S c Z f B D
+@IU11122.symbol_patch : ∀ {V : IU16410.ZFCModel} {X b μ S c Z f : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      V.sub Z S →
+        IU11122.UniversallyNullOn V S c Z →
+          IU11121.Probability V.toSets X b μ →
+            IU11121.Meas V.toSets X b S c f → ∃ B D, IU11122.SymbolPatch V X b μ S c Z f B D
+@IU11122.symbol_retained : ∀ {V : IU16410.ZFCModel} {X b μ S c Z f B D x : V.obj},
+  IU11122.SymbolPatch V X b μ S c Z f B D → V.mem x X → ¬V.mem x D → V.mem (V.app f x) Z → V.mem (V.app f x) B
+def IU11122.FiberAtoms : (V : IU16410.ZFCModel) → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V X b μ S f zero B =>
+  ∀ (z : V.obj),
+    V.mem z B ↔
+      V.mem z S ∧
+        ∃ a e t,
+          (∀ (y : V.obj), V.mem y a ↔ y = z) ∧
+            V.mem e b ∧ IU11121.ProductSpace.Pull V X f a e ∧ V.atPair μ e t ∧ t ≠ zero
+IU11122.dFiberAtoms : ∀ (V : IU16410.ZFCModel) (X b μ S f nilIdx B : ℕ),
+  V.D fun s => IU11122.FiberAtoms V (s X) (s b) (s μ) (s S) (s f) (s nilIdx) (s B)
+@IU11122.fiber_atoms_iff : ∀ {V : IU16410.ZFCModel} {X b μ S c η f B : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11121.Probability V.toSets X b μ →
+        IU11121.Meas V.toSets X b S c f →
+          IU11122.PushLaw V X b μ c f η →
+            (IU11122.FiberAtoms V X b μ S f V.empty B ↔
+              ∀ (z : V.obj), V.mem z B ↔ V.mem z S ∧ V.app η (V.singleton z) ≠ V.empty)
+def IU11122.PatchFormula : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V X b μ S c Z f zero B D =>
+  IU11122.FiberAtoms V X b μ S f zero B ∧
+    V.mem D b ∧
+      V.atPair μ D zero ∧
+        ∃ H,
+          V.mem H c ∧
+            IU11121.Disjoint V.toSets H B ∧
+              (∀ (z : V.obj), V.mem z Z → ¬V.mem z B → V.mem z H) ∧ IU11121.ProductSpace.Pull V X f H D
+IU11122.dPatchFormula : ∀ (V : IU16410.ZFCModel) (X b μ S c Z f nilIdx B D : ℕ),
+  V.D fun s => IU11122.PatchFormula V (s X) (s b) (s μ) (s S) (s c) (s Z) (s f) (s nilIdx) (s B) (s D)
+@IU11122.patch_formula_iff : ∀ {V : IU16410.ZFCModel} {X b μ S c Z f B D : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      IU11121.Probability V.toSets X b μ →
+        IU11121.Meas V.toSets X b S c f →
+          (IU11122.PatchFormula V X b μ S c Z f V.empty B D ↔ IU11122.SymbolPatch V X b μ S c Z f B D)
+def IU11122.PatchPair : (V : IU16410.ZFCModel) →
+  V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → V.obj → Prop :=
+fun V F X b μ S c Z zero n w =>
+  ∃ f B D, V.atPair F n f ∧ w = V.ordered B D ∧ IU11122.PatchFormula V X b μ S c Z f zero B D
+IU11122.dPatchPair : ∀ (V : IU16410.ZFCModel) (F X b μ S c Z nilIdx n w : ℕ),
+  V.D fun s => IU11122.PatchPair V (s F) (s X) (s b) (s μ) (s S) (s c) (s Z) (s nilIdx) (s n) (s w)
+@IU11122.separate_patch_pairs : ∀ {V : IU16410.ZFCModel} {b A T g : V.obj},
+  V.Product A b T →
+    V.Map g V.omega T →
+      ∃ E D,
+        V.Map E V.omega A ∧
+          V.Map D V.omega b ∧ ∀ (n : V.obj), V.mem n V.omega → V.app g n = V.ordered (V.app E n) (V.app D n)
+@IU11122.symbol_patch_roster : ∀ {V : IU16410.ZFCModel} {X b μ S c Z F K : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      V.sub Z S →
+        IU11122.UniversallyNullOn V S c Z →
+          IU11121.Probability V.toSets X b μ →
+            V.Map F V.omega K →
+              (∀ (n : V.obj), V.mem n V.omega → IU11121.Meas V.toSets X b S c (V.app F n)) →
+                ∃ E D,
+                  V.Map E V.omega (V.power S) ∧
+                    V.Map D V.omega b ∧
+                      ∀ (n : V.obj),
+                        V.mem n V.omega → IU11122.SymbolPatch V X b μ S c Z (V.app F n) (V.app E n) (V.app D n)
+@IU11122.null_patch_step : ∀ {V : IU16410.ZFCModel} {X b μ A T D : V.obj},
+  IU11121.Probability V.toSets X b μ →
+    V.mem A b →
+      V.mem D b →
+        V.mem T b → IU11121.UnionOf V.toSets A D T → V.app μ A = V.empty → V.app μ D = V.empty → V.app μ T = V.empty
+@IU11122.null_patch_prefixes : ∀ {V : IU16410.ZFCModel} {X b μ D g : V.obj},
+  IU11121.Probability V.toSets X b μ →
+    V.Map D V.omega b →
+      (∀ (n : V.obj), V.mem n V.omega → V.app μ (V.app D n) = V.empty) →
+        IU11121.ProductSpace.Prefixes V b D g → ∀ (n : V.obj), V.mem n V.omega → V.app μ (V.app g n) = V.empty
+@IU11122.null_patch_union : ∀ {V : IU16410.ZFCModel} {X b μ D : V.obj},
+  IU11121.Probability V.toSets X b μ →
+    V.Map D V.omega b →
+      (∀ (n : V.obj), V.mem n V.omega → V.app μ (V.app D n) = V.empty) →
+        ∃ H, V.mem H b ∧ IU11121.UnionSeq V.toSets D H ∧ V.app μ H = V.empty
+@IU11122.symbol_atom_union : ∀ {V : IU16410.ZFCModel} {S E : V.obj},
+  V.Map E V.omega (V.power S) →
+    (∀ (n : V.obj), V.mem n V.omega → V.AtMost (V.app E n) V.omega) →
+      ∃ B, IU11121.UnionSeq V.toSets E B ∧ V.AtMost B V.omega
+@IU11122.coordinate_thinning : ∀ {V : IU16410.ZFCModel} {X b μ S c Z F K : V.obj},
+  (∀ (z : V.obj), V.mem z S ↔ IU11122.SignedCut V z) →
+    IU11122.Rays V S c →
+      V.sub Z S →
+        IU11122.UniversallyNullOn V S c Z →
+          IU11121.Probability V.toSets X b μ →
+            V.Map F V.omega K →
+              (∀ (n : V.obj), V.mem n V.omega → IU11121.Meas V.toSets X b S c (V.app F n)) →
+                ∃ E D B H C,
+                  V.Map E V.omega (V.power S) ∧
+                    V.Map D V.omega b ∧
+                      (∀ (n : V.obj),
+                          V.mem n V.omega → IU11122.SymbolPatch V X b μ S c Z (V.app F n) (V.app E n) (V.app D n)) ∧
+                        IU11121.UnionSeq V.toSets E B ∧
+                          V.AtMost B V.omega ∧
+                            V.mem B c ∧
+                              IU11121.UnionSeq V.toSets D H ∧
+                                V.mem H b ∧
+                                  V.app μ H = V.empty ∧
+                                    (∀ (z : V.obj), V.mem z C ↔ V.mem z Z ∧ V.mem z B) ∧
+                                      V.sub C Z ∧
+                                        V.AtMost C V.omega ∧
+                                          V.mem C c ∧
+                                            ∀ (x : V.obj),
+                                              V.mem x X →
+                                                ¬V.mem x H →
+                                                  ∀ (n : V.obj),
+                                                    V.mem n V.omega →
+                                                      (V.mem (V.app (V.app F n) x) Z ↔ V.mem (V.app (V.app F n) x) C)
+exit 0

@@ -1,0 +1,652 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o original-workspace/seeddev/curves/verified.7jjeBL1L/Audit1077Curves.olean Audit1077Curves.lean
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) →
+              {c : IU1077.Cap.Development.Incidence.Sewing.Pattern.Hue} → D.PageArc c → ℝ → ℝ × ℝ :=
+fun {G} [Group G] {f} {x} {r} {P} D {c} e t =>
+  have X := D.posX (↑e).1 + t * (D.posX (↑e).2 - D.posX (↑e).1);
+  (X, IU1077.Cap.Development.Incidence.Sewing.Pattern.pageSign c (D.arcHeight e X))
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.PagePiece → ℝ → ℝ × ℝ :=
+fun {G} [Group G] {f} {x} {r} {P} D x_1 =>
+  match (motive := D.PagePiece → ℝ → ℝ × ℝ) x_1 with
+  | Sum.inl e => D.arcCurve e
+  | Sum.inr (Sum.inl e) => D.arcCurve e
+  | Sum.inr (Sum.inr a) => D.spokePoint a
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Pass → ℝ → ℝ × ℝ :=
+fun {G} [Group G] {f} {x} {r} {P} D b t => D.pieceCurve b.1 (if b.2 = true then t else 1 - t)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Survivor → ℝ :=
+fun {G} [Group G] {f} {x} {r} {P} D s => ↑(D.routeOcc s).length + 1
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → (s : D.Survivor) → D.RouteIndex s → Set ℝ :=
+fun {G} [Group G] {f} {x} {r} {P} D s k => Set.Icc (↑↑k) (↑↑k + 1)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → (s : D.Survivor) → D.RouteIndex s → ℝ → ℝ × ℝ :=
+fun {G} [Group G] {f} {x} {r} {P} D s k t => D.passCurve (D.routePass s k) (t - ↑↑k)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Survivor → ℝ → ℝ × ℝ :=
+fun {G} [Group G] {f} {x} {r} {P} D s t =>
+  if h : ∃ k, t ∈ D.passInterval s k then D.translatedPass s h.choose t else (0, 0)
+def IU1077.Cap.Development.Incidence.Sewing.Pattern.atCenterTime : {G : Type} →
+  [inst : Group G] →
+    {f : IU1077.Cap.E →* G} →
+      {x : IU1077.Cap.Development.Incidence.Node f} →
+        {r : List (IU1077.Cap.Development.Incidence.Dart f)} →
+          {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} →
+            (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) → D.Survivor → D.SignedFace → ℝ → Prop :=
+fun {G} [Group G] {f} {x} {r} {P} D s q t =>
+  t = 0 ∧ q = D.faceLabel ↑s ∨ t = D.routeDuration s ∧ q = D.faceLabel (D.pair ↑s)
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_continuous : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) {c : IU1077.Cap.Development.Incidence.Sewing.Pattern.Hue}
+  (e : D.PageArc c), Continuous (D.arcCurve e)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_injective : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) {c : IU1077.Cap.Development.Incidence.Sewing.Pattern.Hue}
+  (e : D.PageArc c), Function.Injective (D.arcCurve e)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_ends : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  {c : IU1077.Cap.Development.Incidence.Sewing.Pattern.Hue} (e : D.PageArc c),
+  D.arcCurve e 0 = D.pagePoint (Sum.inl (↑e).1) ∧ D.arcCurve e 1 = D.pagePoint (Sum.inl (↑e).2)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_image : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  {c : IU1077.Cap.Development.Incidence.Sewing.Pattern.Hue} (e : D.PageArc c) (p : ℝ × ℝ),
+  p ∈ D.arcCurve e '' Set.Icc 0 1 ↔ D.OnArc e p
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.spokePoint_continuous : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (a : D.Address), Continuous (D.spokePoint a)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.spokePoint_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_continuous : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (e : D.PagePiece), Continuous (D.pieceCurve e)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_injective : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (e : D.PagePiece), Function.Injective (D.pieceCurve e)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_ends : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (e : D.PagePiece), D.pieceCurve e 0 = D.pagePoint (D.pageEnds e).1 ∧ D.pieceCurve e 1 = D.pagePoint (D.pageEnds e).2
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_image : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (e : D.PagePiece) (p : ℝ × ℝ),
+  p ∈ D.pieceCurve e '' Set.Icc 0 1 ↔ D.OnPiece e p
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_continuous : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (b : D.Pass), Continuous (D.passCurve b)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_injective : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (b : D.Pass), Function.Injective (D.passCurve b)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_ends : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (b : D.Pass), D.passCurve b 0 = D.pagePoint (D.passEnds b).1 ∧ D.passCurve b 1 = D.pagePoint (D.passEnds b).2
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_image : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (b : D.Pass), D.passCurve b '' Set.Icc 0 1 = {p | D.OnPiece b.1 p}
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+IU1077.Cap.Development.Incidence.Sewing.Pattern.unit_cover_index : ∀ (n : ℕ) {t : ℝ},
+  t ∈ Set.Icc 0 (↑n + 1) → ∃ k, t ∈ Set.Icc (↑↑k) (↑↑k + 1)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.unit_cover_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration_eq : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor),
+  D.routeDuration s = ↑(Fintype.card (D.RouteIndex s))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration_pos : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor), 0 < D.routeDuration s
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_start : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  ↑↑k ∈ D.passInterval s k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_end : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  ↑↑k + 1 ∈ D.passInterval s k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_iff : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s) (t : ℝ),
+  t ∈ D.passInterval s k ↔ t - ↑↑k ∈ Set.Icc 0 1
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_add : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s) {u : ℝ},
+  u ∈ Set.Icc 0 1 → ↑↑k + u ∈ D.passInterval s k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_subset : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  D.passInterval s k ⊆ Set.Icc 0 (D.routeDuration s)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_cover : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor),
+  Set.Icc 0 (D.routeDuration s) = ⋃ k, D.passInterval s k
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_overlap : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) {i j : D.RouteIndex s},
+  i < j → ∀ (t : ℝ), t ∈ D.passInterval s i ∧ t ∈ D.passInterval s j ↔ ↑i + 1 = ↑j ∧ t = ↑↑j
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_continuous : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  Continuous (D.translatedPass s k)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_injective : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  Function.Injective (D.translatedPass s k)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_ends : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  D.translatedPass s k ↑↑k = D.pagePoint (D.routeAt s ↑k) ∧
+    D.translatedPass s k (↑↑k + 1) = D.pagePoint (D.routeAt s (↑k + 1))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_image : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  D.translatedPass s k '' D.passInterval s k = {p | D.OnPiece (D.routePiece s k) p}
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_joint : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) {i j : D.RouteIndex s},
+  ↑i + 1 = ↑j →
+    D.translatedPass s i ↑↑j = D.pagePoint (D.routeAt s ↑j) ∧ D.translatedPass s j ↑↑j = D.pagePoint (D.routeAt s ↑j)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_agree : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) {i j : D.RouteIndex s} {t : ℝ},
+  t ∈ D.passInterval s i → t ∈ D.passInterval s j → D.translatedPass s i t = D.translatedPass s j t
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_agree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_on : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (s : D.Survivor) {k : D.RouteIndex s} {t : ℝ}, t ∈ D.passInterval s k → D.routeCurve s t = D.translatedPass s k t
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_restrict : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s) {u : ℝ},
+  u ∈ Set.Icc 0 1 → D.routeCurve s (↑↑k + u) = D.passCurve (D.routePass s k) u
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_pass_ends : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  D.routeCurve s ↑↑k = D.pagePoint (D.routeAt s ↑k) ∧ D.routeCurve s (↑↑k + 1) = D.pagePoint (D.routeAt s (↑k + 1))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_pass_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_ends : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P)
+  (s : D.Survivor),
+  D.routeCurve s 0 = D.pagePoint (Sum.inr (D.faceLabel ↑s)) ∧
+    D.routeCurve s (D.routeDuration s) = D.pagePoint (Sum.inr (D.faceLabel (D.pair ↑s)))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_paste : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (A : Finset (D.RouteIndex s)),
+  IsClosed (⋃ k ∈ A, D.passInterval s k) ∧ ContinuousOn (D.routeCurve s) (⋃ k ∈ A, D.passInterval s k)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_paste' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_continuous : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor),
+  ContinuousOn (D.routeCurve s) (Set.Icc 0 (D.routeDuration s))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_block_image : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  D.routeCurve s '' D.passInterval s k = {p | D.OnPiece (D.routePiece s k) p}
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_block_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_image : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor),
+  D.routeCurve s '' Set.Icc 0 (D.routeDuration s) = D.routeImage s
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_pass_inj : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (k : D.RouteIndex s),
+  Set.InjOn (D.routeCurve s) (D.passInterval s k)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_pass_inj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_piece : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) {k : D.RouteIndex s} {t : ℝ},
+  t ∈ D.passInterval s k → D.OnPiece (D.routePiece s k) (D.routeCurve s t)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_piece' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_ordered : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) {i j : D.RouteIndex s},
+  i < j →
+    ∀ {t u : ℝ},
+      t ∈ D.passInterval s i →
+        u ∈ D.passInterval s j →
+          D.routeCurve s t = D.routeCurve s u →
+            ↑i + 1 = ↑j ∧ t = ↑↑j ∧ u = ↑↑j ∨
+              ↑i = 0 ∧
+                ↑j = (D.routeOcc s).length ∧ D.faceLabel ↑s = D.faceLabel (D.pair ↑s) ∧ t = 0 ∧ u = D.routeDuration s
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_closes : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor),
+  D.routeCurve s 0 = D.routeCurve s (D.routeDuration s) ↔ D.faceLabel ↑s = D.faceLabel (D.pair ↑s)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_closes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_eq_iff : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) {t u : ℝ},
+  t ∈ Set.Icc 0 (D.routeDuration s) →
+    u ∈ Set.Icc 0 (D.routeDuration s) →
+      (D.routeCurve s t = D.routeCurve s u ↔
+        t = u ∨
+          D.faceLabel ↑s = D.faceLabel (D.pair ↑s) ∧ (t = 0 ∧ u = D.routeDuration s ∨ t = D.routeDuration s ∧ u = 0))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_inj_of_ne : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor),
+  D.faceLabel ↑s ≠ D.faceLabel (D.pair ↑s) → Set.InjOn (D.routeCurve s) (Set.Icc 0 (D.routeDuration s))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_inj_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_half_open : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor),
+  Set.InjOn (D.routeCurve s) (Set.Ico 0 (D.routeDuration s))
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_half_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_center : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor) (q : D.SignedFace) {t : ℝ},
+  t ∈ Set.Icc 0 (D.routeDuration s) → (D.routeCurve s t = D.pagePoint (Sum.inr q) ↔ D.atCenterTime s q t)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_intersection : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s v : D.Survivor),
+  s ≠ v →
+    ∀ (p : ℝ × ℝ),
+      p ∈ D.routeCurve s '' Set.Icc 0 (D.routeDuration s) ∧ p ∈ D.routeCurve v '' Set.Icc 0 (D.routeDuration v) ↔
+        ∃ q, D.hasCenter s q ∧ D.hasCenter v q ∧ p = D.pagePoint (Sum.inr q)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_intersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_between : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s v : D.Survivor),
+  s ≠ v →
+    ∀ {t u : ℝ},
+      t ∈ Set.Icc 0 (D.routeDuration s) →
+        u ∈ Set.Icc 0 (D.routeDuration v) →
+          (D.routeCurve s t = D.routeCurve v u ↔ ∃ q, D.atCenterTime s q t ∧ D.atCenterTime v q u)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_curves : ∀ {G : Type} [inst : Group G] {f : IU1077.Cap.E →* G}
+  {x : IU1077.Cap.Development.Incidence.Node f} {r : List (IU1077.Cap.Development.Incidence.Dart f)}
+  {P : IU1077.Cap.Development.Incidence.PreDiagram f x r} (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  IsEmpty D.Survivor → ⋃ v, D.routeCurve v '' Set.Icc 0 (D.routeDuration v) = ∅
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_curves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.pass_parametrization : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (b : D.Pass),
+  Continuous (D.passCurve b) ∧
+    Set.InjOn (D.passCurve b) (Set.Icc 0 1) ∧
+      D.passCurve b 0 = D.pagePoint (D.passEnds b).1 ∧
+        D.passCurve b 1 = D.pagePoint (D.passEnds b).2 ∧ D.passCurve b '' Set.Icc 0 1 = {p | D.OnPiece b.1 p}
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.pass_parametrization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.route_parametrization : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P) (s : D.Survivor),
+  have N := D.routeDuration s;
+  have γ := D.routeCurve s;
+  N = ↑((D.routeOcc s).length + 1) ∧
+    0 < N ∧
+      Set.Icc 0 N = ⋃ k, D.passInterval s k ∧
+        (∀ (i j : D.RouteIndex s),
+            i < j → ∀ (t : ℝ), t ∈ D.passInterval s i ∧ t ∈ D.passInterval s j ↔ ↑i + 1 = ↑j ∧ t = ↑↑j) ∧
+          (∀ (k : D.RouteIndex s),
+              (∀ u ∈ Set.Icc 0 1, γ (↑↑k + u) = D.passCurve (D.routePass s k) u) ∧
+                γ ↑↑k = D.pagePoint (D.routeAt s ↑k) ∧
+                  γ (↑↑k + 1) = D.pagePoint (D.routeAt s (↑k + 1)) ∧
+                    γ '' D.passInterval s k = {p | D.OnPiece (D.routePiece s k) p}) ∧
+            ContinuousOn γ (Set.Icc 0 N) ∧
+              γ '' Set.Icc 0 N = D.routeImage s ∧
+                γ 0 = D.pagePoint (Sum.inr (D.faceLabel ↑s)) ∧
+                  γ N = D.pagePoint (Sum.inr (D.faceLabel (D.pair ↑s))) ∧
+                    ∀ t ∈ Set.Icc 0 N,
+                      ∀ u ∈ Set.Icc 0 N,
+                        γ t = γ u ↔ t = u ∨ D.faceLabel ↑s = D.faceLabel (D.pair ↑s) ∧ (t = 0 ∧ u = N ∨ t = N ∧ u = 0)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.route_parametrization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@IU1077.Cap.Development.Incidence.Sewing.Pattern.surviving_curves : ∀ {G : Type} [inst : Group G]
+  {f : IU1077.Cap.E →* G} {x : IU1077.Cap.Development.Incidence.Node f}
+  {r : List (IU1077.Cap.Development.Incidence.Dart f)} {P : IU1077.Cap.Development.Incidence.PreDiagram f x r}
+  (D : IU1077.Cap.Development.Incidence.Sewing.Pattern P),
+  (∀ (s v : D.Survivor),
+      s ≠ v →
+        ∀ (p : ℝ × ℝ),
+          p ∈ D.routeCurve s '' Set.Icc 0 (D.routeDuration s) ∧ p ∈ D.routeCurve v '' Set.Icc 0 (D.routeDuration v) ↔
+            ∃ q, D.hasCenter s q ∧ D.hasCenter v q ∧ p = D.pagePoint (Sum.inr q)) ∧
+    (∀ (s v : D.Survivor),
+        s ≠ v →
+          ∀ t ∈ Set.Icc 0 (D.routeDuration s),
+            ∀ u ∈ Set.Icc 0 (D.routeDuration v),
+              D.routeCurve s t = D.routeCurve v u ↔ ∃ q, D.atCenterTime s q t ∧ D.atCenterTime v q u) ∧
+      (IsEmpty D.Address → IsEmpty D.Survivor) ∧
+        (IsEmpty D.Survivor → ⋃ s, D.routeCurve s '' Set.Icc 0 (D.routeDuration s) = ∅)
+'IU1077.Cap.Development.Incidence.Sewing.Pattern.surviving_curves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Standard axiom audit passed on 67 declarations across 8 modules.
+CLOSED IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_injective
+AXIOMS IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_injective #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_ends
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_ends #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_ends
+AXIOMS IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_ends #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_restrict
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_restrict #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_continuous
+AXIOMS IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_continuous #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_piece
+AXIOMS IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_piece #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_paste
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_paste #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve.match_1
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve.match_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.surviving_curves
+AXIOMS IU1077CurveReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.surviving_curves #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_intersection
+AXIOMS IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_intersection #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_cover
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_cover #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_ends
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_ends #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_end
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_end #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve.eq_1
+AXIOMS IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_joint
+AXIOMS IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_joint #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_ordered
+AXIOMS IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_ordered #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_subset
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_subset #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_continuous
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_continuous #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_cover.match_1_1
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_cover.match_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_iff
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_iff #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.pass_parametrization
+AXIOMS IU1077CurveReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.pass_parametrization #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_between
+AXIOMS IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_between #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.unit_cover_index
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.unit_cover_index #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_ends
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_ends #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_image
+AXIOMS IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_image
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_continuous
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_continuous #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_pass_ends
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_pass_ends #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_injective
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve_injective #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.atCenterTime
+AXIOMS IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.atCenterTime #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_center
+AXIOMS IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_center #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_closes
+AXIOMS IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_closes #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_half_open
+AXIOMS IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_half_open #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_start
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_start #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_overlap
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_overlap #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_injective
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_injective #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.pieceCurve #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_image
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passEnds.eq_1
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passEnds.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_inj_of_ne
+AXIOMS IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_inj_of_ne #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_image
+AXIOMS IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_on
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_on #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_block_image
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_block_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve
+AXIOMS IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_image
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_continuous
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_continuous #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration_pos
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration_pos #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_agree
+AXIOMS IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_agree #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass.eq_1
+AXIOMS IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_injective
+AXIOMS IU1077ArcCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.arcCurve_injective #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_add
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.passInterval_add #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration.eq_1
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration_eq
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration_eq #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_continuous
+AXIOMS IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass_continuous #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration
+AXIOMS IU1077RouteTime IU1077.Cap.Development.Incidence.Sewing.Pattern.routeDuration #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve.eq_1
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_pass_inj
+AXIOMS IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_pass_inj #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.route_parametrization
+AXIOMS IU1077CurveReadback IU1077.Cap.Development.Incidence.Sewing.Pattern.route_parametrization #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass
+AXIOMS IU1077PassTranslate IU1077.Cap.Development.Incidence.Sewing.Pattern.translatedPass #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_eq_iff
+AXIOMS IU1077CurveCollisions IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve_eq_iff #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.spokePoint_continuous
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.spokePoint_continuous #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve.eq_1
+AXIOMS IU1077PassCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.passCurve.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_curves
+AXIOMS IU1077CurveCenters IU1077.Cap.Development.Incidence.Sewing.Pattern.empty_curves #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve
+AXIOMS IU1077RouteCurve IU1077.Cap.Development.Incidence.Sewing.Pattern.routeCurve #[propext, Classical.choice, Quot.sound]

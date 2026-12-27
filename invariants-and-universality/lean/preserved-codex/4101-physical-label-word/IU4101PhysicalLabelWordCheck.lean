@@ -1,0 +1,13 @@
+import IU4101PhysicalLabelWord
+#check IU4101PhysicalLabelWord.label_fields
+#print axioms IU4101PhysicalLabelWord.label_fields
+#check IU4101PhysicalLabelWord.label_vary
+#print axioms IU4101PhysicalLabelWord.label_vary
+#check IU4101PhysicalLabelWord.word_code
+#print axioms IU4101PhysicalLabelWord.word_code
+#check IU4101PhysicalLabelWord.word_prefix_zero
+#print axioms IU4101PhysicalLabelWord.word_prefix_zero
+#check IU4101PhysicalLabelWord.word_prefix_succ
+#print axioms IU4101PhysicalLabelWord.word_prefix_succ
+#check IU4101PhysicalLabelWord.word_vary
+#print axioms IU4101PhysicalLabelWord.word_vary

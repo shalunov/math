@@ -1,0 +1,1 @@
+§4.10.1 scoped: exact physical record L/U and b|U are now bound into both genuine directions of one fixed table bit; internally finite roster, existing structural plane fixed. Visible finite separation remains an explicit precondition; no dense Core or full result.

@@ -1,0 +1,9 @@
+import IU4101SafeRungCutoff
+#check IU4101SafeRungCutoff.rung_increasing
+#print axioms IU4101SafeRungCutoff.rung_increasing
+#check IU4101SafeRungCutoff.deadline_code
+#print axioms IU4101SafeRungCutoff.deadline_code
+#check IU4101SafeRungCutoff.one_rank_safe
+#print axioms IU4101SafeRungCutoff.one_rank_safe
+#check IU4101SafeRungCutoff.safe_cutoff_exists
+#print axioms IU4101SafeRungCutoff.safe_cutoff_exists

@@ -1,0 +1,9 @@
+import IU4101PhysicalLookupJoin
+#check IU4101PhysicalLookupJoin.tests_commute
+#print axioms IU4101PhysicalLookupJoin.tests_commute
+#check IU4101PhysicalLookupJoin.compiled_edge
+#print axioms IU4101PhysicalLookupJoin.compiled_edge
+#check IU4101PhysicalLookupJoin.physical_demands_read
+#print axioms IU4101PhysicalLookupJoin.physical_demands_read
+#check IU4101PhysicalLookupJoin.fixed_physical_lookup
+#print axioms IU4101PhysicalLookupJoin.fixed_physical_lookup

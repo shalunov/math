@@ -1,0 +1,1 @@
+§4.10.1 scoped: exact successor physical L(b) and U(b), using the existing original names, canonical parent lift, literal marker and all internally finite ordered lengths. Varying the visible scalar m affects only that field of L and leaves U unchanged. No claim of actual dense extension.
