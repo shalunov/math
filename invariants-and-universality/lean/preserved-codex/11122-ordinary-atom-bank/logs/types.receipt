@@ -1,0 +1,102 @@
+lean --trust=0 -DwarningAsError=true --stdin
+def InvariantsUniversality.RandomAtomBank.UniversallyNull : Set ℝ → Prop :=
+fun Z =>
+  ∀ (μ : MeasureTheory.Measure ℝ), MeasureTheory.IsProbabilityMeasure μ → MeasureTheory.NullSingletonClass μ → μ Z = 0
+structure InvariantsUniversality.RandomAtomBank.Agreement.{u_1} {J : Type u_1} (z : J ↪ ℝ) (indices : ℝ → ℕ → J)
+  (code : ℝ → ℝ) : Type
+number of parameters: 4
+fields:
+  InvariantsUniversality.RandomAtomBank.Agreement.E : Set ℝ
+  InvariantsUniversality.RandomAtomBank.Agreement.pos : 0 < MeasureTheory.volume self.E
+  InvariantsUniversality.RandomAtomBank.Agreement.b : ℝ → Payload
+  InvariantsUniversality.RandomAtomBank.Agreement.borel : Measurable self.b
+  InvariantsUniversality.RandomAtomBank.Agreement.agree : ∀ x ∈ self.E, self.b x = (fun n => z (indices x n), code x)
+constructor:
+  InvariantsUniversality.RandomAtomBank.Agreement.mk.{u_1} {J : Type u_1} {z : J ↪ ℝ} {indices : ℝ → ℕ → J}
+    {code : ℝ → ℝ} (E : Set ℝ) (pos : 0 < MeasureTheory.volume E) (b : ℝ → Payload) (borel : Measurable b)
+    (agree : ∀ x ∈ E, b x = (fun n => z (indices x n), code x)) : Agreement z indices code
+structure InvariantsUniversality.RandomAtomBank.Bank.{u_1} {J : Type u_1} {z : J ↪ ℝ} {indices : ℝ → ℕ → J}
+  {code : ℝ → ℝ} (A : Agreement z indices code) : Type u_1
+number of parameters: 5
+fields:
+  InvariantsUniversality.RandomAtomBank.Bank.K : Set J
+  InvariantsUniversality.RandomAtomBank.Bank.countable : self.K.Countable
+  InvariantsUniversality.RandomAtomBank.Bank.N : ℕ → Set ℝ
+  InvariantsUniversality.RandomAtomBank.Bank.borel : ∀ (n : ℕ), MeasurableSet (self.N n)
+  InvariantsUniversality.RandomAtomBank.Bank.null : ∀ (n : ℕ), MeasureTheory.volume (self.N n) = 0
+  InvariantsUniversality.RandomAtomBank.Bank.valid : ∀ x ∈ A.E, ∀ (n : ℕ), x ∉ self.N n → indices x n ∈ self.K
+constructor:
+  InvariantsUniversality.RandomAtomBank.Bank.mk.{u_1} {J : Type u_1} {z : J ↪ ℝ} {indices : ℝ → ℕ → J} {code : ℝ → ℝ}
+    {A : Agreement z indices code} (K : Set J) (countable : K.Countable) (N : ℕ → Set ℝ)
+    (borel : ∀ (n : ℕ), MeasurableSet (N n)) (null : ∀ (n : ℕ), MeasureTheory.volume (N n) = 0)
+    (valid : ∀ x ∈ A.E, ∀ (n : ℕ), x ∉ N n → indices x n ∈ K) : Bank A
+structure InvariantsUniversality.RandomAtomBank.Evaluator : Type
+number of parameters: 0
+fields:
+  InvariantsUniversality.RandomAtomBank.Evaluator.eval : ℝ × (ℕ → Bits) → ℝ
+  InvariantsUniversality.RandomAtomBank.Evaluator.borel : Measurable self.eval
+constructor:
+  InvariantsUniversality.RandomAtomBank.Evaluator.mk (eval : ℝ × (ℕ → Bits) → ℝ) (borel : Measurable eval) : Evaluator
+def InvariantsUniversality.RandomAtomBank.Bank.Conclusion.{u_1, u_2} : {J : Type u_1} →
+  {z : J ↪ ℝ} → {indices : ℝ → ℕ → J} → {code : ℝ → ℝ} → {A : Agreement z indices code} → Bank A → Set ℝ → Prop :=
+fun {J} {z} {indices} {code} {A} B Z =>
+  B.K.Countable ∧
+    (⇑z '' B.K).Countable ∧
+      ⇑z '' B.K ⊆ Z ∧
+        MeasurableSet (⋃ n, B.N n) ∧
+          MeasureTheory.volume (⋃ n, B.N n) = 0 ∧
+            B.core ⊆ A.E ∧
+              MeasureTheory.volume B.core = MeasureTheory.volume A.E ∧
+                0 < MeasureTheory.volume B.core ∧
+                  (∀ x ∈ B.core, ∀ (n : ℕ), indices x n ∈ B.K) ∧
+                    Measurable B.lookup ∧
+                      (∀ (V : Evaluator),
+                          Measurable (B.run V) ∧
+                            (Measurable fun p => B.run V (B.project p.1, p.2)) ∧
+                              ∀ (r : J → Bits),
+                                Set.EqOn (fun x => B.run V (B.project r, x)) (readout V indices code r) B.core ∧
+                                  ∃ K,
+                                    IsCompact K ∧
+                                      0 < MeasureTheory.volume (B.core ∩ K) ∧
+                                        ∃ g, Set.EqOn (⇑g) (readout V indices code r) (B.core ∩ K)) ∧
+                        ∀ {Ω : Type u_2} [inst : MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+                          [MeasureTheory.SFinite ν] (P : Set Ω),
+                          0 < ν P →
+                            ∀ (S : Set (ℝ × Ω)),
+                              MeasurableSet S →
+                                (∀ᵐ (w : Ω) ∂ν.restrict P, MeasureTheory.volume {x | (x, w) ∈ S} = 0) →
+                                  ¬∀ x ∈ B.core, ∀ᵐ (w : Ω) ∂ν.restrict P, (x, w) ∈ S
+@null_patch : ∀ {Z : Set ℝ},
+  UniversallyNull Z →
+    ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ] {b : ℝ → ℝ},
+      Measurable b → ∃ N, MeasurableSet N ∧ μ N = 0 ∧ ∀ x ∉ N, b x ∈ Z → b x ∈ atoms (MeasureTheory.Measure.map b μ)
+@compress : ∀ {J : Type u_1} {z : J ↪ ℝ} {indices : ℝ → ℕ → J} {code : ℝ → ℝ} (A : Agreement z indices code)
+  {Z : Set ℝ}, UniversallyNull Z → Set.range ⇑z ⊆ Z → Nonempty (Bank A)
+@Bank.compatible : ∀ {J : Type u_1} {z : J ↪ ℝ} {indices : ℝ → ℕ → J} {code : ℝ → ℝ} {A : Agreement z indices code}
+  (B : Bank A) (V : Evaluator) (r : J → Bits), ∀ x ∈ B.core, B.run V (B.project r, x) = readout V indices code r x
+@continuous_on_positive : ∀ {E : Set ℝ},
+  0 < MeasureTheory.volume E →
+    ∀ {f : ℝ → ℝ},
+      Measurable f → ∃ K, IsCompact K ∧ 0 < MeasureTheory.volume (E ∩ K) ∧ ContinuousOn f K ∧ ∃ g, Set.EqOn (⇑g) f K
+@sections_full : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω) [MeasureTheory.SFinite ν]
+  {E : Set ℝ} {S : Set (ℝ × Ω)},
+  MeasurableSet S →
+    (∀ x ∈ E, ∀ᵐ (w : Ω) ∂ν, (x, w) ∈ S) → ∀ᵐ (w : Ω) ∂ν, MeasureTheory.volume (E \ {x | (x, w) ∈ S}) = 0
+@section_lower_bound : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+  [MeasureTheory.SFinite ν] {E : Set ℝ} {S : Set (ℝ × Ω)},
+  MeasurableSet S →
+    (∀ x ∈ E, ∀ᵐ (w : Ω) ∂ν, (x, w) ∈ S) → ∀ᵐ (w : Ω) ∂ν, MeasureTheory.volume E ≤ MeasureTheory.volume {x | (x, w) ∈ S}
+@no_null_cover : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω) [MeasureTheory.SFinite ν]
+  {E : Set ℝ},
+  0 < MeasureTheory.volume E →
+    ∀ {P : Set Ω},
+      0 < ν P →
+        ∀ {S : Set (ℝ × Ω)},
+          MeasurableSet S →
+            (∀ᵐ (w : Ω) ∂ν.restrict P, MeasureTheory.volume {x | (x, w) ∈ S} = 0) →
+              ¬∀ x ∈ E, ∀ᵐ (w : Ω) ∂ν.restrict P, (x, w) ∈ S
+@late_of_agreement : ∀ {J : Type u_1} {z : J ↪ ℝ} {indices : ℝ → ℕ → J} {code : ℝ → ℝ} {Z : Set ℝ},
+  UniversallyNull Z → Set.range ⇑z ⊆ Z → ∀ (A : Agreement z indices code), ∃ B, B.Conclusion Z
+@late_of_ground : ∀ {J : Type u_1} {z : J ↪ ℝ} {Z : Set ℝ},
+  UniversallyNull Z → Set.range ⇑z ⊆ Z → GroundAgreement → ∀ (indices : ℝ → ℕ → J) (code : ℝ → ℝ), ∃ A B, B.Conclusion Z
+exit 0

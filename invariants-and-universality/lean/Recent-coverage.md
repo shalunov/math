@@ -621,6 +621,9 @@ These modules are published separately from the complete numbered results. They 
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
+| §11.12.2 | [Ordinary atom-bank receiver](preserved-codex/11122-ordinary-atom-bank/src/IU11122AtomBank.lean) | Exact measure-theoretic late-half scope; no forcing-name or same-model transfer. |
+| §4.10.1 | [IU4101BottomWords](preserved-codex/4101-bottom-words/IU4101BottomWords.lean) | Checked physical bottom-board scope, no RangeInto or whole proof. |
+| §4.10.1 | [IU4101AnchoredBoard](preserved-codex/4101-anchored-board/IU4101AnchoredBoard.lean) | Checked physical bottom-board scope, no RangeInto or whole proof. |
 | §4.10.1 | [Actual bottom-board pools](preserved-codex/4101-bottom-board/IU4101BottomBoard.lean) | Genuine finite signed tests and disjoint dense bottom pools; not higher-rank RangeInto. |
 | §13.B.3 | [Checked relative level schemas](preserved-codex/13b3-relative-level-schemas/src/IUActualRelativeLevelSchemas.lean) | Same-fiber Separation, bounded Collection and functional Replacement under the stated level assumptions; no LevelGraph or numbered claim. |
 | §17.7.2 | [Actual all-stopped product](preserved-codex/1772-internal-stopped-signed/stop/IU1772AllStopped.lean) and [first signed successor](preserved-codex/1772-internal-stopped-signed/signed/IU1772SignedPrefix.lean) | Exact factor, update and projected-generic scopes; not the full mixed-site iteration or display theorem. |

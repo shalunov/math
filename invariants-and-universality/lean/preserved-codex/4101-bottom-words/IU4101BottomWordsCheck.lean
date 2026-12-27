@@ -1,0 +1,22 @@
+import IU4101BottomWords
+#check IU4101BottomWords.word_name_code
+#check IU4101BottomWords.name_length
+#check IU4101BottomWords.name_letter
+#check IU4101BottomWords.readback
+#check IU4101BottomWords.word_name_continuous
+#check IU4101BottomWords.dummy_ne_letter
+#check IU4101BottomWords.letter_readback
+#check IU4101BottomWords.payload_code
+#check IU4101BottomWords.payload_readback
+#check IU4101BottomWords.reserved_ne_nonempty
+#check IU4101BottomWords.dense_raw_payloads
+#check IU4101BottomWords.payload_continuous
+#print axioms IU4101BottomWords.word_name_code
+#print axioms IU4101BottomWords.readback
+#print axioms IU4101BottomWords.word_name_continuous
+#print axioms IU4101BottomWords.dummy_ne_letter
+#print axioms IU4101BottomWords.letter_readback
+#print axioms IU4101BottomWords.payload_readback
+#print axioms IU4101BottomWords.reserved_ne_nonempty
+#print axioms IU4101BottomWords.dense_raw_payloads
+#print axioms IU4101BottomWords.payload_continuous

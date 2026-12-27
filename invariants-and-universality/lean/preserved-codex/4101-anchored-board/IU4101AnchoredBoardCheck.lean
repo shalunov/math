@@ -1,0 +1,15 @@
+import IU4101AnchoredBoard
+#check IU4101AnchoredBoard.pullback_zero_open_dense
+#check IU4101AnchoredBoard.joined_tests
+#check IU4101AnchoredBoard.attach_spec
+#check IU4101AnchoredBoard.pinned_pass
+#check IU4101AnchoredBoard.anchor_on_chart
+#check IU4101AnchoredBoard.full_cantor_core
+#check IU4101AnchoredBoard.actual_anchored_payloads
+#print axioms IU4101AnchoredBoard.pullback_zero_open_dense
+#print axioms IU4101AnchoredBoard.joined_tests
+#print axioms IU4101AnchoredBoard.attach_spec
+#print axioms IU4101AnchoredBoard.pinned_pass
+#print axioms IU4101AnchoredBoard.anchor_on_chart
+#print axioms IU4101AnchoredBoard.full_cantor_core
+#print axioms IU4101AnchoredBoard.actual_anchored_payloads
