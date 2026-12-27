@@ -1,0 +1,105 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+af1befc5f1a596a9dfb846d151aae5f5ae2b2c111a6351d8fb5aa5b8c1038be1  src/IU891OrderedMatchingAudit.lean
+lean --trust=0 -DwarningAsError=true -j2 -R src -o build/IU891OrderedMatchingAudit.olean src/IU891OrderedMatchingAudit.lean
+printed_ordered_matching_8_9_1 : ∀ (M : IU823FO.Model), OrderedMatching M
+theorem IU891.Ordered.printed_ordered_matching_8_9_1.{u} : ∀ (M : IU823FO.Model), OrderedMatching M :=
+fun M => ordered_matching_of_no_failureCode (IU881.Freeze.no_failureCode M)
+'IU891.Ordered.printed_ordered_matching_8_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+printed_ordered_matching_8_9_1.{u_1} : ∀ (M : IU823FO.Model.{u_1}), OrderedMatching.{u_1} M
+printed_ordered_matching_8_9_1 : ∀ (M : IU823FO.Model), OrderedMatching M
+def IU891.Ordered.OrderedMatching.{u} : IU823FO.Model → Prop :=
+fun M =>
+  IU823FO.AD M → ∀ (W T : Word M), (∃ F, Realizes M W.outcomes W.full T.outcomes T.full F) ↔ ∃ R C, Matching W T R C
+structure IU891.Ordered.Word.{u} (M : IU823FO.Model) : Type u
+number of parameters: 1
+fields:
+  IU891.Ordered.Word.w : Table M
+  IU891.Ordered.Word.n : IU823FO.N M
+  IU891.Ordered.Word.tags : M.obj
+  IU891.Ordered.Word.indices : M.obj
+  IU891.Ordered.Word.params : M.obj
+  IU891.Ordered.Word.valid : Valid self.w self.n
+  IU891.Ordered.Word.tagged : M.sub self.tags self.n.v
+  IU891.Ordered.Word.random : ∀ i < self.n,
+      M.mem i.v self.tags → RandomAt self.w i (IU823FO.read M self.indices i.v) (IU823FO.read M self.params i.v)
+  IU891.Ordered.Word.category : ∀ i < self.n, ¬M.mem i.v self.tags → CategoryAt self.w i
+  IU891.Ordered.Word.alternating : ∀ (i : IU823FO.N M),
+      IU823FO.S i < self.n → (M.mem (IU823FO.S i).v self.tags ↔ ¬M.mem i.v self.tags)
+constructor:
+  IU891.Ordered.Word.mk.{u} {M : IU823FO.Model} (w : Table M) (n : IU823FO.N M) (tags indices params : M.obj)
+    (valid : Valid w n) (tagged : M.sub tags n.v)
+    (random : ∀ i < n, M.mem i.v tags → RandomAt w i (IU823FO.read M indices i.v) (IU823FO.read M params i.v))
+    (category : ∀ i < n, ¬M.mem i.v tags → CategoryAt w i)
+    (alternating : ∀ (i : IU823FO.N M), IU823FO.S i < n → (M.mem (IU823FO.S i).v tags ↔ ¬M.mem i.v tags)) : Word M
+def IU891.Ordered.Word.full.{u} : {M : IU823FO.Model} → Word M → M.obj :=
+fun {M} W => wordLaw W.w W.n
+def IU891.Ordered.Word.rows.{u} : {M : IU823FO.Model} → Word M → IU823FO.N M → M.obj :=
+fun {M} W j => IU823FO.read M W.indices j.v
+def IU891.Ordered.Word.par.{u} : {M : IU823FO.Model} → Word M → IU823FO.N M → M.obj → IU823FO.Real M :=
+fun {M} W j t => param M (IU823FO.read M W.params j.v) t
+def IU891.Ordered.Word.site.{u} : {M : IU823FO.Model} → Word M → IU823FO.N M → M.obj → Prop :=
+fun {M} W j t => j < W.n ∧ M.mem j.v W.tags ∧ M.mem t (W.rows j)
+def IU891.Ordered.Word.cat.{u} : {M : IU823FO.Model} → Word M → IU823FO.N M → Prop :=
+fun {M} W j => j < W.n ∧ ¬M.mem j.v W.tags
+def IU891.Ordered.Word.outcomes.{u} : {M : IU823FO.Model} → Word M → M.obj :=
+fun {M} W => tuples W.w W.n
+structure IU891.Ordered.Matching.{u} {M : IU823FO.Model} (W T : Word M) (R C : M.obj) : Prop
+number of parameters: 5
+fields:
+  IU891.Ordered.Matching.random : ∀ (j : IU823FO.N M) (t : M.obj),
+      T.site j t →
+        entry R j t = M.ordered (whichBlock R j t).v (whichRow R j t) ∧
+          M.atPair R (M.ordered j.v t) (entry R j t) ∧
+            W.site (whichBlock R j t) (whichRow R j t) ∧
+              IU823FO.TLe (W.par (whichBlock R j t) (whichRow R j t)) (T.par j t)
+  IU891.Ordered.Matching.distinct : ∀ (j : IU823FO.N M) (t : M.obj) (k : IU823FO.N M) (s : M.obj),
+      T.site j t → T.site k s → entry R j t = entry R k s → j = k ∧ t = s
+  IU891.Ordered.Matching.category : ∀ (j : IU823FO.N M),
+      T.cat j → IU823FO.read M C j.v = (whichCat C j).v ∧ M.atPair C j.v (whichCat C j).v ∧ W.cat (whichCat C j)
+  IU891.Ordered.Matching.order : ∀ (j : IU823FO.N M) (t : M.obj) (k : IU823FO.N M),
+      T.site j t → T.cat k → (j < k → whichBlock R j t < whichCat C k) ∧ (k < j → whichCat C k < whichBlock R j t)
+constructor:
+  IU891.Ordered.Matching.mk.{u} {M : IU823FO.Model} {W T : Word M} {R C : M.obj}
+    (random :
+      ∀ (j : IU823FO.N M) (t : M.obj),
+        T.site j t →
+          entry R j t = M.ordered (whichBlock R j t).v (whichRow R j t) ∧
+            M.atPair R (M.ordered j.v t) (entry R j t) ∧
+              W.site (whichBlock R j t) (whichRow R j t) ∧
+                IU823FO.TLe (W.par (whichBlock R j t) (whichRow R j t)) (T.par j t))
+    (distinct :
+      ∀ (j : IU823FO.N M) (t : M.obj) (k : IU823FO.N M) (s : M.obj),
+        T.site j t → T.site k s → entry R j t = entry R k s → j = k ∧ t = s)
+    (category :
+      ∀ (j : IU823FO.N M),
+        T.cat j → IU823FO.read M C j.v = (whichCat C j).v ∧ M.atPair C j.v (whichCat C j).v ∧ W.cat (whichCat C j))
+    (order :
+      ∀ (j : IU823FO.N M) (t : M.obj) (k : IU823FO.N M),
+        T.site j t → T.cat k → (j < k → whichBlock R j t < whichCat C k) ∧ (k < j → whichCat C k < whichBlock R j t)) :
+    Matching W T R C
+structure IU891.Realizes.{u} (M : IU823FO.Model) (X U Y V F : M.obj) : Prop
+number of parameters: 6
+fields:
+  IU891.Realizes.source : IU881.ultra M X U
+  IU891.Realizes.target : IU881.ultra M Y V
+  IU891.Realizes.graph : IU881.Maps M X Y F
+  IU891.Realizes.push : ∀ (B : M.obj), M.sub B Y → (M.mem B V ↔ M.mem (IU881.pull M X F B) U)
+constructor:
+  IU891.Realizes.mk.{u} {M : IU823FO.Model} {X U Y V F : M.obj} (source : IU881.ultra M X U)
+    (target : IU881.ultra M Y V) (graph : IU881.Maps M X Y F)
+    (push : ∀ (B : M.obj), M.sub B Y → (M.mem B V ↔ M.mem (IU881.pull M X F B) U)) : Realizes M X U Y V F
+structure IU891.Ordered.RandomAt.{u} {M : IU823FO.Model} (w : Table M) (i : IU823FO.N M) (I a : M.obj) : Prop
+number of parameters: 5
+fields:
+  IU891.Ordered.RandomAt.parameters : IU881.lists M I a
+  IU891.Ordered.RandomAt.nonempty : ∃ t, M.mem t I
+  IU891.Ordered.RandomAt.domain : space w i = IU881.vectors M I
+  IU891.Ordered.RandomAt.measure : law w i = IU881.coins M I a
+constructor:
+  IU891.Ordered.RandomAt.mk.{u} {M : IU823FO.Model} {w : Table M} {i : IU823FO.N M} {I a : M.obj}
+    (parameters : IU881.lists M I a) (nonempty : ∃ t, M.mem t I) (domain : space w i = IU881.vectors M I)
+    (measure : law w i = IU881.coins M I a) : RandomAt w i I a
+def IU881.lists.{u} : (M : IU823FO.Model) → M.obj → M.obj → Prop :=
+fun M I a => (I = M.omega ∨ M.mem I M.omega) ∧ IU881.Maps M I (M.power M.omega) a
+99feec21b3fe932345cea7da30e1dcc66ffceca4923776b6e9fb68154fe31be1  build/IU891OrderedMatchingAudit.olean
+exit=0
