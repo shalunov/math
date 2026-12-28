@@ -2,7 +2,7 @@
 
 [The original statement](Solution.lean) is `EAC.ExistenceTarget`. [The existence proof](EACSurfaceExistence16.lean) verifies [the paper](../README.md)’s Theorem 1(i): in any positive ambient dimension, a closed irreducible free rotund variety with additive projection of dimension at most two meets the coordinatewise complex exponential graph.
 
-[Strict-surface density](EACStrictSurfaceDensity.lean#L89) verifies the separate strictly rotund additive-dimension-two case of Theorem 1(ii), including [avoidance of any proper closed algebraic subset](EACStrictSurfaceDensity.lean#L103). The curve case, Theorems 2, 2A and K.1, and the noncylindrical quantitative refinement are not verified by these proofs.
+[Strict-surface density](EACStrictSurfaceDensity.lean#L89) verifies the separate strictly rotund additive-dimension-two case of Theorem 1(ii), including [avoidance of any proper closed algebraic subset](EACStrictSurfaceDensity.lean#L103). [Curve density](EACCurveDensity.lean#L10) separately verifies the additive-dimension-one case of Theorem 1(ii), for free rotund varieties without requiring strictness; it also gives [closed-set avoidance](EACCurveDensity.lean#L14). These proofs do not verify Theorems 2, 2A or K.1, or the noncylindrical quantitative refinement.
 
 ## Build from source
 
@@ -33,7 +33,13 @@ That recorded existence replay checked the historical compiled bodies. The [stri
 bash verification/strict-surface-density/replay.sh surface
 ```
 
-These are local Lean checks, not hosted Palomar verdicts.
+The [curve verification](verification/curve-density/README.md) records a separate source-built replay at trust zero for both curve declarations, with 101,097 reachable declarations and the same three axioms. Its original receipt applies to the standalone curve checkout. The current Lake file includes both density targets. To reproduce the curve check after building, run:
+
+```sh
+bash verification/curve-density/replay.sh endpoint
+```
+
+These are separate local Lean checks, not a claim of a fresh combined replay or hosted Palomar verdict.
 
 ## Historical checkpoint
 
