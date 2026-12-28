@@ -1,0 +1,316 @@
+ClosedSites.uni_val_spectrum.{u} {κ : Cardinal.{u}} {α : Ordinal.{u}}
+  (gch : ∀ (t : Cardinal.{u}), Cardinal.aleph0 ≤ t → 2 ^ t = Order.succ t) (hκ : κ.IsSingular)
+  (hα : κ = Cardinal.aleph α) (hn : Cardinal.aleph κ.ord ≠ κ) :
+  Nonempty (SparseSpectrum.GroundScale κ α.card) ∧
+    ∀ (ν : SparseSpectrum.Index κ → Cardinal.{u}),
+      (∀ (i : SparseSpectrum.Index κ), (ν i).IsRegular) →
+        (∀ (i : SparseSpectrum.Index κ), ν i < κ) →
+          (∀ b < κ, ∃ i, b < ν i) →
+            (∀ (i : SparseSpectrum.Index κ), (∀ (j : SparseSpectrum.Index κ), i ≤ j) → κ.ord.cof < ν i) →
+              SparseSpectrum.Spacing ν →
+                (∀ (i : SparseSpectrum.Index κ), (∀ (j : SparseSpectrum.Index κ), i ≤ j) → α.card < ν i) →
+                  ∃ A,
+                    A.ν = ν ∧
+                      ClosedSites.cutSize ν κ.ord.cof.ord = κ ∧
+                        Order.IsSuccLimit κ.ord.cof.ord ∧
+                          (∀ (i : ↑(Set.Iic κ.ord.cof.ord)),
+                              Order.IsSuccLimit ↑i →
+                                (ClosedSites.cutSize ν ↑i).ord.cof ≤ κ.ord.cof ∧
+                                  (ClosedSites.cutSize ν ↑i).IsSingular ∧
+                                    (∃ β,
+                                        ClosedSites.cutSize ν ↑i = Cardinal.aleph β ∧
+                                          β ≤ α ∧ β.card ≤ α.card ∧ α.card < ClosedSites.cutSize ν ↑i) ∧
+                                      Cardinal.aleph (ClosedSites.cutSize ν ↑i).ord ≠ ClosedSites.cutSize ν ↑i) ∧
+                            Nonempty (ClosedSites.Products A gch) ∧
+                              ∀ (E : ClosedSites.Products A gch),
+                                ClosedSites.BooleanConclusion E ∧
+                                  ClosedSites.FilterConclusion E ∧
+                                    ClosedSites.Model.GroundConclusion E ∧
+                                      ClosedSites.Model.Available E ∧ ClosedSites.Model.InternalConclusion E
+def ClosedSites.BooleanConclusion.{u} : {κ : Cardinal.{u}} →
+  {A : SparseSpectrum.GroundScale κ 0} →
+    {gch : ∀ (t : Cardinal.{u}), Cardinal.aleph0 ≤ t → 2 ^ t = Order.succ t} → ClosedSites.Products A gch → Prop :=
+fun {κ} {A} {gch} E =>
+  (∀ (S : Set (SparseSpectrum.Index κ)),
+      ClosedSites.NamedValues A S (E S).d ∧
+        (∀ (c : EastonGround.PosetRO (MixedBV.ProductOrder (E S).d)),
+            c ≠ ⊥ → ClosedSites.namedSpectrum A.ν c = ClosedSites.accumulation S) ∧
+          ClosedSites.names E S = ClosedSites.accumulation S) ∧
+    (∀ (C : Set ↑(Set.Iic κ.ord.cof.ord)) (h : ClosedSites.Admissible C),
+        ClosedSites.names E (ClosedSites.stops h) = C) ∧
+      ∀ (C : Set ↑(Set.Iic κ.ord.cof.ord)),
+        (∃ S, ClosedSites.names E S = C) ↔
+          IsClosed C ∧ ∀ i ∈ C, ¬AccPt i (Filter.principal C) → (↑i).cof = Cardinal.aleph0
+def ClosedSites.FilterConclusion.{u} : {κ : Cardinal.{u}} →
+  {A : SparseSpectrum.GroundScale κ 0} →
+    {gch : ∀ (t : Cardinal.{u}), Cardinal.aleph0 ≤ t → 2 ^ t = Order.succ t} → ClosedSites.Products A gch → Prop :=
+fun {κ} {A} {gch} E =>
+  ∀ (S : Set (SparseSpectrum.Index κ)) (M : ZFSet.{u}) (c : MixedBV.Ground.Contains (MixedBV.ProductOrder (E S).d) M),
+    MixedBV.Ground.Relative.GroundZF M →
+      ∀ (G : Set (MixedBV.Ground.stage c).forcing.Conditions)
+        (g : IUActualGroundForcing.Generic (MixedBV.Ground.stage c).forcing G),
+        ClosedSites.PointValues A S ((MixedBV.Ground.stage c).generic g).point ∧
+          ClosedSites.pointSpectrum A ((MixedBV.Ground.stage c).generic g).point = ClosedSites.accumulation S ∧
+            ClosedSites.pointSpectrum A ((MixedBV.Ground.stage c).generic g).point = ClosedSites.names E S
+def ClosedSites.Model.GroundConclusion.{u} : {κ : Cardinal.{u}} →
+  {A : SparseSpectrum.GroundScale κ 0} →
+    {gch : ∀ (t : Cardinal.{u}), Cardinal.aleph0 ≤ t → 2 ^ t = Order.succ t} → ClosedSites.Products A gch → Prop :=
+fun {κ} {A} {gch} E =>
+  ∀ (M : ZFSet.{u}),
+    MixedBV.Ground.Relative.Space M →
+      MixedBV.Ground.ord κ.ord.cof.ord ∈ M →
+        ClosedSites.Model.Choices M κ.ord.cof.ord →
+          (∀ (X : Set ↑(Set.Iic κ.ord.cof.ord)),
+              (∃ S, ClosedSites.names E ↑S = X) ↔ ClosedSites.Model.closedSet X ∈ M ∧ ClosedSites.Admissible X) ∧
+            ∀
+              (C :
+                ∀ (S : ClosedSites.Model.allowed M κ.ord.cof.ord),
+                  MixedBV.Ground.Contains (MixedBV.ProductOrder (E ↑S).d) M),
+              MixedBV.Ground.Relative.GroundZF M →
+                ∀
+                  (G :
+                    (S : ClosedSites.Model.allowed M κ.ord.cof.ord) → Set (MixedBV.Ground.stage ⋯).forcing.Conditions)
+                  (g :
+                    ∀ (S : ClosedSites.Model.allowed M κ.ord.cof.ord),
+                      IUActualGroundForcing.Generic (MixedBV.Ground.stage ⋯).forcing (G S))
+                  (X : Set ↑(Set.Iic κ.ord.cof.ord)),
+                  (∃ S, ClosedSites.pointSpectrum A ((MixedBV.Ground.stage ⋯).generic ⋯).point = X) ↔
+                    ClosedSites.Model.closedSet X ∈ M ∧ ClosedSites.Admissible X
+def ClosedSites.Model.Available.{u} : {κ : Cardinal.{u}} →
+  {A : SparseSpectrum.GroundScale κ 0} →
+    {gch : ∀ (t : Cardinal.{u}), Cardinal.aleph0 ≤ t → 2 ^ t = Order.succ t} → ClosedSites.Products A gch → Prop :=
+fun {κ} {A} {gch} E =>
+  ∀ (M L V : ZFSet.{u}) (B : MixedBV.Ground.Relative.GroundZF M)
+    (hyp : MixedBV.Ground.Relative.Hyp M (MixedBV.Ground.ord κ.ord.cof.ord) L) (hv : V ∈ M),
+    MixedBV.Ground.Relative.Scale M (MixedBV.Ground.ord κ.ord.cof.ord) L V →
+      ∀
+        (C :
+          ∀ (S : ClosedSites.Model.allowed M κ.ord.cof.ord), MixedBV.Ground.Contains (MixedBV.ProductOrder (E ↑S).d) M)
+        (S : ClosedSites.Model.allowed M κ.ord.cof.ord),
+        ∃ T E' J,
+          ∃ (t :
+            MixedBV.Ground.Relative.Table M (MixedBV.Ground.ord κ.ord.cof.ord) L V (ClosedSites.Model.siteSet ↑S) T E'
+              J),
+            ∀ {G : Set (MixedBV.Ground.stage ⋯).forcing.Conditions}
+              (h : IUActualGroundForcing.Generic (MixedBV.Ground.stage ⋯).forcing G),
+              MixedBV.Ground.Relative.Match h B ⋯ hv ⋯
+def ClosedSites.Model.InternalConclusion.{u} : {κ : Cardinal.{u}} →
+  {A : SparseSpectrum.GroundScale κ 0} →
+    {gch : ∀ (t : Cardinal.{u}), Cardinal.aleph0 ≤ t → 2 ^ t = Order.succ t} → ClosedSites.Products A gch → Prop :=
+fun {κ} {A} {gch} E =>
+  ∀ (M L V a : ZFSet.{u}) (B : MixedBV.Ground.Relative.GroundZF M)
+    (hyp : MixedBV.Ground.Relative.Hyp M (MixedBV.Ground.ord κ.ord.cof.ord) L) (hv : V ∈ M),
+    MixedBV.Ground.Relative.Scale M (MixedBV.Ground.ord κ.ord.cof.ord) L V →
+      ClosedSites.Model.AlephBound M L V a →
+        ClosedSites.Model.Choices M κ.ord.cof.ord →
+          ∀
+            (C :
+              ∀ (S : ClosedSites.Model.allowed M κ.ord.cof.ord),
+                MixedBV.Ground.Contains (MixedBV.ProductOrder (E ↑S).d) M)
+            (G : (S : ClosedSites.Model.allowed M κ.ord.cof.ord) → Set (MixedBV.Ground.stage ⋯).forcing.Conditions)
+            (g :
+              ∀ (S : ClosedSites.Model.allowed M κ.ord.cof.ord),
+                IUActualGroundForcing.Generic (MixedBV.Ground.stage ⋯).forcing (G S))
+            (T U J : ClosedSites.Model.allowed M κ.ord.cof.ord → ZFSet.{u})
+            (t :
+              ∀ (S : ClosedSites.Model.allowed M κ.ord.cof.ord),
+                MixedBV.Ground.Relative.Table M (MixedBV.Ground.ord κ.ord.cof.ord) L V (ClosedSites.Model.siteSet ↑S)
+                  (T S) (U S) (J S)),
+            (∀ (S : ClosedSites.Model.allowed M κ.ord.cof.ord),
+                ClosedSites.Model.Required (MixedBV.Ground.stage ⋯) B (G S) ⋯ hv ⋯) →
+              have N := fun S => IUActualGroundForcing.extension (MixedBV.Ground.stage ⋯).forcing (G S);
+              (∀ (S : ClosedSites.Model.allowed M κ.ord.cof.ord),
+                  MixedBV.Ground.Relative.Preserves M (N S) ∧
+                    MixedBV.Ground.Relative.Scale (N S) (MixedBV.Ground.ord κ.ord.cof.ord) L V ∧
+                      MixedBV.Ground.Relative.Table (N S) (MixedBV.Ground.ord κ.ord.cof.ord) L V
+                          (ClosedSites.Model.siteSet ↑S) (T S) (U S) (J S) ∧
+                        MixedBV.Ground.Relative.Display (N S) (MixedBV.Ground.ord κ.ord.cof.ord) V (J S) ∧
+                          ClosedSites.Model.ReadMinima (MixedBV.Ground.stage ⋯) B ⋯ ∧
+                            ClosedSites.Model.Values (N S) L V (J S) ↑S ∧
+                              ClosedSites.Model.spectrum (N S) L V κ.ord.cof.ord = ClosedSites.accumulation ↑S ∧
+                                ClosedSites.Model.spectrum (N S) L V κ.ord.cof.ord = ClosedSites.names E ↑S ∧
+                                  ClosedSites.Model.spectrum (N S) L V κ.ord.cof.ord =
+                                      ClosedSites.pointSpectrum A ((MixedBV.Ground.stage ⋯).generic ⋯).point ∧
+                                    (ClosedSites.Model.CodesRow A V →
+                                      L = MixedBV.Ground.ord κ.ord ∧
+                                        ∀ (i : ↑(Set.Iic κ.ord.cof.ord)),
+                                          ClosedSites.Model.initialUnion L V ↑i =
+                                            MixedBV.Ground.ord (ClosedSites.cutSize A.ν ↑i).ord)) ∧
+                (∀ (X : Set ↑(Set.Iic κ.ord.cof.ord)),
+                    ClosedSites.Model.closedSet X ∈ M →
+                      ClosedSites.Admissible X →
+                        ∃ F,
+                          ∃ (h : ClosedSites.Model.siteSet (ClosedSites.unionSites F) ∈ M),
+                            ClosedSites.Model.spectrum (N ⟨ClosedSites.unionSites F, h⟩) L V κ.ord.cof.ord = X) ∧
+                  ∀ (X : Set ↑(Set.Iic κ.ord.cof.ord)),
+                    (∃ S, ClosedSites.Model.spectrum (N S) L V κ.ord.cof.ord = X) ↔
+                      ClosedSites.Model.closedSet X ∈ M ∧
+                        IsClosed X ∧ ∀ i ∈ X, ¬AccPt i (Filter.principal X) → (↑i).cof = Cardinal.aleph0
+def ClosedSites.Model.Choices.{u} : ZFSet.{u} → Ordinal.{u} → Prop :=
+fun M δ => ClosedSites.Model.LadderChoice M δ ∨ ∃ R ∈ M, ClosedSites.Model.Lists δ R
+def ClosedSites.Model.LadderChoice.{u} : ZFSet.{u} → Ordinal.{u} → Prop :=
+fun M δ =>
+  ∀ (C : Set ↑(Set.Iic δ)),
+    ClosedSites.Model.closedSet C ∈ M → ClosedSites.Admissible C → ∃ F, ClosedSites.Model.bundle F ∈ M
+def ClosedSites.Model.Lists.{u} : Ordinal.{u} → ZFSet.{u} → Prop :=
+fun δ R =>
+  ∀ (i : ↑(Set.Iic δ)),
+    (↑i).cof = Cardinal.aleph0 →
+      ∃ f,
+        StrictMono f ∧
+          (∀ (n : ℕ), f n < ↑i) ∧
+            (∀ t < ↑i, ∃ n, t < f n) ∧
+              ∀ (y : ZFSet.{u}), (MixedBV.Ground.ord ↑i).pair y ∈ R ↔ ∃ n, MixedBV.Ground.ord (f n) = y
+structure ClosedSites.Model.AlephBound.{u} (N L V a : ZFSet.{u}) : Prop
+number of parameters: 4
+fields:
+  ClosedSites.Model.AlephBound.index : a ∈ N
+  ClosedSites.Model.AlephBound.ordinal : MixedBV.Ground.Relative.OrdinalSet a
+  ClosedSites.Model.AlephBound.enumerate : ∃ W ∈ N,
+      MixedBV.Ground.Injects a L W ∧
+        (∀ t ∈ L, MixedBV.Ground.Relative.Infinite N t ↔ ∃ i ∈ a, i.pair t ∈ W) ∧
+          ∀ i ∈ a, ∀ j ∈ a, ∀ s ∈ L, ∀ t ∈ L, i.pair s ∈ W → j.pair t ∈ W → (i ∈ j ↔ s ∈ t)
+  ClosedSites.Model.AlephBound.short : ∃ v ∈ L,
+      (MixedBV.Ground.ord 0).pair v ∈ V ∧
+        ∃ b ∈ v, MixedBV.Ground.Relative.Initial N b ∧ MixedBV.Ground.Relative.EqualSize N a b
+constructor:
+  ClosedSites.Model.AlephBound.mk.{u} {N L V a : ZFSet.{u}} (index : a ∈ N)
+    (ordinal : MixedBV.Ground.Relative.OrdinalSet a)
+    (enumerate :
+      ∃ W ∈ N,
+        MixedBV.Ground.Injects a L W ∧
+          (∀ t ∈ L, MixedBV.Ground.Relative.Infinite N t ↔ ∃ i ∈ a, i.pair t ∈ W) ∧
+            ∀ i ∈ a, ∀ j ∈ a, ∀ s ∈ L, ∀ t ∈ L, i.pair s ∈ W → j.pair t ∈ W → (i ∈ j ↔ s ∈ t))
+    (short :
+      ∃ v ∈ L,
+        (MixedBV.Ground.ord 0).pair v ∈ V ∧
+          ∃ b ∈ v, MixedBV.Ground.Relative.Initial N b ∧ MixedBV.Ground.Relative.EqualSize N a b) :
+    ClosedSites.Model.AlephBound N L V a
+def ClosedSites.Model.Required.{u} : {D V J : ZFSet.{u}} →
+  {Q : Type u} →
+    [inst : Preorder Q] →
+      (Z : MixedBV.Ground.Stage Q) →
+        MixedBV.Ground.Relative.GroundZF Z.M → Set Z.forcing.Conditions → D ∈ Z.M → V ∈ Z.M → J ∈ Z.M → Prop :=
+fun {D V J} {Q} [Preorder Q] Z b G hd hv hj =>
+  ¬MixedBV.Ground.Relative.Forbidden b Z.forcing G ∧
+    ∃ p ∈ G,
+      MixedBV.Ground.Relative.Force Z.forcing p
+        (MixedBV.Ground.Relative.triple (MixedBV.Ground.Relative.Code.old b Z.forcing hd)
+          (MixedBV.Ground.Relative.Code.old b Z.forcing hv) (MixedBV.Ground.Relative.Code.old b Z.forcing hj))
+        (MixedBV.Ground.Relative.displayCode ⋯)
+def ClosedSites.Model.Values.{u} : {δ : Ordinal.{u}} →
+  ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Set δ.ToType → Prop :=
+fun {δ} N L V J A =>
+  ClosedSites.Model.initialUnion L V δ = L ∧
+    ∃ o ∈ N,
+      MixedBV.Ground.Relative.One o ∧
+        ∀ (i : ↑(Set.Iic δ)),
+          Order.IsSuccLimit ↑i →
+            have r := ClosedSites.Model.initialUnion L V ↑i;
+            r ∈ N ∧
+              MixedBV.Ground.Relative.Singular N r ∧
+                (∃ d ∈ r, MixedBV.Ground.Relative.Cof N r d ∧ (d = MixedBV.Ground.ord ↑i ∨ d ∈ MixedBV.Ground.ord ↑i)) ∧
+                  ¬MixedBV.Ground.Relative.Fixed N r ∧
+                    (MixedBV.Ground.Relative.CofSelected J r ↔ i ∈ ClosedSites.accumulation A) ∧
+                      ∃ s ∈ N,
+                        MixedBV.Ground.Relative.Next N r s ∧
+                          MixedBV.Ground.Relative.StrongLimit N r ∧
+                            MixedBV.Ground.Relative.PowerSize N r s ∧
+                              MixedBV.Ground.Relative.Minimum N MixedBV.Ground.Relative.Kind.ordinary r o ∧
+                                MixedBV.Ground.Relative.Minimum N MixedBV.Ground.Relative.Kind.forest r o ∧
+                                  MixedBV.Ground.Relative.Minimum N MixedBV.Ground.Relative.Kind.bipartite r
+                                      (if i ∈ ClosedSites.accumulation A then s else o) ∧
+                                    MixedBV.Ground.Relative.Minimum N MixedBV.Ground.Relative.Kind.valency r
+                                        (if i ∈ ClosedSites.accumulation A then s else o) ∧
+                                      (ClosedSites.Model.MoreThanOne N MixedBV.Ground.Relative.Kind.valency r ↔
+                                        i ∈ ClosedSites.accumulation A)
+def ClosedSites.Model.CodesRow.{u} : {κ : Cardinal.{u}} → SparseSpectrum.GroundScale κ 0 → ZFSet.{u} → Prop :=
+fun {κ} A V =>
+  ∀ (j : κ.ord.cof.ord.ToType), (MixedBV.Ground.ord (ClosedSites.position j)).pair (MixedBV.Ground.ord (A.ν j).ord) ∈ V
+ClosedSites.Model.at_filter.{u} {δ : Ordinal.{u}} {L V T E J a : ZFSet.{u}} {A : Set δ.ToType} {Q : Type u} [Preorder Q]
+  {Z : MixedBV.Ground.Stage Q} {b : MixedBV.Ground.Relative.GroundZF Z.M} {G : Set Z.forcing.Conditions}
+  {g : IUActualGroundForcing.Generic Z.forcing G} (actual : MixedBV.Ground.Actual Z g)
+  (m : MixedBV.Ground.Relative.Semantics Z b g) (hyp : MixedBV.Ground.Relative.Hyp Z.M (MixedBV.Ground.ord δ) L)
+  (hv : V ∈ Z.M) (scale : MixedBV.Ground.Relative.Scale Z.M (MixedBV.Ground.ord δ) L V)
+  (index : ClosedSites.Model.AlephBound Z.M L V a)
+  (tab : MixedBV.Ground.Relative.Table Z.M (MixedBV.Ground.ord δ) L V (ClosedSites.Model.siteSet A) T E J)
+  (req : ClosedSites.Model.Required Z b G ⋯ hv ⋯) :
+  have N := IUActualGroundForcing.extension Z.forcing G;
+  MixedBV.Ground.Relative.Preserves Z.M N ∧
+    MixedBV.Ground.Relative.Scale N (MixedBV.Ground.ord δ) L V ∧
+      MixedBV.Ground.Relative.Table N (MixedBV.Ground.ord δ) L V (ClosedSites.Model.siteSet A) T E J ∧
+        MixedBV.Ground.Relative.Display N (MixedBV.Ground.ord δ) V J ∧
+          ClosedSites.Model.ReadMinima Z b g ∧
+            ClosedSites.Model.Values N L V J A ∧ ClosedSites.Model.spectrum N L V δ = ClosedSites.accumulation A
+ClosedSites.Model.compare_cuts.{u} {κ : Cardinal.{u}} {A : SparseSpectrum.GroundScale κ 0} {N L V : ZFSet.{u}}
+  (H : ClosedSites.Model.Row N κ.ord.cof.ord L V) (e : ClosedSites.Model.CodesRow A V) (i : ↑(Set.Iic κ.ord.cof.ord)) :
+  ClosedSites.Model.initialUnion L V ↑i = MixedBV.Ground.ord (ClosedSites.cutSize A.ν ↑i).ord
+ClosedSites.selected_sup.{u} {κ : Cardinal.{u}} (A : SparseSpectrum.GroundScale κ 0) (S : Set (SparseSpectrum.Index κ))
+  (i : ↑(Set.Iic κ.ord.cof.ord)) (h : Order.IsSuccLimit ↑i) :
+  sSup ((fun j => Order.succ (A.ν j)) '' S ∩ Set.Iio (ClosedSites.cutSize A.ν ↑i)) = ClosedSites.cutSize A.ν ↑i ↔
+    i ∈ ClosedSites.accumulation S
+ClosedSites.Admissible.limit.{u} {δ : Ordinal.{u}} {C : Set ↑(Set.Iic δ)} (h : ClosedSites.Admissible C)
+  {i : ↑(Set.Iic δ)} (hi : i ∈ C) : Order.IsSuccLimit ↑i
+ClosedSites.Model.from_ranges.{u} {δ : Ordinal.{u}} {M R : ZFSet.{u}} (U : MixedBV.Ground.Relative.Space M)
+  (hd : MixedBV.Ground.ord δ ∈ M) (hr : R ∈ M) (r : ClosedSites.Model.Lists δ R) : ClosedSites.Model.LadderChoice M δ
+MixedBV.Ground.Relative.Semantics.target.{u} {Q : Type u} [Preorder Q] {T : MixedBV.Ground.Stage Q}
+  {b : MixedBV.Ground.Relative.GroundZF T.M} {H : Set T.forcing.Conditions}
+  {g : IUActualGroundForcing.Generic T.forcing H} (self : MixedBV.Ground.Relative.Semantics T b g)
+  {D L V S R E J : ZFSet.{u}} (hd : D ∈ T.M) :
+  L ∈ T.M →
+    ∀ (hv : V ∈ T.M),
+      MixedBV.Ground.Relative.Scale T.M D L V →
+        ∀ (t : MixedBV.Ground.Relative.Table T.M D L V S R E J),
+          MixedBV.Ground.Relative.Preserves T.M (IUActualGroundForcing.extension T.forcing H) ∧
+              MixedBV.Ground.Relative.Scale (IUActualGroundForcing.extension T.forcing H) D L V ∧
+                MixedBV.Ground.Relative.Table (IUActualGroundForcing.extension T.forcing H) D L V S R E J ∧
+                  MixedBV.Ground.Relative.Display (IUActualGroundForcing.extension T.forcing H) D V J ↔
+            ¬MixedBV.Ground.Relative.Forbidden b T.forcing H ∧
+              ∃ p ∈ H,
+                MixedBV.Ground.Relative.Force T.forcing p
+                  (MixedBV.Ground.Relative.triple (MixedBV.Ground.Relative.Code.old b T.forcing hd)
+                    (MixedBV.Ground.Relative.Code.old b T.forcing hv) (MixedBV.Ground.Relative.Code.old b T.forcing ⋯))
+                  (MixedBV.Ground.Relative.displayCode ⋯)
+MixedBV.Ground.Relative.Semantics.minima.{u} {Q : Type u} [Preorder Q] {T : MixedBV.Ground.Stage Q}
+  {b : MixedBV.Ground.Relative.GroundZF T.M} {H : Set T.forcing.Conditions}
+  {g : IUActualGroundForcing.Generic T.forcing H} (self : MixedBV.Ground.Relative.Semantics T b g)
+  (k : MixedBV.Ground.Relative.Kind) (r t : MixedBV.Ground.Relative.Code T.forcing) :
+  let m := MixedBV.Ground.Relative.Minimum (IUActualGroundForcing.extension T.forcing H) k (r.get H) (t.get H);
+  let φ := MixedBV.Ground.Relative.minCode ⋯ k;
+  (m ↔ MixedBV.Ground.Relative.CodedMinimum b H k r t) ∧
+    (MixedBV.Ground.Relative.Local g (MixedBV.Ground.Relative.atNames g b (MixedBV.Ground.Relative.readCodes r t t)) φ ↔
+        m) ∧
+      (m ↔ ∃ p ∈ H, MixedBV.Ground.Relative.Force T.forcing p (r.args t) φ)
+MixedBV.Ground.Relative.uni_val_mixed_interpretation.{u} {κ : Cardinal.{u}}
+  (gch : ∀ (a : Cardinal.{u}), Cardinal.aleph0 ≤ a → 2 ^ a = Order.succ a) (hκ : κ.IsSingular)
+  (ν : SparseSpectrum.Index κ → Cardinal.{u}) (reg : ∀ (i : SparseSpectrum.Index κ), (ν i).IsRegular)
+  (below : ∀ (i : SparseSpectrum.Index κ), ν i < κ) (cof : ∀ b < κ, ∃ i, b < ν i)
+  (first : ∀ (i : SparseSpectrum.Index κ), (∀ (j : SparseSpectrum.Index κ), i ≤ j) → κ.ord.cof < ν i)
+  (space : SparseSpectrum.Spacing ν) (S : Set (SparseSpectrum.Index κ)) :
+  ∃ A,
+    A.ν = ν ∧
+      ∃ d,
+        MixedBV.OnSites A S gch d ∧
+          MixedBV.PrintedDisplays A S d ∧
+            MixedBV.Details A S d ∧
+              MixedBV.GateConclusions A S gch d ∧
+                MixedBV.Simultaneous A S gch d ∧
+                  MixedBV.OriginalSources A S gch d ∧
+                    MixedBV.InternalDisplays A S d ∧
+                      ∀ (M : ZFSet.{u}) (h : MixedBV.Ground.Contains (MixedBV.ProductOrder d) M)
+                        (b : MixedBV.Ground.Relative.GroundZF M),
+                        (∀ (D L : ZFSet.{u}) (a : MixedBV.Ground.Relative.Hyp M D L),
+                            MixedBV.Ground.Relative.Program (MixedBV.Ground.stage h) b D L a) ∧
+                          ∀ (G : Set (MixedBV.Ground.stage h).forcing.Conditions)
+                            (g : IUActualGroundForcing.Generic (MixedBV.Ground.stage h).forcing G),
+                            MixedBV.Ground.Actual (MixedBV.Ground.stage h) g ∧
+                              MixedBV.Ground.NamedAt A S (MixedBV.Ground.stage h) g ∧
+                                (∀ (i : SparseSpectrum.Index κ),
+                                    MixedBV.Ground.Gap (MixedBV.ProductOrder d) (MixedBV.Ground.stage h) g (A.ν i)) ∧
+                                  MixedBV.Ground.Relative.Semantics (MixedBV.Ground.stage h) b g ∧
+                                    ∀ (i : SparseSpectrum.Index κ),
+                                      ¬MixedBV.Ground.Relative.PowerSize
+                                          (IUActualGroundForcing.extension (MixedBV.Ground.stage h).forcing G)
+                                          (MixedBV.Ground.ord (A.ν i).ord)
+                                          (MixedBV.Ground.ord (Order.succ (Order.succ (A.ν i))).ord)
+'ClosedSites.uni_val_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
