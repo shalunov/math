@@ -10,7 +10,7 @@ Theorem A.1.3 proves that every Borel action of a countable nilpotent-by-polycyc
 
 This edition adds four written results in [Appendix A.4–A.5](Source/edition-xi-appendix.tex): two on Turing-degree comparison and the first arithmetic limit, and two on pointwise Borel hyperfiniteness. They do not settle Martin’s or Weiss’s full conjecture.
 
-The book now has 429 numbered results. The original 424-target formalization program is unchanged; the four new written results are not counted as Lean proofs. See the [current Lean coverage](lean/Recent-coverage.md). The separate problem and credit ledger still has 126 indexed entries and counts 88 full distinct answers; these figures do not count the companion results as solutions of either full conjecture. The ledger separates prior-only deductions, absorbed claims, and scoped results. It is not a claim of publication priority or a count of independent proof methods.
+The book now has 429 numbered results. The original 424-target formalization program is unchanged. See the [current Lean coverage](lean/Recent-coverage.md) for the checked proofs. The separate problem and credit ledger still has 126 indexed entries and counts 88 full distinct answers; these figures do not count the companion results as solutions of either full conjecture. The ledger separates prior-only deductions, absorbed claims, and scoped results. It is not a claim of publication priority or a count of independent proof methods.
 
 [Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Browse the TeX source](Source) · [Problem and credit ledger](Count-and-scope.md)
 
