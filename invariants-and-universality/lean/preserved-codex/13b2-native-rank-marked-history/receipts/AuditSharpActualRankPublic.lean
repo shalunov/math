@@ -1,0 +1,11 @@
+import SharpActualRankRootCode
+import SharpActualRankConstructibleLimit
+
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sharp_actual_rank_root_code
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sharp_actual_rank_root_code_unique
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sharp_actual_rank_assignment_stock
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sharp_actual_rank_literal_syntax
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sharp_actual_rank_tarski_table
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sharp_actual_rank_marked_step
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sharp_actual_rank_marked_history
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sharp_actual_rank_constructible_is_ambient_limit
