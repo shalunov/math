@@ -1,0 +1,5 @@
+# Mixed relators and finite protection
+
+For an infinite noncyclic subgroup image, an arbitrary letter and a prescribed ball, protected_letter produces an equation identifying the letter with an element of the subgroup and preserving injectivity on that ball. Successive powers in a primitive direction have separated projection lengths. Two different translates cannot share consecutive large jumps of matching types. The resulting rotations are by the mixed relator itself. The shortening argument covers the entire normal closure. The proof of quotient eligibility is separate.
+
+This directory continues the adjacent forcing checkpoint, with the same frozen provider chain, Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Build with verify.sh in the recorded order after making previous checked objects and Mathlib available in LEAN_PATH. The original source and object hashes, trust-zero compiler reports, separate named leanchecker replays and audit reports are in receipts. verify-receipts.py validates those records without invoking Lean. No proof of the entire printed corollary is claimed here.

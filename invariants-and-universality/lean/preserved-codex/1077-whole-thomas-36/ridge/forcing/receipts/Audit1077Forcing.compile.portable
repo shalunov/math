@@ -1,0 +1,757 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o checked/Audit1077Forcing.olean Audit1077Forcing.lean
+structure IU1077.Cap.Filling.Eligible (L : IU1077.Cap.Filling.Stage) : Prop
+number of parameters: 1
+fields:
+  IU1077.Cap.Filling.Eligible.infinite : Infinite (IU1077.Level.Q L)
+  IU1077.Cap.Filling.Eligible.conjugates : IU1077.icc (IU1077.Level.Q L)
+  IU1077.Cap.Filling.Eligible.hyperbolic : ∃ δ, (IU1077.Cap.Filling.metric L).FourPoint δ
+  IU1077.Cap.Filling.Eligible.finite_control : IU1077.Cap.Filling.PrimeFinite L
+  IU1077.Cap.Filling.Eligible.torsion : ∀ (x : IU1077.Level.Q L),
+      x ≠ 1 → IsOfFinOrder x → Odd (orderOf x) ∧ ∀ (y : IU1077.Level.Q L), Commute x y → IsOfFinOrder y
+constructor:
+  IU1077.Cap.Filling.Eligible.mk {L : IU1077.Cap.Filling.Stage} (infinite : Infinite (IU1077.Level.Q L))
+    (conjugates : IU1077.icc (IU1077.Level.Q L)) (hyperbolic : ∃ δ, (IU1077.Cap.Filling.metric L).FourPoint δ)
+    (finite_control : IU1077.Cap.Filling.PrimeFinite L)
+    (torsion :
+      ∀ (x : IU1077.Level.Q L),
+        x ≠ 1 → IsOfFinOrder x → Odd (orderOf x) ∧ ∀ (y : IU1077.Level.Q L), Commute x y → IsOfFinOrder y) :
+    IU1077.Cap.Filling.Eligible L
+def IU1077.Cap.Filling.identify : IU1077.Cap.Filling.Stage →
+  IU1077.Cap.Filling.Letter → ↥IU1077.Cap.Seed → IU1077.Level ↥IU1077.Cap.Seed :=
+fun M s a => IU1077.Level.add M {(IU1077.Level.π M) ↑s * ((IU1077.Level.π M) a)⁻¹}
+def IU1077.Cap.Filling.LetterStop : IU1077.Cap.Filling.Stage →
+  ℕ → Subgroup ↥IU1077.Cap.Seed → IU1077.Cap.Filling.Letter → Prop :=
+fun M R H s =>
+  (IU1077.Level.π M) ↑s ∉ Subgroup.map (IU1077.Level.π M) H ∧
+    ∀ a ∈ H,
+      ¬(IU1077.Cap.Filling.Eligible (IU1077.Cap.Filling.identify M s a) ∧
+          IU1077.Cap.Filling.keeps M (IU1077.Cap.Filling.identify M s a) (IU1077.Cap.seedWords.ball R))
+def IU1077.Cap.Filling.TwoStop : Prop :=
+∃ M R s u v,
+  have H := Subgroup.closure {u, v};
+  IU1077.Cap.Filling.Listed M ∧
+    IU1077.Cap.Filling.Eligible M ∧
+      IU1077.Kazhdan (IU1077.Level.Q M) ∧
+        ¬IsOfFinOrder ((IU1077.Level.π M) u) ∧
+          ¬Commute ((IU1077.Level.π M) v) ((IU1077.Level.π M) u) ∧
+            (∀ (i j : ℤ),
+                i ≠ 0 → (MulAut.conj ((IU1077.Level.π M) v)) ((IU1077.Level.π M) u ^ i) ≠ (IU1077.Level.π M) u ^ j) ∧
+              (Subgroup.map (IU1077.Level.π M) H).index = 0 ∧
+                IU1077.Cap.Filling.LetterStop M R H s ∧
+                  ∀ (m : ℕ),
+                    0 < m →
+                      (IU1077.Level.π M) ↑s ^ m ∈ Subgroup.map (IU1077.Level.π M) H →
+                        ∀ K ≤ Subgroup.map (IU1077.Level.π M) H,
+                          (IU1077.Level.π M) ↑s ∈ Subgroup.normalizer ↑K → Infinite ↥K → IsCyclic ↥K
+def IU1077.Cap.Filling.ProperPair : IU1077.Cap.Filling.Stage → Prop :=
+fun M =>
+  ∃ x y,
+    ¬Commute x y ∧
+      have H := Subgroup.closure {x, y};
+      H ≠ ⊤ ∧ Infinite ↥H ∧ H.index = 0
+def IU1077.Cap.Filling.Full : IU1077.Cap.Filling.Stage → ↥IU1077.Cap.Seed → Prop :=
+fun M x => (IU1077.Level.π M) x = 1 ∨ Subgroup.normalClosure {(IU1077.Level.π M) x} = ⊤
+def IU1077.Printed : Prop :=
+∃ G x,
+  Countable G ∧
+    Group.FG G ∧
+      (∀ (X : Type) [inst : MeasurableSpace X] [StandardBorelSpace X] [inst_2 : MulAction G X]
+          [MeasurableConstSMul G X],
+          ¬∀ (Y : Type) [inst_4 : MeasurableSpace Y] [StandardBorelSpace Y] (E : Setoid Y),
+              InvariantsUniversality.RankCut.BorelRel E →
+                (∀ (y : Y), {z | E y z}.Countable) →
+                  ∃ f,
+                    Measurable f ∧
+                      (∀ (x : X), {y | f y = x}.Countable) ∧
+                        ∀ (y z : Y), E y z → (MulAction.orbitRel G X) (f y) (f z)) ∧
+        ∀ (K : Type) [inst : Group K] [Countable K] (X : Type) [inst_2 : MeasurableSpace X] [StandardBorelSpace X]
+          [inst_4 : MulAction K X] [MeasurableConstSMul K X] [IsCancelSMul K X],
+          ¬∃ f,
+              InvariantsUniversality.RankCut.BorelReduction (MulAction.orbitRel (ConjAct G) (Subgroup G))
+                (MulAction.orbitRel K X) f
+def IU1077.KazhdanExists : Prop :=
+∃ D x, Infinite D ∧ IsSimpleGroup D ∧ IU1077.QuasiFinite D ∧ IU1077.Kazhdan D
+def IU1077.MonsterExists : Prop :=
+∃ J x p, IU1077.Monster J p ∧ Nonempty (IU1077.Cover.Multiplier J ≃* IU1077.FreeCentre)
+@IU1077.Alphabet.torsion_fold : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ → ∀ {g : G}, IsOfFinOrder g → W.d g⁻¹ g ≤ W.d 1 g + 2 * δ
+'IU1077.Alphabet.torsion_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.fold_at : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ → ∀ {g : G}, IsOfFinOrder g → ∀ (p : G), W.d (g⁻¹ * p) (g * p) ≤ W.d p (g * p) + 2 * δ
+'IU1077.Alphabet.fold_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.folded_ends : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ → ∀ {x h : G}, IsOfFinOrder x → IsOfFinOrder (h * x) → W.d (h * x) x ≤ W.d 1 x + 2 * W.d 1 h + 4 * δ
+'IU1077.Alphabet.folded_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.folded_middle : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ →
+    ∀ {x h p : G},
+      IsOfFinOrder x →
+        IsOfFinOrder (h * x) →
+          W.d 1 p + W.d p x = W.d 1 x →
+            3 * W.d 1 h ≤ W.d 1 p →
+              W.d 1 x + 6 * W.d 1 h + 6 * δ ≤ 2 * W.d p x → W.d 1 (h * p) + W.d (h * p) x ≤ W.d 1 x + 4 * δ
+'IU1077.Alphabet.folded_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.fold_displacement : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ →
+    ∀ {x h p : G},
+      IsOfFinOrder h →
+        W.d 1 p + W.d p x = W.d 1 x →
+          3 * W.d 1 h + 8 * δ ≤ W.d 1 p → W.d 1 (h * p) + W.d (h * p) x ≤ W.d 1 x + 4 * δ → W.d p (h * p) ≤ 16 * δ
+'IU1077.Alphabet.fold_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.finite_fold : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ →
+    ∀ {x : G} (S : Finset G) {m : ℕ},
+      (∀ h ∈ S, W.d 1 h ≤ m) →
+        12 * m + 24 * δ ≤ W.d 1 x →
+          IsOfFinOrder x → (∀ h ∈ S, IsOfFinOrder h ∧ IsOfFinOrder (h * x)) → S.card ≤ Nat.card ↑(W.ball (16 * δ))
+'IU1077.Alphabet.finite_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Alphabet.infinite_member : ∀ {G : Type} [inst : Group G] (W : IU1077.Alphabet G) {δ : ℕ},
+  W.FourPoint δ → ∀ {H : Subgroup G}, Infinite ↥H → ∃ g ∈ H, ¬IsOfFinOrder g
+'IU1077.Alphabet.infinite_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.inf_image : ∀ {L : IU1077.Cap.Filling.Stage} {H : Subgroup ↥IU1077.Cap.Seed}
+  (a b : ↥IU1077.Cap.Seed),
+  a ∈ H →
+    b ∈ H →
+      ¬Commute ((IU1077.Level.π L) b) ((IU1077.Level.π L) a) →
+        IU1077.Cap.Filling.Eligible L →
+          Infinite ↥(Subgroup.map (IU1077.Level.π L) H) ∧ ¬IsCyclic ↥(Subgroup.map (IU1077.Level.π L) H)
+'IU1077.Cap.Filling.inf_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.subgroup_axes : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {H : Subgroup ↥IU1077.Cap.Seed},
+      Infinite ↥(Subgroup.map (IU1077.Level.π L) H) →
+        ¬IsCyclic ↥(Subgroup.map (IU1077.Level.π L) H) →
+          ∃ a ∈ H,
+            ∃ b ∈ H,
+              ¬IsOfFinOrder ((IU1077.Level.π L) a) ∧
+                ¬Commute ((IU1077.Level.π L) b) ((IU1077.Level.π L) a) ∧
+                  ∀ (i j : ℤ),
+                    i ≠ 0 → (MulAut.conj ((IU1077.Level.π L) b)) ((IU1077.Level.π L) a ^ i) ≠ (IU1077.Level.π L) a ^ j
+'IU1077.Cap.Filling.subgroup_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.stage_eq : ∀ {L M : IU1077.Cap.Filling.Stage}, L.N = M.N → L = M
+'IU1077.Cap.Filling.stage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.add_killed : ∀ {L : IU1077.Cap.Filling.Stage} (x : IU1077.Level.Q L),
+  x = 1 → IU1077.Level.add L {x} = L
+'IU1077.Cap.Filling.add_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.add_insert : ∀ {L : IU1077.Cap.Filling.Stage} (R : Set (IU1077.Level.Q L)) (z : IU1077.Level.Q L),
+  (IU1077.Level.add L R).add {(IU1077.Level.next L R) z} = IU1077.Level.add L (insert z R)
+'IU1077.Cap.Filling.add_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.assign_more : ∀ {L : IU1077.Cap.Filling.Stage} {H : Subgroup ↥IU1077.Cap.Seed}
+  (u : IU1077.Cap.Filling.Letter → ↥H) {F : Finset IU1077.Cap.Filling.Letter} {s : IU1077.Cap.Filling.Letter},
+  s ∉ F →
+    ∀ (a : ↥H),
+      IU1077.Cap.Filling.assigned L H (Function.update u s a) (insert s F) =
+        IU1077.Cap.Filling.identify (IU1077.Cap.Filling.assigned L H u F) s ↑a
+'IU1077.Cap.Filling.assign_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.assigned_empty : ∀ {L : IU1077.Cap.Filling.Stage} (H : Subgroup ↥IU1077.Cap.Seed)
+  (u : IU1077.Cap.Filling.Letter → ↥H), IU1077.Cap.Filling.assigned L H u ∅ = L
+'IU1077.Cap.Filling.assigned_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.full_assignment : ∀ {L : IU1077.Cap.Filling.Stage} {H : Subgroup ↥IU1077.Cap.Seed}
+  (u : IU1077.Cap.Filling.Letter → ↥H) [inst : Fintype IU1077.Cap.Filling.Letter],
+  IU1077.Cap.Filling.assigned L H u Finset.univ = IU1077.Cap.Filling.force L H u
+'IU1077.Cap.Filling.full_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.stop_or_solve : ∀ (M : IU1077.Cap.Filling.Stage),
+  IU1077.Cap.Filling.Eligible M →
+    ∀ (R : ℕ) (H : Subgroup ↥IU1077.Cap.Seed) (s : IU1077.Cap.Filling.Letter),
+      IU1077.Cap.Filling.LetterStop M R H s ∨
+        ∃ a,
+          IU1077.Cap.Filling.Eligible (IU1077.Cap.Filling.identify M s ↑a) ∧
+            IU1077.Cap.Filling.keeps M (IU1077.Cap.Filling.identify M s ↑a) (IU1077.Cap.seedWords.ball R)
+'IU1077.Cap.Filling.stop_or_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.finite_letters : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    IU1077.Cap.Filling.Listed L →
+      ∀ (R : ℕ) (H : Subgroup ↥IU1077.Cap.Seed) (F : Finset IU1077.Cap.Filling.Letter),
+        (∃ M s, IU1077.Cap.Filling.Solved L M R ∧ IU1077.Cap.Filling.LetterStop M R H s) ∨
+          ∃ a, IU1077.Cap.Filling.Solved L (IU1077.Cap.Filling.assigned L H a F) R
+'IU1077.Cap.Filling.finite_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.letter_failure : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {R : ℕ} {H : Subgroup ↥IU1077.Cap.Seed},
+      IU1077.Cap.Filling.Listed L →
+        Infinite ↥(Subgroup.map (IU1077.Level.π L) H) →
+          ¬IsCyclic ↥(Subgroup.map (IU1077.Level.π L) H) →
+            IU1077.Cap.Filling.ForceStop L R H →
+              ∃ M,
+                IU1077.Cap.Filling.Listed M ∧
+                  IU1077.Cap.Filling.Eligible M ∧
+                    IU1077.Cap.Filling.keeps L M (IU1077.Cap.seedWords.ball R) ∧
+                      Infinite ↥(Subgroup.map (IU1077.Level.π M) H) ∧
+                        ¬IsCyclic ↥(Subgroup.map (IU1077.Level.π M) H) ∧
+                          ∃ n s, R ≤ n ∧ IU1077.Cap.Filling.LetterStop M n H s
+'IU1077.Cap.Filling.letter_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.single_failure : ¬IU1077.KazhdanExists →
+  ∃ L,
+    IU1077.Cap.Filling.Listed L ∧
+      IU1077.Cap.Filling.Eligible L ∧
+        IU1077.Kazhdan (IU1077.Level.Q L) ∧
+          ∃ R H s,
+            H.FG ∧
+              Infinite ↥(Subgroup.map (IU1077.Level.π L) H) ∧
+                ¬IsCyclic ↥(Subgroup.map (IU1077.Level.π L) H) ∧ IU1077.Cap.Filling.LetterStop L R H s
+'IU1077.Cap.Filling.single_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.spin_left : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K) (a b g : G),
+  P.R (g * a) = P.R (g * b) ↔ P.R a = P.R b
+'IU1077.Spin.spin_left' depends on axioms: [propext, Quot.sound]
+@IU1077.Spin.return_launch : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K) {t : G} {M : ℕ},
+  P.Launch t M → ∀ (n : ℕ), P.d 1 (t⁻¹ ^ n) 1 ≤ 3 * M
+'IU1077.Spin.return_launch' depends on axioms: [propext, Quot.sound]
+@IU1077.Spin.flight_off : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K) {t : G} {M : ℕ},
+  P.Launch t M →
+    ∀ (i : ℕ) (x a : G),
+      P.d 1 x 1 ≤ 3 * M → P.d a x 1 ≤ 3 * M → (∀ (j : ℕ), P.R (t ^ j) ≠ P.R a) → P.d a x (t ^ i) ≤ 4 * M
+'IU1077.Spin.flight_off' depends on axioms: [propext, Quot.sound]
+@IU1077.Spin.flight_label : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K) {t : G} {M : ℕ},
+  P.Launch t M → ∀ {a : G} {i j : ℕ}, 4 * M < P.d a (t⁻¹ ^ i) (t ^ j) → ∃ k, P.R (t ^ k) = P.R a
+'IU1077.Spin.flight_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.flight_free : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K) {t : G} {M : ℕ},
+  P.Launch t M → ∀ (i : ℕ), P.R 1 ≠ P.R (t ^ (i + 1))
+'IU1077.Spin.flight_free' depends on axioms: [propext, Quot.sound]
+@IU1077.Spin.flight_inj : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K) {t : G} {M : ℕ},
+  P.Launch t M → Function.Injective fun i => P.R (t ^ i)
+'IU1077.Spin.flight_inj' depends on axioms: [propext, Quot.sound]
+@IU1077.Spin.back_inj : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K) {t : G} {M : ℕ},
+  P.Launch t M → Function.Injective fun i => P.R (t⁻¹ ^ i)
+'IU1077.Spin.back_inj' depends on axioms: [propext, Quot.sound]
+@IU1077.Spin.flight_regular : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K) {t : G} {M : ℕ},
+  P.Launch t M → ¬IsOfFinOrder t
+'IU1077.Spin.flight_regular' depends on axioms: [propext, Quot.sound]
+@IU1077.Spin.escape : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K),
+  P.FiniteShadows → ∀ (x : G) (v : ℕ → G), (Function.Injective fun i => P.R (v i)) → ∃ i, P.d (v i) 1 x ≤ P.e
+'IU1077.Spin.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.central_mark : ∀ {G : Type} [inst : Group G] {K : ℕ} (P : IU1077.Spin G K) {t : G} {M : ℕ},
+  P.Launch t M → P.FiniteShadows → ∀ {y : G}, Commute y t → ∃ k, P.R (t ^ k) = P.R y
+'IU1077.Spin.central_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.spin_shadows : ∀ {L : IU1077.Cap.Filling.Stage} (h : IU1077.Cap.Filling.Eligible L)
+  {g w : IU1077.Level.Q L} {C δ : ℕ} (hg : ¬IsOfFinOrder g) (eq : Subgroup.zpowers w = IU1077.Alphabet.axisGroup g)
+  (hh : (IU1077.Cap.Filling.metric L).FourPoint δ) (line : (IU1077.Cap.Filling.metric L).LinearAxis w C) (n K : ℕ)
+  (hn : 2 * (K + 100 * (IU1077.Cap.Filling.metric L).span w C δ) * (IU1077.Cap.Filling.metric L).width δ < n),
+  (IU1077.Cap.Filling.spinning h hg eq hh line n K hn).FiniteShadows
+'IU1077.Cap.Filling.spin_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.jump_primitive : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {g w : IU1077.Level.Q L} {C δ : ℕ},
+      ¬IsOfFinOrder g →
+        Subgroup.zpowers w = IU1077.Alphabet.axisGroup g →
+          (IU1077.Cap.Filling.metric L).FourPoint δ →
+            (IU1077.Cap.Filling.metric L).LinearAxis w C →
+              ∀ {t : IU1077.Level.Q L} {M : ℕ},
+                (IU1077.Cap.Filling.metric L).span w C δ ≤ M →
+                  t ∉ Subgroup.zpowers w →
+                    10 * M < (IU1077.Cap.Filling.metric L).proj w 1 1 t →
+                      (∀ a ∉ Subgroup.zpowers w, (IU1077.Cap.Filling.metric L).proj w a 1 t ≤ M) →
+                        ¬IsOfFinOrder t ∧ Subgroup.zpowers t = IU1077.Alphabet.axisGroup t
+'IU1077.Cap.Filling.jump_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.primitive_shift : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {a b : IU1077.Level.Q L},
+      ¬IsOfFinOrder a →
+        b ∉ IU1077.Alphabet.axisGroup a →
+          ∀ (R : ℕ), ∃ n, IU1077.Cap.Filling.Unrooted (a ^ n * b) ∧ R < (IU1077.Cap.Filling.metric L).d 1 (a ^ n * b)
+'IU1077.Cap.Filling.primitive_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.primitive_coset : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {H : Subgroup (IU1077.Level.Q L)},
+      Infinite ↥H →
+        ¬IsCyclic ↥H →
+          ∀ (x : IU1077.Level.Q L) (R : ℕ),
+            ∃ u ∈ H, IU1077.Cap.Filling.Unrooted (u * x) ∧ R < (IU1077.Cap.Filling.metric L).d 1 (u * x)
+'IU1077.Cap.Filling.primitive_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.fillings_in_cosets : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {K : Subgroup (IU1077.Level.Q L)},
+      Infinite ↥K →
+        ¬IsCyclic ↥K →
+          ∀ (x : IU1077.Level.Q L) (R m : ℕ),
+            ∃ N,
+              ∀ i < m,
+                ∃ v ∈ K,
+                  IU1077.Cap.Filling.Unrooted (v * x ^ i) ∧
+                    ∀ (p : ℕ),
+                      N < p →
+                        Nat.Prime p →
+                          Odd p →
+                            have M := IU1077.Level.add L {(v * x ^ i) ^ p};
+                            IU1077.Cap.Filling.Eligible M ∧ IU1077.Cap.Filling.keeps L M (IU1077.Cap.seedWords.ball R)
+'IU1077.Cap.Filling.fillings_in_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.shifted_power : ∀ {G : Type} [inst : Group G] {K : Subgroup G} {x v : G},
+  x ∈ Subgroup.normalizer ↑K → v ∈ K → ∀ (i p : ℕ), ∃ u ∈ K, (v * x ^ i) ^ p = x ^ (p * i) * u
+'IU1077.Cap.Filling.shifted_power' depends on axioms: [propext, Quot.sound]
+@IU1077.Cap.Filling.power_residue : ∀ {G : Type} [inst : Group G] {H K : Subgroup G} {x v : G},
+  K ≤ H → x ∈ Subgroup.normalizer ↑K → v ∈ K → ∀ {i p m : ℕ}, x ^ m ∈ H → p * i % m = 1 → ((v * x ^ i) ^ p)⁻¹ * x ∈ H
+'IU1077.Cap.Filling.power_residue' depends on axioms: [propext, Quot.sound]
+@IU1077.Cap.Filling.solve_normalized : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {H : Subgroup ↥IU1077.Cap.Seed} {K : Subgroup (IU1077.Level.Q L)},
+      K ≤ Subgroup.map (IU1077.Level.π L) H →
+        Infinite ↥K →
+          ¬IsCyclic ↥K →
+            ∀ (s : IU1077.Cap.Filling.Letter),
+              (IU1077.Level.π L) ↑s ∈ Subgroup.normalizer ↑K →
+                ∀ {m : ℕ},
+                  1 < m →
+                    (IU1077.Level.π L) ↑s ^ m ∈ Subgroup.map (IU1077.Level.π L) H →
+                      ∀ (R : ℕ),
+                        ∃ a ∈ H,
+                          IU1077.Cap.Filling.Eligible (IU1077.Cap.Filling.identify L s a) ∧
+                            IU1077.Cap.Filling.keeps L (IU1077.Cap.Filling.identify L s a) (IU1077.Cap.seedWords.ball R)
+'IU1077.Cap.Filling.solve_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.normal_size : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L → ∀ {K : Subgroup (IU1077.Level.Q L)} [K.Normal], K ≠ ⊥ → Infinite ↥K ∧ ¬IsCyclic ↥K
+'IU1077.Cap.Filling.normal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.solve_core : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {H : Subgroup ↥IU1077.Cap.Seed} (s : IU1077.Cap.Filling.Letter),
+      (Subgroup.map (IU1077.Level.π L) H).normalCore ≠ ⊥ →
+        ∀ {m : ℕ},
+          0 < m →
+            (IU1077.Level.π L) ↑s ^ m ∈ Subgroup.map (IU1077.Level.π L) H →
+              ∀ (R : ℕ),
+                ∃ a ∈ H,
+                  IU1077.Cap.Filling.Eligible (IU1077.Cap.Filling.identify L s a) ∧
+                    IU1077.Cap.Filling.keeps L (IU1077.Cap.Filling.identify L s a) (IU1077.Cap.seedWords.ball R)
+'IU1077.Cap.Filling.solve_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.solve_finite_index : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {H : Subgroup ↥IU1077.Cap.Seed} [fi : (Subgroup.map (IU1077.Level.π L) H).FiniteIndex]
+      (s : IU1077.Cap.Filling.Letter) (R : ℕ),
+      ∃ a ∈ H,
+        IU1077.Cap.Filling.Eligible (IU1077.Cap.Filling.identify L s a) ∧
+          IU1077.Cap.Filling.keeps L (IU1077.Cap.Filling.identify L s a) (IU1077.Cap.seedWords.ball R)
+'IU1077.Cap.Filling.solve_finite_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.stop_index : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {H : Subgroup ↥IU1077.Cap.Seed} {s : IU1077.Cap.Filling.Letter} {R : ℕ},
+      IU1077.Cap.Filling.LetterStop L R H s → (Subgroup.map (IU1077.Level.π L) H).index = 0
+'IU1077.Cap.Filling.stop_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.kill_normal_stop : ∀ {L : IU1077.Cap.Filling.Stage} {x : ↥IU1077.Cap.Seed}
+  {M : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible M →
+    (IU1077.Level.π M) x ≠ 1 →
+      IU1077.Cap.Filling.TorsionLetters L →
+        ∀ (n : ℕ) (s : IU1077.Cap.Filling.Letter), ¬IU1077.Cap.Filling.LetterStop M n (IU1077.Cap.Filling.wrapped L x) s
+'IU1077.Cap.Filling.kill_normal_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.force_wrapped : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    IU1077.Cap.Filling.Listed L →
+      IU1077.Cap.Filling.TorsionLetters L →
+        ∀ {x : ↥IU1077.Cap.Seed},
+          (IU1077.Level.π L) x ≠ 1 →
+            ∀ {S : Set ↥IU1077.Cap.Seed},
+              S.Finite →
+                ∃ a,
+                  IU1077.Cap.Filling.Eligible (IU1077.Cap.Filling.force L (IU1077.Cap.Filling.wrapped L x) a) ∧
+                    IU1077.Cap.Filling.keeps L (IU1077.Cap.Filling.force L (IU1077.Cap.Filling.wrapped L x) a) S
+'IU1077.Cap.Filling.force_wrapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.wrapped_image : ∀ (L : IU1077.Cap.Filling.Stage) (x : ↥IU1077.Cap.Seed),
+  Subgroup.map (IU1077.Level.π L) (IU1077.Cap.Filling.wrapped L x) = Subgroup.normalClosure {(IU1077.Level.π L) x}
+'IU1077.Cap.Filling.wrapped_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.normally_generates : ∀ {L : IU1077.Cap.Filling.Stage} (x : ↥IU1077.Cap.Seed)
+  (a : IU1077.Cap.Filling.Letter → ↥(IU1077.Cap.Filling.wrapped L x)),
+  have M := IU1077.Cap.Filling.force L (IU1077.Cap.Filling.wrapped L x) a;
+  Subgroup.normalClosure {M.π x} = ⊤
+'IU1077.Cap.Filling.normally_generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.finite_reached : ∀ {L : IU1077.Cap.Filling.Stage} {H : Subgroup ↥IU1077.Cap.Seed},
+  IU1077.Cap.Filling.Reached L →
+    ∀ (a : IU1077.Cap.Filling.Letter → ↥H),
+      ¬IsCyclic ↥(Subgroup.map (IU1077.Level.π L) H) →
+        Infinite ↥(Subgroup.map (IU1077.Level.π L) H) →
+          IU1077.Cap.Filling.Eligible (IU1077.Cap.Filling.force L H a) →
+            IU1077.Cap.Filling.Reached (IU1077.Cap.Filling.force L H a)
+'IU1077.Cap.Filling.finite_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.transfers : ∀ {L M : IU1077.Cap.Filling.Stage},
+  L.N ≤ M.N → ∀ {x : ↥IU1077.Cap.Seed}, IsOfFinOrder ((IU1077.Level.π L) x) → IsOfFinOrder ((IU1077.Level.π M) x)
+'IU1077.Cap.Filling.transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.powers_finite : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Reached L →
+    ∀ {U S : Set ↥IU1077.Cap.Seed},
+      U.Finite →
+        S.Finite →
+          ∃ M,
+            IU1077.Cap.Filling.Reached M ∧
+              L.N ≤ M.N ∧ IU1077.Cap.Filling.keeps L M S ∧ ∀ u ∈ U, IsOfFinOrder ((IU1077.Level.π M) u)
+'IU1077.Cap.Filling.powers_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.make_periodic : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Reached L →
+    ∀ {x : ↥IU1077.Cap.Seed} {S : Set ↥IU1077.Cap.Seed},
+      S.Finite →
+        ∃ M,
+          IU1077.Cap.Filling.Reached M ∧
+            L.N ≤ M.N ∧
+              IU1077.Cap.Filling.keeps L M S ∧ IU1077.Cap.Filling.TorsionLetters M ∧ IsOfFinOrder ((IU1077.Level.π M) x)
+'IU1077.Cap.Filling.make_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.normal_request : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Reached L →
+    ∀ (x : ↥IU1077.Cap.Seed) {S : Set ↥IU1077.Cap.Seed},
+      S.Finite →
+        ∃ M,
+          IU1077.Cap.Filling.Reached M ∧
+            L.N ≤ M.N ∧
+              IU1077.Cap.Filling.keeps L M S ∧ IsOfFinOrder ((IU1077.Level.π M) x) ∧ IU1077.Cap.Filling.Full M x
+'IU1077.Cap.Filling.normal_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.limit_generators : ∀ (A : IU1077.Tower ↥IU1077.Cap.Seed) [Infinite A.Limit],
+  (∀ (u : ↥IU1077.Cap.Seed), ∃ i, (A.atStage i) u = 1 ∨ Subgroup.normalClosure {(A.atStage i) u} = ⊤) →
+    IsSimpleGroup A.Limit
+'IU1077.Cap.Filling.limit_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.normal_next : ∀ (F : IU1077.Cap.Filling.Frame) (e : ℕ → ↥IU1077.Cap.Seed) (i : ℕ),
+  (IU1077.Cap.Filling.normal_row F e i).N ≤ (IU1077.Cap.Filling.normal_row F e (i + 1)).N ∧
+    IU1077.Cap.Filling.keeps (IU1077.Cap.Filling.normal_row F e i) (IU1077.Cap.Filling.normal_row F e (i + 1))
+        ((IU1077.Cap.Filling.normal_frames F e i).pending e i) ∧
+      IsOfFinOrder ((IU1077.Level.π (IU1077.Cap.Filling.normal_row F e (i + 1))) (e i)) ∧
+        IU1077.Cap.Filling.Full (IU1077.Cap.Filling.normal_row F e (i + 1)) (e i)
+'IU1077.Cap.Filling.normal_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.normal_carry : ∀ (F : IU1077.Cap.Filling.Frame) (e : ℕ → ↥IU1077.Cap.Seed),
+  Monotone fun n => (IU1077.Cap.Filling.normal_frames F e n).carry
+'IU1077.Cap.Filling.normal_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.normal_protect : ∀ (F : IU1077.Cap.Filling.Frame) (e : ℕ → ↥IU1077.Cap.Seed),
+  (IU1077.Cap.Filling.normal_tower F e).Protected e IU1077.Cap.seedWords.ball ∧
+    IU1077.Cap.Filling.keeps F.lvl { N := (IU1077.Cap.Filling.normal_tower F e).total, normal := ⋯ } F.carry
+'IU1077.Cap.Filling.normal_protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.simple_periodic : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Reached L →
+    ∀ {S : Set ↥IU1077.Cap.Seed},
+      S.Finite →
+        ∃ M,
+          L.N ≤ M.N ∧
+            IU1077.Cap.Filling.keeps L M S ∧
+              Infinite (IU1077.Level.Q M) ∧
+                IsSimpleGroup (IU1077.Level.Q M) ∧
+                  IU1077.icc (IU1077.Level.Q M) ∧
+                    IU1077.Kazhdan (IU1077.Level.Q M) ∧
+                      (∀ (x : IU1077.Level.Q M), IsOfFinOrder x) ∧
+                        (∀ (x : IU1077.Level.Q M), x ≠ 1 → IU1077.Alphabet.PrimeOrbit x) ∧
+                          IU1077.Cap.Filling.PrimeFinite M
+'IU1077.Cap.Filling.simple_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.simple_seed : ∀ (R : ℕ),
+  ∃ M,
+    IU1077.Cap.Filling.keeps IU1077.Cap.Filling.origin M (IU1077.Cap.seedWords.ball R) ∧
+      Infinite (IU1077.Level.Q M) ∧
+        IsSimpleGroup (IU1077.Level.Q M) ∧
+          IU1077.icc (IU1077.Level.Q M) ∧
+            IU1077.Kazhdan (IU1077.Level.Q M) ∧
+              (∀ (x : IU1077.Level.Q M), IsOfFinOrder x) ∧
+                (∀ (x : IU1077.Level.Q M), x ≠ 1 → IU1077.Alphabet.PrimeOrbit x) ∧ IU1077.Cap.Filling.PrimeFinite M
+'IU1077.Cap.Filling.simple_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.two_failure : ¬IU1077.KazhdanExists → IU1077.Cap.Filling.TwoStop
+'IU1077.Cap.Filling.two_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.residual_pair : ∀ {L : IU1077.Cap.Filling.Stage},
+  IsSimpleGroup (IU1077.Level.Q L) →
+    Infinite (IU1077.Level.Q L) →
+      (∀ (x : IU1077.Level.Q L), x ≠ 1 → IU1077.Alphabet.PrimeOrbit x) →
+        IU1077.Cap.Filling.PrimeFinite L → ¬IU1077.QuasiFinite (IU1077.Level.Q L) → IU1077.Cap.Filling.ProperPair L
+'IU1077.Cap.Filling.residual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.simple_gap : ¬IU1077.KazhdanExists →
+  ∀ (R : ℕ),
+    ∃ M,
+      IU1077.Cap.Filling.keeps IU1077.Cap.Filling.origin M (IU1077.Cap.seedWords.ball R) ∧
+        Infinite (IU1077.Level.Q M) ∧
+          IsSimpleGroup (IU1077.Level.Q M) ∧
+            IU1077.icc (IU1077.Level.Q M) ∧
+              IU1077.Kazhdan (IU1077.Level.Q M) ∧
+                (∀ (x : IU1077.Level.Q M), IsOfFinOrder x) ∧
+                  (∀ (x : IU1077.Level.Q M), x ≠ 1 → IU1077.Alphabet.PrimeOrbit x) ∧
+                    IU1077.Cap.Filling.PrimeFinite M ∧ IU1077.Cap.Filling.ProperPair M
+'IU1077.Cap.Filling.simple_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.ridge_alternative : IU1077.Printed ∨
+  (¬IU1077.KazhdanExists ∧
+      IU1077.Cap.Filling.TwoStop ∧
+        ∀ (R : ℕ),
+          ∃ M,
+            IU1077.Cap.Filling.keeps IU1077.Cap.Filling.origin M (IU1077.Cap.seedWords.ball R) ∧
+              Infinite (IU1077.Level.Q M) ∧
+                IsSimpleGroup (IU1077.Level.Q M) ∧
+                  IU1077.icc (IU1077.Level.Q M) ∧
+                    IU1077.Kazhdan (IU1077.Level.Q M) ∧
+                      (∀ (x : IU1077.Level.Q M), IsOfFinOrder x) ∧
+                        (∀ (x : IU1077.Level.Q M), x ≠ 1 → IU1077.Alphabet.PrimeOrbit x) ∧
+                          IU1077.Cap.Filling.PrimeFinite M ∧ IU1077.Cap.Filling.ProperPair M) ∨
+    ¬IU1077.MonsterExists ∧
+      ∀ (P : IU1077.Graded.Parameters),
+        3 ≤ P.d → 2 ≤ P.gaps → P.gaps < ↑P.p → 39 ≤ ↑P.p → P.mixed_sphere ∨ P.mixed_disk ∨ P.long_pair
+'IU1077.ridge_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard axiom audit passed on 140 declarations across 28 modules.
+CLOSED IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized._proof_1_1
+AXIOMS IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077ForcePartial IU1077.Cap.Filling.full_assignment
+AXIOMS IU1077ForcePartial IU1077.Cap.Filling.full_assignment #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FinitePeriod IU1077.Cap.Filling.powers_finite
+AXIOMS IU1077FinitePeriod IU1077.Cap.Filling.powers_finite #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift._proof_1_2
+AXIOMS IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalReach IU1077.Cap.Filling.normally_generates
+AXIOMS IU1077NormalReach IU1077.Cap.Filling.normally_generates #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized._proof_1_5
+AXIOMS IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized._proof_1_5 #[propext, Quot.sound]
+CLOSED IU1077FlightShift IU1077.Spin.flight_inj
+AXIOMS IU1077FlightShift IU1077.Spin.flight_inj #[propext, Quot.sound]
+CLOSED IU1077FlightAxis IU1077.Spin.flight_off._proof_1_3
+AXIOMS IU1077FlightAxis IU1077.Spin.flight_off._proof_1_3 #[propext, Quot.sound]
+CLOSED IU1077ShiftedPower IU1077.Cap.Filling.power_residue
+AXIOMS IU1077ShiftedPower IU1077.Cap.Filling.power_residue #[propext, Quot.sound]
+CLOSED IU1077ForcePartial IU1077.Cap.Filling.identify
+AXIOMS IU1077ForcePartial IU1077.Cap.Filling.identify #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionBound IU1077.Alphabet.infinite_member._proof_1_1
+AXIOMS IU1077TorsionBound IU1077.Alphabet.infinite_member._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FoldDisplacement IU1077.Alphabet.fold_displacement
+AXIOMS IU1077FoldDisplacement IU1077.Alphabet.fold_displacement #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PrimitiveCosets IU1077.Cap.Filling.Unrooted
+AXIOMS IU1077PrimitiveCosets IU1077.Cap.Filling.Unrooted #[propext, Quot.sound]
+CLOSED IU1077NormalForcing IU1077.Cap.Filling.force_wrapped
+AXIOMS IU1077NormalForcing IU1077.Cap.Filling.force_wrapped #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceCore IU1077.Cap.Filling.solve_core
+AXIOMS IU1077ForceCore IU1077.Cap.Filling.solve_core #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FoldDisplacement IU1077.Alphabet.fold_displacement._proof_1_4
+AXIOMS IU1077FoldDisplacement IU1077.Alphabet.fold_displacement._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_round
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_round #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ProperPair IU1077.Cap.Filling.ProperPair._proof_1
+AXIOMS IU1077ProperPair IU1077.Cap.Filling.ProperPair._proof_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionFold IU1077.Alphabet.torsion_fold
+AXIOMS IU1077TorsionFold IU1077.Alphabet.torsion_fold #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceCore IU1077.Cap.Filling.stop_index
+AXIOMS IU1077ForceCore IU1077.Cap.Filling.stop_index #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForcePartial IU1077.Cap.Filling.assigned.eq_1
+AXIOMS IU1077ForcePartial IU1077.Cap.Filling.assigned.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightAxis IU1077.Spin.flight_off._proof_1_1
+AXIOMS IU1077FlightAxis IU1077.Spin.flight_off._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077FoldCorridor IU1077.Alphabet.folded_middle._proof_1_1
+AXIOMS IU1077FoldCorridor IU1077.Alphabet.folded_middle._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FinitePeriod IU1077.Cap.Filling.transfers
+AXIOMS IU1077FinitePeriod IU1077.Cap.Filling.transfers #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077LetterRemainder IU1077.Cap.Filling.two_failure
+AXIOMS IU1077LetterRemainder IU1077.Cap.Filling.two_failure #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_frames._sunfold
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_frames._sunfold #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForcePartial IU1077.Cap.Filling.assign_more
+AXIOMS IU1077ForcePartial IU1077.Cap.Filling.assign_more #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_2
+AXIOMS IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalForcing IU1077.Cap.Filling.wrapped._proof_1
+AXIOMS IU1077NormalForcing IU1077.Cap.Filling.wrapped._proof_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalForcing IU1077.Cap.Filling.kill_normal_stop
+AXIOMS IU1077NormalForcing IU1077.Cap.Filling.kill_normal_stop #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_6
+AXIOMS IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_6 #[propext]
+CLOSED IU1077ForceInsert IU1077.Cap.Filling.add_insert
+AXIOMS IU1077ForceInsert IU1077.Cap.Filling.add_insert #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForcePartial IU1077.Cap.Filling.assigned
+AXIOMS IU1077ForcePartial IU1077.Cap.Filling.assigned #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightShift IU1077.Spin.flight_free._proof_1_1
+AXIOMS IU1077FlightShift IU1077.Spin.flight_free._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077ForceLetter IU1077.Cap.Filling.LetterStop._proof_1
+AXIOMS IU1077ForceLetter IU1077.Cap.Filling.LetterStop._proof_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceResidue IU1077.Cap.Filling.fillings_in_cosets
+AXIOMS IU1077ForceResidue IU1077.Cap.Filling.fillings_in_cosets #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalRequest IU1077.Cap.Filling.normal_request
+AXIOMS IU1077NormalRequest IU1077.Cap.Filling.normal_request #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceReduction IU1077.Cap.Filling.single_failure
+AXIOMS IU1077ForceReduction IU1077.Cap.Filling.single_failure #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ShiftedPower IU1077.Cap.Filling.shifted_power
+AXIOMS IU1077ShiftedPower IU1077.Cap.Filling.shifted_power #[propext, Quot.sound]
+CLOSED IU1077FinitePeriod IU1077.Cap.Filling.make_periodic
+AXIOMS IU1077FinitePeriod IU1077.Cap.Filling.make_periodic #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_protect
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_protect #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightAxis IU1077.Spin.flight_label._proof_1_1
+AXIOMS IU1077FlightAxis IU1077.Spin.flight_label._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077SpinPrimitive IU1077.Cap.Filling.jump_primitive
+AXIOMS IU1077SpinPrimitive IU1077.Cap.Filling.jump_primitive #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalForcing IU1077.Cap.Filling.wrapped_normal
+AXIOMS IU1077NormalForcing IU1077.Cap.Filling.wrapped_normal #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_round._proof_1
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_round._proof_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightCentral IU1077.Spin.central_mark
+AXIOMS IU1077FlightCentral IU1077.Spin.central_mark #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_4
+AXIOMS IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_4 #[]
+CLOSED IU1077FlightShift IU1077.Spin.flight_regular
+AXIOMS IU1077FlightShift IU1077.Spin.flight_regular #[propext, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_frames
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_frames #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalForcing IU1077.Cap.Filling.wrapped
+AXIOMS IU1077NormalForcing IU1077.Cap.Filling.wrapped #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightCentral IU1077.Spin.central_mark._proof_1_1
+AXIOMS IU1077FlightCentral IU1077.Spin.central_mark._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077TorsionFold IU1077.Alphabet.torsion_fold._proof_1_1
+AXIOMS IU1077TorsionFold IU1077.Alphabet.torsion_fold._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift._proof_1_4
+AXIOMS IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_next
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_next #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_tower._proof_1
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_tower._proof_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SpinPrimitive IU1077.Cap.Filling.spin_shadows._proof_1_1
+AXIOMS IU1077SpinPrimitive IU1077.Cap.Filling.spin_shadows._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForcingAxes IU1077.Cap.Filling.inf_image
+AXIOMS IU1077ForcingAxes IU1077.Cap.Filling.inf_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForcePartial IU1077.Cap.Filling.identify._proof_1
+AXIOMS IU1077ForcePartial IU1077.Cap.Filling.identify._proof_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionFold IU1077.Alphabet.fold_at
+AXIOMS IU1077TorsionFold IU1077.Alphabet.fold_at #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceResidue IU1077.Cap.Filling.fillings_in_cosets._proof_1_2
+AXIOMS IU1077ForceResidue IU1077.Cap.Filling.fillings_in_cosets._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForcingAxes IU1077.Cap.Filling.subgroup_axes
+AXIOMS IU1077ForcingAxes IU1077.Cap.Filling.subgroup_axes #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_round._proof_3
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_round._proof_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RidgeReadback IU1077.ridge_alternative
+AXIOMS IU1077RidgeReadback IU1077.ridge_alternative #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FoldDisplacement IU1077.Alphabet.fold_displacement._proof_1_1
+AXIOMS IU1077FoldDisplacement IU1077.Alphabet.fold_displacement._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightAxis IU1077.Spin.spin_left
+AXIOMS IU1077FlightAxis IU1077.Spin.spin_left #[propext, Quot.sound]
+CLOSED IU1077NormalForcing IU1077.Cap.Filling.TorsionLetters
+AXIOMS IU1077NormalForcing IU1077.Cap.Filling.TorsionLetters #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FoldCorridor IU1077.Alphabet.folded_ends._proof_1_1
+AXIOMS IU1077FoldCorridor IU1077.Alphabet.folded_ends._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_frames.match_1
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_frames.match_1 #[]
+CLOSED IU1077SpinPrimitive IU1077.Cap.Filling.spin_shadows
+AXIOMS IU1077SpinPrimitive IU1077.Cap.Filling.spin_shadows #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SpinPrimitive IU1077.Cap.Filling.spin_shadows._proof_1_2
+AXIOMS IU1077SpinPrimitive IU1077.Cap.Filling.spin_shadows._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FoldCorridor IU1077.Alphabet.folded_middle
+AXIOMS IU1077FoldCorridor IU1077.Alphabet.folded_middle #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightCentral IU1077.Spin.escape
+AXIOMS IU1077FlightCentral IU1077.Spin.escape #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_frames._f
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_frames._f #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightAxis IU1077.Spin.flight_label
+AXIOMS IU1077FlightAxis IU1077.Spin.flight_label #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_5
+AXIOMS IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_5 #[propext]
+CLOSED IU1077FoldDisplacement IU1077.Alphabet.fold_displacement._proof_1_3
+AXIOMS IU1077FoldDisplacement IU1077.Alphabet.fold_displacement._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_4
+AXIOMS IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionFold IU1077.Alphabet.torsion_fold._proof_1_2
+AXIOMS IU1077TorsionFold IU1077.Alphabet.torsion_fold._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_5
+AXIOMS IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_5 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_frames._unsafe_rec
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_frames._unsafe_rec #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ProperPair IU1077.Cap.Filling.ProperPair
+AXIOMS IU1077ProperPair IU1077.Cap.Filling.ProperPair #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized._proof_1_2
+AXIOMS IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized._proof_1_2 #[propext, Quot.sound]
+CLOSED IU1077FlightShift IU1077.Spin.flight_inj._proof_1_1
+AXIOMS IU1077FlightShift IU1077.Spin.flight_inj._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_2
+AXIOMS IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_2 #[]
+CLOSED IU1077ForceLetter IU1077.Cap.Filling.Solved
+AXIOMS IU1077ForceLetter IU1077.Cap.Filling.Solved #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SimplePeriod IU1077.Cap.Filling.simple_periodic
+AXIOMS IU1077SimplePeriod IU1077.Cap.Filling.simple_periodic #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized._proof_1_4
+AXIOMS IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized._proof_1_4 #[propext, Quot.sound]
+CLOSED IU1077ForceNormalized IU1077.Cap.Filling.normal_size
+AXIOMS IU1077ForceNormalized IU1077.Cap.Filling.normal_size #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceCore IU1077.Cap.Filling.solve_core._proof_1_1
+AXIOMS IU1077ForceCore IU1077.Cap.Filling.solve_core._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077LetterRemainder IU1077.Cap.Filling.TwoStop._proof_1
+AXIOMS IU1077LetterRemainder IU1077.Cap.Filling.TwoStop._proof_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightAxis IU1077.Spin.return_launch
+AXIOMS IU1077FlightAxis IU1077.Spin.return_launch #[propext, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_row
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_row #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceLetter IU1077.Cap.Filling.finite_letters
+AXIOMS IU1077ForceLetter IU1077.Cap.Filling.finite_letters #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionBound IU1077.Alphabet.infinite_member
+AXIOMS IU1077TorsionBound IU1077.Alphabet.infinite_member #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_3
+AXIOMS IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ProperPair IU1077.Cap.Filling.simple_gap
+AXIOMS IU1077ProperPair IU1077.Cap.Filling.simple_gap #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077LetterRemainder IU1077.Cap.Filling.two_failure._proof_1_1
+AXIOMS IU1077LetterRemainder IU1077.Cap.Filling.two_failure._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077ForceNormalized IU1077.Cap.Filling.identify.eq_1
+AXIOMS IU1077ForceNormalized IU1077.Cap.Filling.identify.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SimplePeriod IU1077.Cap.Filling.simple_seed
+AXIOMS IU1077SimplePeriod IU1077.Cap.Filling.simple_seed #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift._proof_1_3
+AXIOMS IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift._proof_1_1
+AXIOMS IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightShift IU1077.Spin.flight_free
+AXIOMS IU1077FlightShift IU1077.Spin.flight_free #[propext, Quot.sound]
+CLOSED IU1077ForceInsert IU1077.Cap.Filling.add_killed
+AXIOMS IU1077ForceInsert IU1077.Cap.Filling.add_killed #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalReach IU1077.Cap.Filling.finite_reached
+AXIOMS IU1077NormalReach IU1077.Cap.Filling.finite_reached #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_carry
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_carry #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightAxis IU1077.Spin.flight_off._proof_1_4
+AXIOMS IU1077FlightAxis IU1077.Spin.flight_off._proof_1_4 #[propext, Quot.sound]
+CLOSED IU1077ForcePartial IU1077.Cap.Filling.assigned_empty
+AXIOMS IU1077ForcePartial IU1077.Cap.Filling.assigned_empty #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightAxis IU1077.Spin.return_launch._proof_1_1
+AXIOMS IU1077FlightAxis IU1077.Spin.return_launch._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077FlightAxis IU1077.Spin.flight_off
+AXIOMS IU1077FlightAxis IU1077.Spin.flight_off #[propext, Quot.sound]
+CLOSED IU1077NormalRequest IU1077.Cap.Filling.Full
+AXIOMS IU1077NormalRequest IU1077.Cap.Filling.Full #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceLetter IU1077.Cap.Filling.stop_or_solve
+AXIOMS IU1077ForceLetter IU1077.Cap.Filling.stop_or_solve #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForcePartial IU1077.Cap.Filling.Letter
+AXIOMS IU1077ForcePartial IU1077.Cap.Filling.Letter #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized
+AXIOMS IU1077ForceNormalized IU1077.Cap.Filling.solve_normalized #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_round._proof_2
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_round._proof_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionBound IU1077.Alphabet.finite_fold
+AXIOMS IU1077TorsionBound IU1077.Alphabet.finite_fold #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_tower._proof_2
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_tower._proof_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_1
+AXIOMS IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_1 #[]
+CLOSED IU1077FlightAxis IU1077.Spin.flight_off._proof_1_2
+AXIOMS IU1077FlightAxis IU1077.Spin.flight_off._proof_1_2 #[propext, Quot.sound]
+CLOSED IU1077FlightCentral IU1077.Spin.FiniteShadows
+AXIOMS IU1077FlightCentral IU1077.Spin.FiniteShadows #[propext, Quot.sound]
+CLOSED IU1077TorsionFold IU1077.Alphabet.torsion_fold._proof_1_3
+AXIOMS IU1077TorsionFold IU1077.Alphabet.torsion_fold._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FoldDisplacement IU1077.Alphabet.fold_displacement._proof_1_2
+AXIOMS IU1077FoldDisplacement IU1077.Alphabet.fold_displacement._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077LetterRemainder IU1077.Cap.Filling.TwoStop
+AXIOMS IU1077LetterRemainder IU1077.Cap.Filling.TwoStop #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FullLimit IU1077.Cap.Filling.limit_generators
+AXIOMS IU1077FullLimit IU1077.Cap.Filling.limit_generators #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceCore IU1077.Cap.Filling.solve_finite_index
+AXIOMS IU1077ForceCore IU1077.Cap.Filling.solve_finite_index #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FlightShift IU1077.Spin.back_inj
+AXIOMS IU1077FlightShift IU1077.Spin.back_inj #[propext, Quot.sound]
+CLOSED IU1077NormalSequence IU1077.Cap.Filling.normal_tower
+AXIOMS IU1077NormalSequence IU1077.Cap.Filling.normal_tower #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceResidue IU1077.Cap.Filling.fillings_in_cosets._proof_1_3
+AXIOMS IU1077ForceResidue IU1077.Cap.Filling.fillings_in_cosets._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceReduction IU1077.Cap.Filling.letter_failure
+AXIOMS IU1077ForceReduction IU1077.Cap.Filling.letter_failure #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077FoldCorridor IU1077.Alphabet.folded_ends
+AXIOMS IU1077FoldCorridor IU1077.Alphabet.folded_ends #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift
+AXIOMS IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_shift #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ProperPair IU1077.Cap.Filling.residual_pair
+AXIOMS IU1077ProperPair IU1077.Cap.Filling.residual_pair #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_coset
+AXIOMS IU1077PrimitiveCosets IU1077.Cap.Filling.primitive_coset #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_3
+AXIOMS IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_3 #[propext]
+CLOSED IU1077NormalReach IU1077.Cap.Filling.wrapped_image
+AXIOMS IU1077NormalReach IU1077.Cap.Filling.wrapped_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_7
+AXIOMS IU1077ShiftedPower IU1077.Cap.Filling.shifted_power._simp_1_7 #[propext]
+CLOSED IU1077ForceResidue IU1077.Level.odd.eq_1
+AXIOMS IU1077ForceResidue IU1077.Level.odd.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceLetter IU1077.Cap.Filling.LetterStop
+AXIOMS IU1077ForceLetter IU1077.Cap.Filling.LetterStop #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ForceInsert IU1077.Cap.Filling.stage_eq
+AXIOMS IU1077ForceInsert IU1077.Cap.Filling.stage_eq #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_1
+AXIOMS IU1077TorsionBound IU1077.Alphabet.finite_fold._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NormalRequest IU1077.Cap.Filling.Full._proof_1
+AXIOMS IU1077NormalRequest IU1077.Cap.Filling.Full._proof_1 #[propext, Classical.choice, Quot.sound]
++ sha256sum Audit1077Forcing.lean checked/Audit1077Forcing.olean
+5cfaff93a49e50251b00cfe9803060f4681a392bb21cb52fc877dbbb585df9fe  Audit1077Forcing.lean
+30bc1f78e27a77639e5a6b74d8c6cc74f5bd4ef89a998fcf4fd8f900d2779723  checked/Audit1077Forcing.olean
++ echo 'lean exit=0'
+lean exit=0

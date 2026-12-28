@@ -1,0 +1,564 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o checked/Audit1077GradedPower.olean Audit1077GradedPower.lean
+def IU1077.Presentation.GradedPair : {I : Type} → (I → IU1077.F₂) → (I → ℕ) → IU1077.Presentation.Disk I → Prop :=
+fun {I} r grade u =>
+  ∃ a b i s g h z,
+    IU1077.Presentation.Slides r u (a ++ { idx := i, pos := s, path := g } :: { idx := i, pos := !s, path := h } :: b) ∧
+      Commute z (r i) ∧ g⁻¹ * h * z⁻¹ ∈ IU1077.Presentation.below r grade (grade i)
+def IU1077.Graded.Parameters.PureOne : (P : IU1077.Graded.Parameters) → P.Label → Prop :=
+fun P i => P.rank i = 1 ∧ (↑i).2 = none
+def IU1077.Graded.Parameters.powerFamily : (P : IU1077.Graded.Parameters) → P.PureIndex → IU1077.F₂ :=
+fun P x => P.relator ↑x
+def IU1077.Graded.Parameters.Beyond : (P : IU1077.Graded.Parameters) → IU1077.Presentation.Disk P.Label → Prop :=
+fun P u => ∃ c ∈ u, ¬P.PureOne c.idx
+def IU1077.Graded.Parameters.mixed_disk : IU1077.Graded.Parameters → Prop :=
+fun P =>
+  ∃ k d,
+    0 < k ∧
+      P.Beyond d ∧
+        IU1077.Presentation.boundary P.relator d =
+            IU1077.Graded.spell (IU1077.Graded.repeatWord (IU1077.Graded.tape (20 * k + 1)) ↑P.p) ∧
+          (∀ j ∈ IU1077.Presentation.complexity P.rank d, j ≤ k) ∧
+            ∀ (n : ℕ) (A : IU1077.Graded.Word),
+              0 < List.length A →
+                List.length A ≤ k →
+                  ¬IU1077.Graded.repeatWord A 20 <:+: IU1077.Graded.repeatWord (IU1077.Graded.tape (20 * k + 1)) n
+def IU1077.Graded.Parameters.mixed_sphere : IU1077.Graded.Parameters → Prop :=
+fun P =>
+  ∃ u,
+    u ≠ [] ∧
+      P.Beyond u ∧
+        IU1077.Presentation.boundary P.relator u = 1 ∧
+          IU1077.Presentation.counts u ≠ 0 ∧ ¬IU1077.Presentation.GradedPair P.relator P.rank u
+@IU1077.Graded.Cancellation.subleft : ∀ {u v : IU1077.Graded.Word}, FreeGroup.IsReduced (u ++ v) → FreeGroup.IsReduced u
+'IU1077.Graded.Cancellation.subleft' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.subright : ∀ {u v : IU1077.Graded.Word},
+  FreeGroup.IsReduced (u ++ v) → FreeGroup.IsReduced v
+'IU1077.Graded.Cancellation.subright' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.inv_red : ∀ {u : IU1077.Graded.Word},
+  FreeGroup.IsReduced u → FreeGroup.IsReduced (FreeGroup.invRev u)
+'IU1077.Graded.Cancellation.inv_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.join_ne : ∀ {x y : Fin 2 × Bool} {u v : IU1077.Graded.Word},
+  FreeGroup.IsReduced (x :: u) →
+    FreeGroup.IsReduced (y :: v) → x ≠ y → FreeGroup.IsReduced (FreeGroup.invRev (x :: u) ++ y :: v)
+'IU1077.Graded.Cancellation.join_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Cancellation.common : ∀ (u v : IU1077.Graded.Word),
+  FreeGroup.IsReduced u →
+    FreeGroup.IsReduced v → ∃ s x y, u = s ++ x ∧ v = s ++ y ∧ FreeGroup.IsReduced (FreeGroup.invRev x ++ y)
+'IU1077.Graded.Cancellation.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.common_bound : ∀ {x y : IU1077.F₂} {s : IU1077.Graded.Word},
+  s <+: FreeGroup.toWord x →
+    s <+: FreeGroup.toWord y → FreeGroup.norm (x⁻¹ * y) + 2 * List.length s ≤ FreeGroup.norm x + FreeGroup.norm y
+'IU1077.Graded.Cancellation.common_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Cancellation.edge_cut : ∀ (x y : IU1077.F₂),
+  ∃ s a b,
+    FreeGroup.toWord x⁻¹ = s ++ a ∧ FreeGroup.toWord y = s ++ b ∧ FreeGroup.toWord (x * y) = FreeGroup.invRev a ++ b
+'IU1077.Graded.Cancellation.edge_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.head_step : ∀ {x y v : IU1077.F₂},
+  FreeGroup.norm x < FreeGroup.norm (x * y) →
+    FreeGroup.norm y < FreeGroup.norm (x * y) →
+      IU1077.Graded.Cancellation.Head y v → IU1077.Graded.Cancellation.Head x (x * v)
+'IU1077.Graded.Cancellation.head_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Cancellation.letter_mem : ∀ (i : Fin 2) (s : Bool),
+  IU1077.Graded.spell [(i, s)] ∈ Subgroup.zpowers (FreeGroup.of i)
+'IU1077.Graded.Cancellation.letter_mem' depends on axioms: [propext, Quot.sound]
+IU1077.Graded.Cancellation.short_arm : ∀ (w : IU1077.Graded.Word),
+  FreeGroup.IsReduced w →
+    ∀ (i : Fin 2),
+      ∃ u,
+        FreeGroup.IsReduced u ∧
+          IU1077.Graded.Cancellation.Clear u i ∧
+            (IU1077.Graded.spell u)⁻¹ * IU1077.Graded.spell w ∈ Subgroup.zpowers (FreeGroup.of i)
+'IU1077.Graded.Cancellation.short_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.clear_append : ∀ {u : IU1077.Graded.Word} {a : Fin 2 × Bool},
+  FreeGroup.IsReduced u →
+    IU1077.Graded.Cancellation.Clear u a.1 →
+      ∀ {v : IU1077.Graded.Word}, FreeGroup.IsReduced (a :: v) → FreeGroup.IsReduced (u ++ a :: v)
+'IU1077.Graded.Cancellation.clear_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Cancellation.inverse_block : ∀ (a : Fin 2 × Bool) (n : ℕ),
+  FreeGroup.invRev (List.replicate n a) = List.replicate n (a.1, !a.2)
+'IU1077.Graded.Cancellation.inverse_block' depends on axioms: [propext]
+@IU1077.Graded.Cancellation.arm_reduced : ∀ {u : IU1077.Graded.Word} {a : Fin 2 × Bool},
+  FreeGroup.IsReduced u →
+    IU1077.Graded.Cancellation.Clear u a.1 →
+      ∀ {n : ℕ}, 0 < n → FreeGroup.IsReduced (u ++ List.replicate n a ++ FreeGroup.invRev u)
+'IU1077.Graded.Cancellation.arm_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.start_block : ∀ {u : IU1077.Graded.Word} {a : Fin 2 × Bool} {n r : ℕ},
+  r ≤ n → u ++ List.replicate r a <+: u ++ List.replicate n a ++ FreeGroup.invRev u
+'IU1077.Graded.Cancellation.start_block' depends on axioms: [propext]
+@IU1077.Graded.Cancellation.arm_compare : ∀ {u v : IU1077.Graded.Word} {a b : Fin 2 × Bool} {n r : ℕ},
+  0 < n →
+    List.length v ≤ List.length u →
+      IU1077.Graded.Cancellation.Clear u a.1 →
+        v ++ List.replicate r b <+: u ++ List.replicate n a ++ FreeGroup.invRev u →
+          v ++ List.replicate r b <+: u ∨ u = v ∧ a = b
+'IU1077.Graded.Cancellation.arm_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.arm_length : ∀ {n : ℕ} {x : IU1077.F₂} {u : IU1077.Graded.Word} {a : Fin 2 × Bool},
+  IU1077.Graded.Cancellation.Arm n x u a → FreeGroup.norm x = 2 * List.length u + n
+'IU1077.Graded.Cancellation.arm_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.arm_inverse : ∀ {n : ℕ} {x : IU1077.F₂} {u : IU1077.Graded.Word} {a : Fin 2 × Bool},
+  IU1077.Graded.Cancellation.Arm n x u a → IU1077.Graded.Cancellation.Arm n x⁻¹ u (a.1, !a.2)
+'IU1077.Graded.Cancellation.arm_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.compress : ∀ {x y : IU1077.F₂} {u v : IU1077.Graded.Word} {a b : Fin 2 × Bool} {m : ℕ},
+  IU1077.Graded.Cancellation.Arm (2 * m + 1) x u a →
+    IU1077.Graded.Cancellation.Arm (2 * m + 1) y v b →
+      v ++ List.replicate (m + 1) b <+: u → FreeGroup.norm (y⁻¹ * x * y) < FreeGroup.norm x
+'IU1077.Graded.Cancellation.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.arm_clash : ∀ {m : ℕ} {x y : IU1077.F₂} {u v : IU1077.Graded.Word} {a b : Fin 2 × Bool},
+  IU1077.Graded.Cancellation.Arm (2 * m + 1) x u a →
+    IU1077.Graded.Cancellation.Arm (2 * m + 1) y v b →
+      FreeGroup.norm y ≤ FreeGroup.norm x →
+        FreeGroup.norm (x⁻¹ * y) ≤ FreeGroup.norm x → FreeGroup.norm x ≤ FreeGroup.norm (y⁻¹ * x * y) → u = v ∧ a = b
+'IU1077.Graded.Cancellation.arm_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.minimal_pair : ∀ {m : ℕ} {x y : IU1077.F₂} {u v : IU1077.Graded.Word} {a b : Fin 2 × Bool},
+  IU1077.Graded.Cancellation.Arm (2 * m + 1) x u a →
+    IU1077.Graded.Cancellation.Arm (2 * m + 1) y v b →
+      FreeGroup.norm x ≤ FreeGroup.norm (y⁻¹ * x * y) →
+        FreeGroup.norm y ≤ FreeGroup.norm (x * y * x⁻¹) →
+          ¬(FreeGroup.norm x < FreeGroup.norm (x * y) ∧ FreeGroup.norm y < FreeGroup.norm (x * y)) →
+            u = v ∧ a.1 = b.1 ∧ (!a.2) = b.2
+'IU1077.Graded.Cancellation.minimal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.rises_head : ∀ {I : Type} (r : I → IU1077.F₂) {a : IU1077.Presentation.Cell I}
+  {u : IU1077.Presentation.Disk I},
+  (∀ c ∈ a :: u, 0 < FreeGroup.norm (IU1077.Presentation.Cell.word r c)) →
+    IU1077.Graded.Cancellation.Rises r (a :: u) →
+      IU1077.Graded.Cancellation.Head (IU1077.Presentation.Cell.word r a) (IU1077.Presentation.boundary r (a :: u))
+'IU1077.Graded.Cancellation.rises_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.sphere_peak : ∀ {I : Type} (r : I → IU1077.F₂) {u : IU1077.Presentation.Disk I},
+  u ≠ [] →
+    (∀ c ∈ u, 0 < FreeGroup.norm (IU1077.Presentation.Cell.word r c)) →
+      IU1077.Presentation.boundary r u = 1 →
+        ∃ l a b t,
+          u = l ++ a :: b :: t ∧
+            ¬(FreeGroup.norm (IU1077.Presentation.Cell.word r a) <
+                  (IU1077.Presentation.Cell.word r a * IU1077.Presentation.Cell.word r b).norm ∧
+                FreeGroup.norm (IU1077.Presentation.Cell.word r b) <
+                  (IU1077.Presentation.Cell.word r a * IU1077.Presentation.Cell.word r b).norm)
+'IU1077.Graded.Cancellation.sphere_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.load_at : ∀ {I : Type} (r : I → IU1077.F₂) (l : IU1077.Presentation.Disk I)
+  (a b : IU1077.Presentation.Cell I) (v : IU1077.Presentation.Disk I),
+  IU1077.Graded.Cancellation.load r (l ++ a :: b :: v) =
+    IU1077.Graded.Cancellation.load r l +
+      (FreeGroup.norm (IU1077.Presentation.Cell.word r a) +
+        (FreeGroup.norm (IU1077.Presentation.Cell.word r b) + IU1077.Graded.Cancellation.load r v))
+'IU1077.Graded.Cancellation.load_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.lift_shortest : ∀ {I : Type} (r : I → IU1077.F₂) (w : IU1077.Presentation.Disk I),
+  ∃ u,
+    IU1077.Presentation.Slides r w u ∧
+      ∀ (v : IU1077.Presentation.Disk I),
+        IU1077.Presentation.Slides r u v → IU1077.Graded.Cancellation.load r u ≤ IU1077.Graded.Cancellation.load r v
+'IU1077.Graded.Cancellation.lift_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.slide_support : ∀ {I : Type} (r : I → IU1077.F₂) {u v : IU1077.Presentation.Disk I},
+  IU1077.Presentation.Slides r u v → ∀ (P : I → Prop), (∀ c ∈ u, P c.idx) ↔ ∀ c ∈ v, P c.idx
+'IU1077.Graded.Cancellation.slide_support' depends on axioms: [propext, Quot.sound]
+@IU1077.Graded.Cancellation.slide_length : ∀ {I : Type} (r : I → IU1077.F₂) {u v : IU1077.Presentation.Disk I},
+  IU1077.Presentation.Slides r u v → List.length u = List.length v
+'IU1077.Graded.Cancellation.slide_length' depends on axioms: [propext, Quot.sound]
+@IU1077.Graded.Cancellation.no_decrease : ∀ {I : Type} (r : I → IU1077.F₂) {l v : IU1077.Presentation.Disk I}
+  {a b : IU1077.Presentation.Cell I},
+  (∀ (w : IU1077.Presentation.Disk I),
+      IU1077.Presentation.Slides r (l ++ a :: b :: v) w →
+        IU1077.Graded.Cancellation.load r (l ++ a :: b :: v) ≤ IU1077.Graded.Cancellation.load r w) →
+    FreeGroup.norm (IU1077.Presentation.Cell.word r a) ≤
+        FreeGroup.norm
+          ((IU1077.Presentation.Cell.word r b)⁻¹ * IU1077.Presentation.Cell.word r a *
+            IU1077.Presentation.Cell.word r b) ∧
+      FreeGroup.norm (IU1077.Presentation.Cell.word r b) ≤
+        FreeGroup.norm
+          (IU1077.Presentation.Cell.word r a * IU1077.Presentation.Cell.word r b *
+            (IU1077.Presentation.Cell.word r a)⁻¹)
+'IU1077.Graded.Cancellation.no_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Cancellation.spell_power : ∀ (a : Fin 2 × Bool) (n : ℕ),
+  IU1077.Graded.spell (List.replicate n a) = IU1077.Graded.spell [a] ^ n
+'IU1077.Graded.Cancellation.spell_power' depends on axioms: [propext, Quot.sound]
+IU1077.Graded.Cancellation.block_reverse : ∀ (a : Fin 2 × Bool) (n : ℕ),
+  (IU1077.Graded.spell (List.replicate n a))⁻¹ = IU1077.Graded.spell (List.replicate n (a.1, !a.2))
+'IU1077.Graded.Cancellation.block_reverse' depends on axioms: [propext, Quot.sound]
+@IU1077.Graded.Cancellation.letter_power : ∀ {i : Fin 2} {b : Bool} {x : IU1077.F₂},
+  x ∈ Subgroup.zpowers (FreeGroup.of i) → ∀ (n : ℕ), Commute x (IU1077.Graded.spell (List.replicate n (i, b)))
+'IU1077.Graded.Cancellation.letter_power' depends on axioms: [propext, Quot.sound]
+IU1077.Graded.Cancellation.conjugate_arm : ∀ (n : ℕ),
+  0 < n →
+    ∀ (x : IU1077.F₂) (a : Fin 2 × Bool),
+      ∃ u,
+        (IU1077.Graded.spell u)⁻¹ * x ∈ Subgroup.zpowers (FreeGroup.of a.1) ∧
+          IU1077.Graded.Cancellation.Arm n (x * IU1077.Graded.spell (List.replicate n a) * x⁻¹) u a
+'IU1077.Graded.Cancellation.conjugate_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.pure_one_eq : ∀ (P : IU1077.Graded.Parameters) {i : P.Label},
+  P.PureOne i →
+    ∀ {j : Fin 2} {b : Bool}, (↑i).1 = [(j, b)] → P.relator i = IU1077.Graded.spell (List.replicate ↑P.p (j, b))
+'IU1077.Graded.Parameters.pure_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.pure_one_arm : ∀ (P : IU1077.Graded.Parameters) {c : IU1077.Presentation.Cell P.Label},
+  P.PureOne c.idx →
+    ∃ j b u,
+      (↑c.idx).1 = [(j, b)] ∧
+        (IU1077.Graded.spell u)⁻¹ * c.path ∈ Subgroup.zpowers (FreeGroup.of j) ∧
+          IU1077.Graded.Cancellation.Arm (↑P.p) (IU1077.Presentation.Cell.word P.relator c) u
+            (j, if c.pos = true then b else !b)
+'IU1077.Graded.Parameters.pure_one_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.letter_twins : ∀ (P : IU1077.Graded.Parameters) (j : Fin 2) (b c : Bool),
+  IU1077.Graded.Twins (IU1077.Graded.value (P.q 0) [(j, b)]) (IU1077.Graded.value (P.q 0) [(j, c)])
+'IU1077.Graded.Parameters.letter_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.one_unique : ∀ (P : IU1077.Graded.Parameters) {i l : P.Label},
+  P.PureOne i → P.PureOne l → ∀ {j : Fin 2} {b c : Bool}, (↑i).1 = [(j, b)] → (↑l).1 = [(j, c)] → i = l ∧ b = c
+'IU1077.Graded.Parameters.one_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.peak_opposed : ∀ (P : IU1077.Graded.Parameters) {a b : IU1077.Presentation.Cell P.Label},
+  Odd ↑P.p →
+    P.PureOne a.idx →
+      P.PureOne b.idx →
+        ∀ {l t : IU1077.Presentation.Disk P.Label},
+          (∀ (v : IU1077.Presentation.Disk P.Label),
+              IU1077.Presentation.Slides P.relator (l ++ a :: b :: t) v →
+                IU1077.Graded.Cancellation.load P.relator (l ++ a :: b :: t) ≤
+                  IU1077.Graded.Cancellation.load P.relator v) →
+            ¬(FreeGroup.norm (IU1077.Presentation.Cell.word P.relator a) <
+                    FreeGroup.norm
+                      (IU1077.Presentation.Cell.word P.relator a * IU1077.Presentation.Cell.word P.relator b) ∧
+                  FreeGroup.norm (IU1077.Presentation.Cell.word P.relator b) <
+                    FreeGroup.norm
+                      (IU1077.Presentation.Cell.word P.relator a * IU1077.Presentation.Cell.word P.relator b)) →
+              P.Opposed a b
+'IU1077.Graded.Parameters.peak_opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.pure_one_pair : ∀ (P : IU1077.Graded.Parameters) {u : IU1077.Presentation.Disk P.Label},
+  Odd ↑P.p →
+    (∀ c ∈ u, P.PureOne c.idx) →
+      u ≠ [] →
+        IU1077.Presentation.boundary P.relator u = 1 →
+          ∃ l a b t, IU1077.Presentation.Slides P.relator u (l ++ a :: b :: t) ∧ P.Opposed a b
+'IU1077.Graded.Parameters.pure_one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.pure_one_sphere : ∀ (P : IU1077.Graded.Parameters) {u : IU1077.Presentation.Disk P.Label},
+  Odd ↑P.p →
+    (∀ c ∈ u, P.PureOne c.idx) →
+      u ≠ [] → IU1077.Presentation.boundary P.relator u = 1 → IU1077.Presentation.GradedPair P.relator P.rank u
+'IU1077.Graded.Parameters.pure_one_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.opposed_drop : ∀ (P : IU1077.Graded.Parameters) {a b : IU1077.Presentation.Cell P.Label},
+  P.Opposed a b →
+    IU1077.Presentation.Cell.word P.relator a * IU1077.Presentation.Cell.word P.relator b = 1 ∧ a.count + b.count = 0
+'IU1077.Graded.Parameters.opposed_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.pure_one_balance : ∀ (P : IU1077.Graded.Parameters),
+  Odd ↑P.p →
+    ∀ (u : IU1077.Presentation.Disk P.Label),
+      (∀ c ∈ u, P.PureOne c.idx) → IU1077.Presentation.boundary P.relator u = 1 → IU1077.Presentation.counts u = 0
+'IU1077.Graded.Parameters.pure_one_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.power_boundary : ∀ (P : IU1077.Graded.Parameters) (v : IU1077.Presentation.Disk P.PureIndex),
+  IU1077.Presentation.boundary P.relator (List.map P.fullCell v) = IU1077.Presentation.boundary P.powerFamily v
+'IU1077.Graded.Parameters.power_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.power_count : ∀ (P : IU1077.Graded.Parameters) (i : P.PureIndex)
+  (v : IU1077.Presentation.Disk P.PureIndex),
+  (IU1077.Presentation.counts (List.map P.fullCell v)) ↑i = (IU1077.Presentation.counts v) i
+'IU1077.Graded.Parameters.power_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.power_read_injective : ∀ (P : IU1077.Graded.Parameters),
+  Odd ↑P.p → Function.Injective ⇑(IU1077.Presentation.read P.powerFamily)
+'IU1077.Graded.Parameters.power_read_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.power_segment : ∀ (P : IU1077.Graded.Parameters),
+  Odd ↑P.p →
+    ∀ (u : IU1077.Presentation.Disk P.Label),
+      (∀ c ∈ u, P.PureOne c.idx) →
+        IU1077.Presentation.boundary P.relator u ≠ 1 →
+          ∃ a, List.replicate (↑P.p / 2 + 1) a <:+: FreeGroup.toWord (IU1077.Presentation.boundary P.relator u)
+'IU1077.Graded.Parameters.power_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Graded.Cancellation.reduced_positive : ∀ {w : IU1077.Graded.Word}, (∀ x ∈ w, x.2 = true) → FreeGroup.IsReduced w
+'IU1077.Graded.Cancellation.reduced_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Cancellation.tape_read : ∀ (k n : ℕ),
+  FreeGroup.toWord (IU1077.Graded.spell (IU1077.Graded.repeatWord (IU1077.Graded.tape k) n)) =
+    IU1077.Graded.repeatWord (IU1077.Graded.tape k) n
+'IU1077.Graded.Cancellation.tape_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Cancellation.tape_nonzero : ∀ (k n : ℕ),
+  0 < n → IU1077.Graded.spell (IU1077.Graded.repeatWord (IU1077.Graded.tape (20 * k + 1)) n) ≠ 1
+'IU1077.Graded.Cancellation.tape_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Cancellation.repeat_letter : ∀ (x : Fin 2 × Bool) (n : ℕ),
+  IU1077.Graded.repeatWord [x] n = List.replicate n x
+'IU1077.Graded.Cancellation.repeat_letter' depends on axioms: [propext]
+IU1077.Graded.Parameters.power_tape : ∀ (P : IU1077.Graded.Parameters),
+  39 ≤ ↑P.p →
+    ∀ {k : ℕ},
+      0 < k →
+        ∀ (u : IU1077.Presentation.Disk P.Label),
+          (∀ c ∈ u, P.PureOne c.idx) →
+            IU1077.Presentation.boundary P.relator u ≠
+              IU1077.Graded.spell (IU1077.Graded.repeatWord (IU1077.Graded.tape (20 * k + 1)) ↑P.p)
+'IU1077.Graded.Parameters.power_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.disk_more : ∀ (P : IU1077.Graded.Parameters),
+  39 ≤ ↑P.p →
+    P.disk_failure →
+      ∃ k d,
+        0 < k ∧
+          P.Beyond d ∧
+            IU1077.Presentation.boundary P.relator d =
+                IU1077.Graded.spell (IU1077.Graded.repeatWord (IU1077.Graded.tape (20 * k + 1)) ↑P.p) ∧
+              ∀ j ∈ IU1077.Presentation.complexity P.rank d, j ≤ k
+'IU1077.Graded.Parameters.disk_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.sphere_more : ∀ (P : IU1077.Graded.Parameters), Odd ↑P.p → P.sphere_failure → P.mixed_sphere
+'IU1077.Graded.Parameters.sphere_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Graded.Parameters.graded_remainder : ∀ (P : IU1077.Graded.Parameters),
+  3 ≤ P.d →
+    2 ≤ P.gaps →
+      P.gaps < ↑P.p →
+        39 ≤ ↑P.p →
+          P.mixed_sphere ∨
+            P.mixed_disk ∨
+              P.long_pair ∨
+                IU1077.Monster P.GroupAtInfinity P.p ∧
+                  Nonempty (IU1077.Cover.Multiplier P.GroupAtInfinity ≃* IU1077.FreeCentre)
+'IU1077.Graded.Parameters.graded_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard axiom audit passed on 128 declarations across 18 modules.
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.load
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.load #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordPeak IU1077.Graded.Cancellation.Head
+AXIOMS IU1077WordPeak IU1077.Graded.Cancellation.Head #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RankCancellation IU1077.Graded.Parameters.opposed_drop
+AXIOMS IU1077RankCancellation IU1077.Graded.Parameters.opposed_drop #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.slide_length
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.slide_length #[propext, Quot.sound]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.fullCell.eq_1
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.fullCell.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.slide_support._simp_1_1
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.slide_support._simp_1_1 #[propext, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.block_reverse
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.block_reverse #[propext, Quot.sound]
+CLOSED IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_5
+AXIOMS IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_5 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RankArms IU1077.Graded.Parameters.one_unique
+AXIOMS IU1077RankArms IU1077.Graded.Parameters.one_unique #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._unary
+AXIOMS IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._unary #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash._proof_1_2
+AXIOMS IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_2
+AXIOMS IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077HurwitzPeak IU1077.Graded.Cancellation.minimal_pair
+AXIOMS IU1077HurwitzPeak IU1077.Graded.Cancellation.minimal_pair #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077HurwitzPeak IU1077.Graded.Cancellation.minimal_pair._proof_1_2
+AXIOMS IU1077HurwitzPeak IU1077.Graded.Cancellation.minimal_pair._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordPeak IU1077.Graded.Cancellation.head_step._proof_1_1
+AXIOMS IU1077WordPeak IU1077.Graded.Cancellation.head_step._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.fullCell
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.fullCell #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.arm_length
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.arm_length #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordCuts IU1077.Graded.Cancellation.subright
+AXIOMS IU1077WordCuts IU1077.Graded.Cancellation.subright #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_5
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_5 #[propext]
+CLOSED IU1077ArmCompare IU1077.Graded.Cancellation.arm_compare
+AXIOMS IU1077ArmCompare IU1077.Graded.Cancellation.arm_compare #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.slide_support._simp_1_2
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.slide_support._simp_1_2 #[propext]
+CLOSED IU1077RankArms IU1077.Graded.Parameters.PureOne
+AXIOMS IU1077RankArms IU1077.Graded.Parameters.PureOne #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordArm IU1077.Graded.Cancellation.clear_append
+AXIOMS IU1077WordArm IU1077.Graded.Cancellation.clear_append #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_1
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_1 #[]
+CLOSED IU1077WordCuts IU1077.Graded.Cancellation.inv_red
+AXIOMS IU1077WordCuts IU1077.Graded.Cancellation.inv_red #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._proof_1_1
+AXIOMS IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._proof_1_3
+AXIOMS IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._proof_1_3 #[propext, Quot.sound]
+CLOSED IU1077TapeReduction IU1077.Graded.Cancellation.tape_read
+AXIOMS IU1077TapeReduction IU1077.Graded.Cancellation.tape_read #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.arm_inverse
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.arm_inverse #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_6
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_6 #[propext]
+CLOSED IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_1
+AXIOMS IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerObstructions IU1077.Graded.Parameters.mixed_sphere
+AXIOMS IU1077PowerObstructions IU1077.Graded.Parameters.mixed_sphere #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordPeak IU1077.Graded.Cancellation.head_step._proof_1_2
+AXIOMS IU1077WordPeak IU1077.Graded.Cancellation.head_step._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.pure_one_balance
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.pure_one_balance #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._simp_1_4
+AXIOMS IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._simp_1_4 #[propext, Quot.sound]
+CLOSED IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash._proof_1_4
+AXIOMS IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.no_decrease._proof_1_2
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.no_decrease._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.lift_shortest
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.lift_shortest #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerObstructions IU1077.Graded.Parameters.sphere_more
+AXIOMS IU1077PowerObstructions IU1077.Graded.Parameters.sphere_more #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RankCancellation IU1077.Graded.Parameters.pure_one_sphere
+AXIOMS IU1077RankCancellation IU1077.Graded.Parameters.pure_one_sphere #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.power_count
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.power_count #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ArmCompare IU1077.Graded.Cancellation.start_block
+AXIOMS IU1077ArmCompare IU1077.Graded.Cancellation.start_block #[propext]
+CLOSED IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis
+AXIOMS IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerIndependence IU1077.Graded.Parameters.power_read_injective
+AXIOMS IU1077PowerIndependence IU1077.Graded.Parameters.power_read_injective #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash._proof_1_3
+AXIOMS IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.load_at
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.load_at #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerObstructions IU1077.Graded.Parameters.graded_remainder._proof_1_1
+AXIOMS IU1077PowerObstructions IU1077.Graded.Parameters.graded_remainder._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077PowerDisk IU1077.Graded.Parameters.power_tape
+AXIOMS IU1077PowerDisk IU1077.Graded.Parameters.power_tape #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_7
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_7 #[propext]
+CLOSED IU1077WordPeak IU1077.Graded.Cancellation.edge_cut
+AXIOMS IU1077WordPeak IU1077.Graded.Cancellation.edge_cut #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_7
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_7 #[propext]
+CLOSED IU1077WordCuts IU1077.Graded.Cancellation.common
+AXIOMS IU1077WordCuts IU1077.Graded.Cancellation.common #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordCuts IU1077.Graded.Cancellation.subleft
+AXIOMS IU1077WordCuts IU1077.Graded.Cancellation.subleft #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.power_count._simp_1_2
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.power_count._simp_1_2 #[propext]
+CLOSED IU1077PeakChain FreeGroup.norm.congr_simp
+AXIOMS IU1077PeakChain FreeGroup.norm.congr_simp #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerDisk IU1077.Graded.Parameters.power_tape._proof_1_2
+AXIOMS IU1077PowerDisk IU1077.Graded.Parameters.power_tape._proof_1_2 #[propext, Quot.sound]
+CLOSED IU1077RankArms IU1077.Graded.Parameters.pure_one_eq
+AXIOMS IU1077RankArms IU1077.Graded.Parameters.pure_one_eq #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_8
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_8 #[propext]
+CLOSED IU1077WordArm IU1077.Graded.Cancellation.letter_mem
+AXIOMS IU1077WordArm IU1077.Graded.Cancellation.letter_mem #[propext, Quot.sound]
+CLOSED IU1077RankCancellation IU1077.Graded.Parameters.pure_one_pair
+AXIOMS IU1077RankCancellation IU1077.Graded.Parameters.pure_one_pair #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordPeak IU1077.Graded.Cancellation.common_bound._proof_1_1
+AXIOMS IU1077WordPeak IU1077.Graded.Cancellation.common_bound._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.no_decrease._proof_1_1
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.no_decrease._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordArm IU1077.Graded.Cancellation.short_arm
+AXIOMS IU1077WordArm IU1077.Graded.Cancellation.short_arm #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RankArms IU1077.Graded.Parameters.relator.eq_1
+AXIOMS IU1077RankArms IU1077.Graded.Parameters.relator.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077HurwitzPeak IU1077.Graded.Cancellation.minimal_pair._proof_1_1
+AXIOMS IU1077HurwitzPeak IU1077.Graded.Cancellation.minimal_pair._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordPeak IU1077.Graded.Cancellation.head_step
+AXIOMS IU1077WordPeak IU1077.Graded.Cancellation.head_step #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordPeak IU1077.Graded.Cancellation.common_bound
+AXIOMS IU1077WordPeak IU1077.Graded.Cancellation.common_bound #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077TapeReduction IU1077.Graded.Cancellation.tape_nonzero
+AXIOMS IU1077TapeReduction IU1077.Graded.Cancellation.tape_nonzero #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RankArms IU1077.Graded.Parameters.letter_twins
+AXIOMS IU1077RankArms IU1077.Graded.Parameters.letter_twins #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_5
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_5 #[]
+CLOSED IU1077PeakChain IU1077.Graded.Cancellation.rises_head
+AXIOMS IU1077PeakChain IU1077.Graded.Cancellation.rises_head #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PeakChain IU1077.Graded.Cancellation.sphere_peak._proof_1_2
+AXIOMS IU1077PeakChain IU1077.Graded.Cancellation.sphere_peak._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerObstructions IU1077.Graded.Parameters.graded_remainder
+AXIOMS IU1077PowerObstructions IU1077.Graded.Parameters.graded_remainder #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.PureIndex
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.PureIndex #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerDisk IU1077.Graded.Parameters.Beyond
+AXIOMS IU1077PowerDisk IU1077.Graded.Parameters.Beyond #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.pure_one_balance._simp_1_2
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.pure_one_balance._simp_1_2 #[propext]
+CLOSED IU1077RankArms IU1077.Graded.Parameters.pure_one_arm
+AXIOMS IU1077RankArms IU1077.Graded.Parameters.pure_one_arm #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.letter_power
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.letter_power #[propext, Quot.sound]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.power_boundary
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.power_boundary #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._simp_1_5
+AXIOMS IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._simp_1_5 #[propext]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_4
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_4 #[propext]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.Arm
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.Arm #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.no_decrease
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.no_decrease #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PeakChain IU1077.Graded.Cancellation.rises_head._proof_1_1
+AXIOMS IU1077PeakChain IU1077.Graded.Cancellation.rises_head._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash._proof_1_1
+AXIOMS IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.load.eq_1
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.load.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._proof_1_2
+AXIOMS IU1077PowerBoundary IU1077.Graded.Parameters.power_segment._proof_1_2 #[propext, Quot.sound]
+CLOSED IU1077WordPeak IU1077.Graded.Cancellation.edge_cut._simp_1_1
+AXIOMS IU1077WordPeak IU1077.Graded.Cancellation.edge_cut._simp_1_1 #[propext, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_3
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_3 #[propext]
+CLOSED IU1077TapeReduction IU1077.Graded.Cancellation.tape_nonzero._proof_1_1
+AXIOMS IU1077TapeReduction IU1077.Graded.Cancellation.tape_nonzero._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_6
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_6 #[propext]
+CLOSED IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_4
+AXIOMS IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerObstructions IU1077.Graded.Parameters.mixed_disk
+AXIOMS IU1077PowerObstructions IU1077.Graded.Parameters.mixed_disk #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_3
+AXIOMS IU1077PowerIndependence IU1077.Graded.Parameters.powerBasis._proof_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordArm IU1077.Graded.Cancellation.Clear
+AXIOMS IU1077WordArm IU1077.Graded.Cancellation.Clear #[]
+CLOSED IU1077SlideLength IU1077.Graded.Cancellation.slide_support
+AXIOMS IU1077SlideLength IU1077.Graded.Cancellation.slide_support #[propext, Quot.sound]
+CLOSED IU1077PowerDisk IU1077.Graded.Parameters.power_tape._proof_1_1
+AXIOMS IU1077PowerDisk IU1077.Graded.Parameters.power_tape._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077WordArm IU1077.Graded.Cancellation.Clear.eq_1
+AXIOMS IU1077WordArm IU1077.Graded.Cancellation.Clear.eq_1 #[]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.powerFamily
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.powerFamily #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash
+AXIOMS IU1077HurwitzPeak IU1077.Graded.Cancellation.arm_clash #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordPeak IU1077.Graded.Cancellation.edge_cut._simp_1_2
+AXIOMS IU1077WordPeak IU1077.Graded.Cancellation.edge_cut._simp_1_2 #[propext, Quot.sound]
+CLOSED IU1077WordArm IU1077.Graded.Cancellation.arm_reduced._proof_1_1
+AXIOMS IU1077WordArm IU1077.Graded.Cancellation.arm_reduced._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077PowerBoundary IU1077.Graded.Parameters.power_segment
+AXIOMS IU1077PowerBoundary IU1077.Graded.Parameters.power_segment #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerDisk IU1077.Graded.Parameters.disk_more._proof_1_2
+AXIOMS IU1077PowerDisk IU1077.Graded.Parameters.disk_more._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerDisk IU1077.Graded.Parameters.disk_more
+AXIOMS IU1077PowerDisk IU1077.Graded.Parameters.disk_more #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_3
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_3 #[]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress._proof_1_1
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_2
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress._simp_1_2 #[]
+CLOSED IU1077TapeReduction IU1077.Graded.Cancellation.repeat_letter
+AXIOMS IU1077TapeReduction IU1077.Graded.Cancellation.repeat_letter #[propext]
+CLOSED IU1077RankPeak IU1077.Graded.Parameters.Opposed
+AXIOMS IU1077RankPeak IU1077.Graded.Parameters.Opposed #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_2
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_2 #[]
+CLOSED IU1077RankPeak IU1077.Graded.Parameters.peak_opposed
+AXIOMS IU1077RankPeak IU1077.Graded.Parameters.peak_opposed #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PowerDisk IU1077.Graded.Parameters.disk_more._simp_1_1
+AXIOMS IU1077PowerDisk IU1077.Graded.Parameters.disk_more._simp_1_1 #[propext]
+CLOSED IU1077RankCancellation IU1077.Graded.Parameters.pure_one_pair._proof_1_1
+AXIOMS IU1077RankCancellation IU1077.Graded.Parameters.pure_one_pair._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.spell_power
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.spell_power #[propext, Quot.sound]
+CLOSED IU1077PeakChain IU1077.Graded.Cancellation.sphere_peak
+AXIOMS IU1077PeakChain IU1077.Graded.Cancellation.sphere_peak #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.pure_one_balance._simp_1_1
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.pure_one_balance._simp_1_1 #[propext, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.arm_length._proof_1_1
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.arm_length._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077TapeReduction IU1077.Graded.Cancellation.reduced_positive
+AXIOMS IU1077TapeReduction IU1077.Graded.Cancellation.reduced_positive #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_4
+AXIOMS IU1077SignedArm IU1077.Graded.Cancellation.conjugate_arm._simp_1_4 #[]
+CLOSED IU1077WordArm IU1077.Graded.Cancellation.inverse_block
+AXIOMS IU1077WordArm IU1077.Graded.Cancellation.inverse_block #[propext]
+CLOSED IU1077PureCounts IU1077.Graded.Parameters.pure_one_balance._unary
+AXIOMS IU1077PureCounts IU1077.Graded.Parameters.pure_one_balance._unary #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordArm IU1077.Graded.Cancellation.arm_reduced
+AXIOMS IU1077WordArm IU1077.Graded.Cancellation.arm_reduced #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077WordCuts IU1077.Graded.Cancellation.join_ne
+AXIOMS IU1077WordCuts IU1077.Graded.Cancellation.join_ne #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077ConjugateArm IU1077.Graded.Cancellation.compress._proof_1_9
+AXIOMS IU1077ConjugateArm IU1077.Graded.Cancellation.compress._proof_1_9 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077PeakChain IU1077.Graded.Cancellation.Rises
+AXIOMS IU1077PeakChain IU1077.Graded.Cancellation.Rises #[propext, Classical.choice, Quot.sound]
++ sha256sum Audit1077GradedPower.lean checked/Audit1077GradedPower.olean
+1a5db53b9fdcfec6665dadb20aa4253046d57a1e33f2bef6a3bdf82b684badca  Audit1077GradedPower.lean
+40901bebc2e049867a9e26fc07fd4dc109e7fa2b06c8315907da12dfbaa61be3  checked/Audit1077GradedPower.olean
++ echo 'lean exit=0'
+lean exit=0

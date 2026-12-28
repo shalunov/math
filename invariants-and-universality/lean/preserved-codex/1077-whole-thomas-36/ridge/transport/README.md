@@ -1,0 +1,5 @@
+# The infinite simple quasi-finite Kazhdan quotient
+
+For the actual mixed-word quotient, the repeated first jump survives with infinite order. Shortest lifts and projections along the mixed rails give torsion lifting, rigidity of normalizers and the four-point inequality in the projected word metric. The resulting marked equation works without requiring a normal subgroup. This excludes the remaining finite forcing obstruction. The original protected limit now yields an infinite simple quasi-finite Kazhdan quotient of the Caprace seed, unconditionally. The endpoint is IU1077.kazhdan_exists.
+
+This directory continues the adjacent mixed checkpoint, with the same frozen provider chain, Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Build with verify.sh in the recorded order after making previous checked objects and Mathlib available in LEAN_PATH. The original source and object hashes, trust-zero compiler reports, separate named leanchecker replays and audit reports are in receipts. verify-receipts.py validates those records without invoking Lean. No proof of the entire printed corollary is claimed here.

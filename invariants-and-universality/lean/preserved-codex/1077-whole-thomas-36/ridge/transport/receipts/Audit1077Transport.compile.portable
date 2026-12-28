@@ -1,0 +1,670 @@
++ lean -s131072 -t0 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o checked/Audit1077Transport.olean Audit1077Transport.lean
+def IU1077.Printed : Prop :=
+∃ G x,
+  Countable G ∧
+    Group.FG G ∧
+      (∀ (X : Type) [inst : MeasurableSpace X] [StandardBorelSpace X] [inst_2 : MulAction G X]
+          [MeasurableConstSMul G X],
+          ¬∀ (Y : Type) [inst_4 : MeasurableSpace Y] [StandardBorelSpace Y] (E : Setoid Y),
+              InvariantsUniversality.RankCut.BorelRel E →
+                (∀ (y : Y), {z | E y z}.Countable) →
+                  ∃ f,
+                    Measurable f ∧
+                      (∀ (x : X), {y | f y = x}.Countable) ∧
+                        ∀ (y z : Y), E y z → (MulAction.orbitRel G X) (f y) (f z)) ∧
+        ∀ (K : Type) [inst : Group K] [Countable K] (X : Type) [inst_2 : MeasurableSpace X] [StandardBorelSpace X]
+          [inst_4 : MulAction K X] [MeasurableConstSMul K X] [IsCancelSMul K X],
+          ¬∃ f,
+              InvariantsUniversality.RankCut.BorelReduction (MulAction.orbitRel (ConjAct G) (Subgroup G))
+                (MulAction.orbitRel K X) f
+def IU1077.KazhdanExists : Prop :=
+∃ D x, Infinite D ∧ IsSimpleGroup D ∧ IU1077.QuasiFinite D ∧ IU1077.Kazhdan D
+def IU1077.QuasiFinite : (J : Type) → [Group J] → Prop :=
+fun J [Group J] => ∀ (H : Subgroup J), H ≠ ⊤ → Finite ↥H
+def IU1077.Kazhdan : (D : Type) → [Group D] → Prop :=
+fun D [Group D] =>
+  ∃ S ε,
+    0 < ε ∧
+      ∀ (V : Type) [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℂ V] [CompleteSpace V]
+        (ρ : D →* V ≃ₗᵢ[ℂ] V) (v : V), v ≠ 0 → (∀ d ∈ S, ‖(ρ d) v - v‖ < ε * ‖v‖) → ∃ w, w ≠ 0 ∧ ∀ (d : D), (ρ d) w = w
+def IU1077.Cap.Filling.Stops : Prop :=
+∃ L,
+  IU1077.Cap.Filling.Reached L ∧
+    ∃ n, (∃ g, IU1077.Cap.Filling.PowerStop L n g) ∨ ∃ H, IU1077.Cap.Filling.ForceStop L n H
+structure IU1077.Cap.Filling.Eligible (L : IU1077.Cap.Filling.Stage) : Prop
+number of parameters: 1
+fields:
+  IU1077.Cap.Filling.Eligible.infinite : Infinite (IU1077.Level.Q L)
+  IU1077.Cap.Filling.Eligible.conjugates : IU1077.icc (IU1077.Level.Q L)
+  IU1077.Cap.Filling.Eligible.hyperbolic : ∃ δ, (IU1077.Cap.Filling.metric L).FourPoint δ
+  IU1077.Cap.Filling.Eligible.finite_control : IU1077.Cap.Filling.PrimeFinite L
+  IU1077.Cap.Filling.Eligible.torsion : ∀ (x : IU1077.Level.Q L),
+      x ≠ 1 → IsOfFinOrder x → Odd (orderOf x) ∧ ∀ (y : IU1077.Level.Q L), Commute x y → IsOfFinOrder y
+constructor:
+  IU1077.Cap.Filling.Eligible.mk {L : IU1077.Cap.Filling.Stage} (infinite : Infinite (IU1077.Level.Q L))
+    (conjugates : IU1077.icc (IU1077.Level.Q L)) (hyperbolic : ∃ δ, (IU1077.Cap.Filling.metric L).FourPoint δ)
+    (finite_control : IU1077.Cap.Filling.PrimeFinite L)
+    (torsion :
+      ∀ (x : IU1077.Level.Q L),
+        x ≠ 1 → IsOfFinOrder x → Odd (orderOf x) ∧ ∀ (y : IU1077.Level.Q L), Commute x y → IsOfFinOrder y) :
+    IU1077.Cap.Filling.Eligible L
+@IU1077.Spin.Marking.repeat_step : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) (i : ℤ), A.line (i + 1) = A.line i * A.f 1
+'IU1077.Spin.Marking.repeat_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.repeat_jump : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) (i : ℤ), A.P.jump A.line i = A.P.jump A.f 0
+'IU1077.Spin.Marking.repeat_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.repeated : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t), A.P.Marked A.M A.line
+'IU1077.Spin.Marking.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.signal : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {a : G} {i j k p q : ℤ},
+  A.P.IsCut A.M A.f (a * A.line p) i → A.P.IsCut A.M A.f (a * A.line q) j → i < k → k + 1 < j → ∃ n, 0 = k + n * ↑m
+'IU1077.Spin.Marking.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.index_span : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t), 2 ≤ m → ∀ (a : G) (p q : ℤ), A.index (a * A.line q) ≤ A.index (a * A.line p) + 3
+'IU1077.Spin.Marking.index_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.small_repeat : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t), 2 ≤ m → ∀ (a : G) (k : ℕ), A.lens a 1 (A.f 1 ^ k) ≤ 6 * A.D
+'IU1077.Spin.Marking.small_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.survives : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {B : ℕ},
+  W.FourPoint δ →
+    50000 * (B + 1) ≤ m →
+      ∀ {E : Type} [inst_1 : Group E] (f : G →* E), f.ker = Subgroup.normalClosure {t} → ¬IsOfFinOrder (f (A.f 1))
+'IU1077.Spin.Marking.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.control_period : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t),
+  W.FourPoint δ →
+    ∀ {a x : G} {i : ℕ},
+      12 * A.D < A.lens a 1 (x ^ i) → x * a ∉ IU1077.Alphabet.track t a → A.lens a 1 (x ^ i) ≤ W.d 1 x + 30 * A.D
+'IU1077.Spin.Marking.control_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.periodic_rail : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t),
+  W.FourPoint δ →
+    ∀ {B i : ℕ} {x a r : G},
+      (∀ (u : G), W.d 1 x ≤ W.d u (x * u)) →
+        (∀ (u : G), W.d 1 x ≤ W.d (r * u) (x * u)) →
+          r ∈ IU1077.Alphabet.wheel t 1 a →
+            A.threshold B < A.lens a 1 (x ^ i) → A.lens a r (x ^ i) ≤ 480 * A.D → x * a ∈ IU1077.Alphabet.track t a
+'IU1077.Spin.Marking.periodic_rail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.wheel_killed : ∀ {G : Type} [inst : Group G] {t : G} {E : Type} [inst_1 : Group E] (f : G →* E),
+  f.ker = Subgroup.normalClosure {t} → ∀ {a r : G}, r ∈ IU1077.Alphabet.wheel t 1 a → r ∈ f.ker
+'IU1077.Spin.Marking.wheel_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.torsion_lifts : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {B : ℕ},
+  W.FourPoint δ →
+    50000 * (B + 1) ≤ m →
+      ∀ {E : Type} [inst_1 : Group E] (f : G →* E),
+        f.ker = Subgroup.normalClosure {t} →
+          Function.Surjective ⇑f → ∀ {y : E}, y ≠ 1 → IsOfFinOrder y → ∃ x, IsConj (f x) y ∧ IsOfFinOrder x
+'IU1077.Spin.Marking.torsion_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.near_view : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {B : ℕ} {a x y z : G},
+  W.d (x * z) (y * z) ≤ B → W.d z (A.post (x⁻¹ * a) z) ≤ W.d z (A.post (y⁻¹ * a) z) + (B + 5 * A.D)
+'IU1077.Spin.Marking.near_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.view : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) (a x z : G), A.lens (x⁻¹ * a) 1 z = A.lens a x (x * z)
+'IU1077.Spin.Marking.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.comparable : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {B : ℕ},
+  W.FourPoint δ →
+    ∀ {x a b : G},
+      b ∉ IU1077.Alphabet.track t a → W.d x (A.post b x) ≤ W.d x (A.post a x) + B → A.lens a x b ≤ B + 18 * A.D
+'IU1077.Spin.Marking.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.same_period : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {B : ℕ},
+  W.FourPoint δ →
+    ∀ {x y a b : G},
+      B + 60 * A.D < A.lens a x y →
+        B + 60 * A.D < A.lens b x y →
+          W.d y (A.post a y) ≤ W.d y (A.post b y) + (B + 5 * A.D) →
+            W.d y (A.post b y) ≤ W.d y (A.post a y) + (B + 5 * A.D) → b ∈ IU1077.Alphabet.track t a
+'IU1077.Spin.Marking.same_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.optimal : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t),
+  W.FourPoint δ →
+    ∀ {x y r a : G},
+      W.d x y ≤ W.d (r * x) y → r ∈ IU1077.Alphabet.wheel t 1 a → A.lens a x y ≤ A.lens a (r * x) y + 20 * A.D
+'IU1077.Spin.Marking.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.conjugator : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {B : ℕ},
+  W.FourPoint δ →
+    50000 * (B + 1) ≤ m →
+      ∀ {E : Type} [inst_1 : Group E] (f : G →* E),
+        f.ker = Subgroup.normalClosure {t} →
+          ∀ {x y z : G},
+            W.d 1 x ≤ B →
+              W.d 1 y ≤ B →
+                ∀ {u : E},
+                  u⁻¹ * f z ∈ Subgroup.zpowers (f 1) →
+                    (∀ (v : G), u⁻¹ * f v ∈ Subgroup.zpowers (f 1) → W.d 1 z ≤ W.d 1 v) →
+                      f y * f z = f z * f x → f x ≠ 1 → y * z = z * x
+'IU1077.Spin.Marking.conjugator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.inherits_normal : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {δ m B : ℕ} {t : IU1077.Level.Q L} (A : IU1077.Spin.Marking (IU1077.Cap.Filling.metric L) δ m t),
+      (IU1077.Cap.Filling.metric L).FourPoint δ →
+        50000 * (B + 1) ≤ m →
+          ∀ {M : IU1077.Cap.Filling.Stage} (f : IU1077.Level.Q L →* IU1077.Level.Q M),
+            Function.Surjective ⇑f →
+              f.ker = Subgroup.normalClosure {t} →
+                ∀ {x : IU1077.Level.Q L},
+                  IsOfFinOrder x →
+                    (∀ v ∈ Subgroup.zpowers x, (IU1077.Cap.Filling.metric L).d 1 v ≤ B) →
+                      f x ≠ 1 → IU1077.Alphabet.SelfNormal (f x)
+'IU1077.Cap.Filling.inherits_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.inherits_prime : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {δ m B : ℕ} {t : IU1077.Level.Q L} (A : IU1077.Spin.Marking (IU1077.Cap.Filling.metric L) δ m t),
+      (IU1077.Cap.Filling.metric L).FourPoint δ →
+        50000 * (B + 1) ≤ m →
+          ∀ {M : IU1077.Cap.Filling.Stage} (f : IU1077.Level.Q L →* IU1077.Level.Q M),
+            Function.Surjective ⇑f →
+              f.ker = Subgroup.normalClosure {t} →
+                (∀ (z : IU1077.Level.Q L),
+                    IsOfFinOrder z →
+                      ∃ x,
+                        IsConj x z ∧
+                          IsOfFinOrder x ∧ ∀ y ∈ Subgroup.zpowers x, (IU1077.Cap.Filling.metric L).d 1 y ≤ B) →
+                  IU1077.Cap.Filling.PrimeTorsion M
+'IU1077.Cap.Filling.inherits_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.central_transfer : ∀ {L : IU1077.Cap.Filling.Stage} {δ : ℕ},
+  (IU1077.Cap.Filling.metric L).FourPoint δ →
+    (∀ (x : IU1077.Level.Q L), IsOfFinOrder x → x = 1) →
+      ∀ {x : IU1077.Level.Q L}, ¬IsOfFinOrder x → IsCyclic ↥(IU1077.Alphabet.axisGroup x)
+'IU1077.Cap.Filling.central_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.common_power : ∀ {L : IU1077.Cap.Filling.Stage} {δ : ℕ},
+  (IU1077.Cap.Filling.metric L).FourPoint δ →
+    ∀ {x : IU1077.Level.Q L},
+      ¬IsOfFinOrder x →
+        (Set.range (IU1077.conjBy x)).Finite →
+          ∀ {y : IU1077.Level.Q L}, ¬IsOfFinOrder y → ∃ k, k ≠ 0 ∧ Commute y (x ^ k)
+'IU1077.Cap.Filling.common_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.nonabelian_classes : ∀ {L : IU1077.Cap.Filling.Stage} {δ : ℕ},
+  (IU1077.Cap.Filling.metric L).FourPoint δ →
+    IU1077.Cap.Filling.PrimeTorsion L →
+      ∀ {v a b : IU1077.Level.Q L}, ¬IsOfFinOrder v → ¬Commute a b → IU1077.icc (IU1077.Level.Q L)
+'IU1077.Cap.Filling.nonabelian_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.based : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) (x : G), A.near x x
+'IU1077.Spin.Marking.based' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.trivial_gap : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) (x : G), A.spanGap x x
+'IU1077.Spin.Marking.trivial_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.shift_near : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {a x : G}, A.near a x → ∀ (g : G), A.near (g * a) (g * x)
+'IU1077.Spin.Marking.shift_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.shift_gap : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {x y : G}, A.spanGap x y → ∀ (g : G), A.spanGap (g * x) (g * y)
+'IU1077.Spin.Marking.shift_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.move_near : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {a x r : G}, A.near a x → r ∈ IU1077.Alphabet.wheel t 1 a → A.near a (r * x)
+'IU1077.Spin.Marking.move_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.cut_rail : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t),
+  W.FourPoint δ →
+    ∀ {x y a : G},
+      60 * A.D < A.lens a x y → ∃ u, A.near a u ∧ W.d x u + W.d u y = W.d x y ∧ W.d x u < W.d x y ∧ W.d u y < W.d x y
+'IU1077.Spin.Marking.cut_rail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.gap_turn : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t),
+  W.FourPoint δ →
+    ∀ {a x y : G},
+      A.spanGap x y → 7 * (20 * A.D) < A.lens a x y → ∀ {s : G}, s ∈ IU1077.Alphabet.wheel t 1 a → A.spanGap x (s * y)
+'IU1077.Spin.Marking.gap_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.period_radius : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E},
+  W.Projects V f → f t = 1 → 0 < m → ∀ {a p : G}, p ∈ A.rail a → V.d (f a) (f p) ≤ 2 * A.D * m
+'IU1077.Spin.Marking.period_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.rail_image : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E},
+  W.Projects V f → f t = 1 → 0 < m → ∀ (a x y : G), x ∈ A.rail a → y ∈ A.rail a → V.d (f x) (f y) ≤ 4 * A.D * m
+'IU1077.Spin.Marking.rail_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.rail_bend : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {a p x y : G} {k : ℕ},
+  A.near a x → A.near a y → W.Bend p x y k → W.d p (A.post a p) ≤ 45 * A.D + k
+'IU1077.Spin.Marking.rail_bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.shadow : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E},
+  W.Projects V f →
+    f t = 1 →
+      0 < m →
+        ∀ {x y p : G} {k : ℕ},
+          A.spanGap x y → W.Bend p x y k → k ≤ 8 * δ → V.d (f x) (f p) ≤ A.shade ∧ V.d (f y) (f p) ≤ A.shade
+'IU1077.Spin.Marking.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.minimize : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E}
+  {a b c d e l z p : G} {K : ℕ},
+  A.Detour V f K p a b c d e l z →
+    ∃ a b c d e l z, A.Detour V f K p a b c d e l z ∧ A.Shortest V f K p (W.d a b + W.d c d + W.d e l) (W.d a z)
+'IU1077.Spin.Marking.minimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.impossible : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E},
+  W.Projects V f → f t = 1 → 0 < m → ∀ {a b c d e l p : G}, W.FourPoint δ → A.Detour V f A.shade p a b c d e l a → False
+'IU1077.Spin.Marking.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.split_mark : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E},
+  W.Projects V f →
+    ∀ {a b c d e l last p : G} {K : ℕ},
+      A.Detour V f K p a b c d e l last →
+        W.FourPoint δ →
+          ∀ {r : G},
+            6 * (20 * A.D) < A.lens r a b →
+              ∃ u,
+                A.near r u ∧
+                  (W.d a u < W.d a b ∧ W.d a p + W.d p u = W.d a u ∧ W.d a u = V.d (f a) (f u) ∨
+                    W.d u b < W.d a b ∧ W.d u p + W.d p b = W.d u b ∧ W.d u b = V.d (f u) (f b))
+'IU1077.Spin.Marking.split_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.trim_last : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E},
+  W.Projects V f →
+    ∀ {a b c d e l last p : G} {K : ℕ},
+      A.Detour V f K p a b c d e l last →
+        A.Shortest V f K p (W.d a b + W.d c d + W.d e l) (W.d a last) →
+          W.FourPoint δ → ∀ {r : G}, 6 * (20 * A.D) < A.lens r c d → 6 * (20 * A.D) < A.lens r e l → False
+'IU1077.Spin.Marking.trim_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.trim_first : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E},
+  W.Projects V f →
+    ∀ {a b c d e l last p : G} {K : ℕ},
+      A.Detour V f K p a b c d e l last →
+        A.Shortest V f K p (W.d a b + W.d c d + W.d e l) (W.d a last) →
+          W.FourPoint δ → ∀ {r : G}, 6 * (20 * A.D) < A.lens r a b → 6 * (20 * A.D) < A.lens r c d → False
+'IU1077.Spin.Marking.trim_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.trim_outer : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E},
+  W.Projects V f →
+    ∀ {a b c d e l last p : G} {K : ℕ},
+      A.Detour V f K p a b c d e l last →
+        A.Shortest V f K p (W.d a b + W.d c d + W.d e l) (W.d a last) →
+          W.FourPoint δ → ∀ {r : G}, 6 * (20 * A.D) < A.lens r a b → 6 * (20 * A.D) < A.lens r e l → False
+'IU1077.Spin.Marking.trim_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.unique_long : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E},
+  W.Projects V f →
+    ∀ {a b c d e l last p : G} {K : ℕ},
+      A.Detour V f K p a b c d e l last →
+        A.Shortest V f K p (W.d a b + W.d c d + W.d e l) (W.d a last) →
+          W.FourPoint δ →
+            ∀ (r : G),
+              have k := 6 * (20 * A.D);
+              A.lens r c d ≤ k ∧ A.lens r e l ≤ k ∨
+                A.lens r a b ≤ k ∧ A.lens r e l ≤ k ∨ A.lens r a b ≤ k ∧ A.lens r c d ≤ k
+'IU1077.Spin.Marking.unique_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.no_gap_shift : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {E : Type} [inst_1 : Group E] {f : G →* E} {V : IU1077.Alphabet E}
+  {a b c d e l last p : G} {K : ℕ},
+  A.Detour V f K p a b c d e l last →
+    A.Shortest V f K p (W.d a b + W.d c d + W.d e l) (W.d a last) →
+      ∀ {s : G},
+        s ∈ f.ker →
+          W.d (s * a) last < W.d a last → ¬A.spanGap b (s⁻¹ * c) ∧ ¬A.spanGap d (s⁻¹ * e) ∧ ¬A.spanGap l (s⁻¹ * last)
+'IU1077.Spin.Marking.no_gap_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.close_lift : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {B : ℕ},
+  W.FourPoint δ →
+    50000 * (B + 1) ≤ m →
+      ∀ {E : Type} [inst_1 : Group E] (f : G →* E),
+        f.ker = Subgroup.normalClosure {t} →
+          ∀ {V : IU1077.Alphabet E},
+            W.Projects V f →
+              ∀ {K : ℕ} {p a b c d e j z : G},
+                A.Detour V f K p a b c d e j z → A.Shortest V f K p (W.d a b + W.d c d + W.d e j) (W.d a z) → a = z
+'IU1077.Spin.Marking.close_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Spin.Marking.metric_four : ∀ {G : Type} [inst : Group G] {W : IU1077.Alphabet G} {δ m : ℕ} {t : G}
+  (A : IU1077.Spin.Marking W δ m t) {B : ℕ},
+  W.FourPoint δ →
+    50000 * (B + 1) ≤ m →
+      ∀ {E : Type} [inst_1 : Group E] (f : G →* E),
+        f.ker = Subgroup.normalClosure {t} → ∀ {V : IU1077.Alphabet E}, W.Projects V f → V.FourPoint (2 * A.shade + 1)
+'IU1077.Spin.Marking.metric_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.stage_letter : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Eligible L →
+    ∀ {H : Subgroup ↥IU1077.Cap.Seed},
+      Infinite ↥(Subgroup.map (IU1077.Level.π L) H) →
+        ¬IsCyclic ↥(Subgroup.map (IU1077.Level.π L) H) →
+          ∀ (s : IU1077.Cap.Filling.Letter) (R : ℕ),
+            ∃ y ∈ H,
+              have M := IU1077.Cap.Filling.identify L s y;
+              M.π ↑s = M.π y ∧
+                IU1077.Cap.Filling.keeps L M (IU1077.Cap.seedWords.ball R) ∧
+                  IU1077.Cap.Filling.Eligible M ∧ IU1077.Cap.Filling.PrimeTorsion M ∧ IU1077.Kazhdan M.Q
+'IU1077.Cap.Filling.stage_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IU1077.Cap.Filling.no_force_stop : ∀ {L : IU1077.Cap.Filling.Stage},
+  IU1077.Cap.Filling.Reached L → ∀ (n : ℕ) (H : Subgroup ↥IU1077.Cap.Seed), ¬IU1077.Cap.Filling.ForceStop L n H
+'IU1077.Cap.Filling.no_force_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.all_stages : ¬IU1077.Cap.Filling.Stops
+'IU1077.Cap.Filling.all_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.Cap.Filling.kazhdan_seed_quotient : ∃ N,
+  ∃ (_hn : N.Normal),
+    Infinite (↥IU1077.Cap.Seed ⧸ N) ∧
+      IsSimpleGroup (↥IU1077.Cap.Seed ⧸ N) ∧
+        IU1077.QuasiFinite (↥IU1077.Cap.Seed ⧸ N) ∧
+          IU1077.Kazhdan (↥IU1077.Cap.Seed ⧸ N) ∧
+            IU1077.icc (↥IU1077.Cap.Seed ⧸ N) ∧
+              ∀ (K : Subgroup (↥IU1077.Cap.Seed ⧸ N)), Finite ↥K → Nat.card ↥K = 1 ∨ Nat.Prime (Nat.card ↥K)
+'IU1077.Cap.Filling.kazhdan_seed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.kazhdan_exists : IU1077.KazhdanExists
+'IU1077.kazhdan_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+IU1077.after_delta : IU1077.Printed ∨
+  ¬IU1077.MonsterExists ∧
+    ∀ (P : IU1077.Graded.Parameters),
+      3 ≤ P.d → 2 ≤ P.gaps → P.gaps < ↑P.p → 39 ≤ ↑P.p → P.mixed_sphere ∨ P.mixed_disk ∨ P.long_pair
+'IU1077.after_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard axiom audit passed on 155 declarations across 20 modules.
+CLOSED IU1077MixedPeriod IU1077.Spin.Marking.control_period._proof_1_1
+AXIOMS IU1077MixedPeriod IU1077.Spin.Marking.control_period._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.comparable._proof_1_1
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.comparable._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.survives._proof_1_5
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.survives._proof_1_5 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_last._proof_1_3
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_last._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_outer._proof_1_1
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_outer._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.same_period._proof_1_1
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.same_period._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_2
+AXIOMS IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RepeatedMarker IU1077.Spin.Marking.signal._proof_1_1
+AXIOMS IU1077RepeatedMarker IU1077.Spin.Marking.signal._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailShadows IU1077.Spin.Marking.shade
+AXIOMS IU1077RailShadows IU1077.Spin.Marking.shade #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.close
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.close #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailShadows IU1077.Spin.Marking.rail_bend
+AXIOMS IU1077RailShadows IU1077.Spin.Marking.rail_bend #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedNormal IU1077.Cap.Filling.inherits_normal
+AXIOMS IU1077MixedNormal IU1077.Cap.Filling.inherits_normal #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_2
+AXIOMS IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_2 #[]
+CLOSED IU1077RailDiameter IU1077.Spin.Marking.gap_turn._proof_1_1
+AXIOMS IU1077RailDiameter IU1077.Spin.Marking.gap_turn._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.bc
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.bc #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.opt
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.opt #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RepeatedMarker IU1077.Spin.Marking.line
+AXIOMS IU1077RepeatedMarker IU1077.Spin.Marking.line #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_6
+AXIOMS IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_6 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.mk
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.mk #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RepeatedMarker IU1077.Spin.Marking.repeated
+AXIOMS IU1077RepeatedMarker IU1077.Spin.Marking.repeated #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_5
+AXIOMS IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_5 #[propext]
+CLOSED IU1077RailDiameter IU1077.Spin.Marking.rail_image._proof_1_1
+AXIOMS IU1077RailDiameter IU1077.Spin.Marking.rail_image._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_1
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RepeatedMarker IU1077.Spin.Marking.repeat_jump
+AXIOMS IU1077RepeatedMarker IU1077.Spin.Marking.repeat_jump #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_2
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_2 #[propext, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_4
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_4 #[propext, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_6
+AXIOMS IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_6 #[propext]
+CLOSED IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail._proof_1_1
+AXIOMS IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_4
+AXIOMS IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_4 #[]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_3
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_3 #[propext]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_5
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_5 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.near
+AXIOMS IU1077RailCut IU1077.Spin.Marking.near #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail._proof_1_2
+AXIOMS IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailShadows IU1077.Spin.Marking.shadow._proof_1_1
+AXIOMS IU1077RailShadows IU1077.Spin.Marking.shadow._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedMetric IU1077.Spin.Marking.metric_four
+AXIOMS IU1077MixedMetric IU1077.Spin.Marking.metric_four #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.same_period
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.same_period #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_last
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_last #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.survives
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.survives #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail._proof_1_3
+AXIOMS IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedPeriod IU1077.Spin.Marking.control_period
+AXIOMS IU1077MixedPeriod IU1077.Spin.Marking.control_period #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.comparable._proof_1_2
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.comparable._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_2
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_2 #[]
+CLOSED IU1077RepeatedMarker IU1077.Spin.Marking.signal
+AXIOMS IU1077RepeatedMarker IU1077.Spin.Marking.signal #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.optimal
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.optimal #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.near_view._proof_1_1
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.near_view._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailGaps IU1077.Spin.Marking.no_gap_shift
+AXIOMS IU1077RailGaps IU1077.Spin.Marking.no_gap_shift #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_3
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_outer._proof_1_3
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_outer._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedNormal IU1077.Cap.Filling.inherits_prime
+AXIOMS IU1077MixedNormal IU1077.Cap.Filling.inherits_prime #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.optimal._proof_1_1
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.optimal._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_first._proof_1_2
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_first._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_1
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_2
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_2
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.split_mark
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.split_mark #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_3
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_outer._proof_1_2
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_outer._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077StageLetter IU1077.Cap.Filling.stage_letter._proof_1_2
+AXIOMS IU1077StageLetter IU1077.Cap.Filling.stage_letter._proof_1_2 #[propext, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.cd
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.cd #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077KazhdanSeedQuotient IU1077.Cap.Filling.kazhdan_seed_quotient
+AXIOMS IU1077KazhdanSeedQuotient IU1077.Cap.Filling.kazhdan_seed_quotient #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.survives._proof_1_1
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.survives._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077RailClosure IU1077.Spin.Marking.close_lift._proof_1_2
+AXIOMS IU1077RailClosure IU1077.Spin.Marking.close_lift._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077StageLetter IU1077.Cap.Filling.stage_letter._proof_1_1
+AXIOMS IU1077StageLetter IU1077.Cap.Filling.stage_letter._proof_1_1 #[propext, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.spanGap
+AXIOMS IU1077RailCut IU1077.Spin.Marking.spanGap #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_1
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_last._proof_1_2
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_last._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.survives._proof_1_4
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.survives._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.rec
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.rec #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.minimize
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.minimize #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_4
+AXIOMS IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Delta IU1077.after_delta
+AXIOMS IU1077Delta IU1077.after_delta #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.shift_gap
+AXIOMS IU1077RailCut IU1077.Spin.Marking.shift_gap #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_last._proof_1_1
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_last._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.trivial_gap
+AXIOMS IU1077RailCut IU1077.Spin.Marking.trivial_gap #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.same_period._proof_1_2
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.same_period._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_9
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_9 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.shift_near
+AXIOMS IU1077RailCut IU1077.Spin.Marking.shift_near #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.el
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.el #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedMetric IU1077.Spin.Marking.metric_four._proof_1_1
+AXIOMS IU1077MixedMetric IU1077.Spin.Marking.metric_four._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_6
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_6 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_4
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077Delta IU1077.kazhdan_exists
+AXIOMS IU1077Delta IU1077.kazhdan_exists #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_1
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_1 #[]
+CLOSED IU1077CentralRange IU1077.Cap.Filling.central_transfer
+AXIOMS IU1077CentralRange IU1077.Cap.Filling.central_transfer #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077StageLetter IU1077.Cap.Filling.stage_letter._proof_1_3
+AXIOMS IU1077StageLetter IU1077.Cap.Filling.stage_letter._proof_1_3 #[propext, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.mark
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.mark #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_3
+AXIOMS IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_3 #[propext]
+CLOSED IU1077RailDiameter IU1077.Spin.Marking.period_radius
+AXIOMS IU1077RailDiameter IU1077.Spin.Marking.period_radius #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.move_near
+AXIOMS IU1077RailCut IU1077.Spin.Marking.move_near #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_6
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_6 #[propext]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.near_view
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.near_view #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.de
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.de #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_10
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_10 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.small_repeat
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.small_repeat #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CentralRange IU1077.Cap.Filling.common_power
+AXIOMS IU1077CentralRange IU1077.Cap.Filling.common_power #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_6
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_6 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.unique_long
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.unique_long #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_5
+AXIOMS IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_5 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail._proof_1_4
+AXIOMS IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_5
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_5 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_4
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_4 #[]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.optimal._proof_1_2
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.optimal._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail
+AXIOMS IU1077MixedPeriod IU1077.Spin.Marking.periodic_rail #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.based._proof_1_1
+AXIOMS IU1077RailCut IU1077.Spin.Marking.based._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RepeatedMarker IU1077.Spin.Marking.signal._proof_1_2
+AXIOMS IU1077RepeatedMarker IU1077.Spin.Marking.signal._proof_1_2 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_12
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_12 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_first._proof_1_3
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_first._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_5
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_5 #[propext]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_7
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_7 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_1
+AXIOMS IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077LiftMixed IU1077.Spin.Marking.wheel_killed
+AXIOMS IU1077LiftMixed IU1077.Spin.Marking.wheel_killed #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailShadows IU1077.Spin.Marking.rail_bend._proof_1_1
+AXIOMS IU1077RailShadows IU1077.Spin.Marking.rail_bend._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.based
+AXIOMS IU1077RailCut IU1077.Spin.Marking.based #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailShadows IU1077.Spin.Marking.shadow
+AXIOMS IU1077RailShadows IU1077.Spin.Marking.shadow #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RepeatedMarker IU1077.Spin.Marking.signal._proof_1_3
+AXIOMS IU1077RepeatedMarker IU1077.Spin.Marking.signal._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailClosure IU1077.Spin.Marking.close_lift._proof_1_3
+AXIOMS IU1077RailClosure IU1077.Spin.Marking.close_lift._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_3
+AXIOMS IU1077RailCut IU1077.Spin.Marking.cut_rail._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_4
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077StageLetter IU1077.Cap.Filling.stage_letter
+AXIOMS IU1077StageLetter IU1077.Cap.Filling.stage_letter #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_11
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_11 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_first._proof_1_1
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_first._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077KazhdanSeedQuotient IU1077.Cap.Filling.no_force_stop
+AXIOMS IU1077KazhdanSeedQuotient IU1077.Cap.Filling.no_force_stop #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077NonabelianRange IU1077.Cap.Filling.nonabelian_classes
+AXIOMS IU1077NonabelianRange IU1077.Cap.Filling.nonabelian_classes #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_8
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._proof_1_8 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.view
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.view #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_7
+AXIOMS IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_7 #[propext]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.impossible
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.impossible #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_outer
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_outer #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077CompareRails IU1077.Spin.Marking.comparable
+AXIOMS IU1077CompareRails IU1077.Spin.Marking.comparable #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.recOn
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.recOn #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Shortest
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Shortest #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_outer._proof_1_4
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_outer._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailClosure IU1077.Spin.Marking.close_lift._proof_1_1
+AXIOMS IU1077RailClosure IU1077.Spin.Marking.close_lift._proof_1_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.lt
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.lt #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_7
+AXIOMS IU1077MixedConjugacy IU1077.Spin.Marking.conjugator._simp_1_7 #[propext]
+CLOSED IU1077RailClosure IU1077.Spin.Marking.close_lift
+AXIOMS IU1077RailClosure IU1077.Spin.Marking.close_lift #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_3
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.split_mark._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077LiftMixed IU1077.Spin.Marking.torsion_lifts
+AXIOMS IU1077LiftMixed IU1077.Spin.Marking.torsion_lifts #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.line.eq_1
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.line.eq_1 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_6
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.impossible._proof_1_6 #[propext, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_5
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.index_span._proof_1_5 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailDiameter IU1077.Spin.Marking.rail_image
+AXIOMS IU1077RailDiameter IU1077.Spin.Marking.rail_image #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_first
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_first #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailTrim IU1077.Spin.Marking.trim_first._proof_1_4
+AXIOMS IU1077RailTrim IU1077.Spin.Marking.trim_first._proof_1_4 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.survives._proof_1_3
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.survives._proof_1_3 #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RepeatedMarker IU1077.Spin.Marking.repeat_step
+AXIOMS IU1077RepeatedMarker IU1077.Spin.Marking.repeat_step #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_1
+AXIOMS IU1077RailCut IU1077.Spin.Marking.move_near._simp_1_1 #[]
+CLOSED IU1077MixedInfinite IU1077.Spin.Marking.index_span
+AXIOMS IU1077MixedInfinite IU1077.Spin.Marking.index_span #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077KazhdanSeedQuotient IU1077.Cap.Filling.all_stages
+AXIOMS IU1077KazhdanSeedQuotient IU1077.Cap.Filling.all_stages #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.mk._flat_ctor
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.mk._flat_ctor #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailCut IU1077.Spin.Marking.cut_rail
+AXIOMS IU1077RailCut IU1077.Spin.Marking.cut_rail #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailDiameter IU1077.Spin.Marking.gap_turn
+AXIOMS IU1077RailDiameter IU1077.Spin.Marking.gap_turn #[propext, Classical.choice, Quot.sound]
+CLOSED IU1077RailPolygon IU1077.Spin.Marking.Detour.casesOn
+AXIOMS IU1077RailPolygon IU1077.Spin.Marking.Detour.casesOn #[propext, Classical.choice, Quot.sound]
++ sha256sum Audit1077Transport.lean checked/Audit1077Transport.olean
+96f820ed2737eb7763ff77a1d691672036962eddd1997b0b8461805f9165a2eb  Audit1077Transport.lean
+1884a254dd32b7683345c2bc93243e1e33960c7e71f22efcba529752f0b17259  checked/Audit1077Transport.olean
++ echo 'lean exit=0'
+lean exit=0
