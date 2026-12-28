@@ -1,0 +1,11 @@
+# Checked reflected obstruction for §13.B.1
+
+Partial formalization of the printed [§13.B.1](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3403-L3405).
+
+`IU13B1.Sparse.actual_after_reflection` starts from the printed consistency premise and retains the actual original long generic extension, the two original large cardinals, and its real play roster. It eliminates the reflected obstruction using the two genuine mounted signs and the original protected Borel readers. `no_reflected_reads` and `only_native_games` record the corresponding same-stage contradiction. The resulting alternative explicitly retains `NativeGameOutstanding`. This is not a proof of the full numbered theorem.
+
+## Sources and checks
+
+`src/` contains the six checked native modules and the 68 exact, reachable earlier monograph modules not already on main. No other production sources, drafts, or compiled objects are included. The earlier checked source and object identities and the existing 3,511 public dependencies are recorded with the new files in the four `ORDERED-SOURCES-*.tsv` parts, in original dependency order. A `this release` row is a source rooted here and not an external repository. Each `public` row gives the immutable existing checkout and path. The direct stock roots are `Mathlib.Algebra.Order.BigOperators.Group.Finset`, `Mathlib.Analysis.SpecialFunctions.Log.Base`, `Mathlib.Data.Fintype.Pi`, `Mathlib.Logic.Function.Basic`, `Mathlib.ModelTheory.Semantics`, `Mathlib.SetTheory.Cardinal.Regular`, `Mathlib.SetTheory.ZFC.Basic`, `Mathlib.Tactic.DeriveCountable`.
+
+The accepted original strict and independent named-kernel receipts for the six native modules are in `receipts/`, with the available stock-axiom checks. The local Lean 4.35.0 build used compiler commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. This does not claim hosted verification or a new network-cold replay. Stage the exact sources under their nominal module names, read the ordered parts in sequence, then use the compiled providers on `LEAN_PATH` with `lean --trust=0 -j1 -DwarningAsError=true -o MODULE.olean MODULE.lean` followed by `leanchecker --verbose MODULE` for the new modules. `SHA256SUMS` covers the files here.
