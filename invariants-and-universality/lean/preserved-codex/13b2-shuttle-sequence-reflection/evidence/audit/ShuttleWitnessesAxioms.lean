@@ -1,0 +1,20 @@
+import ShuttleSignedProjection
+set_option warningAsError true
+#print axioms IU13B2.Dyadic.InternalTree.Loom.compiled_band
+#print axioms IU13B2.Dyadic.InternalTree.Loom.small_inputs
+#print axioms IU13B2.Dyadic.InternalTree.Loom.old_marks
+#print axioms IU13B2.Dyadic.InternalTree.Loom.descend_signed
+#print axioms IU13B2.Dyadic.InternalTree.Loom.pair_label
+#print axioms IU13B2.Dyadic.InternalTree.Loom.ordered_label
+#print axioms IU13B2.Dyadic.InternalTree.Loom.readsSigns
+#print axioms IU13B2.Dyadic.InternalTree.Loom.signs_iff
+#print axioms IU13B2.Dyadic.InternalTree.Loom.choice_signs
+#print axioms IU13B2.Dyadic.InternalTree.Loom.RestrictedTests
+#print axioms IU13B2.Dyadic.InternalTree.Loom.restrict_tests
+#print axioms IU13B2.Dyadic.InternalTree.Loom.hull_signs
+#print axioms IU13B2.Dyadic.InternalTree.Loom.fixed_hull_name
+#print axioms IU13B2.Dyadic.InternalTree.Loom.ReadsSubset
+#print axioms IU13B2.Dyadic.InternalTree.Loom.project_countable
+#print axioms IU13B2.Dyadic.InternalTree.Loom.PushesOutside
+#print axioms IU13B2.Dyadic.InternalTree.Loom.push_out
+#print axioms IU13B2.Dyadic.InternalTree.Loom.signed_projection

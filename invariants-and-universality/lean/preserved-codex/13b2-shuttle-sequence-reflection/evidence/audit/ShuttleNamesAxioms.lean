@@ -1,0 +1,21 @@
+import ShuttleHull
+set_option warningAsError true
+#print axioms IU13B2.Dyadic.InternalTree.Loom.ownChild
+#print axioms IU13B2.Dyadic.InternalTree.Loom.inside_child
+#print axioms IU13B2.Dyadic.InternalTree.Loom.child_down
+#print axioms IU13B2.Dyadic.InternalTree.Loom.localLabels
+#print axioms IU13B2.Dyadic.InternalTree.Loom.labels_down
+#print axioms IU13B2.Dyadic.InternalTree.Loom.eval_digit
+#print axioms IU13B2.Dyadic.InternalTree.Loom.port_pair
+#print axioms IU13B2.Dyadic.InternalTree.Loom.port_labels
+#print axioms IU13B2.Dyadic.InternalTree.Loom.rowName
+#print axioms IU13B2.Dyadic.InternalTree.Loom.row_name
+#print axioms IU13B2.Dyadic.InternalTree.Loom.row_live
+#print axioms IU13B2.Dyadic.InternalTree.Loom.row_value
+#print axioms IU13B2.Dyadic.InternalTree.Loom.own_filter_object
+#print axioms IU13B2.Dyadic.InternalTree.Loom.own_read
+#print axioms IU13B2.Dyadic.InternalTree.Loom.localEvaluation
+#print axioms IU13B2.Dyadic.InternalTree.Loom.local_value
+#print axioms IU13B2.Dyadic.InternalTree.Loom.candidateOrders
+#print axioms IU13B2.Dyadic.InternalTree.Loom.compare_orders
+#print axioms IU13B2.Dyadic.InternalTree.Loom.own_candidate

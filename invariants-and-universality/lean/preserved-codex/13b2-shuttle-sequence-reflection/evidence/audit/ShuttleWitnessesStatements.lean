@@ -1,0 +1,20 @@
+import ShuttleSignedProjection
+set_option warningAsError true
+#check IU13B2.Dyadic.InternalTree.Loom.compiled_band
+#check IU13B2.Dyadic.InternalTree.Loom.small_inputs
+#check IU13B2.Dyadic.InternalTree.Loom.old_marks
+#check IU13B2.Dyadic.InternalTree.Loom.descend_signed
+#check IU13B2.Dyadic.InternalTree.Loom.pair_label
+#check IU13B2.Dyadic.InternalTree.Loom.ordered_label
+#check IU13B2.Dyadic.InternalTree.Loom.readsSigns
+#check IU13B2.Dyadic.InternalTree.Loom.signs_iff
+#check IU13B2.Dyadic.InternalTree.Loom.choice_signs
+#check IU13B2.Dyadic.InternalTree.Loom.RestrictedTests
+#check IU13B2.Dyadic.InternalTree.Loom.restrict_tests
+#check IU13B2.Dyadic.InternalTree.Loom.hull_signs
+#check IU13B2.Dyadic.InternalTree.Loom.fixed_hull_name
+#check IU13B2.Dyadic.InternalTree.Loom.ReadsSubset
+#check IU13B2.Dyadic.InternalTree.Loom.project_countable
+#check IU13B2.Dyadic.InternalTree.Loom.PushesOutside
+#check IU13B2.Dyadic.InternalTree.Loom.push_out
+#check IU13B2.Dyadic.InternalTree.Loom.signed_projection

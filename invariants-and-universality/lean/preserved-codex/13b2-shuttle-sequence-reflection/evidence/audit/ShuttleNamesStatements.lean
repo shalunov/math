@@ -1,0 +1,21 @@
+import ShuttleHull
+set_option warningAsError true
+#check IU13B2.Dyadic.InternalTree.Loom.ownChild
+#check IU13B2.Dyadic.InternalTree.Loom.inside_child
+#check IU13B2.Dyadic.InternalTree.Loom.child_down
+#check IU13B2.Dyadic.InternalTree.Loom.localLabels
+#check IU13B2.Dyadic.InternalTree.Loom.labels_down
+#check IU13B2.Dyadic.InternalTree.Loom.eval_digit
+#check IU13B2.Dyadic.InternalTree.Loom.port_pair
+#check IU13B2.Dyadic.InternalTree.Loom.port_labels
+#check IU13B2.Dyadic.InternalTree.Loom.rowName
+#check IU13B2.Dyadic.InternalTree.Loom.row_name
+#check IU13B2.Dyadic.InternalTree.Loom.row_live
+#check IU13B2.Dyadic.InternalTree.Loom.row_value
+#check IU13B2.Dyadic.InternalTree.Loom.own_filter_object
+#check IU13B2.Dyadic.InternalTree.Loom.own_read
+#check IU13B2.Dyadic.InternalTree.Loom.localEvaluation
+#check IU13B2.Dyadic.InternalTree.Loom.local_value
+#check IU13B2.Dyadic.InternalTree.Loom.candidateOrders
+#check IU13B2.Dyadic.InternalTree.Loom.compare_orders
+#check IU13B2.Dyadic.InternalTree.Loom.own_candidate

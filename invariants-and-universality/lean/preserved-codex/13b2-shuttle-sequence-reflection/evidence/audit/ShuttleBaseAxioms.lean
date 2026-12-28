@@ -1,0 +1,24 @@
+import ShuttleInitial
+set_option warningAsError true
+#print axioms IU13B2.Dyadic.InternalTree.Loom.triple_refine_up
+#print axioms IU13B2.Dyadic.InternalTree.Loom.rootSlot
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_unique
+#print axioms IU13B2.Dyadic.InternalTree.Loom.zero_prefix
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_single
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_table
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_image
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_order
+#print axioms IU13B2.Dyadic.InternalTree.Loom.rootPull
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_pull
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_rel
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_visible
+#print axioms IU13B2.Dyadic.InternalTree.Loom.pulled_value
+#print axioms IU13B2.Dyadic.InternalTree.Loom.shared_generic
+#print axioms IU13B2.Dyadic.InternalTree.Loom.shares
+#print axioms IU13B2.Dyadic.InternalTree.Loom.signed_cut
+#print axioms IU13B2.Dyadic.InternalTree.Loom.shared_one
+#print axioms IU13B2.Dyadic.InternalTree.Loom.readerConclusion
+#print axioms IU13B2.Dyadic.InternalTree.Loom.read_joint
+#print axioms IU13B2.Dyadic.InternalTree.Loom.signs_absolute
+#print axioms IU13B2.Dyadic.InternalTree.Loom.signs_base
+#print axioms IU13B2.Dyadic.InternalTree.Loom.signed_initial

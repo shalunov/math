@@ -1,0 +1,21 @@
+import ShuttleSequenceTail
+set_option warningAsError true
+#check IU13B2.Dyadic.InternalTree.Loom.count_restrict
+#check IU13B2.Dyadic.InternalTree.Loom.covered_small
+#check IU13B2.Dyadic.InternalTree.Loom.UniformLevel
+#check IU13B2.Dyadic.InternalTree.Loom.side_level
+#check IU13B2.Dyadic.InternalTree.Loom.UniformLevel.restrict
+#check IU13B2.Dyadic.InternalTree.Loom.UniformLevel.descend
+#check IU13B2.Dyadic.InternalTree.Loom.side_bound
+#check IU13B2.Dyadic.InternalTree.Loom.banks_small
+#check IU13B2.Dyadic.InternalTree.Loom.beforeIndex
+#check IU13B2.Dyadic.InternalTree.Loom.indexedSigns
+#check IU13B2.Dyadic.InternalTree.Loom.dTestPoint
+#check IU13B2.Dyadic.InternalTree.Loom.small_before
+#check IU13B2.Dyadic.InternalTree.Loom.SignSequence
+#check IU13B2.Dyadic.InternalTree.Loom.sequence_exists
+#check IU13B2.Dyadic.InternalTree.Loom.index_down
+#check IU13B2.Dyadic.InternalTree.Loom.SignSequence.up
+#check IU13B2.Dyadic.InternalTree.Loom.simultaneous
+#check IU13B2.Dyadic.InternalTree.Loom.SignSequence.tail
+#check IU13B2.Dyadic.InternalTree.Loom.SignSequence.shared

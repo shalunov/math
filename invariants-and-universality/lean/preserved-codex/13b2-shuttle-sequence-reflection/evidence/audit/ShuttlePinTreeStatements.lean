@@ -1,0 +1,21 @@
+import ShuttlePinSolution
+set_option warningAsError true
+#check IU13B2.Dyadic.InternalTree.Loom.Choices
+#check IU13B2.Dyadic.InternalTree.Loom.CoversAt
+#check IU13B2.Dyadic.InternalTree.Loom.Solved
+#check IU13B2.Dyadic.InternalTree.Loom.CheckedTo
+#check IU13B2.Dyadic.InternalTree.Loom.PinnedStep
+#check IU13B2.Dyadic.InternalTree.Loom.Pinned
+#check IU13B2.Dyadic.InternalTree.Loom.pin_tree
+#check IU13B2.Dyadic.InternalTree.Loom.Pinned.node
+#check IU13B2.Dyadic.InternalTree.Loom.Pinned.step
+#check IU13B2.Dyadic.InternalTree.Loom.pin_edge
+#check IU13B2.Dyadic.InternalTree.Loom.pin_choices
+#check IU13B2.Dyadic.InternalTree.Loom.pin_add
+#check IU13B2.Dyadic.InternalTree.Loom.CoversAt.more
+#check IU13B2.Dyadic.InternalTree.Loom.Pinned.advance
+#check IU13B2.Dyadic.InternalTree.Loom.Pinned.crossing
+#check IU13B2.Dyadic.InternalTree.Loom.PinLine
+#check IU13B2.Dyadic.InternalTree.Loom.Pinned.line
+#check IU13B2.Dyadic.InternalTree.Loom.Pinned.realize
+#check IU13B2.Dyadic.InternalTree.Loom.pin_down

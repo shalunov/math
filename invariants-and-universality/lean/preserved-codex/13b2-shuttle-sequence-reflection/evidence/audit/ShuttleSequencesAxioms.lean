@@ -1,0 +1,21 @@
+import ShuttleSequenceTail
+set_option warningAsError true
+#print axioms IU13B2.Dyadic.InternalTree.Loom.count_restrict
+#print axioms IU13B2.Dyadic.InternalTree.Loom.covered_small
+#print axioms IU13B2.Dyadic.InternalTree.Loom.UniformLevel
+#print axioms IU13B2.Dyadic.InternalTree.Loom.side_level
+#print axioms IU13B2.Dyadic.InternalTree.Loom.UniformLevel.restrict
+#print axioms IU13B2.Dyadic.InternalTree.Loom.UniformLevel.descend
+#print axioms IU13B2.Dyadic.InternalTree.Loom.side_bound
+#print axioms IU13B2.Dyadic.InternalTree.Loom.banks_small
+#print axioms IU13B2.Dyadic.InternalTree.Loom.beforeIndex
+#print axioms IU13B2.Dyadic.InternalTree.Loom.indexedSigns
+#print axioms IU13B2.Dyadic.InternalTree.Loom.dTestPoint
+#print axioms IU13B2.Dyadic.InternalTree.Loom.small_before
+#print axioms IU13B2.Dyadic.InternalTree.Loom.SignSequence
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sequence_exists
+#print axioms IU13B2.Dyadic.InternalTree.Loom.index_down
+#print axioms IU13B2.Dyadic.InternalTree.Loom.SignSequence.up
+#print axioms IU13B2.Dyadic.InternalTree.Loom.simultaneous
+#print axioms IU13B2.Dyadic.InternalTree.Loom.SignSequence.tail
+#print axioms IU13B2.Dyadic.InternalTree.Loom.SignSequence.shared

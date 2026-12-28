@@ -1,0 +1,21 @@
+import ShuttlePinSolution
+set_option warningAsError true
+#print axioms IU13B2.Dyadic.InternalTree.Loom.Choices
+#print axioms IU13B2.Dyadic.InternalTree.Loom.CoversAt
+#print axioms IU13B2.Dyadic.InternalTree.Loom.Solved
+#print axioms IU13B2.Dyadic.InternalTree.Loom.CheckedTo
+#print axioms IU13B2.Dyadic.InternalTree.Loom.PinnedStep
+#print axioms IU13B2.Dyadic.InternalTree.Loom.Pinned
+#print axioms IU13B2.Dyadic.InternalTree.Loom.pin_tree
+#print axioms IU13B2.Dyadic.InternalTree.Loom.Pinned.node
+#print axioms IU13B2.Dyadic.InternalTree.Loom.Pinned.step
+#print axioms IU13B2.Dyadic.InternalTree.Loom.pin_edge
+#print axioms IU13B2.Dyadic.InternalTree.Loom.pin_choices
+#print axioms IU13B2.Dyadic.InternalTree.Loom.pin_add
+#print axioms IU13B2.Dyadic.InternalTree.Loom.CoversAt.more
+#print axioms IU13B2.Dyadic.InternalTree.Loom.Pinned.advance
+#print axioms IU13B2.Dyadic.InternalTree.Loom.Pinned.crossing
+#print axioms IU13B2.Dyadic.InternalTree.Loom.PinLine
+#print axioms IU13B2.Dyadic.InternalTree.Loom.Pinned.line
+#print axioms IU13B2.Dyadic.InternalTree.Loom.Pinned.realize
+#print axioms IU13B2.Dyadic.InternalTree.Loom.pin_down

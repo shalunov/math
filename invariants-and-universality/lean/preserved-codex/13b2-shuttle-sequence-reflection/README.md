@@ -1,0 +1,5 @@
+# §13.B.2: checked sequence reflection
+
+[`IU13B2.Dyadic.InternalTree.Loom.sequence_consistency`](src/ShuttleSequenceWorld.lean#L47) assumes consistency of a Woodin with the specified Silver sentence. The same prepared ground, restricted quotient and full generic extension give the original preservation and reflection data, with signed traces and eventual internal countable subintersections. The endpoint does not produce a single real for all the sections. It does not prove internal sharp preservation or final determinacy, and is not the full printed theorem.
+
+The 119 new source modules are exact, with original strict compiler, independent named kernel, type and standard-axiom evidence. See the terminal [strict log](evidence/receipts/ShuttleSequenceWorld-strict.log) and [named kernel log](evidence/receipts/ShuttleSequenceWorld-kernel.log). The [provider order](ORDERED-PROVIDERS.tsv.parts) reuses all 1,040 exact earlier public modules, including the [reflected-world checkpoint](../13b2-weft-reflected-world/README.md). Lean 4.35.0 and the original [Mathlib roots](evidence/pins/mathlib-roots.tsv) are unchanged. No compiled objects are included.
