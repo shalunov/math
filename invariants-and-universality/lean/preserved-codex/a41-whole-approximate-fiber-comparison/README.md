@@ -1,0 +1,13 @@
+# A.4.1: Approximate fiber comparison
+
+[`IUA41.theorem_A_4_1`](src/IUA41Explicit.lean#L30) proves the [printed theorem](../../../Source/edition-xi-comparison.tex#L25-L49). The two Borel lifts respect Turing equivalence and dominate the identity on a cone. Above every base there is a suitable cone carrying a sequence of probability fields supported on the actual second-output degrees in the corresponding first-output fiber. The mass of the second output's degree is Borel on the eligible-pair subspace, and the full ℓ¹ difference tends to zero for each pair in a common first-output fiber. Then the first output is Turing reducible to the second on one cone.
+
+The fields may have infinite support and need not have a limiting probability. There is no uniform oracle index, determinacy hypothesis, or supplied property (T) premise.
+
+## Verification and replay
+
+The [source order](receipts/source-order.tsv) is the exact numbered closure: 81 pinned public book modules and 30 new sources, without the separate optional comparison route. A dot denotes this checkout; all paths are repository-relative. The [verification summary](receipts/verification.tsv) binds the exact endpoint to its original strict and structurally exact replay of 45,971 declarations in an empty kernel, and to the numbered export accepted by `leanchecker`, `leanchecker-paranoid` and `lean4lean`. Only `propext`, `Classical.choice` and `Quot.sound` are used. These checks used the pinned populated Lake cache; a network-cold build was not tested.
+
+Use Lean 4.35.0 and the book's Mathlib lock at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Verify each source digest, stage by nominal module name (dots as directories), and compile in the listed order with `lean --trust=0 -j2 -o` into an object directory first on `LEAN_PATH`. For new files use `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`. Then run `leanchecker -v IUA41Explicit`. No generated exports or compiled objects are included.
+
+This proof reuses Sven Manthe’s preserved Borel determinacy formalization under its [Apache 2.0 license](https://github.com/shalunov/math/blob/8b96bb6d24c3748454bd9811590021ae0d59af94/invariants-and-universality/lean/preserved-pro/9416/licenses/LeanPool-LICENSE). It also reuses the book's Lusin–Novikov port with its original [notice](https://github.com/shalunov/math/blob/8b96bb6d24c3748454bd9811590021ae0d59af94/invariants-and-universality/lean/preserved-pro/9416/licenses/NOTICE-LusinNovikov.md) and [license](https://github.com/shalunov/math/blob/8b96bb6d24c3748454bd9811590021ae0d59af94/invariants-and-universality/lean/preserved-pro/9416/licenses/LICENSE-LusinNovikov). Neither provider is recopied here.
