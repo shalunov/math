@@ -1,0 +1,40 @@
+import IU13BSparseBarrier
+
+namespace IU13B1.Sparse
+open IU16410 IU16410.ZFCModel IU16410.ZFCModel.Bank13B2 IU13B1.Reflection IU16410.CohenRealization
+open IU13B.ModelBT IU13B.ModelBT.Wadge IU13B.ModelBT.Wadge.Projective IU16410.ZFCModel.Columns13B1
+open IU13B2.Dyadic IU13B2.Dyadic.Cross IU13B2.Dyadic.InternalTree IU13B2.Dyadic.InternalTree.Rise
+open IU13B2.Dyadic.InternalTree.Construction IU11121.Forcing IU11121.Extension
+variable {V : ZFCModel.{0}} {X Y U A B C₀ H K S a b f j k χ x y z : V.obj}
+variable {E F R L P D Q p q r d s t u v n m l T : V.obj}
+variable {G : Set V.obj} {φ ψ : Formula}
+set_option maxHeartbeats 4000000
+
+open IU13B1.TraceName IU13B2.Dyadic.FirstTrace
+variable {J I E' : V.obj} {Z : Set V.obj}
+
+
+variable (s₀ : Cross.Stage V P L T D Q R a) (g : Generic (internalOrder s₀.it.orderOn) G)
+    (A₀ : Stock (s₀.world g)) (z₀ : Generic (tripleOrder A₀) (s₀.active g A₀))
+
+open IU13B1.Tail IU13B.ModelBT.Wadge.Projective.Short
+
+
+def Limits :=
+  let K := s₀.world g
+  let e := checkInclusion s₀.site (s₀.before g)
+  (∀ P' L' T' D' φ' ψ', ∀ sys : System K P' L' T' D' φ' ψ',
+    ∀ d J, K.mem K.empty d → ∀ t : Cut K P' d J,
+      Barrier (Cross.graph (cut_order sys.iter.orderOn t))) ∧
+  ∀ d J, V.mem a d → V.mem d V.omegaTwo → ∀ t : Cut V P d J,
+    ∀ Y₀, ∀ v : Carrier e J a (segment V G Q) Y₀,
+      Barrier (Cross.graph (tail_order e (cut_order s₀.it.orderOn t) v))
+
+include z₀ in
+theorem limits [Countable V.obj] (m : Mounted s₀ X Y U H) : Limits s₀ g := by
+  have := extension_countable s₀.site (s₀.before g)
+  refine ⟨fun _ _ _ _ _ _ sys _ _ n t => cut_barrier sys n t,?_⟩
+  intro d J i u t Y₀ v
+  exact barrier _ (quotient_spread s₀ g A₀ z₀ m t (ord_mem V.laws.omegaTwo_spec.1.1 u) i v)
+
+end IU13B1.Sparse
