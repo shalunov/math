@@ -27,6 +27,29 @@ theorem cut_equation {z : Signals n → K} (u : Fin (n+1) ↪ Coord n) (s c : �
   simp [P] at h₀
   simp [P,h₀] at h₁
 
+/-- Choose the hyperplane while fixing a countable family of coefficients. The
+specialization protects every independent tuple of at most n signals. -/
+theorem protected_cut [IsAlgClosed K] (hq : Generic V q)
+    (u : Fin (n+1) ↪ Coord n) (hu : Dominant V (fun p i => coords p (u i)))
+    (G : Set ℂ) (hG : G.Countable) :
+    ∃ e : ℂ →+* K, Agree signals V (values q) e ∧ preserves n e (values q) ∧
+      (∀ a ∈ G, e a = algebraMap ℂ K a) ∧
+      ¬ Dominant (locus V e (values q)) (fun p i => coords p (u i)) := by
+  classical
+  let z := values q
+  let J := Σ d : Fin (n+1), Fin d.val → Signals n
+  let Y := fun j : J => z ∘ j.2
+  obtain ⟨s,hs,ht⟩ := choose_parameter (ind_coords hq hu) (d := fun j : J => j.1.val)
+    Y (fun j => Nat.le_of_lt_succ j.1.isLt)
+  obtain ⟨D,hD,hg⟩ := record_equations hq signals
+  obtain ⟨e,he,⟨c,hc⟩,hmem⟩ := shift_constants _ ((hD.insert s).union hG) hs
+  have ha : Agree signals V z e := hg e (fun b hb => he b (Or.inl (Or.inr hb)))
+  have hpres : preserves n e z := by
+    intro d hd w hw
+    exact move_independent (protected_tuple hw (ht ⟨⟨d,Nat.lt_succ_of_le hd⟩,w⟩)) hmem
+  exact ⟨e, ha, hpres, fun a ha => he a (Or.inr ha),
+    cut_equation u s c e (he s (Or.inl (mem_insert _ _))) hc⟩
+
 /-- A single complex-linear cut protects every independent tuple of at
 most n signals, including characters, simultaneously. -/
 theorem cut_proof : Cut := by
@@ -34,20 +57,10 @@ theorem cut_proof : Cut := by
   intro n hn V hv _ u hu
   apply with_generic hv.2.1
   intro K _ _ _ q hq
-  let z := values q
-  let J := Σ d : Fin (n+1), Fin d.val → Signals n
-  let Y := fun j : J => z ∘ j.2
-  obtain ⟨s,hs,ht⟩ := choose_parameter (ind_coords hq hu) (d := fun j : J => j.1.val)
-    Y (fun j => Nat.le_of_lt_succ j.1.isLt)
-  obtain ⟨D,hD,hg⟩ := record_equations hq signals
-  obtain ⟨e,he,⟨c,hc⟩,hmem⟩ := shift_constants _ (hD.insert s) hs
-  have ha : Agree signals V z e := hg e (fun b hb => he b (Or.inr hb))
-  have hpres : preserves n e z := by
-    intro d hd w hw
-    exact move_independent (protected_tuple hw (ht ⟨⟨d,Nat.lt_succ_of_le hd⟩,w⟩)) hmem
-  exact ⟨locus V e z,fun _ h => h.1,
-    ⟨locus_closed hv.1 e z,locus_irred hv.1 ha,preserve_free hn hv hq ha hpres,
-      preserve_rotund hv hq ha hpres⟩,cut_equation u s c e (he s (mem_insert _ _)) hc⟩
+  obtain ⟨e, ha, hpres, _, hcut⟩ := protected_cut hq u hu ∅ countable_empty
+  exact ⟨locus V e (values q),fun _ h => h.1,
+    ⟨locus_closed hv.1 e (values q),locus_irred hv.1 ha,preserve_free hn hv hq ha hpres,
+      preserve_rotund hv hq ha hpres⟩,hcut⟩
 
 theorem small_subset {W : Set (Point n)} (h : W ⊆ V) (hs : Small V) : Small W := by
   rintro ⟨u,hu⟩
