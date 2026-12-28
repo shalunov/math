@@ -228,6 +228,8 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 
 See each note for its verification status and related work.
 
+[Transverse zeros of Laurent sums on covers](wronskian-zero-counts/): a written research note on Wronskian zero counts on branched covers and simultaneous exponential equations, with a [companion on meromorphic poles](wronskian-zero-counts/puiseux.pdf). Includes reproducible finite checks; not Lean-formalized.
+
 [Invariants and Universality](invariants-and-universality/): a monograph on restriction theorems for countable Friedman–Stanley jumps, invariant choice, measure extensions, and universality for embeddings. Its junction-tree theorem links compact quota repair, entropy loss, and common-copy regret. Theorem A.1.3 proves Borel hyperfiniteness for countable nilpotent-by-polycyclic groups. [Appendix A.4–A.5](invariants-and-universality/Source/edition-xi-appendix.tex) adds four results toward Martin’s and Weiss’s conjectures. [PDF](invariants-and-universality/Invariants-and-Universality.pdf) · [TeX sources](invariants-and-universality/Source/) · [Problem and credit ledger](invariants-and-universality/Count-and-scope.md). [Lean sources](invariants-and-universality/lean/) (partial formalization). [![Lean partial](https://img.shields.io/badge/Lean-partial%20formalization-blue.svg)](invariants-and-universality/lean/)
 
 
