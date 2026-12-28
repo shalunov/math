@@ -1,0 +1,168 @@
+realization_spectra : RealizationSpectra
+'IU11121.Spectra.FreshRows.realization_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+def IU11121.RealizationSpectra : Prop :=
+IU16410.ConZFC → ThreeModels
+def IU16410.ConZFC : Prop :=
+Nonempty IU16410.ZFCModel
+def IU11121.ThreeModels : Prop :=
+∃ A B H C,
+  Nonempty (RandomOver A B A.omegaOne) ∧
+    H.GCH ∧
+      Nonempty (RandomOver H C H.omegaTwo) ∧
+        C.Equinum (C.power C.omega) C.omegaTwo ∧
+          (∃ i b l, First A.toSets i b l) ∧ (∃ i b l, Second B.toSets i b l) ∧ ∃ i b l, Third C.toSets i b l
+structure IU11121.RandomOver.{u} (A B : IU16410.ZFCModel) (k : A.obj) : Type u
+number of parameters: 3
+fields:
+  IU11121.RandomOver.bits : A.obj
+  IU11121.RandomOver.space : A.obj
+  IU11121.RandomOver.events : A.obj
+  IU11121.RandomOver.ν : A.obj
+  IU11121.RandomOver.product : FairProduct A.toSets k self.bits self.space self.events self.ν
+  IU11121.RandomOver.old : A.obj → B.obj
+  IU11121.RandomOver.inj : ∀ (x y : A.obj), self.old x = self.old y → x = y
+  IU11121.RandomOver.membership : ∀ (a : A.obj) (z : B.obj), B.mem z (self.old a) ↔ ∃ x, A.mem x a ∧ self.old x = z
+  IU11121.RandomOver.G : B.obj
+  IU11121.RandomOver.nonempty : ∃ p, B.mem (self.old p) self.G
+  IU11121.RandomOver.conditions : ∀ (z : B.obj),
+      B.mem z self.G → ∃ p, Positive A.toSets self.events self.ν p ∧ self.old p = z
+  IU11121.RandomOver.weaker : ∀ (p q : A.obj),
+      B.mem (self.old p) self.G →
+        Positive A.toSets self.events self.ν q → Stronger A.toSets self.ν p q → B.mem (self.old q) self.G
+  IU11121.RandomOver.directed : ∀ (p q : A.obj),
+      B.mem (self.old p) self.G →
+        B.mem (self.old q) self.G →
+          ∃ r, B.mem (self.old r) self.G ∧ Stronger A.toSets self.ν r p ∧ Stronger A.toSets self.ν r q
+  IU11121.RandomOver.meets : ∀ (D : A.obj),
+      Dense A.toSets self.events self.ν D → ∃ p, A.mem p D ∧ B.mem (self.old p) self.G
+  IU11121.RandomOver.valuation : ∀ (x : B.obj), ∃ τ, B.Val self.G (self.old τ) x
+constructor:
+  IU11121.RandomOver.mk.{u} {A B : IU16410.ZFCModel} {k : A.obj} (bits space events ν : A.obj)
+    (product : FairProduct A.toSets k bits space events ν) (old : A.obj → B.obj)
+    (inj : ∀ (x y : A.obj), old x = old y → x = y)
+    (membership : ∀ (a : A.obj) (z : B.obj), B.mem z (old a) ↔ ∃ x, A.mem x a ∧ old x = z) (G : B.obj)
+    (nonempty : ∃ p, B.mem (old p) G)
+    (conditions : ∀ (z : B.obj), B.mem z G → ∃ p, Positive A.toSets events ν p ∧ old p = z)
+    (weaker :
+      ∀ (p q : A.obj), B.mem (old p) G → Positive A.toSets events ν q → Stronger A.toSets ν p q → B.mem (old q) G)
+    (directed :
+      ∀ (p q : A.obj),
+        B.mem (old p) G → B.mem (old q) G → ∃ r, B.mem (old r) G ∧ Stronger A.toSets ν r p ∧ Stronger A.toSets ν r q)
+    (meets : ∀ (D : A.obj), Dense A.toSets events ν D → ∃ p, A.mem p D ∧ B.mem (old p) G)
+    (valuation : ∀ (x : B.obj), ∃ τ, B.Val G (old τ) x) : RandomOver A B k
+def IU11121.FairProduct.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M k j space b ν =>
+  ProdSet M k M.omega j ∧
+    (∀ (r : M.obj), M.mem r space ↔ M.Map r j M.two) ∧
+      (Generated M space b fun e => ∃ u a, FiniteSubset M u j ∧ M.Map a u M.two ∧ Cylinder M space u a e) ∧
+        Probability M space b ν ∧
+          ∀ (u a a' e e' : M.obj),
+            FiniteSubset M u j →
+              M.Map a u M.two →
+                M.Map a' u M.two → Cylinder M space u a e → Cylinder M space u a' e' → M.app ν e = M.app ν e'
+def IU11121.First.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M i b l => Leb M i b l ∧ AllExtensions M i b l ∧ Spectrum M i b l (Pure M) ∧ ForGraphs M i b l (DenseExtreme M)
+def IU11121.Second.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M i b l =>
+  Leb M i b l ∧
+    AllExtensions M i b l ∧
+      Spectrum M i b l (HasAtom M) ∧ ForGraphs M i b l (HasExtreme M) ∧ ¬ForGraphs M i b l (DenseExtreme M)
+def IU11121.Third.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M i b l =>
+  Leb M i b l ∧
+    AllExtensions M i b l ∧
+      (∀ (y c p d Q : M.obj),
+          Standard M i b y c → Product M i b y c p d → Kernel M i b y c Q → ∃ f, Realizes M i b y p d l Q f) ∧
+        ¬ForGraphs M i b l (HasExtreme M) ∧ CommonSeed M i b l
+def IU11121.Leb.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M i b l => BorelI M i b ∧ Probability M i b l ∧ ∀ (t a : M.obj), M.mem t i → Ray M i t a → M.app l a = t
+def IU11121.AllExtensions.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M i b l =>
+  ∀ (e : M.obj), Enlarges M i b e → ∃ ρ, Probability M i e ρ ∧ ∀ (a : M.obj), M.mem a b → M.app ρ a = M.app l a
+def IU11121.Enlarges.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M i b e =>
+  ∃ f, M.Map f M.omega (M.power i) ∧ Generated M i e fun a => M.mem a b ∨ ∃ n, M.mem n M.omega ∧ a = M.app f n
+def IU11121.Spectrum.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → (M.obj → M.obj → Prop) → Prop :=
+fun M i b l condition =>
+  ∀ (y c p d Q : M.obj),
+    Standard M i b y c →
+      Product M i b y c p d →
+        Kernel M i b y c Q → ((∃ f, Realizes M i b y p d l Q f) ↔ AE M i b l fun x => condition y (M.app Q x))
+def IU11121.Standard.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M i b y c =>
+  y ≠ M.empty ∧
+    Sigma M y c ∧
+      ∃ a f,
+        M.mem a b ∧
+          M.sub a i ∧
+            M.Map f y a ∧ M.InjOn f y ∧ M.Onto f y a ∧ ∀ (s : M.obj), M.mem s c ↔ ∃ t, M.mem t b ∧ Pre M y f t s
+def IU11121.Kernel.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M i b y c Q =>
+  (∃ r, M.Map Q i r) ∧
+    (∀ (x : M.obj), M.mem x i → Probability M y c (M.app Q x)) ∧
+      ∀ (a q : M.obj),
+        M.mem a c → PosRat M q → ∃ s, M.mem s b ∧ ∀ (x : M.obj), M.mem x s ↔ M.mem x i ∧ M.mem q (M.app (M.app Q x) a)
+def IU11121.AE.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → (M.obj → Prop) → Prop :=
+fun M i b μ p => ∃ s, M.mem s b ∧ M.app μ s = M.empty ∧ ∀ (x : M.obj), M.mem x i → ¬M.mem x s → p x
+def IU11121.Pure.{u} : (M : IU16410.Sets) → M.obj → M.obj → Prop :=
+fun M y ν => ∃ s, M.sub s y ∧ M.AtMost s M.omega ∧ UnitOne M (M.app ν s)
+def IU11121.HasAtom.{u} : (M : IU16410.Sets) → M.obj → M.obj → Prop :=
+fun M y ν => ∃ z, M.mem z y ∧ M.app ν (M.singleton z) ≠ M.empty
+def IU11121.ForGraphs.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → (M.obj → (M.obj → Prop) → Prop) → Prop :=
+fun M i b l P =>
+  ∀ (y c p d f : M.obj), Standard M i b y c → Product M i b y c p d → M.Map f i y → P d (Graph M i b y p d l f)
+def IU11121.Realizes.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M i b y p d μ Q f => M.Map f i y ∧ ∀ (ρ : M.obj), Graph M i b y p d μ f ρ ↔ PQ M i b y p d μ Q ρ
+def IU11121.Graph.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M i b y p d μ f ρ =>
+  Probability M p d ρ ∧ FirstMarginal M b y μ ρ ∧ ∀ (a : M.obj), M.mem a d → ¬Hit M i f a → M.app ρ a = M.empty
+def IU11121.PQ.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M i b y p d μ Q ρ =>
+  Probability M p d ρ ∧
+    FirstMarginal M b y μ ρ ∧ ∀ (a : M.obj), M.mem a d → AE M i b μ (VerticalNull M y Q a) → M.app ρ a = M.empty
+def IU11121.VerticalNull.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M y Q a x => ∃ s, SectionAt M y a x s ∧ M.app (M.app Q x) s = M.empty
+def IU11121.HasExtreme.{u} : (M : IU16410.Sets) → M.obj → (M.obj → Prop) → Prop :=
+fun M d F => ∃ ρ, Extreme M d F ρ
+def IU11121.Extreme.{u} : (M : IU16410.Sets) → M.obj → (M.obj → Prop) → M.obj → Prop :=
+fun M d F ρ =>
+  F ρ ∧
+    ∀ (α β : M.obj),
+      F α →
+        F β →
+          (∀ (a : M.obj), M.mem a d → ∃ t, Add M (M.app α a) (M.app β a) t ∧ Add M (M.app ρ a) (M.app ρ a) t) → α = β
+def IU11121.DenseExtreme.{u} : (M : IU16410.Sets) → M.obj → (M.obj → Prop) → Prop :=
+fun M d F =>
+  ∀ (ρ : M.obj),
+    F ρ →
+      ∀ (s ε : M.obj),
+        M.sub s d →
+          (∃ n, M.mem n M.omega ∧ M.Equinum s n) →
+            Cut M ε → ε ≠ M.empty → ∃ η, Extreme M d F η ∧ ∀ (a : M.obj), M.mem a s → IU11121.Near M a ρ η ε
+def IU11121.CommonSeed.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → Prop :=
+fun M i b l =>
+  ∃ s,
+    M.Map s i i ∧
+      ∀ (y c p d Q : M.obj),
+        Standard M i b y c →
+          Product M i b y c p d →
+            Kernel M i b y c Q →
+              ∃ w e t f,
+                Sampler M i b l y c Q w e t ∧
+                  Read M i y s t f ∧ ∀ (μ : M.obj), Probability M i b μ → Atomless M i μ → Realizes M i b y p d μ Q f
+def IU11121.Atomless.{u} : (M : IU16410.Sets) → M.obj → M.obj → Prop :=
+fun M i μ => ∀ (x : M.obj), M.mem x i → M.app μ (M.singleton x) = M.empty
+def IU11121.Sampler.{u} : (M : IU16410.Sets) →
+  M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M i b l y c Q p d t =>
+  Product M i b i b p d ∧
+    Meas M p d y c t ∧
+      ∀ (x a : M.obj),
+        M.mem x i →
+          M.mem a c →
+            ∃ s,
+              M.mem s b ∧
+                M.app l s = M.app (M.app Q x) a ∧
+                  ∀ (z : M.obj), M.mem z s ↔ M.mem z i ∧ M.mem (M.app t (M.ordered x z)) a
+def IU11121.Read.{u} : (M : IU16410.Sets) → M.obj → M.obj → M.obj → M.obj → M.obj → Prop :=
+fun M i y s t f => M.Map f i y ∧ ∀ (x : M.obj), M.mem x i → M.app f x = M.app t (M.ordered x (M.app s x))
