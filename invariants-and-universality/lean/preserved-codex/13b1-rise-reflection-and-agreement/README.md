@@ -1,0 +1,13 @@
+# §13.B.1: small forcing run and simultaneous agreement
+
+Checked partial of [Theorem 13.B.1](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3393-L3491), not a proof of the numbered theorem.
+
+[`IU13B1.RealRun.actual_cases`](src/IU13BRunObstruction.lean#L38) uses the membership-model consistency premise for a Woodin cardinal below a measurable. With the [actual Rise small run](https://github.com/shalunov/math/blob/a449ca4ec95864ee6dddf38b45a176cc0f2cb446/invariants-and-universality/lean/preserved-codex/13b2-checked-tree-and-small-run/rise/src/RiseOriginalHeight.lean#L43), it constructs one extension preserving both cardinals at their check images and proves the agreement assertions for Cantor space and the internal real interval there. The source includes the first-generic graph reader and its countable-cut freedom, and shortening from a supplied length-ω₁ witness to a countable cut.
+
+The terminal disjunction still allows explicit obstructions. The later bounded-cut to ω₁-cut transfer, reverse lifting from arbitrary countable transitive candidates to the same ambient relation, and internal determinacy of the two signed games are not established. In particular this does not settle the original graph-test, kernel, or total-map conclusions. See the [proof crosswalk](CROSSWALK.md).
+
+## Direct verification and reuse
+
+The exact import closure has 1,389 project modules: 1,222 available at pinned public commits, 86 checked predecessors in [`previous/src`](previous/src), and 81 new checked modules in [`src`](src). To reconstruct the closure, concatenate the [numbered project source table parts](pins) in order, resolve `this-release` paths from this directory, and obtain the other files at their named public commits. [Exact direct edges](evidence/rise/TARGET-EDGES.tsv) and [pinned direct stock inputs](evidence/rise/stock.tsv) are included. Module names are unchanged. Use Lean 4.35.0 (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+Original per-module trust-zero elaboration and separate named kernel replay records accompany both source sets. The [terminal named replay](evidence/rise/IU13BRunObstruction.named) and [fresh replay](evidence/rise/fresh.log) include the exact endpoint. The original fresh and axiom audits tie 503 predecessor and 258 new declarations to their source and proof-object identities; only standard Lean axioms are reported. The [receipt map](evidence/ORIGINAL-RECEIPTS.tsv) reconstructs selected original evidence byte-for-byte by offsets or ordered parts. No compiled objects are included.
