@@ -1,6 +1,6 @@
 # Partial formalization: new checked results
 
-Edition X has checked Lean proofs for **421 of 425** numbered results. This includes 420 of the original 424 and the new Theorem A.1.3. The original formalization assignments and build are unchanged.
+This edition has checked Lean proofs for **421 of 429** numbered results. This includes 420 of the original 424 and Theorem A.1.3. The four new written results A.4.1, A.4.2, A.5.1 and A.5.2 are not counted as Lean proofs. The original formalization assignments and build are unchanged.
 
 The statement references below use the [published manuscript](https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf). The theorem labels and statements in this batch are unchanged from the source revision used for formalization. This is partial coverage, not a proof of every result in a listed section. Each row uses stock Lean 4.35.0 and pinned Mathlib with no nonstandard axioms. This is local Lean verification, not a hosted Palomar verdict.
 
