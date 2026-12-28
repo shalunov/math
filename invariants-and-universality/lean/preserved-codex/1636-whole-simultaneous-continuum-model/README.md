@@ -1,0 +1,13 @@
+# §16.3.6: The simultaneous continuum model
+
+[`IU1636.Relative.Interval.Canonical.uni_model`](canonical/src/CanonicalResult1636.lean#L71) proves the [printed relative-consistency theorem](../../../Source/Boundary-of-Universality.tex#L3389-L3410) from bare ordinary syntactic ZFC consistency. [`interpreted`](canonical/src/CanonicalResult1636.lean#L65) gives one actual countable model satisfying all clauses. The proof uses the same interpreted generic quotient for the cardinal arithmetic, the two-label square, the club-guessing ladder system and the square decoder with an Fσ bit-one test for every output bit.
+
+The final model also realizes the printed internal one-host alternatives for the stated varieties, the standard Borel host and cyclic-operation assertions, and the exact cover minima for the relevant ambient reducts. “External” here allows covers by hosts outside the relevant variety within the model; it does not assert an ambient-universe cardinality. No externally transitive ground, extra GCH premise, or abstract existence of the desired final model is assumed.
+
+## Verification and replay
+
+The [independent named replay](receipts/terminal.kernel.log) is paired with the successful, silent strict compile and the [expanded axiom and scope audit](receipts/terminal.audit.log). The final audit checks 95 declarations in the 21 canonical modules and the endpoint uses only `propext`, `Classical.choice` and `Quot.sound`. The [original canonical status table](receipts/canonical-status.tsv) and `receipts/checks-*.tsv` record exact source/object/receipt identity and verification status; the wider order comprises 789 checked source modules and 398 pinned public providers.
+
+Join `receipts/order-*.tsv` in filename order, skipping repeated headers. Read paths relative to the repository and use the indicated immutable revisions; a dot means the checkout carrying this table. [The direct-import map](receipts/direct-imports.tsv) also includes the original final audit module, which is not required to compile the theorem. This scoped proof does not add files to default build roots.
+
+Use Lean 4.35.0 (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` with the monograph’s Lake lock. In that environment put an empty object directory first on `LEAN_PATH`. Verify each input source digest and build in order from its source directory with `lean --trust=0 -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o OBJECT_DIR/MODULE.olean MODULE.lean`. From the object directory run `leanchecker -v CanonicalResult1636`.
