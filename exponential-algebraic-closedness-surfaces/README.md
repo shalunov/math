@@ -33,15 +33,19 @@ The generic torus fiber is a curve. A cylinder over a plane curve is treated sep
 
 Assume the local numerical hypothesis L3: every finite starting tuple extends to one over which each further rational-rank increment of at most three contributes at least that much transcendence degree for the arguments and their exponentials. Under L3, every closed irreducible free rotund fourfold in $(\mathbb{G}_a\times\mathbb{G}_m)^4$ with three-dimensional additive image closure has an exponential point. Strict rotundity is not required. Theorem 2A does not assert density or transversality in the equality cases.
 
+## Theorem K.1: generic exponential points in the strictly rotund cylinder
+
+Assuming the numerical complex Schanuel inequality, for each field of definition of finite transcendence degree, a strictly rotund fourfold in the cylindrical case of Appendix A has a Zariski-dense set of smooth transverse exponential points generic over that field. Here the additive image has dimension three, the space of torus characters algebraic over its function field has rank two, and the corresponding annihilator acts by additive translations on the image. The proof confines the nongeneric points on one open set to a single finite-dimensional rational span and compares its counting bound with the zeros on the same moving cover used in Appendix A.
+
 ## Proof and scope
 
 For Theorem 1, some arguments may grow much faster than others at infinity. The proof finds a region where the leading exponential terms balance, allowing ties on the boundary. When there is one growth scale, it matches the phases along a single path. At two different scales, it counts zeros on moving curves and shows that an unwanted algebraic condition cannot absorb them all.
 
-Theorem 1 uses [Ax’s differential theorem](https://doi.org/10.2307/1970774), not the numerical Schanuel conjecture. Theorem 2 is also unconditional. Theorem 2A is conditional on L3 and concerns only the stated fourfolds. None of the results asserts strong exponential-algebraic closedness or covers arbitrary varieties of additive image dimension three.
+Theorem 1 uses [Ax’s differential theorem](https://doi.org/10.2307/1970774), not the numerical Schanuel conjecture. Theorem 2 is also unconditional. Theorem 2A is conditional on L3 and concerns only the stated fourfolds. Theorem K.1 is a strong exponential-algebraic closedness result only for the strictly rotund cylindrical class and explicitly uses the numerical complex Schanuel inequality. It does not extend to arbitrary varieties of additive image dimension three.
 
 ## Status and reproduction
 
-The [Lean theorem](lean/EACSurfaceExistence16.lean) proves **only the existence part of Theorem 1, clause (i)**: every closed irreducible free rotund variety in positive ambient dimension whose additive projection has dimension at most two contains a point on the graph of complex exponentiation. [The formal statement](lean/Solution.lean) uses the usual complex exponential. This Lean result does not assert Zariski density and does not cover Theorems 2 or 2A, or the noncylindrical count.
+The [Lean theorem](lean/EACSurfaceExistence16.lean) proves **only the existence part of Theorem 1, clause (i)**: every closed irreducible free rotund variety in positive ambient dimension whose additive projection has dimension at most two contains a point on the graph of complex exponentiation. [The formal statement](lean/Solution.lean) uses the usual complex exponential. This Lean result does not assert Zariski density and does not cover Theorems 2 or 2A, or the noncylindrical count. Theorem K.1 is a written proof only and is not covered by the Lean verification.
 
 Stock Lean 4.35.0 accepted the headline theorem. Its [axiom report](lean/verification/EACSurfaceExistence16-stock.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. An [independent replay](lean/verification/replay43/receipt.json) checked all 101,057 reachable declarations in a fresh stock kernel at trust level zero. This is not a cold source-build or hosted Palomar result. See the [Lean project](lean/) for the pinned dependencies, build commands and historical Pass 13 materials. An OpenAI language model developed the arguments and drafted the note; the Lean proof was also AI-assisted.
 
