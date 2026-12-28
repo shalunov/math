@@ -33,6 +33,8 @@ The generic torus fiber is a curve. A cylinder over a plane curve is treated sep
 
 Assume the local numerical hypothesis L3: every finite starting tuple extends to one over which each further rational-rank increment of at most three contributes at least that much transcendence degree for the arguments and their exponentials. Under L3, every closed irreducible free rotund fourfold in $(\mathbb{G}_a\times\mathbb{G}_m)^4$ with three-dimensional additive image closure has an exponential point. Strict rotundity is not required. Theorem 2A does not assert density or transversality in the equality cases.
 
+[Checked Lean partial toward Theorem 2A](lean/preserved-codex/theorem-2a-endpoint-torsion/README.md): algebraic-endpoint reduction and separated torsion tests under their stated hypotheses. This is not a verification of L3 or of Theorem 2A.
+
 ## Theorem K.1: generic exponential points in the strictly rotund cylinder
 
 Assuming the numerical complex Schanuel inequality, for each field of definition of finite transcendence degree, a strictly rotund fourfold in the cylindrical case of Appendix A has a Zariski-dense set of smooth transverse exponential points generic over that field. Here the additive image has dimension three, the space of torus characters algebraic over its function field has rank two, and the corresponding annihilator acts by additive translations on the image. The proof confines the nongeneric points on one open set to a single finite-dimensional rational span and compares its counting bound with the zeros on the same moving cover used in Appendix A.
