@@ -1,0 +1,22 @@
+import WeftPrefixSeries
+set_option warningAsError true
+#check IU13B2.Dyadic.InternalTree.Loom.diagonal
+#check IU13B2.Dyadic.InternalTree.Loom.zero_map
+#check IU13B2.Dyadic.InternalTree.Loom.rootLabel
+#check IU13B2.Dyadic.InternalTree.Loom.rootValue
+#check IU13B2.Dyadic.InternalTree.Loom.root_label
+#check IU13B2.Dyadic.InternalTree.Loom.root_union
+#check IU13B2.Dyadic.InternalTree.Loom.root_total
+#check IU13B2.Dyadic.InternalTree.Loom.freely_lower
+#check IU13B2.Dyadic.InternalTree.Loom.free_slot
+#check IU13B2.Dyadic.InternalTree.Loom.free_prefix
+#check IU13B2.Dyadic.InternalTree.Loom.one_sub
+#check IU13B2.Dyadic.InternalTree.Loom.root_change
+#check IU13B2.Dyadic.InternalTree.Loom.root_possible
+#check IU13B2.Dyadic.InternalTree.Loom.allows_mark
+#check IU13B2.Dyadic.InternalTree.Loom.short_tables
+#check IU13B2.Dyadic.InternalTree.Loom.short_mount
+#check IU13B2.Dyadic.InternalTree.Loom.first_sites
+#check IU13B2.Dyadic.InternalTree.Loom.root_series
+#check IU13B2.Dyadic.InternalTree.Loom.OnOld
+#check IU13B2.Dyadic.InternalTree.Loom.prefix_series

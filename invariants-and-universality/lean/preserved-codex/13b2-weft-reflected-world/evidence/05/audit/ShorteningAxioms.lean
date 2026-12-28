@@ -1,0 +1,25 @@
+import WeftShortening
+set_option warningAsError true
+#print axioms IU13B2.Dyadic.InternalTree.Loom.description
+#print axioms IU13B2.Dyadic.InternalTree.Loom.testPoint
+#print axioms IU13B2.Dyadic.InternalTree.Loom.constraints
+#print axioms IU13B2.Dyadic.InternalTree.Loom.fits
+#print axioms IU13B2.Dyadic.InternalTree.Loom.describe_point
+#print axioms IU13B2.Dyadic.InternalTree.Loom.test_event
+#print axioms IU13B2.Dyadic.InternalTree.Loom.constraints_up
+#print axioms IU13B2.Dyadic.InternalTree.Loom.point_absolute
+#print axioms IU13B2.Dyadic.InternalTree.Loom.fits_absolute
+#print axioms IU13B2.Dyadic.InternalTree.Loom.lit_uniform
+#print axioms IU13B2.Dyadic.InternalTree.Loom.description_uniform
+#print axioms IU13B2.Dyadic.InternalTree.Loom.fit_uniform
+#print axioms IU13B2.Dyadic.InternalTree.Loom.FitNames
+#print axioms IU13B2.Dyadic.InternalTree.Loom.fit_names
+#print axioms IU13B2.Dyadic.InternalTree.Loom.demands
+#print axioms IU13B2.Dyadic.InternalTree.Loom.force_fit
+#print axioms IU13B2.Dyadic.InternalTree.Loom.above_nonzero
+#print axioms IU13B2.Dyadic.InternalTree.Loom.nonempty_reader
+#print axioms IU13B2.Dyadic.InternalTree.Loom.positive_stage
+#print axioms IU13B2.Dyadic.InternalTree.Loom.cut_witness
+#print axioms IU13B2.Dyadic.InternalTree.Loom.inhabitedAt
+#print axioms IU13B2.Dyadic.InternalTree.Loom.fits_above
+#print axioms IU13B2.Dyadic.InternalTree.Loom.countable_shortening

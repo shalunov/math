@@ -1,0 +1,19 @@
+import WeftCaptureClub
+set_option warningAsError true
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sided
+#print axioms IU13B2.Dyadic.InternalTree.Loom.side
+#print axioms IU13B2.Dyadic.InternalTree.Loom.take_side
+#print axioms IU13B2.Dyadic.InternalTree.Loom.side_constraints
+#print axioms IU13B2.Dyadic.InternalTree.Loom.signed_borel
+#print axioms IU13B2.Dyadic.InternalTree.Loom.onSide
+#print axioms IU13B2.Dyadic.InternalTree.Loom.on_side
+#print axioms IU13B2.Dyadic.InternalTree.Loom.both_assignments
+#print axioms IU13B2.Dyadic.InternalTree.Loom.signBank
+#print axioms IU13B2.Dyadic.InternalTree.Loom.sign_bank
+#print axioms IU13B2.Dyadic.InternalTree.Loom.assignment_law
+#print axioms IU13B2.Dyadic.InternalTree.Loom.reinterpret
+#print axioms IU13B2.Dyadic.InternalTree.Loom.captured
+#print axioms IU13B2.Dyadic.InternalTree.Loom.capture
+#print axioms IU13B2.Dyadic.InternalTree.Loom.capturedAt
+#print axioms IU13B2.Dyadic.InternalTree.Loom.capture_at
+#print axioms IU13B2.Dyadic.InternalTree.Loom.capture_club

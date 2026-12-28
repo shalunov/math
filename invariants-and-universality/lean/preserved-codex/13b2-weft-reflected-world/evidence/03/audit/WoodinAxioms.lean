@@ -1,0 +1,26 @@
+import WeftWoodin
+set_option warningAsError true
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_inverse
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_map
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_power
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_equinum
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_card
+#print axioms IU13B2.Dyadic.InternalTree.Loom.CofinalImage
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_image
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_cofinal
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_forall
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_inaccessible
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_codes
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_column
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_atom
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_minus
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_meet
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_project
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_closed
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_elementary
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_levels
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_strength
+#print axioms IU13B2.Dyadic.InternalTree.Loom.iso_woodin
+#print axioms IU13B2.Dyadic.InternalTree.Loom.WithWoodin
+#print axioms IU13B2.Dyadic.InternalTree.Loom.woodin_run
+#print axioms IU13B2.Dyadic.InternalTree.Loom.woodin_agreement

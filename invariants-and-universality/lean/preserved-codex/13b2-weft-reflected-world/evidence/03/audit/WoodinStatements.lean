@@ -1,0 +1,26 @@
+import WeftWoodin
+set_option warningAsError true
+#check IU13B2.Dyadic.InternalTree.Loom.iso_inverse
+#check IU13B2.Dyadic.InternalTree.Loom.iso_map
+#check IU13B2.Dyadic.InternalTree.Loom.iso_power
+#check IU13B2.Dyadic.InternalTree.Loom.iso_equinum
+#check IU13B2.Dyadic.InternalTree.Loom.iso_card
+#check IU13B2.Dyadic.InternalTree.Loom.CofinalImage
+#check IU13B2.Dyadic.InternalTree.Loom.iso_image
+#check IU13B2.Dyadic.InternalTree.Loom.iso_cofinal
+#check IU13B2.Dyadic.InternalTree.Loom.iso_forall
+#check IU13B2.Dyadic.InternalTree.Loom.iso_inaccessible
+#check IU13B2.Dyadic.InternalTree.Loom.iso_codes
+#check IU13B2.Dyadic.InternalTree.Loom.iso_column
+#check IU13B2.Dyadic.InternalTree.Loom.iso_atom
+#check IU13B2.Dyadic.InternalTree.Loom.iso_minus
+#check IU13B2.Dyadic.InternalTree.Loom.iso_meet
+#check IU13B2.Dyadic.InternalTree.Loom.iso_project
+#check IU13B2.Dyadic.InternalTree.Loom.iso_closed
+#check IU13B2.Dyadic.InternalTree.Loom.iso_elementary
+#check IU13B2.Dyadic.InternalTree.Loom.iso_levels
+#check IU13B2.Dyadic.InternalTree.Loom.iso_strength
+#check IU13B2.Dyadic.InternalTree.Loom.iso_woodin
+#check IU13B2.Dyadic.InternalTree.Loom.WithWoodin
+#check IU13B2.Dyadic.InternalTree.Loom.woodin_run
+#check IU13B2.Dyadic.InternalTree.Loom.woodin_agreement

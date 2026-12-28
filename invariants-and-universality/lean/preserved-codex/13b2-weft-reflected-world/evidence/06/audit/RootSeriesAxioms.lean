@@ -1,0 +1,22 @@
+import WeftPrefixSeries
+set_option warningAsError true
+#print axioms IU13B2.Dyadic.InternalTree.Loom.diagonal
+#print axioms IU13B2.Dyadic.InternalTree.Loom.zero_map
+#print axioms IU13B2.Dyadic.InternalTree.Loom.rootLabel
+#print axioms IU13B2.Dyadic.InternalTree.Loom.rootValue
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_label
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_union
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_total
+#print axioms IU13B2.Dyadic.InternalTree.Loom.freely_lower
+#print axioms IU13B2.Dyadic.InternalTree.Loom.free_slot
+#print axioms IU13B2.Dyadic.InternalTree.Loom.free_prefix
+#print axioms IU13B2.Dyadic.InternalTree.Loom.one_sub
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_change
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_possible
+#print axioms IU13B2.Dyadic.InternalTree.Loom.allows_mark
+#print axioms IU13B2.Dyadic.InternalTree.Loom.short_tables
+#print axioms IU13B2.Dyadic.InternalTree.Loom.short_mount
+#print axioms IU13B2.Dyadic.InternalTree.Loom.first_sites
+#print axioms IU13B2.Dyadic.InternalTree.Loom.root_series
+#print axioms IU13B2.Dyadic.InternalTree.Loom.OnOld
+#print axioms IU13B2.Dyadic.InternalTree.Loom.prefix_series

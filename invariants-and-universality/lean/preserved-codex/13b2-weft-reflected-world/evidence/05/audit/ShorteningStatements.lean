@@ -1,0 +1,25 @@
+import WeftShortening
+set_option warningAsError true
+#check IU13B2.Dyadic.InternalTree.Loom.description
+#check IU13B2.Dyadic.InternalTree.Loom.testPoint
+#check IU13B2.Dyadic.InternalTree.Loom.constraints
+#check IU13B2.Dyadic.InternalTree.Loom.fits
+#check IU13B2.Dyadic.InternalTree.Loom.describe_point
+#check IU13B2.Dyadic.InternalTree.Loom.test_event
+#check IU13B2.Dyadic.InternalTree.Loom.constraints_up
+#check IU13B2.Dyadic.InternalTree.Loom.point_absolute
+#check IU13B2.Dyadic.InternalTree.Loom.fits_absolute
+#check IU13B2.Dyadic.InternalTree.Loom.lit_uniform
+#check IU13B2.Dyadic.InternalTree.Loom.description_uniform
+#check IU13B2.Dyadic.InternalTree.Loom.fit_uniform
+#check IU13B2.Dyadic.InternalTree.Loom.FitNames
+#check IU13B2.Dyadic.InternalTree.Loom.fit_names
+#check IU13B2.Dyadic.InternalTree.Loom.demands
+#check IU13B2.Dyadic.InternalTree.Loom.force_fit
+#check IU13B2.Dyadic.InternalTree.Loom.above_nonzero
+#check IU13B2.Dyadic.InternalTree.Loom.nonempty_reader
+#check IU13B2.Dyadic.InternalTree.Loom.positive_stage
+#check IU13B2.Dyadic.InternalTree.Loom.cut_witness
+#check IU13B2.Dyadic.InternalTree.Loom.inhabitedAt
+#check IU13B2.Dyadic.InternalTree.Loom.fits_above
+#check IU13B2.Dyadic.InternalTree.Loom.countable_shortening
