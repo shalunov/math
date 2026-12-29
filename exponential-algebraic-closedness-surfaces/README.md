@@ -37,7 +37,7 @@ Assume the local numerical hypothesis L3: every finite starting tuple extends to
 
 ## Rank-five companion (conditional)
 
-[Strong exponential-algebraic closedness through rank five](strong-eac-rank-five/README.md) proves a broader generic-existence conclusion under the numerical complex Schanuel inequality, with the supporting proof sources included. It does not replace the cylinder theorem’s smooth transverse density conclusion or the unconditional theorems in this paper. The companion is not Lean-formalized.
+[Strong exponential-algebraic closedness through rank five](strong-eac-rank-five/README.md) proves a broader generic-existence conclusion under the numerical complex Schanuel inequality, with the supporting proof sources included. Combined with unconditional Theorem 2, it recovers the qualitative conclusion of Theorem K.1 under Schanuel: smooth transverse generic exponential points are Zariski dense in the strictly rotund cylinder. Theorem K.1 retains its direct proof, and the unconditional results in this paper are unchanged. The companion is not Lean-formalized.
 
 ## Theorem K.1: generic exponential points in the strictly rotund cylinder
 

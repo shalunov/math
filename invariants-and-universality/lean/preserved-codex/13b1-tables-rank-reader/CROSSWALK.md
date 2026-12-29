@@ -1,6 +1,6 @@
 # Printed proof and Lean endpoints
 
-The single target is [§13.B.1, Geometry-of-Measure-Extensions.tex, lines 3393–3491](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3393-L3491). The Git blob is `da972ca469bce352e9ab5ee6363e88fdb1e833f6`. The theorem `geo:t:positiveborel` occurs on lines 3403–3405. New theorem names in the table start with `IU13B.`. The first column gives TeX source lines. Previously checked components and their exact scope are described in [the prior crosswalk](prior/CROSSWALK.md).
+The single target is [§13.B.1, Geometry-of-Measure-Extensions.tex, lines 3393–3491](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3393-L3491). The Git blob is `da972ca469bce352e9ab5ee6363e88fdb1e833f6`. The theorem `geo:t:positiveborel` occurs on lines 3403–3405. New theorem names in the table start with `IU13B.`. The first column gives TeX source lines. Previously checked components and their exact scope are described in [the prior crosswalk](../13b1-internal-tables/prior/prior/CROSSWALK.md).
 
 | Lines | File and theorem | Verified content |
 | --- | --- | --- |

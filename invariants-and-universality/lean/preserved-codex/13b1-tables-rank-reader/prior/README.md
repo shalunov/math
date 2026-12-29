@@ -8,7 +8,7 @@ The original is [Geometry-of-Measure-Extensions.tex, lines 3393–3491](https://
 
 ## Entry points
 
-All new names below are under `IU13B`. Importing `IU13BNames` brings in all 18 new modules. There is no hidden local import. See [the crosswalk](CROSSWALK.md) for the individual proof obligations.
+All new names below are under `IU13B`. Importing `IU13BNames` brings in all 18 new modules. There is no hidden local import. See [the crosswalk](../../13b1-internal-tables/prior/prior/CROSSWALK.md) for the individual proof obligations.
 
 * `First.Ground.assignment_order_preserves` constructs the internal first order, its fixed starting graph and ground-sequence closure. It proves preservation of all subsets of ω for the public hereditary-name valuation and supplied generic filters.
 * `Internal.one_step` gives the projection to that first order, no new reals at the first step, and one stream parameter for the triple filter, assigned values, closed pieces, and the Cantor and real-line graph traces. The trace conclusions concern Borel witnesses in the ambient space whose restrictions to old inputs are prescribed. They do not assert (BT).

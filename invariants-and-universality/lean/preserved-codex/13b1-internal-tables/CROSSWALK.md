@@ -1,6 +1,6 @@
 # §13.B.1  ·  Proof crosswalk
 
-The target is [Geometry-of-Measure-Extensions.tex, lines 3393–3491](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3393-L3491) at manuscript commit `6fcbf322f7427c66d562949b1380a8b2cf5c36c9`, Git blob `da972ca469bce352e9ab5ee6363e88fdb1e833f6`. The theorem label `geo:t:positiveborel` is at lines 3403–3405. The two earlier crosswalks are preserved [here](prior/CROSSWALK.md) and [here](prior/prior/CROSSWALK.md). Their statements about then-open local problems describe their respective versions.
+The target is [Geometry-of-Measure-Extensions.tex, lines 3393–3491](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3393-L3491) at manuscript commit `6fcbf322f7427c66d562949b1380a8b2cf5c36c9`, Git blob `da972ca469bce352e9ab5ee6363e88fdb1e833f6`. The theorem label `geo:t:positiveborel` is at lines 3403–3405. The two earlier crosswalks are preserved [here](../13b1-tables-rank-reader/CROSSWALK.md) and [here](prior/prior/CROSSWALK.md). Their statements about then-open local problems describe their respective versions.
 
 ## Exact interfaces
 

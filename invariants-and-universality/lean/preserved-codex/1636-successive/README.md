@@ -1,6 +1,6 @@
 # Successive forcing and the common square decoder (§16.3.6)
 
-[Printed result](../../../Source/Boundary-of-Universality.tex#L3390-L3427) · [Checked stage construction](src/IU1636Successive.lean#L52-L97) · [Original source-bound verification](verification.tsv)
+[Printed result](../../../Source/Boundary-of-Universality.tex#L3390-L3427) · [Checked stage construction](src/IU1636Successive.lean#L52-L94) · [Original source-bound verification](verification.tsv)
 
 `IU.Model1636.Steps.successive` uses the actual positive §16.3.5 locked-block producer under ground GCH. `continue_graph` works on the supplied exact original first-stage gate and ladder without changing them. The second regular-open algebra carries the same checked powers, guessing, continuum and simultaneous decoder; both factorization and the named Fσ table are actual. The ordinary two-valued host consequences are separate.
 

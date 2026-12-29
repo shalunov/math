@@ -6,7 +6,7 @@ A conditional research companion to [Exponential-Algebraic Closedness for Surfac
 
 **Result.** Assuming the numerical complex Schanuel inequality, the main note deduces generic exponential existence for every irreducible free rotund variety in ambient rank at most five, over each prescribed finitely generated field of definition. The proof dependencies used in that deduction are supplied below or linked to an existing public source. This is a written proof package, not a Lean formalization or an independent referee report.
 
-**Relation to the earlier paper.** The rank-five corollary gives generic existence in a wider class than Theorem K.1. It does not replace K.1’s smooth transverse density conclusion for the strictly rotund four-coordinate cylinder, or the earlier paper’s unconditional results.
+**Relation to the earlier paper.** The rank-five corollary gives generic existence in a wider class than Theorem K.1. Combined with [unconditional Theorem 2](../README.md#theorem-2-a-fourfold-with-three-dimensional-additive-image-unconditional), it recovers K.1’s qualitative smooth transverse density conclusion for the strictly rotund four-coordinate cylinder. Theorem 2 supplies a nonempty Zariski-open smooth transverse locus. Include the coefficients defining its complement and any prescribed proper closed subset in the base field before applying generic existence. For a field of definition of finite transcendence degree, start with a finitely generated subfield containing the defining coefficients and a transcendence basis; passing back to the original field is an algebraic base extension. K.1 retains its direct proof, and the earlier unconditional results are unchanged.
 
 ## Supporting proofs
 
