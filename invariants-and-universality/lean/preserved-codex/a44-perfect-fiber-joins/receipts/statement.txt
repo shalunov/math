@@ -1,0 +1,97 @@
+def InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun x y => TotalRecursiveIn (tapeOracle y) (tapeNat x)
+def InvariantsUniversality.Chapter8.DegreeObstructions.actualDegreeSetoid : Setoid
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape :=
+{ r := fun x y => ActualTuringLe x y ∧ ActualTuringLe y x, iseqv := actualDegreeSetoid._proof_1 }
+def InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawRepresentations.QuotientCarrier ActualDegrees :=
+fun x => ⟦x⟧
+def PFJ.Below : Degree → Degree → Prop :=
+fun a b => ActualTuringLe (rep a) (rep b)
+PFJ.below_real (x y : Cantor) : actualDegree x ≼ actualDegree y ↔ ActualTuringLe x y
+def PFJ.Inv : (Cantor → Cantor) → Prop :=
+fun f =>
+  ∀ (x y : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+    actualDegree x = actualDegree y → actualDegree (f x) = actualDegree (f y)
+def PFJ.induced : (Cantor → Cantor) → Degree → Degree :=
+fun f d => actualDegree (f (rep d))
+PFJ.induced_real {f : Cantor → Cantor} (hi : PFJ.Inv f) (x : Cantor) : induced f (actualDegree x) = actualDegree (f x)
+PFJ.face_below {a c : Degree} {S : Finset Cantor} : face a S ≼ c ↔ a ≼ c ∧ ∀ x ∈ S, actualDegree x ≼ c
+def PFJ.Meet : Degree → Degree → Degree → Prop :=
+fun u v w => ∀ (d : Degree), d ≼ w ↔ d ≼ u ∧ d ≼ v
+def PFJ.Cubes : Degree → ℕ → Set Cantor → Prop :=
+fun a k P =>
+  ∀ (U : Finset Cantor),
+    Inside U P →
+      U.card = k →
+        ∀ (S T : Finset Cantor),
+          S ⊆ U →
+            T ⊆ U →
+              (face a S = face a T → S = T) ∧
+                face a (S ∪ T) = dj (face a S) (face a T) ∧ Meet (face a S) (face a T) (face a (S ∩ T))
+structure PFJ.Witness (F : Degree → Degree) (a : Degree) (k : ℕ) (c : Degree) (P : Set Cantor) : Prop
+number of parameters: 5
+fields:
+  PFJ.Witness.inhabited : P.Nonempty
+  PFJ.Witness.perfect : Perfect P
+  PFJ.Witness.cubes : Cubes a k P
+  PFJ.Witness.small : ∀ (S : Finset Cantor), Inside S P → S.card < k → F (face a S) = F a
+  PFJ.Witness.large : ∀ (S : Finset Cantor), Inside S P → k ≤ S.card → F (face a S) = c
+constructor:
+  PFJ.Witness.mk {F : Degree → Degree} {a : Degree} {k : ℕ} {c : Degree} {P : Set Cantor} (inhabited : P.Nonempty)
+    (perfect : Perfect P) (cubes : Cubes a k P)
+    (small : ∀ (S : Finset Cantor), Inside S P → S.card < k → F (face a S) = F a)
+    (large : ∀ (S : Finset Cantor), Inside S P → k ≤ S.card → F (face a S) = c) : Witness F a k c P
+def PFJ.J : (Degree → Degree) → Degree → ℕ → Set Degree :=
+fun F a k => {c | ∃ P, Witness F a k c P}
+def PFJ.Carries : Degree → Degree → ℕ → Set Cantor → Prop :=
+fun a b k P => ∀ (S : Finset Cantor), Inside S P → k ≤ S.card → b ≼ face a S
+def PFJ.ConullAt : Degree → Set Degree → Prop :=
+fun a A => ∀ᵐ (r : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂Martin.fairCoin, dj a (actualDegree r) ∈ A
+structure PFJ.Pattern (a b : Degree) (k : ℕ) (A B : Set Degree) (P : Set Cantor) : Prop
+number of parameters: 6
+fields:
+  PFJ.Pattern.inhabited : P.Nonempty
+  PFJ.Pattern.perfect : Perfect P
+  PFJ.Pattern.lower : ∀ (S : Finset Cantor), Inside S P → S.Nonempty → S.card < k → face a S ∈ A
+  PFJ.Pattern.upper : ∀ (S : Finset Cantor), Inside S P → S.Nonempty → face b S ∈ B
+  PFJ.Pattern.carries : Carries a b k P
+  PFJ.Pattern.meets : ∀ (S T : Finset Cantor) (e f : Bool),
+      Inside S P →
+        Inside T P → Admissible k S e → Admissible k T f → Meet (D a b S e) (D a b T f) (D a b (S ∩ T) (e && f))
+  PFJ.Pattern.separates : ∀ (T : Finset Cantor), Inside T P → ∀ x ∈ P, x ∉ T → ¬actualDegree x ≼ face b T
+constructor:
+  PFJ.Pattern.mk {a b : Degree} {k : ℕ} {A B : Set Degree} {P : Set Cantor} (inhabited : P.Nonempty)
+    (perfect : Perfect P) (lower : ∀ (S : Finset Cantor), Inside S P → S.Nonempty → S.card < k → face a S ∈ A)
+    (upper : ∀ (S : Finset Cantor), Inside S P → S.Nonempty → face b S ∈ B) (carries : Carries a b k P)
+    (meets :
+      ∀ (S T : Finset Cantor) (e f : Bool),
+        Inside S P →
+          Inside T P → Admissible k S e → Admissible k T f → Meet (D a b S e) (D a b T f) (D a b (S ∩ T) (e && f)))
+    (separates : ∀ (T : Finset Cantor), Inside T P → ∀ x ∈ P, x ∉ T → ¬actualDegree x ≼ face b T) : Pattern a b k A B P
+PFJ.Tree.family_high :
+  OnCone fun a =>
+    ∀ (b : Degree),
+      a ≼ b → ∀ (k : ℕ), 2 ≤ k → ∀ (A B : Set Degree), ConullAt a A → ConullAt b B → ∃ P, Pattern a b k A B P
+def PFJ.Good : (Degree → Degree) → Degree → Prop :=
+fun F a => ∃ k, 2 ≤ k ∧ {c | c ∈ J F a k ∧ Inc c (F a)}.Countable
+def PFJ.PerfectOutputs : (Degree → Degree) → Degree → Prop :=
+fun F a =>
+  ∃ P,
+    P.Nonempty ∧
+      Perfect P ∧
+        (∀ x ∈ P, Inc (actualDegree x) (F a) ∧ ∀ (k : ℕ), 2 ≤ k → actualDegree x ∈ J F a k) ∧
+          ∀ x ∈ P, ∀ y ∈ P, x ≠ y → Inc (actualDegree x) (actualDegree y)
+def PFJ.EditionXII : Prop :=
+∀ (f : Cantor → Cantor),
+  Measurable f →
+    PFJ.Inv f →
+      have F := induced f;
+      (OnCone fun a =>
+          (DomCone F → ∀ (k : ℕ), 2 ≤ k → J F a k = ∅) ∧
+            (ConstCone F → ∀ (k : ℕ), 2 ≤ k → J F a k = {F a}) ∧
+              (¬DomCone F → ¬ConstCone F → ExactImage F a ∧ Realizes F a ∧ PerfectOutputs F a)) ∧
+        (¬DomCone F → OnCone fun a => ExactImage F a ∧ Realizes F a) ∧ (CofinalGood F → ConstCone F ∨ DomCone F)
+edition_xii_A_4_4 : EditionXII
+'PFJ.edition_xii_A_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
