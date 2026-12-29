@@ -1,0 +1,262 @@
+\subsection*{Verification of the random-slice input}\label{edxii:pf:sec:sliceproof}
+
+This subsection proves the \hyperref[edxii:pf:lem:slice]{random-slice dichotomy}. It follows the
+two decoding steps in \cite[Section 2]{edxi:jump:liu}, using the free-group
+majority method of \cite[Section 3]{inv:Steifer}. We use a finite
+test for the first flip and include the fixed parameter directly
+in the second decoding step. The result itself is due to
+Kjos-Hanssen \cite{inv:KH}.
+
+Fix $p$ and put $g(x)=f(p\oplus x)$. The map $g$ is Borel and
+Turing-invariant. In particular the events
+$g(x)\equiv_T y$ for fixed $y$, and $p\oplus x\le_T g(x)$, are
+invariant under changing finitely many bits of $x$. Such a Borel
+event has probability zero or one, since it is independent of
+each finite prefix and hence of itself. If the real distribution
+of $g(x)$ has an atom, the first alternative follows. Otherwise
+we prove $p\oplus x\le_T g(x)$ on a set of positive measure.
+The alternatives cannot coexist since a fixed real computes only
+countably many $x$.
+
+\subsubsection*{A large set stable under most shifts}\label{edxii:pf:sec:majority}
+
+Let $\Gamma$ be the free group with $d=1024$ positive generators
+$S_0$ and identity $1_\Gamma$. Use a computable enumeration of
+reduced words. We will use fair arrays on
+$I=J\times\mathbb Z\times\Gamma$, with $J=\omega$ or a singleton,
+and identify the arrays effectively with reals. For $s\in S_0$
+let
+\[
+   (T_s x)(j,r,h)=x(j,r+1,sh).
+\]
+These are computable permutations with computable inverses, preserving
+fair measure. Write $P u=d^{-1}\sum_{s\in S_0} u\circ T_s$.
+
+\begin{edxiAux}{the large stable set}\phantomsection\label{edxii:pf:lem:core}
+
+If $B$ is a Borel exceptional set of measure $q<1/32$, there
+is a Borel $X\subseteq B^c$ of measure at least $1-2q$ such that
+for every $x\in X$ more than $4d/5$ generators have $T_s x\in X$.
+\end{edxiAux}
+\begin{proof}
+On mean-zero $L^2$ the operator $P$ has norm at most
+$2/\sqrt d=1/16$. Indeed the Walsh functions
+$(-1)^{\sum_{i\in H} x(i)}$ for nonempty finite $H\subset I$
+give an orthonormal basis there, by finite-coordinate approximation.
+The shifts permute them by the action on $I$ given by
+$(j,r,h)\mapsto(j,r+\varphi(u),uh)$ for $u\in\Gamma$, with
+$\varphi$ the homomorphism taking the value one on the generators.
+The stabilizer of a nonempty finite set is trivial. A power of a
+stabilizing element fixes a particular coordinate, so that power
+is the identity by the last coordinate. The free group is torsion
+free, as is seen by cyclic reduction of a nontrivial word.
+
+Each orbit thus carries the left regular representation on
+$\ell^2(\Gamma)$. For left translation $L_s$ let $Q_s$ project
+onto words beginning with $s^{-1}$. The $Q_s$ have disjoint supports,
+and the ranges of $L_s(1-Q_s)$ are supported on words beginning
+with $s$, also disjoint. Consequently for any vector $v$,
+\[
+ \Big\|\sum_s L_s Q_s v\Big\|
+    \le\sum_s\|Q_s v\|\le\sqrt d\,\|v\|,\qquad
+ \Big\|\sum_s L_s(1-Q_s)v\Big\|^2
+    =\sum_s\|(1-Q_s)v\|^2\le d\,\|v\|^2 .
+\]
+Division by $d$ and the orthogonal orbit decomposition prove the
+bound.
+
+For a set $A$ with measure $t\le1/16$ let
+$H(A)=\{x:P\mathbf1_A(x)\ge1/5\}$. Apply the bound to
+$\mathbf1_A-t$ and use Chebyshev's inequality to get
+\[
+    \lambda(H(A))\le\frac{t(1-t)}{256(1/5-t)^2}
+             \le\frac{25}{121}t\le t/2.
+\]
+The sequence $B_0=B$, $B_{n+1}=B\cup H(B_n)$ is increasing and
+by induction has measures bounded by $2q$. The union $B_\infty$
+satisfies $H(B_\infty)\subseteq B_\infty$ because the generator
+set is finite. Take $X=B_\infty^c$.
+\end{proof}
+
+We will use the following elementary decoding observation. Run a
+finite tree of computations indexed by words in $S_0$ of length
+at most $l$, with each leaf attempting a single bit. A partial
+computation need not terminate. At each internal node return a bit
+as soon as strictly more than half its children have returned that
+bit, by dovetailing. If there exists a subtree from the root to
+depth $l$ with strictly more than half the children retained at
+every internal node and all retained leaves returning the same
+bit, induction shows that the root halts with this bit. No knowledge
+of the subtree is required. A chain of oracle programs on a path is
+simulated by answering each oracle query from the preceding program.
+This works even when some other paths remain partial.
+
+\subsubsection*{Separating two possible rows}
+
+We use that any Borel function with countable discrete range on a
+fair array agrees with a finite lookup table off a set of arbitrarily
+small measure. Restrict to finitely many values of large total mass,
+approximate their inverse images by clopen sets, and break ties in
+a fixed order.
+
+\begin{edxiAux}{Finite test}\phantomsection\label{edxii:pf:lem:flip}
+
+Suppose $g$ has atomless output distribution and view the input as
+an array on $\omega\times\mathbb Z\times\Gamma$. Given $N$ and
+$0<\varepsilon<1$, there are a finite nonempty set
+$M\subseteq\{N,N+1,\ldots\}$, a length $m$ and a finite lookup
+table $D$ of $m$-bit strings such that, off a set of measure
+less than $\varepsilon$,
+\[
+     g(x)\upharpoonright m=D(x)\ne D(x+\Delta),\qquad
+     \Delta=\mathbf1_{M\times\{0\}\times\Gamma}.
+\]
+Here addition of arrays is bitwise modulo two.
+\end{edxiAux}
+\begin{proof}
+Reserve the pivots $(j,0,1_\Gamma)$ for $j\ge N$. Let $u$ be a fair
+tape indexed by these $j$ and $v$ an independent fair tape on all
+remaining coordinates. Write $\bar v$ for $v$ with pivot entries
+filled by zero. Make an array $\Psi(u,v)$ by adding $u(j)$ to
+every entry of row $(j,0,\cdot)$ of $\bar v$ for $j\ge N$.
+This is a computable bijection with computable inverse, since the
+pivot returns $u(j)$. It preserves fair measure, since conditional
+on the pivot values the remaining entries are independent fair
+bits. Put $h(u,v)=g(\Psi(u,v))$.
+
+For another independent fair $u'$, the event
+$h(u,v)\equiv_T h(u',v)$ is invariant under finite changes in the
+three tapes and hence has probability zero or one. A finite change
+of a pivot tape may flip an entire row, but the bijection preserves
+Turing degree of the joined input. If the event had probability
+one, take also an independent $v'$. Identifying the two tape spaces
+with Cantor space by computable enumerations, swapping arguments
+preserves input degree. Almost surely one would have
+\[
+ h(u,v)\equiv_T h(u',v)\equiv_T h(v,u')
+       \equiv_T h(v',u')\equiv_T h(u',v').
+\]
+This is impossible for independent atomless outputs since every
+Turing degree is countable.
+
+Choose $m$ so that the probability the two original $m$-bit output
+prefixes agree is less than $\varepsilon/4$. Approximate
+$h(u,v)\upharpoonright m$ by a finite table $D_0(u,v)$ with
+error below $\varepsilon/4$. Then $D_0(u,v)$ and $D_0(u',v)$
+agree with probability below $3\varepsilon/4$. Replace $u'$ in
+the \emph{table} by $u$ plus a uniform independent mask on the
+finitely many $u$-positions read by the table. The joint table
+law is unchanged. Averaging gives a fixed mask whose support $M$
+has table agreement probability below $3\varepsilon/4$, necessarily
+with $M\ne\varnothing$. Now take $D=D_0\circ\Psi^{-1}$, a finite
+table, since all needed inverse coordinates use finitely many
+entries. Changing the mask toggles precisely $\Delta$. Combining
+the agreement and approximation bounds proves the claim.
+\end{proof}
+
+\subsubsection*{Recovering a hidden tape with side information}
+
+For $s\in S_0$ let $e_s(x)$ be the least program index taking
+$g(x)$ to $g(T_s x)$. Existence follows from invariance, and
+the indices form a Borel vector since total agreement is a
+Borel test. Approximate the vector by a finite table $E$ with
+error less than $1/1024$. Choose $N$ so all coordinates read
+by $E$ have first index less than $N$. Apply
+\hyperref[edxii:pf:lem:flip]{the finite test} with this $N$ and $\varepsilon=1/1024$.
+Use \hyperref[edxii:pf:lem:core]{the large stable set} on the union of the two error sets
+to get a set $X$ of measure greater than $1-1/256$.
+On $X$ both tables succeed and more than $4d/5$ shifts remain in $X$.
+
+Choose a positive integer $\ell$ strictly larger than every absolute
+row index read by $D$, and fix $j_*\in M$. Reserve the pivots
+$(j_*,\ell n,1_\Gamma)$ for $n\in\omega$. Now $w$ is the tape on all
+nonpivot positions, $\bar w$ its zero filling, and $t$ a tape on
+the pivots. Define $\Phi(w,t)$ from $\bar w$ by adding $t(n)$
+to all entries of $M\times\{\ell n\}\times\Gamma$ for every $n$.
+As before this is a computable bijection with computable inverse
+and preserves fair measure.
+
+For $x=\Phi(w,t)\in X$, we claim that a single program recovers
+$t$ from $w\oplus g(x)$. To find $t(n)$, use the tree of all
+successive shifts of depth $\ell n$. At a node with composite shift
+$T$, simulate the passage from $g(Tx)$ to $g(T_s T x)$ by the
+program supplied by $E(T\bar w)$ for $s$. Indeed
+$E(T\bar w)=E(Tx)$ since shifts preserve the first index and
+the coding takes place only above the table's first indices.
+Thus along any path staying in $X$ the simulated oracles are
+correct. At every leaf the shift has advanced rows by $\ell n$ and
+permuted the columns. On the coordinates used by $D$ we have
+\[
+          Tx=T\bar w+t(n)\Delta .
+\]
+No other coded row is in the window, and the entire row was
+toggled uniformly. A leaf compares its simulated $m$-bit prefix
+to $D(T\bar w)$ and $D(T\bar w+\Delta)$ and votes for the unique
+matching bit if there is one. All leaves on paths staying in $X$
+vote correctly. Such paths form the required majority subtree,
+so the decoding observation proves the claim, including depth zero.
+
+Consequently on the Borel set $K=\Phi^{-1}(X)$, of measure
+greater than $1-1/256$, the following hold with $h_w(t)=g(\Phi(w,t))$:
+\[
+       t\le_T w\oplus h_w(t),\qquad
+       h_w\text{ is injective on }K_w=\{t:(w,t)\in K\}.
+       \tag{D}\label{edxii:pf:eq:hidden}
+\]
+Injectivity uses the \emph{same} decoder for the entire section.
+
+\subsubsection*{Recovering the side information and the base}
+
+A positive measure set of $w$ have $\lambda(K_w)>1-1/64$,
+by Fubini. Fix one such $w$ and view $t$ as a fair array on
+$\mathbb Z\times\Gamma$. For every generator $s$,
+$h_w(t)\equiv_T h_w(T_s t)$, since the underlying full oracles
+have degrees $\deg_T(p\oplus w\oplus t)$ and
+$\deg_T(p\oplus w\oplus T_s t)$. Form the Borel label consisting
+of $t(0,1_\Gamma)$ and the least program indices for all these
+forward computations from $h_w(t)$.
+
+There is a compact set $K'\subset K_w$ of measure greater than
+$1-1/32$ on which the label can be read from a fixed finite prefix
+of $h_w(t)$. For details, approximate the label and each bit of
+$h_w$ by finite tables with summably small total error, then take
+a compact subset of their simultaneous success set inside $K_w$
+by regularity. Both the label and $h_w$ are continuous there.
+By \eqref{edxii:pf:eq:hidden}, $h_w$ on this compact set is a homeomorphism
+onto its image. A continuous discrete label on that image is
+determined by some fixed finite prefix, by compactness. Its finite
+table, extended arbitrarily to unused prefixes, is ordinary program
+data. It may depend on $w$ and $p$, but neither is an auxiliary
+oracle for this computation.
+
+Apply \hyperref[edxii:pf:lem:core]{the large stable set} to the complement of $K'$ to obtain
+$Y\subseteq K'$ of measure greater than $15/16$. Set $c=p\oplus w$
+and define $t^*$ by adding $c(r)$ to every entry of row $r\ge0$
+of $t$, leaving the negative rows unchanged. This translation
+preserves measure. We have $h_w(t)\equiv_T h_w(t^*)$, since
+$c\oplus t\equiv_T c\oplus t^*$ and $f$ is invariant.
+
+On the positive measure set where $t,t^*\in Y$, compute $c(n)$
+from the two outputs as follows. Use the depth-$n$ tree on the
+two arrays in parallel, applying the same shift to each at a
+given edge. Obtain the next program indices by the finite label
+table on each current simulated output. At a node where both
+arrays belong to $Y$, more than $3d/5$ children keep both in $Y$.
+Along those paths both simulations are correct. At depth $n$
+the two table bits at the origin come from the same column of
+row $n$ of the original arrays and their sum modulo two is $c(n)$.
+The majority procedure recovers this bit. Thus
+\[
+       c\le_T h_w(t)\oplus h_w(t^*)\equiv_T h_w(t).
+\]
+Here equivalence of the two outputs is used only for the given
+pair. No procedure choosing its witnessing indices is required.
+
+Since $t\in K_w$, \eqref{edxii:pf:eq:hidden} now gives
+$p\oplus\Phi(w,t)\le_T h_w(t)$. The latter condition is Borel
+in $(w,t)$. It holds on a positive measure set of $t$ for each
+$w$ in the positive measure set considered above. Fubini therefore gives positive
+joint measure, with no need to select the section tables measurably.
+Transport by $\Phi$ and apply the zero-one observation at the
+start of this subsection. This completes the proof of
+\hyperref[edxii:pf:lem:slice]{random-slice dichotomy}.

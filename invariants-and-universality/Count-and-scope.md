@@ -1,7 +1,7 @@
 # Invariants and Universality: count and scope
 
-The strict ledger covers **126 index rows: 88 F, 10 P, 5 D, 22 S, 1 U**.
-It is not a claim of publication priority or 88 independent proof methods.
+The strict ledger covers **129 index rows: 89 F, 10 P, 5 D, 24 S, 1 U**.
+It is not a claim of publication priority or 89 independent proof methods.
 
 - **F:** a distinct established question answered in the stated setting, beyond a direct prior-only deduction.
 - **P:** an answer from earlier results or a direct deduction from prior machinery.
@@ -120,7 +120,6 @@ The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. U
 | VI-6 | S | Chan–Meehan Q20.2, ternary and full Jónsson only | `quot:thm:cm202-ternary` |
 | VII-1 | F | Calderoni–Motto Ros 4.5(6) | `ls:cmr45-6` |
 | VII-2 | P | Jaffe §1.4, entropy regularization | `geo:t:jaffe-entropy` |
-
 | VIII-1 | F | [Thomas Q3.22](https://sites.math.rutgers.edu/~sthomas/Popa2.pdf#page=11) | `new:dec:thomas322` |
 | VIII-2 | S | [Thomas 2012, Theorem 3.4](https://ems.press/content/serial-article-files/29622#page=6) | `new:dec:thomas34` |
 | VIII-3 | F | [Thomas 2012, Q3.6](https://ems.press/content/serial-article-files/29622#page=7) | `new:dec:thomas36` |
@@ -140,3 +139,6 @@ The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. U
 | Mixability | S | Wang (2015), Open Problem 6: negative to unconditional sufficiency, not a classification of sufficient extra hypotheses | `geo:t:mix-projection` |
 | Intervals | S | Chesher–Rosen, §7.1.2, (54): scalar finite-endpoint intervals and unrestricted independent latent law | `geo:t:interval-identification` |
 | Minor-ideals | P | Georgakopoulos, Question 7.4: direct deduction from surface universality and finite excluded minors | `new:app:cofinite` |
+| XII-1 | F | [Sacks (1966), as stated in Walsh Question 6.3](https://doi.org/10.1017/bsl.2025.10137): no degree-invariant c.e. operator choosing an intermediate degree on every input | `edxii:rr:main` |
+| XII-2 | S | [Martin’s conjecture, Part I](https://arxiv.org/abs/2305.19646): exact finite-join spectra; the Part I implication requires cofinal countability of incomparable outputs | `edxii:pf:main` |
+| XII-3 | S | [Weiss’s conjecture, Grigorchuk case](https://arxiv.org/abs/2608.22565v1): pointwise hyperfiniteness under the scattered singular-ray condition, not for all actions | `edxii:grig:main` |

@@ -1,6 +1,8 @@
 # Partial formalization: new checked results
 
-This edition has checked Lean proofs for **427 of 429** numbered results. This includes 422 of the original 424, Theorem A.1.3, and Theorems A.4.1, A.4.2, A.5.1 and A.5.2. The original formalization assignments and build are unchanged.
+Edition XII has checked Lean proofs for **427 of 432** numbered results. This includes 422 of the original 424, Theorem A.1.3, and Theorems A.4.1, A.4.2, A.5.1 and A.5.2. The original formalization assignments and build are unchanged.
+
+The three Edition XII additions are written proofs whose full Lean checks are pending: **A.4.3** (relative randomness and Sacks’s problem), **A.4.4** (perfect finite-join spectra), and **A.5.3** (hyperfiniteness for scattered singular rays). The original **§13.B.1** and **§13.B.2** also remain incomplete. No partial modules receive whole-result credit.
 
 The statement references below use the [published manuscript](https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf). The theorem labels and statements in this batch are unchanged from the source revision used for formalization. This is partial coverage, not a proof of every result in a listed section. Each row uses stock Lean 4.35.0 and pinned Mathlib with no nonstandard axioms. This is local Lean verification, not a hosted Palomar verdict.
 
