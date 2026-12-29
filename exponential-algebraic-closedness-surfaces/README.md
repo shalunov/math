@@ -35,6 +35,10 @@ Assume the local numerical hypothesis L3: every finite starting tuple extends to
 
 [Checked Lean partial toward Theorem 2A](lean/preserved-codex/theorem-2a-endpoint-torsion/README.md): algebraic-endpoint reduction and separated torsion tests under their stated hypotheses. This is not a verification of L3 or of Theorem 2A.
 
+## Rank-five companion (conditional)
+
+[Strong exponential-algebraic closedness through rank five](strong-eac-rank-five/README.md) proves a broader generic-existence conclusion under the numerical complex Schanuel inequality, with the supporting proof sources included. It does not replace the cylinder theorem’s smooth transverse density conclusion or the unconditional theorems in this paper. The companion is not Lean-formalized.
+
 ## Theorem K.1: generic exponential points in the strictly rotund cylinder
 
 Assuming the numerical complex Schanuel inequality, for each field of definition of finite transcendence degree, a strictly rotund fourfold in the cylindrical case of Appendix A has a Zariski-dense set of smooth transverse exponential points generic over that field. Here the additive image has dimension three, the space of torus characters algebraic over its function field has rank two, and the corresponding annihilator acts by additive translations on the image. The proof confines the nongeneric points on one open set to a single finite-dimensional rational span and compares its counting bound with the zeros on the same moving cover used in Appendix A.
