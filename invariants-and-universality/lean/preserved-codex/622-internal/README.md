@@ -1,6 +1,6 @@
 # Well-ordered aggregation in internal ZF models (§6.2.2)
 
-[Printed proof](../../../Source/Choice-on-Quotients.tex#L97-L193) · [Checked aggregate](IU622OrderedAggregate.lean#L18) · [Original verification](receipts.json)
+[Printed proof](https://github.com/shalunov/math/blob/60a40481d464209a380fbf29c9d0bfeb2e46e970/invariants-and-universality/Source/Choice-on-Quotients.tex#L163-L195) · [Checked aggregate](IU622OrderedAggregate.lean#L18) · [Original verification](receipts.json)
 
 The checked construction makes one internally coded ordered table of all finite arities with countable last sections, gives finite witnesses using internal induction, characterizes all tagged restrictions via the same table, and splits an already supplied internal continuous Cantor injection into two copies. The result is interpreted with actual model graphs and Separation/Replacement, not externally standard natural numbers.
 

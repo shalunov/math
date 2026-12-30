@@ -1,6 +1,6 @@
 # §13.B.1 · Scoped forcing and graph-test proofs
 
-**Partial result. No numbered credit.** The checked endpoints concern one application of the forcing at a supplied ground. The relative consistency theorem remains open. There is no assumption of (BT), large-cardinal preservation, determinacy, or a model realizing the desired conclusion in the new proofs.
+**Scope.** The checked endpoints concern one application of the forcing at a supplied ground. See the [complete relative consistency theorem](../13b1-positive-borel/README.md) for the full iteration and conclusion. There is no assumption of (BT), large-cardinal preservation, determinacy, or a model realizing the desired conclusion in the new proofs.
 
 ## Print
 
@@ -44,8 +44,6 @@ bash verify.sh
 The script requires an unused `check` output directory and a stock-only `LEAN_PATH`. It verifies `deps/` against the Git blob IDs in `public-pins.txt`. The original public files are present, so normal verification uses no network. It compiles `providers` in order, then `modules` in order. The proof sources contain no custom axioms, admitted proofs or native decision oracles. No generated olean is distributed.
 
 The logs are from trust level zero with one compiler job, strict implicit settings, and warnings as errors. `leanchecker -v` replays each named new module separately. `Audit.lean` prints the axioms of 213 named theorems and three expanded endpoint types. `audit.py` verifies name coverage and the axiom allowlist. Separately, `KernelCheck.lean` reads the audited roots, follows their constant dependencies, rejects unsafe or partial dependencies and other axioms, and sends the closure to Lean's stock `Kernel.Environment.replay` from `mkEmptyEnvironment` at trust zero. It checks the returned type of each root. This tool is never imported in a proof. See `logs/kernel.log` for the replay of 25,017 declarations and `logs/axioms.log` for all individual results. Scope of the empty-kernel check is the named theorem closure. It excludes unrelated imported library declarations.
-
-No public repository, index, claim roster or release was changed.
 
 ### Public-source release
 

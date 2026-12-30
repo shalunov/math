@@ -6,7 +6,7 @@
 
 **[89 open problems answered in full; 25 partial or restricted answers](Count-and-scope.md)**
 
-[Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Full index of open problems and solutions (PDF, p. iv)](Invariants-and-Universality.pdf#page=4) · [TeX sources](Source/)
+[Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Full index of open problems and solutions (PDF)](Invariants-and-Universality.pdf#nameddest=chapter*.3) · [TeX sources](Source/)
 
 ## The restriction theory
 
@@ -18,17 +18,17 @@ $$t(a,b)=\min\{j\le a:j+b>a\}.$$
 
 The book proves that **every Borel homomorphism from $J_a$ to $H$ has a fiber carrying $J_b$ if and only if $J_{t(a,b)}\not\le_B H$**, with ordinal addition in the threshold. In particular, every Borel homomorphism from $J_a$ to a strictly lower analytic degree has a fiber carrying $J_a$ exactly for heights $a$ that are powers of $\omega$ (regularity). These are also precisely the prime and uniformly prime jumps.
 
-The proof canonizes countably many analytic coarsenings simultaneously on one copy of a jump. Each coarsening becomes a prefix comparison in a single diagram of countable rosters. This yields an exact calculus of conditional observations: ordinal inequalities determine the maximal Borel degree forced in a common fiber. For countably many rules one family of Borel kernels attains all the bounds at once. The same calculus supplies quantitative results for invariant choice, fixed-marginal probability tests and homogeneous restrictions.
+The proof canonizes countably many analytic coarsenings simultaneously on one copy of a jump. Each coarsening becomes a prefix comparison in a single diagram of countable rosters. This yields an exact calculus of conditional observations: ordinal inequalities determine the maximal Borel degree forced in a common fiber. A rule $(S,T,H)$ bounds the degree of answers indexed by $T$ by $H$ after fixing the answers indexed by $S$. Put $I_0$ equal to the one-point relation and $I_e=J_e$ for $e>0$. One family of Borel kernels attains all the bounds at once if only countably many distinct $T$ occur among rules for which $\{e\le a:I_e\le_B H\}$ has no maximum; the number of conditioning sets $S$ is unrestricted. The same calculus supplies quantitative results for invariant choice, fixed-marginal probability tests and homogeneous restrictions.
 
 ## Selected problems resolved
 
 | Problem | Answer | Book result |
 | --- | --- | --- |
 | [Shani, Conjecture 1.25 and Question 1.30](https://arxiv.org/abs/2405.18360v1) | At every positive countable jump height, every nonmeager Borel set in the injective diagram presentation carries the full degree; the regular jumps are exactly those whose positive countable heights are powers of $\omega$. | 4.4.1, 4.3.2 |
-| [Clemens, Question 6.1](https://arxiv.org/abs/2006.00162v2) | The homogeneous Borel targets of the first jump under invariant Borel pair colorings are precisely the pinned Borel degrees below it. | 3.4.1 |
-| [Kechris–Wolman, Conjecture 1.15](https://arxiv.org/abs/2405.15111v3) | Equality of countable ranges admits invariant countable Borel choice for nonempty $K_\sigma$ sections, but is not essentially countable and fails the positive-measure and nonmeager section tests. | 9.1.1 |
+| [Clemens, Question 6.1](https://arxiv.org/abs/2006.00162v2) | The targets below the first jump that always admit a monochromatic copy for invariant Borel pair colorings are precisely the pinned degrees (every virtual class has a ground-model representative). | 3.4.1 |
+| [Kechris–Wolman, Conjecture 1.15](https://arxiv.org/abs/2405.15111v3) | Equality of countable ranges admits invariant countable Borel choice for nonempty sections that are countable unions of compact sets, but is not Borel reducible to a countable Borel equivalence relation and fails the positive-measure and nonmeager section tests. | §9.1, “Equality of enumerated sets” (following Theorem 9.1.1) |
 | [Lutz–Siskind, Question 4](https://arxiv.org/abs/2305.19646v3) | Under determinacy, the weak Rudin–Keisler degree of Martin measure contains no other ultrafilter on the Turing degrees. | §8.3 |
-| [Jaffe, Conjecture 1.1](https://arxiv.org/abs/2207.14239) | Attainment on both sides of the coupling duality for Borel equivalence relations with both marginals fixed. | 10.6.2 |
+| [Jaffe, Conjecture 1.1](https://arxiv.org/abs/2207.14239) | Attainment on both sides of the coupling duality for Borel equivalence relations with both marginals fixed. | Corollary 10.6.2 and its following application |
 | [Grebík–Higgins, Question 6.1](https://arxiv.org/abs/2411.08797v1) | Finite Borel asymptotic dimension is $\boldsymbol{\Sigma}^1_2$-complete even for hyperfinite forests of maximum degree at most three. | A.1.1 |
 | [Thornton, Problem 43 (complexity conjecture)](https://arxiv.org/abs/2507.03972v1) | In the weak topology, the set of squares in the Lebesgue automorphism group is $\boldsymbol{\Sigma}^1_1$-complete. | A.2.1 |
 | [Sacks's degree-invariant Post problem, as stated by Walsh](https://doi.org/10.1017/bsl.2025.10137) | No single oracle enumeration index chooses a Turing degree invariantly and strictly between the input degree and its jump on every input. | A.4.3 |
@@ -40,19 +40,19 @@ The proof canonizes countably many analytic coarsenings simultaneously on one co
 - **Martin's conjecture, Part II (A.4.5):** under ZF+AD+DC, or in ZFC for maps with Borel lifts, an invariant map above the identity on a cone dominates the first jump exactly when, for cofinally many inputs $y$, its output and $y'$ compute a common real Martin–Löf random relative to $y$. In particular, no invariant map stays strictly between the identity and first jump on a cone.
 - **Weiss's conjecture (A.5.3):** pointwise Borel hyperfiniteness for Grigorchuk actions with scattered singular rays.
 - **Lutz–Siskind, Question 5 (§8.3):** under AD, the Baire ultrafilter is not Rudin–Keisler below Martin measure; the Lebesgue case is not resolved here.
-- **Wang, Open Problem 6 (§13.2):** a smooth centrally symmetric planar probability law whose scalar projections are all 3-completely mixable, but which is not itself 3-completely mixable.
+- **Wang, Open Problem 6 (§13.2):** a smooth centrally symmetric planar probability law whose every linear projection admits three variables with that marginal law summing to a constant, although the planar law itself admits no such triple.
 
 The [conservative count and credit ledger](Count-and-scope.md) excludes direct prior-only deductions and double-counted corollaries from the full-answer count. The partial-answer count records scoped results and individual clauses separately where appropriate. Neither count asserts publication priority or a number of independent proof methods.
 
 ## Other principal results
 
-- **Borel classification.** For a Borel action of a Polish group, one enlarged Borel action receives every Borel homomorphism with smooth inverse-class fibers as a reduction over the original action. Orbits project bijectively onto the original orbits. If a Borel homomorphism $E\to F$ has smooth fibers (each restricted relation is classifiable by reals), then $E\le_B F$ when $F$ is a countable Friedman–Stanley jump, the countable product $E_3=E_0^\omega$ of eventual equality, or Shani’s pointwise countable product $E_\Pi$. This implication can fail for other countable Borel base relations.
+- **Borel classification.** For a Borel action of a Polish group, one enlarged Borel action receives every Borel homomorphism with smooth inverse-class fibers as a reduction over the original action. Orbits project bijectively onto the original orbits. If a Borel homomorphism $E\to F$ has smooth fibers (each restricted relation is classifiable by reals), then $E\le_B F$ when $F$ is a countable Friedman–Stanley jump, the countable product $E_3=E_0^\omega$ of eventual equality on binary sequences, or Shani’s pointwise countable product $E_\Pi$ (defined in §9.4). This implication can fail for other countable Borel base relations.
 - **Measure extensions and transport.** For compact convex sets, affine product decompositions admit a common refinement, giving uniqueness and cancellation of prime factors and cancellation of finite powers. For a finite countably additive measure on one $\sigma$-algebra, the family of positive finitely additive extensions to the $\sigma$-algebra generated together with another is Banach weakly compact exactly when every extension is countably additive. For a product-measurable equivalence relation, entropy-regularized coupling with disagreement cost has a unique optimizer determined by a scalar equation in the common class masses, and an attained dual. Further results give an observable criterion for interval censoring and quantitative bounds for invariant choice and transport.
 - **Universality.** The book gives universality thresholds for functions, algebras, graphs and topological groups, distinguishing induced, isometric and valency-preserving embeddings, including at singular cardinals.
-- **Turing degrees and hyperfiniteness.** Every Borel action of a countable nilpotent-by-polycyclic group has a hyperfinite orbit relation, with arbitrary stabilizers (A.1.3). The partial answers above do not resolve the full Martin or Weiss conjectures.
+- **Turing degrees and hyperfiniteness.** Every Borel action of a countable nilpotent-by-polycyclic group, with arbitrary stabilizers, has an orbit relation that is an increasing union of finite Borel equivalence relations (A.1.3). The partial answers above do not resolve the full Martin or Weiss conjectures.
 
 ## Formalization and reproduction
 
-The book is AI-assisted mathematical research. The [Lean 4.35.0 formalization](lean/) and [result-to-proof ledger](lean/Recent-coverage.md) contain checked proofs, exact endpoint scopes and replay instructions. Numbered-result coverage is distinct from verifying every unnumbered passage, specialist peer review, or Palomar registration.
+The book is AI-assisted mathematical research. The [Lean 4.35.0 formalization](lean/) and [result-to-proof ledger](lean/Recent-coverage.md) contain checked proofs, exact endpoint scopes and replay instructions. The coverage badge counts numbered results with recorded successful Lean checks. Verification records distinguish original source and kernel checks from a separate independent replay; a uniform independent replay of every package is not claimed. This is distinct from verifying every unnumbered passage, specialist peer review, or Palomar registration.
 
 To build the PDF from this directory, run `bash Source/build.sh` with pdfLaTeX, Latin Modern, and the standard TeX Live LaTeX packages installed. The script writes `Source/Invariants-and-Universality.pdf`; it does not replace the top-level published PDF.

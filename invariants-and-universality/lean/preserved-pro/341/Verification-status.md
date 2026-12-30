@@ -1,0 +1,7 @@
+# Verification status: Gregory's theorem and countability hull (§§3.4.1–3.4.2)
+
+The proved statements are linked from the [numbered-result proof index](../../Recent-coverage.md). This package preserves the original checked sources and verification summary, including the [Gregory audit](src/GregoryAudit.lean) and the [printed first-jump theorem](src/IUGregoryActualPrintedFirstJumpLiteralScope.lean#L23-L31).
+
+The original package reports successful compilation and a separate Lean kernel replay of 490 modules (6,700 safe constants, including 4,189 theorem constants), with only standard Lean axioms in the named results. The compilation had 112 reported warning lines; it was not a warnings-as-errors build. An independent source audit matched the printed statement and both Γ arguments. **An independent repeat of this package's Lean verification on the preservation runner has not been completed.** The original raw compiler and kernel transcripts are not included in this preserved source package; the checker source, exact source order and reported verification summary are retained.
+
+For reproduction, use the instructions in the [original package notes](README.md), including the pinned Lean and Mathlib versions, [stock imports](stock.txt), [module order](order), and [kernel replay source](KernelReplay.lean). Compile in isolation; do not combine the package with other proof groups that reuse module names. The original README and [preserved checksum manifest](PRESERVED-SHA256SUMS) remain unchanged.

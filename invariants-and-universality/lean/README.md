@@ -1,12 +1,12 @@
 # Lean formalization of all numbered results
 
-Use the [numbered-result proof index](Recent-coverage.md) to find each Lean statement, source package, and replay record for the [monograph](../Invariants-and-Universality.pdf). [Supplementary proof components](Supplementary-components.md) also identifies auxiliary results and examples. Numbered-result coverage is distinct from verification of every unnumbered passage, peer review, or Palomar registration.
+Use the [numbered-result proof index](Recent-coverage.md) to find each Lean statement, source package, and replay record for the [monograph](../Invariants-and-Universality.pdf). [Supplementary proof components](Supplementary-components.md) also identifies auxiliary results and examples. Numbered-result coverage counts endpoints with recorded successful checks in Lean. Independent replay coverage is a separate matter: some packages preserve original verification summaries and independently reviewed source without a second replay on the preservation runner. It does not imply verification of every unnumbered passage, peer review, or Palomar registration.
 
 ## Replay
 
 Use stock Lean **4.35.0**. The committed Lake manifest pins Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679` and fixes all inherited packages.
 
-Proofs are organized into independently replayable source groups and standalone packages. There is no single replay command for the entire monograph. Follow the command or package instructions linked from the proof index. The top-level `replay.sh` supports the following groups; run these commands from this directory.
+Proofs are organized into independently replayable source groups and standalone packages. There is no single replay command for the entire monograph. Follow the live command or package instructions linked from the proof index. The [source replay guide](Source-replay-guide.md) and [route inventory](Replay-availability.tsv) provide the current procedure for every numbered result, distinguishing existing replay commands, statically validated source-recompilation plans, and package-specific procedures. The historical source records preserve the verification evidence and original input identities; some are not standalone runnable recipes. The top-level `replay.sh` supports the following groups; run these commands from this directory.
 
 | Group | Command | Source |
 | --- | --- | --- |

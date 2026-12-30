@@ -1,6 +1,6 @@
 # §17.1.2 · represented graph predicates on the matched products
 
-**Status**  Conditional graph transfer on both original products. The extension-existence and internal arithmetic clauses of the printed theorem remain open.
+**Scope.** Conditional graph transfer on both original products. This component does not establish extension existence or internal arithmetic. See the [complete numbered-result proof index](../../Recent-coverage.md) for the complete theorem.
 
 ## Exact inputs
 

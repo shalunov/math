@@ -3,13 +3,13 @@
 This directory contains complete Lean proofs of two numbered theorems.
 The verification source is pinned at
 [8b49197a](https://github.com/shalunov/math/tree/8b49197a581e31377c7a8b7df946a8bd8f20e68a/invariants-and-universality/lean).
-The table uses the pinned Edition VIII printed and PDF page numbers.
+The proof-source pin preserves the original verification inputs. The theorem links below refer to the current monograph.
 See the [complete proof index](../Recent-coverage.md) for other numbered results.
 
-| Theorem | 422-page VIII location | Final Lean endpoints |
-| --- | --- | --- |
-| 13.3.2, **Measurable tests** (`geo:const-borel`) | printed p. 249, PDF page 266 | `InvariantsUniversality.Transport.BorelTests.measurable_tests_unrestricted_iff`, `measurable_tests_diffuse_iff` |
-| 14.4.1, **One target** (`tr:thm:onetarget`) | printed p. 274, PDF page 291 | `InvariantsUniversality.Transport.OneTarget.one_target_fairCantor` (full statement); also `one_target_exact_worst_gap` and `one_target_all_three` for any atomless standard Borel spare |
+| Theorem | Final Lean endpoints |
+| --- | --- |
+| [13.3.2 — Exact attainment criteria for Borel moment constraints](../../Invariants-and-Universality.pdf#nameddest=theorem.13.3.2) | `InvariantsUniversality.Transport.BorelTests.measurable_tests_unrestricted_iff`, `measurable_tests_diffuse_iff` |
+| [14.4.1 — Exact worst deterministic shortfall with a spare-coordinate embedding](../../Invariants-and-Universality.pdf#nameddest=theorem.14.4.1) | `InvariantsUniversality.Transport.OneTarget.one_target_fairCantor` (full statement); also `one_target_exact_worst_gap` and `one_target_all_three` for any atomless standard Borel spare |
 
 13.3.2 treats all Borel input relations, not just equivalences: it
 characterizes arbitrary feasible bounded Borel tests and, separately,

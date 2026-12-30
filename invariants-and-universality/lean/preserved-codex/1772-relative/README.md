@@ -1,6 +1,6 @@
 # §17.7.2 • Actual membership interpretation
 
-This is a source delta and checked interpretation theorem. The whole numbered result remains open.
+This package checks an interpretation theorem. See the [complete numbered theorem](../1772-whole-prescribed-local-failures/README.md).
 
 The entrypoint is `MixedBV.Ground.Relative.uni_val_mixed_interpretation` in `IU1772Relative.lean`. Its strict application is in `Check.lean`, with the full checked type and central definitions in `logs/endpoint.txt`. All new declarations below are in the namespace `MixedBV.Ground.Relative`.
 

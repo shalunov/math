@@ -1,6 +1,6 @@
 # All five minima over arbitrary Boolean names (§17.7.2)
 
-[Printed text](../../../Source/Boundary-of-Universality.tex#L5267-L5386) · [Checked source](IU1772Internal.lean#L71) · [Original verification](logs/status.txt)
+[Printed text](https://github.com/shalunov/math/blob/60a40481d464209a380fbf29c9d0bfeb2e46e970/invariants-and-universality/Source/Boundary-of-Universality.tex#L5280-L5398) · [Checked source](IU1772Internal.lean#L71) · [Original verification](logs/status.txt)
 
 The same actual locked product, stations and original Boolean conclusions now give all five exact minima for internal W-name vertex sets, indexed families and relational maps. Pointwise graph interpretations do not furnish a transitive generic extension with the required representation and cardinal-truth theorem. This is a scoped result and does not change the numbered coverage count.
 

@@ -1,6 +1,6 @@
 # Invariants and Universality: count and scope
 
-**89 full distinct answers to open problems; 25 partial or restricted answers.** The ledger also records ten prior-only deductions, five duplicate or specialization entries, and one unresolved question. It does not claim publication priority or 89 independent proof methods.
+**89 full distinct answers to open problems; 25 partial or restricted answers.** This is a conservative count of answers to published questions, not a theorem count or a claim of publication priority. A full answer resolves the cited question in its stated setting. A partial answer proves a restricted case, an individual clause, or a precise result under additional assumptions. Prior-only deductions and overlapping formulations are recorded separately, not counted twice. The [book’s problem index](Invariants-and-Universality.pdf#nameddest=chapter*.3) links sources to the proofs and their applications; the [Lean proof index](lean/Recent-coverage.md) links numbered theorems to their formal statements.
 
 - **F:** a distinct established question answered in the stated setting, beyond a direct prior-only deduction.
 - **P:** an answer from earlier results or a direct deduction from prior machinery.
@@ -10,7 +10,13 @@
 
 MO denotes MathOverflow; LMSW denotes Larson, Miller, Steprāns and Weiss.
 
-The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. Under the historical Kechris–Louveau countable chain condition (ccc) convention, the earlier Clemens 3.1 entry also fits the same theorem; that overlap does not give a second full count. The problem index is organized by topic; identifiers below are stable cross-references. Shani’s question following Definition 4.18 concerns the literal starred pointwise countable product (PCP*) presentations, with countable coordinate projections of each class; the theorem compares them to Shani’s pointwise countable product EΠ. The smooth-fiber result for countable products and the failure at E₀ fibers for the E₃ base are complementary results, not an additional full answer; Shani already refuted the general Kanovei–Zapletal conjecture.
+### Three examples of the counting convention
+
+- [Calderoni–Motto Ros, Question 4.5(6)](https://arxiv.org/pdf/2506.08217v1#page=20) asks whether eventual equality of sequences of reals can be Borel reduced to an idealistic analytic equivalence relation. Their definition assigns a proper σ-ideal to each class and requires the countable chain condition (there is no uncountable family of pairwise disjoint positive sets). Theorem 2.5.1 proves the stronger collapse-to-one-class result for eventual equality and its countable power. Corollary 2.5.2 gives the requested obstruction. This also answers [Clemens, Question 3.1](https://arxiv.org/pdf/2006.00162v2#page=9) under the convention with the chain condition, but does not cover the alternative definition omitting it. The ledger therefore counts Calderoni–Motto Ros as F and Clemens as S, rather than as a second full answer.
+- [Shani’s question following Definition 4.18](https://people.math.harvard.edu/~shani/Papers/countable-products.pdf#page=19) asks about starred pointwise countable product (PCP*) presentations: Borel restrictions of countable products of Borel equivalence relations with countable raw coordinate projections of every class. Corollary 9.4.6 constructs such a relation not Borel reducible to Shani’s relation EΠ, which compares the ranges at every level of iterated enumerations of representatives. It answers that specific question, not a broader conjecture about all product relations.
+- The smooth-fiber theorem for countable products gives a positive reduction result when each inverse-class relation is classifiable by reals. The contrasting example fixes the base as E₃ (the countable product of eventual equality of bit sequences) and the inverse-class degree as E₀ (eventual equality of bit sequences). These complementary results are not another full answer to the general product-space conjecture attributed to Zapletal, which [Shani had already refuted](https://doi.org/10.4153/S0008439525000463).
+
+The problem index is organized by topic. The identifiers below are stable cross-references; the classification letters record the counting decision for each cited formulation.
 
 | Entry | Class | Source wording or locus | Book result | Stable proof label |
 | --- | --- | --- | --- | --- |

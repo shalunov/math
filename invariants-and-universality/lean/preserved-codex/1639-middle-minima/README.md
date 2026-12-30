@@ -18,7 +18,7 @@ For **every** equation name V and each t in Bool, write N for the Boolean value 
 | ℵ₃ | N ⊓ Fᶜ |
 | ℵ₄ | F |
 
-For t = true, the hosts satisfy the variety. For t = false, the hosts may be arbitrary groups. [The named minimum](/invariants-and-universality/lean/preserved-codex/1639-named/src/GroupMinima1639.lean#L15) includes survival of the indicated cardinal, a family of the required size, and exclusion of every shorter ordinal name. [Prices](src/ThreeMinima1639.lean) also proves attainment on each nonzero condition p. If p meets F the minimum for that whole condition is ℵ₄. If p avoids F and meets N it is ℵ₃. If p avoids N it is 1. These results include a witness set of W-names, the least cardinal for the set test, the least cardinal for the indexed test, and the equality with the indexed infimum.
+For t = true, the hosts satisfy the variety. For t = false, the hosts may be arbitrary groups. [The named minimum](../1639-named/src/GroupMinima1639.lean#L15) includes survival of the indicated cardinal, a family of the required size, and exclusion of every shorter ordinal name. [Prices](src/ThreeMinima1639.lean) also proves attainment on each nonzero condition p. If p meets F the minimum for that whole condition is ℵ₄. If p avoids F and meets N it is ℵ₃. If p avoids N it is 1. These results include a witness set of W-names, the least cardinal for the set test, the least cardinal for the indexed test, and the equality with the indexed infimum.
 
 ## The new middle upper bound
 
@@ -31,7 +31,7 @@ For t = true, the hosts satisfy the variety. For t = false, the hosts may be arb
 
 ## Remaining interpretation
 
-The unchanged [signed preparation](/invariants-and-universality/lean/preserved-codex/1639-named/src/NamedEntry1639.lean#L18) uses the real `IU1635.uni_locked_block_complete` with (ν, Λ, θ) = (ℵ₁, ℵ₂, ℵ₄). It produces one signed g with `IU1635.Universal g.Full (Order.succ ℵ₁) g.host`, `IU1635.Powers g.Full (ℵ_ 2) (ℵ_ 4) ℵ₁` and `IU1635.Guesses g.Full (ℵ_ 2) ℵ₁ (IU1635.ladderSet (ℵ_ 2) ℵ₁)`. These concern names and Boolean values over g.Full.
+The unchanged [signed preparation](../1639-named/src/NamedEntry1639.lean#L18) uses the real `IU1635.uni_locked_block_complete` with (ν, Λ, θ) = (ℵ₁, ℵ₂, ℵ₄). It produces one signed g with `IU1635.Universal g.Full (Order.succ ℵ₁) g.host`, `IU1635.Powers g.Full (ℵ_ 2) (ℵ_ 4) ℵ₁` and `IU1635.Guesses g.Full (ℵ_ 2) ℵ₁ (IU1635.ladderSet (ℵ_ 2) ℵ₁)`. These concern names and Boolean values over g.Full.
 
 For that same g an interpretation must supply the following literal arguments together **inside the intermediate universe** where the Cohen proof runs. These are the binders of `named_three_levels`.
 
@@ -46,7 +46,7 @@ For that same g an interpretation must supply the following literal arguments to
 
 A flat implication to these statements in the GCH ground universe would contradict its powers. The existing [§16.3.6 construction](https://github.com/shalunov/math/blob/20c85d4946d403a572a096174cfb6f3b859b6839/invariants-and-universality/lean/preserved-codex/1636-receiver/src/IU1636Locked.lean#L48) has [θ fixed to ℵ₃](https://github.com/shalunov/math/blob/20c85d4946d403a572a096174cfb6f3b859b6839/invariants-and-universality/lean/preserved-codex/1636-scoped/src/IU1636Application.lean#L21). Its Boolean output and ordinary receiver have different base types. This delivery imports no §16.3.6 specialization.
 
-The new result ends at the full Boolean statement for the second step. The earlier [ordinary realization](/invariants-and-universality/lean/preserved-codex/1639-named/src/Comparisons1639.lean#L34) remains separately available. A two-valued reading requires the following arguments together in the final universe.
+The new result ends at the full Boolean statement for the second step. The earlier [ordinary realization](../1639-named/src/Comparisons1639.lean#L34) remains separately available. A two-valued reading requires the following arguments together in the final universe.
 
 ```lean
 (hc : (2 : Cardinal.{u}) ^ ℵ₀ = ℵ_ 3)

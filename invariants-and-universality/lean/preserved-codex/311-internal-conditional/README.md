@@ -1,6 +1,6 @@
 # One copy, §3.1.1, internal ZF+AD work
 
-**Conditional V0. The complete numbered theorem is open.** There is no declaration named `IU311Internal.printed_canonical_3_1_1`. No ZFC join or whole credit is claimed.
+**Scope.** Conditional internal ZF+AD proof component. The declaration `IU311Internal.printed_canonical_3_1_1` is not part of this source package; the [complete theorem in both readings](../311-whole/README.md) is checked separately.
 
 The pinned original is [Canonical-Equivalences.tex, lines 14–191](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Canonical-Equivalences.tex#L14-L191), Git blob `1d028a0c2a0ed9245c28009f3adf898ee71ba9a0`. The theorem is at lines 54–76. The delivery contains only this development, its immutable public inputs and audit records.
 

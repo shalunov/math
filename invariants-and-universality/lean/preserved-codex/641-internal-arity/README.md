@@ -1,6 +1,6 @@
 # Theorem 6.4.1 · internal arity proofs and remaining inputs
 
-**Partial result.** The printed theorem remains open. The name `IU641.printed_CM203_arity_6_4_1` is undeclared. The definition `IU641.FO.CM203` records the requested conclusion. There is no proof of `∀ M : IU823FO.Model, IU823FO.AD M → IU641.FO.CM203 M` here.
+**Scope.** Internal arity proof component. The definition `IU641.FO.CM203` records the target conclusion; the declaration `IU641.printed_CM203_arity_6_4_1` is not part of this package. See the [complete numbered theorem](../641-whole/README.md).
 
 [Statement and proof, lines 4–161](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/quotient-arity.tex#L4-L161) at commit `6fcbf322f7427c66d562949b1380a8b2cf5c36c9`, Git blob `33520b8b4d0f9249aa374f4815156cf46226d8aa`.
 

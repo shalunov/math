@@ -2,7 +2,7 @@
 
 [`IU13B2.Dyadic.InternalTree.Loom.reflected_consistency`](src/WeftReflectedWorld.lean#L49) proves relative consistency from existence of a model with a Woodin cardinal. The common final model retains a Woodin above its `ω₂` and has Assertion I, dyadic agreement and actual reflected intermediate forcing systems. The shorter models over those stages have generics and the checked trace results under the specified graph tests and assignments.
 
-This is not the full printed §13.B.2. The final and shorter-stage witnesses are separate. Internal sharp preservation, arbitrary-candidate shortening and final determinacy remain open.
+The final and shorter-stage witnesses in this component are separate. It does not establish internal sharp preservation, arbitrary-candidate shortening or final determinacy. See the [complete proof of §13.B.2](../13b2-positive-borel/README.md).
 
 The 270 exact reachable proof modules were compiled with warnings as errors and checked separately by the named Lean kernel checker. The original compiler, named kernel, statement and standard-axiom records are in `evidence/`. See the terminal [strict record](evidence/14/receipts/ReflectedWorld-strict.log), [named kernel record](evidence/14/receipts/ReflectedWorld-kernel.log) and [statement record](evidence/14/receipts/ReflectedWorldStatements.log). No compiler objects are included.
 
