@@ -2,7 +2,7 @@
 
 [![Lean partial](https://img.shields.io/badge/Lean-partial%20formalization-blue.svg)](lean/)
 
-**Lean coverage: [430 of 432 numbered results](lean/Recent-coverage.md).** The remaining results are §13.B.1 and §13.B.2.
+**Lean coverage: [431 of 432 numbered results](lean/Recent-coverage.md).** Only §13.B.2 remains open in Lean.
 
 This research monograph develops a restriction theory for countable Friedman–Stanley jumps. Its fiber theorem characterizes when every Borel homomorphism from a given jump must have one fiber carrying a prescribed smaller jump. A universal smooth-fiber extension keeps the acting group and its stabilizers. Finite traces then give exact degree preservation for each countable Friedman–Stanley jump, the hyperfinite product $E_3$, and Shani’s pointwise countable product $E_\Pi$. The same fixed-degree assertion fails for some countable bases.
 
