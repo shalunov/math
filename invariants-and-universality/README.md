@@ -10,13 +10,13 @@
 
 ## The restriction theory
 
-The central contribution is a restriction theory for all countable Friedman–Stanley jumps. Starting with equality on the reals, these jumps successively classify countable sets of equivalence classes. A Borel reduction both preserves and reflects equivalence; a Borel homomorphism need only preserve it. The book determines how much of a jump must survive inside a fiber of such a homomorphism.
+The central contribution is a restriction theory for all countable Friedman–Stanley jumps. Let $J_0$ be equality on the reals; $J_{a+1}$ classifies countable sequences by their sets of $J_a$-classes, and at nonzero countable limits take the coordinatewise product of the earlier jumps. Write $E\le_B H$ if there is a Borel reduction, a map preserving and reflecting equivalence. A Borel homomorphism need only preserve equivalence; its fiber is the inverse image of a single target class. A fiber carries $J_b$ if $J_b$ Borel reduces to the relation restricted to that fiber.
 
 For positive countable ordinals $b\le a$ and an analytic equivalence relation $H$ on a nonempty standard Borel space, let
 
 $$t(a,b)=\min\{j\le a:j+b>a\}.$$
 
-The book proves that **every Borel homomorphism from $J_a$ to $H$ has a fiber carrying $J_b$ if and only if $J_{t(a,b)}\not\le_B H$**, with ordinal addition in the threshold. In particular, for positive countable $a$, the jump $J_a$ is regular, prime and uniformly prime exactly when $a$ is a power of $\omega$.
+The book proves that **every Borel homomorphism from $J_a$ to $H$ has a fiber carrying $J_b$ if and only if $J_{t(a,b)}\not\le_B H$**, with ordinal addition in the threshold. In particular, every Borel homomorphism from $J_a$ to a strictly lower analytic degree has a fiber carrying $J_a$ exactly for heights $a$ that are powers of $\omega$ (regularity). These are also precisely the prime and uniformly prime jumps.
 
 The proof canonizes countably many analytic coarsenings simultaneously on one copy of a jump. Each coarsening becomes a prefix comparison in a single diagram of countable rosters. This yields an exact calculus of conditional observations: ordinal inequalities determine the maximal Borel degree forced in a common fiber. For countably many rules one family of Borel kernels attains all the bounds at once. The same calculus supplies quantitative results for invariant choice, fixed-marginal probability tests and homogeneous restrictions.
 
@@ -36,8 +36,8 @@ The proof canonizes countably many analytic coarsenings simultaneously on one co
 
 ### Selected partial answers to major open problems
 
-- **Martin's conjecture, Part I (A.4.4):** in ZFC, for Turing-invariant maps with Borel lifts, exact perfect finite-join spectra on Turing cones; the resulting Part I implication assumes cofinal countability of incomparable outputs.
-- **Martin's conjecture, Part II (A.4.5):** a two-open-test characterization of first-jump domination for maps above the identity on a cone, and a first-jump interval dichotomy under ZF+AD+DC, with a ZFC Borel-lift version.
+- **Martin's conjecture, Part I (A.4.4):** in ZFC, any counterexample $F$ with a Borel lift would have, above every sufficiently high input degree $a$, a perfect set of pairwise incomparable outputs, all incomparable with $F(a)$. Every output on such a cone can also be realized by adjoining $k$ distinct members of a perfect family to the base $a$, for any $k\ge 2$, with shorter joins retaining $F(a)$.
+- **Martin's conjecture, Part II (A.4.5):** under ZF+AD+DC, or in ZFC for maps with Borel lifts, an invariant map above the identity on a cone dominates the first jump exactly when, for cofinally many inputs $y$, its output and $y'$ compute a common real Martin–Löf random relative to $y$. In particular, no invariant map stays strictly between the identity and first jump on a cone.
 - **Weiss's conjecture (A.5.3):** pointwise Borel hyperfiniteness for Grigorchuk actions with scattered singular rays.
 - **Lutz–Siskind, Question 5 (§8.3):** under AD, the Baire ultrafilter is not Rudin–Keisler below Martin measure; the Lebesgue case is not resolved here.
 - **Wang, Open Problem 6 (§13.2):** a smooth centrally symmetric planar probability law whose scalar projections are all 3-completely mixable, but which is not itself 3-completely mixable.
@@ -46,9 +46,9 @@ The [conservative count and credit ledger](Count-and-scope.md) excludes direct p
 
 ## Other principal results
 
-- **Borel classification.** A universal smooth-fiber extension preserves the acting group and stabilizers. Finite traces give exact degree preservation for countable Friedman–Stanley jumps, the countable product $E_3=E_0^\omega$ of eventual equality, and Shani's pointwise countable product $E_\Pi$; the analogous fixed-degree assertion fails over some countable bases.
-- **Measure extensions and transport.** The book relates the geometry of measure extensions to compactness, affine product structure, invariant selection, quota repair, and optimal coupling. On countable junction trees a common finite-head theorem links compact quota repair, entropy-regularized coupling, and common-copy regret under a finite-head approximation condition; the canonical entropy result applies without that condition. Further results include statistical tests for Banach weak compactness, a counterexample to 3-complete mixability despite 3-complete mixability of every scalar projection, and an observable criterion for interval censoring.
-- **Universality.** Exact thresholds and obstructions for universal functions, algebras, graphs, and topological groups distinguish genuinely different notions of embedding and universality, including at singular cardinals.
+- **Borel classification.** For a Borel action of a Polish group, one enlarged Borel action receives every Borel homomorphism with smooth inverse-class fibers as a reduction over the original action. Orbits project bijectively onto the original orbits. If a Borel homomorphism $E\to F$ has smooth fibers (each restricted relation is classifiable by reals), then $E\le_B F$ when $F$ is a countable Friedman–Stanley jump, the countable product $E_3=E_0^\omega$ of eventual equality, or Shani’s pointwise countable product $E_\Pi$. This implication can fail for other countable Borel base relations.
+- **Measure extensions and transport.** For compact convex sets, affine product decompositions admit a common refinement, giving uniqueness and cancellation of prime factors and cancellation of finite powers. For a finite countably additive measure on one $\sigma$-algebra, the family of positive finitely additive extensions to the $\sigma$-algebra generated together with another is Banach weakly compact exactly when every extension is countably additive. For a product-measurable equivalence relation, entropy-regularized coupling with disagreement cost has a unique optimizer determined by a scalar equation in the common class masses, and an attained dual. Further results give an observable criterion for interval censoring and quantitative bounds for invariant choice and transport.
+- **Universality.** The book gives universality thresholds for functions, algebras, graphs and topological groups, distinguishing induced, isometric and valency-preserving embeddings, including at singular cardinals.
 - **Turing degrees and hyperfiniteness.** Every Borel action of a countable nilpotent-by-polycyclic group has a hyperfinite orbit relation, with arbitrary stabilizers (A.1.3). The partial answers above do not resolve the full Martin or Weiss conjectures.
 
 ## Formalization and reproduction

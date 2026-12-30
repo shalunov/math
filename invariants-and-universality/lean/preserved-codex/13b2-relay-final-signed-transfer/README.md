@@ -1,6 +1,8 @@
 # §13.B.2: final-model transfer of the signed graph tests
 
-[`IU13B2.Dyadic.InternalTree.Loom.sign_consistency`](src/RelayRangeWorld.lean#L37) proves a checked partial toward [§13.B.2](../../../Source/Geometry-of-Measure-Extensions.tex#L3505-L3513). With the stated Silver-sentence and Woodin-consistency hypotheses, one actual extension retains a Woodin. In the same extension, using the same Silver parameter and readback, every graph satisfying the continuous-test and vertical-section conditions has both mounted sign descriptions. The transfer chooses one common closure point of internal cofinality ω₁ and keeps the same candidate, graph and presentations. The descriptive complexity of those sign definitions, sharp preservation, the game argument and the full printed consistency theorem are not asserted.
+This package records a supplementary proof component. The [numbered-result proof index](../../Recent-coverage.md) links the complete theorem and its verification.
+
+[`IU13B2.Dyadic.InternalTree.Loom.sign_consistency`](src/RelayRangeWorld.lean#L37) proves a checked partial toward [§13.B.2](https://github.com/shalunov/math/blob/f69dd683a549d4c7f792e6fa788f99b132173f5b/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3527-L3535). With the stated Silver-sentence and Woodin-consistency hypotheses, one actual extension retains a Woodin. In the same extension, using the same Silver parameter and readback, every graph satisfying the continuous-test and vertical-section conditions has both mounted sign descriptions. The transfer chooses one common closure point of internal cofinality ω₁ and keeps the same candidate, graph and presentations. The descriptive complexity of those sign definitions, sharp preservation, the game argument and the full printed consistency theorem are not asserted.
 
 ## Verification and replay
 

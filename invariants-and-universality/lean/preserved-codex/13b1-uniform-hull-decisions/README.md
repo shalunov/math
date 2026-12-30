@@ -1,8 +1,10 @@
 # §13.B.1: uniform hull decisions and matching traces
 
+This package records a supplementary proof component. The [numbered-result proof index](../../Recent-coverage.md) links the complete theorem and its verification.
+
 [`IU13B1.HullDecisions.original_uniform`](src/IU13BHDecOriginal.lean#L85) strengthens the earlier comparison on the actual projected generic. It retains the signed rejection and the first paired cut, and supplies a uniform plan for witnesses to the short hull's dense sets: the earlier trace determines a witness for generics with that same trace. [`IU13B1.HullDecisions.separate_matches`](src/IU13BHDecMatches.lean#L58) uses the supplied paired readings at cofinally many cuts, allowing a separate short completion at each cut. It obtains a filter with the matched trace without assuming that a union of independently chosen filters is generic.
 
-These are checked parts of the [printed proof](../../../Source/Geometry-of-Measure-Extensions.tex#L3393-L3491). The long generic through the new master with all required paired readings is not constructed. The reverse lift for arbitrary decoded candidates, uniform signed projections and both internal winning strategies remain open. This is not the consistency theorem.
+These are checked parts of the [printed proof](https://github.com/shalunov/math/blob/f69dd683a549d4c7f792e6fa788f99b132173f5b/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3425-L3513). The long generic through the new master with all required paired readings is not constructed. The reverse lift for arbitrary decoded candidates, uniform signed projections and both internal winning strategies are outside this component’s scope.
 
 ## Verification and replay
 
