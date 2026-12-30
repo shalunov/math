@@ -151,7 +151,7 @@ Use `bash verified/replay.sh transport` with the same Lean and Mathlib pins. Thi
 | 14.2.2 | [InvertibleDiffuseSampler](verified/InvertibleDiffuseSampler.lean) |
 | 14.2.3 | [PrintedLocalSpatialCharts](verified/PrintedLocalSpatialCharts.lean) |
 | 14.3.1 | [SlotsExact](verified/SlotsExact.lean) |
-| 14.3.2 | [SharpRepairFrontierSharpScope](verified/SharpRepairFrontierSharpScope.lean) |
+| 14.3.2 | [SharpRepairFrontierSharpScope](verified/SharpRepairFrontierSharpScope.lean), [Analytic subplans](verified/SharpRepairFrontierFractional.lean#L317-L329), [Partial-map frontier](verified/SharpRepairFrontierMaps.lean#L14877-L14900), [Sharp finite/diffuse examples](verified/SharpRepairFrontierSharp.lean#L695-L719) |
 | 14.4.2 | [ComputedObstruction](verified/ComputedObstruction.lean) |
 | 14.6.1 | [AnalyticDiffuseCase](verified/AnalyticDiffuseCase.lean) |
 | 14.6.2 | [OddOrbitFullGroup](verified/OddOrbitFullGroup.lean) |
@@ -181,7 +181,7 @@ Use `bash verified/replay.sh universality` with the same Lean and Mathlib pins. 
 | 15.5.2 | [UniformArrayPackingExact](verified/UniformArrayPackingExact.lean) |
 | 15.5.3 | [JointGroupsProductTransportExact](verified/JointGroupsProductTransportExact.lean) |
 | 17.8.1 | [JointGroupsSimultaneousExact](verified/JointGroupsSimultaneousExact.lean) |
-| 17.8.2 | [JointGroupsValencyPrueferExact](verified/JointGroupsValencyPrueferExact.lean) |
+| 17.8.2 | [JointGroupsValencyPrueferExact](verified/JointGroupsValencyPrueferExact.lean), [General divisible group](verified/JointGroupsNaturalGroupTailExact.lean#L115-L122) |
 
 ## Measure, transport, and decision rates
 
@@ -228,8 +228,8 @@ Run `bash verified/replay.sh algebra-followup` to rebuild this lane from source 
 | 16.1.3 | [EvaluatorEquivalenceExact](verified/followup/EvaluatorEquivalenceExact.lean) |
 | 16.1.4 | [EvaluatorLocalObstructionExact](verified/followup/EvaluatorLocalObstructionExact.lean) |
 | 16.2.2 | [KunenBorelShiftExact](verified/followup/KunenBorelShiftExact.lean) |
-| 16.2.3 | [CoordinateLiteralPrimeBasisExact](verified/followup/CoordinateLiteralPrimeBasisExact.lean) |
-| 16.2.4 | [LevelDivisionJointEvaluationExact](verified/followup/LevelDivisionJointEvaluationExact.lean) · [LevelDivisionAmbientBorelExact](verified/followup/LevelDivisionAmbientBorelExact.lean) |
+| 16.2.3 | [CoordinateLiteralPrimeBasisExact](verified/followup/CoordinateLiteralPrimeBasisExact.lean), [Torsion basic subgroup and reductions](verified/followup/CoordinateModuloEveryIntegerExact.lean#L135-L150) |
+| 16.2.4 | [LevelDivisionJointEvaluationExact](verified/followup/LevelDivisionJointEvaluationExact.lean) · [LevelDivisionAmbientBorelExact](verified/followup/LevelDivisionAmbientBorelExact.lean) · [Divisibility of level forms](verified/followup/LevelDivisionAlgebraExact.lean#L113-L117) |
 | 16.2.5 | [SuccessiveRootsExact](verified/followup/SuccessiveRootsExact.lean) |
 | 16.2.7 | [TopologicalBoundaryExact](verified/followup/TopologicalBoundaryExact.lean) |
 | 16.4.1 | [MissingColorsExact](verified/followup/MissingColorsExact.lean) |
