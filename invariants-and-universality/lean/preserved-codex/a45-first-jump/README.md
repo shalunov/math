@@ -26,7 +26,7 @@ The oracle programs use index n for written level n + 1. The left-c.e. name uses
 
 ## Pins and replay
 
-The private source and audit were read at original manuscript checkpoint revision `0ab11dc04a6ae2c4e722aa258edc30776b540ee8` under `martin/first-successor/2026-12-30`. SHA-256 of first-jump.tex is `f2e2992ad7eb83af74da45774fd253f76a45e0f5ab54f626a781ac500a6c757e`. SHA-256 of first-jump-audit.md is `41fcbbca2f1b36231acd20e3b8f9902453af455b5bc75f2516c291e2714385ac`. The public pin, stock pin, Lean and Mathlib versions are in [ABI.md](ABI.md).
+The following original manuscript checkpoint hashes are historical provenance only; they are not public replay inputs. The current printed theorem and the public Lean sources below suffice for the documented replay. The source and audit were read at original manuscript checkpoint revision `0ab11dc04a6ae2c4e722aa258edc30776b540ee8` under `martin/first-successor/2026-12-30`. SHA-256 of first-jump.tex is `f2e2992ad7eb83af74da45774fd253f76a45e0f5ab54f626a781ac500a6c757e`. SHA-256 of first-jump-audit.md is `41fcbbca2f1b36231acd20e3b8f9902453af455b5bc75f2516c291e2714385ac`. The public pin, stock pin, Lean and Mathlib versions are in [ABI.md](ABI.md).
 
 From a clean copy of this directory on x86-64 Linux with git, curl, zstd, make, tar, unzip and Python 3, run
 

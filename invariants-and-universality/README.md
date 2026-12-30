@@ -2,7 +2,7 @@
 
 *Borel reductions, invariant choice and embeddings*
 
-[![Lean 433/433](https://img.shields.io/badge/Lean-433%2F433%20numbered%20results-brightgreen.svg)](lean/)
+[![Lean 433/433 indexed](https://img.shields.io/badge/Lean-433%2F433%20indexed%20results-brightgreen.svg)](lean/)
 
 **[89 open problems answered in full; 25 partial or restricted answers](Count-and-scope.md)**
 
@@ -25,7 +25,7 @@ The proof canonizes countably many analytic coarsenings simultaneously on one co
 | Problem | Answer | Book result |
 | --- | --- | --- |
 | [Shani, Conjecture 1.25 and Question 1.30](https://arxiv.org/abs/2405.18360v1) | At every positive countable jump height, every nonmeager Borel set in the injective diagram presentation carries the full degree; the regular jumps are exactly those whose positive countable heights are powers of $\omega$. | 4.4.1, 4.3.2 |
-| [Clemens, Question 6.1](https://arxiv.org/abs/2006.00162v2) | The targets below the first jump that always admit a monochromatic copy for invariant Borel pair colorings are precisely the pinned degrees: if two independent forcing interpretations of a point name are equivalent, that name is forced equivalent to a point in the ground model. | 3.4.1 |
+| [Clemens, Question 6.1](https://arxiv.org/abs/2006.00162v2) | The targets below the first jump that always admit a monochromatic copy for invariant Borel pair colorings are precisely the pinned degrees: if a product forcing $P\times P$ forces the two interpretations of a $P$-name for a point to be equivalent, then $P$ forces the name equivalent to some ground-model point. | 3.4.1 |
 | [Kechris–Wolman, Conjecture 1.15](https://arxiv.org/abs/2405.15111v3) | Equality of countable ranges admits invariant countable Borel choice for nonempty sections that are countable unions of compact sets, but is not Borel reducible to a countable Borel equivalence relation and fails the positive-measure and nonmeager section tests. | §9.1, “Equality of enumerated sets” (following Theorem 9.1.1) |
 | [Lutz–Siskind, Question 4](https://arxiv.org/abs/2305.19646v3) | Under determinacy, an ultrafilter on the Turing degrees that is an image of Martin measure and has Martin measure as an image must equal Martin measure (the ultrafilter of sets containing a Turing cone). | §8.3 |
 | [Jaffe, Conjecture 1.1](https://arxiv.org/abs/2207.14239) | Attainment on both sides of the coupling duality for Borel equivalence relations with both marginals fixed. | Corollary 10.6.2 and its following application |
@@ -40,7 +40,7 @@ The proof canonizes countably many analytic coarsenings simultaneously on one co
 - **Martin's conjecture, Part II (A.4.5):** under ZF+AD+DC, or in ZFC for maps with Borel lifts, an invariant map above the identity on a cone dominates the first jump exactly when, for cofinally many inputs $y$, its output and $y'$ compute a common real Martin–Löf random relative to $y$. In particular, no invariant map stays strictly between the identity and first jump on a cone.
 - **Weiss's conjecture (A.5.3):** pointwise Borel hyperfiniteness for Grigorchuk actions with scattered active singular rays.
 - **Lutz–Siskind, Question 5 (§8.3):** under AD, the Baire ultrafilter is not Rudin–Keisler below Martin measure; the Lebesgue case is not resolved here.
-- **Wang, Open Problem 6 (§13.2):** a smooth centrally symmetric planar probability law whose every linear projection admits three variables with that marginal law summing to a constant, although the planar law itself admits no such triple.
+- **Wang, Open Problem 6 (§13.2):** a smooth centrally symmetric planar probability law whose projection onto every line admits three variables with that marginal law summing to a constant, although the planar law itself admits no such triple.
 
 The [conservative count and credit ledger](Count-and-scope.md) excludes direct prior-only deductions and double-counted corollaries from the full-answer count. The partial-answer count records scoped results and individual clauses separately where appropriate. Neither count asserts publication priority or a number of independent proof methods.
 
@@ -53,6 +53,6 @@ The [conservative count and credit ledger](Count-and-scope.md) excludes direct p
 
 ## Formalization and reproduction
 
-The book is AI-assisted mathematical research. The [Lean 4.35.0 formalization](lean/) and [result-to-proof ledger](lean/Recent-coverage.md) contain checked proofs, exact endpoint scopes and replay instructions. The coverage badge counts numbered results with recorded successful Lean checks. Verification records distinguish original source and kernel checks from a separate independent replay; a uniform independent replay of every package is not claimed. This is distinct from verifying every unnumbered passage, specialist peer review, or Palomar registration.
+The book is AI-assisted mathematical research. The [Lean 4.35.0 formalization](lean/) and [result-to-proof ledger](lean/Recent-coverage.md) contain checked proofs, exact endpoint scopes and replay instructions. The coverage badge counts indexed numbered results with recorded successful Lean checks; the ledger specifies endpoint scope, including the outstanding clause-level checks in §§3.2.2 and 3.2.3. Verification records distinguish original source and kernel checks from a separate independent replay; a uniform independent replay of every package is not claimed. This is distinct from verifying every unnumbered passage, specialist peer review, or Palomar registration.
 
 To build the PDF from this directory, run `bash Source/build.sh` with pdfLaTeX, Latin Modern, and the standard TeX Live LaTeX packages installed. The script writes `Source/Invariants-and-Universality.pdf`; it does not replace the top-level published PDF.

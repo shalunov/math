@@ -1,6 +1,6 @@
-# Lean formalization of all numbered results
+# Lean proof index and formalization
 
-Use the [numbered-result proof index](Recent-coverage.md) to find each Lean statement, source package, and replay record for the [monograph](../Invariants-and-Universality.pdf). [Supplementary proof components](Supplementary-components.md) also identifies auxiliary results and examples. Numbered-result coverage counts endpoints with recorded successful checks in Lean. Independent replay coverage is a separate matter: some packages preserve original verification summaries and independently reviewed source without a second replay on the preservation runner. It does not imply verification of every unnumbered passage, peer review, or Palomar registration.
+Use the [numbered-result proof index](Recent-coverage.md) to find each Lean statement, source package, and replay record for the [monograph](../Invariants-and-Universality.pdf). [Supplementary proof components](Supplementary-components.md) also identifies auxiliary results and examples. Numbered-result coverage counts indexed endpoints with recorded successful checks in Lean. The individual rows distinguish checked clauses, ambient conditional statements, and internal-model statements; §§3.2.2 and 3.2.3 identify remaining clause-level correspondence questions. Independent replay coverage is a separate matter: some packages preserve original verification summaries and independently reviewed source without a second replay on the preservation runner. It does not imply verification of every unnumbered passage, peer review, or Palomar registration.
 
 ## Replay
 

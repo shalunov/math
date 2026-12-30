@@ -13,7 +13,7 @@ A research monograph developing an exact restriction theory for countable Friedm
 
 **89 distinct open problems answered in full; 25 partial or restricted answers.** Among the answers are Shani's regular-jump question, Kechris–Wolman's invariant-choice conjecture, Jaffe's coupling-duality conjecture, Grebík–Higgins's bounded-degree complexity question, Thornton's automorphism-squares complexity conjecture, and Sacks's degree-invariant Post problem. The count and scope are documented in the [problem and credit ledger](invariants-and-universality/Count-and-scope.md).
 
-[Read the monograph (PDF)](invariants-and-universality/Invariants-and-Universality.pdf) · [Full index of open problems and solutions (PDF)](invariants-and-universality/Invariants-and-Universality.pdf#nameddest=chapter*.3) · [TeX sources](invariants-and-universality/Source/) · [Lean proof index](invariants-and-universality/lean/Recent-coverage.md). [![Lean 433/433](https://img.shields.io/badge/Lean-433%2F433%20numbered%20results-brightgreen.svg)](invariants-and-universality/lean/)
+[Read the monograph (PDF)](invariants-and-universality/Invariants-and-Universality.pdf) · [Full index of open problems and solutions (PDF)](invariants-and-universality/Invariants-and-Universality.pdf#nameddest=chapter*.3) · [TeX sources](invariants-and-universality/Source/) · [Lean proof index](invariants-and-universality/lean/Recent-coverage.md). [![Lean 433/433 indexed](https://img.shields.io/badge/Lean-433%2F433%20indexed%20results-brightgreen.svg)](invariants-and-universality/lean/)
 
 ## Standalone results
 
