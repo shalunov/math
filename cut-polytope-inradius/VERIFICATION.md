@@ -27,8 +27,8 @@ count and bit complexity are excluded.**
 
 ## Equality calculation on page 2
 
-The [research note](The-inradius-of-the-cut-polytope.pdf#page=2) has a
-scaling error in the equality sentence after Cauchy–Schwarz. At $V=3$ and
+The original [research note](https://github.com/shalunov/math/blob/c62707bcb9245d6c9e4d227ec2a81b48f535c424/cut-polytope-inradius/The-inradius-of-the-cut-polytope.pdf#page=2) had a
+scaling error in the equality sentence after Cauchy–Schwarz; the [current note](The-inradius-of-the-cut-polytope.pdf#page=2) incorporates the correction. At $V=3$ and
 $d=3/2$, the two norms are $3$ and $d$. The proportionality factor is
 $3/d=2$, not $3$. Hence $2|x_j|=2x_j^2$, so every nonzero entry has
 magnitude one. The squared row norm would be the integer number of such
