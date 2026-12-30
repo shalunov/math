@@ -55,5 +55,11 @@ The replay follows `build-order.txt` in a fresh temporary directory.
 `EPiSmooth` and `MarkedFinal` are separate terminal branches that
 define some of the same EΠ interfaces; do not co-import them.
 The endpoint axiom checks are in `Verify.lean` and `EPiSmooth.lean`.
-No compiled artifacts or proof exports are included. Verify the
-staged source and provenance files with `sha256sum -c SHA256SUMS`.
+No compiled artifacts or proof exports are included. From this
+directory, verify the current source package with
+`sha256sum -c CURRENT-SHA256SUMS`. The current manifest covers all 60
+modules in `build-order.txt`, the separate marked-roster lookup source,
+and the package documentation and licenses. It records source
+identity, not a fresh compilation. The original `SHA256SUMS` is
+preserved as the historical 50-module release record; its earlier
+README and build-order digests do not describe this expanded package.

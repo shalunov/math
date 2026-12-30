@@ -2,7 +2,7 @@
 
 Edition XIII has checked Lean proofs for **433 of 433** numbered results. This includes all 424 of the original targets, Theorem A.1.3, and Theorems A.4.1–A.4.5 and A.5.1–A.5.3. The original formalization assignments and build are unchanged.
 
-The final Edition XIII result, **§13.B.2**, is checked. No partial modules receive whole-result credit.
+The final Edition XIII result, **§13.B.2**, is checked. No partial modules receive whole-result credit. The numbered remarks 8.4.7, 15.3.6, 16.4.4, and 17.9.3 are excluded from the 433-result denominator; associated supplementary proofs remain available.
 
 Historical component descriptions, including earlier partial rows below, record the scope of their own verification checkpoint. They may describe steps as open that later complete endpoints have since proved. The numbered coverage count uses complete endpoints only; historical component descriptions and receipts remain unchanged.
 
@@ -166,7 +166,7 @@ Use `bash verified/replay.sh universality` with the same Lean and Mathlib pins. 
 | Book result | Endpoint source |
 | --- | --- |
 | 15.2.1 | [PrintedAbelianCyclicExhaustion](verified/PrintedAbelianCyclicExhaustion.lean) |
-| 15.3.1 | [JointGroupsSortedSignatureExact](verified/JointGroupsSortedSignatureExact.lean) |
+| 15.3.1 | [JointGroupsSortedSignatureExact](verified/JointGroupsSortedSignatureExact.lean), [General signature and ring case](verified/JointGroupsSameSigDisplayExact.lean#L42-L87) |
 | 15.3.2 | [JointGroupsCommonPureInjectiveExact](verified/JointGroupsCommonPureInjectiveExact.lean) |
 | 15.3.3 | [JointGroupsPrescribedCoefficientsExact](verified/JointGroupsPrescribedCoefficientsExact.lean) |
 | 15.3.4 | [General signature and finite acyclic bounds](verified/JointGroupsSortedCyclicBoundsExact.lean#L19-L61), [Power-cardinal specialization](verified/JointGroupsSortedPowerPaletteExact.lean#L36-L60) |
@@ -200,7 +200,7 @@ Run `bash verified/replay.sh measure-followup` to rebuild this lane from source 
 | 12.3.1 | [PrintedDecisionVertexCriterion](verified/followup/PrintedDecisionVertexCriterion.lean) |
 | 12.3.2 | [PrintedThreeStateOdds](verified/followup/PrintedThreeStateOdds.lean) |
 | 12.3.3 | [PrintedThresholdStability](verified/followup/PrintedThresholdStability.lean) |
-| 12.4.1 | [FairCoinPrintedModelIdentity](verified/followup/FairCoinPrintedModelIdentity.lean) |
+| 12.4.1 | [FairCoinPrintedModelIdentity](verified/followup/FairCoinPrintedModelIdentity.lean), [One fair coin](verified/followup/PrintedOneFairCoinExact.lean#L4021-L4046) |
 | 12.4.3 | [PrintedRandomTestingOdds](verified/followup/PrintedRandomTestingOdds.lean) |
 | 12.4.4 | [PrintedOddsAdditiveSubgroups](verified/followup/PrintedOddsAdditiveSubgroups.lean) |
 | 12.4.6 | [PrintedOddsForcedOnlyMarking](verified/followup/PrintedOddsForcedOnlyMarking.lean) |
@@ -270,7 +270,7 @@ These sources use the existing pinned Lean toolchain. The manuscript is unchange
 | 4.5.2 | [IUPrintedTheorem452Stock-2cfe958f4e](verified/halfway/IUPrintedTheorem452Stock-2cfe958f4e.lean) |
 | 4.6.1 | [IUPrintedForestCanonization461Stock-76a3151935](verified/halfway/IUPrintedForestCanonization461Stock-76a3151935.lean) |
 | 4.7.2 | [IUFsigmaClosedNullPrinted472-be7754b7da](verified/halfway/IUFsigmaClosedNullPrinted472-be7754b7da.lean) |
-| 18.4.1 | [IUEndNumberPrintedOccurrences-67853a9380](verified/halfway/IUEndNumberPrintedOccurrences-67853a9380.lean) |
+| 18.4.1 | [IUEndNumberPrintedOccurrences-67853a9380](verified/halfway/IUEndNumberPrintedOccurrences-67853a9380.lean), [Exact minimum](verified/halfway/IUEndNumberCardinalCore-16a0cb532b.lean#L50-L78), [Finite heights and range bounds](verified/halfway/IUEndNumberCardinalCore-16a0cb532b.lean#L124-L222) |
 | 18.4.2 | [IUEndBoundingPrinted-1213705ea9](verified/halfway/IUEndBoundingPrinted-1213705ea9.lean), [IUPrintedTFBounding-a53b25864c](verified/halfway/IUPrintedTFBounding-a53b25864c.lean) |
 | 18.4.3 | [IUEndUnequalAxesAndCountableTests-11860ae7df](verified/halfway/IUEndUnequalAxesAndCountableTests-11860ae7df.lean) |
 | 18.4.4 | [IUEndCompactPrinted1844-e4be9636ad](verified/halfway/IUEndCompactPrinted1844-e4be9636ad.lean) |
