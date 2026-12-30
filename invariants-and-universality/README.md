@@ -22,4 +22,4 @@ The full book is AI-assisted written research. A [partial Lean 4.35.0 formalizat
 
 ## Build the PDF
 
-From this directory, run `bash Source/build.sh` with pdfLaTeX, Latin Modern, and the standard TeX Live LaTeX packages installed.
+From this directory, run `bash Source/build.sh` with pdfLaTeX, Latin Modern, and the standard TeX Live LaTeX packages installed. The script writes `Source/Invariants-and-Universality.pdf`; it does not replace the top-level published PDF.

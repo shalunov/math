@@ -28,7 +28,7 @@ The last argument to the recovery is one `G : RecoveryInternal.Cuts M` for this 
 
 ## Replay
 
-The private producer archives are unchanged and hashed in [model-archives.sha256](model-archives.sha256). After the ordinary build, run
+The original producer archive hashes are preserved as historical transport evidence in [model-archive-provenance.sha256](model-archive-provenance.sha256). The public build uses the unpacked, manifest-listed [provider sources](providers/) and does not require the original archives. See [the pinned toolchain and dependencies](ABI.md) and the [ordinary build instructions](README.md). The model-checking and export scripts also require the commands `leanchecker`, `leanexport`, `nanoda_bin`, and `lean4lean` on PATH in compatible versions; these are prerequisites for the corresponding replay and independent export checks. After the ordinary build, run
 
 ```bash
 bash verify_model.sh
@@ -54,7 +54,7 @@ The [readback replay](model-receipts/readback/Independent.txt) checked 14 roots 
 
 The [§6 comparison](RECOVERY.md) records differences in the discrete argument, including the two density bounds and the order of choices. The [selection export](model-receipts/selection/Independent.txt) covers 42 roots and 7,106 declarations. Named and fresh checking, Lean's export checker, Nanoda and Lean4Lean passed. See the exact [root list](model-receipts/selection/Roots.tsv) and [export digest](model-receipts/selection/Export.sha256).
 
-For a separate reconstruction of the pre-Estimates components using only archived and manifest-listed model sources, run the following after the indicated builds.
+For a separate reconstruction of the pre-Estimates components using only the public manifest-listed model sources, run the following after the indicated builds.
 
 ```bash
 source env.sh
@@ -62,13 +62,13 @@ python3 rebuild_model.py
 cmp build/isolated-model.tsv model-receipts/isolated-model.tsv
 ```
 
-The [isolated rebuild](model-receipts/isolated-model.tsv) matched all 175 object hashes, including 32 integration modules and 143 modules from ten archives. The process compiles in a new tree with the monograph's public objects on the import path. Existing FirstJump objects serve only for comparison after compilation.
+The [isolated rebuild](model-receipts/isolated-model.tsv) matched all 175 object hashes, including 32 integration modules and 143 provider modules originally delivered in ten archives. The process compiles in a new tree with the monograph's public objects on the import path. Existing FirstJump objects serve only for comparison after compilation.
 
 The [supplement](model-receipts/supplement/Independent.txt) checks 20 named results with 59,717 declarations, including the combined model and Borel statement comparisons and the new Borel §7 bridge. The final model-level §7 statement discharges the interval input with `FirstJump.Internal.interval`.
 
 ## Final model entry points
 
-The [client and axiom reports](model-receipts/ad/ADChecks.txt) print the exact target definitions and all 35 theorem signatures. [FirstJump.Internal.tested_jump](FirstJump/ADMain.lean) uses `FirstJump.Internal.Estimates.for_receiver` for the very selection it gets from `FirstJump.ShiftedReceiver.from_tests`. The resulting declaration `FirstJump.Internal.tested_jump` has no estimate input. The [dependency table](model-receipts/ad/terms.tsv.gz) shows the direct uses of these theorems. The [provider rebuild](model-receipts/ad/Provider.txt) reproduces all 63 Estimates objects.
+The [client and axiom reports](model-receipts/ad/ADChecks.txt) print the exact target definitions and all 35 theorem signatures. [FirstJump.Internal.tested_jump](FirstJump/ADMain.lean) uses `FirstJump.Internal.Estimates.for_receiver` for the very selection it gets from `FirstJump.ShiftedReceiver.from_tests`. The resulting declaration `FirstJump.Internal.tested_jump` has no estimate input. The [dependency table](model-receipts/ad/terms.tsv) shows the direct uses of these theorems. The [provider rebuild](model-receipts/ad/Provider.txt) reproduces all 63 Estimates objects.
 
 The client relates ordinary degree graphs to the signed formulation with arbitrary representatives. It proves Theorem 1 (i) iff (ii), (i) iff (iii) and (i) iff (iv). The `first_jump` formulation gives equivalences of successive clauses. The strict interval conclusion uses the upper bound on a cone. The prescribed generic conclusion quantifies over every eligible random and separately supplies a witness.
 
