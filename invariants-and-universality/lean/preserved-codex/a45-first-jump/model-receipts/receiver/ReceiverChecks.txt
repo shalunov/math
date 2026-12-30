@@ -1,0 +1,354 @@
+def FirstJump.EstimateReceiver.Lower.{u} : {M : IU823FO.Model} →
+  FirstJump.RecoveryInternal.Cuts M →
+    (IU823FO.N M → IU823FO.Real M → IU823FO.N M → IU823FO.Fn M) →
+      FirstJump.ModelRecovery.Event M → IU823FO.Real M → IU823FO.N M → Prop :=
+fun {M} G H D Y l =>
+  ∀ (ell : IU823FO.N M),
+    FirstJump.Scalar.Internal.triple 1 ≤ ell →
+      ∀ (X : IU823FO.Real M) (k : IU823FO.N M) (x z : IU823FO.Real M),
+        FirstJump.Scalar.Internal.Strip ell z →
+          FirstJump.CompactInternal.Covers G (FirstJump.EstimateReceiver.tag ell (IU821FO.Cyl X k)) x z
+            (IU821FO.Cyl X k) (IU821FO.Cyl Y l)
+            (FirstJump.ModelRecovery.target H D FirstJump.Scalar.Internal.transform x z)
+def FirstJump.EstimateReceiver.Exterior.{u} : {M : IU823FO.Model} → FirstJump.RecoveryInternal.Cuts M → Prop :=
+fun {M} G =>
+  ∀ (ell : IU823FO.N M),
+    FirstJump.Scalar.Internal.triple 1 ≤ ell →
+      ∀ (X : IU823FO.Real M) (k : IU823FO.N M) (x y : IU823FO.Real M),
+        ¬FirstJump.Scalar.Internal.Strip ell y →
+          ∀ (n q : IU823FO.N M), FirstJump.EstimateReceiver.small G ell (IU821FO.Cyl X k) n q x y
+def FirstJump.EstimateReceiver.Separation.{u} : {M : IU823FO.Model} → FirstJump.RecoveryInternal.Cuts M → Prop :=
+fun {M} G =>
+  ∀ (ell : IU823FO.N M),
+    FirstJump.Scalar.Internal.triple 1 ≤ ell →
+      ∀ (X : IU823FO.Real M) (k : IU823FO.N M) (x y z : IU823FO.Real M),
+        FirstJump.Scalar.Internal.Strip ell y →
+          FirstJump.Scalar.Internal.Strip ell z →
+            FirstJump.Scalar.Internal.Separated y z ∨ FirstJump.Scalar.Internal.Separated z y →
+              ∃ n,
+                ∀ (q : IU823FO.N M),
+                  FirstJump.HitInternal.Matches (fun r => FirstJump.Scalar.Internal.transform r z) q →
+                    FirstJump.EstimateReceiver.small G ell (IU821FO.Cyl X k) n q x y
+def FirstJump.ModelRecovery.target.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → IU823FO.Real M → IU823FO.N M → IU823FO.Fn M) →
+    FirstJump.ModelRecovery.Event M →
+      (IU823FO.Real M → IU823FO.Real M → IU823FO.Real M) →
+        IU823FO.Real M → IU823FO.Real M → FirstJump.CompactInternal.Row M :=
+fun {M} H D T x z n R s =>
+  D n (FirstJump.Coding.Internal.v (FirstJump.Coding.Internal.plan H) x R) s
+    (T (FirstJump.Coding.Internal.leftTape R) z)
+def FirstJump.ModelRecovery.Adjoins.{u} : {M : IU823FO.Model} → (IU823FO.Real M → M.obj) → Prop :=
+fun {M} F =>
+  RR.Internal.OnCone fun x =>
+    ∃ f E,
+      F x = IU823FO.degree f ∧
+        IU821FO.Small E ∧
+          ∀ (r : IU823FO.Real M), ¬IU821FO.AllOpen E r → F (IU823FO.join x r) = IU823FO.degree (IU823FO.join f r)
+FirstJump.ModelRecovery.recover_cone.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  {H : IU823FO.N M → IU823FO.Real M → IU823FO.N M → IU823FO.Fn M} {L P : IU823FO.Real M → IU823FO.Real M → Prop}
+  {t y : IU823FO.Real M → IU823FO.Real M} {T : IU823FO.Real M → IU823FO.Real M → IU823FO.Real M}
+  {J : FirstJump.AttainmentInternal.Graph M} {D : FirstJump.ModelRecovery.Event M} {a l : IU823FO.N M}
+  {Y : IU823FO.Real M} {G : FirstJump.RecoveryInternal.Cuts M} (ad : IU823FO.AD M) (map : RR.Internal.DegreeMap F)
+  (dom : RR.Internal.OnCone (FirstJump.Internal.Above F)) (add : FirstJump.ModelRecovery.Adjoins F)
+  (grid : FirstJump.Coding.Internal.Majorant H) (dl : FirstJump.AttainmentInternal.PredicateInModel L)
+  (cl : FirstJump.AttainmentInternal.Compact fun X x z => L X z)
+  (min : RR.Internal.OnCone fun b => FirstJump.AttainmentInternal.Least (L b) (t b) ∧ IU8114.MartinLof b (t b))
+  (eq : RR.Internal.OnCone fun b => IU823FO.degree (y b) = IU823FO.degree b)
+  (dp : FirstJump.AttainmentInternal.PredicateInModel P)
+  (choice : ∀ (b : IU823FO.Real M), ∃ u, F (y b) = IU823FO.degree u ∧ P b u)
+  (rows : FirstJump.ReadbackInternal.Rows P a Y l t fun n b s => D n b s (t b))
+  (dj : FirstJump.AttainmentInternal.InModel J) (cj : FirstJump.AttainmentInternal.Compact J)
+  (order :
+    ∀ (o r : IU823FO.Real M),
+      IU823FO.TLe r o →
+        ∀ (a b c e : IU823FO.Real M),
+          IU8114.MartinLof o b →
+            FirstJump.AttainmentInternal.Earlier a b → J r a c → J r b e → FirstJump.AttainmentInternal.Earlier c e)
+  (pre :
+    ∀ (o r : IU823FO.Real M),
+      IU823FO.TLe r o → ∀ (m : IU823FO.Real M), IU8114.MartinLof o m → ∃ w, IU8114.MartinLof o w ∧ J r w m)
+  (unique :
+    ∀ (o r : IU823FO.Real M), IU823FO.TLe r o → ∀ (z m : IU823FO.Real M), IU8114.MartinLof o m → J r z m → T r z = m)
+  (dt : ∀ (x z : IU823FO.Real M), IU8114.MartinLof x z → RR.Internal.Reading.MapD fun r => T r z)
+  (ct :
+    ∀ (x z : IU823FO.Real M),
+      IU8114.MartinLof x z →
+        ∀ (h : IU823FO.N M), IU821FO.Thin (fun r => ¬FirstJump.HitInternal.ContinuousAt (fun b => T b z) r) h)
+  (dg : FirstJump.RecoveryInternal.Defined G) (op : FirstJump.RecoveryInternal.OpenCuts G)
+  (est :
+    ∀ (x z : IU823FO.Real M),
+      IU8114.MartinLof x z →
+        ∀ (X : IU823FO.Real M) (k : IU823FO.N M),
+          ∃ tag,
+            FirstJump.CompactInternal.Covers G tag x z (IU821FO.Cyl X k) (IU821FO.Cyl Y l)
+                (FirstJump.ModelRecovery.target H D T x z) ∧
+              FirstJump.CompactInternal.Separates G tag x z fun r => T r z) :
+  RR.Internal.OnCone (FirstJump.Internal.AboveJump F)
+'FirstJump.ModelRecovery.recover_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.MinimumReceiver.recover.{u} {M : IU823FO.Model} {J : FirstJump.AttainmentInternal.Graph M}
+  {G : FirstJump.RecoveryInternal.Cuts M} (ad : IU823FO.AD M) (dj : FirstJump.AttainmentInternal.InModel J)
+  (cj : FirstJump.AttainmentInternal.Compact J) (dg : FirstJump.RecoveryInternal.Defined G)
+  (op : FirstJump.RecoveryInternal.OpenCuts G) :
+  ∃ B,
+    ∀ (x : IU823FO.Real M),
+      IU823FO.TLe B x →
+        (∀ (r : IU823FO.Real M),
+            ∃ z, FirstJump.AttainmentInternal.Least (J x r) z ∧ IU8114.MartinLof (IU823FO.join x r) z) →
+          ∃ z,
+            FirstJump.Minima.Internal.RandomMinimum x z ∧
+              ∀ (F : IU823FO.Real M → M.obj) (y : IU823FO.Real M → IU823FO.Real M) (f E : IU823FO.Real M)
+                (P : IU823FO.Real M → IU823FO.Real M → Prop) (a : IU823FO.N M) (Y : IU823FO.Real M) (l : IU823FO.N M)
+                (t T : IU823FO.Real M → IU823FO.Real M) (D : FirstJump.CompactInternal.Row M),
+                RR.Internal.DegreeMap F →
+                  IU823FO.TLe x f →
+                    (∀ (r : IU823FO.Real M), IU823FO.degree (y r) = IU823FO.degree (IU823FO.join x r)) →
+                      IU821FO.Small E →
+                        (∀ (r : IU823FO.Real M),
+                            ¬IU821FO.AllOpen E r → F (IU823FO.join x r) = IU823FO.degree (IU823FO.join f r)) →
+                          FirstJump.AttainmentInternal.PredicateInModel P →
+                            (∀ (r : IU823FO.Real M), ∃ u, F (y r) = IU823FO.degree u ∧ P r u) →
+                              FirstJump.ReadbackInternal.Rows
+                                  (fun R u => FirstJump.AttainmentInternal.Least (J x R) z ∧ P R u) a Y l t D →
+                                (∀ (r v : IU823FO.Real M),
+                                    FirstJump.AttainmentInternal.Least (J x (IU823FO.join r v)) z →
+                                      T r = t (IU823FO.join r v)) →
+                                  RR.Internal.Reading.MapD T →
+                                    (∀ (h : IU823FO.N M),
+                                        IU821FO.Thin (fun r => ¬FirstJump.HitInternal.ContinuousAt T r) h) →
+                                      (∀ (X : IU823FO.Real M) (k : IU823FO.N M),
+                                          ∃ tag,
+                                            FirstJump.CompactInternal.Covers G tag x z (IU821FO.Cyl X k)
+                                                (IU821FO.Cyl Y l) D ∧
+                                              FirstJump.CompactInternal.Separates G tag x z T) →
+                                        (∃ p W,
+                                            IU823FO.Computes (IU823FO.bit (IU823FO.join x f)) p ∧
+                                              IU8114.Enumerates p W ∧
+                                                ∀ (w : IU823FO.Real M), ¬IU821FO.OpenAt W 0 w ↔ w = z) ∧
+                                          IU823FO.TLe z f ∧ IU823FO.TLe (IU8114.jump x) f
+'FirstJump.MinimumReceiver.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.MinimumReceiver.forward.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  (d : RR.Internal.OnCone (FirstJump.Internal.Above F)) :
+  (RR.Internal.OnCone (FirstJump.Internal.AboveJump F) → FirstJump.Internal.Cofinal (FirstJump.Internal.Shared F)) ∧
+    (FirstJump.Internal.Cofinal (FirstJump.Internal.Shared F) →
+        FirstJump.Internal.Cofinal (FirstJump.Internal.Nonbase F)) ∧
+      (FirstJump.Internal.Cofinal (FirstJump.Internal.Nonbase F) →
+        FirstJump.Internal.Cofinal (FirstJump.Internal.Tested F))
+'FirstJump.MinimumReceiver.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.MinimumReceiver.minimum.{u} {M : IU823FO.Model} {x z L : IU823FO.Real M} {A : IU823FO.Real M → Prop}
+  (u : FirstJump.AttainmentInternal.Least A z) (v : IU823FO.TLe L x) (h : FirstJump.AttainmentInternal.TreeOf A L)
+  (r : IU8114.MartinLof x z) : FirstJump.Minima.Internal.RandomMinimum x z
+'FirstJump.MinimumReceiver.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.MinimumReceiver.tree.{u} {M : IU823FO.Model} {x L : IU823FO.Real M} {A : IU823FO.Real M → Prop}
+  (v : IU823FO.TLe L x) (h : FirstJump.AttainmentInternal.TreeOf A L) : FirstJump.Minima.Internal.EffectivelyClosed x A
+'FirstJump.MinimumReceiver.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.MinimumReceiver.leftCE.{u} {M : IU823FO.Model} {x z : IU823FO.Real M}
+  (l : FirstJump.Minima.Internal.LeftCE x z) : FirstJump.Internal.LeftCE x z
+'FirstJump.MinimumReceiver.leftCE' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.MinimumReceiver.tests.{u} {M : IU823FO.Model} {x y z : IU823FO.Real M} :
+  FirstJump.Minima.Internal.TwoTests x y z ↔ FirstJump.Internal.TwoOpens x y z
+'FirstJump.MinimumReceiver.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Minima.Internal.ad_forward.{u} (M : IU823FO.Model) :
+  IU823FO.AD M →
+    IU8111.DC M →
+      ∀ (F : IU823FO.Real M → M.obj),
+        RR.Internal.DegreeMap F →
+          RR.Internal.OnCone (FirstJump.Minima.Internal.At F IU823FO.TLe) → FirstJump.Minima.Internal.Forward F
+'FirstJump.Minima.Internal.ad_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Coding.Internal.coding.{u} {M : IU823FO.Model} {H : IU823FO.N M → IU823FO.Real M → IU823FO.N M → IU823FO.Fn M}
+  (a : FirstJump.Coding.Internal.Majorant H) :
+  FirstJump.Coding.Internal.Clock (FirstJump.Coding.Internal.plan H) ∧
+    (∃ b,
+        ∀ (x : IU823FO.Real M),
+          IU823FO.TLe b x →
+            ∀ (R : IU823FO.Real M),
+              IU823FO.degree (FirstJump.Coding.Internal.v (FirstJump.Coding.Internal.plan H) x R) =
+                IU823FO.degree (IU823FO.join x R)) ∧
+      (∀ (d n : IU823FO.N M),
+          FirstJump.Coding.Internal.Later fun q =>
+            IU821FO.stretch (FirstJump.Coding.Internal.drift H d n q) d ≤
+              IU821FO.stretch (FirstJump.Coding.Internal.mass q)
+                (FirstJump.Coding.Internal.width (FirstJump.Coding.Internal.plan H) d)) ∧
+        (∀ (d n q : IU823FO.N M) (x r t : IU823FO.Real M),
+            FirstJump.Coding.Internal.normOne q (FirstJump.Coding.Internal.positive H d n q x r t)
+                (FirstJump.Coding.Internal.negative H d n q x r t) ≤
+              FirstJump.Coding.Internal.drift H d n q) ∧
+          ∀ (n p m : IU823FO.N M),
+            p < m →
+              FirstJump.Coding.Internal.Later fun q =>
+                IU821FO.stretch (FirstJump.Coding.Internal.tailCost H n p m q) p ≤
+                  IU823FO.ev
+                    (IU821FO.stretch (FirstJump.Coding.Internal.mass q)
+                      (FirstJump.Coding.Internal.pos (FirstJump.Coding.Internal.plan H) m))
+'FirstJump.Coding.Internal.coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.CodingReceiver.graph_compact.{u} {M : IU823FO.Model}
+  {H : IU823FO.N M → IU823FO.Real M → IU823FO.N M → IU823FO.Fn M} {L : IU823FO.Real M → IU823FO.Real M → Prop}
+  {F : FirstJump.AttainmentInternal.Graph M} (h : FirstJump.Coding.Internal.GridDef H)
+  (d : FirstJump.AttainmentInternal.PredicateInModel L) (df : FirstJump.AttainmentInternal.InModel F)
+  (c : FirstJump.AttainmentInternal.Compact fun X x z => L X z) (cf : FirstJump.AttainmentInternal.Compact F) :
+  FirstJump.AttainmentInternal.Compact (FirstJump.CodingReceiver.graph H L F)
+'FirstJump.CodingReceiver.graph_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.CodingReceiver.sections.{u} {M : IU823FO.Model}
+  {H : IU823FO.N M → IU823FO.Real M → IU823FO.N M → IU823FO.Fn M} {L : IU823FO.Real M → IU823FO.Real M → Prop}
+  {F : FirstJump.AttainmentInternal.Graph M} (h : FirstJump.Coding.Internal.GridDef H) {B x : IU823FO.Real M}
+  (hx : IU823FO.TLe B x) {t : IU823FO.Real M → IU823FO.Real M}
+  (minimum :
+    ∀ (y : IU823FO.Real M), IU823FO.TLe B y → FirstJump.AttainmentInternal.Least (L y) (t y) ∧ IU8114.MartinLof y (t y))
+  (order :
+    ∀ (o r : IU823FO.Real M),
+      IU823FO.TLe r o →
+        ∀ (a b c e : IU823FO.Real M),
+          IU8114.MartinLof o b →
+            FirstJump.AttainmentInternal.Earlier a b → F r a c → F r b e → FirstJump.AttainmentInternal.Earlier c e)
+  (pre :
+    ∀ (o r : IU823FO.Real M),
+      IU823FO.TLe r o → ∀ (y : IU823FO.Real M), IU8114.MartinLof o y → ∃ w, IU8114.MartinLof o w ∧ F r w y)
+  (R : IU823FO.Real M) :
+  ∃ z,
+    FirstJump.AttainmentInternal.Least (FirstJump.CodingReceiver.graph H L F x R) z ∧
+      IU8114.MartinLof (IU823FO.join x R) z ∧
+        F (FirstJump.Coding.Internal.leftTape R) z
+          (t (FirstJump.Coding.Internal.v (FirstJump.Coding.Internal.plan H) x R))
+'FirstJump.CodingReceiver.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.CodingReceiver.attained.{u} {M : IU823FO.Model}
+  {H : IU823FO.N M → IU823FO.Real M → IU823FO.N M → IU823FO.Fn M} {L : IU823FO.Real M → IU823FO.Real M → Prop}
+  {F : FirstJump.AttainmentInternal.Graph M} {t : IU823FO.Real M → IU823FO.Real M} {x z r u : IU823FO.Real M}
+  (sections :
+    ∀ (R : IU823FO.Real M),
+      ∃ w,
+        FirstJump.AttainmentInternal.Least (FirstJump.CodingReceiver.graph H L F x R) w ∧
+          IU8114.MartinLof (IU823FO.join x R) w ∧
+            F (FirstJump.Coding.Internal.leftTape R) w
+              (t (FirstJump.Coding.Internal.v (FirstJump.Coding.Internal.plan H) x R)))
+  (a : FirstJump.AttainmentInternal.Least (FirstJump.CodingReceiver.graph H L F x (IU823FO.join r u)) z) :
+  F r z (t (FirstJump.Coding.Internal.v (FirstJump.Coding.Internal.plan H) x (IU823FO.join r u)))
+'FirstJump.CodingReceiver.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.prescribed_witness.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (a : IU823FO.AD M)
+  (d : IU8111.DC M) (h : RR.Internal.OnCone fun b => F b = IU823FO.degree (IU8114.jump b)) :
+  RR.Internal.OnCone fun b =>
+    ∀ (y : IU823FO.Real M),
+      F b = IU823FO.degree y →
+        ∀ (g : IU823FO.Real M),
+          FirstJump.GenericInternal.MeetsDense (IU8114.jump y) g →
+            ∃ r,
+              IU8114.MartinLof (IU823FO.join b g) r ∧
+                (∀ (v : IU823FO.Real M), F (IU823FO.join b g) = IU823FO.degree v → IU823FO.TLe r v) ∧
+                  (FirstJump.GenericInternal.ComputableApproximation (IU823FO.join y g) r fun x => r) ∧
+                    ∃ n, ∀ (e : IU823FO.N M), n ≤ e → ¬FirstJump.GenericInternal.Coincides b (fun x => r) e
+'FirstJump.Internal.prescribed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.GenericInternal.prescribed.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  (hj : RR.Internal.OnCone fun b => F b = IU823FO.degree (IU8114.jump b)) :
+  RR.Internal.OnCone fun b =>
+    ∀ (y : IU823FO.Real M),
+      F b = IU823FO.degree y →
+        ∀ (g : IU823FO.Real M),
+          FirstJump.GenericInternal.MeetsDense (IU8114.jump y) g →
+            IU823FO.TLe (IU8114.jump (IU823FO.join b g)) (IU823FO.join (IU8114.jump b) g) ∧
+              IU823FO.TLe (IU823FO.join (IU8114.jump b) g) (IU823FO.join y g) ∧
+                ∀ (v : IU823FO.Real M),
+                  F (IU823FO.join b g) = IU823FO.degree v →
+                    ∀ (r : IU823FO.Real M),
+                      IU8114.MartinLof (IU823FO.join b g) r →
+                        IU823FO.TLe r v →
+                          (FirstJump.GenericInternal.ComputableApproximation (IU823FO.join y g) r fun x => r) ∧
+                            ∃ n, ∀ (e : IU823FO.N M), n ≤ e → ¬FirstJump.GenericInternal.Coincides b (fun x => r) e
+'FirstJump.GenericInternal.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.EstimateReceiver.recover.{u} {M : IU823FO.Model}
+  {H : IU823FO.N M → IU823FO.Real M → IU823FO.N M → IU823FO.Fn M} {D : FirstJump.ModelRecovery.Event M}
+  {G : FirstJump.RecoveryInternal.Cuts M} {Y : IU823FO.Real M} {l : IU823FO.N M} {F : IU823FO.Real M → M.obj}
+  {L P : IU823FO.Real M → IU823FO.Real M → Prop} {t y : IU823FO.Real M → IU823FO.Real M} {a : IU823FO.N M}
+  (ad : IU823FO.AD M) (map : RR.Internal.DegreeMap F) (dom : RR.Internal.OnCone (FirstJump.Internal.Above F))
+  (add : FirstJump.ModelRecovery.Adjoins F) (grid : FirstJump.Coding.Internal.Majorant H)
+  (dl : FirstJump.AttainmentInternal.PredicateInModel L) (cl : FirstJump.AttainmentInternal.Compact fun X x z => L X z)
+  (min : RR.Internal.OnCone fun b => FirstJump.AttainmentInternal.Least (L b) (t b) ∧ IU8114.MartinLof b (t b))
+  (eq : RR.Internal.OnCone fun b => IU823FO.degree (y b) = IU823FO.degree b)
+  (dp : FirstJump.AttainmentInternal.PredicateInModel P)
+  (choice : ∀ (b : IU823FO.Real M), ∃ u, F (y b) = IU823FO.degree u ∧ P b u)
+  (rows : FirstJump.ReadbackInternal.Rows P a Y l t fun n b s => D n b s (t b))
+  (dg : FirstJump.RecoveryInternal.Defined G) (op : FirstJump.RecoveryInternal.OpenCuts G)
+  (lower : FirstJump.EstimateReceiver.Lower G H D Y l) (out : FirstJump.EstimateReceiver.Exterior G)
+  (sep : FirstJump.EstimateReceiver.Separation G) : RR.Internal.OnCone (FirstJump.Internal.AboveJump F)
+'FirstJump.EstimateReceiver.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.EstimateReceiver.to_cuts.{u} {M : IU823FO.Model}
+  {H : IU823FO.N M → IU823FO.Real M → IU823FO.N M → IU823FO.Fn M} {D : FirstJump.ModelRecovery.Event M}
+  {G : FirstJump.RecoveryInternal.Cuts M} {Y : IU823FO.Real M} {l : IU823FO.N M}
+  (lower : FirstJump.EstimateReceiver.Lower G H D Y l) (out : FirstJump.EstimateReceiver.Exterior G)
+  (sep : FirstJump.EstimateReceiver.Separation G) (x z : IU823FO.Real M) :
+  IU8114.MartinLof x z →
+    ∀ (X : IU823FO.Real M) (k : IU823FO.N M),
+      ∃ i,
+        FirstJump.CompactInternal.Covers G i x z (IU821FO.Cyl X k) (IU821FO.Cyl Y l)
+            (FirstJump.ModelRecovery.target H D FirstJump.Scalar.Internal.transform x z) ∧
+          FirstJump.CompactInternal.Separates G i x z fun r => FirstJump.Scalar.Internal.transform r z
+'FirstJump.EstimateReceiver.to_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ScalarGraphReceiver.compact.{u} (M : IU823FO.Model) :
+  FirstJump.AttainmentInternal.Compact FirstJump.ScalarGraphReceiver.rel
+'FirstJump.ScalarGraphReceiver.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ScalarGraphReceiver.order.{u} {M : IU823FO.Model} (o r : IU823FO.Real M) :
+  IU823FO.TLe r o →
+    ∀ (a b c e : IU823FO.Real M) (p : IU8114.MartinLof o b) (h : FirstJump.AttainmentInternal.Earlier a b)
+      (u : FirstJump.ScalarGraphReceiver.rel r a c) (v : FirstJump.ScalarGraphReceiver.rel r b e),
+      FirstJump.AttainmentInternal.Earlier c e
+'FirstJump.ScalarGraphReceiver.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ScalarGraphReceiver.pre.{u} {M : IU823FO.Model} (o r : IU823FO.Real M) (t : IU823FO.TLe r o)
+  (m : IU823FO.Real M) (p : IU8114.MartinLof o m) : ∃ w, IU8114.MartinLof o w ∧ FirstJump.ScalarGraphReceiver.rel r w m
+'FirstJump.ScalarGraphReceiver.pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ScalarGraphReceiver.unique.{u} {M : IU823FO.Model} (o r : IU823FO.Real M) :
+  IU823FO.TLe r o →
+    ∀ (z m : IU823FO.Real M) (p : IU8114.MartinLof o m) (h : FirstJump.ScalarGraphReceiver.rel r z m),
+      FirstJump.Scalar.Internal.transform r z = m
+'FirstJump.ScalarGraphReceiver.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ScalarContinuityReceiver.ct.{u} {M : IU823FO.Model} (x z : IU823FO.Real M) :
+  IU8114.MartinLof x z →
+    ∀ (h : IU823FO.N M),
+      IU821FO.Thin (fun r => ¬FirstJump.HitInternal.ContinuousAt (fun b => FirstJump.Scalar.Internal.transform b z) r) h
+'FirstJump.ScalarContinuityReceiver.ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ScalarContinuityReceiver.dt.{u} {M : IU823FO.Model} (x z : IU823FO.Real M) :
+  IU8114.MartinLof x z → RR.Internal.Reading.MapD fun r => FirstJump.Scalar.Internal.transform r z
+'FirstJump.ScalarContinuityReceiver.dt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Scalar.Internal.marginal.{u} {M : IU823FO.Model} {X : IU823FO.Real M} {ℓ : IU823FO.N M}
+  (h : FirstJump.Scalar.Internal.triple 1 ≤ ℓ) (u : FirstJump.Scalar.Internal.Strip ℓ X) (U : IU823FO.Real M) :
+  ∃ B,
+    FirstJump.Scalar.Internal.OneLaw X U B ∧
+      (∀ (j p q : IU823FO.N M),
+          FirstJump.Scalar.Internal.BoundBy U j p q →
+            FirstJump.Scalar.Internal.BoundBy B j
+              (RR.Internal.Rounding.times
+                (RR.Internal.Rounding.times (RR.Internal.Rounding.times (FirstJump.Scalar.Internal.eight M) ℓ) ℓ) p)
+              (RR.Internal.Rounding.times (IU823FO.cut ℓ 1) q)) ∧
+        ∀ (k : IU823FO.N M),
+          ∃ E,
+            IU821FO.Bound E k ∧
+              ∀ (r : IU823FO.Real M),
+                ¬IU821FO.OpenAt E k r →
+                  FirstJump.Scalar.Internal.NonDyadic (FirstJump.Scalar.Internal.transform r X) ∧
+                    ∀ (j : IU823FO.N M),
+                      IU821FO.OpenAt B j r ↔ IU821FO.OpenAt U j (FirstJump.Scalar.Internal.transform r X)
+'FirstJump.Scalar.Internal.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Scalar.Internal.joint.{u} {M : IU823FO.Model} {X Z : IU823FO.Real M}
+  (x : FirstJump.Scalar.Internal.Interior X) (z : FirstJump.Scalar.Internal.Interior Z)
+  (h : FirstJump.Scalar.Internal.Separated X Z ∨ FirstJump.Scalar.Internal.Separated Z X) (U : IU823FO.Real M) :
+  ∃ B,
+    FirstJump.Scalar.Internal.TwoLaw X Z U B ∧
+      (∃ n, 0 < FirstJump.Scalar.Internal.absDet X Z n) ∧
+        (∀ (j p q n : IU823FO.N M),
+            FirstJump.Scalar.Internal.BoundBy U j p q →
+              0 < FirstJump.Scalar.Internal.absDet X Z n →
+                FirstJump.Scalar.Internal.BoundBy B j
+                  (RR.Internal.Rounding.times
+                    (RR.Internal.Rounding.times (FirstJump.Scalar.Internal.scale (IU821FO.pow n))
+                      (FirstJump.Scalar.Internal.scale (IU821FO.pow n)))
+                    p)
+                  (RR.Internal.Rounding.times (FirstJump.Scalar.Internal.absDet X Z n) q)) ∧
+          ∀ (k : IU823FO.N M),
+            ∃ E,
+              IU821FO.Bound E k ∧
+                ∀ (r : IU823FO.Real M),
+                  ¬IU821FO.OpenAt E k r →
+                    FirstJump.Scalar.Internal.NonDyadic (FirstJump.Scalar.Internal.transform r X) ∧
+                      FirstJump.Scalar.Internal.NonDyadic (FirstJump.Scalar.Internal.transform r Z) ∧
+                        ∀ (j : IU823FO.N M),
+                          IU821FO.OpenAt B j r ↔
+                            IU821FO.OpenAt U j
+                              (IU823FO.join (FirstJump.Scalar.Internal.transform r X)
+                                (FirstJump.Scalar.Internal.transform r Z))
+'FirstJump.Scalar.Internal.joint' depends on axioms: [propext, Classical.choice, Quot.sound]

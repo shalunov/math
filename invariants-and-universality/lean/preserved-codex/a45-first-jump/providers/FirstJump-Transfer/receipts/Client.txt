@@ -1,0 +1,94 @@
+def FirstJump.Transfer.RC : Set (ℕ →. ℕ) → (ℕ → ℝ) → Prop :=
+fun O f =>
+  ∃ u d,
+    ActualTotalRecursiveIn O u ∧ ActualTotalRecursiveIn O d ∧ (∀ (i : ℕ), 0 < d i) ∧ ∀ (i : ℕ), f i = ↑(u i) / ↑(d i)
+def FirstJump.Transfer.LeftCE : Tape → Tape → Prop :=
+fun y z => ∃ a, RC (tapeOracle y) a ∧ Monotone a ∧ Tendsto a atTop (𝓝 (scalar z))
+def FirstJump.Transfer.Levels : Tape → (ℕ → Set Tape) → Prop :=
+fun y U => ∃ p, Nat.RecursiveIn (tapeOracle y) p ∧ ∀ (n : ℕ), oracleEnumeratedLevel p n = U n
+def FirstJump.Minima.TwoTests : Tape → Tape → Tape → Prop :=
+fun y v m =>
+  ∃ V W,
+    FirstJump.Minima.UniformOpen v V ∧
+      FirstJump.Minima.UniformOpen (jumpTape y) W ∧
+        ∀ (n : ℕ), m ∈ V n ∧ fairHaar (V n \ W n) = 0 ∧ fairHaar (W n) ≤ fairTestBudget n
+def FirstJump.Minima.CommonTest : Tape → Tape → Prop :=
+fun y v => ∃ m, MartinLofRelative y m ∧ FirstJump.Minima.LeftCE y m ∧ FirstJump.Minima.TwoTests y v m
+def FirstJump.Minima.RandomMinimum : Tape → Tape → Prop :=
+fun y m =>
+  MartinLofRelative y m ∧ ∃ K, FirstJump.Minima.EffectivelyClosed y K ∧ m ∈ K ∧ ∀ z ∈ K, FirstJump.Minima.LexLE m z
+def FirstJump.Minima.LeftCE : Tape → Tape → Prop :=
+fun y m =>
+  ∃ a,
+    ActualTotalRecursiveIn (tapeOracle y) a ∧
+      a 0 = 0 ∧ (Monotone fun s => ↑(a s) / 2 ^ s) ∧ Tendsto (fun s => ↑(a s) / 2 ^ s) atTop (𝓝 ↑(RR.Binary.number m))
+def FirstJump.Transfer.LiteralTests : Tape → Tape → Tape → Prop :=
+fun y f z =>
+  ∃ V W,
+    FirstJump.Minima.UniformOpen f V ∧
+      FirstJump.Minima.UniformOpen (jumpTape y) W ∧ ∀ (n : ℕ), z ∈ V n ∧ V n ⊆ W n ∧ fairHaar (W n) ≤ fairTestBudget n
+FirstJump.Transfer.transfer {y f z : Tape} (hf : ActualTuringLe y f) (ht : FirstJump.Minima.CommonTest y f)
+  (hz : FirstJump.Minima.RandomMinimum y z) :
+  ∃ V W,
+    FirstJump.Minima.UniformOpen f V ∧
+      FirstJump.Minima.UniformOpen (jumpTape y) W ∧ ∀ (n : ℕ), z ∈ V n ∧ V n ⊆ W n ∧ fairHaar (W n) ≤ fairTestBudget n
+FirstJump.Transfer.transfer_rational {y f r z : Tape} (hf : ActualTuringLe y f) (hr : MartinLofRelative y r)
+  (lr : LeftCE y r) (ht : FirstJump.Minima.TwoTests y f r) (hz : FirstJump.Minima.RandomMinimum y z) :
+  LiteralTests y f z
+FirstJump.Transfer.transfer_leftCE {y f r z : Tape} (hf : ActualTuringLe y f) (hr : MartinLofRelative y r)
+  (lr : LeftCE y r) (ht : FirstJump.Minima.TwoTests y f r) (hz : MartinLofRelative y z) (lz : LeftCE y z) :
+  LiteralTests y f z
+FirstJump.Transfer.commonTest_iff {y f : Tape} (hf : ActualTuringLe y f) :
+  FirstJump.Minima.CommonTest y f ↔ ∃ r, MartinLofRelative y r ∧ LeftCE y r ∧ FirstJump.Minima.TwoTests y f r
+FirstJump.Transfer.transfer_programs {y f r z : Tape} (hf : ActualTuringLe y f) (hr : MartinLofRelative y r)
+  (lr : LeftCE y r) (hz : MartinLofRelative y z) (lz : LeftCE y z) {p q : ℕ →. ℕ}
+  (hp : Nat.RecursiveIn (tapeOracle f) p) (hq : Nat.RecursiveIn (tapeOracle (jumpTape y)) q)
+  (h :
+    ∀ (n : ℕ),
+      r ∈ oracleEnumeratedLevel p n ∧
+        fairHaar (oracleEnumeratedLevel p n \ oracleEnumeratedLevel q n) = 0 ∧
+          fairHaar (oracleEnumeratedLevel q n) ≤ fairTestBudget n) :
+  ∃ u w,
+    Nat.RecursiveIn (tapeOracle f) u ∧
+      Nat.RecursiveIn (tapeOracle (jumpTape y)) w ∧
+        ∀ (n : ℕ),
+          z ∈ oracleEnumeratedLevel u n ∧
+            oracleEnumeratedLevel u n ⊆ oracleEnumeratedLevel w n ∧
+              fairHaar (oracleEnumeratedLevel w n) ≤ fairTestBudget n
+FirstJump.Transfer.leftCE_iff_signed (y z : Tape) :
+  LeftCE y z ↔
+    ∃ p m d,
+      ActualTotalRecursiveIn (tapeOracle y) p ∧
+        ActualTotalRecursiveIn (tapeOracle y) m ∧
+          ActualTotalRecursiveIn (tapeOracle y) d ∧
+            (∀ (i : ℕ), 0 < d i) ∧
+              (Monotone fun i => (↑(p i) - ↑(m i)) / ↑(d i)) ∧
+                Tendsto (fun i => (↑(p i) - ↑(m i)) / ↑(d i)) atTop (𝓝 (scalar z))
+FirstJump.Transfer.leftCE_of_codes {y z : Tape} (u : ℕ → ℕ) (r : ActualTotalRecursiveIn (tapeOracle y) u)
+  (m : Monotone fun i => rat (u i)) (t : Tendsto (fun i => rat (u i)) atTop (𝓝 (scalar z))) : LeftCE y z
+FirstJump.Transfer.leftCE_of_prefixes {y z : Tape} {u d : ℕ → ℕ} (ru : ActualTotalRecursiveIn (tapeOracle y) u)
+  (rd : ActualTotalRecursiveIn (tapeOracle y) d) (m : Monotone fun i => ↑(RR.Binary.num (u i).testBit (d i)) / 2 ^ d i)
+  (t : Tendsto (fun i => ↑(RR.Binary.num (u i).testBit (d i)) / 2 ^ d i) atTop (𝓝 (scalar z))) : LeftCE y z
+FirstJump.Transfer.interp_program {x a : ℕ → ℝ} {α β : ℝ} {k : ℕ} {O : Set (ℕ →. ℕ)} (ra : RC O a) (rx : RC O x)
+  (ha : Approx a α) (g : Grid x a β (2 ^ k)) :
+  ∃ p,
+    Nat.RecursiveIn O p ∧
+      (∀ (i : ℕ), (p i).Dom ↔ rat i < β) ∧ ∀ (i v : ℕ), v ∈ p i → rat v = interp x a (rat i) ∧ rat v < α
+'FirstJump.Transfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.transfer_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.transfer_leftCE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.commonTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.transfer_programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.dyadic_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.interp_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.interp_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.move_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.interp_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.interp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.leftCE_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.scalar_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.PrefixData.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.PrefixData.dyadic_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.PrefixData.dyadic_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Transfer.Intervals.trim' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,464 @@
+structure FirstJump.Estimates.Selector : Type
+number of parameters: 0
+fields:
+  FirstJump.Estimates.Selector.k : ℕ
+  FirstJump.Estimates.Selector.l : ℕ
+  FirstJump.Estimates.Selector.table : (Fin self.l → Bool) → Option (Fin self.k → Bool)
+constructor:
+  FirstJump.Estimates.Selector.mk (k l : ℕ) (table : (Fin l → Bool) → Option (Fin k → Bool)) : Selector
+def FirstJump.Estimates.Selector.read : (q : Selector) → Tape → Option (Fin q.k → Bool) :=
+fun q r => q.table (bits q.l r)
+def FirstJump.Estimates.Selector.Matches : Selector → (Tape → Tape → Tape) → Tape → Prop :=
+fun q T z => ∀ᵐ (r : Tape) ∂μ, q.read r = none ∨ q.read r = some (bits q.k (T r z))
+def FirstJump.Estimates.Selector.A : Selector → (Pair → ℝ) → Tape → Tape → ℝ :=
+fun q g r m => 2 ^ q.k * ∫ (u : InvariantsUniversality.JPCube.Cantor) in q.cell r, g (m, u) ∂μ
+def FirstJump.Estimates.Selector.cell : Selector → Tape → Set Tape :=
+fun q r => {u | q.read r = some (bits q.k u)}
+def FirstJump.Estimates.Selector.law : Selector → MeasureTheory.Measure Pair :=
+fun q => 2 ^ q.k • ν.restrict q.event
+def FirstJump.Estimates.expectation : {k : ℕ} →
+  (Fin k → Bool) → Selector → (Tape → Tape → Tape) → Tape → (Tape → Tape) → FirstJump.Estimates.Field → ℝ :=
+fun {k} p q T w v G =>
+  (μ.real (InvariantsUniversality.Chapter8.ClassHitTests.bitCylinder p))⁻¹ *
+    ∫ (R : InvariantsUniversality.JPCube.Cantor) in InvariantsUniversality.Chapter8.ClassHitTests.bitCylinder p,
+      q.A (G (v R)) (InvariantsUniversality.Chapter8.MissingMass.split R).1
+        (T (InvariantsUniversality.Chapter8.MissingMass.split R).1 w) ∂μ
+def FirstJump.Estimates.rep : FirstJump.Coding.Field → ℕ → FirstJump.Estimates.Field :=
+fun H n a p => ↑↑(H n a) p
+def FirstJump.Estimates.upper : {k : ℕ} →
+  FirstJump.Coding.Field → FirstJump.Coding.Schedule → (Fin k → Bool) → ℕ → Selector → Tape → Tape → ℝ :=
+fun {k} H s p n q => FirstJump.Estimates.S (coded s) FirstJump.Scalar.T (prefixPair p) (rep H n) q
+@[reducible] def FirstJump.Estimates.TrimFamily : {ι D : Type} →
+  (D → Set Tape) → (ι → Set Tape) → (ι → ℕ) → (ι → ℕ → FirstJump.Majorants.Input Tape Tape → Option D) → Type :=
+fun {ι D} cyl C lev run =>
+  FirstJump.Majorants.Family FirstJump.Coding.ν (fun i => 2⁻¹ ^ lev i) (FirstJump.Majorants.trimmedB μ cyl C lev run)
+def FirstJump.Estimates.selected : {ι D : Type} →
+  {cyl : D → Set Tape} →
+    {C : ι → Set Tape} →
+      {lev : ι → ℕ} →
+        {run : ι → ℕ → FirstJump.Majorants.Input Tape Tape → Option D} →
+          (F : TrimFamily cyl C lev run) → (ℕ → ι) → (Tape → ↑F.L) → ℕ → FirstJump.Estimates.Field :=
+fun {ι D} {cyl} {C} {lev} {run} F r sel n x y => FirstJump.Majorants.trimmedB μ cyl C lev run (r n) (↑(sel x), y)
+def FirstJump.Estimates.Conclusion : FirstJump.Coding.Field →
+  FirstJump.Coding.Schedule → (ℕ → FirstJump.Estimates.Field) → Prop :=
+fun H s B =>
+  ∀ (l : ℕ),
+    3 ≤ l →
+      ∀ (k : ℕ) (p : Fin k → Bool),
+        (∀ (n : ℕ),
+            1 ≤ n →
+              ∀ (q : Selector),
+                TendstoUniformly
+                    (fun d b => expectation p q FirstJump.Scalar.T (↑b.2) (FirstJump.Coding.vd s d b.1) (rep H n))
+                    (fun b => upper H s p n q b.1 ↑b.2) Filter.atTop ∧
+                  (Continuous fun b => upper H s p n q b.1 ↑b.2) ∧
+                    ∀ (x w : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+                      w ∈ FirstJump.Scalar.strip l →
+                        expectation p q FirstJump.Scalar.T w (FirstJump.Coding.v s x) (B n) ≤ upper H s p n q x w) ∧
+          ∀ w ∈ FirstJump.Scalar.strip l,
+            ∀ z ∈ FirstJump.Scalar.strip l,
+              FirstJump.Scalar.val w ≠ FirstJump.Scalar.val z →
+                (∀ (ε : ℝ),
+                    0 < ε →
+                      ∀ᶠ (n : ℕ) in Filter.atTop,
+                        ∀ (x : Tape) (q : Selector),
+                          q.Matches FirstJump.Scalar.T z → upper H s p n q x w ∈ Set.Ico 0 ε) ∧
+                  ∀ (x : Tape),
+                    Filter.Tendsto (fun n => sSup {b | ∃ q, q.Matches FirstJump.Scalar.T z ∧ upper H s p n q x w = b})
+                      Filter.atTop (nhds 0)
+def FirstJump.Estimates.conditional : Selector →
+  Set Pair → (Tape → Tape) → (Pair → Tape) → FirstJump.Estimates.Field → ℝ :=
+fun q P f v H =>
+  (ν.real P)⁻¹ *
+    ∫ (R : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor) in P,
+      q.A (H (v R)) R.1 (f R.1) ∂ν
+structure FirstJump.Estimates.Stage (v : Family) (V : Finset Tape) : Prop
+number of parameters: 2
+fields:
+  FirstJump.Estimates.Stage.cont : Continuous (Function.uncurry v)
+  FirstJump.Estimates.Stage.mem : ∀ (x : Tape) (R : Pair), v x R ∈ V
+constructor:
+  FirstJump.Estimates.Stage.mk {v : Family} {V : Finset Tape} (cont : Continuous (Function.uncurry v))
+    (mem : ∀ (x : Tape) (R : Pair), v x R ∈ V) : Stage v V
+structure FirstJump.Estimates.Lists : Type 1
+number of parameters: 0
+fields:
+  FirstJump.Estimates.Lists.State : Type
+  FirstJump.Estimates.Lists.states : Finset self.State
+  FirstJump.Estimates.Lists.parent : self.State → Tape
+  FirstJump.Estimates.Lists.size : self.State → ℕ
+  FirstJump.Estimates.Lists.child : (e : self.State) → Fin (self.size e) → Tape
+constructor:
+  FirstJump.Estimates.Lists.mk (State : Type) (states : Finset State) (parent : State → Tape) (size : State → ℕ)
+    (child : (e : State) → Fin (size e) → Tape) : Lists
+def FirstJump.Estimates.Lists.change : (L : Lists) → L.State → (Tape → ℝ) → ℝ :=
+fun L e F => (∑ i, F (L.child e i)) / ↑(L.size e) - F (L.parent e)
+def FirstJump.Estimates.Lists.delta : (L : Lists) → FirstJump.Estimates.Field → L.State → Pair → ℝ :=
+fun L H e y => L.change e fun a => H a y
+def FirstJump.Estimates.Lists.drift : Lists → FirstJump.Estimates.Field → ℝ :=
+fun L H =>
+  ∑ e ∈ L.states,
+    ∫ (y : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor), |L.delta H e y| ∂ν
+def FirstJump.Estimates.Lists.History : Lists → Set Pair → Family → Family → Prop :=
+fun L P v u =>
+  ∀ (x r : Tape),
+    ∃ p,
+      (∀ e ∈ L.states, p e ∈ Set.Icc 0 1) ∧
+        ∀ (F : Tape → ℝ),
+          ∫ (t : InvariantsUniversality.JPCube.Cantor), P.indicator (fun R => F (u x R) - F (v x R)) (r, t) ∂μ =
+            ∑ e ∈ L.states, p e * L.change e F
+structure FirstJump.Estimates.Schedule : Type 1
+number of parameters: 0
+fields:
+  FirstJump.Estimates.Schedule.v : ℕ → Family
+  FirstJump.Estimates.Schedule.vertices : ℕ → Finset Tape
+  FirstJump.Estimates.Schedule.stage : ∀ (d : ℕ), Stage (self.v d) (self.vertices d)
+  FirstJump.Estimates.Schedule.actual : Family
+  FirstJump.Estimates.Schedule.cont : Continuous (Function.uncurry self.actual)
+  FirstJump.Estimates.Schedule.limit : ∀ (x : Tape) (R : Pair),
+      Filter.Tendsto (fun d => self.v d x R) Filter.atTop (nhds (self.actual x R))
+  FirstJump.Estimates.Schedule.lists : ℕ → Lists
+  FirstJump.Estimates.Schedule.history : ∀ (d : ℕ) (P : Set Pair),
+      IsClopen P → Settled P d → (self.lists d).History P (self.v d) (self.v (d + 1))
+constructor:
+  FirstJump.Estimates.Schedule.mk (v : ℕ → Family) (vertices : ℕ → Finset Tape)
+    (stage : ∀ (d : ℕ), Stage (v d) (vertices d)) (actual : Family) (cont : Continuous (Function.uncurry actual))
+    (limit : ∀ (x : Tape) (R : Pair), Filter.Tendsto (fun d => v d x R) Filter.atTop (nhds (actual x R)))
+    (lists : ℕ → Lists)
+    (history : ∀ (d : ℕ) (P : Set Pair), IsClopen P → Settled P d → (lists d).History P (v d) (v (d + 1))) : Schedule
+def FirstJump.Estimates.coded : FirstJump.Coding.Schedule → Schedule :=
+fun s =>
+  { v := level s, vertices := fun d => (FirstJump.Coding.layer s d).parents, stage := ⋯, actual := point s, cont := ⋯,
+    limit := ⋯, lists := codingLists s, history := ⋯ }
+structure FirstJump.Estimates.Row (s : Schedule) (H : FirstJump.Estimates.Field) : Prop
+number of parameters: 2
+fields:
+  FirstJump.Estimates.Row.integrable : ∀ (a : Tape), MeasureTheory.Integrable (H a) ν
+  FirstJump.Estimates.Row.drift : ∀ (d : ℕ), (s.lists d).drift H ≤ half d
+constructor:
+  FirstJump.Estimates.Row.mk {s : Schedule} {H : FirstJump.Estimates.Field}
+    (integrable : ∀ (a : Tape), MeasureTheory.Integrable (H a) ν) (drift : ∀ (d : ℕ), (s.lists d).drift H ≤ half d) :
+    Row s H
+structure FirstJump.Estimates.Rows (s : Schedule) (H : ℕ → FirstJump.Estimates.Field) : Prop
+number of parameters: 2
+fields:
+  FirstJump.Estimates.Rows.row : ∀ (n : ℕ), 1 ≤ n → Row s (H n)
+  FirstJump.Estimates.Rows.nonneg : ∀ (n : ℕ), 1 ≤ n → ∀ (a : Tape), 0 ≤ᵐ[ν] H n a
+  FirstJump.Estimates.Rows.small : ∀ (n : ℕ),
+      1 ≤ n →
+        ∀ (a : Tape),
+          ∫ (y : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor), |H n a y| ∂ν ≤ half n
+constructor:
+  FirstJump.Estimates.Rows.mk {s : Schedule} {H : ℕ → FirstJump.Estimates.Field} (row : ∀ (n : ℕ), 1 ≤ n → Row s (H n))
+    (nonneg : ∀ (n : ℕ), 1 ≤ n → ∀ (a : Tape), 0 ≤ᵐ[ν] H n a)
+    (small :
+      ∀ (n : ℕ),
+        1 ≤ n →
+          ∀ (a : Tape),
+            ∫ (y : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor), |H n a y| ∂ν ≤
+              half n) :
+    Rows s H
+structure FirstJump.Estimates.Marginal (T : Tape → Tape → Tape) (I : Set Tape) (c : ENNReal) : Prop
+number of parameters: 3
+fields:
+  FirstJump.Estimates.Marginal.finite : c ≠ ⊤
+  FirstJump.Estimates.Marginal.meas : ∀ w ∈ I, Measurable fun r => T r w
+  FirstJump.Estimates.Marginal.cont : ∀ w ∈ I, ∀ᵐ (r : Tape) ∂μ, ContinuousAt (T r) w
+  FirstJump.Estimates.Marginal.law : ∀ w ∈ I, MeasureTheory.Measure.map (fun r => T r w) μ ≤ c • μ
+constructor:
+  FirstJump.Estimates.Marginal.mk {T : Tape → Tape → Tape} {I : Set Tape} {c : ENNReal} (finite : c ≠ ⊤)
+    (meas : ∀ w ∈ I, Measurable fun r => T r w) (cont : ∀ w ∈ I, ∀ᵐ (r : Tape) ∂μ, ContinuousAt (T r) w)
+    (law : ∀ w ∈ I, MeasureTheory.Measure.map (fun r => T r w) μ ≤ c • μ) : Marginal T I c
+def FirstJump.Estimates.finiteMean : Schedule →
+  (Tape → Tape → Tape) → Set Pair → FirstJump.Estimates.Field → Selector → ℕ → Tape → Tape → ℝ :=
+fun s T P H q d x w => mean q P (fun r => T r w) (s.v d x) H
+def FirstJump.Estimates.S : Schedule →
+  (Tape → Tape → Tape) → Set Pair → FirstJump.Estimates.Field → Selector → Tape → Tape → ℝ :=
+fun s T P H q x w => (ν.real P)⁻¹ * Filter.atTop.limUnder fun d => raw q P (fun r => T r w) (s.v d x) H
+def FirstJump.Estimates.half : ℕ → ℝ :=
+fun d => (1 / 2) ^ d
+FirstJump.Estimates.receive {ι D : Type} [Countable ι] (cyl : D → Set Tape) (C : ι → Set Tape) (lev : ι → ℕ)
+  (run : ι → ℕ → FirstJump.Majorants.Input Tape Tape → Option D) (hC : ∀ (i : ι), μ (C i) ≠ 0)
+  (ho : ∀ (d : D), IsOpen (cyl d)) (hw : ∀ (i : ι) (n : ℕ) (d : D), IsOpen {y | run i n y = some d}) :
+  ∃ F,
+    ∀ (r : ℕ → ι),
+      (∀ (n : ℕ), 1 ≤ n → lev (r n) = n) →
+        ∀ (sel : Tape → ↑F.L),
+          Continuous sel →
+            FirstJump.Coding.Bounds (FirstJump.Majorants.Family.codingField F r sel) ∧
+              ∃ s b,
+                FirstJump.Coding.Good (FirstJump.Majorants.Family.codingField F r sel) s ∧
+                  (∀ (x : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+                      InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe b x →
+                        ∀ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+                          InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree (FirstJump.Coding.v s x R) =
+                            InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree
+                              (InvariantsUniversality.Chapter8.MissingMass.join (x, R))) ∧
+                    Conclusion (FirstJump.Majorants.Family.codingField F r sel) s (selected F r sel)
+'FirstJump.Estimates.receive' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.selected_estimates {ι D : Type} [Countable ι] (cyl : D → Set Tape) (C : ι → Set Tape) (lev : ι → ℕ)
+  (run : ι → ℕ → FirstJump.Majorants.Input Tape Tape → Option D) (hC : ∀ (i : ι), μ (C i) ≠ 0)
+  (ho : ∀ (d : D), IsOpen (cyl d)) (hw : ∀ (i : ι) (n : ℕ) (d : D), IsOpen {y | run i n y = some d})
+  (F : TrimFamily cyl C lev run) (r : ℕ → ι) (hr : ∀ (n : ℕ), 1 ≤ n → lev (r n) = n) (sel : Tape → ↑F.L)
+  (hs : Continuous sel) {s : FirstJump.Coding.Schedule}
+  (good : FirstJump.Coding.Good (FirstJump.Majorants.Family.codingField F r sel) s) :
+  Conclusion (FirstJump.Majorants.Family.codingField F r sel) s (selected F r sel)
+'FirstJump.Estimates.selected_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.estimates_for {H : FirstJump.Coding.Field} {s : FirstJump.Coding.Schedule}
+  {B : ℕ → FirstJump.Estimates.Field} (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s)
+  (hb :
+    ∀ (n : ℕ),
+      1 ≤ n →
+        LowerSemicontinuous (Function.uncurry (B n)) ∧
+          (∀ (a : Tape) (y : Pair), B n a y ∈ Set.Icc 0 1) ∧ ∀ (a : Tape), ∀ᵐ (y : Pair) ∂ν, B n a y ≤ ↑↑(H n a) y) :
+  Conclusion H s B
+'FirstJump.Estimates.estimates_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.selected_bounds {ι D : Type} {cyl : D → Set Tape} {C : ι → Set Tape} {lev : ι → ℕ}
+  {run : ι → ℕ → FirstJump.Majorants.Input Tape Tape → Option D} [Countable ι] (hC : ∀ (i : ι), μ (C i) ≠ 0)
+  (ho : ∀ (d : D), IsOpen (cyl d)) (hw : ∀ (i : ι) (n : ℕ) (d : D), IsOpen {y | run i n y = some d})
+  (F : TrimFamily cyl C lev run) (r : ℕ → ι) (sel : Tape → ↑F.L) (hs : Continuous sel) (n : ℕ) :
+  LowerSemicontinuous (Function.uncurry (selected F r sel n)) ∧
+    (∀ (a : Tape) (y : Pair), selected F r sel n a y ∈ Set.Icc 0 1) ∧
+      ∀ (a : Tape), ∀ᵐ (y : Pair) ∂ν, selected F r sel n a y ≤ ↑↑(FirstJump.Majorants.Family.codingField F r sel n a) y
+'FirstJump.Estimates.selected_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.estimate_at {l k n : ℕ} {s : FirstJump.Coding.Schedule} {H : FirstJump.Coding.Field}
+  (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s) (hl : 3 ≤ l) (hn : 1 ≤ n)
+  {B : FirstJump.Estimates.Field} (hB : LowerSemicontinuous (Function.uncurry B))
+  (hb : ∀ (a : Tape) (y : Pair), B a y ∈ Set.Icc 0 1) (hmaj : ∀ (a : Tape), ∀ᵐ (y : Pair) ∂ν, B a y ≤ ↑↑(H n a) y)
+  (p : Fin k → Bool) (q : Selector) :
+  TendstoUniformly (fun d b => expectation p q FirstJump.Scalar.T (↑b.2) (FirstJump.Coding.vd s d b.1) (rep H n))
+      (fun b => upper H s p n q b.1 ↑b.2) Filter.atTop ∧
+    (Continuous fun b => upper H s p n q b.1 ↑b.2) ∧
+      ∀ (x w : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+        w ∈ FirstJump.Scalar.strip l →
+          expectation p q FirstJump.Scalar.T w (FirstJump.Coding.v s x) B ≤ upper H s p n q x w
+'FirstJump.Estimates.estimate_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.finite_continuous {l k n : ℕ} {s : FirstJump.Coding.Schedule} {H : FirstJump.Coding.Field}
+  (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s) (hl : 3 ≤ l) (hn : 1 ≤ n) (p : Fin k → Bool)
+  (q : Selector) (d : ℕ) :
+  Continuous fun b => expectation p q FirstJump.Scalar.T (↑b.2) (FirstJump.Coding.vd s d b.1) (rep H n)
+'FirstJump.Estimates.finite_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.upper_continuous {l k n : ℕ} {s : FirstJump.Coding.Schedule} {H : FirstJump.Coding.Field}
+  (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s) (hl : 3 ≤ l) (hn : 1 ≤ n) (p : Fin k → Bool)
+  (q : Selector) : Continuous fun b => upper H s p n q b.1 ↑b.2
+'FirstJump.Estimates.upper_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.separate_uniform {l k : ℕ} {s : FirstJump.Coding.Schedule} {H : FirstJump.Coding.Field} {w z : Tape}
+  (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s) (hl : 3 ≤ l) (hw : w ∈ FirstJump.Scalar.strip l)
+  (hz : z ∈ FirstJump.Scalar.strip l) (hne : FirstJump.Scalar.val w ≠ FirstJump.Scalar.val z) (p : Fin k → Bool) {ε : ℝ}
+  (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (x : Tape) (q : Selector), q.Matches FirstJump.Scalar.T z → upper H s p n q x w ∈ Set.Ico 0 ε
+'FirstJump.Estimates.separate_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.separate_at {l k : ℕ} {s : FirstJump.Coding.Schedule} {H : FirstJump.Coding.Field} {w z : Tape}
+  (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s) (hl : 3 ≤ l) (hw : w ∈ FirstJump.Scalar.strip l)
+  (hz : z ∈ FirstJump.Scalar.strip l) (hne : FirstJump.Scalar.val w ≠ FirstJump.Scalar.val z) (p : Fin k → Bool)
+  (x : Tape) :
+  Filter.Tendsto (fun n => sSup {b | ∃ q, q.Matches FirstJump.Scalar.T z ∧ upper H s p n q x w = b}) Filter.atTop
+    (nhds 0)
+'FirstJump.Estimates.separate_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.bound_at {l k n : ℕ} {s : FirstJump.Coding.Schedule} {H : FirstJump.Coding.Field} {w z : Tape}
+  (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s) (hn : 1 ≤ n) (hl : 3 ≤ l)
+  (hw : w ∈ FirstJump.Scalar.strip l) (hz : z ∈ FirstJump.Scalar.strip l)
+  (hne : FirstJump.Scalar.val w ≠ FirstJump.Scalar.val z) {q : Selector} (hm : q.Matches FirstJump.Scalar.T z)
+  (p : Fin k → Bool) (x : Tape) (D : ℕ) :
+  0 ≤ upper H s p n q x w ∧
+    upper H s p n q x w ≤
+      FirstJump.Scalar.A w z / μ.real (InvariantsUniversality.Chapter8.ClassHitTests.bitCylinder p) *
+        (↑(FirstJump.Coding.layer s D).parents.card * half n + 2 * half D)
+'FirstJump.Estimates.bound_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.sup_bound_at {l k n : ℕ} {s : FirstJump.Coding.Schedule} {H : FirstJump.Coding.Field} {w z : Tape}
+  (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s) (hn : 1 ≤ n) (hl : 3 ≤ l)
+  (hw : w ∈ FirstJump.Scalar.strip l) (hz : z ∈ FirstJump.Scalar.strip l)
+  (hne : FirstJump.Scalar.val w ≠ FirstJump.Scalar.val z) (p : Fin k → Bool) (x : Tape) (D : ℕ) :
+  sSup {b | ∃ q, q.Matches FirstJump.Scalar.T z ∧ upper H s p n q x w = b} ≤
+    FirstJump.Scalar.A w z / μ.real (InvariantsUniversality.Chapter8.ClassHitTests.bitCylinder p) *
+      (↑(FirstJump.Coding.layer s D).parents.card * half n + 2 * half D)
+'FirstJump.Estimates.sup_bound_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.average_at {l : ℕ} {w z : Tape} (hl : 3 ≤ l) (hw : w ∈ FirstJump.Scalar.strip l)
+  (hz : z ∈ FirstJump.Scalar.strip l) (hne : FirstJump.Scalar.val w ≠ FirstJump.Scalar.val z) {q : Selector}
+  (hm : q.Matches FirstJump.Scalar.T z) {g : Pair → ℝ} (hg : MeasureTheory.Integrable g ν) :
+  ∫ (r : InvariantsUniversality.JPCube.Cantor), |q.A g r (FirstJump.Scalar.T r w)| ∂μ ≤
+    FirstJump.Scalar.A w z *
+      ∫ (y : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor), |g y| ∂ν
+'FirstJump.Estimates.average_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.density_real (w z : Tape) :
+  (ENNReal.ofReal (FirstJump.Scalar.A w z)).toReal = FirstJump.Scalar.A w z
+'FirstJump.Estimates.density_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.strip_marginal {l : ℕ} (hl : 3 ≤ l) :
+  Marginal FirstJump.Scalar.T (FirstJump.Scalar.strip l) (ENNReal.ofReal (FirstJump.Scalar.c l))
+'FirstJump.Estimates.strip_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.coded_representatives {H : FirstJump.Coding.Field} {s : FirstJump.Coding.Schedule} {n k : ℕ}
+  {T : Tape → Tape → Tape} {c : ENNReal} {I : Set Tape} (h : FirstJump.Coding.Bounds H)
+  (good : FirstJump.Coding.Good H s) (ht : Marginal T I c) (hn : 1 ≤ n) (p : Fin k → Bool) (q : Selector) (d : ℕ)
+  (x w : Tape) (hw : w ∈ I) {G : FirstJump.Estimates.Field} (hg : ∀ (a : Tape), G a =ᵐ[ν] rep H n a) :
+  expectation p q T w (FirstJump.Coding.vd s d x) G = expectation p q T w (FirstJump.Coding.vd s d x) (rep H n)
+'FirstJump.Estimates.coded_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.coded_estimate {H : FirstJump.Coding.Field} {s : FirstJump.Coding.Schedule}
+  {B : FirstJump.Estimates.Field} {n k : ℕ} {T : Tape → Tape → Tape} {c : ENNReal} {I : Set Tape}
+  (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s) (ht : Marginal T I c) (hn : 1 ≤ n)
+  (hB : LowerSemicontinuous (Function.uncurry B)) (hb : ∀ (a : Tape) (y : Pair), B a y ∈ Set.Icc 0 1)
+  (hmaj : ∀ (a : Tape), ∀ᵐ (y : Pair) ∂ν, B a y ≤ ↑↑(H n a) y) (p : Fin k → Bool) (q : Selector) :
+  TendstoUniformly (fun d b => expectation p q T (↑b.2) (FirstJump.Coding.vd s d b.1) (rep H n))
+      (fun b => FirstJump.Estimates.S (coded s) T (prefixPair p) (rep H n) q b.1 ↑b.2) Filter.atTop ∧
+    (Continuous fun b => FirstJump.Estimates.S (coded s) T (prefixPair p) (rep H n) q b.1 ↑b.2) ∧
+      ∀ (x : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+        ∀ w ∈ I,
+          expectation p q T w (FirstJump.Coding.v s x) B ≤
+            FirstJump.Estimates.S (coded s) T (prefixPair p) (rep H n) q x w
+'FirstJump.Estimates.coded_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.coding_rows {H : FirstJump.Coding.Field} {s : FirstJump.Coding.Schedule}
+  (h : FirstJump.Coding.Bounds H) (good : FirstJump.Coding.Good H s) : Rows (coded s) (rep H)
+'FirstJump.Estimates.coding_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.coding_history (s : FirstJump.Coding.Schedule) (d : ℕ) (P : Set Pair) (hp : IsClopen P)
+  (hd : Settled P d) : (codingLists s d).History P (level s d) (level s (d + 1))
+'FirstJump.Estimates.coding_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.coding_change (s : FirstJump.Coding.Schedule) (d : ℕ) (e : FirstJump.Coding.State) (F : Tape → ℝ) :
+  (codingLists s d).change e F = FirstJump.Coding.changeAt s d F e
+'FirstJump.Estimates.coding_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.level_stage (s : FirstJump.Coding.Schedule) (d : ℕ) :
+  Stage (level s d) (FirstJump.Coding.layer s d).parents
+'FirstJump.Estimates.level_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.expectation_eq {k : ℕ} (p : Fin k → Bool) (q : Selector) (T : Tape → Tape → Tape) (w : Tape)
+  (v : Tape → Tape) (G : FirstJump.Estimates.Field) :
+  expectation p q T w v G = tapeMean p q T w (fun a => v (InvariantsUniversality.Chapter8.MissingMass.join a)) G
+'FirstJump.Estimates.expectation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.tapeMean_eq {k : ℕ} (p : Fin k → Bool) (q : Selector) (T : Tape → Tape → Tape) (w : Tape)
+  (v : Pair → Tape) (H : FirstJump.Estimates.Field) :
+  tapeMean p q T w v H = conditional q (prefixPair p) (fun r => T r w) v H
+'FirstJump.Estimates.tapeMean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.prefixPair_mass {k : ℕ} (p : Fin k → Bool) :
+  ν.real (prefixPair p) = μ.real (InvariantsUniversality.Chapter8.ClassHitTests.bitCylinder p)
+'FirstJump.Estimates.prefixPair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.prefixPair_pos {k : ℕ} (p : Fin k → Bool) : 0 < ν.real (prefixPair p)
+'FirstJump.Estimates.prefixPair_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.estimate_tape {s : Schedule} {T : Tape → Tape → Tape} {I : Set Tape} {c : ENNReal} {k : ℕ}
+  {H B : FirstJump.Estimates.Field} (h : Row s H) (ht : Marginal T I c) (hB : LowerSemicontinuous (Function.uncurry B))
+  (h01 : ∀ (a : Tape) (y : Pair), B a y ∈ Set.Icc 0 1) (hmaj : ∀ (a : Tape), B a ≤ᵐ[ν] H a) (p : Fin k → Bool)
+  (q : Selector) :
+  TendstoUniformly (fun d b => tapeMean p q T (↑b.2) (s.v d b.1) H)
+      (fun b => FirstJump.Estimates.S s T (prefixPair p) H q b.1 ↑b.2) Filter.atTop ∧
+    (Continuous fun b => FirstJump.Estimates.S s T (prefixPair p) H q b.1 ↑b.2) ∧
+      ∀ (x w : Tape), w ∈ I → tapeMean p q T w (s.actual x) B ≤ FirstJump.Estimates.S s T (prefixPair p) H q x w
+'FirstJump.Estimates.estimate_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.separate_tape {s : Schedule} {T : Tape → Tape → Tape} {I : Set Tape} {c A : ENNReal} {w z : Tape}
+  {k : ℕ} {H : ℕ → FirstJump.Estimates.Field} (h : Rows s H) (ht : Marginal T I c) (hw : w ∈ I) (hz : z ∈ I)
+  (hA : A ≠ ⊤) (hj : MeasureTheory.Measure.map (fun r => (T r w, T r z)) μ ≤ A • ν) (p : Fin k → Bool) (x : Tape) :
+  Filter.Tendsto (fun n => sSup {b | ∃ q, q.Matches T z ∧ FirstJump.Estimates.S s T (prefixPair p) (H n) q x w = b})
+    Filter.atTop (nhds 0)
+'FirstJump.Estimates.separate_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.estimate {s : Schedule} {P : Set Pair} {H B : FirstJump.Estimates.Field} {T : Tape → Tape → Tape}
+  {I : Set Tape} {c : ENNReal} (h : Row s H) (ht : Marginal T I c) (hp : IsClopen P)
+  (hB : LowerSemicontinuous (Function.uncurry B)) (h01 : ∀ (a : Tape) (y : Pair), B a y ∈ Set.Icc 0 1)
+  (hmaj : ∀ (a : Tape), B a ≤ᵐ[ν] H a) (q : Selector) :
+  TendstoUniformly (fun d p => finiteMean s T P H q d p.1 ↑p.2) (fun p => FirstJump.Estimates.S s T P H q p.1 ↑p.2)
+      Filter.atTop ∧
+    (Continuous fun p => FirstJump.Estimates.S s T P H q p.1 ↑p.2) ∧
+      ∀ (x w : Tape), w ∈ I → mean q P (fun r => T r w) (s.actual x) B ≤ FirstJump.Estimates.S s T P H q x w
+'FirstJump.Estimates.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.separate {s : Schedule} {P : Set Pair} {T : Tape → Tape → Tape} {I : Set Tape} {c A : ENNReal}
+  {w z : Tape} {H : ℕ → FirstJump.Estimates.Field} (h : Rows s H) (ht : Marginal T I c) (hp : IsClopen P) (hw : w ∈ I)
+  (hz : z ∈ I) (hA : A ≠ ⊤) (hj : MeasureTheory.Measure.map (fun r => (T r w, T r z)) μ ≤ A • ν) (x : Tape) :
+  Filter.Tendsto (fun n => sSup {b | ∃ q, q.Matches T z ∧ FirstJump.Estimates.S s T P (H n) q x w = b}) Filter.atTop
+    (nhds 0)
+'FirstJump.Estimates.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.separate_all {s : Schedule} {P : Set Pair} {T : Tape → Tape → Tape} {I : Set Tape} {c A : ENNReal}
+  {w z : Tape} {H : ℕ → FirstJump.Estimates.Field} (h : Rows s H) (ht : Marginal T I c) (hp : IsClopen P) (hw : w ∈ I)
+  (hz : z ∈ I) (hA : A ≠ ⊤) (hj : MeasureTheory.Measure.map (fun r => (T r w, T r z)) μ ≤ A • ν) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (x : Tape) (q : Selector), q.Matches T z → FirstJump.Estimates.S s T P (H n) q x w ∈ Set.Ico 0 ε
+'FirstJump.Estimates.separate_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.separation_bound {s : Schedule} {P : Set Pair} {T : Tape → Tape → Tape} {I : Set Tape}
+  {c A : ENNReal} {q : Selector} {w z : Tape} {H : FirstJump.Estimates.Field} {n : ℕ} (h : Row s H)
+  (hn : ∀ (a : Tape), 0 ≤ᵐ[ν] H a)
+  (hb :
+    ∀ (a : Tape),
+      ∫ (y : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor), |H a y| ∂ν ≤ half n)
+  (ht : Marginal T I c) (hp : IsClopen P) (hw : w ∈ I) (hz : z ∈ I) (hA : A ≠ ⊤)
+  (hj : MeasureTheory.Measure.map (fun r => (T r w, T r z)) μ ≤ A • ν) (hm : q.Matches T z) (x : Tape) (D : ℕ) :
+  0 ≤ FirstJump.Estimates.S s T P H q x w ∧
+    FirstJump.Estimates.S s T P H q x w ≤ A.toReal / ν.real P * (↑(s.vertices D).card * half n + 2 * half D)
+'FirstJump.Estimates.separation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.conditional_lower {P : Set Pair} {H B : FirstJump.Estimates.Field} {s : Schedule}
+  {T : Tape → Tape → Tape} {I : Set Tape} {c : ENNReal} (h : Row s H) (ht : Marginal T I c) (hp : IsClopen P)
+  (hB : LowerSemicontinuous (Function.uncurry B)) (h01 : ∀ (a : Tape) (y : Pair), B a y ∈ Set.Icc 0 1)
+  (hmaj : ∀ (a : Tape), B a ≤ᵐ[ν] H a) (q : Selector) (x w : Tape) (hw : w ∈ I) :
+  conditional q P (fun r => T r w) (s.actual x) B ≤ FirstJump.Estimates.S s T P H q x w
+'FirstJump.Estimates.conditional_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.finiteMean_eq {P : Set Pair} {H : FirstJump.Estimates.Field} {s : Schedule} {T : Tape → Tape → Tape}
+  {I : Set Tape} {c : ENNReal} (h : Row s H) (ht : Marginal T I c) (hp : IsClopen P) (q : Selector) (d : ℕ) (x w : Tape)
+  (hw : w ∈ I) : finiteMean s T P H q d x w = conditional q P (fun r => T r w) (s.v d x) H
+'FirstJump.Estimates.finiteMean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.mean_eq_conditional {q : Selector} {P : Set Pair} {H : FirstJump.Estimates.Field} {v : Pair → Tape}
+  {f : Tape → Tape} (hp : MeasurableSet P) (hi : MeasureTheory.Integrable (term P f v H) (q.law.prod μ)) :
+  mean q P f v H = conditional q P f v H
+'FirstJump.Estimates.mean_eq_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.Selector.integrable_A {T : Tape → Tape → Tape} {I : Set Tape} {c : ENNReal} {w : Tape}
+  (ht : Marginal T I c) (hw : w ∈ I) (q : Selector) {g : Pair → ℝ} (hg : MeasureTheory.Integrable g ν) :
+  MeasureTheory.Integrable (fun r => q.A g r (T r w)) μ
+'FirstJump.Estimates.Selector.integrable_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.Selector.integral_abs_A {q : Selector} {T : Tape → Tape → Tape} {w z : Tape} {K : ENNReal}
+  (hK : K ≠ ⊤) (hw : Measurable fun r => T r w) (hz : Measurable fun r => T r z) (hm : q.Matches T z)
+  (hj : MeasureTheory.Measure.map (fun r => (T r w, T r z)) μ ≤ K • ν) {g : Pair → ℝ}
+  (hg : MeasureTheory.Integrable g ν) :
+  ∫ (r : InvariantsUniversality.JPCube.Cantor), |q.A g r (T r w)| ∂μ ≤
+    K.toReal * ∫ (y : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor), |g y| ∂ν
+'FirstJump.Estimates.Selector.integral_abs_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.Selector.joint (mass : PrefixMass) {q : Selector} {T : Tape → Tape → Tape} {w z : Tape}
+  {A : ENNReal} (hw : Measurable fun r => T r w) (hz : Measurable fun r => T r z) (hm : q.Matches T z)
+  (hj : MeasureTheory.Measure.map (fun r => (T r w, T r z)) μ ≤ A • ν) :
+  MeasureTheory.Measure.map (lift fun r => T r w) q.law ≤ A • ν
+'FirstJump.Estimates.Selector.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.Selector.marginal (q : Selector) {f : Tape → Tape} {c : ENNReal} (hf : Measurable f)
+  (h : MeasureTheory.Measure.map f μ ≤ c • μ) : MeasureTheory.Measure.map (lift f) q.law ≤ (2 ^ q.k * c) • ν
+'FirstJump.Estimates.Selector.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.Selector.average (mass : PrefixMass) {q : Selector} {T : Tape → Tape → Tape} {w z : Tape}
+  {A : ENNReal} (hA : A ≠ ⊤) (hw : Measurable fun r => T r w) (hz : Measurable fun r => T r z) (hm : q.Matches T z)
+  (hj : MeasureTheory.Measure.map (fun r => (T r w, T r z)) μ ≤ A • ν) {g : Pair → ℝ}
+  (hg : MeasureTheory.Integrable g ν) :
+  ∫ (p : Pair), |g (T p.1 w, p.2)| ∂q.law ≤
+    A.toReal * ∫ (y : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor), |g y| ∂ν
+'FirstJump.Estimates.Selector.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.Selector.chosen {q : Selector} {r : Tape} {a : Fin q.k → Bool} (h : q.read r = some a)
+  (g : Pair → ℝ) (m : Tape) :
+  q.A g r m = 2 ^ q.k * ∫ (u : InvariantsUniversality.JPCube.Cantor) in {u | bits q.k u = a}, g (m, u) ∂μ
+'FirstJump.Estimates.Selector.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.Selector.blank {q : Selector} {r : Tape} (h : q.read r = none) (g : Pair → ℝ) (m : Tape) :
+  q.A g r m = 0
+'FirstJump.Estimates.Selector.blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.Stage.representatives {q : Selector} {P : Set Pair} {f : Tape → Tape} {c : ENNReal} {v : Family}
+  {V : Finset Tape} {H G : FirstJump.Estimates.Field} (hv : Stage v V) (hf : Measurable f)
+  (hl : MeasureTheory.Measure.map (lift f) q.law ≤ c • ν) (h : ∀ (a : Tape), H a =ᵐ[ν] G a) (x : Tape) :
+  mean q P f (v x) H = mean q P f (v x) G
+'FirstJump.Estimates.Stage.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.Stage.raw_continuous {P : Set Pair} {T : Tape → Tape → Tape} {I : Set Tape} {c : ENNReal}
+  {v : Family} {V : Finset Tape} {H : FirstJump.Estimates.Field} (hv : Stage v V) (q : Selector) (hp : MeasurableSet P)
+  (ht : Marginal T I c) (hH : ∀ (a : Tape), MeasureTheory.Integrable (H a) ν) :
+  Continuous fun p => raw q P (fun r => T r ↑p.2) (v p.1) H
+'FirstJump.Estimates.Stage.raw_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.raw_step {P : Set Pair} {H : FirstJump.Estimates.Field} {v u : Family} {V U : Finset Tape}
+  {q : Selector} {f : Tape → Tape} {c : ENNReal} {L : Lists} (hp : MeasurableSet P) (hc : c ≠ ⊤) (hf : Measurable f)
+  (hl : MeasureTheory.Measure.map (lift f) q.law ≤ c • ν) (hv : Stage v V) (hu : Stage u U) (hs : L.History P v u)
+  (h : ∀ (a : Tape), MeasureTheory.Integrable (H a) ν) (x : Tape) :
+  |raw q P f (u x) H - raw q P f (v x) H| ≤ c.toReal * L.drift H
+'FirstJump.Estimates.raw_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.fatou_lower {α : Type} [MeasurableSpace α] {ρ : MeasureTheory.Measure α} {F : ℕ → α → ℝ} {b : α → ℝ}
+  {L : ℝ} (hi : ∀ (d : ℕ), MeasureTheory.Integrable (F d) ρ) (hb : MeasureTheory.Integrable b ρ) (hb0 : 0 ≤ b)
+  (hn : ∀ (d : ℕ), 0 ≤ᵐ[ρ] F d) (hl : ∀ᵐ (a : α) ∂ρ, ∀ t < b a, ∀ᶠ (d : ℕ) in Filter.atTop, t < F d a)
+  (hL : Filter.Tendsto (fun d => ∫ (a : α), F d a ∂ρ) Filter.atTop (nhds L)) : ∫ (a : α), b a ∂ρ ≤ L
+'FirstJump.Estimates.fatou_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.lower {q : Selector} {P : Set Pair} {f : Tape → Tape} {c : ENNReal} {v : ℕ → Family}
+  {V : ℕ → Finset Tape} {H B : FirstJump.Estimates.Field} (hp : MeasurableSet P) (hc : c ≠ ⊤) (hf : Measurable f)
+  (hl : MeasureTheory.Measure.map (lift f) q.law ≤ c • ν) (hv : ∀ (d : ℕ), Stage (v d) (V d))
+  (hH : ∀ (a : Tape), MeasureTheory.Integrable (H a) ν) (hB : LowerSemicontinuous (Function.uncurry B))
+  (h01 : ∀ (a : Tape) (y : Pair), B a y ∈ Set.Icc 0 1) (hmaj : ∀ (a : Tape), B a ≤ᵐ[ν] H a) (x : Tape) {u : Pair → Tape}
+  (hu : Measurable u) (hlim : ∀ (R : Pair), Filter.Tendsto (fun d => v d x R) Filter.atTop (nhds (u R))) {L : ℝ}
+  (hL : Filter.Tendsto (fun d => raw q P f (v d x) H) Filter.atTop (nhds L)) : raw q P f u B ≤ L
+'FirstJump.Estimates.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.eventually_settled {P : Set Pair} (h : IsClopen P) : ∀ᶠ (d : ℕ) in Filter.atTop, Settled P d
+'FirstJump.Estimates.eventually_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.uniform_limit {X : Type} {F : ℕ → X → ℝ} {C : ℝ} (hn : 0 ≤ C)
+  (h : ∀ᶠ (d : ℕ) in Filter.atTop, ∀ (x : X), |F (d + 1) x - F d x| ≤ C * half d) :
+  TendstoUniformly F (fun x => Filter.atTop.limUnder fun d => F d x) Filter.atTop
+'FirstJump.Estimates.uniform_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Estimates.prefix_mass : PrefixMass
+'FirstJump.Estimates.prefix_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

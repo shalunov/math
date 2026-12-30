@@ -1,0 +1,131 @@
+def FirstJump.MainClient.i : (ActualDegrees → ActualDegrees) → Prop :=
+fun H =>
+  ∃ b, ∀ (x : Tape), ActualTuringLe b x → ∃ y, H (actualDegree x) = actualDegree y ∧ ActualTuringLe (jumpTape x) y
+def FirstJump.MainClient.ii : (ActualDegrees → ActualDegrees) → Prop :=
+fun H =>
+  ∀ (b : Tape),
+    ∃ x,
+      ActualTuringLe b x ∧
+        ∃ y,
+          H (actualDegree x) = actualDegree y ∧
+            ∃ r, MartinLofRelative x r ∧ ActualTuringLe r (jumpTape x) ∧ ActualTuringLe r y
+def FirstJump.MainClient.iii : (ActualDegrees → ActualDegrees) → Prop :=
+fun H =>
+  ∀ (b : Tape),
+    ∃ x,
+      ActualTuringLe b x ∧
+        ∃ y,
+          H (actualDegree x) = actualDegree y ∧
+            ∃ d,
+              ActualTuringLe d (jumpTape x) ∧
+                ActualTuringLe d y ∧
+                  ¬∃ z,
+                      MartinLofRelative (InvariantsUniversality.Chapter8.MissingMass.join (x, d)) z ∧
+                        ActualTuringLe d (InvariantsUniversality.Chapter8.MissingMass.join (x, z))
+def FirstJump.MainClient.iv : (ActualDegrees → ActualDegrees) → Prop :=
+fun H =>
+  ∀ (b : Tape),
+    ∃ x,
+      ActualTuringLe b x ∧
+        ∃ y,
+          H (actualDegree x) = actualDegree y ∧
+            ∃ m,
+              MartinLofRelative x m ∧
+                (∃ a d c,
+                    ActualTotalRecursiveIn (tapeOracle x) a ∧
+                      ActualTotalRecursiveIn (tapeOracle x) d ∧
+                        ActualTotalRecursiveIn (tapeOracle x) c ∧
+                          (Monotone fun j => (↑(a j) - ↑(d j)) / (↑(c j) + 1)) ∧
+                            Tendsto (fun j => (↑(a j) - ↑(d j)) / (↑(c j) + 1)) atTop (𝓝 ↑(RR.Binary.number m))) ∧
+                  ∃ a b,
+                    Nat.RecursiveIn (tapeOracle y) a ∧
+                      Nat.RecursiveIn (tapeOracle (jumpTape x)) b ∧
+                        ∀ (n : ℕ),
+                          m ∈ oracleEnumeratedLevel a n ∧
+                            fairHaar (oracleEnumeratedLevel a n \ oracleEnumeratedLevel b n) = 0 ∧
+                              fairHaar (oracleEnumeratedLevel b n) ≤ 2⁻¹ ^ (n + 1)
+FirstJump.MainClient.theorem1 (H : ActualDegrees → ActualDegrees)
+  (lift : ∃ f, Measurable f ∧ ∀ (x : Tape), H (actualDegree x) = actualDegree (f x))
+  (d : ∃ b, ∀ (x : Tape), ActualTuringLe b x → ∃ y, H (actualDegree x) = actualDegree y ∧ ActualTuringLe x y) :
+  (i H ↔ ii H) ∧ (ii H ↔ iii H) ∧ (iii H ↔ iv H)
+FirstJump.MainClient.interval (H : ActualDegrees → ActualDegrees)
+  (lift : ∃ f, Measurable f ∧ ∀ (x : Tape), H (actualDegree x) = actualDegree (f x))
+  (a :
+    ∃ b,
+      ∀ (x : Tape),
+        ActualTuringLe b x →
+          ∃ y, H (actualDegree x) = actualDegree y ∧ ActualTuringLe x y ∧ ActualTuringLe y (jumpTape x)) :
+  (∃ b, ∀ (x : Tape), ActualTuringLe b x → H (actualDegree x) = actualDegree x) ∨
+    ∃ b, ∀ (x : Tape), ActualTuringLe b x → H (actualDegree x) = actualDegree (jumpTape x)
+FirstJump.borel_strict_interval {H : ActualDegrees → ActualDegrees} (h : ∃ f, Measurable f ∧ RR.Lift H f)
+  (a : RR.Cone (RR.At H fun x y => RR.Strict x y ∧ ActualTuringLe y (jumpTape x))) :
+  RR.Cone fun x => H (actualDegree x) = actualDegree (jumpTape x)
+FirstJump.MainClient.prescribed (H : ActualDegrees → ActualDegrees)
+  (lift : ∃ f, Measurable f ∧ ∀ (x : Tape), H (actualDegree x) = actualDegree (f x))
+  (strict :
+    ∃ b,
+      ∀ (x : Tape),
+        ActualTuringLe b x →
+          ∃ y,
+            H (actualDegree x) = actualDegree y ∧
+              (ActualTuringLe x y ∧ ¬ActualTuringLe y x) ∧ ActualTuringLe y (jumpTape x)) :
+  ∃ c,
+    ∀ (b : Tape),
+      ActualTuringLe c b →
+        ∀ (y : Tape),
+          H (actualDegree b) = actualDegree y →
+            ∀ (g : Tape),
+              MeetsDense (jumpTape y) g →
+                ActualTuringLe (jumpTape (InvariantsUniversality.Chapter8.MissingMass.join (b, g)))
+                    (InvariantsUniversality.Chapter8.MissingMass.join (jumpTape b, g)) ∧
+                  ActualTuringLe (InvariantsUniversality.Chapter8.MissingMass.join (jumpTape b, g))
+                      (InvariantsUniversality.Chapter8.MissingMass.join (y, g)) ∧
+                    ∀ (v : Tape),
+                      H (actualDegree (InvariantsUniversality.Chapter8.MissingMass.join (b, g))) = actualDegree v →
+                        ∀ (r : Tape),
+                          MartinLofRelative (InvariantsUniversality.Chapter8.MissingMass.join (b, g)) r →
+                            ActualTuringLe r v →
+                              (ComputableApproximation (InvariantsUniversality.Chapter8.MissingMass.join (y, g)) r
+                                  fun x => r) ∧
+                                {e | Coincides b (fun x => r) e}.Finite
+FirstJump.MainClient.witness (H : ActualDegrees → ActualDegrees)
+  (lift : ∃ f, Measurable f ∧ ∀ (x : Tape), H (actualDegree x) = actualDegree (f x))
+  (strict :
+    ∃ b,
+      ∀ (x : Tape),
+        ActualTuringLe b x →
+          ∃ y,
+            H (actualDegree x) = actualDegree y ∧
+              (ActualTuringLe x y ∧ ¬ActualTuringLe y x) ∧ ActualTuringLe y (jumpTape x)) :
+  ∃ c,
+    ∀ (b : Tape),
+      ActualTuringLe c b →
+        ∀ (y : Tape),
+          H (actualDegree b) = actualDegree y →
+            ∀ (g : Tape),
+              MeetsDense (jumpTape y) g →
+                ∃ r,
+                  MartinLofRelative (InvariantsUniversality.Chapter8.MissingMass.join (b, g)) r ∧
+                    (∀ (v : Tape),
+                        H (actualDegree (InvariantsUniversality.Chapter8.MissingMass.join (b, g))) = actualDegree v →
+                          ActualTuringLe r v) ∧
+                      (ComputableApproximation (InvariantsUniversality.Chapter8.MissingMass.join (y, g)) r fun x => r) ∧
+                        {e | Coincides b (fun x => r) e}.Finite
+FirstJump.tested_to_jump {H : ActualDegrees → ActualDegrees} (h : ∃ f, Measurable f ∧ RR.Lift H f)
+  (d : RR.Cone (RR.At H ActualTuringLe)) (t : Cofinal (RR.At H Tested)) : RR.Cone (RR.At H AboveJump)
+FirstJump.Shifted.recover_selected {H : ActualDegrees → ActualDegrees} {F : Shifted.Parameters} {y : Tape → Tape}
+  {a j : ℕ} {C : InvariantsUniversality.Chapter8.RawBudgetGame.Word} (q : Shifted.Family F.L y)
+  (u : Shifted.Analytic F q j C)
+  (h :
+    ∀ (v : Tape),
+      ∃ r,
+        H (actualDegree (y v)) = actualDegree r ∧
+          Shifted.ConditionP (Shifted.base (y v)) (Shifted.parameter (y v)) (Shifted.shift (y v)) r a j C)
+  (adjoin : Recovery.Adjoins H) (d : RR.Cone (RR.At H ActualTuringLe)) : RR.Cone (RR.At H AboveJump)
+'FirstJump.MainClient.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.MainClient.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.borel_strict_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.MainClient.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.MainClient.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.tested_to_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Shifted.recover_selected' depends on axioms: [propext, Classical.choice, Quot.sound]

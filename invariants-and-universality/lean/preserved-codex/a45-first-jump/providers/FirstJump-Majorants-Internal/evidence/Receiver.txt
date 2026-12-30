@@ -1,0 +1,59 @@
+@major : ∀ {M : Model} {E : Real M} {lev : Fn M},
+  AD M →
+    Inside lev →
+      Trim E lev →
+        (∃ L, Presents L E lev) ∧
+          IsClosed (Internal.Family E lev) ∧
+            (∀ (b : Real M), ∃ g, Internal.Family E lev b g) ∧
+              ∀ (b : Real M) (g : Fn M), Internal.Family E lev b g → Conclusion E lev b g
+@major_open : ∀ {M : Model} {E : Real M} {lev : Fn M},
+  AD M →
+    Inside lev →
+      OpenTrim E lev →
+        (∃ L, Presents L E lev) ∧
+          IsClosed (Internal.Family E lev) ∧
+            (∀ (b : Real M), ∃ g, Internal.Family E lev b g) ∧
+              ∀ (b : Real M) (g : Fn M), Internal.Family E lev b g → Conclusion E lev b g
+@familyD : ∀ {M : Model} {Γ : Type u_1} {A : Ctx M Γ} {X : Γ → Real M} {G : Γ → Fn M} {lev : Fn M} (E : Real M),
+  Inside lev → RV A X → FnV A G → D A fun z => Internal.Family E lev (X z) (G z)
+@above_open : ∀ {M : Model} {h a q : N M} {E b Z α : Real M},
+  Above E b Z h α a q →
+    ∃ l, ∀ {b' U β : Real M}, Agree b b' l → Internal.Reads Z U l → Agree α β l → Above E b' U h β a q
+@fixed_m_thin : ∀ {M : Model} {E : Real M} {g lev : Fn M},
+  Trim E lev →
+    ∀ (b : Real M),
+      RR.Internal.Chart.Brackets g →
+        RR.Internal.Rounding.Cube g →
+          ∀ (h : N M) (m : Real M),
+            Thin (fun y => Event E b (RR.Internal.Chart.record g) h (join m (pairPart y)) (seedPart y)) (lev h)
+@bound_above : ∀ {M : Model} {h a q : N M} {E b : Real M} {g lev : Fn M},
+  Internal.Family E lev b g →
+    ∀ (x : Real M),
+      Above E b (RR.Internal.Chart.record g) h x a q →
+        RR.Internal.Chart.BoundAt (RR.Internal.Chart.record (limit g x)) (RR.Internal.Rounding.coordinate h) 1 a q
+@grid_majorant : ∀ {M : Model} {E : Real M} {G : Real M → Fn M} {lev row : Fn M} {b₀ : Real M → Real M},
+  AD M →
+    L2.Graph G →
+      Continuous G →
+        Inside row →
+          (∀ (n : N M), lev (row n) = n) →
+            (∀ (x : Real M), Internal.Family E lev (b₀ x) (G x)) → Coding.Internal.Majorant (grid G row)
+@Coding.Internal.coding : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  Coding.Internal.Majorant H →
+    Coding.Internal.Clock (Coding.Internal.plan H) ∧
+      (∃ b,
+          ∀ (x : Real M),
+            TLe b x → ∀ (R : Real M), degree (Coding.Internal.v (Coding.Internal.plan H) x R) = degree (join x R)) ∧
+        (∀ (d n : N M),
+            Coding.Internal.Later fun q =>
+              stretch (Coding.Internal.drift H d n q) d ≤
+                stretch (Coding.Internal.mass q) (Coding.Internal.width (Coding.Internal.plan H) d)) ∧
+          (∀ (d n q : N M) (x r t : Real M),
+              Coding.Internal.normOne q (Coding.Internal.positive H d n q x r t)
+                  (Coding.Internal.negative H d n q x r t) ≤
+                Coding.Internal.drift H d n q) ∧
+            ∀ (n p m : N M),
+              p < m →
+                Coding.Internal.Later fun q =>
+                  stretch (Coding.Internal.tailCost H n p m q) p ≤
+                    ev (stretch (Coding.Internal.mass q) (Coding.Internal.pos (Coding.Internal.plan H) m))

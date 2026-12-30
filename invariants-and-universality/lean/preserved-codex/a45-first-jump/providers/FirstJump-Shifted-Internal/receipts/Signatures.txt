@@ -1,0 +1,727 @@
+def RR.Internal.MapsDegrees.{u} : (M : IU823FO.Model) → M.obj → Prop :=
+fun M H => ∀ (x : IU823FO.Real M), ∃ y, ∀ (z : M.obj), M.atPair H (IU823FO.degree x) z ↔ z = IU823FO.degree y
+def RR.Internal.DegreeMap.{u} : {M : IU823FO.Model} → (IU823FO.Real M → M.obj) → Prop :=
+fun {M} F =>
+  IU823FO.Field F ∧
+    (∀ (x : IU823FO.Real M), ∃ y, F x = IU823FO.degree y) ∧
+      ∀ (x y : IU823FO.Real M), IU823FO.degree x = IU823FO.degree y → F x = F y
+structure RR.Internal.Chart.Coordinates.{u} {M : IU823FO.Model} (B : IU823FO.Real M) : Prop
+number of parameters: 2
+fields:
+  RR.Internal.Chart.Coordinates.origin : ∀ (i n : IU823FO.N M),
+      RR.Internal.Chart.BoundAt B i 1 0 n ↔ IU823FO.bit B i = 1
+  RR.Internal.Chart.Coordinates.margin : ∀ (i : IU823FO.N M),
+      IU823FO.bit B i = 1 → ∃ n, RR.Internal.Chart.BoundAt B i 1 1 n
+  RR.Internal.Chart.Coordinates.low : ∀ (i n x y : IU823FO.N M),
+      x ≤ y → RR.Internal.Chart.BoundAt B i 1 y n → RR.Internal.Chart.BoundAt B i 1 x n
+  RR.Internal.Chart.Coordinates.high : ∀ (i n x y : IU823FO.N M),
+      x ≤ y → RR.Internal.Chart.BoundAt B i 0 x n → RR.Internal.Chart.BoundAt B i 0 y n
+  RR.Internal.Chart.Coordinates.shift : ∀ (i t x n : IU823FO.N M),
+      RR.Internal.Chart.BoundAt B i t x n →
+        RR.Internal.Chart.BoundAt B i t (RR.Internal.Radius.four x) (IU823FO.S (IU823FO.S n))
+  RR.Internal.Chart.Coordinates.separate : ∀ (i x n : IU823FO.N M),
+      RR.Internal.Chart.BoundAt B i 1 x n → ¬RR.Internal.Chart.BoundAt B i 0 x n
+  RR.Internal.Chart.Coordinates.locate : ∀ (i x y n : IU823FO.N M),
+      x < y → RR.Internal.Chart.BoundAt B i 1 x n ∨ RR.Internal.Chart.BoundAt B i 0 y n
+constructor:
+  RR.Internal.Chart.Coordinates.mk.{u} {M : IU823FO.Model} {B : IU823FO.Real M}
+    (origin : ∀ (i n : IU823FO.N M), RR.Internal.Chart.BoundAt B i 1 0 n ↔ IU823FO.bit B i = 1)
+    (margin : ∀ (i : IU823FO.N M), IU823FO.bit B i = 1 → ∃ n, RR.Internal.Chart.BoundAt B i 1 1 n)
+    (low : ∀ (i n x y : IU823FO.N M), x ≤ y → RR.Internal.Chart.BoundAt B i 1 y n → RR.Internal.Chart.BoundAt B i 1 x n)
+    (high :
+      ∀ (i n x y : IU823FO.N M), x ≤ y → RR.Internal.Chart.BoundAt B i 0 x n → RR.Internal.Chart.BoundAt B i 0 y n)
+    (shift :
+      ∀ (i t x n : IU823FO.N M),
+        RR.Internal.Chart.BoundAt B i t x n →
+          RR.Internal.Chart.BoundAt B i t (RR.Internal.Radius.four x) (IU823FO.S (IU823FO.S n)))
+    (separate : ∀ (i x n : IU823FO.N M), RR.Internal.Chart.BoundAt B i 1 x n → ¬RR.Internal.Chart.BoundAt B i 0 x n)
+    (locate :
+      ∀ (i x y n : IU823FO.N M), x < y → RR.Internal.Chart.BoundAt B i 1 x n ∨ RR.Internal.Chart.BoundAt B i 0 y n) :
+    RR.Internal.Chart.Coordinates B
+def FirstJump.Minima.Internal.CommonTest.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} y v =>
+  ∃ m, IU8114.MartinLof y m ∧ FirstJump.Minima.Internal.RationalLeftCE y m ∧ FirstJump.Minima.Internal.TwoTests y v m
+def FirstJump.Minima.Internal.At.{u} : {M : IU823FO.Model} →
+  (IU823FO.Real M → M.obj) → (IU823FO.Real M → IU823FO.Real M → Prop) → IU823FO.Real M → Prop :=
+fun {M} F P y => ∃ v, F y = IU823FO.degree v ∧ P y v
+def FirstJump.Minima.Internal.Cofinal.{u} : {M : IU823FO.Model} → (IU823FO.Real M → Prop) → Prop :=
+fun {M} P => ∀ (b : IU823FO.Real M), ∃ y, IU823FO.TLe b y ∧ P y
+def FirstJump.Minima.Internal.RandomMinimum.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} y m =>
+  IU8114.MartinLof y m ∧
+    ∃ K,
+      FirstJump.Minima.Internal.EffectivelyClosed y K ∧
+        K m ∧ ∀ (z : IU823FO.Real M), K z → FirstJump.Minima.Internal.LexLE m z
+def FirstJump.Minima.Internal.TwoTests.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} y v m =>
+  ∃ V W,
+    FirstJump.Minima.Internal.UniformOpen v V ∧
+      FirstJump.Minima.Internal.UniformOpen (IU8114.jump y) W ∧
+        IU8114.Budget W ∧
+          ∀ (n : IU823FO.N M),
+            IU821FO.OpenAt V n m ∧
+              ∀ (k : IU823FO.N M), IU821FO.Thin (fun r => IU821FO.OpenAt V n r ∧ ¬IU821FO.OpenAt W n r) k
+structure FirstJump.Internal.Shifted.Selected.{u} {M : IU823FO.Model} (P : IU823FO.Real M → Prop)
+  (f : IU823FO.Real M → IU823FO.Real M) : Prop
+number of parameters: 3
+fields:
+  FirstJump.Internal.Shifted.Selected.strategy : ∃ s, IU823FO.Inside s ∧ f = outcome s
+  FirstJump.Internal.Shifted.Selected.field : IU823FO.Field fun v => (f v).v
+  FirstJump.Internal.Shifted.Selected.continuous : ∀ {v w : IU823FO.Real M} {n : IU823FO.N M},
+      IU821FO.Agree v w n → IU821FO.Agree (f v) (f w) n
+  FirstJump.Internal.Shifted.Selected.member : ∀ (v : IU823FO.Real M), P (f v)
+  FirstJump.Internal.Shifted.Selected.above : ∀ (v : IU823FO.Real M), IU823FO.TLe v (f v)
+  FirstJump.Internal.Shifted.Selected.same : RR.Internal.OnCone fun v => IU823FO.degree v = IU823FO.degree (f v)
+constructor:
+  FirstJump.Internal.Shifted.Selected.mk.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop}
+    {f : IU823FO.Real M → IU823FO.Real M} (strategy : ∃ s, IU823FO.Inside s ∧ f = outcome s)
+    (field : IU823FO.Field fun v => (f v).v)
+    (continuous : ∀ {v w : IU823FO.Real M} {n : IU823FO.N M}, IU821FO.Agree v w n → IU821FO.Agree (f v) (f w) n)
+    (member : ∀ (v : IU823FO.Real M), P (f v)) (above : ∀ (v : IU823FO.Real M), IU823FO.TLe v (f v))
+    (same : RR.Internal.OnCone fun v => IU823FO.degree v = IU823FO.degree (f v)) : Selected P f
+def FirstJump.Internal.Shifted.AE.{u} : {M : IU823FO.Model} → (IU823FO.Real M → Prop) → Prop :=
+fun {M} P => ∀ (k : IU823FO.N M), IU821FO.Thin (fun x => ¬P x) k
+def FirstJump.Internal.Shifted.AdjoinsAE.{u} : {M : IU823FO.Model} → (IU823FO.Real M → M.obj) → IU823FO.Real M → Prop :=
+fun {M} F x => AE (Adjoins F x)
+def FirstJump.Internal.Shifted.ClosedCode.{u} : {M : IU823FO.Model} → IU823FO.Real M → (IU823FO.Real M → Prop) → Prop :=
+fun {M} X C =>
+  ∃ H, IU8114.Check (IU823FO.bit X) H ∧ ∀ (c : IU823FO.Real M), C c ↔ ∀ (n : IU823FO.N M), H (IU821FO.Cyl c n)
+def FirstJump.Internal.Shifted.K.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → (IU823FO.Real M → Prop) → IU823FO.Real M → Prop :=
+fun {M} b C m => ∃ c, C c ∧ ¬IU821FO.OpenAt (RR.Internal.Joint.test (IU823FO.join b c)) 0 m
+def FirstJump.Internal.Shifted.Valid.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} B r a =>
+  ∀ (i n : IU823FO.N M),
+    (RR.Internal.Chart.Sees B i 0 r n → IU823FO.bit a i = 0) ∧ (RR.Internal.Chart.Sees B i 1 r n → IU823FO.bit a i = 1)
+def FirstJump.Internal.Shifted.Names.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} B c => ∃ r a, c = IU823FO.join r a ∧ Valid B r a
+def FirstJump.Internal.Shifted.Regular.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} B r => ∀ (k : IU823FO.N M), (∃ n, RR.Internal.Chart.Sees B k 0 r n) ∨ ∃ n, RR.Internal.Chart.Sees B k 1 r n
+def FirstJump.Internal.Shifted.present.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M :=
+fun {M} b B r => IU823FO.join b (canonical B r)
+def FirstJump.Internal.Shifted.Common.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} b B m => Minimum (K b (Names B)) m ∧ AE fun t => Regular B t ∧ RandomMinimum (present b B t) m
+def FirstJump.Internal.Shifted.NearFull.{u} : {M : IU823FO.Model} → (IU823FO.Real M → Prop) → IU823FO.N M → Prop :=
+fun {M} P w =>
+  ∃ U k,
+    (∀ (x : IU823FO.Real M), IU821FO.Agree (IU8114.sample w) x (IU823FO.lo w) → ¬IU821FO.OpenAt U 0 x → P x) ∧
+      ∀ (n : IU823FO.N M),
+        IU823FO.lo w ≤ n →
+          IU823FO.plus
+              (IU821FO.stretch
+                (RR.Internal.Listing.Lottery.times (hundred M)
+                  (RR.Internal.Reading.amt (IU821FO.stage U 0 n) (IU8114.sample w) (IU823FO.lo w) n))
+                k)
+              (RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n) ≤
+            IU821FO.stretch (RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n)
+              k
+def FirstJump.Internal.Shifted.Row.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.N M → IU823FO.Real M → Prop :=
+fun {M} b B m r i s => Regular B s ∧ TwoTests (IU823FO.join r s) (IU823FO.join (present b B s) m) m i
+def FirstJump.Internal.Shifted.ConditionP.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.N M → Prop :=
+fun {M} b B m t r d =>
+  Regular B t ∧ IU8114.MartinLof (present b B t) m ∧ NearFull (Row b B m r (IU823FO.lo d)) (IU823FO.hi d)
+def FirstJump.Internal.Shifted.TwoTests.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.N M → Prop :=
+fun {M} X Y m i =>
+  ∀ (n : IU823FO.N M),
+    level X (IU823FO.lo i) n m ∧
+      (AE fun t => level X (IU823FO.lo i) n t → level Y (IU823FO.hi i) n t) ∧
+        IU821FO.Thin (level Y (IU823FO.hi i) n) (IU823FO.S n)
+def FirstJump.Internal.Shifted.Source.{u} : {M : IU823FO.Model} → (IU823FO.Real M → M.obj) → IU823FO.Real M → Prop :=
+fun {M} F x =>
+  ∀ (m r : IU823FO.Real M), RandomMinimum x m → F x = IU823FO.degree r → ∃ i, TwoTests r (IU823FO.join x m) m i
+def FirstJump.Internal.Shifted.Eligible.{u} : {M : IU823FO.Model} →
+  (IU823FO.Real M → IU823FO.Real M → Prop) → IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} L d y r => ∃ b B t m, y = present b B t ∧ L b B ∧ Minimum (K b (Names B)) m ∧ ConditionP b B m t r d
+def FirstJump.Internal.Shifted.ForMinimum.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} y v =>
+  ∀ (m : IU823FO.Real M), FirstJump.Minima.Internal.RandomMinimum y m → FirstJump.Minima.Internal.TwoTests y v m
+def FirstJump.Internal.Shifted.Success.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M →
+    IU823FO.Real M →
+      IU823FO.Real M → IU823FO.Real M → IU823FO.N M → IU823FO.N M → IU823FO.N M → IU823FO.Real M → Prop :=
+fun {M} b B m u a n w s =>
+  Decided B s (IU823FO.lo w) (IU823FO.hi w) ∧
+    Paid (IU823FO.join (present b B s) m) a n (IU823FO.lo w) ∧
+      IU8114.Oracle.Seen (IU823FO.join (present b B s) m) (IU823FO.cp 0 a) n (IU823FO.lo w) u
+def FirstJump.Internal.Shifted.Raw.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M →
+    IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.N M → IU823FO.N M → IU823FO.Real M → Prop :=
+fun {M} b B m u a n s => ∃ w, Success b B m u a n w s
+def FirstJump.Internal.Shifted.Refines.{u} : {M : IU823FO.Model} →
+  IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} m B T => ∀ (i : IU823FO.N M), i < m → IU823FO.bit B i = 1 → IU823FO.bit T i = 1
+def FirstJump.Internal.Shifted.Decoding.{u} : {M : IU823FO.Model} →
+  (IU823FO.Real M → IU823FO.Real M → Prop) →
+    IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} L y b B t m => y = present b B t ∧ L b B ∧ Minimum (K b (Names B)) m
+structure FirstJump.Internal.Shifted.Parameters.{u} {M : IU823FO.Model} (F : IU823FO.Real M → M.obj)
+  (L : IU823FO.Real M → IU823FO.Real M → Prop) (d : IU823FO.N M) (f β C τ μ : IU823FO.Real M → IU823FO.Real M) : Prop
+number of parameters: 9
+fields:
+  FirstJump.Internal.Shifted.Parameters.selected : Selected (InCollection F (Eligible L) d) f
+  FirstJump.Internal.Shifted.Parameters.bases : IU823FO.Field fun x => (β x).v
+  FirstJump.Internal.Shifted.Parameters.charts : IU823FO.Field fun x => (C x).v
+  FirstJump.Internal.Shifted.Parameters.shifts : IU823FO.Field fun x => (τ x).v
+  FirstJump.Internal.Shifted.Parameters.minima : IU823FO.Field fun x => (μ x).v
+  FirstJump.Internal.Shifted.Parameters.coords : ∀ (x : IU823FO.Real M), RR.Internal.Chart.Coordinates (C x)
+  FirstJump.Internal.Shifted.Parameters.decode : ∀ (x : IU823FO.Real M), Decoding L (f x) (β x) (C x) (τ x) (μ x)
+  FirstJump.Internal.Shifted.Parameters.random : ∀ (x : IU823FO.Real M), IU8114.MartinLof x (μ x)
+  FirstJump.Internal.Shifted.Parameters.condition : ∀ (x : IU823FO.Real M),
+      ∃ r, F (f x) = IU823FO.degree r ∧ ConditionP (β x) (C x) (μ x) (τ x) r d
+constructor:
+  FirstJump.Internal.Shifted.Parameters.mk.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+    {L : IU823FO.Real M → IU823FO.Real M → Prop} {d : IU823FO.N M} {f β C τ μ : IU823FO.Real M → IU823FO.Real M}
+    (selected : Selected (InCollection F (Eligible L) d) f) (bases : IU823FO.Field fun x => (β x).v)
+    (charts : IU823FO.Field fun x => (C x).v) (shifts : IU823FO.Field fun x => (τ x).v)
+    (minima : IU823FO.Field fun x => (μ x).v) (coords : ∀ (x : IU823FO.Real M), RR.Internal.Chart.Coordinates (C x))
+    (decode : ∀ (x : IU823FO.Real M), Decoding L (f x) (β x) (C x) (τ x) (μ x))
+    (random : ∀ (x : IU823FO.Real M), IU8114.MartinLof x (μ x))
+    (condition : ∀ (x : IU823FO.Real M), ∃ r, F (f x) = IU823FO.degree r ∧ ConditionP (β x) (C x) (μ x) (τ x) r d) :
+    Parameters F L d f β C τ μ
+def FirstJump.Internal.Shifted.conditioned.{u} : {M : IU823FO.Model} → IU823FO.N M → IU823FO.Real M → IU823FO.Real M :=
+fun {M} c s =>
+  IU823FO.tape fun i =>
+    if i < IU823FO.lo c then IU823FO.bit (IU8114.sample c) i else IU823FO.bit s (IU823FO.cut i (IU823FO.lo c))
+def FirstJump.Internal.Shifted.chartRow.{u} : {M : IU823FO.Model} → IU823FO.N M → IU823FO.N M → IU823FO.N M :=
+fun {M} d n => IU823FO.cp (IU823FO.cp (IU823FO.hi (IU823FO.lo d)) (IU823FO.hi d)) n
+def FirstJump.Internal.Shifted.lev.{u} : {M : IU823FO.Model} → IU823FO.N M → IU823FO.N M :=
+fun {M} h => IU823FO.hi h
+def FirstJump.Internal.Shifted.Codes.{u} : {M : IU823FO.Model} → IU823FO.Real M → Prop :=
+fun {M} E => ∀ (h w : IU823FO.N M), IU823FO.bit E (IU823FO.cp h w) = 1 ↔ FitsBox h w
+def FirstJump.Internal.Shifted.sectionAt.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} E b B => FirstJump.Majorants.Internal.Member E lev (IU823FO.join b B)
+def FirstJump.Internal.Shifted.tables.{u} : {M : IU823FO.Model} →
+  (IU823FO.Real M → IU823FO.Real M) → IU823FO.Real M → IU823FO.N M → IU823FO.N M :=
+fun {M} C x => bracketTable (C x)
+structure FirstJump.Internal.Shifted.Selection.{u} {M : IU823FO.Model} (F : IU823FO.Real M → M.obj) (E : IU823FO.Real M)
+  (d : IU823FO.N M) (f β C τ μ : IU823FO.Real M → IU823FO.Real M) : Prop
+number of parameters: 9
+fields:
+  FirstJump.Internal.Shifted.Selection.events : Codes E
+  FirstJump.Internal.Shifted.Selection.params : Parameters F (sectionAt E) d f β C τ μ
+  FirstJump.Internal.Shifted.Selection.chart : ∀ (x : IU823FO.Real M), RR.Internal.Chart.record (tables C x) = C x
+  FirstJump.Internal.Shifted.Selection.family : ∀ (x : IU823FO.Real M),
+      FirstJump.Majorants.Internal.Family E lev (β x) (tables C x)
+  FirstJump.Internal.Shifted.Selection.analytic : ∀ (x : IU823FO.Real M),
+      FirstJump.Majorants.Internal.Conclusion E lev (β x) (tables C x)
+  FirstJump.Internal.Shifted.Selection.internal : FirstJump.Majorants.Internal.L2.Graph (tables C)
+  FirstJump.Internal.Shifted.Selection.continuous : FirstJump.Majorants.Internal.L2.Continuous (tables C)
+  FirstJump.Internal.Shifted.Selection.grid : FirstJump.Coding.Internal.Majorant
+      (FirstJump.Majorants.Internal.L2.grid (tables C) (chartRow d))
+constructor:
+  FirstJump.Internal.Shifted.Selection.mk.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} {E : IU823FO.Real M}
+    {d : IU823FO.N M} {f β C τ μ : IU823FO.Real M → IU823FO.Real M} (events : Codes E)
+    (params : Parameters F (sectionAt E) d f β C τ μ)
+    (chart : ∀ (x : IU823FO.Real M), RR.Internal.Chart.record (tables C x) = C x)
+    (family : ∀ (x : IU823FO.Real M), FirstJump.Majorants.Internal.Family E lev (β x) (tables C x))
+    (analytic : ∀ (x : IU823FO.Real M), FirstJump.Majorants.Internal.Conclusion E lev (β x) (tables C x))
+    (internal : FirstJump.Majorants.Internal.L2.Graph (tables C))
+    (continuous : FirstJump.Majorants.Internal.L2.Continuous (tables C))
+    (grid : FirstJump.Coding.Internal.Majorant (FirstJump.Majorants.Internal.L2.grid (tables C) (chartRow d))) :
+    Selection F E d f β C τ μ
+FirstJump.Internal.Shifted.cone_dichotomy.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) {P : IU823FO.Real M → Prop}
+  (d : IU821FO.Region M P) (inv : ∀ (r s : IU823FO.Real M), IU823FO.degree r = IU823FO.degree s → P r → P s) :
+  RR.Internal.OnCone P ∨ RR.Internal.OnCone fun v => ¬P v
+'FirstJump.Internal.Shifted.cone_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.cofinal_countable.{u} {M : IU823FO.Model} (dc : IU8111.DC M)
+  {P : IU823FO.N M → IU823FO.Real M → Prop} (d : IU821FO.ChoiceDef M P) (h : Cofinal fun x => ∃ i, P i x) :
+  ∃ i, Cofinal (P i)
+'FirstJump.Internal.Shifted.cofinal_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.select.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) {P : IU823FO.Real M → Prop}
+  (d : IU821FO.Region M P) (c : Cofinal P) : ∃ f, Selected P f
+'FirstJump.Internal.Shifted.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.select_graph.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (dc : IU8111.DC M) {H : M.obj}
+  (h : RR.Internal.MapsDegrees M H) {Q : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop} (d : DefCollection M Q)
+  (c : Cofinal fun x => ∃ i, InCollection (RR.Internal.pull M H) Q i x) :
+  ∃ i v, Selected (InCollection (RR.Internal.pull M H) Q i) v
+'FirstJump.Internal.Shifted.select_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.saturate.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} (ad : IU823FO.AD M)
+  (d : IU821FO.Region M P) (h : RR.Internal.Positive P) :
+  ∃ V, ∀ (x : IU823FO.Real M), IU8114.MartinLof V x → ∃ y, IU823FO.degree x = IU823FO.degree y ∧ P y
+'FirstJump.Internal.Shifted.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.record_saturate.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} {b R : IU823FO.Real M}
+  (ad : IU823FO.AD M) (f : RR.Internal.DegreeMap F)
+  (u : ∀ (r : IU823FO.Real M), RR.Internal.Raises F (IU823FO.join b r)) {g : IU823FO.Real M → IU823FO.Real M}
+  {E : IU823FO.Real M} (w : IU823FO.Field fun x => (g x).v)
+  (l : ∀ (x : IU823FO.Real M), ¬IU821FO.AllOpen E x → F (IU823FO.join b x) = IU823FO.degree (g x))
+  (p : RR.Internal.Positive fun x => ¬IU821FO.AllOpen E x ∧ RR.Internal.Recovers g R x) :
+  ∃ X, ∀ (r : IU823FO.Real M), IU8114.MartinLof X r → RecordAt F b R r
+'FirstJump.Internal.Shifted.record_saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.adjoining_record.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  {b r R s v : IU823FO.Real M} (f : RR.Internal.DegreeMap F) (p : RecordAt F b R r)
+  (q : RecordAt F b R (IU823FO.join r s)) (d : F (IU823FO.join b r) = IU823FO.degree v) :
+  F (IU823FO.join (IU823FO.join b r) s) = IU823FO.degree (IU823FO.join v s)
+'FirstJump.Internal.Shifted.adjoining_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.finite_lower.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} {n b d : IU823FO.N M}
+  (rev : Bool) (p : IU821FO.Region M P) (e : IU821FO.Local (IU823FO.ev n) P) (u : IU821FO.Thin P (IU823FO.plus b d)) :
+  IU821FO.Thin (costly rev P b) d
+'FirstJump.Internal.Shifted.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.finite_upper.{u} {M : IU823FO.Model} {P Q : IU823FO.Real M → Prop} {n b : IU823FO.N M}
+  (rev : Bool) (p : IU821FO.Region M P) (e : IU821FO.Local (IU823FO.ev n) P) (q : IU821FO.Region M Q)
+  (l : IU821FO.Local n Q) (t : IU821FO.Thin Q (IU823FO.S b))
+  (u : ∀ (x : IU823FO.Real M), ¬Q x → IU821FO.Thin (part rev P x) (IU823FO.S b)) : IU821FO.Thin P b
+'FirstJump.Internal.Shifted.finite_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.fubini.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} (rev : Bool) (ad : IU823FO.AD M)
+  (p : IU821FO.Region M P) : AE P ↔ AE fun x => AE (part rev P x)
+'FirstJump.Internal.Shifted.fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.ae_swap.{u} {M : IU823FO.Model} (ad : IU823FO.AD M)
+  {P : IU823FO.Real M → IU823FO.Real M → Prop} (d : BiRegion M P) (u : AE fun x => AE (P x)) :
+  AE fun y => AE fun x => P x y
+'FirstJump.Internal.Shifted.ae_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.fixed_parameter.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} {b : IU823FO.Real M}
+  (ad : IU823FO.AD M) (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F)
+  (u : ∀ (r : IU823FO.Real M), RR.Internal.Raises F (IU823FO.join b r)) :
+  ∃ R X, ∀ (r : IU823FO.Real M), IU8114.MartinLof X r → RecordAt F b R r
+'FirstJump.Internal.Shifted.fixed_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.fixed_adjoining.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} {b : IU823FO.Real M}
+  (ad : IU823FO.AD M) (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F)
+  (u : ∀ (r : IU823FO.Real M), RR.Internal.Raises F (IU823FO.join b r)) : AE fun r => AdjoinsAE F (IU823FO.join b r)
+'FirstJump.Internal.Shifted.fixed_adjoining' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.fair_adjoining.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F) (u : RR.Internal.OnCone (RR.Internal.Raises F)) :
+  RR.Internal.OnCone (AdjoinsAE F)
+'FirstJump.Internal.Shifted.fair_adjoining' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.fair_adjoining_graph.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (dc : IU8111.DC M)
+  {H : M.obj} (f : RR.Internal.MapsDegrees M H) (u : RR.Internal.OnCone (RR.Internal.Raises (RR.Internal.pull M H))) :
+  RR.Internal.OnCone (AdjoinsAE (RR.Internal.pull M H))
+'FirstJump.Internal.Shifted.fair_adjoining_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.effective_projection.{u} {M : IU823FO.Model} {b X : IU823FO.Real M}
+  {C : IU823FO.Real M → Prop} (u : IU823FO.TLe b X) (d : ClosedCode X C) : ClosedCode X (K b C)
+'FirstJump.Internal.Shifted.effective_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.common_minimum.{u} {M : IU823FO.Model} {b X : IU823FO.Real M} {C : IU823FO.Real M → Prop}
+  (u : IU823FO.TLe b X) (d : ClosedCode X C) (h : ∃ c, C c) :
+  ∃ m,
+    Minimum (K b C) m ∧
+      (∃ c, C c ∧ IU8114.MartinLof (IU823FO.join b c) m) ∧
+        ∀ (Y : IU823FO.Real M),
+          IU823FO.TLe b Y → ClosedCode Y C → ∃ U, IU823FO.TLe U Y ∧ Minimum (fun r => ¬IU821FO.OpenAt U 0 r) m
+'FirstJump.Internal.Shifted.common_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.simultaneous.{u} {M : IU823FO.Model} {B X : IU823FO.Real M} {C : IU823FO.Real M → Prop}
+  (u : IU823FO.TLe B X) (d : ClosedCode X C) (h : ∃ c, C c) :
+  ∃ m,
+    Minimum (K B C) m ∧
+      AE fun t =>
+        ∀ (Y : IU823FO.Real M),
+          IU823FO.TLe B Y →
+            ClosedCode Y C →
+              (∀ (c : IU823FO.Real M), C c → IU823FO.TLe Y (IU823FO.join (IU823FO.join B c) t)) → RandomMinimum Y m
+'FirstJump.Internal.Shifted.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.regular_ae.{u} {M : IU823FO.Model} {B : IU823FO.Real M}
+  (h : RR.Internal.Chart.Coordinates B) : AE (Regular B)
+'FirstJump.Internal.Shifted.regular_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.valid_read.{u} {M : IU823FO.Model} {B r a : IU823FO.Real M}
+  (h : RR.Internal.Chart.Coordinates B) (a₀ : Valid B r a) (i : IU823FO.N M) :
+  IU823FO.bit B i = 1 ↔ ∃ w, IU823FO.bit a (IU823FO.cp (offset i (IU823FO.lo w)) (IU823FO.hi w)) = 1
+'FirstJump.Internal.Shifted.valid_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.closed_names.{u} {M : IU823FO.Model} {B X : IU823FO.Real M}
+  (p : RR.Internal.Consumer.Scans X B) : ClosedCode X (Names B)
+'FirstJump.Internal.Shifted.closed_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.projection_from_name.{u} {M : IU823FO.Model} {B c : IU823FO.Real M}
+  (h : RR.Internal.Chart.Coordinates B) (p : Names B c) (b : IU823FO.Real M) :
+  ClosedCode (IU823FO.join b c) (K b (Names B))
+'FirstJump.Internal.Shifted.projection_from_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.name_unique.{u} {M : IU823FO.Model} {B X c : IU823FO.Real M}
+  (p : RR.Internal.Chart.Coordinates B) (q : RR.Internal.Chart.Coordinates X) (v : Names B c) (u : Names X c) : B = X
+'FirstJump.Internal.Shifted.name_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.joined_presentations.{u} {M : IU823FO.Model} {B r s : IU823FO.Real M}
+  (p : RR.Internal.Chart.Coordinates B) (u : Regular B r) (v : Regular B s) (b : IU823FO.Real M) :
+  IU823FO.degree (IU823FO.join (present b B r) s) = IU823FO.degree (IU823FO.join (present b B s) r)
+'FirstJump.Internal.Shifted.joined_presentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.common.{u} {M : IU823FO.Model} {B : IU823FO.Real M} (p : RR.Internal.Chart.Coordinates B)
+  (b : IU823FO.Real M) : ∃ m, Common b B m
+'FirstJump.Internal.Shifted.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.cube_common.{u} {M : IU823FO.Model} {f : IU823FO.Fn M} (p : RR.Internal.Chart.Brackets f)
+  (_c : RR.Internal.Rounding.Cube f) (b : IU823FO.Real M) : ∃ m, Common b (RR.Internal.Chart.record f) m
+'FirstJump.Internal.Shifted.cube_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.joined_shift.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F) (u : RR.Internal.OnCone (RR.Internal.Raises F)) :
+  RR.Internal.OnCone fun b =>
+    ∀ (B : IU823FO.Real M), RR.Internal.Chart.Coordinates B → AE fun t => AE fun s => ShiftEq F b B t s
+'FirstJump.Internal.Shifted.joined_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.shifted_minimum_graph.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (dc : IU8111.DC M)
+  {H : M.obj} (f : RR.Internal.MapsDegrees M H) (u : RR.Internal.OnCone (RR.Internal.Raises (RR.Internal.pull M H))) :
+  RR.Internal.OnCone fun b =>
+    ∀ (B : IU823FO.Real M),
+      RR.Internal.Chart.Coordinates B →
+        ∃ m,
+          Common b B m ∧
+            AE fun t =>
+              (Regular B t ∧ RandomMinimum (present b B t) m) ∧
+                AE fun s => (Regular B s ∧ RandomMinimum (present b B s) m) ∧ ShiftEq (RR.Internal.pull M H) b B t s
+'FirstJump.Internal.Shifted.shifted_minimum_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.dense_cylinder.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} (ad : IU823FO.AD M)
+  (d : IU821FO.Region M P) (p : RR.Internal.Positive P) : ∃ w, NearFull P w
+'FirstJump.Internal.Shifted.dense_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.choose_program.{u} {M : IU823FO.Model} (ad : IU823FO.AD M)
+  {H : IU823FO.N M → IU823FO.Real M → Prop} (d : IU821FO.ChoiceDef M H) (u : AE fun x => ∃ i, H i x) :
+  ∃ i w, NearFull (H i) w
+'FirstJump.Internal.Shifted.choose_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.level_iff_trials.{u} {M : IU823FO.Model} (X : IU823FO.Real M) (a n : IU823FO.N M)
+  (u : IU823FO.Real M) : IU8114.Oracle.LevelOpen X (IU823FO.cp 0 a) n u ↔ ∃ q, Trial X a n q u
+'FirstJump.Internal.Shifted.level_iff_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.trial_join_local.{u} {M : IU823FO.Model} (X u : IU823FO.Real M) (a n q : IU823FO.N M)
+  (p : Trial X a n q u) : ∃ k, ∀ (Y v : IU823FO.Real M), IU821FO.Agree X Y k → IU821FO.Agree u v k → Trial Y a n q v
+'FirstJump.Internal.Shifted.trial_join_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.from_streams.{u} {M : IU823FO.Model} {X Y m V W : IU823FO.Real M} {f g : IU823FO.Fn M}
+  (a : IU823FO.Computes (IU823FO.bit X) f) (l : IU8114.Enumerates f V) (b : IU823FO.Computes (IU823FO.bit Y) g)
+  (q : IU8114.Enumerates g W) (v : ∀ (n : IU823FO.N M), IU821FO.OpenAt V n m)
+  (t : ∀ (n k : IU823FO.N M), IU821FO.Thin (fun x => IU821FO.OpenAt V n x ∧ ¬IU821FO.OpenAt W n x) k)
+  (w : IU8114.Budget W) : ∃ i, TwoTests X Y m i
+'FirstJump.Internal.Shifted.from_streams' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.TwoTests.transport.{u} {M : IU823FO.Model} {X Y A₀ B₀ m : IU823FO.Real M} {i : IU823FO.N M}
+  (p : TwoTests X Y m i) (a : IU823FO.TLe X A₀) (c : IU823FO.TLe Y B₀) : ∃ k, TwoTests A₀ B₀ m k
+'FirstJump.Internal.Shifted.TwoTests.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.source_cone.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (f : RR.Internal.DegreeMap F) (h : Cofinal (Source F)) : RR.Internal.OnCone (Source F)
+'FirstJump.Internal.Shifted.source_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.condition_p.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F) (u : RR.Internal.OnCone (RR.Internal.Raises F))
+  (c : Cofinal (Source F)) :
+  RR.Internal.OnCone fun b =>
+    ∀ (B : IU823FO.Real M),
+      RR.Internal.Chart.Coordinates B →
+        ∃ m,
+          Common b B m ∧
+            AE fun t => ∀ (r : IU823FO.Real M), F (present b B t) = IU823FO.degree r → ∃ d, ConditionP b B m t r d
+'FirstJump.Internal.Shifted.condition_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.conditionD.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ}
+  {x y z : Γ → IU823FO.Real M} {i : Γ → IU823FO.N M} {p q : Γ → IU823FO.Real M} (a : IU823FO.RV A x)
+  (b : IU823FO.RV A y) (c : IU823FO.RV A z) (t : IU823FO.RV A p) (r : IU823FO.RV A q) (n : IU823FO.Num A i) :
+  IU823FO.D A fun l => ConditionP (x l) (y l) (z l) (p l) (q l) (i l)
+'FirstJump.Internal.Shifted.conditionD' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.select_family_graph.{u} {M : IU823FO.Model} {L : IU823FO.Real M → IU823FO.Real M → Prop}
+  (ad : IU823FO.AD M) (dc : IU8111.DC M) {H : M.obj} (f : RR.Internal.MapsDegrees M H)
+  (u : RR.Internal.OnCone (RR.Internal.Raises (RR.Internal.pull M H))) (c : Cofinal (Source (RR.Internal.pull M H)))
+  (d : BiRegion M L) (sec : ∀ (b : IU823FO.Real M), ∃ B, RR.Internal.Chart.Coordinates B ∧ L b B) :
+  ∃ i v, Selected (InCollection (RR.Internal.pull M H) (Eligible L) i) v
+'FirstJump.Internal.Shifted.select_family_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.decode_unique.{u} {M : IU823FO.Model} {B b t b' B' t' : IU823FO.Real M}
+  (p : RR.Internal.Chart.Coordinates B) (q : RR.Internal.Chart.Coordinates B') (e : present b B t = present b' B' t') :
+  b = b' ∧ B = B' ∧ t = t'
+'FirstJump.Internal.Shifted.decode_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.selected_random.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  {L : IU823FO.Real M → IU823FO.Real M → Prop} {i : IU823FO.N M} {v : IU823FO.Real M → IU823FO.Real M}
+  (h : Selected (InCollection F (Eligible L) i) v) (x : IU823FO.Real M) :
+  ∃ b B t m r,
+    v x = present b B t ∧
+      L b B ∧ F (v x) = IU823FO.degree r ∧ Minimum (K b (Names B)) m ∧ IU8114.MartinLof x m ∧ ConditionP b B m t r i
+'FirstJump.Internal.Shifted.selected_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.trimmed_price.{u} {M : IU823FO.Model} (X : IU823FO.Real M) (a n : IU823FO.N M) :
+  IU821FO.Thin (trimmed X a n) (IU823FO.S n)
+'FirstJump.Internal.Shifted.trimmed_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.paid_all.{u} {M : IU823FO.Model} {X : IU823FO.Real M} (a n : IU823FO.N M)
+  (h : IU821FO.Thin (level X a n) (IU823FO.S n)) (d : IU823FO.N M) : Paid X a n d
+'FirstJump.Internal.Shifted.paid_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.successD.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ}
+  {x y z : Γ → IU823FO.Real M} {i j k : Γ → IU823FO.N M} {p q : Γ → IU823FO.Real M} (b : IU823FO.RV A x)
+  (B : IU823FO.RV A y) (m : IU823FO.RV A z) (u : IU823FO.RV A p) (a : IU823FO.Num A i) (n : IU823FO.Num A j)
+  (w : IU823FO.Num A k) (s : IU823FO.RV A q) :
+  IU823FO.D A fun r => Success (x r) (y r) (z r) (p r) (i r) (j r) (k r) (q r)
+'FirstJump.Internal.Shifted.successD' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.success_open.{u} {M : IU823FO.Model} {B b s m : IU823FO.Real M} {n : IU823FO.N M}
+  {u : IU823FO.Real M} {j₀ w : IU823FO.N M} (p : RR.Internal.Chart.Coordinates B) (l : Success b B m u j₀ n w s) :
+  ∃ k,
+    ∀ (b' T m' u' r : IU823FO.Real M),
+      RR.Internal.Chart.Coordinates T →
+        IU821FO.Agree b b' k →
+          Refines k B T →
+            IU821FO.Agree m m' k → IU821FO.Agree u u' k → IU821FO.Agree s r k → Success b' T m' u' j₀ n w r
+'FirstJump.Internal.Shifted.success_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.rawD.{u} {M : IU823FO.Model} {Γ : Type u} {A : IU823FO.Ctx M Γ} {x y z : Γ → IU823FO.Real M}
+  {i j : Γ → IU823FO.N M} {p q : Γ → IU823FO.Real M} (b : IU823FO.RV A x) (B : IU823FO.RV A y) (m : IU823FO.RV A z)
+  (u : IU823FO.RV A p) (a : IU823FO.Num A i) (n : IU823FO.Num A j) (s : IU823FO.RV A q) :
+  IU823FO.D A fun r => Raw (x r) (y r) (z r) (p r) (i r) (j r) (q r)
+'FirstJump.Internal.Shifted.rawD' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.raw_price.{u} {M : IU823FO.Model} (b B s m : IU823FO.Real M) (a n : IU823FO.N M) :
+  IU821FO.Thin (fun u => Raw b B m u a n s) (IU823FO.S n)
+'FirstJump.Internal.Shifted.raw_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.raw_exact.{u} {M : IU823FO.Model} {B b s m : IU823FO.Real M} {n : IU823FO.N M}
+  {u : IU823FO.Real M} {j₀ : IU823FO.N M} (p : RR.Internal.Chart.Coordinates B) (v : Regular B s)
+  (h : IU821FO.Thin (level (IU823FO.join (present b B s) m) j₀ n) (IU823FO.S n)) :
+  Raw b B m u j₀ n s ↔ level (IU823FO.join (present b B s) m) j₀ n u
+'FirstJump.Internal.Shifted.raw_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.raw_open.{u} {M : IU823FO.Model} {B b s m : IU823FO.Real M} {n : IU823FO.N M}
+  {u : IU823FO.Real M} {j₀ : IU823FO.N M} (p : RR.Internal.Chart.Coordinates B) (l : Raw b B m u j₀ n s) :
+  ∃ k,
+    ∀ (b' T m' u' r : IU823FO.Real M),
+      RR.Internal.Chart.Coordinates T →
+        IU821FO.Agree b b' k →
+          Refines k B T → IU821FO.Agree m m' k → IU821FO.Agree u u' k → IU821FO.Agree s r k → Raw b' T m' u' j₀ n r
+'FirstJump.Internal.Shifted.raw_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.closed_graph.{u} {M : IU823FO.Model} {B b m : IU823FO.Real M} (h : ¬K b (Names B) m) :
+  ∃ k, ∀ (b' T m' : IU823FO.Real M), IU821FO.Agree b b' k → Refines k B T → IU821FO.Agree m m' k → ¬K b' (Names T) m'
+'FirstJump.Internal.Shifted.closed_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.positive_decode.{u} {M : IU823FO.Model} {B r a : IU823FO.Real M}
+  (p : RR.Internal.Chart.Coordinates B) (q : Valid B r a) (n : IU823FO.N M) :
+  ∃ k,
+    ∀ (T r' a' : IU823FO.Real M), RR.Internal.Chart.Coordinates T → Valid T r' a' → IU821FO.Agree a a' k → Refines n B T
+'FirstJump.Internal.Shifted.positive_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.decode_continuous.{u} {M : IU823FO.Model} {B : IU823FO.Real M}
+  (p : RR.Internal.Chart.Coordinates B) (b s : IU823FO.Real M) (n : IU823FO.N M) :
+  ∃ k,
+    ∀ (b' T t : IU823FO.Real M),
+      RR.Internal.Chart.Coordinates T →
+        IU821FO.Agree (present b B s) (present b' T t) k → IU821FO.Agree b b' n ∧ Refines n B T
+'FirstJump.Internal.Shifted.decode_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.selected_closed.{u} {M : IU823FO.Model} {B b s m : IU823FO.Real M}
+  {P : IU823FO.Real M → Prop} {f : IU823FO.Real M → IU823FO.Real M} {x₀ : IU823FO.Real M} (v : Selected P f)
+  (p : RR.Internal.Chart.Coordinates B) (l : f x₀ = present b B s) (h : ¬K b (Names B) m) :
+  ∃ k,
+    ∀ (y b' T t m' : IU823FO.Real M),
+      RR.Internal.Chart.Coordinates T →
+        f y = present b' T t → IU821FO.Agree x₀ y k → IU821FO.Agree m m' k → ¬K b' (Names T) m'
+'FirstJump.Internal.Shifted.selected_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.selected_open.{u} {M : IU823FO.Model} {B b s t m : IU823FO.Real M} {n : IU823FO.N M}
+  {P : IU823FO.Real M → Prop} {f : IU823FO.Real M → IU823FO.Real M} {x₀ u : IU823FO.Real M} {j₀ : IU823FO.N M}
+  (v : Selected P f) (p : RR.Internal.Chart.Coordinates B) (l : f x₀ = present b B t) (h : Raw b B m u j₀ n s) :
+  ∃ k,
+    ∀ (y b' T t' m' u' s' : IU823FO.Real M),
+      RR.Internal.Chart.Coordinates T →
+        f y = present b' T t' →
+          IU821FO.Agree x₀ y k →
+            IU821FO.Agree m m' k → IU821FO.Agree u u' k → IU821FO.Agree s s' k → Raw b' T m' u' j₀ n s'
+'FirstJump.Internal.Shifted.selected_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.decode_field.{u} {M : IU823FO.Model} {L : IU823FO.Real M → IU823FO.Real M → Prop}
+  {f β C τ μ : IU823FO.Real M → IU823FO.Real M} (dL : BiRegion M L)
+  (a : ∀ (b B : IU823FO.Real M), L b B → RR.Internal.Chart.Coordinates B) (v : IU823FO.Field fun x => (f x).v)
+  (q : ∀ (x : IU823FO.Real M), Decoding L (f x) (β x) (C x) (τ x) (μ x))
+  (g : IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M)
+  (gD :
+    ∀ {Γ : Type u} {A : IU823FO.Ctx M Γ} {b B t m : Γ → IU823FO.Real M},
+      IU823FO.RV A b →
+        IU823FO.RV A B → IU823FO.RV A t → IU823FO.RV A m → IU823FO.RV A fun z => g (b z) (B z) (t z) (m z)) :
+  IU823FO.Field fun x => (g (β x) (C x) (τ x) (μ x)).v
+'FirstJump.Internal.Shifted.decode_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.parameters.{u} {M : IU823FO.Model} {L : IU823FO.Real M → IU823FO.Real M → Prop}
+  {F : IU823FO.Real M → M.obj} {f : IU823FO.Real M → IU823FO.Real M} {d : IU823FO.N M} (dL : BiRegion M L)
+  (a : ∀ (b B : IU823FO.Real M), L b B → RR.Internal.Chart.Coordinates B)
+  (v : Selected (InCollection F (Eligible L) d) f) : ∃ β C τ μ, Parameters F L d f β C τ μ
+'FirstJump.Internal.Shifted.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.source_of_minima.{u} {M : IU823FO.Model} {X : IU823FO.Real M} {F : IU823FO.Real M → M.obj}
+  (a : FirstJump.Minima.Internal.At F ForMinimum X) : Source F X
+'FirstJump.Internal.Shifted.source_of_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.condition_transfer.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F) (u : RR.Internal.OnCone (RR.Internal.Raises F))
+  (c : FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At F ForMinimum)) :
+  RR.Internal.OnCone fun b =>
+    ∀ (B : IU823FO.Real M),
+      RR.Internal.Chart.Coordinates B →
+        ∃ m,
+          Common b B m ∧
+            AE fun t => ∀ (r : IU823FO.Real M), F (present b B t) = IU823FO.degree r → ∃ d, ConditionP b B m t r d
+'FirstJump.Internal.Shifted.condition_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.select_transfer.{u} {M : IU823FO.Model} {L : IU823FO.Real M → IU823FO.Real M → Prop}
+  {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M) (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F)
+  (u : RR.Internal.OnCone (RR.Internal.Raises F))
+  (c : FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At F ForMinimum)) (dL : BiRegion M L)
+  (a : ∀ (b B : IU823FO.Real M), L b B → RR.Internal.Chart.Coordinates B) (sec : ∀ (b : IU823FO.Real M), ∃ B, L b B) :
+  ∃ d v β C τ μ, Parameters F L d v β C τ μ
+'FirstJump.Internal.Shifted.select_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.select_transfer_graph.{u} {M : IU823FO.Model} {L : IU823FO.Real M → IU823FO.Real M → Prop}
+  (ad : IU823FO.AD M) (dc : IU8111.DC M) {H : M.obj} (f : RR.Internal.MapsDegrees M H)
+  (u : RR.Internal.OnCone (RR.Internal.Raises (RR.Internal.pull M H)))
+  (c : FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At (RR.Internal.pull M H) ForMinimum))
+  (dL : BiRegion M L) (a : ∀ (b B : IU823FO.Real M), L b B → RR.Internal.Chart.Coordinates B)
+  (sec : ∀ (b : IU823FO.Real M), ∃ B, L b B) : ∃ d v β C τ μ, Parameters (RR.Internal.pull M H) L d v β C τ μ
+'FirstJump.Internal.Shifted.select_transfer_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Parameters.continuous.{u} {M : IU823FO.Model} {L : IU823FO.Real M → IU823FO.Real M → Prop}
+  {F : IU823FO.Real M → M.obj} {f β C τ μ : IU823FO.Real M → IU823FO.Real M} {d : IU823FO.N M}
+  (h : Parameters F L d f β C τ μ) (x : IU823FO.Real M) (n : IU823FO.N M) :
+  ∃ k, ∀ (y : IU823FO.Real M), IU821FO.Agree x y k → IU821FO.Agree (β x) (β y) n ∧ Refines n (C x) (C y)
+'FirstJump.Internal.Shifted.Parameters.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Parameters.closed.{u} {M : IU823FO.Model} {m : IU823FO.Real M}
+  {L : IU823FO.Real M → IU823FO.Real M → Prop} {F : IU823FO.Real M → M.obj}
+  {f β C τ μ : IU823FO.Real M → IU823FO.Real M} {d : IU823FO.N M} (h : Parameters F L d f β C τ μ) (x : IU823FO.Real M)
+  (g : ¬K (β x) (Names (C x)) m) :
+  ∃ k, ∀ (y m' : IU823FO.Real M), IU821FO.Agree x y k → IU821FO.Agree m m' k → ¬K (β y) (Names (C y)) m'
+'FirstJump.Internal.Shifted.Parameters.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Parameters.rows.{u} {M : IU823FO.Model} {s m : IU823FO.Real M} {n : IU823FO.N M}
+  {L : IU823FO.Real M → IU823FO.Real M → Prop} {F : IU823FO.Real M → M.obj}
+  {f β C τ μ : IU823FO.Real M → IU823FO.Real M} {d : IU823FO.N M} (h : Parameters F L d f β C τ μ) (x : IU823FO.Real M)
+  {u : IU823FO.Real M} {j₀ : IU823FO.N M} (g : Raw (β x) (C x) m u j₀ n s) :
+  ∃ k,
+    ∀ (y m' u' s' : IU823FO.Real M),
+      IU821FO.Agree x y k →
+        IU821FO.Agree m m' k → IU821FO.Agree u u' k → IU821FO.Agree s s' k → Raw (β y) (C y) m' u' j₀ n s'
+'FirstJump.Internal.Shifted.Parameters.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.conditioned_prefix.{u} {M : IU823FO.Model} (c : IU823FO.N M) (s : IU823FO.Real M) :
+  IU821FO.Agree (IU8114.sample c) (conditioned c s) (IU823FO.lo c)
+'FirstJump.Internal.Shifted.conditioned_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.conditioned_tail.{u} {M : IU823FO.Model} (c : IU823FO.N M) (s : IU823FO.Real M) :
+  IU8114.Exit.tail (conditioned c s) (IU823FO.lo c) = s
+'FirstJump.Internal.Shifted.conditioned_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.conditioned_inverse.{u} {M : IU823FO.Model} {s : IU823FO.Real M} {c : IU823FO.N M}
+  (h : IU821FO.Agree (IU8114.sample c) s (IU823FO.lo c)) : conditioned c (IU8114.Exit.tail s (IU823FO.lo c)) = s
+'FirstJump.Internal.Shifted.conditioned_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.tests_for.{u} {M : IU823FO.Model} (B : IU823FO.Real M) (n : IU823FO.N M) :
+  ∃ w, RR.Internal.Listing.Shows w B ∧ ∀ (T : IU823FO.Real M), RR.Internal.Listing.Shows w T → Refines n B T
+'FirstJump.Internal.Shifted.tests_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.chartRow_in.{u} {M : IU823FO.Model} (d : IU823FO.N M) : IU823FO.Inside (chartRow d)
+'FirstJump.Internal.Shifted.chartRow_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.lev_chartRow.{u} {M : IU823FO.Model} (d n : IU823FO.N M) : lev (chartRow d n) = n
+'FirstJump.Internal.Shifted.lev_chartRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.successful_row.{u} {M : IU823FO.Model} (b B m u : IU823FO.Real M) (d n : IU823FO.N M)
+  (s : IU823FO.Real M) :
+  successful b B m u (chartRow d (IU823FO.S n)) s ↔
+    Raw b B m u (IU823FO.hi (IU823FO.lo d)) n (conditioned (IU823FO.hi d) s)
+'FirstJump.Internal.Shifted.successful_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.codes_exist.{u} (M : IU823FO.Model) : ∃ E, Codes E
+'FirstJump.Internal.Shifted.codes_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Codes.event.{u} {M : IU823FO.Model} {b s m E u : IU823FO.Real M} {h : IU823FO.N M}
+  {f : IU823FO.Fn M} (e : Codes E) (p : RR.Internal.Chart.Brackets f) :
+  FirstJump.Majorants.Internal.Event E b (RR.Internal.Chart.record f) h (IU823FO.join m u) s ↔
+    successful b (RR.Internal.Chart.record f) m u h s
+'FirstJump.Internal.Shifted.Codes.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Codes.trim.{u} {M : IU823FO.Model} {E : IU823FO.Real M} (e : Codes E) :
+  FirstJump.Majorants.Internal.OpenTrim E lev
+'FirstJump.Internal.Shifted.Codes.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Codes.matches.{u} {M : IU823FO.Model} {b r s m : IU823FO.Real M} {n : IU823FO.N M}
+  {E u : IU823FO.Real M} {f : IU823FO.Fn M} (e : Codes E) (p : RR.Internal.Chart.Brackets f) {d : IU823FO.N M}
+  (q : Row b (RR.Internal.Chart.record f) m r (IU823FO.lo d) (conditioned (IU823FO.hi d) s)) :
+  FirstJump.Majorants.Internal.Event E b (RR.Internal.Chart.record f) (chartRow d (IU823FO.S n)) (IU823FO.join m u) s ↔
+    level (IU823FO.join (present b (RR.Internal.Chart.record f) (conditioned (IU823FO.hi d) s)) m)
+      (IU823FO.hi (IU823FO.lo d)) n u
+'FirstJump.Internal.Shifted.Codes.matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.brackets_recovered.{u} {M : IU823FO.Model} {f : IU823FO.Fn M}
+  (v : RR.Internal.Chart.Brackets f) (y : RR.Internal.Rounding.Cube f) :
+  RR.Internal.Chart.Brackets (bracketTable (RR.Internal.Chart.record f)) ∧
+    RR.Internal.Rounding.Cube (bracketTable (RR.Internal.Chart.record f)) ∧
+      RR.Internal.Chart.record (bracketTable (RR.Internal.Chart.record f)) = RR.Internal.Chart.record f
+'FirstJump.Internal.Shifted.brackets_recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.sectionD.{u} {M : IU823FO.Model} (E : IU823FO.Real M) : BiRegion M (sectionAt E)
+'FirstJump.Internal.Shifted.sectionD' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.bracket_family.{u} {M : IU823FO.Model} {B b E : IU823FO.Real M} (l : sectionAt E b B) :
+  FirstJump.Majorants.Internal.Family E lev b (bracketTable B) ∧ RR.Internal.Chart.record (bracketTable B) = B
+'FirstJump.Internal.Shifted.bracket_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.section_coordinates.{u} {M : IU823FO.Model} (E b B : IU823FO.Real M) (l : sectionAt E b B) :
+  RR.Internal.Chart.Coordinates B
+'FirstJump.Internal.Shifted.section_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Codes.sections.{u} {M : IU823FO.Model} {E : IU823FO.Real M} (e : Codes E) (ad : IU823FO.AD M)
+  (b : IU823FO.Real M) : ∃ B, sectionAt E b B
+'FirstJump.Internal.Shifted.Codes.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Codes.selection.{u} {M : IU823FO.Model} {E : IU823FO.Real M} {F : IU823FO.Real M → M.obj}
+  {f β C τ μ : IU823FO.Real M → IU823FO.Real M} {d : IU823FO.N M} (e : Codes E) (ad : IU823FO.AD M)
+  (p : Parameters F (sectionAt E) d f β C τ μ) : Selection F E d f β C τ μ
+'FirstJump.Internal.Shifted.Codes.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.select_majorants.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F) (u : RR.Internal.OnCone (RR.Internal.Raises F))
+  (c : FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At F ForMinimum)) :
+  ∃ E d v β C τ μ, Selection F E d v β C τ μ
+'FirstJump.Internal.Shifted.select_majorants' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.select_majorants_graph.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (dc : IU8111.DC M)
+  {H : M.obj} (f : RR.Internal.MapsDegrees M H) (u : RR.Internal.OnCone (RR.Internal.Raises (RR.Internal.pull M H)))
+  (c : FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At (RR.Internal.pull M H) ForMinimum)) :
+  ∃ E d v β C τ μ, Selection (RR.Internal.pull M H) E d v β C τ μ
+'FirstJump.Internal.Shifted.select_majorants_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Selection.matches.{u} {M : IU823FO.Model} {r s : IU823FO.Real M} {n : IU823FO.N M}
+  {E : IU823FO.Real M} {F : IU823FO.Real M → M.obj} {f β C τ μ : IU823FO.Real M → IU823FO.Real M} {d : IU823FO.N M}
+  (h : Selection F E d f β C τ μ) (x : IU823FO.Real M) {u : IU823FO.Real M}
+  (q : Row (β x) (C x) (μ x) r (IU823FO.lo d) (conditioned (IU823FO.hi d) s)) :
+  FirstJump.Majorants.Internal.Event E (β x) (C x) (chartRow d (IU823FO.S n)) (IU823FO.join (μ x) u) s ↔
+    level (IU823FO.join (present (β x) (C x) (conditioned (IU823FO.hi d) s)) (μ x)) (IU823FO.hi (IU823FO.lo d)) n u
+'FirstJump.Internal.Shifted.Selection.matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Selection.clock.{u} {M : IU823FO.Model} {E : IU823FO.Real M} {F : IU823FO.Real M → M.obj}
+  {f β C τ μ : IU823FO.Real M → IU823FO.Real M} {d : IU823FO.N M} (h : Selection F E d f β C τ μ) :
+  FirstJump.Coding.Internal.Clock
+    (FirstJump.Coding.Internal.plan (FirstJump.Majorants.Internal.L2.grid (tables C) (chartRow d)))
+'FirstJump.Internal.Shifted.Selection.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Selection.degree.{u} {M : IU823FO.Model} {E : IU823FO.Real M} {F : IU823FO.Real M → M.obj}
+  {f β C τ μ : IU823FO.Real M → IU823FO.Real M} {d : IU823FO.N M} (h : Selection F E d f β C τ μ) :
+  ∃ b,
+    ∀ (x : IU823FO.Real M),
+      IU823FO.TLe b x →
+        ∀ (R : IU823FO.Real M),
+          IU823FO.degree
+              (FirstJump.Coding.Internal.v
+                (FirstJump.Coding.Internal.plan (FirstJump.Majorants.Internal.L2.grid (tables C) (chartRow d))) x R) =
+            IU823FO.degree (IU823FO.join x R)
+'FirstJump.Internal.Shifted.Selection.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.conditioned_count.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} (w n : IU823FO.N M)
+  (p : IU821FO.Region M P) :
+  RR.Internal.Reading.amt P (IU8114.sample w) (IU823FO.lo w) (IU823FO.plus (IU823FO.lo w) n) =
+    IU821FO.size (fun s => P (conditioned w s)) n
+'FirstJump.Internal.Shifted.conditioned_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.NearFull.fair.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} {w : IU823FO.N M}
+  (q : NearFull P w) :
+  ∃ U k,
+    (∀ (s : IU823FO.Real M), ¬IU821FO.OpenAt U 0 (conditioned w s) → P (conditioned w s)) ∧
+      ∀ (n : IU823FO.N M),
+        IU823FO.plus
+            (IU821FO.stretch
+              (RR.Internal.Listing.Lottery.times (hundred M)
+                (IU821FO.size (fun s => IU821FO.stage U 0 (IU823FO.plus (IU823FO.lo w) n) (conditioned w s)) n))
+              k)
+            (IU821FO.pow n) ≤
+          IU821FO.stretch (IU821FO.pow n) k
+'FirstJump.Internal.Shifted.NearFull.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.Selection.fair.{u} {M : IU823FO.Model} {E : IU823FO.Real M} {F : IU823FO.Real M → M.obj}
+  {f β C τ μ : IU823FO.Real M → IU823FO.Real M} {d : IU823FO.N M} (h : Selection F E d f β C τ μ) (x : IU823FO.Real M) :
+  ∃ r U k,
+    F (f x) = IU823FO.degree r ∧
+      (∀ (s : IU823FO.Real M),
+          ¬IU821FO.OpenAt U 0 (conditioned (IU823FO.hi d) s) →
+            Row (β x) (C x) (μ x) r (IU823FO.lo d) (conditioned (IU823FO.hi d) s)) ∧
+        ∀ (n : IU823FO.N M),
+          IU823FO.plus
+              (IU821FO.stretch
+                (RR.Internal.Listing.Lottery.times (hundred M)
+                  (IU821FO.size
+                    (fun s =>
+                      IU821FO.stage U 0 (IU823FO.plus (IU823FO.lo (IU823FO.hi d)) n) (conditioned (IU823FO.hi d) s))
+                    n))
+                k)
+              (IU821FO.pow n) ≤
+            IU821FO.stretch (IU821FO.pow n) k
+'FirstJump.Internal.Shifted.Selection.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.subset_budget.{u} {M : IU823FO.Model} {V W : IU823FO.Real M} (w : IU8114.Budget W)
+  (u : ∀ (n : IU823FO.N M) (t : IU823FO.Real M), IU821FO.OpenAt V n t → IU821FO.OpenAt W n t) : IU8114.Budget V
+'FirstJump.Internal.Shifted.subset_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.strict_cone.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (f : RR.Internal.DegreeMap F) (u : RR.Internal.OnCone (FirstJump.Minima.Internal.At F IU823FO.TLe))
+  (c : Cofinal fun x => F x ≠ IU823FO.degree x) : RR.Internal.OnCone (RR.Internal.Raises F)
+'FirstJump.Internal.Shifted.strict_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.strict_at.{u} {M : IU823FO.Model} {X Y : IU823FO.Real M} (p : IU823FO.TLe X Y)
+  (q : FirstJump.Minima.Internal.CommonTest X Y) : ¬IU823FO.TLe Y X
+'FirstJump.Internal.Shifted.strict_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.transfer_cofinal.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  (u : RR.Internal.OnCone (FirstJump.Minima.Internal.At F IU823FO.TLe))
+  (c : FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At F FirstJump.Minima.Internal.CommonTest)) :
+  (Cofinal fun x => F x ≠ IU823FO.degree x) ∧
+    FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At F ForMinimum)
+'FirstJump.Internal.Shifted.transfer_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.iv_raises.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (f : RR.Internal.DegreeMap F) (u : RR.Internal.OnCone (FirstJump.Minima.Internal.At F IU823FO.TLe))
+  (c : FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At F FirstJump.Minima.Internal.CommonTest)) :
+  RR.Internal.OnCone (RR.Internal.Raises F)
+'FirstJump.Internal.Shifted.iv_raises' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.iv_condition.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F) (u : RR.Internal.OnCone (FirstJump.Minima.Internal.At F IU823FO.TLe))
+  (c : FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At F FirstJump.Minima.Internal.CommonTest)) :
+  RR.Internal.OnCone fun b =>
+    ∀ (B : IU823FO.Real M),
+      RR.Internal.Chart.Coordinates B →
+        ∃ m,
+          Common b B m ∧
+            AE fun t => ∀ (r : IU823FO.Real M), F (present b B t) = IU823FO.degree r → ∃ d, ConditionP b B m t r d
+'FirstJump.Internal.Shifted.iv_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.iv.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (ad : IU823FO.AD M)
+  (dc : IU8111.DC M) (f : RR.Internal.DegreeMap F) (u : RR.Internal.OnCone (FirstJump.Minima.Internal.At F IU823FO.TLe))
+  (c : FirstJump.Minima.Internal.Cofinal (FirstJump.Minima.Internal.At F FirstJump.Minima.Internal.CommonTest)) :
+  ∃ E d v β C τ μ, Selection F E d v β C τ μ
+'FirstJump.Internal.Shifted.iv' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Internal.Shifted.iv_graph.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (dc : IU8111.DC M) {H : M.obj}
+  (f : RR.Internal.MapsDegrees M H)
+  (u : RR.Internal.OnCone (FirstJump.Minima.Internal.At (RR.Internal.pull M H) IU823FO.TLe))
+  (c :
+    FirstJump.Minima.Internal.Cofinal
+      (FirstJump.Minima.Internal.At (RR.Internal.pull M H) FirstJump.Minima.Internal.CommonTest)) :
+  ∃ E d v β C τ μ, Selection (RR.Internal.pull M H) E d v β C τ μ
+'FirstJump.Internal.Shifted.iv_graph' depends on axioms: [propext, Classical.choice, Quot.sound]

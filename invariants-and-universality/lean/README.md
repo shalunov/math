@@ -1,6 +1,6 @@
 # Partial Lean formalization
 
-This source tree contains checked proofs for **[431 of 432 numbered results](Recent-coverage.md)** in the [monograph](../Invariants-and-Universality.pdf). Only §13.B.2 remains open in Lean. The table below describes selected replay projects, not the full coverage ledger. The [original checked snapshot](https://github.com/shalunov/math/tree/8b49197a581e31377c7a8b7df946a8bd8f20e68a/invariants-and-universality/lean) remains available for reproduction. This is **not** a full-book formalization or a Palomar submission or registration.
+This source tree contains checked proofs for **[431 of 433 numbered results](Recent-coverage.md)** in the [monograph](../Invariants-and-Universality.pdf). The remaining whole printed results in Lean are §13.B.2 and A.4.5 (arbitrary-map AD+DC reverse implication). The [complete Borel-lift case and checked internal components](preserved-codex/a45-first-jump/README.md) of A.4.5 are available. The table below describes selected replay projects, not the full coverage ledger. The [original checked snapshot](https://github.com/shalunov/math/tree/8b49197a581e31377c7a8b7df946a8bd8f20e68a/invariants-and-universality/lean) remains available for reproduction. This is **not** a full-book formalization or a Palomar submission or registration.
 
 | Source | Checked scope |
 | --- | --- |

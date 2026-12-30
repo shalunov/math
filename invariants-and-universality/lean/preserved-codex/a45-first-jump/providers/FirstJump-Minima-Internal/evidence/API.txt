@@ -1,0 +1,107 @@
+def FirstJump.Minima.Internal.UniformOpen.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} y U => ∃ h, Computes (bit y) h ∧ Enumerates h U
+def FirstJump.Minima.Internal.EffectivelyClosed.{u} : {M : Model} → Real M → (Real M → Prop) → Prop :=
+fun {M} y K => ∃ U, TLe U y ∧ ∀ (x : Real M), K x ↔ ¬OpenAt U 0 x
+def FirstJump.Minima.Internal.LexLE.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} x y => ∀ (i : N M), Agree x y i → bit x i = 1 → bit y i = 1
+def FirstJump.Minima.Internal.RandomMinimum.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} y m => MartinLof y m ∧ ∃ K, EffectivelyClosed y K ∧ K m ∧ ∀ (z : Real M), K z → LexLE m z
+def FirstJump.Minima.Internal.SameSup.{u} : {M : Model} → Fn M → Fn M → Prop :=
+fun {M} a d =>
+  (∀ (s : N M), ∃ i, stretch (a s) i ≤ stretch (d i) s) ∧ ∀ (i : N M), ∃ s, stretch (d i) s ≤ stretch (a s) i
+def FirstJump.Minima.Internal.LeftCE.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} y m =>
+  ∃ a, Computes (bit y) a ∧ a 0 = 0 ∧ (∀ (s t : N M), s ≤ t → stretch (a s) t ≤ stretch (a t) s) ∧ SameSup a (rank m)
+def FirstJump.Minima.Internal.RationalName.{u} : {M : Model} → Real M → Fn M → Fn M → Prop :=
+fun {M} m a b =>
+  (∀ (i : N M), 0 < b i) ∧
+    (∀ (s t : N M), s ≤ t → Rounding.times (b t) (a s) ≤ Rounding.times (b s) (a t)) ∧
+      ∀ (i k : N M), (∃ s, Rounding.times (b s) k < stretch (a s) i) ↔ ∃ t, stretch k t < stretch (rank m t) i
+def FirstJump.Minima.Internal.RationalLeftCE.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} y m => ∃ a b, Computes (bit y) a ∧ Computes (bit y) b ∧ RationalName m a b
+def FirstJump.Minima.Internal.CommonRandom.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} y v => ∃ r, MartinLof y r ∧ TLe r (jump y) ∧ TLe r v
+def FirstJump.Minima.Internal.NonBase.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} y v => ∃ d, TLe d (jump y) ∧ TLe d v ∧ ¬∃ z, MartinLof (join y d) z ∧ TLe d (join y z)
+def FirstJump.Minima.Internal.TwoTests.{u} : {M : Model} → Real M → Real M → Real M → Prop :=
+fun {M} y v m =>
+  ∃ V W,
+    UniformOpen v V ∧
+      UniformOpen (jump y) W ∧
+        Budget W ∧ ∀ (n : N M), OpenAt V n m ∧ ∀ (k : N M), Thin (fun r => OpenAt V n r ∧ ¬OpenAt W n r) k
+def FirstJump.Minima.Internal.CommonTest.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} y v => ∃ m, MartinLof y m ∧ RationalLeftCE y m ∧ TwoTests y v m
+def FirstJump.Minima.Internal.At.{u} : {M : Model} → (Real M → M.obj) → (Real M → Real M → Prop) → Real M → Prop :=
+fun {M} F P y => ∃ v, F y = degree v ∧ P y v
+def FirstJump.Minima.Internal.Cofinal.{u} : {M : Model} → (Real M → Prop) → Prop :=
+fun {M} P => ∀ (b : Real M), ∃ y, TLe b y ∧ P y
+def FirstJump.Minima.Internal.Forward.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F =>
+  (OnCone (At F fun y v => TLe (jump y) v) → Cofinal (At F CommonRandom)) ∧
+    (Cofinal (At F CommonRandom) → Cofinal (At F NonBase)) ∧ (Cofinal (At F NonBase) → Cofinal (At F CommonTest))
+FirstJump.Minima.Internal.universal.{u} {M : Model} (x : Real M) :
+  TLe (Joint.test x) x ∧
+    Budget (Joint.test x) ∧
+      (∀ (j : N M) (z : Real M), Joint.JointOpen x j z ↔ OpenAt (Joint.test x) j z) ∧
+        ∀ (r : Real M), MartinLof x r ↔ ¬AllOpen (Joint.test x) r
+FirstJump.Minima.Internal.effectivelyClosed_iff.{u} {M : Model} {y : Real M} {K : Real M → Prop} :
+  EffectivelyClosed y K ↔ ∃ U, UniformOpen y U ∧ ∀ (x : Real M), K x ↔ ¬OpenAt U 0 x
+FirstJump.Minima.Internal.least_closed.{u} {M : Model} {U : Real M} (h : ∃ r, ¬OpenAt U 0 r) :
+  ∃ m, ¬OpenAt U 0 m ∧ ∀ (z : Real M), ¬OpenAt U 0 z → LexLE m z
+FirstJump.Minima.Internal.exists_randomMinimum.{u} {M : Model} (y : Real M) : ∃ m, RandomMinimum y m
+FirstJump.Minima.Internal.UniformOpen.normalize.{u} {M : Model} {y U : Real M} (h : UniformOpen y U) :
+  ∃ W, TLe W y ∧ Normal W ∧ ∀ (j : N M) (r : Real M), OpenAt W j r ↔ OpenAt U j r
+FirstJump.Minima.Internal.GridAt.markov.{u} {M : Model} {k n w : N M} {R : Real M → Real M → Prop} (g : GridAt n R)
+  (h : stretch (size (interleave R) (ev n)) (plus k w) ≤ pow (ev n)) : stretch (size (heavy n w R) n) k ≤ pow n
+FirstJump.Minima.Internal.PairRandom.swap.{u} {M : Model} {x y z : Real M} (h : PairRandom y x z) : PairRandom y z x
+FirstJump.Minima.Internal.pair_of_random.{u} {M : Model} {x y z : Real M} (u : MartinLof y x)
+  (v : MartinLof (join y x) z) : PairRandom y x z
+FirstJump.Minima.Internal.vanLambalgen.{u} {M : Model} {x y z : Real M} :
+  MartinLof y (join x z) ↔ MartinLof y x ∧ MartinLof (join y x) z
+FirstJump.Minima.Internal.vanLambalgen_rev.{u} {M : Model} {x y z : Real M} :
+  MartinLof y (join x z) ↔ MartinLof y z ∧ MartinLof (join y z) x
+FirstJump.Minima.Internal.ae_random.{u} {M : Model} {x y : Real M} (u : MartinLof y x) :
+  ∃ F, M.sub F (M.power M.omega) ∧ FairNull M F ∧ ∀ (z : Real M), ¬M.mem z.v F → MartinLof (join y z) x
+FirstJump.Minima.Internal.random_not_le.{u} {M : Model} {x y : Real M} (u : MartinLof y x) : ¬TLe x y
+FirstJump.Minima.Internal.RandomMinimum.approx.{u} {M : Model} {y m : Real M} (h : RandomMinimum y m) :
+  ∃ U f, Approx y m U f
+FirstJump.Minima.Internal.Approx.stable.{u} {M : Model} {f : Fn M} {y m U : Real M} (p : Approx y m U f) (i : N M) :
+  ∃ b, i ≤ b ∧ ∀ (s : N M), b ≤ s → Agree m (sample (f s)) i
+FirstJump.Minima.Internal.Approx.persistence.{u} {M : Model} {f : Fn M} {y m U : Real M} {i t s : N M}
+  (p : Approx y m U f) (h : i ≤ s) (a : Agree m (sample (f s)) i) (l : s ≤ t) : Agree m (sample (f t)) i
+FirstJump.Minima.Internal.Approx.jumpCheck.{u} {M : Model} {f : Fn M} {y m U : Real M} (p : Approx y m U f) :
+  Check (bit (jump y)) fun v => hi v < rank m (lo v)
+FirstJump.Minima.Internal.RandomMinimum.leftCE.{u} {M : Model} {y m : Real M} (h : RandomMinimum y m) : LeftCE y m
+FirstJump.Minima.Internal.LeftCE.name.{u} {M : Model} {y m : Real M} (h : LeftCE y m) :
+  ∃ a b, Computes (bit y) a ∧ Computes (bit y) b ∧ a 0 = 0 ∧ RationalName m a b
+FirstJump.Minima.Internal.RandomMinimum.rational.{u} {M : Model} {y m : Real M} (h : RandomMinimum y m) :
+  RationalLeftCE y m
+FirstJump.Minima.Internal.RandomMinimum.jump_le.{u} {M : Model} {y m : Real M} (h : RandomMinimum y m) :
+  TLe (jump y) (join y m)
+FirstJump.Minima.Internal.RandomMinimum.le_jump.{u} {M : Model} {y m : Real M} (h : RandomMinimum y m) : TLe m (jump y)
+FirstJump.Minima.Internal.RandomMinimum.jump.{u} {M : Model} {y m : Real M} (h : RandomMinimum y m) :
+  degree (join y m) = degree (jump y)
+FirstJump.Minima.Internal.NonBase.same_enumeration.{u} {M : Model} {x y m : Real M} (d : TLe y x) (h : NonBase y x)
+  (u : RandomMinimum y m) : ∃ W, TLe W x ∧ TLe W (jump y) ∧ Budget W ∧ AllOpen W m
+FirstJump.Minima.Internal.i_to_ii.{u} {M : Model} {F : Real M → M.obj} (h : OnCone (At F fun y v => TLe (jump y) v)) :
+  Cofinal (At F CommonRandom)
+FirstJump.Minima.Internal.ii_to_iii.{u} {M : Model} {F : Real M → M.obj} (h : Cofinal (At F CommonRandom)) :
+  Cofinal (At F NonBase)
+FirstJump.Minima.Internal.iii_to_iv.{u} {M : Model} {F : Real M → M.obj} (d : OnCone (At F TLe))
+  (h : Cofinal (At F NonBase)) : Cofinal (At F CommonTest)
+FirstJump.Minima.Internal.forward.{u} {M : Model} {F : Real M → M.obj} (d : OnCone (At F TLe)) : Forward F
+FirstJump.Minima.Internal.ad_forward.{u} (M : Model) :
+  AD M → DC M → ∀ (F : Real M → M.obj), DegreeMap F → OnCone (At F TLe) → Forward F
+FirstJump.Minima.Internal.null_iff.{u} {M : Model} {P : Real M → Prop} (p : Region M P) :
+  (∀ (k : N M), Thin P k) ↔ ∃ F, M.sub F (M.power M.omega) ∧ (∀ (r : Real M), M.mem r.v F ↔ P r) ∧ FairNull M F
+FirstJump.Minima.Internal.twoTests_iff_fairNull.{u} {M : Model} {x y m : Real M} :
+  TwoTests y x m ↔
+    ∃ V W,
+      UniformOpen x V ∧
+        UniformOpen (jump y) W ∧
+          Budget W ∧
+            ∀ (j : N M),
+              OpenAt V j m ∧
+                ∃ F,
+                  M.sub F (M.power M.omega) ∧
+                    (∀ (r : Real M), M.mem r.v F ↔ OpenAt V j r ∧ ¬OpenAt W j r) ∧ FairNull M F

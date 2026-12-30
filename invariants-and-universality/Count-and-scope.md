@@ -1,6 +1,6 @@
 # Invariants and Universality: count and scope
 
-The strict ledger covers **129 index rows: 89 F, 10 P, 5 D, 24 S, 1 U**.
+The strict ledger covers **130 index rows: 89 F, 10 P, 5 D, 25 S, 1 U**.
 It is not a claim of publication priority or 89 independent proof methods.
 
 - **F:** a distinct established question answered in the stated setting, beyond a direct prior-only deduction.
@@ -142,3 +142,4 @@ The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. U
 | XII-1 | F | [Sacks (1966), as stated in Walsh Question 6.3](https://doi.org/10.1017/bsl.2025.10137): no degree-invariant c.e. operator choosing an intermediate degree on every input | `edxii:rr:main` |
 | XII-2 | S | [Martin’s conjecture, Part I](https://arxiv.org/abs/2305.19646): exact finite-join spectra; the Part I implication requires cofinal countability of incomparable outputs | `edxii:pf:main` |
 | XII-3 | S | [Weiss’s conjecture, Grigorchuk case](https://arxiv.org/abs/2608.22565v1): pointwise hyperfiniteness under the scattered singular-ray condition, not for all actions | `edxii:grig:main` |
+| XIII-1 | S | [Martin’s conjecture, Part II](https://hexagonmath.org/2612.10924v1): first-jump domination criterion and interval dichotomy; not full Part II, no Borel-priority claim | `edxiii:fj:main` |

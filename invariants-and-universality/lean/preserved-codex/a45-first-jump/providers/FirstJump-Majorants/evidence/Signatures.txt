@@ -1,0 +1,191 @@
+structure FirstJump.Majorants.Family {ι X Ω : Type} [TopologicalSpace X] [TopologicalSpace Ω] [MeasurableSpace Ω]
+  (ν : MeasureTheory.Measure Ω) (cap : ι → ℝ) (B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ) : Type
+number of parameters: 9
+fields:
+  FirstJump.Majorants.Family.coord : FirstJump.Majorants.Index ι Ω ↪ ℕ
+  FirstJump.Majorants.Family.L : Set (X × FirstJump.Majorants.Cube)
+  FirstJump.Majorants.Family.closed : IsClosed self.L
+  FirstJump.Majorants.Family.sections : ∀ (b : X), ∃ p, (b, p) ∈ self.L
+  FirstJump.Majorants.Family.H : ι → ↑self.L → ↥(MeasureTheory.Lp ℝ 2 ν)
+  FirstJump.Majorants.Family.weak : ∀ (i : ι) (g : ↥(MeasureTheory.Lp ℝ 2 ν)),
+      Continuous fun z => inner ℝ (self.H i z) g
+  FirstJump.Majorants.Family.means : ∀ (i : ι) (z : ↑self.L) (s : TopologicalSpace.Clopens Ω),
+      ∫ (w : Ω) in ↑s, ↑↑(self.H i z) w ∂ν = ν.real ↑s * ↑((↑z).2 (self.coord (i, s)))
+  FirstJump.Majorants.Family.unit : ∀ (i : ι) (z : ↑self.L), ∀ᵐ (w : Ω) ∂ν, ↑↑(self.H i z) w ∈ Set.Icc 0 1
+  FirstJump.Majorants.Family.norm₂ : ∀ (i : ι) (z : ↑self.L), ‖self.H i z‖ ≤ 1
+  FirstJump.Majorants.Family.norm₁ : ∀ (i : ι) (z : ↑self.L), ∫ (w : Ω), ‖↑↑(self.H i z) w‖ ∂ν ≤ cap i
+  FirstJump.Majorants.Family.dominates : ∀ (i : ι) (z : ↑self.L), ∀ᵐ (w : Ω) ∂ν, B i (↑z, w) ≤ ↑↑(self.H i z) w
+constructor:
+  FirstJump.Majorants.Family.mk {ι X Ω : Type} [TopologicalSpace X] [TopologicalSpace Ω] [MeasurableSpace Ω]
+    {ν : MeasureTheory.Measure Ω} {cap : ι → ℝ} {B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ}
+    (coord : FirstJump.Majorants.Index ι Ω ↪ ℕ) (L : Set (X × FirstJump.Majorants.Cube)) (closed : IsClosed L)
+    (sections : ∀ (b : X), ∃ p, (b, p) ∈ L) (H : ι → ↑L → ↥(MeasureTheory.Lp ℝ 2 ν))
+    (weak : ∀ (i : ι) (g : ↥(MeasureTheory.Lp ℝ 2 ν)), Continuous fun z => inner ℝ (H i z) g)
+    (means :
+      ∀ (i : ι) (z : ↑L) (s : TopologicalSpace.Clopens Ω),
+        ∫ (w : Ω) in ↑s, ↑↑(H i z) w ∂ν = ν.real ↑s * ↑((↑z).2 (coord (i, s))))
+    (unit : ∀ (i : ι) (z : ↑L), ∀ᵐ (w : Ω) ∂ν, ↑↑(H i z) w ∈ Set.Icc 0 1) (norm₂ : ∀ (i : ι) (z : ↑L), ‖H i z‖ ≤ 1)
+    (norm₁ : ∀ (i : ι) (z : ↑L), ∫ (w : Ω), ‖↑↑(H i z) w‖ ∂ν ≤ cap i)
+    (dominates : ∀ (i : ι) (z : ↑L), ∀ᵐ (w : Ω) ∂ν, B i (↑z, w) ≤ ↑↑(H i z) w) : FirstJump.Majorants.Family ν cap B
+FirstJump.Majorants.cube_fixed (f : FirstJump.Majorants.Cube → FirstJump.Majorants.Cube) (hf : Continuous f) :
+  ∃ p, f p = p
+'FirstJump.Majorants.cube_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Trim.stage_cap {Y U D : Type} [MeasurableSpace U] (μ : MeasureTheory.Measure U) (c : ℝ)
+  (cyl : D → Set U) (next : ℕ → Y → Option D) (hc : 0 ≤ c) (y : Y) (n : ℕ) :
+  μ.real (FirstJump.Majorants.Trim.stage μ c cyl next y n) ≤ c
+'FirstJump.Majorants.Trim.stage_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Trim.blocked {Y U D : Type} [MeasurableSpace U] (μ : MeasureTheory.Measure U) (c : ℝ)
+  (cyl : D → Set U) (next : ℕ → Y → Option D) {y : Y} {m : ℕ} (h : next m y = none) (n : ℕ) (hm : m ≤ n) :
+  FirstJump.Majorants.Trim.stage μ c cyl next y (n + 1) = FirstJump.Majorants.Trim.stage μ c cyl next y n
+'FirstJump.Majorants.Trim.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Trim.witness {Y U D : Type} [MeasurableSpace U] (μ : MeasureTheory.Measure U) (c : ℝ)
+  (cyl : D → Set U) (next : ℕ → Y → Option D) {y : Y} {u : U} (h : u ∈ FirstJump.Majorants.Trim.row μ c cyl next y) :
+  ∃ n, FirstJump.Majorants.Trim.Ready next y n ∧ u ∈ FirstJump.Majorants.Trim.stage μ c cyl next y n
+'FirstJump.Majorants.Trim.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Trim.row_cap {Y U D : Type} [MeasurableSpace U] (μ : MeasureTheory.Measure U) (c : ℝ)
+  (cyl : D → Set U) (next : ℕ → Y → Option D) [MeasureTheory.IsFiniteMeasure μ] (hc : 0 ≤ c) (y : Y) :
+  μ.real (FirstJump.Majorants.Trim.row μ c cyl next y) ≤ c
+'FirstJump.Majorants.Trim.row_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Trim.row_eq_raw {Y U D : Type} [MeasurableSpace U] (μ : MeasureTheory.Measure U) (c : ℝ)
+  (cyl : D → Set U) (next : ℕ → Y → Option D) [MeasureTheory.IsFiniteMeasure μ] {y : Y}
+  (hr : ∀ (k : ℕ), ∃ d, next k y = some d) (hm : μ.real (FirstJump.Majorants.Trim.raw cyl next y) ≤ c) :
+  FirstJump.Majorants.Trim.row μ c cyl next y = FirstJump.Majorants.Trim.raw cyl next y
+'FirstJump.Majorants.Trim.row_eq_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Trim.joint_open {Y U D : Type} [MeasurableSpace U] (μ : MeasureTheory.Measure U) (c : ℝ)
+  (cyl : D → Set U) (next : ℕ → Y → Option D) [TopologicalSpace Y] [TopologicalSpace U] (ho : ∀ (d : D), IsOpen (cyl d))
+  (hw : ∀ (k : ℕ) (d : D), IsOpen {y | next k y = some d}) :
+  IsOpen {p | p.2 ∈ FirstJump.Majorants.Trim.row μ c cyl next p.1}
+'FirstJump.Majorants.Trim.joint_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.event_open {X T D : Type} [TopologicalSpace X] [TopologicalSpace T] [MeasurableSpace T]
+  (μ : MeasureTheory.Measure T) (cyl : D → Set T) (step : ℕ → FirstJump.Majorants.Input X T → Option D) (c : ℝ)
+  (ho : ∀ (d : D), IsOpen (cyl d)) (hw : ∀ (n : ℕ) (d : D), IsOpen {y | step n y = some d}) :
+  IsOpen (FirstJump.Majorants.event μ cyl step c)
+'FirstJump.Majorants.event_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.event_eq {X T D : Type} [MeasurableSpace T] (μ : MeasureTheory.Measure T)
+  [MeasureTheory.IsProbabilityMeasure μ] (cyl : D → Set T) (step : ℕ → FirstJump.Majorants.Input X T → Option D)
+  {z : X × FirstJump.Majorants.Cube} {m s : T} {c : ℝ} (hr : ∀ (k : ℕ), ∃ d, step k (z, m, s) = some d)
+  (hm : μ.real (FirstJump.Majorants.Trim.raw cyl step (z, m, s)) ≤ c) :
+  {u | ((z, m, u), s) ∈ FirstJump.Majorants.event μ cyl step c} = FirstJump.Majorants.Trim.raw cyl step (z, m, s)
+'FirstJump.Majorants.event_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.section_mass {X T : Type} [TopologicalSpace X] [TopologicalSpace T] [SecondCountableTopology T]
+  [MeasurableSpace T] [BorelSpace T] (μ ρ : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ρ] {E : FirstJump.Majorants.Event X T} (hE : IsOpen E) {c : ℝ}
+  (hm : ∀ (z : X × FirstJump.Majorants.Cube) (m s : T), μ.real {u | ((z, m, u), s) ∈ E} ≤ c)
+  (z : X × FirstJump.Majorants.Cube) (m : T) : ∫ (u : T), FirstJump.Majorants.sectionProb ρ E (z, m, u) ∂μ ≤ c
+'FirstJump.Majorants.section_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.section_prod_mass {X T : Type} [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X]
+  [TopologicalSpace T] [TopologicalSpace.MetrizableSpace T] [SecondCountableTopology T] [MeasurableSpace T]
+  [BorelSpace T] (μ ρ : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ρ] {E : FirstJump.Majorants.Event X T} (hE : IsOpen E) {c : ℝ}
+  (hm : ∀ (z : X × FirstJump.Majorants.Cube) (m s : T), μ.real {u | ((z, m, u), s) ∈ E} ≤ c)
+  (z : X × FirstJump.Majorants.Cube) : ∫ (w : T × T), FirstJump.Majorants.sectionProb ρ E (z, w) ∂μ.prod μ ≤ c
+'FirstJump.Majorants.section_prod_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.event_bounds {X T D : Type} [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X]
+  [TopologicalSpace T] [TopologicalSpace.MetrizableSpace T] [SecondCountableTopology T] [MeasurableSpace T]
+  [BorelSpace T] (μ ρ : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ρ] (cyl : D → Set T) (step : ℕ → FirstJump.Majorants.Input X T → Option D) {c : ℝ}
+  (hc : 0 ≤ c) (ho : ∀ (d : D), IsOpen (cyl d)) (hw : ∀ (n : ℕ) (d : D), IsOpen {y | step n y = some d}) :
+  LowerSemicontinuous (FirstJump.Majorants.sectionProb ρ (FirstJump.Majorants.event μ cyl step c)) ∧
+    (∀ (a : (X × FirstJump.Majorants.Cube) × T × T),
+        FirstJump.Majorants.sectionProb ρ (FirstJump.Majorants.event μ cyl step c) a ∈ Set.Icc 0 1) ∧
+      ∀ (z : X × FirstJump.Majorants.Cube) (m : T),
+        ∫ (u : T), FirstJump.Majorants.sectionProb ρ (FirstJump.Majorants.event μ cyl step c) (z, m, u) ∂μ ≤ c
+'FirstJump.Majorants.event_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.major_with {ι X Ω : Type} [TopologicalSpace X] [TopologicalSpace Ω] [MeasurableSpace Ω]
+  (ν : MeasureTheory.Measure Ω) (cap : ι → ℝ) (B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ)
+  [MeasureTheory.IsProbabilityMeasure ν] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] [BorelSpace Ω]
+  [CompactSpace Ω] [TopologicalSpace.MetrizableSpace Ω] [SecondCountableTopology Ω] [TotallyDisconnectedSpace Ω]
+  (e : FirstJump.Majorants.Index ι Ω ↪ ℕ) (hlsc : ∀ (i : ι), LowerSemicontinuous (B i))
+  (hb : ∀ (i : ι) (z : (X × FirstJump.Majorants.Cube) × Ω), B i z ∈ Set.Icc 0 1)
+  (hm : ∀ (i : ι) (z : X × FirstJump.Majorants.Cube), ∫ (w : Ω), B i (z, w) ∂ν ≤ cap i) : ∃ F, F.coord = e
+'FirstJump.Majorants.major_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.major {ι X Ω : Type} [TopologicalSpace X] [TopologicalSpace Ω] [MeasurableSpace Ω]
+  (ν : MeasureTheory.Measure Ω) (cap : ι → ℝ) (B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ)
+  [MeasureTheory.IsProbabilityMeasure ν] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] [BorelSpace Ω]
+  [CompactSpace Ω] [TopologicalSpace.MetrizableSpace Ω] [SecondCountableTopology Ω] [TotallyDisconnectedSpace Ω]
+  [Countable ι] (hlsc : ∀ (i : ι), LowerSemicontinuous (B i))
+  (hb : ∀ (i : ι) (z : (X × FirstJump.Majorants.Cube) × Ω), B i z ∈ Set.Icc 0 1)
+  (hm : ∀ (i : ι) (z : X × FirstJump.Majorants.Cube), ∫ (w : Ω), B i (z, w) ∂ν ≤ cap i) :
+  Nonempty (FirstJump.Majorants.Family ν cap B)
+'FirstJump.Majorants.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.major_event {ι X T : Type} [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X]
+  [TopologicalSpace T] [TopologicalSpace.MetrizableSpace T] [SecondCountableTopology T] [MeasurableSpace T]
+  [BorelSpace T] (μ : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure μ] [CompactSpace X] [CompactSpace T]
+  [TotallyDisconnectedSpace T] [Countable ι] (C : ι → Set T) (hC : ∀ (i : ι), μ (C i) ≠ 0) (cap : ι → ℝ)
+  (E : ι → FirstJump.Majorants.Event X T) (ho : ∀ (i : ι), IsOpen (E i))
+  (hm : ∀ (i : ι) (z : X × FirstJump.Majorants.Cube) (m s : T), μ.real {u | ((z, m, u), s) ∈ E i} ≤ cap i) :
+  Nonempty (FirstJump.Majorants.Family (μ.prod μ) cap fun i => FirstJump.Majorants.sectionProb μ[|C i] (E i))
+'FirstJump.Majorants.major_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.major_trimmed {ι X T D : Type} [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X]
+  [TopologicalSpace T] [TopologicalSpace.MetrizableSpace T] [SecondCountableTopology T] [MeasurableSpace T]
+  [BorelSpace T] (μ : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure μ] [CompactSpace X] [CompactSpace T]
+  [TotallyDisconnectedSpace T] (cyl : D → Set T) [Countable ι] (C : ι → Set T) (hC : ∀ (i : ι), μ (C i) ≠ 0)
+  (level : ι → ℕ) (ho : ∀ (d : D), IsOpen (cyl d)) (run : ι → ℕ → FirstJump.Majorants.Input X T → Option D)
+  (hw : ∀ (i : ι) (n : ℕ) (d : D), IsOpen {y | run i n y = some d}) :
+  Nonempty
+    (FirstJump.Majorants.Family (μ.prod μ) (fun i => 2⁻¹ ^ level i) fun i =>
+      FirstJump.Majorants.sectionProb μ[|C i] (FirstJump.Majorants.event μ cyl (run i) (2⁻¹ ^ level i)))
+'FirstJump.Majorants.major_trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.trimmedB_eq {ι D : Type} (μ : MeasureTheory.Measure (ℕ → Bool)) (cyl : D → Set (ℕ → Bool))
+  (level : ι → ℕ) (run : ι → ℕ → FirstJump.Majorants.Input (ℕ → Bool) (ℕ → Bool) → Option D)
+  [MeasureTheory.IsProbabilityMeasure μ] (i : ι) (z : (ℕ → Bool) × FirstJump.Majorants.Cube) (m : ℕ → Bool)
+  (good : Set (ℕ → Bool)) (hr : ∀ s ∈ good, ∀ (k : ℕ), ∃ d, run i k (z, m, s) = some d)
+  (hm : ∀ s ∈ good, μ.real (FirstJump.Majorants.Trim.raw cyl (run i) (z, m, s)) ≤ 2⁻¹ ^ level i) (u : ℕ → Bool) :
+  {s | s ∈ good ∧ ((z, m, u), s) ∈ FirstJump.Majorants.event μ cyl (run i) (2⁻¹ ^ level i)} =
+    {s | s ∈ good ∧ u ∈ FirstJump.Majorants.Trim.raw cyl (run i) (z, m, s)}
+'FirstJump.Majorants.trimmedB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.tape_majorants {ι D : Type} (μ : MeasureTheory.Measure (ℕ → Bool)) (cyl : D → Set (ℕ → Bool))
+  (C : ι → Set (ℕ → Bool)) (level : ι → ℕ) (run : ι → ℕ → FirstJump.Majorants.Input (ℕ → Bool) (ℕ → Bool) → Option D)
+  [MeasureTheory.IsProbabilityMeasure μ] [Countable ι] (hC : ∀ (i : ι), μ (C i) ≠ 0) (ho : ∀ (d : D), IsOpen (cyl d))
+  (hw : ∀ (i : ι) (n : ℕ) (d : D), IsOpen {y | run i n y = some d}) :
+  (∀ (i : ι), LowerSemicontinuous (FirstJump.Majorants.trimmedB μ cyl C level run i)) ∧
+    (∀ (i : ι) (a : ((ℕ → Bool) × FirstJump.Majorants.Cube) × (ℕ → Bool) × (ℕ → Bool)),
+        FirstJump.Majorants.trimmedB μ cyl C level run i a ∈ Set.Icc 0 1) ∧
+      (∀ (i : ι) (z : (ℕ → Bool) × FirstJump.Majorants.Cube) (m : ℕ → Bool),
+          ∫ (u : ℕ → Bool), FirstJump.Majorants.trimmedB μ cyl C level run i (z, m, u) ∂μ ≤ 2⁻¹ ^ level i) ∧
+        Nonempty
+          (FirstJump.Majorants.Family (μ.prod μ) (fun i => 2⁻¹ ^ level i)
+            (FirstJump.Majorants.trimmedB μ cyl C level run))
+'FirstJump.Majorants.tape_majorants' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Family.root {Ω : Type} [TopologicalSpace Ω] [MeasurableSpace Ω] {ν : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure ν] {ι X : Type} [TopologicalSpace X] {cap : ι → ℝ}
+  {B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ} (F : FirstJump.Majorants.Family ν cap B) (i : ι) (z : ↑F.L) :
+  ↑((↑z).2 (F.coord (i, ⊤))) ≤ cap i
+'FirstJump.Majorants.Family.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Family.children {Ω : Type} [TopologicalSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]
+  {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν] {ι X : Type} [TopologicalSpace X] {cap : ι → ℝ}
+  {B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ} (F : FirstJump.Majorants.Family ν cap B) (i : ι) (z : ↑F.L)
+  (s t : TopologicalSpace.Clopens Ω) (hd : Disjoint ↑s ↑t) (hp : 0 < ν.real ↑s) (he : ν.real ↑s = ν.real ↑t) :
+  ↑((↑z).2 (F.coord (i, s ⊔ t))) = (↑((↑z).2 (F.coord (i, s))) + ↑((↑z).2 (F.coord (i, t)))) / 2
+'FirstJump.Majorants.Family.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Family.lower {Ω : Type} [TopologicalSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]
+  {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν] {ι X : Type} [TopologicalSpace X] {cap : ι → ℝ}
+  {B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ} (F : FirstJump.Majorants.Family ν cap B) (i : ι) (z : ↑F.L)
+  (hlsc : LowerSemicontinuous (B i)) (hb : ∀ (a : (X × FirstJump.Majorants.Cube) × Ω), B i a ∈ Set.Icc 0 1)
+  (s : TopologicalSpace.Clopens Ω) : ∫ (w : Ω) in ↑s, B i (↑z, w) ∂ν ≤ ν.real ↑s * ↑((↑z).2 (F.coord (i, s)))
+'FirstJump.Majorants.Family.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Family.prefixMean_ae {Ω : Type} [TopologicalSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]
+  {code : Ω → ℕ → Bool} (hc : Continuous code) {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν]
+  {ι X : Type} [TopologicalSpace X] {cap : ι → ℝ} {B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ}
+  (F : FirstJump.Majorants.Family ν cap B) (i : ι) (z : ↑F.L) (n : ℕ) :
+  FirstJump.Majorants.Family.prefixMean hc F i z n =ᵐ[ν] ν[↑↑(F.H i z) | ↑(FirstJump.Majorants.filtration hc) n]
+'FirstJump.Majorants.Family.prefixMean_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Family.prefix_martingale {Ω : Type} [TopologicalSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]
+  {code : Ω → ℕ → Bool} (hc : Continuous code) {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν]
+  {ι X : Type} [TopologicalSpace X] {cap : ι → ℝ} {B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ}
+  (F : FirstJump.Majorants.Family ν cap B) (i : ι) (z : ↑F.L) :
+  MeasureTheory.Martingale (FirstJump.Majorants.Family.prefixMean hc F i z) (FirstJump.Majorants.filtration hc) ν
+'FirstJump.Majorants.Family.prefix_martingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Family.prefix_tendsto {Ω : Type} [TopologicalSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]
+  {code : Ω → ℕ → Bool} (hc : Continuous code) {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν]
+  {ι X : Type} [TopologicalSpace X] {cap : ι → ℝ} {B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ}
+  (F : FirstJump.Majorants.Family ν cap B) (i : ι) (z : ↑F.L) [CompactSpace Ω] (hinj : Function.Injective code) :
+  ∀ᵐ (x : Ω) ∂ν,
+    Filter.Tendsto (fun n => FirstJump.Majorants.Family.prefixMean hc F i z n x) Filter.atTop (nhds (↑↑(F.H i z) x))
+'FirstJump.Majorants.Family.prefix_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.Majorants.Family.prefix_limsup {Ω : Type} [TopologicalSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]
+  {code : Ω → ℕ → Bool} (hc : Continuous code) {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν]
+  {ι X : Type} [TopologicalSpace X] {cap : ι → ℝ} {B : ι → (X × FirstJump.Majorants.Cube) × Ω → ℝ}
+  (F : FirstJump.Majorants.Family ν cap B) (i : ι) (z : ↑F.L) [CompactSpace Ω] (hinj : Function.Injective code) :
+  (fun x => Filter.limsup (fun n => FirstJump.Majorants.Family.prefixMean hc F i z n x) Filter.atTop) =ᵐ[ν] ↑↑(F.H i z)
+'FirstJump.Majorants.Family.prefix_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]

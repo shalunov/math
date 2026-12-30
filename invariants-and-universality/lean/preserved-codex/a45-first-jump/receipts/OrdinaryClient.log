@@ -1,0 +1,96 @@
+FirstJump.BorelTheorem : Prop
+FirstJump.BorelInterval : Prop
+FirstJump.jump_shared {H : ActualDegrees → ActualDegrees} (h : RR.Cone (RR.At H AboveJump)) : Cofinal (RR.At H Shared)
+FirstJump.shared_to_nonbase {H : ActualDegrees → ActualDegrees} (h : Cofinal (RR.At H Shared)) :
+  Cofinal (RR.At H Nonbase)
+FirstJump.nonbase_to_tested {H : ActualDegrees → ActualDegrees} (d : RR.Cone (RR.At H ActualTuringLe))
+  (h : Cofinal (RR.At H Nonbase)) : Cofinal (RR.At H Tested)
+FirstJump.interval_cases {H : ActualDegrees → ActualDegrees} (h : ∃ f, Measurable f ∧ RR.Lift H f)
+  (a : RR.Cone (RR.At H Interval)) : (RR.Cone fun x => H (actualDegree x) = actualDegree x) ∨ RR.Cone (RR.At H Shared)
+FirstJump.prescribed_witness {H : ActualDegrees → ActualDegrees}
+  (h : RR.Cone fun b => H (actualDegree b) = actualDegree (jumpTape b)) :
+  RR.Cone fun b =>
+    ∀ (y : Tape),
+      H (actualDegree b) = actualDegree y →
+        ∀ (g : Tape),
+          Generic.MeetsDense (jumpTape y) g →
+            ∃ r,
+              MartinLofRelative (join (b, g)) r ∧
+                (∀ (v : Tape), H (actualDegree (join (b, g))) = actualDegree v → ActualTuringLe r v) ∧
+                  (Generic.ComputableApproximation (join (y, g)) r fun x => r) ∧
+                    {e | Generic.Coincides b (fun x => r) e}.Finite
+FirstJump.Recovery.MajorBridge.simultaneous {D : Type} (A : MajorBridge.Streams D) :
+  ∃ F,
+    ∀ (j : ℕ) (c : List Bool) (sel : Tape → ↑F.L),
+      Continuous sel →
+        Coding.Bounds (Majorants.Family.codingField F (MajorBridge.atLevel j c) sel) ∧
+          (∃ S, Coding.Good (Majorants.Family.codingField F (MajorBridge.atLevel j c) sel) S) ∧
+            ∀ (n : ℕ) (v : Tape),
+              ∀ᵐ (w : Tape × Tape) ∂Coding.ν,
+                MajorBridge.B (MajorBridge.events A j c fun x => ↑(sel x)) c n v w ≤
+                  ↑↑(Majorants.Family.codingField F (MajorBridge.atLevel j c) sel (n + 1) v) w
+FirstJump.Recovery.MajorBridge.inner {D : Type} (A : MajorBridge.Streams D) {j a : ℕ} {c : List Bool}
+  {p : Tape → Tape × Majorants.Cube} {m : Tape → Tape} {v u : Tape} {G : Set Tape}
+  (good : 99 / 100 < (Attainment.conditioned c).real G)
+  (live : ∀ s ∈ G, ∀ (n k : ℕ), ∃ d, A.run (j, c, n) k (p v, m v, s) = some d)
+  (success :
+    ∀ s ∈ G,
+      ∀ (n : ℕ),
+        (join (u, s), m v) ∈ actualTestLevel a n ∧
+          fairHaar
+                (Prod.mk (join (u, s)) ⁻¹' actualTestLevel a n \
+                  Majorants.Trim.raw A.cyl (A.run (j, c, n)) (p v, m v, s)) =
+              0 ∧
+            fairHaar.real (Majorants.Trim.raw A.cyl (A.run (j, c, n)) (p v, m v, s)) ≤ 2⁻¹ ^ (n + 1)) :
+  innerSuccess c a m (MajorBridge.events A j c p) v u
+FirstJump.Recovery.recover {A : Estimates} {J : Attainment.Graph} {x f : Observations.Tape}
+  {H : ActualDegrees → ActualDegrees} {y m : Observations.Tape → Observations.Tape}
+  {T : Observations.Tape → Observations.Tape → Observations.Tape} {W : Family}
+  {P : Set (Observations.Tape × Observations.Tape)} {c : List Bool} {a : ℕ} (cl : IsClosed J)
+  (b : ActualTuringLe (Attainment.base J) x) (g : ActualTuringLe A.code x) (swap : Attainment.SwapRandomness)
+  (complete : CompleteMinima x)
+  (sections :
+    ∀ (R : Tape),
+      ∃ w,
+        Attainment.Least (Attainment.sectionAt J x R) w ∧
+          MartinLofRelative (join (x, R)) w ∧ T (InvariantsUniversality.Chapter8.MissingMass.split R).1 w = m R)
+  (eq : ∀ (R : Observations.Tape), actualDegree (y R) = actualDegree (join (x, R)))
+  (adjoin : ∀ᵐ (R : Tape) ∂fairHaar, H (actualDegree (join (x, R))) = actualDegree (join (f, R))) (mp : MeasurableSet P)
+  (choice : ∀ (R : Observations.Tape), ∃ u, H (actualDegree (y R)) = actualDegree u ∧ (R, u) ∈ P)
+  (inner : ∀ (R u : Observations.Tape), (R, u) ∈ P → innerSuccess c a m W R u) (laws : Laws A c T W x)
+  (dom : ActualTuringLe x f) :
+  ActualTuringLe (jumpTape x) f ∧
+    ∃ z i p l,
+      Attainment.Least (Attainment.unionAt J x) z ∧
+        MartinLofRelative x z ∧
+          A.candidates (stripIndex l p) x (observation p c i a f) = {z} ∧
+            Attainment.ClosedOver (join (x, f)) {z} ∧ ActualTuringLe z (join (x, f))
+FirstJump.recover_cone {H : ActualDegrees → ActualDegrees} (D : Selection H) (S : Coding.Schedule) (L : Limits D S)
+  (adjoin : Adjoins H) (dom : RR.Cone (RR.At H ActualTuringLe)) : RR.Cone (RR.At H AboveJump)
+FirstJump.Recovery.Estimates.effectively_closed (A : Estimates) {p : ℕ} {x f : Tape} {O : ℕ → ℝ}
+  (base : ActualTuringLe A.code x) (obs : RR.Enum.Reduces (trace O) (RR.Enum.graph f)) :
+  ∃ g, Nat.RecursiveIn (tapeOracle (join (x, f))) g ∧ oracleEnumeratedLevel g 0 = (A.candidates p x O)ᶜ
+FirstJump.Recovery.observation_trace (p c : List Bool) (i a : ℕ) (f : Observations.Tape) :
+  RR.Enum.Reduces (trace (observation p c i a f)) (RR.Enum.graph f)
+FirstJump.Observations.positive_observations.{u_1, u_2, u_3} {ω : Measure Observations.Tape} {α : Type u_1}
+  {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [IsProbabilityMeasure μ]
+  [IsProbabilityMeasure ν] [IsProbabilityMeasure ω] {r : α → Observations.Tape} {ι : Type u_3}
+  {T : Observations.Tape → Observations.Tape} {V W : ι → Set ((α × β) × Observations.Tape)} (hω : Observations.Fair ω)
+  (hr : Measurable r) (hT : Measurable T) (ha : ∀ᵐ (R : α) ∂μ, ContinuousAt T (r R))
+  (hV : ∀ (n : ι), MeasurableSet (V n)) (hW : ∀ (n : ι), MeasurableSet (W n))
+  (ho : ∀ (n : ι) (p : α × β), IsOpen (Prod.mk p ⁻¹' V n))
+  (h :
+    Observations.Good μ ν fun R s =>
+      ∀ (n : ι), ((R, s), T (r R)) ∈ V n ∧ ω (Prod.mk (R, s) ⁻¹' V n \ Prod.mk (R, s) ⁻¹' W n) = 0) :
+  (∀ (n : ι) (q : Observations.Selector),
+      Observations.observed μ ν ω r (V n) q ≤ Observations.estimated μ ν ω r (W n) q + 2 / 100) ∧
+    ∀ (n : ι), ∃ q, Observations.Matches T q ∧ 9 / 10 < Observations.observed μ ν ω r (V n) q
+'FirstJump.OrdinaryClient.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.OrdinaryClient.after_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.interval_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.prescribed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Recovery.MajorBridge.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Recovery.MajorBridge.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Recovery.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Recovery.Estimates.effectively_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Recovery.observation_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,103 @@
+def FirstJump.Minima.UniformOpen : Tape → (ℕ → Set Tape) → Prop :=
+fun y U => ∃ f, Nat.RecursiveIn (tapeOracle y) f ∧ ∀ (n : ℕ), U n = oracleEnumeratedLevel f n
+def FirstJump.Minima.EffectivelyClosed : Tape → Set Tape → Prop :=
+fun y K => ∃ f, Nat.RecursiveIn (tapeOracle y) f ∧ Kᶜ = oracleEnumeratedLevel f 0
+def FirstJump.Minima.LexLE : Tape → Tape → Prop :=
+fun x y => ∀ (n : ℕ), (∀ i < n, x i = y i) → x n ≤ y n
+def FirstJump.Minima.RandomMinimum : Tape → Tape → Prop :=
+fun y m => MartinLofRelative y m ∧ ∃ K, EffectivelyClosed y K ∧ m ∈ K ∧ ∀ z ∈ K, LexLE m z
+def FirstJump.Minima.LeftCE : Tape → Tape → Prop :=
+fun y m =>
+  ∃ a,
+    ActualTotalRecursiveIn (tapeOracle y) a ∧
+      a 0 = 0 ∧
+        (Monotone fun s => ↑(a s) / 2 ^ s) ∧ Tendsto (fun s => ↑(a s) / 2 ^ s) atTop (nhds ↑(RR.Binary.number m))
+def FirstJump.Minima.CommonRandom : Tape → Tape → Prop :=
+fun y v => ∃ r, MartinLofRelative y r ∧ ActualTuringLe r (jumpTape y) ∧ ActualTuringLe r v
+def FirstJump.Minima.NonBase : Tape → Tape → Prop :=
+fun y v =>
+  ∃ d,
+    ActualTuringLe d (jumpTape y) ∧
+      ActualTuringLe d v ∧
+        ¬∃ z,
+            MartinLofRelative (InvariantsUniversality.Chapter8.MissingMass.join (y, d)) z ∧
+              ActualTuringLe d (InvariantsUniversality.Chapter8.MissingMass.join (y, z))
+def FirstJump.Minima.TwoTests : Tape → Tape → Tape → Prop :=
+fun y v m =>
+  ∃ V W,
+    UniformOpen v V ∧
+      UniformOpen (jumpTape y) W ∧ ∀ (n : ℕ), m ∈ V n ∧ fairHaar (V n \ W n) = 0 ∧ fairHaar (W n) ≤ fairTestBudget n
+def FirstJump.Minima.CommonTest : Tape → Tape → Prop :=
+fun y v => ∃ m, MartinLofRelative y m ∧ LeftCE y m ∧ TwoTests y v m
+def FirstJump.Minima.Cofinal : (Tape → Prop) → Prop :=
+fun P => ∀ (b : Tape), ∃ y, ActualTuringLe b y ∧ P y
+FirstJump.Minima.universal_joint :
+  ∃ f,
+    Nat.RecursiveIn ∅ f ∧
+      ∀ (n : ℕ) (w : Tape), w ∈ oracleEnumeratedLevel f n ↔ (split w).2 ∈ RR.Universal.level (split w).1 n
+FirstJump.Minima.universal_joint_open (n : ℕ) : IsOpen {p | p.2 ∈ RR.Universal.level p.1 n}
+FirstJump.Minima.universal_uniform (y : Tape) : UniformOpen y (RR.Universal.level y)
+FirstJump.Minima.universal_iff {y m : Tape} : MartinLofRelative y m ↔ ∃ n, m ∉ RR.Universal.level y n
+FirstJump.Minima.universal_program (y : Tape) :
+  ∃ f, IsUniversalTest y f ∧ ∀ (n : ℕ), oracleEnumeratedLevel f n = RR.Universal.level y n
+FirstJump.Minima.event_uniform {y : Tape} {P : RR.Transport.Record → ℕ → Prop} {A : RR.Transport.Record}
+  (h : RR.Enum.Test P) (a : RR.Enum.CE (tapeOracle y) fun x => A) : UniformOpen y (RR.Mass.event P A)
+FirstJump.Minima.least_of_closed {K : Set Tape} (hc : IsClosed K) (hne : K.Nonempty) : ∃ m ∈ K, ∀ z ∈ K, LexLE m z
+FirstJump.Minima.exists_randomMinimum (y : Tape) : ∃ m, RandomMinimum y m
+FirstJump.Minima.EffectivelyClosed.semi_disjoint {y : Tape} {K : Set Tape} (h : EffectivelyClosed y K)
+  {P : ℕ → Tape → Prop} {b : ℕ → ℕ} (bound : ActualTotalRecursiveIn (tapeOracle y) b)
+  (reads : ∀ (i : ℕ), Numerical.Reads (b i) (P i))
+  (dec : Numerical.Check (tapeOracle y) fun p => P (Nat.unpair p).1 (Nat.unpair p).2.testBit) :
+  RR.Enum.Semi (tapeOracle y) fun i => ∀ w ∈ K, ¬P i w
+FirstJump.Minima.EffectivelyClosed.jump_nonextendible {y : Tape} {K : Set Tape} (h : EffectivelyClosed y K) :
+  Numerical.Check (tapeOracle (jumpTape y)) fun i =>
+    ∀ w ∈ K, ¬RR.Binary.num w (Nat.unpair i).1 = RR.Binary.num (Nat.unpair i).2.testBit (Nat.unpair i).1
+FirstJump.Minima.EffectivelyClosed.positive {y m : Tape} {K : Set Tape} (c : EffectivelyClosed y K) (u : m ∈ K)
+  (r : MartinLofRelative y m) : 0 < fairHaar K
+FirstJump.Minima.EffectivelyClosed.singleton {y m : Tape} (h : EffectivelyClosed y {m}) : ActualTuringLe m y
+FirstJump.Minima.RandomMinimum.leftCE {y m : Tape} (h : RandomMinimum y m) : LeftCE y m
+FirstJump.Minima.LeftCE.rationals {y m : Tape} (h : LeftCE y m) :
+  ∃ a b,
+    ActualTotalRecursiveIn (tapeOracle y) a ∧
+      ActualTotalRecursiveIn (tapeOracle y) b ∧
+        a 0 = 0 ∧
+          (∀ (s : ℕ), 0 < b s) ∧
+            (Monotone fun s => ↑(a s) / ↑(b s)) ∧
+              Tendsto (fun s => ↑(↑(a s) / ↑(b s))) atTop (nhds ↑(RR.Binary.number m))
+FirstJump.Minima.RandomMinimum.jump {y m : Tape} (h : RandomMinimum y m) :
+  actualDegree (InvariantsUniversality.Chapter8.MissingMass.join (y, m)) = actualDegree (jumpTape y)
+FirstJump.Minima.RandomMinimum.le_jump {y m : Tape} (h : RandomMinimum y m) : ActualTuringLe m (jumpTape y)
+FirstJump.Minima.RandomMinimum.jump_le {y m : Tape} (h : RandomMinimum y m) :
+  ActualTuringLe (jumpTape y) (InvariantsUniversality.Chapter8.MissingMass.join (y, m))
+FirstJump.Minima.vanLambalgen {x y z : Tape} :
+  MartinLofRelative y (InvariantsUniversality.Chapter8.MissingMass.join (x, z)) ↔
+    MartinLofRelative y x ∧ MartinLofRelative (InvariantsUniversality.Chapter8.MissingMass.join (y, x)) z
+FirstJump.Minima.vanLambalgen_rev {x y z : Tape} :
+  MartinLofRelative y (InvariantsUniversality.Chapter8.MissingMass.join (x, z)) ↔
+    MartinLofRelative y z ∧ MartinLofRelative (InvariantsUniversality.Chapter8.MissingMass.join (y, z)) x
+FirstJump.Minima.swap_random {x y z : Tape} (r : MartinLofRelative y x)
+  (s : MartinLofRelative (InvariantsUniversality.Chapter8.MissingMass.join (y, x)) z) :
+  MartinLofRelative (InvariantsUniversality.Chapter8.MissingMass.join (y, z)) x
+FirstJump.Minima.ae_random {x y : Tape} (r : MartinLofRelative y x) :
+  ∀ᵐ (z : Tape) ∂fairHaar, MartinLofRelative (InvariantsUniversality.Chapter8.MissingMass.join (y, z)) x
+FirstJump.Minima.random_not_le {x y : Tape} (h : MartinLofRelative y x) : ¬ActualTuringLe x y
+FirstJump.Minima.NonBase.same_enumeration {x y m : Tape} (d : ActualTuringLe y x) (h : NonBase y x)
+  (r : RandomMinimum y m) :
+  ∃ f,
+    Nat.RecursiveIn (tapeOracle x) f ∧
+      Nat.RecursiveIn (tapeOracle (jumpTape y)) f ∧
+        ∀ (n : ℕ), m ∈ oracleEnumeratedLevel f n ∧ fairHaar (oracleEnumeratedLevel f n) ≤ fairTestBudget n
+FirstJump.Minima.NonBase.twoTests {x y m : Tape} (d : ActualTuringLe y x) (h : NonBase y x) (r : RandomMinimum y m) :
+  TwoTests y x m
+FirstJump.Minima.i_to_ii {F : Tape → Tape} (h : RR.Cone fun y => ActualTuringLe (jumpTape y) (F y)) :
+  Cofinal fun y => CommonRandom y (F y)
+FirstJump.Minima.ii_to_iii {F : Tape → Tape} (h : Cofinal fun y => CommonRandom y (F y)) :
+  Cofinal fun y => NonBase y (F y)
+FirstJump.Minima.iii_to_iv {F : Tape → Tape} (d : RR.Cone fun y => ActualTuringLe y (F y))
+  (h : Cofinal fun y => NonBase y (F y)) : Cofinal fun y => CommonTest y (F y)
+FirstJump.Minima.degree_i_to_ii {H : ActualDegrees → ActualDegrees}
+  (h : RR.Cone (RR.At H fun y v => ActualTuringLe (jumpTape y) v)) : Cofinal (RR.At H CommonRandom)
+FirstJump.Minima.degree_ii_to_iii {H : ActualDegrees → ActualDegrees} (h : Cofinal (RR.At H CommonRandom)) :
+  Cofinal (RR.At H NonBase)
+FirstJump.Minima.degree_iii_to_iv {H : ActualDegrees → ActualDegrees} (d : RR.Cone (RR.At H ActualTuringLe))
+  (h : Cofinal (RR.At H NonBase)) : Cofinal (RR.At H CommonTest)

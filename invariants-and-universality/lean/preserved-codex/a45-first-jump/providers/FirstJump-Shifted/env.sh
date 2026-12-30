@@ -1,0 +1,7 @@
+SHIFTED="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+A43="${A43:-$SHIFTED/../a43}"
+MAJ="${MAJ:-$SHIFTED/../incoming/maj/FirstJump-Majorants}"
+source "$A43/env.sh"
+export LEAN_PATH="$SHIFTED/build:$LEAN_PATH"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+mkdir -p "$SHIFTED/build/FirstJump/Shifted"

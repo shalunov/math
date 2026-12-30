@@ -1,0 +1,142 @@
+'FirstJump.Coding.Internal.Receiver.from_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@from_grid : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  (∀ {Γ : Type u_1} {A : Ctx M Γ} {I J : Γ → N M} {X : Γ → Real M},
+      Num A I → RV A X → Num A J → FnV A fun z => H (I z) (X z) (J z)) →
+    (∀ (n : N M) (x : Real M) (q i : N M), i < pow q → H n x q i ≤ pow q) →
+      (∀ (n : N M) (x : Real M), Later fun q => stretch (RR.Internal.Rounding.accum (H n x q) (pow q)) n ≤ mass q) →
+        (∀ (n : N M) (y z : Real M) (k : N M),
+            ∃ m,
+              ∀ (x : Real M),
+                Agree x y m →
+                  Later fun q =>
+                    stretch (RR.Internal.Rounding.distance (dotp q (H n z q) (H n x q)) (dotp q (H n z q) (H n y q)))
+                        k ≤
+                      volume q) →
+          Clock (plan H) ∧
+            (∃ b,
+                ∀ (x : Real M), TLe b x → ∀ (R : Real M), IU823FO.degree (v (plan H) x R) = IU823FO.degree (join x R)) ∧
+              (∀ (d n : N M),
+                  Later fun q =>
+                    ∀ (x r t : Real M),
+                      stretch (normOne q (positive H d n q x r t) (negative H d n q x r t)) d ≤
+                        stretch (mass q) (width (plan H) d)) ∧
+                ∀ (n p m : N M),
+                  p < m → Later fun q => stretch (tailCost H n p m q) p ≤ ev (stretch (mass q) (pos (plan H) m))
+@coding : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  Majorant H →
+    Clock (plan H) ∧
+      (∃ b, ∀ (x : Real M), TLe b x → ∀ (R : Real M), IU823FO.degree (v (plan H) x R) = IU823FO.degree (join x R)) ∧
+        (∀ (d n : N M), Later fun q => stretch (drift H d n q) d ≤ stretch (mass q) (width (plan H) d)) ∧
+          (∀ (d n q : N M) (x r t : Real M),
+              normOne q (positive H d n q x r t) (negative H d n q x r t) ≤ drift H d n q) ∧
+            ∀ (n p m : N M),
+              p < m → Later fun q => stretch (tailCost H n p m q) p ≤ ev (stretch (mass q) (pos (plan H) m))
+@degree : ∀ {M : Model} (s : Fn M),
+  Inside s → ∃ b, ∀ (x : Real M), TLe b x → ∀ (R : Real M), IU823FO.degree (v s x R) = IU823FO.degree (join x R)
+@marker : ∀ {M : Model} {s : Fn M},
+  Inside s → ∀ (x R : Real M) (d k : N M), bit (v s x R) (cp d k) = 1 ↔ mark s x R d = k
+@join_le_v : ∀ {M : Model} {s : Fn M}, Inside s → ∀ (x R : Real M), TLe (join x R) (v s x R)
+@finite_range : ∀ {M : Model} {s : Fn M},
+  Clock s →
+    ∀ (d : N M),
+      ∃ b p,
+        (∀ {Γ : Type u_1} {A : Ctx M Γ} {I : Γ → N M}, Num A I → RV A fun z => p (I z)) ∧
+          ∀ (x R : Real M), ∃ i, i < b ∧ p i = vd s d x R
+@stage_local : ∀ {M : Model} {s : Fn M} {x y R : Real M} {d : N M},
+  Clock s → ∀ {T : Real M}, Agree x y (ev (pos s d)) → Agree R T (ev (pos s d)) → vd s d x R = vd s d y T
+@limit_local : ∀ {M : Model} {s : Fn M} {x y R : Real M} {d : N M},
+  Clock s → ∀ {T : Real M}, Agree x y (ev (pos s d)) → Agree R T (ev (pos s d)) → Agree (v s x R) (v s y T) d
+@agree_limit : ∀ {M : Model} {d k : N M} (s : Fn M) (x R : Real M), k ≤ d → Agree (vd s d x R) (v s x R) k
+@vd_next : ∀ {M : Model} {s : Fn M},
+  Inside s →
+    ∀ (d : N M) (x R : Real M), vd s (S d) x R = child (vd s d x R) d (bit (stream x R) d) (draw s (rightTape R) d)
+@settled : ∀ {M : Model} {s : Fn M} {t : Real M} {d : N M},
+  Clock s →
+    ∀ (x r : Real M) {u : Real M},
+      Agree t u (pos s d) →
+        vd s d x (join r t) = vd s d x (join r u) ∧ bit (stream x (join r t)) d = bit (stream x (join r u)) d
+@hist_look : ∀ {M : Model} {g : N M → N M → N M}, Step g → ∀ (d i : N M), i < d → look (history g d) i = run g i
+@schedule_clock : ∀ {M : Model} {g : N M → N M → N M}, Step g → (∀ (d w : N M), 0 < lo (g d w)) → Clock (schedule g)
+@uniform : ∀ {M : Model} (t : Real M) (p j : N M), Lists (Extends t p j) (pow j) (extWord t p j)
+@uniform_draw : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  Majorant H →
+    ∀ (d : N M) (t : Real M),
+      OneOne (fun i => draw (plan H) (extTape t (pos (plan H) d) (width (plan H) d) i) d) (pow (width (plan H) d))
+@prefix_fixed : ∀ {M : Model} {s : Fn M} {d k : N M},
+  Clock s → ∀ (r t : Real M), k ≤ d → ∀ (i : N M), Agree (join r t) (join r (extTape t (pos s d) (width s d) i)) k
+@conditional_mass : ∀ {M : Model} {m j p : N M} {φ : Real M → N M} (c : RR.Internal.Listing.Lottery.Coins m),
+  c.width = plus p j →
+    ∀ (t : Real M),
+      RR.Internal.Listing.Lottery.Shift.Energy.Measured φ →
+        RR.Internal.Listing.Lottery.Shift.Energy.Window (plus p j) φ →
+          RR.Internal.Listing.Lottery.Shift.Energy.cond c φ p t =
+            stretch (RR.Internal.Rounding.accum (fun i => φ (extTape t p j i)) (pow j)) p
+@signed : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  GridDef H →
+    ∀ (d n q i : N M) (x r t : Real M),
+      positive H d n q x r t i =
+          RR.Internal.Rounding.accum
+            (fun h => H n (vd (plan H) (S d) x (join r (extTape t (pos (plan H) d) (width (plan H) d) h))) q i)
+            (pow (width (plan H) d)) ∧
+        negative H d n q x r t i =
+          RR.Internal.Rounding.accum
+            (fun h => H n (vd (plan H) d x (join r (extTape t (pos (plan H) d) (width (plan H) d) h))) q i)
+            (pow (width (plan H) d))
+@signed_conditional : ∀ {M : Model} {m : N M} {H : N M → Real M → N M → Fn M},
+  GridDef H →
+    ∀ (d n q i : N M) (x r t : Real M) (c : RR.Internal.Listing.Lottery.Coins m),
+      c.width = pos (plan H) (S d) →
+        RR.Internal.Listing.Lottery.Shift.Energy.cond c (column H (S d) n q i x r) (pos (plan H) d) t =
+            stretch (positive H d n q x r t i) (pos (plan H) d) ∧
+          RR.Internal.Listing.Lottery.Shift.Energy.cond c (column H d n q i x r) (pos (plan H) d) t =
+            stretch (negative H d n q x r t i) (pos (plan H) d)
+@depends_past : ∀ {M : Model} {t : Real M} {H : N M → Real M → N M → Fn M},
+  GridDef H →
+    ∀ (d n q : N M) (x r : Real M) {t' : Real M},
+      Agree t t' (pos (plan H) d) →
+        positive H d n q x r t = positive H d n q x r t' ∧ negative H d n q x r t = negative H d n q x r t'
+@conditioned : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  GridDef H →
+    ∀ (d n q : N M) (x r t : Real M),
+      normOne q (positive H d n q x r t) (negative H d n q x r t) =
+        variation H (vd (plan H) d x (join r t)) d (bit (stream x (join r t)) d) n (width (plan H) d) (markers H d) q
+@conditioned_le : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  GridDef H →
+    ∀ (d n q : N M) (x r t : Real M), normOne q (positive H d n q x r t) (negative H d n q x r t) ≤ drift H d n q
+@weak_rows : ∀ {M : Model} {H : N M → Real M → N M → Fn M} {Z : N M → Real M},
+  Majorant H → SeqD Z → ∀ (y : Real M) (n d e m k : N M), Later fun l => Later (Test H Z y n d e m k l)
+@weak_cross : ∀ {M : Model} {H : N M → Real M → N M → Fn M} {Z : N M → Real M},
+  Majorant H →
+    SeqD Z →
+      ∀ (y : Real M) (n d e m : N M),
+        Later fun l =>
+          Later fun q => LowCross q (rows H Z n q m) (rows H (fun x => y) n q m) (H n (child y d e l) q) (H n y q)
+@choose_list : ∀ {M : Model} {H : N M → Real M → N M → Fn M}, Majorant H → ∀ (d w m : N M), ∃ l, Suitable H d w m l
+@chosen_spec : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  Majorant H → ∀ (d w : N M), Suitable H d w (pow (bits d w)) (chosen H d w)
+@mean_rows : ∀ {M : Model} {H : N M → Real M → N M → Fn M} {Z : N M → Real M},
+  Majorant H →
+    SeqD Z →
+      ∀ (n m : N M),
+        Later fun q =>
+          stretch (RR.Internal.Rounding.accum (rows H Z n q m) (pow q)) n ≤ RR.Internal.Rounding.times (mass q) m
+@state_drift : ∀ {M : Model} {i : N M} {H : N M → Real M → N M → Fn M},
+  Majorant H →
+    ∀ (d w n : N M),
+      i < pow (spanBits d w) →
+        Later fun q =>
+          stretch (variation H (parentAt d w i) d (bitAt d w i) n (bits d w) (chosen H d w) q) (rate d w) ≤
+            stretch (mass q) (bits d w)
+@drift_bound : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  Majorant H → ∀ (d n : N M), Later fun q => stretch (drift H d n q) d ≤ stretch (mass q) (width (plan H) d)
+@signed_bound : ∀ {M : Model} {H : N M → Real M → N M → Fn M},
+  Majorant H →
+    ∀ (d n : N M),
+      Later fun q =>
+        ∀ (x r t : Real M),
+          stretch (normOne q (positive H d n q x r t) (negative H d n q x r t)) d ≤ stretch (mass q) (width (plan H) d)
+@summable : ∀ {M : Model} {m p : N M} {H : N M → Real M → N M → Fn M},
+  Majorant H →
+    ∀ (n : N M), p < m → Later fun q => stretch (tailCost H n p m q) p ≤ ev (stretch (mass q) (pos (plan H) m))
+'FirstJump.Coding.Internal.coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Coding.Internal.signed_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

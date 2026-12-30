@@ -1,0 +1,88 @@
+structure FirstJump.Coding.Bounds.{u_1, u_2} {X : Type u_1} {Ω : Type u_2} [TopologicalSpace X] [MeasurableSpace Ω]
+  {μ : Measure Ω} (H : ℕ → X → ↥(Lp ℝ 2 μ)) : Prop
+number of parameters: 6
+fields:
+  FirstJump.Coding.Bounds.weak : ∀ (n : ℕ), 1 ≤ n → ∀ (z : ↥(Lp ℝ 2 μ)), Continuous[inst✝¹, _] fun x => ⟪H n x, z⟫_ℝ
+  FirstJump.Coding.Bounds.unit : ∀ (n : ℕ), 1 ≤ n → ∀ (x : X), ∀ᵐ (p : Ω) ∂μ, 0 ≤ ↑↑(H n x) p ∧ ↑↑(H n x) p ≤ 1
+  FirstJump.Coding.Bounds.small : ∀ (n : ℕ), 1 ≤ n → ∀ (x : X), ∫ (p : Ω), ↑↑(H n x) p ∂μ ≤ (1 / 2) ^ n
+constructor:
+  FirstJump.Coding.Bounds.mk.{u_1, u_2} {X : Type u_1} {Ω : Type u_2} [TopologicalSpace X] [MeasurableSpace Ω]
+    {μ : Measure Ω} {H : ℕ → X → ↥(Lp ℝ 2 μ)}
+    (weak : ∀ (n : ℕ), 1 ≤ n → ∀ (z : ↥(Lp ℝ 2 μ)), Continuous fun x => ⟪H n x, z⟫_ℝ)
+    (unit : ∀ (n : ℕ), 1 ≤ n → ∀ (x : X), ∀ᵐ (p : Ω) ∂μ, 0 ≤ ↑↑(H n x) p ∧ ↑↑(H n x) p ≤ 1)
+    (small : ∀ (n : ℕ), 1 ≤ n → ∀ (x : X), ∫ (p : Ω), ↑↑(H n x) p ∂μ ≤ (1 / 2) ^ n) : Bounds H
+def FirstJump.Coding.Good : Field → Schedule → Prop :=
+fun H S => ∀ (d : ℕ), Cost H (layer S d) (S d)
+def FirstJump.Coding.delta : Field → ℕ → Block → ℕ → State → ↥(Lp ℝ 2 ν) :=
+fun H d B n E => (avg fun w => H n (child d E (B.pick w))) - H n E.1
+def FirstJump.Coding.changeAt : Schedule → ℕ → (InvariantsUniversality.JPCube.Cantor → ℝ) → State → ℝ :=
+fun S d F E => avg fun w => F (child d E ((S d).pick w)) - F E.1
+FirstJump.Coding.coding {H : Field} (h : Bounds H) :
+  ∃ S b,
+    Good H S ∧
+      (∀ (d : ℕ), (Continuous fun p => vd S d p.1 p.2) ∧ (Set.range fun p => vd S d p.1 p.2).Finite) ∧
+        (Continuous fun p => v S p.1 p.2) ∧
+          (∀ (x R : Tape), Tendsto (fun d => vd S d x R) atTop (𝓝 (v S x R))) ∧
+            (∀ (x : Tape), ActualTuringLe b x → ∀ (R : Tape), actualDegree (v S x R) = actualDegree (join (x, R))) ∧
+              (∀ (d n : ℕ), 1 ≤ n → ∑ E ∈ states S d, drift H S n d E ≤ (1 / 2) ^ d) ∧
+                (∀ (n : ℕ), 1 ≤ n → Summable fun d => ∑ E ∈ states S d, drift H S n d E) ∧
+                  ∀ (d : ℕ) (x r : Tape) (W : Tape → ℝ),
+                    Reads (pos S d) W →
+                      ∀ (F : Tape → ℝ),
+                        ∫ (t : InvariantsUniversality.JPCube.Cantor),
+                            W t * (F (vd S (d + 1) x (join (r, t))) - F (vd S d x (join (r, t)))) ∂fairHaar =
+                          ∫ (t : InvariantsUniversality.JPCube.Cantor),
+                            W t * changeAt S d F (current S d x (join (r, t))) ∂fairHaar
+FirstJump.Coding.Client.checked (H : ℕ → Tape → ↥(Lp ℝ 2 (fairHaar.prod fairHaar)))
+  (weak : ∀ (n : ℕ), 1 ≤ n → ∀ (z : ↥(Lp ℝ 2 (fairHaar.prod fairHaar))), Continuous fun x => ⟪H n x, z⟫_ℝ)
+  (unit :
+    ∀ (n : ℕ),
+      1 ≤ n →
+        ∀ (x : Tape),
+          ∀ᵐ (p : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor) ∂fairHaar.prod fairHaar,
+            0 ≤ ↑↑(H n x) p ∧ ↑↑(H n x) p ≤ 1)
+  (small :
+    ∀ (n : ℕ),
+      1 ≤ n →
+        ∀ (x : Tape),
+          ∫ (p : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor),
+              ↑↑(H n x) p ∂fairHaar.prod fairHaar ≤
+            (1 / 2) ^ n) :
+  ∃ S b,
+    (∀ (d : ℕ), (Continuous fun p => vd S d p.1 p.2) ∧ (Set.range fun p => vd S d p.1 p.2).Finite) ∧
+      (Continuous fun p => v S p.1 p.2) ∧
+        (∀ (x R : Tape), Tendsto (fun d => vd S d x R) atTop (𝓝 (v S x R))) ∧
+          (∀ (x : Tape), ActualTuringLe b x → ∀ (R : Tape), actualDegree (v S x R) = actualDegree (join (x, R))) ∧
+            (∀ (x R : Tape), ActualTuringLe (join (x, R)) (v S x R)) ∧
+              (∀ (d n : ℕ),
+                  1 ≤ n →
+                    ∑ E ∈ states S d,
+                        ∫ (p : InvariantsUniversality.JPCube.Cantor × InvariantsUniversality.JPCube.Cantor),
+                          |changeAt S d (fun a => ↑↑(H n a) p) E| ∂fairHaar.prod fairHaar ≤
+                      (1 / 2) ^ d) ∧
+                ∀ (d : ℕ) (x r : Tape) (W : Tape → ℝ),
+                  Reads (pos S d) W →
+                    ∀ (F : Tape → ℝ),
+                      ∫ (t : InvariantsUniversality.JPCube.Cantor),
+                          W t * (F (vd S (d + 1) x (join (r, t))) - F (vd S d x (join (r, t)))) ∂fairHaar =
+                        ∫ (t : InvariantsUniversality.JPCube.Cantor),
+                          W t * changeAt S d F (current S d x (join (r, t))) ∂fairHaar
+FirstJump.Coding.conditioned_le (S : Schedule) (d : ℕ) (x r : Tape) {W : Tape → ℝ} (hw : Reads (pos S d) W)
+  (h1 : ∀ (t : Tape), |W t| ≤ 1) (F : Tape → ℝ) :
+  |∫ (t : InvariantsUniversality.JPCube.Cantor),
+        W t * (F (vd S (d + 1) x (join (r, t))) - F (vd S d x (join (r, t)))) ∂fairHaar| ≤
+    ∑ E ∈ states S d, |changeAt S d F E|
+FirstJump.Coding.prefix_reads (S : Schedule) {m d : ℕ} (hm : m ≤ d + 1) (z r : Tape) :
+  Reads (pos S d) fun t => (PiNat.cylinder z m).indicator (fun x => 1) (join (r, t))
+FirstJump.Coding.uniform (S : Schedule) (d : ℕ) (W : InvariantsUniversality.JPCube.Cantor → ℝ) (h : Reads (pos S d) W)
+  (w : Word (S d).width) :
+  ∫ (t : InvariantsUniversality.JPCube.Cantor), if draw S d t = w then W t else 0 ∂fairHaar =
+    (2 ^ (S d).width)⁻¹ * ∫ (t : InvariantsUniversality.JPCube.Cantor), W t ∂fairHaar
+FirstJump.Coding.degree (S : Schedule) :
+  ∃ b, ∀ (x : Tape), ActualTuringLe b x → ∀ (R : Tape), actualDegree (v S x R) = actualDegree (join (x, R))
+FirstJump.Coding.Good.summable {H : Field} {S : Schedule} (h : Good H S) (n : ℕ) (hn : 1 ≤ n) :
+  Summable fun d => ∑ E ∈ states S d, drift H S n d E
+'FirstJump.Coding.coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Coding.Client.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Coding.conditioned_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Coding.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
