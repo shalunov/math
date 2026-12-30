@@ -4,7 +4,7 @@
 
 [![Lean 433/433](https://img.shields.io/badge/Lean-433%2F433%20numbered%20results-brightgreen.svg)](lean/)
 
-**[89 open problems answered in full; 25 partial or restricted answers](Count-and-scope.md)** · **[433 of 433 numbered results formalized in Lean](lean/Recent-coverage.md)**
+**[89 open problems answered in full; 25 partial or restricted answers](Count-and-scope.md)**
 
 [Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Full index of open problems and solutions](Source/index-problems.tex) · [TeX sources](Source/)
 
@@ -55,6 +55,6 @@ The [conservative count and credit ledger](Count-and-scope.md) excludes direct p
 
 ## Formalization and reproduction
 
-The book is AI-assisted mathematical research. The [Lean 4.35.0 formalization](lean/) and [complete result-to-proof ledger](lean/Recent-coverage.md) contain checked proofs, exact endpoint scopes and replay instructions for all 433 numbered results. Numbered-result coverage is distinct from verifying every unnumbered passage, specialist peer review, or Palomar registration.
+The book is AI-assisted mathematical research. The [Lean 4.35.0 formalization](lean/) and [result-to-proof ledger](lean/Recent-coverage.md) contain checked proofs, exact endpoint scopes and replay instructions. Numbered-result coverage is distinct from verifying every unnumbered passage, specialist peer review, or Palomar registration.
 
 To build the PDF from this directory, run `bash Source/build.sh` with pdfLaTeX, Latin Modern, and the standard TeX Live LaTeX packages installed. The script writes `Source/Invariants-and-Universality.pdf`; it does not replace the top-level published PDF.
