@@ -18,7 +18,20 @@ Imagine a compact set built entirely from parallel squares. Wherever you zoom in
 
 [Read the paper](hilbert-flat-disks-v1.pdf) · [LaTeX source](hilbert-flat-disks-v1.tex)
 
-The paper includes its full proof and a note on AI use. The new result is not a Lean formalization or a claim of peer review. The dateline identifies the manuscript version, not a public priority record.
+The paper includes its full written proof and a note on AI use. The dateline identifies the manuscript version, not a public priority record. The original manuscript predates the Lean formalization.
+
+The complete statement of Theorem 1.1 is now proved in Lean as [`FlatDisks.flat_disks`](Solution.lean), using a variant of the construction described in [formalization.yaml](formalization.yaml). The proof establishes compactness, disks in translates of one common plane, the quadratic Hausdorff area upper bound, and nonembedding into any finite-dimensional real normed space. Lower regularity and uniform rectifiability are consequences of the disk condition in the paper, not separate Lean targets. The theorem is [registered with Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000161&version=1), not a claim of human peer review.
+
+To reproduce the Lean proof from this directory, use the checked-in Lean 4.35.0 toolchain and Mathlib v4.35.0 dependency lock:
+
+```sh
+lake exe cache get
+lake build
+```
+
+The intentional placeholder is in [Challenge.lean](Challenge.lean); the proof is in Solution and its supporting `FlatDisks/` modules. [comparator.json](comparator.json) selects the theorem and permits only `propext`, `Classical.choice`, and `Quot.sound`.
+
+### Reproducing the manuscript PDF
 
 The figure and bibliography are in the source. With pdfLaTeX and the standard TeX Live packages listed in the preamble installed, run:
 

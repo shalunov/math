@@ -88,9 +88,12 @@ the decoder and its resource budget. `attempt`, `heralded`, `inspect_local`,
 The paper also discusses catalysts. The passage from exact catalytic return
 to the marginal rate uses an external result,
 [Ao, Philip and Streltsov, Corollary 2](https://arxiv.org/pdf/2611.06573#page=3).
-That passage and the paper’s other extensions are **not** among the two
-verification targets. Neither target asserts an analogous theorem for
-arbitrary mixed output states.
+That passage, the approximate catalyst-return theorem, and the
+sublinear quantum-communication rate comparison in Theorem 4 are
+**not** among the two verification targets. The checked operational
+model uses only finite, finite-outcome LOCC protocols, without supplied
+quantum communication or entanglement. Neither target asserts an
+analogous theorem for arbitrary mixed output states.
 
 ## Replay
 
@@ -98,5 +101,18 @@ Use Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 In the project directory run `sha256sum -c PROOF-SOURCES.sha256`,
 `lake exe cache get`, then `lake build MarginalRatesChallenge TreeStockProof`.
 Run `lake comparator --config comparator.json` in a compatible sandbox.
-The files under `verification/` record the original proof archive build.
-The current comparison covers the two statements in `comparator.json`.
+The files under `verification/` record the original proof archive build at
+[`92bcf3483005aedc3ebdbe81a2e7195be12d106b`](https://github.com/shalunov/math/tree/92bcf3483005aedc3ebdbe81a2e7195be12d106b/marginal-entanglement-rates/lean).
+All 57 source hashes in [`verification/record.json`](verification/record.json)
+match the original sources at that revision (then under `lean/`). They
+are historical receipts, not checksums of the current public-module
+sources. All 57 current source hashes instead match
+[`PROOF-SOURCES.sha256`](PROOF-SOURCES.sha256).
+
+The [hosted Palomar preflight](https://github.com/shalunov/math/actions/runs/49857626377/job/153633735970)
+passed both targets in [`comparator.json`](comparator.json) at
+[`cd7d9a91b68d8ea65efe3fcd475d9df686164977`](https://github.com/shalunov/math/tree/cd7d9a91b68d8ea65efe3fcd475d9df686164977/marginal-entanglement-rates).
+All 62 current Lean, comparator, toolchain and Lake configuration file
+blobs were compared with that preflight revision and are identical.
+This verifies the provenance of the existing check without running a
+new Lean replay.

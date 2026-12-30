@@ -113,7 +113,7 @@ with explicit $c_{a,b}>0$ as $\rho\to0$. The error is uniform for $0<\rho\le \rh
 
 ## Reproduction
 
-Run from this directory with Python 3.10 or later. The first command uses only the standard library. The other two use SymPy (tested with 1.14) and pdfLaTeX with the packages listed in the masters. They compile both notes three times in a temporary directory with shell escape disabled.
+Run from this directory with Python 3.10 or later. The first command uses only the standard library. The other two use SymPy 1.14 (the version recorded in the [checks](checks.md)) and pdfLaTeX with the packages listed in the masters. Install the recorded Python dependency with `python3 -m pip install -r requirements.txt`. The exact historical Python patch version, transitive dependency versions, and TeX distribution were not recorded, so this is not a complete environment lock. The driver compiles both notes three times in a temporary directory with shell escape disabled. Add `--strict-layout` to require the released 100- and 24-page counts; otherwise a changed page count is reported without conflating a TeX layout difference with the finite mathematical checks.
 
 ~~~sh
 python3 -B verify.py --hashes-only

@@ -43,7 +43,7 @@ The quantum random energy model gives the limiting pressure as the number $p$ of
 
 [Paper](quantum-p-spin-corrections/paper/FiniteOrder.pdf) · [Lean project](quantum-p-spin-corrections/).
 
-**Verification:** Lean 4.33.1 and independent kernel replay verify the exact pressure expansion and the stated volume limits. Fixed odd-order volume existence is proved for sufficiently large orders in the strict quantum and unfrozen regimes; the frozen expansion holds for both volume envelopes. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/50508214852/job/155846516378)
+**Verification:** The original Lean 4.33.1 build and independent kernel replay verify the exact pressure expansion and the stated volume limits; the Lean 4.35.0 hosted preflight also passed. Fixed odd-order volume existence is proved for sufficiently large orders in the strict quantum and unfrozen regimes; the frozen expansion holds for both volume envelopes. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/50508214852/job/155846516378)
 
 ### Minkowski’s product conjecture: eight more dimensions, through 50
 
@@ -60,6 +60,8 @@ cell volume below one. Only rotations and reflections of the unit grid
 reach that average.
 
 [Lean project](minkowski-product-linear-forms/) · [Remak (1923)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0017/LOG_0006.pdf) · [Ordentlich–Weiss–Klartag (2026)](https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/Minkowski_42_revised_0.pdf).
+
+Subsequently, [Klartag–Ordentlich–Weiss (12 December 2026)](https://www.math.tau.ac.il/~barakw/papers/minkowski_dec14.pdf) and [Laarhoven (15 December 2026)](https://hexagonmath.org/pdf/2612.01886v3#page=1) posted written claims in all dimensions. Both note that independent verification is incomplete.
 
 **Verification:** Lean 4.33.1 kernel replay of the three results before the module port. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000295.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000295&version=1)
 
@@ -82,6 +84,8 @@ The cut polytope is the convex hull of all ways to split a complete graph into t
 Start with $n$ letters and allow all words in them, with order mattering. How many equations between two-letter words does it take to make all sufficiently long words vanish? [Exactly $\lfloor n^2/4\rfloor+1$](quadratic-golod-shafarevich-threshold/) are needed over every field. The classical Golod–Shafarevich bound rules out fewer; the new construction attains it with at most three terms per equation and the smallest possible total number of terms. This settles Iyudu and Shkarin’s finite-dimensionality conjecture.
 
 [Iyudu and Shkarin, Conjecture 6.3](https://arxiv.org/pdf/1601.00554#page=10) · [Research note](quadratic-golod-shafarevich-threshold/QuadraticThreshold-v5.pdf).
+
+The written follow-up bounds the first vanishing degree at the sharp threshold between the Golod–Shafarevich lower bound $D$ and $D+1$ over every infinite field; equality with $D$ holds for 8, 9 and 15 generators (degrees 12, 16 and 27). See the [proof companion](quadratic-golod-shafarevich-threshold/SharpVanishingDegree.md). This extension is not covered by the Lean or Palomar checks.
 
 **Verification:** [Lean 4.35.0 and fresh kernel replay](quadratic-golod-shafarevich-threshold/VERIFICATION.md), six statements. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/50624449124/job/156209225978)
 
@@ -131,7 +135,7 @@ For every sufficiently large order, every signed integer in a range approaching 
 
 ### At broadcast rate two, linear coding works; just above two, it can cost arbitrarily more
 
-A sender has one message for each receiver, and each receiver already knows some of the other messages. The sender broadcasts once, and everyone must recover their own message. If the broadcast needs at most two bits per bit of each message asymptotically, two scalar linear transmissions suffice over every field. But arbitrarily close above two, some problems require arbitrarily many linear transmissions, even when the encoder can choose any finite field and work on long blocks. [Four Lean theorems](index-coding-near-two/Solution.lean) verify both sides of this threshold.
+A sender has one message for each receiver, and each receiver already knows some of the other messages, with an undirected side-information graph (reciprocal knowledge). The sender broadcasts once, and everyone must recover their own message. If the broadcast needs at most two bits per bit of each message asymptotically, two scalar linear transmissions suffice over every field. But arbitrarily close above two, some problems require arbitrarily many linear transmissions, even when the encoder can choose any finite field and work on long blocks. [Four Lean theorems](index-coding-near-two/Solution.lean) verify both sides of this threshold.
 
 [Lean project](index-coding-near-two/).
 
@@ -145,11 +149,11 @@ Given $n$ vertices and a list of allowed triples, count the groups of four verti
 
 ### Correlated outputs cannot improve pure entanglement production
 
-Several laboratories share copies of an arbitrary mixed quantum state. They want to produce as many copies as possible of a pure entangled target using local operations and classical messages. Could they increase the yield by making each output look right on its own while allowing correlations between outputs? [No](marginal-entanglement-rates/): at the same asymptotic rate, they can make the entire output close to a product of independent target copies. The [Lean proof](marginal-entanglement-rates/TreeStockProof.lean) builds that protocol without supplied entanglement; the paper’s separate catalytic corollary is not formalized here.
+Several laboratories share copies of an arbitrary mixed quantum state. They want to produce as many copies as possible of a pure entangled target using local operations and classical messages. Could they increase the yield by making each output look right on its own while allowing correlations between outputs? [No](marginal-entanglement-rates/): at the same asymptotic rate, they can make the entire output close to a product of independent target copies. The [Lean proof](marginal-entanglement-rates/TreeStockProof.lean) works with finite-round, finite-outcome local operations and classical communication, without supplied entanglement. The paper’s catalytic, approximate-return and sublinear-quantum-communication extensions are not formalized here.
 
 [Ganardi, Kondra and Streltsov](https://arxiv.org/pdf/2305.03488v1#page=9).
 
-**Verification:** [Local Lean replay and axiom audit](marginal-entanglement-rates/FORMALIZATION.md); main rate theorem, not the catalytic corollary. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49857626377/job/153633735970)
+**Verification:** [Local Lean replay and axiom audit](marginal-entanglement-rates/FORMALIZATION.md); main rate theorem in the explicit finite unassisted protocol model; the extensions above are outside the Lean scope. [![Palomar preflight passed](https://img.shields.io/badge/Palomar%20preflight-passed-2563eb)](https://github.com/shalunov/math/actions/runs/49857626377/job/153633735970)
 
 ### Abstract rectangles: a 1974 question answered
 
@@ -169,11 +173,11 @@ Start at zero and take steps that are centered Gaussian draws, using fresh rando
 
 ### The pseudo-arc: no single way of drawing it in the plane is generic
 
-The pseudo-arc is a compact connected space that can be covered by a chain of tiny open sets, with only neighboring sets overlapping, no matter how small the sets need to be. Yet no connected compact part of it is the union of two strictly smaller connected compact parts, even if those two parts overlap. Can one drawing account for almost all embeddings in the plane, in the sense that a reversible continuous map of the whole plane takes it to each of those embeddings point for point? Embeddings are close if they move each point only a little; “almost all” means the exceptions fit in countably many sets whose closures have empty interior in this space. The answer is no: such a drawing would let every symmetry of the pseudo-arc extend to the plane. At least one point is reachable by a path that stays outside the drawing until its endpoint. The extended symmetries would make every point reachable that way. The pseudo-arc cannot be drawn like that.
+The pseudo-arc is a compact connected space that can be covered by a chain of tiny open sets, with only neighboring sets overlapping, no matter how small the sets need to be. Yet no connected compact part of it is the union of two strictly smaller connected compact parts, even if those two parts overlap. Can one drawing account for almost all embeddings in the plane, in the sense that a reversible continuous map of the whole plane takes it to each of those embeddings point for point? Embeddings are close if they move each point only a little; “almost all” means the exceptions fit in countably many sets whose closures have empty interior in this space. The answer is no: such a drawing would let every symmetry of the pseudo-arc extend to the plane. At least one point is reachable by a path that stays outside the drawing until its endpoint. The extended symmetries would make every point reachable that way. The pseudo-arc cannot be drawn like that. Lean disproves the universally quantified claim by constructing one model; the classical uniqueness of the pseudo-arc transfers this to every model.
 
 [Lean project](pseudoarc-planar-orbit/) · [Left to Solve #209487](https://github.com/lefttosolve2/open-math-agents/pull/209487) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/pseudoarc-planar-orbit).
 
-**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000016.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000016&version=1)
+**Verification:** Lean 4.33.1 historical replay; registered Lean 4.35.0-rc2 [revision](https://github.com/shalunov/math/tree/5d7bbf03179be2c951f33814449e92e3f5ecb0a5/pseudoarc-planar-orbit) with identical current proof sources and later toolchain pins. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000016.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000016&version=1)
 
 ### Graph contractions: grouping with at most three edges out gives a sharp cost gap
 
@@ -191,7 +195,7 @@ Then the answer is yes exactly when no countable sequence of smaller sizes appro
 
 [Lean project](boolean-algebra-cofinality/) · [Left to Solve #256567](https://github.com/lefttosolve2/open-math-agents/pull/256567) · [pinned source](https://github.com/shalunov/math/tree/v2026.12.13.1/boolean-algebra-cofinality).
 
-**Verification:** Lean 4.33.1 standalone replay. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000014.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1)
+**Verification:** Lean 4.33.1 historical replay; registered Lean 4.35.0-rc2 [revision](https://github.com/shalunov/math/tree/5d7bbf03179be2c951f33814449e92e3f5ecb0a5/boolean-algebra-cofinality), predating the current compatibility port. [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000014.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000014&version=1)
 
 ### Markov kernels: testing one point at a time is enough
 

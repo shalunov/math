@@ -17,6 +17,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 MAIN = ROOT / "wronskian.tex"
 COMPANION = ROOT / "puiseux.tex"
+EXPECTED_PAGES = {MAIN.name: 100, COMPANION.name: 24}
 
 
 def check(ok, message):
@@ -42,7 +43,7 @@ def check_files():
     for name in ("README.md", "checks.md", "verify.py",
                  "certificate.py", "circle_certificate.py", "symbolic_checks.py",
                  "label_checks.py", "sector_checks.py",
-                 "rational-centers.json", "corner-centers.json", MAIN.name, COMPANION.name,
+                 "rational-centers.json", "corner-centers.json", "requirements.txt", MAIN.name, COMPANION.name,
                  "wronskian.pdf", "puiseux.pdf"):
         check(name in expected, f"missing manifest entry: {name}")
     print(f"PASS   {len(expected)} files match SHA256SUMS", flush=True)
@@ -81,7 +82,7 @@ def source_checks(names):
           flush=True)
 
 
-def build(main=MAIN):
+def build(main=MAIN, strict_layout=False):
     with tempfile.TemporaryDirectory(prefix="wronskian-") as temp:
         out = Path(temp)
         for _ in range(3):
@@ -102,7 +103,13 @@ def build(main=MAIN):
         result = re.search(r"\((\d+) pages?,\s*(\d+) bytes\)", "".join(log.splitlines()))
         check(result is not None and pdf.stat().st_size == int(result.group(2)) > 10000,
               "missing or inconsistent TeX build summary")
-        print(f"PASS   three TeX passes, {result.group(1)} pages", flush=True)
+        pages = int(result.group(1))
+        expected = EXPECTED_PAGES[main.name]
+        if pages != expected:
+            message = f"{main.name}: rebuilt PDF has {pages} pages; released PDF has {expected}"
+            check(not strict_layout, message)
+            print(f"NOTE   {message}. TeX distributions can differ.", flush=True)
+        print(f"PASS   three TeX passes, {pages} pages", flush=True)
         stored = ROOT / pdf.name
         if stored.exists():
             if digest(pdf) == digest(stored):
@@ -136,12 +143,14 @@ def main():
     options.add_argument("--hashes-only", action="store_true",
                          help="only compare the files and check source references")
     options.add_argument("--full", action="store_true", help="certify all tower and sector boundary counts")
+    parser.add_argument("--strict-layout", action="store_true",
+                        help="require the released PDF page counts when building")
     args = parser.parse_args()
     source_checks(check_files())
     if args.hashes_only:
         return
-    build()
-    build(COMPANION)
+    build(strict_layout=args.strict_layout)
+    build(COMPANION, strict_layout=args.strict_layout)
     for program in ("symbolic_checks.py", "label_checks.py", "certificate.py"):
         subprocess.run([sys.executable, "-B", program], check=True, cwd=ROOT)
     sectors = [sys.executable, "-B", "sector_checks.py"]

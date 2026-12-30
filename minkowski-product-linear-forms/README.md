@@ -136,6 +136,14 @@ ideas but does not assume the draft’s theorems or computations.
 This is a range extension, not a priority claim about every component or a
 solution of the [unrestricted catalogue problem][catalogue].
 
+Subsequent related work: [Klartag–Ordentlich–Weiss (12 December 2026)][kow-dec]
+claim the product inequality and equality case in all dimensions; the authors say
+that they have not yet verified the proof. [Laarhoven (15 December 2026)][laarhoven-dec]
+claims the all-dimensional stable-lattice covering-radius bound and the sharp
+mean-square bound through dimension 57; he also states that independent
+verification is incomplete. These written claims are distinct from the
+machine-checked results presented here.
+
 ## Reading and checking the formalization
 
 [Challenge.lean](Challenge.lean) states the three results directly in
@@ -160,6 +168,8 @@ for sources and methods, [NOTICE](NOTICE) for upstream contributions and
 [MIT license](FixedPointTheorems/LICENSE).
 
 [owk]: https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/Minkowski_42_revised_0.pdf
+[kow-dec]: https://www.math.tau.ac.il/~barakw/papers/minkowski_dec14.pdf
+[laarhoven-dec]: https://hexagonmath.org/pdf/2612.01886v3
 [remak]: https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0017/LOG_0006.pdf
 [woods]: https://arxiv.org/abs/1604.07644
 [sw]: https://doi.org/10.4171/JEMS/628

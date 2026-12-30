@@ -10,4 +10,4 @@ The same work gives a single weighted coverage function that approximates every 
 
 [Lean proof](lean/Results.lean#L75) · [Statement crosswalk and verification](lean/) · [Stock kernel replay](lean/checks/fresh.log)
 
-Lean verifies all three numbered results. Theorem 2 uses explicit indexed arithmetic and binary bit costs; this release does not verify a particular stack-machine implementation.
+Lean verifies all three numbered results. Theorem 2 uses explicit indexed arithmetic and binary bit costs; this release does not verify a particular stack-machine implementation. The unnumbered sample-count lower bound in §11 and symmetric hypergraph-cut lower bound in §14 are outside the three numbered Lean targets.
