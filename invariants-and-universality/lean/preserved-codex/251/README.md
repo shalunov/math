@@ -1,6 +1,6 @@
 # Eventual equality, §2.5.1
 
-[Printed theorem](../../../Source/Least-Supports.tex#L1034-L1058), label `ls:idealprime` (TeX blob `cc5914632bfe63be2cff27afa98e0d1dbfe70de7`).
+[Printed theorem](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/Least-Supports.tex#L1062-L1067), label `ls:idealprime` (original proof TeX blob `cc5914632bfe63be2cff27afa98e0d1dbfe70de7`).
 [`LS.IdealPrime.Transport251.printed_251`](src/IU251IdealPrime.lean#L27-L33) proves the whole [four-component conclusion](src/EventualEquality251.lean) for every analytic idealistic target on a Polish space, using the printed relative Borel ccc and Borel ideal-assignment test. For every Borel homomorphism from eventual equality or its countable power, there is a continuous injective self-reduction of the original source whose image maps into one target class. This gives both directed primeness claims. The source is the genuine per-column eventual equality of arrays of whole binary cells. There is no assumption that the target graph is Borel.
 
 The sole new proof module supplies both original [§2.5.4 specializations](../254/src/IU254IdealField.lean#L14-L102) to the prior transport. The included earlier source also contains a separate conditional corollary declaration; this release gives it no new proof status or numbered credit.

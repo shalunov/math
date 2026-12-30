@@ -1,6 +1,6 @@
 # A.4.2: Arithmetic-limit comparison after one jump
 
-[`IUA42.appendix_A_4_2`](src/IUAppendixA42.lean#L16) formalizes the [numbered result](../../../Source/edition-xi-one-jump.tex#L17-L47). For a Borel Turing-invariant map with every finite iterate below it on a cone, one ordinary jump computes the effective join of all finite jumps. The proof gives the finite trace programs, cofinality and conditional strictness for the arithmetic-limit comparison.
+[`IUA42.appendix_A_4_2`](src/IUAppendixA42.lean#L16) formalizes the [numbered result](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/edition-xi-one-jump.tex#L29-L39). For a Borel Turing-invariant map with every finite iterate below it on a cone, one ordinary jump computes the effective join of all finite jumps. The proof gives the finite trace programs, cofinality and conditional strictness for the arithmetic-limit comparison.
 
 Each finite hypothesis may have its own cone; no uniform indices, monotonicity, or AD are additional premises. The effective join is realized on a common cone, with one trace index for each finite prefix. The additional pointed-tree development is outside this numbered release.
 

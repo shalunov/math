@@ -1,6 +1,6 @@
 # Diagonal evaluation (§8.2.2)
 
-[Printed statement and proof](../../../Source/InvariantChoice.tex#L179-L203) · [Exact final theorem](IU822FairWhole.lean#L13-L30) · [Internal fair-coin probability](IU822FairExistence.lean#L14-L46)
+[Printed statement and proof](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/InvariantChoice.tex#L182-L206) · [Exact final theorem](IU822FairWhole.lean#L13-L30) · [Internal fair-coin probability](IU822FairExistence.lean#L14-L46)
 
 `IU822Internal.printed_diagonal_evaluation_8_2_2_internal_with_fair_coin` proves the original diagonal comparison in arbitrary pure-membership models of ZF and internal AD. The fair law is constructed in the model before the set A is chosen. For each typed A, a single internal H is exactly the cone test. There are separate witnesses for the constructed fair law, every prescribed internal Borel probability (including laws with atoms), and category. Every comparison is for all internal degrees above the actual join. The [sentence endpoint](IU822FairWhole.lean#L32-L35) also proves semantic entailment for the literal first-order formula.
 

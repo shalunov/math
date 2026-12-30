@@ -1,6 +1,6 @@
 # Refinement, §9.2.3
 
-[Printed lemma and proof](../../../Source/effective.tex#L58-L81), label `inv:refine` (source blob `51c4186567f678aa8b2abd320b8cfb1ce8f03136`).
+[Printed lemma and proof](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/effective.tex#L58-L81), label `inv:refine` (source blob `51c4186567f678aa8b2abd320b8cfb1ce8f03136`).
 [`IU923.printed_refinement_9_2_3`](src/IU923Refinement.lean#L49-L50) proves the original [`Printed923`](src/IU923Base.lean#L46-L52). The condition is an actual partial binary array with infinitely many free places in every subcolumn of every row. From any legal hyperarithmetic starting condition, the extension preserves every prescribed bit and keeps that free-mask property. One hyperarithmetic point lies in every section over the entire F-saturation of the extension. The proof covers each of the three hypotheses on the original invariant lightface field: every section positive for one fixed lightface probability; every section nonmeager; or every section nonempty and σ-compact.
 
 The σ-compact case [proves generic equality by row exchange](src/IU923Exchange.lean); it then uses only [the checked §9.2.1 effective basis](../921-scoped/src/IU921Basis.lean#L69), not the missing Borel-field-to-label producer. The category and probability cases use actual coded effective quantifiers; the final construction uses the checked §4.9.1 free-bit cube theorem and the exact column reindexing. The proof does not claim another numbered result.

@@ -1,6 +1,6 @@
 # §13.B.1  Borel sets from continuous graph tests
 
-[Theorem 13.B.1](../../../Source/Geometry-of-Measure-Extensions.tex#L3393-L3407) in Edition XII is `geo:t:positiveborel`. Import `IU13BMountPolicyCodePositiveBorel`. The [final proof](src/IU13BMountPolicyCodePositiveBorel.lean#L14) has type
+[Theorem 13.B.1](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3425-L3427) has label `geo:t:positiveborel`. Import `IU13BMountPolicyCodePositiveBorel`. The [final proof](src/IU13BMountPolicyCodePositiveBorel.lean#L14) has type
 
 ```lean
 IU13B1.positive_borel :
@@ -8,7 +8,7 @@ IU13B1.positive_borel :
   IU16410.Consistent IU13B.ModelBT.Conclusion
 ```
 
-Starting from consistency of ZFC with a Woodin cardinal and a larger measurable cardinal, the result gives one ZFC model satisfying the continuous graph test on Cantor space and on the usual real line, together with the two Borel conclusions for probability kernels and total maps. The smaller sufficient bound cited in the printed statement is [the separate Theorem 13.B.2](../../../Source/Geometry-of-Measure-Extensions.tex#L3492-L3513).
+Starting from consistency of ZFC with a Woodin cardinal and a larger measurable cardinal, the result gives one ZFC model satisfying the continuous graph test on Cantor space and on the usual real line, together with the two Borel conclusions for probability kernels and total maps. The smaller sufficient bound cited in the printed statement is [the separate Theorem 13.B.2](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L3527-L3535).
 
 ## Statement and proof
 

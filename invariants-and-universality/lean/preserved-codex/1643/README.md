@@ -1,6 +1,6 @@
 # Fixed and moving outputs (§16.4.3)
 
-[Printed corollary](../../../Source/Boundary-of-Universality.tex#L3661-L3671) · [Exact checked theorem](src/IU1643Result.lean#L60-L78) · [Original verification](receipts/checks.tsv)
+[Printed corollary](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/Boundary-of-Universality.tex#L3663-L3674) · [Exact checked theorem](src/IU1643Result.lean#L60-L78) · [Original verification](receipts/checks.tsv)
 
 `InvariantsUniversality.FixedMoving.fixed_and_moving_outputs_syntax` proves all three displayed clauses: the exact singular-radius obstruction to Sierpiński universality; the bounding-number criterion and attaining list size at strong-limit ℵω; and both nonimplications in ZFC on the printed infinite-cardinal scope, with the positive transfer at κ^ω=κ.
 

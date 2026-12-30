@@ -1,6 +1,6 @@
 # A.4.1: Approximate fiber comparison
 
-[`IUA41.theorem_A_4_1`](src/IUA41Explicit.lean#L30) proves the [printed theorem](../../../Source/edition-xi-comparison.tex#L25-L49). The two Borel lifts respect Turing equivalence and dominate the identity on a cone. Above every base there is a suitable cone carrying a sequence of probability fields supported on the actual second-output degrees in the corresponding first-output fiber. The mass of the second output's degree is Borel on the eligible-pair subspace, and the full ℓ¹ difference tends to zero for each pair in a common first-output fiber. Then the first output is Turing reducible to the second on one cone.
+[`IUA41.theorem_A_4_1`](src/IUA41Explicit.lean#L30) proves the [printed theorem](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/edition-xi-comparison.tex#L25-L49). The two Borel lifts respect Turing equivalence and dominate the identity on a cone. Above every base there is a suitable cone carrying a sequence of probability fields supported on the actual second-output degrees in the corresponding first-output fiber. The mass of the second output's degree is Borel on the eligible-pair subspace, and the full ℓ¹ difference tends to zero for each pair in a common first-output fiber. Then the first output is Turing reducible to the second on one cone.
 
 The fields may have infinite support and need not have a limiting probability. There is no uniform oracle index, determinacy hypothesis, or supplied property (T) premise.
 

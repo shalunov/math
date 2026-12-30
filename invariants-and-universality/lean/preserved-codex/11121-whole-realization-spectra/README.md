@@ -1,6 +1,6 @@
 # §11.12.1: Realization spectra
 
-[`IU11121.Spectra.FreshRows.realization_spectra`](src/IU11121RowsRealizationSpectra.lean#L10) proves the [printed theorem](../../../Source/Geometry-of-Measure-Extensions.tex#L1349-L1360): `IU16410.ConZFC → IU11121.ThreeModels`, using the formalization’s set-sized ZFC model convention. No transitivity, countability, or GCH is assumed of an externally supplied ground. All three models extend Lebesgue measure to every countably generated enlargement.
+[`IU11121.Spectra.FreshRows.realization_spectra`](src/IU11121RowsRealizationSpectra.lean#L10) proves the [printed theorem](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/Geometry-of-Measure-Extensions.tex#L1367-L1378): `IU16410.ConZFC → IU11121.ThreeModels`, using the formalization’s set-sized ZFC model convention. No transitivity, countability, or GCH is assumed of an externally supplied ground. All three models extend Lebesgue measure to every countably generated enlargement.
 
 | Model | Kernel realization criterion, almost everywhere | Extreme extensions |
 | --- | --- | --- |

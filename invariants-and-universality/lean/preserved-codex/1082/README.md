@@ -1,6 +1,6 @@
 # Reading the reals of the source model, §10.8.2
 
-[Printed theorem and proof](../../../Source/iu-viii-main-random.tex#L76-L111) (source blob `407a7c8caa40765519f93417a85f9d04fcb486b2`).
+[Printed theorem and proof](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/iu-viii-main-random.tex#L76-L111) (source blob `407a7c8caa40765519f93417a85f9d04fcb486b2`).
 The whole endpoint is [`IU1082.Conventional.new_rand_reals`](src/IUFixed1082.lean#L135-L160). It concerns given countable transitive set models of one sufficiently large finite fragment of ZFC, not their existence.
 
 * Every supplied weak Borel reduction is used unchanged: on one fair-conull set of source randoms, all source-model reals belong to the actual target random extension at the original output.

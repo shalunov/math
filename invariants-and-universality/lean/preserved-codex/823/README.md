@@ -1,6 +1,6 @@
 # Eventual membership in ideals (§8.2.3)
 
-[Printed statement](../../../Source/InvariantChoice.tex#L205-L219) · [Lean theorem](src/IU823Scope.lean#L12-L35) · [Expanded statement and axiom audit](checked/logs/control.log)
+[Printed statement](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/InvariantChoice.tex#L208-L212) · [Lean theorem](src/IU823Scope.lean#L12-L35) · [Expanded statement and axiom audit](checked/logs/control.log)
 
 `IU823FO.printed_eventual_membership_8_2_3 : ∀ M : IU823FO.Model, IU823FO.Printed M` asserts the original cone conclusion for any internally coded assignment of Turing ideals, without an invariance assumption. Given the original eventual membership of each degree, the proof produces one internal cone base above which each real's own degree is in its assigned ideal. The membership interpretation of the ideal assertion and of AD is checked separately in [the interpretation module](src/IU823Interpret.lean).
 

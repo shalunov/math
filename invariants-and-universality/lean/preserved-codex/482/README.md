@@ -1,6 +1,6 @@
 # High targets, §4.8.2
 
-[Printed proposition and proof](../../../Source/transfinite.tex#L2104-L2126) (source blob `fc454b516fbc30a9249f198e884834b05e649cd6`).
+[Printed proposition and proof](https://github.com/shalunov/math/blob/3f2d0b875bfab4a08ce83d132bb51837d86d2012/invariants-and-universality/Source/transfinite.tex#L2119-L2140) (original proof source blob `fc454b516fbc30a9249f198e884834b05e649cd6`).
 The whole endpoint is [`InvariantsUniversality.Chapter4.HighTargets.printed_high_targets_4_8_2`](src/IU482PrintedHighTargets.lean#L19-L20).
 For every countable potential-rank bound, it gives a Borel equivalence relation outside that bound that is not essentially hyperfinite and prime to no equivalence relation with at least two classes. The harmonic summand and the ladder summand are explicitly incomparable. The theorem discharges the single assumption of the [earlier conditional assembly](../482-scoped/src/IU482HighTargets.lean#L38) by proving nonclassifiability of the actual harmonic relation, identified pointwise with the summability relation.
 
