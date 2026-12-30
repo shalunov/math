@@ -1,21 +1,21 @@
-# Math formalizations
+# Mathematical research and Lean formalizations
 
 [![Pinned Lean: 4.35.0](https://img.shields.io/badge/Lean-4.35.0-555.svg)](lean-toolchain)
 [![Palomar registry entries](https://data.palomar-registry.org/badges/repo/shalunov/math.svg)](https://palomar-registry.org/?repo=shalunov%2Fmath)
 
-Lean-checked mathematical proofs, including standalone projects and a book-length monograph. Projects packaged for Palomar have a statement (`Challenge.lean`), a proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
+Mathematical research, including standalone papers and a monograph. Verification status is given for each project. Projects packaged for Palomar have a statement (`Challenge.lean`), a proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
 
 ## Monograph
 
 ### [Invariants and Universality](invariants-and-universality/)
 
-A research monograph introducing an exact restriction theory for countable Friedman–Stanley jumps. Its fiber theorem characterizes when every Borel homomorphism from a jump has a fiber carrying a prescribed smaller jump. A conditional restriction calculus on ordinal cuts supplies simultaneous optimal bounds for invariant choice, probability tests and other common-fiber problems. Applications range from the geometry of measure extensions and optimal transport to universality of graphs and algebras, and results toward Martin's and Weiss's conjectures.
+A research monograph introducing an exact restriction theory for countable Friedman–Stanley jumps. Its fiber theorem characterizes when every Borel homomorphism from a jump has a fiber carrying a prescribed smaller jump. A conditional restriction calculus on ordinal cuts supplies optimal bounds for invariant choice, probability tests and other common-fiber problems, attained simultaneously for countably many rules. Applications range from the geometry of measure extensions and optimal transport to universality of graphs and algebras, and results toward Martin's and Weiss's conjectures.
 
 **89 distinct open problems answered in full; 25 partial or restricted answers.** Among the answers are Shani's regular-jump question, Kechris–Wolman's invariant-choice conjecture, Jaffe's coupling-duality conjecture, Grebík–Higgins's bounded-degree complexity question, Thornton's automorphism-squares complexity conjecture, and Sacks's degree-invariant Post problem. Important partial answers advance Martin's and Weiss's conjectures. The count and scope are documented in the [problem and credit ledger](invariants-and-universality/Count-and-scope.md).
 
-[Read the monograph (PDF)](invariants-and-universality/Invariants-and-Universality.pdf) · [Full index of open problems and solutions](invariants-and-universality/Source/index-problems.tex) · [TeX sources](invariants-and-universality/Source/) · [Lean proof index](invariants-and-universality/lean/Recent-coverage.md). [![Lean 433/433](https://img.shields.io/badge/Lean-433%2F433%20numbered%20results-brightgreen.svg)](invariants-and-universality/lean/)
+[Read the monograph (PDF)](invariants-and-universality/Invariants-and-Universality.pdf) · [Full index of open problems and solutions (PDF, p. iv)](invariants-and-universality/Invariants-and-Universality.pdf#page=4) · [TeX sources](invariants-and-universality/Source/) · [Lean proof index](invariants-and-universality/lean/Recent-coverage.md). [![Lean 433/433](https://img.shields.io/badge/Lean-433%2F433%20numbered%20results-brightgreen.svg)](invariants-and-universality/lean/)
 
-## What these proofs add
+## Standalone results
 
 ### Exponential-algebraic closedness over additive surfaces
 
@@ -248,7 +248,7 @@ See each note for its verification status and related work.
 
 ## Reproduce
 
-Check out the commit you want to verify and run these commands from the repository root. The older tagged snapshots linked above predate the carving-width and Minkowski projects.
+Check out the commit you want to verify and run these commands from the repository root.
 
 ```sh
 cd carving-width  # or another project directory linked above

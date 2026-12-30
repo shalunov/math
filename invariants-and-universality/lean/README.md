@@ -1,6 +1,6 @@
 # Lean formalization of all numbered results
 
-This source tree contains checked proofs for **[433 of 433 numbered results](Recent-coverage.md)** in the [monograph](../Invariants-and-Universality.pdf). The coverage ledger links each numbered result to its proof and replay instructions. The table below describes selected replay projects. Complete numbered-result coverage does not imply verification of every unnumbered passage or a Palomar registration.
+Use the [numbered-result proof index](Recent-coverage.md) to find the Lean statements and replay instructions for the [monograph](../Invariants-and-Universality.pdf). Proofs are organized into independently replayable groups and standalone source packages; there is no single replay command for the entire monograph. The table below describes selected groups. Numbered-result coverage is distinct from verification of every unnumbered passage or Palomar registration.
 
 | Source | Checked scope |
 | --- | --- |
@@ -29,4 +29,4 @@ The independent marked-endpoint replay is distinct from local elaboration checks
 A successful local source check is not an official export/Comparator result.
 Third-party code notices and proof provenance are included alongside the relevant sources.
 
-[Complete coverage ledger and replay instructions](Recent-coverage.md).
+[Numbered-result proof index](Recent-coverage.md) · [Supplementary proof components](Supplementary-components.md).
