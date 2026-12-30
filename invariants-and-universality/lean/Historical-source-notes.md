@@ -1,6 +1,6 @@
 # Historical source notes
 
-The numbered-result proof index links the complete formalization of each numbered theorem. Original source-package notes are retained where they form part of the verification record. Their statements about work remaining describe the scope of that original package, not present gaps in the book.
+The numbered-result proof index links the recorded checked Lean declarations and describes their scope. Original source-package notes are retained where they form part of the verification record. Their statements about work remaining describe the scope of that original package, not necessarily present gaps in the book. Package numbers usually encode book result numbers; for example `16410` means §16.4.10. See the [Lean directory map and glossary](README.md#finding-the-proof-you-need) for terminology.
 
 | Original source notes | Complete numbered proof |
 | --- | --- |
@@ -12,6 +12,6 @@ The numbered-result proof index links the complete formalization of each numbere
 | [Conditional internal thresholds](preserved-codex/4101-internal-thresholds/README.md) | [4.10.1](preserved-codex/4101-whole-cardinal-thresholds/README.md) |
 | [Internal category arm](preserved-codex/8101-internal-category-arm/README.md) | [8.10.1](preserved-codex/8101-whole-finite-detection/README.md) |
 
-For §16.4.12 the old internal spectrum notes refer to an original `receipts/imports.tsv` not distributed with the source; the original notes' `stock.tsv`, `external.txt`, `modules.txt` and endpoint tables remain available. The complete proof package gives its own source and replay records.
+For §16.4.12 the archived internal spectrum notes refer to a historical import table not distributed with that package. Its tables of standard-library inputs, external dependencies, modules and named theorems remain available as original evidence. Use the numbered proof package and its own replay records.
 
 For other original notes, see the [supplementary proof components](Supplementary-components.md) and [numbered-result proof index](Recent-coverage.md).

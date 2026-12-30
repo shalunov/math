@@ -1,6 +1,6 @@
 # Checked proof components history 01
 
-Earlier checked components, kept in their original order. These do not count as complete numbered results. See [Recent coverage](Recent-coverage.md) for the live index.
+Archived descriptions of individual checked proof components, retained in their original order and wording. Any statement that a broader proof remains open describes that historical component, not the present theorem. For current result coverage and scope, use the [numbered-result proof index](Recent-coverage.md); for terminology see the [Lean README](README.md#finding-the-proof-you-need) and [historical source notes](Historical-source-notes.md).
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |
