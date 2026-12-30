@@ -1,0 +1,72 @@
+import B2OrdinaryDiagram
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 13000000
+open IU16410 IU16410.ZFCModel IU11121.Forcing IU11121.Extension IU13B2.Dyadic.Cross
+namespace IU13B2.Dyadic.InternalTree.Loom
+variable {V : ZFCModel.{0}} {O : IU11121.Forcing.Order V.toSets} {S : Set V.obj}
+variable {B x y a b c u v k X Y T f α β γ τ ρ ξ : V.obj}
+variable {M : Presentation O} {g : Generic O S}
+variable {s t : Nat → V.obj}
+open IU16410.ZFCModel.Bank13B2 StemCode Rise
+variable {π A U D H L R Q K Z P F N W : V.obj}
+
+
+open IU13B1.Large
+variable {δ i j m n d e χ κ z r w t₀ I J E : V.obj}
+variable {𝓙 : V.obj → Prop} {N₀ : ZFCModel.{0}}
+open IU13B.ModelBT.Wadge IU13B.ModelBT.Wadge.Rank.Height IU13B1.NativeProjection
+variable {p q r₁ r₂ : V.obj}
+variable {j' i' L' E' D' Q' T' U' W' w' H' : V.obj}
+open RankSets IU13B1.Large.Emb IU13B1.Large.Emb.BisimTest
+variable {ℓ θ u₀ v₀ Z₀ : V.obj}
+
+variable {G : SharpEMDecoder V} {a₀ : actualAlphabet V δ} {A₀ B₀ : V.obj}
+variable {ι : Inclusion V N₀} {x' y' n' f' : N₀.obj}
+variable {Λ μ ν η Φ Ψ Γ Ω : V.obj}
+variable {Δ J₀ K₀ : V.obj}
+variable {xx yy PP II JJ RR KK LL ii nn ww kk bb : a₀.ext.obj}
+variable {ee oo uu aa : a₀.ext.obj}
+variable {rules states : a₀.ext.obj}
+
+variable {π₀ Q₀ s₀ p₁ Y₁ c₁ r₀ : N₀.obj} {Z₁ Z₂ : V.obj}
+
+variable {κ' ℓ' θ' R' Y' Z' F' σ A' : V.obj}
+
+variable {a₁ : localMove V δ W H κ ℓ θ R Y j A} {G₁ W₁ : V.obj}
+
+
+theorem scaleDiagram.answer (h : regularRoom V κ H η)
+    (d₀ : scaleDiagram V L I J U F (V.app H κ)) {params : List V.obj} {req : copyRequest V}
+    (src : frameRequest V L I J U F (V.app H η) params req W') :
+    ((∃ σ, copyGameBranch V req.attempts req.edges σ) ∧
+      OriginalGoodAttemptLimit V req.stages req.order req.root req.target) := by
+  obtain ⟨L',J',P,A,T,f,π,R,E,e,_,d,_,c,l,r,u⟩ := src.source
+  have q : chartBase V (V.app L' V.empty) := by rw [e]; exact h.target.2
+  by_cases n : ∃ σ, copyGameBranch V req.attempts req.edges σ
+  · obtain ⟨σ,m,b⟩ := n
+    have a := req.valid
+    exact ⟨⟨σ,m,b⟩,actual_attempt_branch_elementary_limit req.original.choose_spec
+      req.forward a.nodes a.order m b a.stages.choose_spec a.enums a.unique a.region.choose_spec⟩
+  obtain ⟨θ,g,o,m,t⟩ := ranked_attempt_tree (M:=V) (R:=req.attempts) (μ:=req.edges) n
+  obtain ⟨i,_,j,_,_,y,_,tree,_⟩ := u
+  rw [i,j,y] at tree
+  obtain ⟨D,Z,tn,te,_⟩ := c.attempts l
+  have eq := V.laws.ext D req.attempts (fun z => (tn z).trans (tree z).symm)
+  subst D
+  have w := c.placed.hull.c
+  have b := (q.small.contains w.transitive w.count).1
+  have z := c.placed.tree.diagram.ranks _ V.laws.infinity.1.1
+  have u' : V.sub req.attempts (V.app L' V.empty) :=
+    fun _ p => q.small.attempt z q.omega w.count b l ((tree _).mp p)
+  rw [e] at u'
+  obtain ⟨Z',θ',μ,s⟩ := h.measure u' te o m (by
+    intro p q' p₁ q₁ pq
+    exact t _ _ p₁ q₁ ((req.valid.order _ _ p₁ q₁).mpr ((te _ _).mp pq).2.2))
+  have s' : fixedMeasure V (V.app L V.empty) req.attempts Z' θ' μ :=
+    ⟨d₀.contain _ s.nodes,d₀.contain _ s.relation,d₀.contain _ s.height,
+      d₀.contain _ s.graph,s.ordinal,s.rank,s.order,s.down⟩
+  obtain ⟨α,p,_⟩ := d.frameSequence r c l q s' tree
+  exact (d₀.noDrop α p).elim
+
+end IU13B2.Dyadic.InternalTree.Loom

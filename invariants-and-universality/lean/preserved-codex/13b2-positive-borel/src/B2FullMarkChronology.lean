@@ -1,0 +1,81 @@
+import B2FullMarkClosed
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 13000000
+open IU16410 IU16410.ZFCModel IU11121.Forcing IU11121.Extension IU13B2.Dyadic.Cross
+namespace IU13B2.Dyadic.InternalTree.Loom
+variable {V : ZFCModel.{0}} {O : IU11121.Forcing.Order V.toSets} {S : Set V.obj}
+variable {B x y a b c u v k X Y T f α β γ τ ρ ξ : V.obj}
+variable {M : Presentation O} {g : Generic O S}
+variable {s t : Nat → V.obj}
+open IU16410.ZFCModel.Bank13B2 StemCode Rise
+variable {π A U D H L R Q K Z P F N W : V.obj}
+
+
+open IU13B1.Large
+variable {δ i j m n d e χ κ z r w t₀ I J E : V.obj}
+variable {𝓙 : V.obj → Prop} {N₀ : ZFCModel.{0}}
+open IU13B.ModelBT.Wadge IU13B.ModelBT.Wadge.Rank.Height IU13B1.NativeProjection
+variable {p q r₁ r₂ : V.obj}
+variable {j' i' L' E' D' Q' T' U' W' w' H' : V.obj}
+open RankSets IU13B1.Large.Emb IU13B1.Large.Emb.BisimTest
+variable {ℓ θ u₀ v₀ Z₀ : V.obj}
+
+variable {G : SharpEMDecoder V} {a₀ : actualAlphabet V δ} {A₀ B₀ : V.obj}
+variable {ι : Inclusion V N₀} {x' y' n' f' : N₀.obj}
+variable {Λ μ ν η Φ Ψ Γ Ω : V.obj}
+variable {Δ J₀ K₀ : V.obj}
+variable {xx yy PP II JJ RR KK LL ii nn ww kk bb : a₀.ext.obj}
+variable {ee oo uu aa : a₀.ext.obj}
+variable {rules states : a₀.ext.obj}
+
+variable {π₀ Q₀ s₀ p₁ Y₁ c₁ r₀ : N₀.obj} {Z₁ Z₂ : V.obj}
+
+variable {κ' ℓ' θ' R' Y' Z' F' σ A' : V.obj}
+
+variable {a₁ : localMove V δ W H κ ℓ θ R Y j A} {G₁ W₁ : V.obj}
+
+
+variable (h : firstBook G a₀ X ξ γ H A j i τ W A₀ B₀ b B K L Q)
+variable (l : Woodin V δ) (symbol : entrySymbol G c)
+    (d₀ : lengthRead V δ (V.app a₀.H δ) d)
+    (o : V.Ordinal θ) (dt : V.mem δ θ)
+    (pr : ordinalProjection a₀.ext (a₀.emb.j ξ) (a₀.emb.j X) xx yy)
+
+include h l symbol d₀ o dt pr in
+theorem firstBook.strongReturn (e₀ : a₀.ext.mem oo a₀.ext.omega) (bd : V.mem ρ δ) :
+    ∃ m κ N β μ Y Z II JJ η ℓ R M g,
+    ∃ r : localMove V δ a₀.H Z κ ℓ θ R M g (V.app a₀.H η),
+      a₀.ext.mem oo (a₀.ext.app II a₀.ext.empty) ∧
+      savedOpening G a₀ d c X τ W A₀ j i K L Q θ m κ N β μ Y Z II JJ ∧
+      V.mem ρ η ∧ returnFrame a₀ Q m κ μ Y Z θ η ℓ R M g r ∧
+      exactStrength V δ a₀.H ℓ r.T ∧ belowCriticalClosed V κ r.T ∧
+      ∀ ν, V.mem ν δ → ∃ e m' κ' χ σ,
+        ∃ t : localMove V δ a₀.H Z κ ℓ θ R M g (V.app a₀.H σ),
+        initialChild G a₀ d c X ξ τ W A₀ j i K L Q θ xx yy II JJ e m' κ' ∧
+        V.mem ν κ' ∧ V.mem ℓ κ' ∧ V.mem κ' χ ∧ Inaccessible V χ ∧
+        V.mem χ σ ∧ Inaccessible V σ ∧ V.mem σ δ ∧ fixedSlice t r ∧
+        shiftMount a₀ Q m κ μ Y Z θ (V.app a₀.H σ) ℓ R M g (V.app a₀.H η) t ∧
+        exactStrength V δ a₀.H ℓ t.T ∧ belowCriticalClosed V κ t.T ∧
+        ¬seedClosed V κ' t.T ∧
+        returnComparison V t.T (V.app a₀.H η) μ χ ∧
+        ∀ w, V.mem μ w → V.mem w χ → returnComparison V t.T (V.app a₀.H η) μ w := by
+  obtain ⟨m,κ,N,β,μ,Y,Z,II,JJ,late,st,F,mark⟩ := h.returnStart l symbol d₀ o dt pr e₀
+  obtain ⟨_,_,_,b,t,kd,_⟩ := h.children l symbol d₀ o dt pr st bd
+  obtain ⟨η,ℓ,R,M,g,r,ke,p,fa,c,ex⟩ := h.fullFrameAfter l symbol d₀ o dt pr st mark t kd
+  have km := st.2.2.2.2.2.2.1
+  have ke' := p.large.1.1.1 _ p.before _ km
+  obtain ⟨U,u⟩ := a₀.levelsOk.restrict l.1.1.1 p.small
+  have small := a₀.levelsOk.agree u l.1.1.1 (below_top p.small) (at_top _ _)
+  refine ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,r,late,st,p.large.1.1.1 _ ke _ b,p,ex,
+    r.sequenceClosed u p.large small ke' ex,?_⟩
+  intro ν nd
+  obtain ⟨e,m',κ',χ,σ,q,ch,nk,lk,kc,cs,cs',big,sd,fixed,hit,fail,z⟩ :=
+    h.laterChild l symbol d₀ o dt pr st p nd
+  have ks := big.1.1.1 _ cs' _ (cs.1.1.1 _ kc _ (ch.large.1.1.1 _ lk _ r.issuer.kell))
+  have y := mark.exact (q.before _ fixed.inside _ fa) q ex.1 c big sd ks
+  obtain ⟨L',v⟩ := a₀.levelsOk.restrict l.1.1.1 sd
+  have high := a₀.levelsOk.agree v l.1.1.1 (below_top sd) (at_top _ _)
+  exact ⟨_,_,_,_,_,q,ch,nk,lk,kc,cs,cs',big,sd,fixed,hit,y,q.sequenceClosed v big high ks y,fail,z⟩
+
+end IU13B2.Dyadic.InternalTree.Loom

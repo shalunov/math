@@ -1,6 +1,6 @@
-# Partial Lean formalization
+# Lean formalization of all numbered results
 
-This source tree contains checked proofs for **[432 of 433 numbered results](Recent-coverage.md)** in the [monograph](../Invariants-and-Universality.pdf). Only §13.B.2 remains open in Lean. The [complete Borel-lift and arbitrary-map AD+DC proof](preserved-codex/a45-first-jump/README.md) of A.4.5 is available. The table below describes selected replay projects, not the full coverage ledger. The [original checked snapshot](https://github.com/shalunov/math/tree/8b49197a581e31377c7a8b7df946a8bd8f20e68a/invariants-and-universality/lean) remains available for reproduction. This is **not** a full-book formalization or a Palomar submission or registration.
+This source tree contains checked proofs for **[433 of 433 numbered results](Recent-coverage.md)** in the [monograph](../Invariants-and-Universality.pdf). The [complete §13.B.2](preserved-codex/13b2-positive-borel/src/B2OwnUnpadMain.lean) completes numbered-result coverage. The [complete Borel-lift and arbitrary-map AD+DC proof](preserved-codex/a45-first-jump/README.md) of A.4.5 is available. The table below describes selected replay projects, not the full coverage ledger. The [original checked snapshot](https://github.com/shalunov/math/tree/8b49197a581e31377c7a8b7df946a8bd8f20e68a/invariants-and-universality/lean) remains available for reproduction. This is complete numbered-result coverage, not verification of every unnumbered passage or a Palomar submission or registration.
 
 | Source | Checked scope |
 | --- | --- |

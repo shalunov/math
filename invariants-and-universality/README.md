@@ -1,8 +1,8 @@
 # Invariants and Universality
 
-[![Lean partial](https://img.shields.io/badge/Lean-partial%20formalization-blue.svg)](lean/)
+[![Lean 433/433](https://img.shields.io/badge/Lean-433%2F433%20numbered%20results-brightgreen.svg)](lean/)
 
-**Lean coverage: [432 of 433 numbered results](lean/Recent-coverage.md).** Only §13.B.2 remains open in Lean.
+**Lean coverage: [433 of 433 numbered results](lean/Recent-coverage.md).** All numbered results in Edition XIII are Lean-checked, including the [complete §13.B.2](lean/preserved-codex/13b2-positive-borel/src/B2OwnUnpadMain.lean).
 
 This research monograph develops a restriction theory for countable Friedman–Stanley jumps. Its fiber theorem characterizes when every Borel homomorphism from a given jump must have one fiber carrying a prescribed smaller jump. A universal smooth-fiber extension keeps the acting group and its stabilizers. Finite traces then give exact degree preservation for each countable Friedman–Stanley jump, the hyperfinite product $E_3$, and Shani’s pointwise countable product $E_\Pi$. The same fixed-degree assertion fails for some countable bases.
 
@@ -18,7 +18,7 @@ The original 424-target formalization program is unchanged. The separate problem
 
 [Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Browse the TeX source](Source) · [Problem and credit ledger](Count-and-scope.md)
 
-The full book is AI-assisted written research. A [partial Lean 4.35.0 formalization](lean/) gives checked source, endpoint scope, and replay instructions for selected results in the book. The source does not formally verify the full book and this is not a Palomar registration.
+The full book is AI-assisted written research. The [Lean 4.35.0 formalization](lean/) gives checked source, endpoint scope, and replay instructions for all numbered results in the book. This is complete numbered-result coverage, not a formalization of every unnumbered passage or a Palomar registration.
 
 ## Build the PDF
 
