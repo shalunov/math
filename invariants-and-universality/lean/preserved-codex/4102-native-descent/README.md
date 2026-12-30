@@ -4,7 +4,7 @@
 
 - [`readFamily`](src/IU4102ClassReaders.lean#L80-L86) constructs the graph of the entire internal ordinal family of canonical class maps by internal Separation and Replacement in the supplied membership model `IU4102.ZF V`. It uses no choice of class representatives.
 - [`quotientIdentification`](src/IU4102CommonDescent.lean#L27-L51) identifies the supplied top-rank quotient presentations by one internal bijection.
-- [`commonDescent`](src/IU4102CommonDescent.lean#L61-L108) descends a supplied genuinely Borel common canonization to one injective quotient map with all the cut indices. [`pullbackMeet`](src/IU4102CommonDescent.lean#L112-L125) proves the corresponding meet pullback for any internal subset with its supplied supremum, including the empty subset.
+- [`commonDescent`](src/IU4102CommonDescent.lean#L61-L108) descends a supplied genuinely Borel common canonization to one injective quotient map with all the cut indices. [`pullbackMeet`](src/IU4102CommonDescent.lean#L112-L124) proves the corresponding meet pullback for any internal subset with its supplied supremum, including the empty subset.
 
 `commonDescent` retains actual `PrefixGeometry`, `Presentation`, same-carrier `Simultaneous`, an internal top row, an ordinal index and a legal constraint/kernel family. It does not produce the addressed diagram presentation or the AD canonizer. The full interval attainment and sharp optimum are not claimed here.
 
