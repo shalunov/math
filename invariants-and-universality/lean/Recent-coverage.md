@@ -168,7 +168,7 @@ Use `bash verified/replay.sh universality` with the same Lean and Mathlib pins. 
 | 15.3.1 | [JointGroupsSortedSignatureExact](verified/JointGroupsSortedSignatureExact.lean) |
 | 15.3.2 | [JointGroupsCommonPureInjectiveExact](verified/JointGroupsCommonPureInjectiveExact.lean) |
 | 15.3.3 | [JointGroupsPrescribedCoefficientsExact](verified/JointGroupsPrescribedCoefficientsExact.lean) |
-| 15.3.4 | [JointGroupsSortedPowerPaletteExact](verified/JointGroupsSortedPowerPaletteExact.lean) |
+| 15.3.4 | [General signature and finite acyclic bounds](verified/JointGroupsSortedCyclicBoundsExact.lean#L19-L61), [Power-cardinal specialization](verified/JointGroupsSortedPowerPaletteExact.lean#L36-L60) |
 | 15.3.5 | [JointGroupsReadCoefficientsExact](verified/JointGroupsReadCoefficientsExact.lean) |
 | 15.3.6 | [Tensor universality over countable PIDs](preserved-codex/1536/PID/Endpoints.lean#L76) · [Scope and verification](preserved-codex/1536/README.md) |
 | 15.4.1 | [JointGroupsIntegralAlternationExact](verified/JointGroupsIntegralAlternationExact.lean) |
