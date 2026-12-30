@@ -14,6 +14,17 @@ If the indexed result already has a replay command, or the exact indexed source 
 
 Use `--json` to examine the selected module names, exact repository paths, Git blob identities, and originating source manifests, or `--inventory` for all numbered results. `--revision COMMIT` selects a particular commit in the local Git repository, defaulting to `HEAD`; `--repo PATH` specifies the repository root. The planner uses only committed Git objects. The companion [source-map adapters](Source-replay-manifests.json) name additional original public manifests and explicit source pins for particular package layouts; an alternate adapter map can be supplied using `--mapping PATH`. A selected dependency that deliberately replaces a stock-library module is not silently treated as stock; use the original package-specific source-order procedure instead. It does not read compiled objects, invoke Lean or Lake, run a package script, or download anything. Its source plans are checked for dependency order and ambiguous module versions, using the source imports, not the original compiled-object cache.
 
+For example, from this directory in a Git checkout:
+
+```sh
+python3 source-replay-plan.py 2.1.1 --json
+python3 source-replay-plan.py --inventory
+python3 source-replay-plan.py 2.1.1 --revision HEAD
+python3 source-replay-plan.py 2.1.1 --mapping Source-replay-manifests.json
+```
+
+Choose either a result number or `--inventory`; revision and mapping options can be combined with a result or inventory. `--json` gives machine-readable plan details rather than shell commands. The mapping file is read locally, but all files it identifies must be in the selected committed revision. A shell plan includes the pinned dependency checks followed by ordered source compilation and named declaration checks.
+
 ## Prepare stock Lean and Mathlib
 
 Install [elan, the Lean toolchain manager](https://lean-lang.org/install/), then select the toolchain specified in [`lean-toolchain`](lean-toolchain). With the `elan` toolchain on `PATH`, use the checked-in [`lake-manifest.json`](lake-manifest.json) for the exact Mathlib and inherited dependency revisions. From this `lean` directory, populate the pinned dependencies and their library cache (network access is needed if they have not been downloaded):

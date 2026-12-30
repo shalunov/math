@@ -12,6 +12,6 @@ The numbered-result proof index links the recorded checked Lean declarations and
 | [Conditional internal thresholds](preserved-codex/4101-internal-thresholds/README.md) | [4.10.1](preserved-codex/4101-whole-cardinal-thresholds/README.md) |
 | [Internal category arm](preserved-codex/8101-internal-category-arm/README.md) | [8.10.1](preserved-codex/8101-whole-finite-detection/README.md) |
 
-For §16.4.12 the archived internal spectrum notes refer to a historical import table not distributed with that package. Its tables of standard-library inputs, external dependencies, modules and named theorems remain available as original evidence. Use the numbered proof package and its own replay records.
+For §16.4.12 the archived internal spectrum notes refer to a historical import table (`receipts/imports.tsv`) not distributed with that package. The original stock-library (`stock.tsv`) and external-dependency (`external.txt`) records, module and named-theorem tables describe the available original evidence; they do not supply that missing historical table. Use the numbered proof package and its own replay records.
 
 For other original notes, see the [supplementary proof components](Supplementary-components.md) and [numbered-result proof index](Recent-coverage.md).

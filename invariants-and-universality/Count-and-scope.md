@@ -16,7 +16,7 @@ MO denotes MathOverflow; LMSW denotes Larson, Miller, Steprāns and Weiss.
 - [Shani’s question following Definition 4.18](https://people.math.harvard.edu/~shani/Papers/countable-products.pdf#page=19) asks about starred pointwise countable product (PCP*) presentations: Borel restrictions of countable products of Borel equivalence relations with countable raw coordinate projections of every class. Corollary 9.4.6 constructs such a relation not Borel reducible to Shani’s relation EΠ, which compares the ranges at every level of iterated enumerations of representatives. It answers that specific question, not a broader conjecture about all product relations.
 - The smooth-fiber theorem for countable products gives a positive reduction result when each inverse-class relation is classifiable by reals. The contrasting example fixes the base as E₃ (the countable product of eventual equality of bit sequences) and the inverse-class degree as E₀ (eventual equality of bit sequences). These complementary results are not another full answer to the general product-space conjecture attributed to Zapletal, which [Shani had already refuted](https://doi.org/10.4153/S0008439525000463).
 
-The problem index is organized by topic. Entry identifiers (such as V-01) and TeX proof labels (such as `ls:idealprime`) are stable lookup keys, not mathematical classifications. The Roman-numeral and numeric parts distinguish groups of entries and individual rows; label prefixes identify source topics (for example `ls` denotes Least-Supports). The Book result column gives the printed theorem or section number; the Class column records the counting decision for each cited formulation.
+The problem index is organized by topic. Entry identifiers (such as V-01) and TeX proof labels (such as `ls:idealprime`) are stable lookup keys, not mathematical classifications. The Roman-numeral and numeric parts distinguish groups of entries and individual rows; label prefixes identify source topics (for example `ls` denotes Least-Supports). The Book result column gives a printed result number when no section sign precedes it; § indicates a section or subsection, and the text specifies any unnumbered application. The Class column records the counting decision for each cited formulation. The linked book problem index is the primary source-and-proof locator; this table explains counting and avoids duplicating the bibliography.
 
 | Entry | Class | Source wording or locus | Book result | Stable proof label |
 | --- | --- | --- | --- | --- |
@@ -38,11 +38,11 @@ The problem index is organized by topic. Entry identifiers (such as V-01) and Te
 | V-16 | P | Clemens 9.1 | 4.8.2 | `prop:clemens91` |
 | V-17 | F | Chan--Meehan 20.4 | §3.2 | `ce:jonsson` |
 | V-18 | F | Kechris--Wolman 1.13 | 9.6.1 | `inv:conflict` |
-| V-19 | F | Kechris--Wolman Conj.~1.15 | §9.1.1 | `inv:counterex` |
+| V-19 | F | Kechris--Wolman Conj.~1.15 | §9.1, after Theorem 9.1.1 | `inv:counterex` |
 | V-20 | F | Kechris--Wolman Rem.~4.28 | §9.8 | `inv:doublelarge` |
 | V-21 | F | Kechris--Wolman 5.3 | §9.3 | `inv:onefail` |
 | V-22 | F | Kechris--Wolman \S5, $E_0^\omega$ | 2.1.2 | `ls:cor:rchoices` |
-| V-23 | D | Kechris--Wolman, after Prop.~5.7 | §9.1.1 | `inv:counterex` |
+| V-23 | D | Kechris--Wolman, after Prop.~5.7 | §9.1, after Theorem 9.1.1 | `inv:counterex` |
 | V-24 | F | Kechris--Wolman 2.13 | 9.2.2 | `inv:kw213` |
 | V-25 | F | Lutz--Siskind Q4 | §8.3 | `inv:rkunique` |
 | V-26 | F | Lutz--Siskind Q6 | 8.8.2 | `inv:t:upper` |
