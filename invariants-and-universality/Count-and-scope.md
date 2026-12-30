@@ -46,7 +46,7 @@ The problem index is organized by topic. The identifiers below are stable cross-
 | V-24 | F | Kechris--Wolman 2.13 | 9.2.2 | `inv:kw213` |
 | V-25 | F | Lutz--Siskind Q4 | §8.3 | `inv:rkunique` |
 | V-26 | F | Lutz--Siskind Q6 | 8.8.2 | `inv:t:upper` |
-| V-27 | F | Jaffe Conj.~1.1 | 10.6.2 | `inv:completecomponents` |
+| V-27 | F | Jaffe Conj.~1.1 | Application after 10.6.2 | `inv:jaffe:equivalence` |
 | V-28 | F | Anton, MO 418905 (2) | 11.4.5 | `geo:c:anton` |
 | V-29 | F | Carderi--Le Ma\^itre 3.29 | 14.6.3 | `tr:reconstruct` |
 | V-30 | F | Hoareau--Le Ma\^itre 2 | 14.6.5 | `tr:patch` |

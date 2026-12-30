@@ -58,10 +58,10 @@ No transfer from an external universe of reals or of strategies occurs.
   index set, arbitrary constraint set and subfamily in IU4102.statement.
   It preserves the optimizing and universal clauses of IU4102.bounds.
 
-## Remaining proof obligations
+## Hypotheses for the infinite-height interface
 
 For one and the same FixedDiagram at arbitrary positive countable height,
-the three outstanding inputs in FixedDiagram.transferFromInfinite are
+the three additional inputs in FixedDiagram.transferFromInfinite are
 
 1. InfiniteUpper w a X R C E. For u in v, v at most a, tail u v d with
    d outside w and distinct from v, construct a RelativeCoding graph on

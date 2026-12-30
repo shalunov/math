@@ -16,7 +16,7 @@ In src/IU11122PatternReader.lean, IU11122.finite_from_bank (line 63) takes Ratio
 
 ## Boundaries
 
-The code consists of three internal maps. A single real coding these maps and a jointly Borel evaluator as both the real code and the input strings vary remain open. Also open is an identification of arbitrary signed real names with these normalized interval cuts and its inverse. The exceptional set is for this name alone. Universal-null thinning, preservation of outer mass, continuous change and the full numbered lemma are outside the checkpoint.
+The code consists of three internal maps. A single real coding these maps and a jointly Borel evaluator as both the real code and the input strings vary are not supplied by this component. Nor does it supply an identification of arbitrary signed real names with these normalized interval cuts and its inverse. The exceptional set is for this name alone. Universal-null thinning, preservation of outer mass, continuous change and the full numbered lemma are outside this component’s scope.
 
 ## Verification
 

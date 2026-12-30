@@ -1,6 +1,6 @@
 # §3.2.1: checked ZFC mixed-equality and finite-algebra components
 
-These are two separately checked developments for [§3.2.1](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Canonical-Equivalences.tex#L193-L257). They are not yet a single proof of the numbered claim.
+These are two separately checked developments for [§3.2.1](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Canonical-Equivalences.tex#L193-L257). They do not by themselves prove the numbered claim; see the [complete proof index](../../Recent-coverage.md).
 
 * [`IU321.common_mixed_from_ordinals`](mixed/src/IU321Mixed.lean#L41) derives mixed equality from [the actual §3.1.1 ordinal-copy obligation](mixed/src/IU321Interface.lean#L29-L35). It uses a single actual embedding, preserves the finite shapes, and handles repeated coordinates between the two tagged tuples, padded/zero arity presentations, and the genuine Borel tests without requiring a measurable structure on the answer type.
 * The separate Mathlib-only [`CE.eqcanon_of_colorCopy`](finite/CanonicalEquivalences.lean#L1676) checks the finite tagged meet-quotient and equivalence/recovery mechanism, forward conditional on the genuine [`CE.ColorCopy`](finite/CanonicalEquivalences.lean#L1648) and with the shape-invariant converse constructed in the finite development.

@@ -1,6 +1,6 @@
 # Named host results on the §16.3.6 product
 
-This source delta proves the zero-semigroup variety row and finite-arity Borel table results on the retained two-step extension. The full printed §16.3.6 remains open. No numbered theorem is asserted here.
+This source delta proves the zero-semigroup variety row and finite-arity Borel table results on the retained two-step extension. This component proves only those rows; see the [complete theorem](../1636-whole-simultaneous-continuum-model/README.md).
 
 ## Entrypoints
 

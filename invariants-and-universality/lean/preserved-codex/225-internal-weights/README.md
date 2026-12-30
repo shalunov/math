@@ -1,6 +1,6 @@
 # Products of finite unordered powers · §2.2.5
 
-**Conditional result, with numbered credit held.** All twelve new Lean modules
+**Conditional component.** All twelve Lean modules
 are in namespace `IU225`. The entry module `IU225Action` imports the whole
 delta. The unconditional theorem `matching_iff_weights` proves the internal
 combinatorial equivalence. `conditional_numeric` proves the printed implication

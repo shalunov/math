@@ -1,7 +1,7 @@
 # Internal category and simultaneous Cantor omission for §6.2.2
 
 This is a checked partial result for [A common omitted family](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Choice-on-Quotients.tex#L150-L193).
-The printed theorem IU622.printed_qomit_6_2_2 remains open. Its name is undeclared.
+The declaration IU622.printed_qomit_6_2_2 is not in this component; see the [complete theorem](../621-622-whole/README.md).
 The strongest joint omission statement is IU622F.same_restrictions in IU622Cardinal.lean.
 The only extra category input to that statement is the well-ordered union law shown below.
 The cardinality argument is separate and requires the actual product bijections.

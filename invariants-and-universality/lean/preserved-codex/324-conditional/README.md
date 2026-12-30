@@ -1,6 +1,6 @@
 # Corollary 3.2.4 · Sharp multiplicities
 
-**Conditional Lean verification only. No numbered completion.** The first missing binder in the ordinary endpoint is `up : CE.ColorCopy`. The separately reported `OnePrinted.lean` with SHA-256 `812ce21b9e61c37a52b567830219e81dfb767b0251a9ffc48a05bee4c9aa081f` was unavailable as an import. No protected finite counting proof was available with a verified source and declaration to apply. None has been reconstructed.
+**Conditional component.** The ordinary endpoint has a caller-supplied binder `up : CE.ColorCopy`. The separately reported `OnePrinted.lean` with SHA-256 `812ce21b9e61c37a52b567830219e81dfb767b0251a9ffc48a05bee4c9aa081f` was unavailable as an import. No protected finite counting proof was available with a verified source and declaration to apply. See the [complete proof index](../../Recent-coverage.md) for the final result.
 
 ## Checked scope
 

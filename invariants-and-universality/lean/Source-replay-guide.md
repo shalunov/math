@@ -38,14 +38,6 @@ Use a separate output path for each invocation. The generated sequence leaves th
 
 ## Other package layouts
 
-Some packages supply their own scripts, composite source maps, split manifests, external provider pins, or exact ordered module lists. Use those instructions rather than substituting a same-name file. Examples of distinct documented layouts:
-
-- [A.4.3](preserved-codex/a43-relative-randomness/README.md): checks the source inventory; an isolated pinned dependency layout and `JOBS=2 ./replay.sh all` run the producer's source/verification procedures.
-- [A.4.4](preserved-codex/a44-perfect-fiber-joins/README.md): separate dependency directories, pinned public repository sources (including the Kjos-Hanssen repository) and documented staging, followed by `bash pfj/build.sh` and the package's verification procedures.
-- [A.4.5](preserved-codex/a45-first-jump/README.md): separate source and model-verification scripts; follow the listed checks and prerequisites in order, not a single arbitrary co-import.
-- [§8.4.4](preserved-codex/844-internal/README.md): supply the exact Mathlib checkout, absolute stock library paths, and the immutable §8.4.2 donor directory to `replay.sh`.
-- [§9.3.1](preserved-codex/931/README.md): materialize public providers at the listed locations, set `MATHLIB_LEAN_PATH`, then run `verify.py` and `audit-run.py` as documented.
-- [Transport endpoint groups](transport-endpoints/README.md): separate `measurable-tests` and `one-target` replay commands, including their precise public-provider overlays and optional warm mode.
-- [§13.B.1](preserved-codex/13b1-positive-borel/README.md) and [§13.B.2](preserved-codex/13b2-positive-borel/README.md): especially large proof closures. The source order and named/fresh kernel verification procedure are documented in the original packages; do not interpret the recorded incremental source checks as a full cold rebuild. The sources, commands, and receipts are separate.
+Some packages supply their own scripts, composite source maps, split manifests, external provider pins, or exact ordered module lists. Use those instructions rather than substituting a same-name file. For the complete list of package-specific procedures, consult the rows marked `documented-package-procedure` in the [replay inventory](Replay-availability.tsv). Follow the linked procedure for each result; use the other inventory routes when an existing command or complete static source plan is supplied.
 
 If neither the automatic planner nor the package instructions provide a complete route, the original recorded verification still describes what was checked. It is not a substitute for a portable rebuild recipe. The inventory identifies the unresolved mapping rather than presenting a guessed command. A missing mapping in this planner does not establish that the necessary source is absent from the repository: it can instead mean that the separately preserved formats or original provider layout need an explicit adapter.

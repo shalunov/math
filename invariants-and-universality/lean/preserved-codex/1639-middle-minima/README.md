@@ -1,6 +1,6 @@
 # §16.3.9 · All three minima in the Cohen completion
 
-**The relative-consistency assertion is still open.** The named group calculation is proved over the intermediate hypotheses below. The missing step is the interpretation of the signed forcing in that intermediate universe.
+The named group calculation is conditional on the intermediate hypotheses below; this package does not supply their signed-forcing interpretation. See the [complete theorem](../1639-whole/README.md).
 
 [Printed statement and proof](https://github.com/shalunov/math/blob/6fcbf322f7427c66d562949b1380a8b2cf5c36c9/invariants-and-universality/Source/Boundary-of-Universality.tex#L3500-L3559) · [Lean entrypoint](src/ThreeLevelsAdd1639.lean#L49) · [Exact binder and axiom output](receipts/AuditMiddle1639.log) · [Proof dependencies](receipts/reachability.txt) · [Source order](sources.tsv)
 
@@ -75,4 +75,4 @@ Multiple public object roots are accepted. Prebuilt modules must have the exact 
 
 ### Public custody of retained sources
 
-All 35 retained source files are already public at the exact Git blobs in `public-retained.tsv`; use the indicated blob to restore its archived `base/` path for an exact replay. The source package here contains the unchanged 38 new Lean sources, strict/kernel receipts and the complete proof source order without duplicating those donors. The named middle upper bound is a scoped, single-Cohen-completion minimum; transfer of the earlier signed forcing and ordinary relative consistency remain open.
+All 35 retained source files are already public at the exact Git blobs in `public-retained.tsv`; use the indicated blob to restore its archived `base/` path for an exact replay. The source package here contains the unchanged 38 new Lean sources, strict/kernel receipts and the complete proof source order without duplicating those donors. The named middle upper bound is a scoped, single-Cohen-completion minimum; transfer of the earlier signed forcing and ordinary relative consistency are outside this component’s scope.

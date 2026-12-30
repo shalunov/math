@@ -1,6 +1,6 @@
 # §17.9.5 — Ordinary face numbers from a generic fragment
 
-**Status: conditional reduction and checked obstruction.** The full extension theorem remains open. The last proof module is `TraceArrays1795`. The last check is `TraceArrayAudit1795`. All new declarations are in `IU1795` or `IU1795.Client`.
+**Scope: conditional reduction and checked obstruction.** This component does not establish the full extension theorem; see the [complete theorem](../1795-whole-one-guest/README.md). The last proof module is `TraceArrays1795`. The last check is `TraceArrayAudit1795`. All declarations in this scope are in `IU1795` or `IU1795.Client`.
 
 ## Pinned inputs
 
