@@ -1,8 +1,9 @@
 # Marked roster reductions | Invariants and Universality
 
-This directory contains a source-only Lean 4.35.0 closure for selected
-marked-roster, smooth-fibre and rank results. It is not a formalization of
-the entire monograph or a Palomar submission.
+This source group checks selected marked-roster, smooth-fibre and rank
+results in Lean 4.35.0. See the [complete proof index](../Recent-coverage.md)
+for the monograph’s other numbered results. These are local Lean checks,
+not a Palomar submission.
 
 ## Checked scope
 

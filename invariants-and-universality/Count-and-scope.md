@@ -8,7 +8,9 @@
 - **S:** a scoped result, an individual clause, or a related formulation not counted as a complete source question.
 - **U:** not resolved by the book.
 
-The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. Under the historical Kechris–Louveau ccc convention, the earlier Clemens 3.1 entry also fits the same theorem; that overlap does not give a second full count. The problem index is organized by topic; identifiers below are stable cross-references. Shani’s question following Definition 4.18 concerns the literal PCP* presentations; the theorem compares them to Shani’s pointwise countable product EΠ. The smooth-fiber result for countable products and the failure at E₀ fibers for the E₃ base are complementary results, not an additional full answer; Shani already refuted the general Kanovei–Zapletal conjecture.
+MO denotes MathOverflow; LMSW denotes Larson, Miller, Steprāns and Weiss.
+
+The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. Under the historical Kechris–Louveau countable chain condition (ccc) convention, the earlier Clemens 3.1 entry also fits the same theorem; that overlap does not give a second full count. The problem index is organized by topic; identifiers below are stable cross-references. Shani’s question following Definition 4.18 concerns the literal starred pointwise countable product (PCP*) presentations, with countable coordinate projections of each class; the theorem compares them to Shani’s pointwise countable product EΠ. The smooth-fiber result for countable products and the failure at E₀ fibers for the E₃ base are complementary results, not an additional full answer; Shani already refuted the general Kanovei–Zapletal conjecture.
 
 | Entry | Class | Source wording or locus | Book result | Stable proof label |
 | --- | --- | --- | --- | --- |

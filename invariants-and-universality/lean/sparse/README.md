@@ -19,7 +19,7 @@ These declarations correspond to the [checked 422-page snapshot](https://github.
 
 The two endpoint source files report their axiom dependencies. Both were separately checked with stock Lean and independently reimported; this is not a hosted verification or a claim of complete Chapter 17 coverage.
 
-No forcing theorem or general cardinal-arithmetic independence claim is formalized in this lane.
+No forcing theorem or general cardinal-arithmetic independence claim is formalized in this lane. For the other numbered results, see the [complete proof index](../Recent-coverage.md).
 
 ## Source replay
 

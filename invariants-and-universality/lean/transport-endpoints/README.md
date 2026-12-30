@@ -1,10 +1,10 @@
 # Two transport endpoints
 
-This adds complete source proofs of two numbered theorems, not a full-book
-formalization. It extends the public Lean tree at
+This directory contains complete Lean proofs of two numbered theorems.
+The verification source is pinned at
 [8b49197a](https://github.com/shalunov/math/tree/8b49197a581e31377c7a8b7df946a8bd8f20e68a/invariants-and-universality/lean).
-Theorem numbers and labels are stable from VII to VIII. The 422-page VIII
-review pagination is shown below to avoid confusing printed with PDF pages.
+The table uses the pinned Edition VIII printed and PDF page numbers.
+See the [complete proof index](../Recent-coverage.md) for other numbered results.
 
 | Theorem | 422-page VIII location | Final Lean endpoints |
 | --- | --- | --- |

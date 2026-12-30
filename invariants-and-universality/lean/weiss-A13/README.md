@@ -1,8 +1,8 @@
 # Borel hyperfiniteness for nilpotent-by-polycyclic groups
 
-Lean formalization of [Theorem A.1.3 in *Invariants and Universality*](../../Invariants-and-Universality.pdf#page=419). Every Borel action of a countable group with a nilpotent normal subgroup and polycyclic quotient has a hyperfinite orbit relation on a standard Borel space. The kernel need not be finitely generated, the action need not be free, and the conclusion holds for every pair of points, not just off an exceptional set.
+Lean formalization of [Theorem A.1.3 in *Invariants and Universality*](../../Invariants-and-Universality.pdf#nameddest=weisstheorem.weiss.3). Every Borel action of a countable group with a nilpotent normal subgroup and polycyclic quotient has a hyperfinite orbit relation on a standard Borel space. The kernel need not be finitely generated, the action need not be free, and the conclusion holds for every pair of points, not just off an exceptional set.
 
-The counted declaration is [`Weiss.nilpotent_by_cyclic_series`](Lean/CyclicSeries.lean#L57). It takes an actual finite subnormal series with cyclic factors in the quotient. [`Weiss.nilpotent_by_polycyclic`](Lean/NilpotentByPolycyclic.lean#L27) presents the same result using solvability and finite generation of every subgroup of the quotient. This is the monograph's A.1.3 formalization, listed in the [coverage index](../Recent-coverage.md). It adds one Edition X result to the coverage tally; no earlier assignment or proof is changed.
+The main declaration is [`Weiss.nilpotent_by_cyclic_series`](Lean/CyclicSeries.lean#L57). It takes an actual finite subnormal series with cyclic factors in the quotient. [`Weiss.nilpotent_by_polycyclic`](Lean/NilpotentByPolycyclic.lean#L27) presents the same result using solvability and finite generation of every subgroup of the quotient. This is the monograph's A.1.3 formalization, listed in the [coverage index](../Recent-coverage.md).
 
 ## Reproduce the check
 

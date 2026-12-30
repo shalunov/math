@@ -1,7 +1,9 @@
 # Transport | Invariants and Universality
 
-A source-only closure for two sections of Edition VII. This is a Lean
-4.35.0 replay, not a Palomar submission.
+This source group checks the transport statements below in Lean 4.35.0.
+Page references refer to the pinned Edition VII source. For the other
+numbered results, see the [complete proof index](../Recent-coverage.md).
+This is a local Lean replay, not a Palomar submission.
 
 ## Scope
 
@@ -31,8 +33,8 @@ A source-only closure for two sections of Edition VII. This is a Lean
   (5) → (1) with a different witness: attained physical optimum zero,
   ordinary finite price one, one bounded nonnegative one-Lipschitz zero
   moment. Both use the topological HKL embedding; the ordinary gap
-  is not used to infer nonattainment. These statements do not claim the
-  measurable-tests criterion of Theorem 13.3.2.
+  is not used to infer nonattainment. The measurable-tests criterion of Theorem 13.3.2 is checked in the
+  [separate transport-endpoints group](../transport-endpoints/).
 
 The book source is at
 [`shalunov/math@1621996e`](https://github.com/shalunov/math/tree/1621996e10de8a2503cd8b990e4a54b1fd83e6bc);
