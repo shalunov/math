@@ -1,6 +1,6 @@
-# Checked proof components history 01
+# Archived proof component descriptions
 
-Archived descriptions of individual checked proof components, retained in their original order and wording. Any statement that a broader proof remains open describes that historical component, not the present theorem. For current result coverage and scope, use the [numbered-result proof index](Recent-coverage.md); for terminology see the [Lean README](README.md#finding-the-proof-you-need) and [historical source notes](Historical-source-notes.md).
+This file preserves the original descriptions of checked proof components in their original order and wording. It supplements the [current auxiliary-component list](Supplementary-components.md); both files may describe components of the same printed theorem. Search the printed result number in the numbered-result index to determine the current covered scope. The source links locate the package and its individual evidence. Code identifiers in the archived descriptions are names from the linked package, not mathematical terminology of the book. ZF is Zermelo–Fraenkel set theory, AD is the axiom of determinacy, and DC is dependent choice. Any statement that a broader proof remains open describes that historical component, not the present theorem. For current result coverage and scope, use the [numbered-result proof index](Recent-coverage.md); for terminology see the [Lean README](README.md#finding-the-proof-you-need) and [historical source notes](Historical-source-notes.md).
 
 | Printed context | Lean source | Checked scope |
 | --- | --- | --- |

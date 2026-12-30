@@ -1,6 +1,6 @@
 # Invariants and Universality: count and scope
 
-**89 full distinct answers to open problems; 25 partial or restricted answers.** This is a conservative count of answers to published questions, not a theorem count or a claim of publication priority. A full answer resolves the cited question in its stated setting. A partial answer proves a restricted case, an individual clause, or a precise result under additional assumptions. Prior-only deductions and overlapping formulations are recorded separately, not counted twice. The [book’s problem index](Invariants-and-Universality.pdf#nameddest=chapter*.3) links sources to the proofs and their applications; the [Lean proof index](lean/Recent-coverage.md) links numbered theorems to their formal statements.
+**89 full distinct answers to open problems; 25 partial or restricted answers.** This is a conservative count of answers to publicly documented questions (including papers, preprints and MathOverflow posts), not a theorem count or a claim of publication priority. A full answer resolves the cited question in its stated setting. A partial answer proves a restricted case, an individual clause, or a precise result under additional assumptions. Prior-only deductions and overlapping formulations are recorded separately, not counted twice. The [book’s problem index](Invariants-and-Universality.pdf#nameddest=chapter*.3) links sources to the proofs and their applications; the [Lean proof index](lean/Recent-coverage.md) links numbered theorems to their formal statements.
 
 - **F:** a distinct established question answered in the stated setting, beyond a direct prior-only deduction.
 - **P:** an answer from earlier results or a direct deduction from prior machinery.
@@ -8,15 +8,15 @@
 - **S:** a scoped result, an individual clause, or a related formulation not counted as a complete source question.
 - **U:** not resolved by the book.
 
-MO denotes MathOverflow; LMSW denotes Larson, Miller, Steprāns and Weiss.
+The table has 89 F, 10 P, 5 D, 25 S, 1 U rows. P records an answer already following directly from prior work; D records a formulation subsumed by another counted answer here; S records an independent but incomplete answer to its own source formulation. MO denotes MathOverflow; LMSW denotes Larson, Miller, Steprāns and Weiss.
 
 ### Three examples of the counting convention
 
 - [Calderoni–Motto Ros, Question 4.5(6)](https://arxiv.org/pdf/2506.08217v1#page=20) asks whether eventual equality of sequences of reals can be Borel reduced to an idealistic analytic equivalence relation. Their definition assigns a proper σ-ideal to each class and requires the countable chain condition (there is no uncountable family of pairwise disjoint positive sets). Theorem 2.5.1 proves the stronger collapse-to-one-class result for eventual equality and its countable power. Corollary 2.5.2 gives the requested obstruction. This also answers [Clemens, Question 3.1](https://arxiv.org/pdf/2006.00162v2#page=9) under the convention with the chain condition, but does not cover the alternative definition omitting it. The ledger therefore counts Calderoni–Motto Ros as F and Clemens as S, rather than as a second full answer.
-- [Shani’s question following Definition 4.18](https://people.math.harvard.edu/~shani/Papers/countable-products.pdf#page=19) asks about starred pointwise countable product (PCP*) presentations: Borel restrictions of countable products of Borel equivalence relations with countable raw coordinate projections of every class. Corollary 9.4.6 constructs such a relation not Borel reducible to Shani’s relation EΠ, which compares the ranges at every level of iterated enumerations of representatives. It answers that specific question, not a broader conjecture about all product relations.
+- [Shani’s question following Definition 4.18](https://people.math.harvard.edu/~shani/Papers/countable-products.pdf#page=19) asks about starred pointwise countable product (PCP*) presentations: Borel restrictions of countable products of Borel equivalence relations with countable projections of each equivalence class onto each original coordinate space. Corollary 9.4.6 constructs such a relation not Borel reducible to Shani’s relation EΠ, which compares the ranges at every level of iterated enumerations of representatives. It answers that specific question, not a broader conjecture about all product relations.
 - The smooth-fiber theorem for countable products gives a positive reduction result when each inverse-class relation is classifiable by reals. The contrasting example fixes the base as E₃ (the countable product of eventual equality of bit sequences) and the inverse-class degree as E₀ (eventual equality of bit sequences). These complementary results are not another full answer to the general product-space conjecture attributed to Zapletal, which [Shani had already refuted](https://doi.org/10.4153/S0008439525000463).
 
-The problem index is organized by topic. Entry identifiers (such as V-01) and TeX proof labels (such as `ls:idealprime`) are stable lookup keys, not mathematical classifications. The Roman-numeral and numeric parts distinguish groups of entries and individual rows; label prefixes identify source topics (for example `ls` denotes Least-Supports). The Book result column gives a printed result number when no section sign precedes it; § indicates a section or subsection, and the text specifies any unnumbered application. The Class column records the counting decision for each cited formulation. The linked book problem index is the primary source-and-proof locator; this table explains counting and avoids duplicating the bibliography.
+The problem index is organized by topic. Entry identifiers (such as V-01) and TeX proof labels (such as `ls:idealprime`) are stable lookup keys, not mathematical classifications. The preceding identifiers were retained to preserve existing links; gaps in their sequence are not missing problems. The TeX label prefixes primarily identify the book topics: ls (least supports), ce (canonical equivalences), ind (independent classes), tf (transfinite jumps), ar (arity or homogeneity), inv (invariant choice), geo (measure extensions), uni (universality), end (common solutions), and edxi/edxii/edxiii (appendix source modules). The [source map](Source/README.md) identifies the current modules. Appendix A contains separately located numbered results; for example A.4.4 is the fourth numbered result in Appendix A, Section 4. The Book result column gives a printed result number when no section sign precedes it; § indicates a section or subsection, and the text specifies any unnumbered application. The Class column records the counting decision for each cited formulation. Rows V-50, V-51 and V-53 concern distinct questions of the same source answered by one result; V-94 and V-95 likewise count distinct questions answered by one construction. This is a count of questions, not distinct proofs. The U row V-82 cites a related result, not an answer. The linked book problem index is the primary source-and-proof locator (versioned preprint links identify the cited formulation); this table explains counting and avoids duplicating the bibliography.
 
 | Entry | Class | Source wording or locus | Book result | Stable proof label |
 | --- | --- | --- | --- | --- |
@@ -48,11 +48,11 @@ The problem index is organized by topic. Entry identifiers (such as V-01) and Te
 | V-26 | F | Lutz--Siskind Q6 | 8.8.2 | `inv:t:upper` |
 | V-27 | F | Jaffe Conj.~1.1 | Application after 10.6.2 | `inv:jaffe:equivalence` |
 | V-28 | F | Anton, MO 418905 (2) | 11.4.5 | `geo:c:anton` |
-| V-29 | F | Carderi--Le Ma\^itre 3.29 | 14.6.3 | `tr:reconstruct` |
-| V-30 | F | Hoareau--Le Ma\^itre 2 | 14.6.5 | `tr:patch` |
+| V-29 | F | Carderi--Le Maître 3.29 | 14.6.3 | `tr:reconstruct` |
+| V-30 | F | Hoareau--Le Maître 2 | 14.6.5 | `tr:patch` |
 | V-31 | F | Hoareau (2025), p.~5 | 14.6.5 | `tr:patch` |
-| V-32 | F | Uzc\'ategui 9.19 | 18.5.3 | `end:orthogonal` |
-| V-33 | P | Uzc\'ategui 9.23 | 18.5.1 | `end:separation` |
+| V-32 | F | Uzcátegui 9.19 | 18.5.3 | `end:orthogonal` |
+| V-33 | P | Uzcátegui 9.23 | 18.5.1 | `end:separation` |
 | V-34 | D | Guevara 10.16 | 18.5.3 | `end:orthogonal` |
 | V-35 | F | Lipecki (2013), 13.1 | 11.8.3 | `geo:t:hilbert` |
 | V-36 | F | Lipecki (2013), 13.2 | 11.5.1 | `geo:t:best` |
@@ -69,10 +69,10 @@ The problem index is organized by topic. Entry identifiers (such as V-01) and Te
 | V-47 | D | Lipecki (2018), after Thm.~$3'$ | §11.8 | `geo:q:principal` |
 | V-48 | F | Lipecki (2018), after Thm.~4 | §11.8 | `geo:q:superatomic` |
 | V-49 | F | Lipecki (2018), after Prop.~6 | 11.8.5 | `geo:p:order` |
-| V-50 | F | Lipecki--Losert--Spurn\'y, Q1.2 | 13.A.2 | `geo:c:lls` |
-| V-51 | F | Lipecki--Losert--Spurn\'y, Q3.1 | 13.A.2 | `geo:c:lls` |
-| V-52 | F | Lipecki--Losert--Spurn\'y, Q3.2 | 13.A.1 | `geo:t:product` |
-| V-53 | F | Lipecki--Losert--Spurn\'y, Q3.3 | 13.A.2 | `geo:c:lls` |
+| V-50 | F | Lipecki--Losert--Spurný, Q1.2 | 13.A.2 | `geo:c:lls` |
+| V-51 | F | Lipecki--Losert--Spurný, Q3.1 | 13.A.2 | `geo:c:lls` |
+| V-52 | F | Lipecki--Losert--Spurný, Q3.2 | 13.A.1 | `geo:t:product` |
+| V-53 | F | Lipecki--Losert--Spurný, Q3.3 | 13.A.2 | `geo:c:lls` |
 | V-54 | F | LMSW 5.2 | 16.4.3 | `uni:answers` |
 | V-55 | F | LMSW 5.6 | §16.3.1 | `uni:idx:56` |
 | V-56 | F | LMSW after Cor.~6.13 | 16.3.4 | `uni:lmsw56` |
@@ -85,9 +85,9 @@ The problem index is organized by topic. Entry identifiers (such as V-01) and Te
 | V-63 | S | Megrelishvili 4.6(2) | §17.9.2 | `uni:idx:meg` |
 | V-64 | S | Shelah 1973, p.~263 | 17.7.2 | `uni:val:mixed` |
 | V-65 | F | Bing--Bledsoe--Mauldin, MO 258842 | 16.1.3 | `uni:mbb:equiv` |
-| V-66 | F | Ros\l anowski--Shelah, pp.~63--64 | 11.12.1 | `geo:t:spectra` |
-| V-67 | F | G\l\k{a}b--Lichman--Pawlikowski, \S2.7 (1) | §11.12 | `geo:q:GLP` |
-| V-68 | F | G\l\k{a}b--Lichman--Pawlikowski, \S2.7 (2) | §11.12 | `geo:q:GLP` |
+| V-66 | F | Rosłanowski--Shelah, pp.~63--64 | 11.12.1 | `geo:t:spectra` |
+| V-67 | F | Głąb--Lichman--Pawlikowski, \S2.7 (1) | §11.12 | `geo:q:GLP` |
+| V-68 | F | Głąb--Lichman--Pawlikowski, \S2.7 (2) | §11.12 | `geo:q:GLP` |
 | V-69 | F | Kumar, \S1.2 and MO 209894 | §11.12 | `geo:q:kumar` |
 | V-70 | F | Khezeli, MO 491880 | §11.12 | `geo:q:kernel` |
 | V-71 | F | Khezeli, MO 491933 | §11.12 | `geo:q:kernel` |
@@ -106,15 +106,15 @@ The problem index is organized by topic. Entry identifiers (such as V-01) and Te
 | V-84 | S | Chan 4.11, 4.12, 4.14 | 6.2.1 | `quot:thm:qsum` |
 | V-85 | F | Lutz--Siskind Q2 | 8.2.4 | `inv:c:zf` |
 | V-86 | F | Lutz thesis Q9.20 | 8.8.3 | `inv:c:label` |
-| V-87 | S | Spurn\'y 1.1 | 11.8.2 | `geo:t:weight` |
+| V-87 | S | Spurný 1.1 | 11.8.2 | `geo:t:weight` |
 | V-88 | S | Jaffe--Raban, \S1.3 | 14.4.3 | `tr:productmonge` |
 | V-89 | S | Jaffe--Raban, \S1.3 | §10.5.2 | `inv:augmenting` |
 | V-90 | S | Jaffe, \S1.4 | §10.6.1 | `inv:prescribed` |
 | V-91 | F | Shani, after Def.~4.18 | 9.4.6 | `mr:shani-pcpstar` |
 | V-92 | F | Kanovei, after Theorem~2 | 9.4.7 | `mr:kanovei-cone` |
-| V-93 | P | Michalski--Ra\l owski--\.Zeberski Q1 | 4.7.2 | `egr:closed-null` |
-| V-94 | F | Michalski--Ra\l owski--\.Zeberski Q2 | 4.7.1 | `egr:self` |
-| V-95 | F | Michalski--Ra\l owski--\.Zeberski Q3 | 4.7.1 | `egr:self` |
+| V-93 | P | Michalski--Rałowski--Żeberski Q1 | 4.7.2 | `egr:closed-null` |
+| V-94 | F | Michalski--Rałowski--Żeberski Q2 | 4.7.1 | `egr:self` |
+| V-95 | F | Michalski--Rałowski--Żeberski Q3 | 4.7.1 | `egr:self` |
 | V-96 | F | Holy (2014), Q4.1 | 17.6.5 | `uni:val:holy41` |
 | V-97 | F | Jaffe, \S1.4, intermediate duality | 10.6.1 | `inv:jaffe:intermediate` |
 | V-98 | S | Jaffe, \S1.4, moment constraints | 13.3.1 | `geo:const-smooth` |

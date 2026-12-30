@@ -1,6 +1,6 @@
 # TeX source map
 
-[Read the book](../Invariants-and-Universality.pdf). The root document is `Invariants-and-Universality.tex`; the nested list follows its input order. Every file is part of the current book. For the build instructions, see the [project README](../README.md#formalization-and-reproduction).
+[Read the book](../Invariants-and-Universality.pdf). The root document is `Invariants-and-Universality.tex`; the nested list follows its input order. Every listed file is part of the current book; the filenames are stable source identifiers, not dates or edition-specific versions. The root document gives the reading and compilation order. The PDF is built from this source tree. For the build instructions, see the [project README](../README.md#formalization-and-reproduction).
 
 - [Invariants-and-Universality.tex](Invariants-and-Universality.tex)
   - [style.tex](style.tex)

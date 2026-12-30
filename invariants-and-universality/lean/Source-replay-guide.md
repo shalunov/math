@@ -1,6 +1,12 @@
-# Recompiling an indexed proof from public sources
+# Recompiling a proof from the numbered-result index
 
-For terminology and the directory map, see the [Lean README](README.md#finding-the-proof-you-need). Begin with the [numbered-result proof index](Recent-coverage.md). The final column links the recorded checks and the applicable replay procedure for each named Lean declaration. Read the linked package documentation before running a package-specific command. The different proof packages are not interchangeable: some intentionally retain different sources with the same Lean module name. Do not mix their object directories.
+1. Find the printed result number in the [numbered-result proof index](Recent-coverage.md).
+2. Open the linked Lean declaration and verification record. The checked scope in the row describes the connection to the printed theorem.
+3. Use the replay route in that row, or consult the [route inventory](Replay-availability.tsv). Read the linked package instructions before running commands.
+
+A package is a directory of proof sources and its build instructions; a replay group is a separately compiled collection identified by a script argument. Do not mix their object directories: for example, files named `AnalyticHeads.lean` occur in both the marked and transport proof groups. The index's full paths and the selected build order, not the module basename, determine which source a replay uses. See the [directory map](README.md#finding-the-proof-you-need).
+
+For the automatic planner you need a local Git checkout (not just a ZIP archive) and Python 3. To run the emitted commands, you also need Bash on a Unix-like system, the pinned Lean toolchain and Lake dependencies described below. Run from `invariants-and-universality/lean`.
 
 ## One-result source plan
 
@@ -10,7 +16,17 @@ The script [`source-replay-plan.py`](source-replay-plan.py) is a **static comman
 python3 source-replay-plan.py 2.1.1 > /tmp/iu-211-replay.sh
 ```
 
-If the indexed result already has a replay command, or the exact indexed source paths are all in an existing replay group's build order, the script prints that command. Otherwise it tries to construct a source-only dependency plan for every indexed named Lean declaration using recorded file tables, exact identities of imported public sources, and the source import statements. Where an import is not listed in these manifests, a uniquely identified module under that same package may be used at the selected committed revision; this does not reproduce an unavailable original compiled-object fingerprint. It refuses to emit a complete command sequence when a project import has no unambiguous source mapping. Where a package uses special setup or libraries built in several stages, follow its linked original procedure in the inventory instead. The separate [`Replay-availability.tsv`](Replay-availability.tsv) records the outcome of the static inventory at the audited public revision, including the first unresolved mapping for each endpoint. A partial plan is not a complete result replay. Package-specific recipes may cover results for which the automatic planner has no complete mapping.
+The checked-in route inventory has the following categories:
+
+| Route | Results | How to proceed |
+| --- | ---: | --- |
+| `existing-command` | 247 | Use the printed existing replay command. |
+| `manifest-plan` | 169 | Read and run the generated source-compilation plan. The plan is statically validated, not a new successful compilation. |
+| `documented-package-procedure` | 17 | Follow the linked package's own instructions (the automatic planner cannot produce its complete command sequence). |
+
+For the second route, the planner resolves the imports of each selected source using recorded source-order and dependency tables and the committed source identities. Where a manifest does not list an import, it may use a uniquely identified module within the same package. It will not silently select an ambiguous source or replace a deliberate local library modification with upstream Mathlib. When the planner cannot resolve all sources it prints a diagnostic and exits with status 2; a partial plan is not a full replay. None of the three route labels asserts that every original check has been repeated.
+
+In the example, the inventory row identifies `preserved-codex/211/src/IU211Rowcore.lean` and a 24-module plan. An emitted script begins with pinned revision checks and creates its own isolated source and object directories. Successful plan generation alone only indicates that the source mapping is resolved.
 
 Use `--json` to examine the selected module names, exact repository paths, Git blob identities, and originating source manifests, or `--inventory` for all numbered results. `--revision COMMIT` selects a particular commit in the local Git repository, defaulting to `HEAD`; `--repo PATH` specifies the repository root. The planner uses only committed Git objects. The companion [source-map adapters](Source-replay-manifests.json) name additional original public manifests and explicit source pins for particular package layouts; an alternate adapter map can be supplied using `--mapping PATH`. A selected dependency that deliberately replaces a stock-library module is not silently treated as stock; use the original package-specific source-order procedure instead. It does not read compiled objects, invoke Lean or Lake, run a package script, or download anything. Its source plans are checked for dependency order and ambiguous module versions, using the source imports, not the original compiled-object cache.
 
@@ -27,29 +43,30 @@ Choose either a result number or `--inventory`; revision and mapping options can
 
 ## Prepare stock Lean and Mathlib
 
-Install [elan, the Lean toolchain manager](https://lean-lang.org/install/), then select the toolchain specified in [`lean-toolchain`](lean-toolchain). With the `elan` toolchain on `PATH`, use the checked-in [`lake-manifest.json`](lake-manifest.json) for the exact Mathlib and inherited dependency revisions. From this `lean` directory, populate the pinned dependencies and their library cache (network access is needed if they have not been downloaded):
+Install [elan, the Lean toolchain manager](https://lean-lang.org/install/), then install the toolchain specified in [`lean-toolchain`](lean-toolchain). With the `elan` toolchain on `PATH`, use the checked-in [`lake-manifest.json`](lake-manifest.json) for the exact Mathlib and inherited dependency revisions. From this `lean` directory, populate the pinned dependencies and their library cache (network access is needed if they have not been downloaded):
 
 ```sh
+elan toolchain install leanprover/lean4:v4.35.0
 lake exe cache get
 lean --version
 lean --githash
 git -C .lake/packages/mathlib rev-parse HEAD
 ```
 
-The Lean version is 4.35.0, with Git revision `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The Mathlib revision is `56a005855ea17e0b0958f73ec801ae140b0a1679`. The generated commands check the Lean and all pinned Lake dependency revisions, build the imported stock modules as needed, extract only the selected committed sources into a new temporary source directory, and compile each module with trust level zero (`lean --trust=0`) in dependency order to a separate object directory. They then invoke the distribution’s `leanchecker` for each indexed module, checking compiled declarations in that module. A complete generated replay exits successfully and prints the location of its retained source and object directories; a nonzero exit means a check failed. These are proposed commands to run explicitly, not checks already carried out by the planner. Clean builds can be costly, particularly the large consistency proofs.
+The Lean version is 4.35.0, with Git revision `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The Mathlib revision is `56a005855ea17e0b0958f73ec801ae140b0a1679`. If a revision differs, prepare the pinned checkout rather than using the mismatched environment. The generated commands check the Lean and all pinned Lake dependency revisions, build the imported stock modules as needed, extract only the selected committed sources into a new temporary source directory, and compile each module with trust level zero (`lean --trust=0`) in dependency order to a separate object directory. They then invoke the distribution’s `leanchecker` for each indexed module, rechecking compiled declarations in that module. This checks Lean acceptance and kernel validity of the selected formal statement; comparing it to the printed theorem and checking its axioms are separate steps. A complete generated replay exits successfully and prints the location of its retained source and object directories; a nonzero exit means a check failed. These are proposed commands to run explicitly, not checks already carried out by the planner. Clean builds can be costly, particularly the large consistency proofs in Chapter 13.B. Start with the small 24-module example; no uniform wall-clock or memory estimate is claimed.
 
-Read the generated command sequence before running it. The first command below checks shell syntax only; the second actually runs the checks:
+Read the generated command sequence before running it. It may build required Lake modules, needs the installed dependencies, and creates temporary source and object files under `TMPDIR` (or `/tmp`). The plan extracts committed source files, not edits to your working tree. The first command below checks shell syntax only; the second actually runs the checks:
 
 ```sh
 bash -n /tmp/iu-211-replay.sh
 bash /tmp/iu-211-replay.sh
 ```
 
-Use a separate output path for each invocation. The generated sequence leaves the source and object directories available for examination. An existing replay-group command uses the group's own script and cleanup behavior instead. The planner does not change proof source files or verification evidence. It does not claim byte-identical `.olean` reproduction, recreate an original environment's object hashes, or claim that a freshly compiled endpoint has exactly the same compiler flags or all the auxiliary checks recorded for that package originally. In particular, some original checks disable automatic implicits, treat warnings as errors, or run additional statement and axiom clients; the package-specific instructions and original receipts remain authoritative for those stricter procedures. Follow them when the goal is to reproduce an original full verification rather than recompile the indexed source endpoints.
+Give the generated shell script a distinct filename for each desired plan. Each invocation of that script creates a fresh `iu-source-replay.XXXXXX` temporary directory and prints its location at the end; its `src/` and `obj/` directories are retained for inspection. Remove that temporary directory when no longer needed. An existing replay-group command uses the group's own script and cleanup behavior instead. The planner does not change proof source files or verification evidence. It does not claim byte-identical `.olean` reproduction, recreate an original environment's object hashes, or claim that a freshly compiled endpoint has exactly the same compiler flags or all the auxiliary checks recorded for that package originally. In particular, some original checks disable automatic implicits, treat warnings as errors, or run additional statement and axiom clients; the package-specific instructions and original receipts remain authoritative for those stricter procedures. Follow them when the goal is to reproduce an original full verification rather than recompile the indexed source endpoints.
 
 ## Replay inventory
 
-The TSV has one row per numbered result: `result` is the printed number, `status` names the route, `route` is the command or package pointer, `documentation` gives instructions, `detail` explains the selection, `packages` lists source packages, and `endpoints` lists source paths.
+The TSV has one row per numbered result (for example §2.1.1 has status `manifest-plan`, command `python3 source-replay-plan.py 2.1.1`, package `preserved-codex/211` and endpoint `preserved-codex/211/src/IU211Rowcore.lean`): `result` is the printed number, `status` names the route, `route` is the command or package pointer, `documentation` gives instructions, `detail` explains the selection, `packages` lists source packages, and `endpoints` lists source paths.
 
 - `existing-command`: the planner identified a replay script whose build order contains the selected sources; it prints the existing command.
 - `manifest-plan`: the planner has a complete static source-dependency plan and prints generated shell commands. This is not evidence of a new successful replay.
