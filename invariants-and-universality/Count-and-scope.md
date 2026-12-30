@@ -132,9 +132,9 @@ The strict ledger counts the literal Calderoni–Motto Ros 4.5(6) formulation. U
 | VIII-10 | F | [Harangi--Niu--Bai Q2.4 and Conj. 6.16](https://arxiv.org/abs/2208.14899v3) | `new:entropy:formula` |
 | VIII-11 | F | [Doucha 3.10--3.11](https://arxiv.org/pdf/1410.1380v4#page=40) | `new:host:doucha` |
 | VIII-12 | F | [Antonyan 4.5](https://u.math.biu.ac.il/~megereli/megrel_opit.pdf#page=6) | `new:host:antonyan` |
-| VIII-13 | F | [Darji--Matheron 4.12](https://matheron.perso.math.cnrs.fr/recherche_fichiers/Udayan.pdf#page=11) | `new:host:darji` |
+| VIII-13 | F | [Darji--Matheron 4.12](https://arxiv.org/pdf/1512.01266v1#page=11) | `new:host:darji` |
 | VIII-14 | F | [Grebík--Higgins 6.1](https://arxiv.org/pdf/2411.08797#page=13) | `new:app:gh61` |
-| VIII-15 | F | [Thornton 43](https://arxiv.org/pdf/2507.03972#page=13) | `new:app:thornton43` |
+| VIII-15 | F | [Thornton 43, complexity conjecture](https://arxiv.org/pdf/2507.03972v1#page=13) | `new:app:thornton43` |
 | Planar-host | F | Huynh–Mohar–Šámal–Thomassen–Wood, §7: planar maximum-degree-three case | `uni:val:planar-bounded` |
 | Mixability | S | Wang (2015), Open Problem 6: negative to unconditional sufficiency, not a classification of sufficient extra hypotheses | `geo:t:mix-projection` |
 | Intervals | S | Chesher–Rosen, §7.1.2, (54): scalar finite-endpoint intervals and unrestricted independent latent law | `geo:t:interval-identification` |
