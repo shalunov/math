@@ -3,7 +3,17 @@
 [![Pinned Lean: 4.35.0](https://img.shields.io/badge/Lean-4.35.0-555.svg)](lean-toolchain)
 [![Palomar registry entries](https://data.palomar-registry.org/badges/repo/shalunov/math.svg)](https://palomar-registry.org/?repo=shalunov%2Fmath)
 
-Standalone Lean proofs, one project per problem. Projects packaged for Palomar have a statement (`Challenge.lean`), a proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
+Lean-checked mathematical proofs, including standalone projects and a book-length monograph. Projects packaged for Palomar have a statement (`Challenge.lean`), a proof (`Solution.lean`), and source, credit, and AI-use notes (`formalization.yaml` and `NOTICE`).
+
+## Monograph
+
+### [Invariants and Universality](invariants-and-universality/)
+
+A research monograph introducing an exact restriction theory for countable Friedman–Stanley jumps. Its fiber theorem characterizes when every Borel homomorphism from a jump has a fiber carrying a prescribed smaller jump. A conditional restriction calculus on ordinal cuts supplies simultaneous optimal bounds for invariant choice, probability tests and other common-fiber problems. Applications range from the geometry of measure extensions and optimal transport to universality of graphs and algebras, and results toward Martin's and Weiss's conjectures.
+
+**89 distinct open problems answered in full; 25 partial or restricted answers. All 433 numbered results formalized in Lean.** Among the answers are Shani's regular-jump question, Kechris–Wolman's invariant-choice conjecture, Jaffe's coupling-duality conjecture, Grebík–Higgins's bounded-degree complexity question, Thornton's automorphism-squares complexity conjecture, and Sacks's degree-invariant Post problem. Important partial answers advance Martin's and Weiss's conjectures. The count and scope are documented in the [problem and credit ledger](invariants-and-universality/Count-and-scope.md).
+
+[Read the monograph (PDF)](invariants-and-universality/Invariants-and-Universality.pdf) · [Full index of open problems and solutions](invariants-and-universality/Source/index-problems.tex) · [TeX sources](invariants-and-universality/Source/) · [Lean proof index](invariants-and-universality/lean/Recent-coverage.md). [![Lean 433/433](https://img.shields.io/badge/Lean-433%2F433%20numbered%20results-brightgreen.svg)](invariants-and-universality/lean/)
 
 ## What these proofs add
 
@@ -235,9 +245,6 @@ Two continuous maps from $[0,1]$ to itself can commute (give the same result in 
 See each note for its verification status and related work.
 
 [Transverse zeros of Laurent sums on covers](wronskian-zero-counts/): a written research note on Wronskian zero counts on branched covers and simultaneous exponential equations, with a [companion on meromorphic poles](wronskian-zero-counts/puiseux.pdf). Includes reproducible finite checks; not Lean-formalized.
-
-[Invariants and Universality](invariants-and-universality/): a monograph on restriction theorems for countable Friedman–Stanley jumps, invariant choice, measure extensions, and universality for embeddings. Its junction-tree theorem links compact quota repair, entropy loss, and common-copy regret. Theorem A.1.3 proves Borel hyperfiniteness for countable nilpotent-by-polycyclic groups. [Appendix A.4–A.5](invariants-and-universality/Source/edition-xi-appendix.tex) contains eight results toward Martin’s and Weiss’s conjectures, including Edition XII’s additions on relative randomness and Sacks’s problem, perfect finite-join spectra, and scattered singular rays in Grigorchuk actions. Edition XIII adds [A.4.5](invariants-and-universality/Source/edition-xiii-first-jump.tex), a first-jump domination criterion by two open tests and the first-jump interval dichotomy (full Lean proof in ZFC for Borel lifts and under ZF+AD+DC for arbitrary invariant maps). [PDF](invariants-and-universality/Invariants-and-Universality.pdf) · [TeX sources](invariants-and-universality/Source/) · [Problem and credit ledger](invariants-and-universality/Count-and-scope.md). [Lean coverage](invariants-and-universality/lean/Recent-coverage.md): 433 of 433 numbered results checked. [![Lean 433/433](https://img.shields.io/badge/Lean-433%2F433%20numbered%20results-brightgreen.svg)](invariants-and-universality/lean/)
-
 
 ## Reproduce
 
