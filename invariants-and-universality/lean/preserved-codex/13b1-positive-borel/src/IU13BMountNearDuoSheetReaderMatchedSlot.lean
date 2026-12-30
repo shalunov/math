@@ -1,0 +1,72 @@
+import IU13BMountNearDuoSheetReaderSourcesAt
+import IU13BMountNearDuoSheetReaderSelection
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 8000000
+open IU16410 IU16410.ZFCModel IU13B1.Large IU13B1.Large.Emb IU13B1.Large.Emb.BisimTest
+open IU13B2.Dyadic.InternalTree.Loom
+namespace IU13B1.Neeman
+open IU13B1.RankClock IU13B1.RankClock.Rule5 IU13B1.RankClock.Rule5.Frame
+open IU13B1.RankClock.Rule5.Scope
+namespace Arena.Policies.NodeCode.Witness
+set_option maxHeartbeats 45000000
+set_option maxRecDepth 16000
+variable {M : ZFCModel.{0}} {δ W θ Tower νL Pool Par Tree Subtype High Cap : M.obj}
+variable {a₀ : Materials M δ W θ Tower νL Pool Par} {e : Equipped a₀ Tree Subtype High Cap}
+variable {α β η τ d n k q B U V A C T D F Z S L R w p x y a b c f u t s g i m h G K j r : M.obj}
+
+variable {νH X v Γ ρ μ E P P' f' C₀ J z Clock : M.obj}
+variable {a₁ : Materials M δ W θ Tower νL (M.app W δ) M.empty}
+variable {e₁ : Equipped a₁ Tree Subtype High Cap} {r₁ : IU13B2.Dyadic.InternalTree.Loom.GStarRound M}
+
+variable {p₀ : Policy e₁ Clock νH} {h₀ Worlds : M.obj}
+open IU13B2.Dyadic.InternalTree
+
+open IU13B1.NativeGstar
+variable {σ old args ξ base y₀ l Nxt raw Lab Space : M.obj}
+
+
+namespace Near
+variable {Small Low Ω Zero One Two Three Four Five Six Seven Var namedδ Raw EncName Vt : M.obj}
+namespace Branch
+
+namespace Duo
+open Rule5.Frame Rule5.Frame.Uniform
+variable {W₀ z₀ z₁ k₀ b₀ : M.obj}
+namespace Sheet
+variable {Catalog Table : M.obj}
+namespace Reader
+variable {H I Y J W' O E₀ I₀ flag want : M.obj}
+variable {r₃ : Loom.GStarRound M}
+
+theorem Logbook.match_entry (past : Logbook p₀ Γ Catalog X f h₀ r₁.n i)
+    (now : Sitting p₀ I₀ E₀ d u R Z X f h₀ r₁ i)
+    (hit : SelectedEntry p₀ f X h₀ r₁ r₃ i τ) :
+    SourcesAt p₀ Γ Catalog X r₁.l r₃.k r₃.s r₃.t r₃.w τ := by
+  obtain ⟨r,slot,ξ,_,stamp,src⟩ := past _ hit.prior
+  have eq := unique_slot now slot.saved hit.atIndex.saved
+  subst r
+  have de := (map_at e₁.dm stamp.dom).symm.trans (map_at e₁.dm hit.marked.dom)
+  exact de ▸ src
+
+theorem retained_cut (now : Tracked p₀ I₀ E₀ d u R μ V X f h₀ r₁ i)
+    (past : Logbook p₀ Γ Catalog X f h₀ r₁.n i)
+    (sel : Selection p₀ f X h₀ r₁ i) (nz : r₁.k ≠ M.empty) :
+    ∃ r : Loom.GStarRound M, ∃ τ b, SelectedEntry p₀ f X h₀ r₁ r i τ ∧
+      SourcesAt p₀ Γ Catalog X r₁.l r.k r.s r.t r.w τ ∧
+      AcrossCovers a₁ (M.succ (M.succ r.k)) b (Face.oneDown Branch.query) ∧
+      IssuerAt e₁ X i τ r.w r₁.u r₁.k b ∧
+      ∃ β A B, M.mem β δ ∧ M.mem τ β ∧ RankInaccessibleAt M X β ∧
+        M.mem A X ∧ WideRank M X β A ∧ M.mem B X ∧ WideRank M X τ B ∧
+        ClosedAligned M X M.omega δ A B β τ r₁.u i b (M.app a₁.enc M.empty)
+          (key a₁ r₁.k) (M.app e₁.payload r.w) := by
+  obtain ⟨r,τ,b,hit,rest⟩ := sel nz
+  exact ⟨r,τ,b,hit,past.match_entry now.valid.toSitting hit,rest⟩
+end Reader
+end Sheet
+end Duo
+end Branch
+end Near
+end Arena.Policies.NodeCode.Witness
+end IU13B1.Neeman
+
