@@ -1,0 +1,161 @@
+def FirstJump.StatementAudit.MapOnDegrees.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F =>
+  (∃ s, ∀ (z : M.obj), M.mem z s ↔ ∃ x, z = M.ordered x.v (F x)) ∧
+    (∀ (x : Real M), ∃ v, F x = degree v) ∧ ∀ (x y : Real M), degree x = degree y → F x = F y
+def FirstJump.StatementAudit.Cone.{u} : {M : Model} → (Real M → Prop) → Prop :=
+fun {M} P => ∃ b, ∀ (y : Real M), TLe b y → P y
+def FirstJump.StatementAudit.Often.{u} : {M : Model} → (Real M → Prop) → Prop :=
+fun {M} P => ∀ (b : Real M), ∃ y, TLe b y ∧ P y
+def FirstJump.StatementAudit.Contains.{u} : {M : Model} → Real M → N M → Real M → Prop :=
+fun {M} U j r => ∃ w, M.mem (cp j w).v U.v ∧ InCyl r w
+def FirstJump.StatementAudit.Program.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} o U => ∃ h, Computes (bit o) h ∧ ∀ (j w : N M), M.mem (cp j w).v U.v ↔ ∃ t, h (cp j t) = cp 1 w
+def FirstJump.StatementAudit.CostBound.{u} : {M : Model} → Real M → Prop :=
+fun {M} U => ∀ (j n : N M), stretch (charge U j n) (S j) ≤ pow n
+def FirstJump.StatementAudit.ML.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} y r =>
+  ∀ (h : Fn M) (U : Real M),
+    Computes (bit y) h →
+      (∀ (j w : N M), M.mem (cp j w).v U.v ↔ ∃ t, h (cp j t) = cp 1 w) →
+        FirstJump.StatementAudit.CostBound U → ∃ j, ¬FirstJump.StatementAudit.Contains U j r
+def FirstJump.StatementAudit.IncreasingName.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} y m =>
+  ∃ a b,
+    Computes (bit y) a ∧
+      Computes (bit y) b ∧
+        (∀ (i : N M), 0 < b i) ∧
+          (∀ (s t : N M), s ≤ t → Rounding.times (b t) (a s) ≤ Rounding.times (b s) (a t)) ∧
+            ∀ (i k : N M),
+              (∃ s, Rounding.times (b s) k < stretch (a s) i) ↔ ∃ t, stretch k t < stretch (Cubical.rank m t) i
+def FirstJump.StatementAudit.Tests.{u} : {M : Model} → Real M → Real M → Real M → Prop :=
+fun {M} y v m =>
+  ∃ V W,
+    FirstJump.StatementAudit.Program v V ∧
+      FirstJump.StatementAudit.Program (jump y) W ∧
+        FirstJump.StatementAudit.CostBound W ∧
+          ∀ (j : N M),
+            FirstJump.StatementAudit.Contains V j m ∧
+              ∃ E,
+                M.sub E (M.power M.omega) ∧
+                  (∀ (r : Real M),
+                      M.mem r.v E ↔
+                        FirstJump.StatementAudit.Contains V j r ∧ ¬FirstJump.StatementAudit.Contains W j r) ∧
+                    ∀ (k : N M),
+                      ∃ U,
+                        (∀ (n : N M), stretch (charge U 0 n) (S k) ≤ stretch 1 n) ∧
+                          ∀ (r : Real M), M.mem r.v E → FirstJump.StatementAudit.Contains U 0 r
+def FirstJump.StatementAudit.Lower.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F => FirstJump.StatementAudit.Cone fun y => ∃ v, F y = degree v ∧ TLe y v
+def FirstJump.StatementAudit.Upper.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F => FirstJump.StatementAudit.Cone fun y => ∃ v, F y = degree v ∧ TLe v (jump y)
+def FirstJump.StatementAudit.I.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F => FirstJump.StatementAudit.Cone fun y => ∃ v, F y = degree v ∧ TLe (jump y) v
+def FirstJump.StatementAudit.II.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F =>
+  FirstJump.StatementAudit.Often fun y =>
+    ∃ v, F y = degree v ∧ ∃ r, FirstJump.StatementAudit.ML y r ∧ TLe r (jump y) ∧ TLe r v
+def FirstJump.StatementAudit.III.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F =>
+  FirstJump.StatementAudit.Often fun y =>
+    ∃ v,
+      F y = degree v ∧ ∃ d, TLe d (jump y) ∧ TLe d v ∧ ¬∃ z, FirstJump.StatementAudit.ML (join y d) z ∧ TLe d (join y z)
+def FirstJump.StatementAudit.IV.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F =>
+  FirstJump.StatementAudit.Often fun y =>
+    ∃ v,
+      F y = degree v ∧
+        ∃ m,
+          FirstJump.StatementAudit.ML y m ∧
+            FirstJump.StatementAudit.IncreasingName y m ∧ FirstJump.StatementAudit.Tests y v m
+def FirstJump.StatementAudit.Front.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F =>
+  (FirstJump.StatementAudit.I F → FirstJump.StatementAudit.II F) ∧
+    (FirstJump.StatementAudit.II F → FirstJump.StatementAudit.III F) ∧
+      (FirstJump.StatementAudit.III F → FirstJump.StatementAudit.IV F)
+def FirstJump.StatementAudit.ADReading.{u} : ({M : Model} → (Real M → M.obj) → Prop) → Prop :=
+fun P => ∀ (M : Model), AD M → DC M → ∀ (F : Real M → M.obj), FirstJump.StatementAudit.MapOnDegrees F → P F
+def FirstJump.StatementAudit.TheoremOne.{u} : Prop :=
+FirstJump.StatementAudit.ADReading fun {M} F => FirstJump.StatementAudit.Lower F → FirstJump.StatementAudit.Four F
+def FirstJump.StatementAudit.Remaining.{u} : Prop :=
+FirstJump.StatementAudit.ADReading fun {M} F =>
+  FirstJump.StatementAudit.Lower F → FirstJump.StatementAudit.IV F → FirstJump.StatementAudit.I F
+def FirstJump.StatementAudit.A43.{u} : Prop :=
+FirstJump.StatementAudit.ADReading fun {M} F =>
+  (FirstJump.StatementAudit.Cone fun y => ∃ v, F y = degree v ∧ TLe y v ∧ ¬TLe v y) →
+    (FirstJump.StatementAudit.Cone fun y => ∃ v r, F y = degree v ∧ TLe r v ∧ FirstJump.StatementAudit.ML y r) ∧
+      ((FirstJump.StatementAudit.Cone fun y => ∃ v, F y = degree v ∧ ∃ e, ∀ (i : N M), bit v i = 1 ↔ Halts y (cp e i)) →
+        FirstJump.StatementAudit.Cone fun y => F y = degree (jump y))
+def FirstJump.StatementAudit.Interval.{u} : {M : Model} → (Real M → M.obj) → Prop :=
+fun {M} F => FirstJump.StatementAudit.Cone fun y => ∃ v, F y = degree v ∧ TLe y v ∧ TLe v (jump y)
+def FirstJump.StatementAudit.Corollary.{u} : Prop :=
+FirstJump.StatementAudit.ADReading fun {M} F =>
+  FirstJump.StatementAudit.Interval F → FirstJump.StatementAudit.Identity F ∨ FirstJump.StatementAudit.EqualsJump F
+FirstJump.StatementAudit.test_comparison.{u} {M : Model} (y r : Real M) :
+  FirstJump.StatementAudit.ML y r ↔
+    ∀ (e : N M), (∀ (j n : N M), stretch (size (Oracle.Seen y e j n) n) (S j) ≤ pow n) → ∃ j, ¬Oracle.LevelOpen y e j r
+'FirstJump.StatementAudit.test_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.tests_exact.{u} {M : Model} (y v m : Real M) :
+  TwoTests y v m ↔ FirstJump.StatementAudit.Tests y v m
+'FirstJump.StatementAudit.tests_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.tests_transfer.{u} {M : Model} {y v w m : Real M} (le : TLe v w)
+  (h : FirstJump.StatementAudit.Tests y v m) : FirstJump.StatementAudit.Tests y w m
+'FirstJump.StatementAudit.tests_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.iv_exact.{u} {M : Model} (F : Real M → M.obj) :
+  Cofinal (At F CommonTest) ↔ FirstJump.StatementAudit.IV F
+'FirstJump.StatementAudit.iv_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.iv_any_representative.{u} {M : Model} {F : Real M → M.obj}
+  (f : FirstJump.StatementAudit.MapOnDegrees F) :
+  FirstJump.StatementAudit.IV F ↔
+    FirstJump.StatementAudit.Often fun y =>
+      ∃ m,
+        FirstJump.StatementAudit.ML y m ∧
+          FirstJump.StatementAudit.IncreasingName y m ∧
+            ∀ (v : Real M), F y = degree v → FirstJump.StatementAudit.Tests y v m
+'FirstJump.StatementAudit.iv_any_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.forward_exact.{u} {M : Model} (F : Real M → M.obj) :
+  Forward F ↔ FirstJump.StatementAudit.Front F
+'FirstJump.StatementAudit.forward_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.graph_comparison.{u} (P : {M : Model} → (Real M → M.obj) → Prop) :
+  FirstJump.StatementAudit.ADReading P ↔
+    ∀ (M : Model),
+      AD M →
+        DC M →
+          ∀ (H : M.obj),
+            (∀ (y : Real M), ∃ v, ∀ (z : M.obj), M.atPair H (degree y) z ↔ z = degree v) →
+              P fun y => IU823FO.read M H (degree y)
+'FirstJump.StatementAudit.graph_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.forward_checked.{u} (M : Model) :
+  AD M →
+    DC M →
+      ∀ (F : Real M → M.obj),
+        FirstJump.StatementAudit.MapOnDegrees F → FirstJump.StatementAudit.Lower F → FirstJump.StatementAudit.Front F
+'FirstJump.StatementAudit.forward_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.remaining_exact.{u} : FirstJump.StatementAudit.TheoremOne ↔ FirstJump.StatementAudit.Remaining
+'FirstJump.StatementAudit.remaining_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.a43_exact.{u} : ADTheorem ↔ FirstJump.StatementAudit.A43
+'FirstJump.StatementAudit.a43_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.a43_graph_exact.{u} : GraphTheorem ↔ FirstJump.StatementAudit.A43
+'FirstJump.StatementAudit.a43_graph_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.often_of_cone.{u} {M : Model} {P : Real M → Prop} (c : FirstJump.StatementAudit.Cone P) :
+  FirstJump.StatementAudit.Often P
+'FirstJump.StatementAudit.often_of_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.i_iff_often.{u} {M : Model} {F : Real M → M.obj} (ad : AD M) (f : DegreeMap F) :
+  FirstJump.StatementAudit.I F ↔ FirstJump.StatementAudit.Often fun y => ∃ v, F y = degree v ∧ TLe (jump y) v
+'FirstJump.StatementAudit.i_iff_often' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.interval_exact.{u} {M : Model} {F : Real M → M.obj} :
+  FirstJump.StatementAudit.Interval F ↔ FirstJump.StatementAudit.Lower F ∧ FirstJump.StatementAudit.Upper F
+'FirstJump.StatementAudit.interval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.equality_exact.{u} {M : Model} {F : Real M → M.obj} (u : FirstJump.StatementAudit.Upper F) :
+  FirstJump.StatementAudit.EqualsJump F ↔ FirstJump.StatementAudit.I F
+'FirstJump.StatementAudit.equality_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.strict_exact.{u} {M : Model} {F : Real M → M.obj} (ad : AD M) (f : DegreeMap F)
+  (l : FirstJump.StatementAudit.Lower F) : OnCone (Raises F) ↔ ¬FirstJump.StatementAudit.Identity F
+'FirstJump.StatementAudit.strict_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.corollary_exact.{u} :
+  FirstJump.StatementAudit.Corollary ↔
+    FirstJump.StatementAudit.ADReading fun {M} F =>
+      FirstJump.StatementAudit.Interval F → OnCone (Raises F) → FirstJump.StatementAudit.I F
+'FirstJump.StatementAudit.corollary_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.random_exact.{u} {M : Model} {F : Real M → M.obj} (a : AD M) (f : DegreeMap F)
+  (u : FirstJump.StatementAudit.Upper F) : OnCone (RandomBelow F) ↔ FirstJump.StatementAudit.II F
+'FirstJump.StatementAudit.random_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

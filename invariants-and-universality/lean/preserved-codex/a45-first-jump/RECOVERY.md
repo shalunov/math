@@ -1,0 +1,42 @@
+# Audit of §6 in the degree model
+
+The source is the private 901-line TeX file pinned in [README.md](README.md). The entries below distinguish the proved steps of recovery from the quantitative input to those steps. All program indices, tests, finite tables, probabilities represented by finite counts and trees belong to the same model. No transfer principle from ordinary tapes to an arbitrary model is being used.
+
+| TeX lines | Checked step | Choice or bound that matters |
+| --- | --- | --- |
+| 669–683 | [ModelRecovery.recover_cone](FirstJump/ModelRecovery.lean) and [ReadbackInternal.readback](FirstJump/ReadbackInternal.lean) | The base B for the compact graph and K for the open cuts precede x. Both the cut tag and the observational program may be supplied after x. |
+| 684–691 | [CodingReceiver.sections](FirstJump/CodingReceiver.lean) and [ScalarGraphReceiver](FirstJump/ScalarGraphReceiver.lean) | The closed relation allows the two expansions at a tie. A random minimum has a unique transformed expansion. The vertex computes x on every tape. |
+| 692–704 | [AttainmentInternal.select](FirstJump/AttainmentInternal.lean) | A section realizing the least element of the compact union has that same minimum. Swapping the two randoms gives randomness of an attaining tape relative to x joined with the least point. The tree of attaining tapes then has positive measure. |
+| 705–730 | [AttainmentInternal.select_and_read](FirstJump/AttainmentInternal.lean) | The proof of positivity precedes the restriction to a conull adjoining identity. It takes a countable union of predicates on actual program indices, keeping representatives existential inside each predicate. A single index works on a high-density closed core of an outer cylinder. |
+| 731–744 | [ObservedProgram](FirstJump/ObservedProgram.lean), [SimulationInternal](FirstJump/SimulationInternal.lean) and [PackedInternal](FirstJump/PackedInternal.lean) | The first open sequence has a fixed program on the full oracle, including the secondary seed. The simulation uses only finite binary replies. The finite event includes both conditioning cylinders. A blank is rejected, and the last tape is restricted by the selector word. The exponent supplies the reciprocal cylinder factors. |
+| 745–763 | [CompactInternal.upper](FirstJump/CompactInternal.lean) | A positive witness above the charge threshold cannot coexist with the specified open cut at the true point. The comparison of the inner rows uses thin differences on each good seed, with no choice of a measurable family of covers. |
+| 764–782 | [CompactInternal.hit](FirstJump/CompactInternal.lean), [JointInternal.good](FirstJump/JointInternal.lean) and [HitInternal.exists_matching_above](FirstJump/HitInternal.lean) | The matching table is obtained for a fixed n. The lower estimate uses only membership in V and almost-everywhere continuity. Both table lengths can depend on n. |
+| 783–802 | [TrialsInternal.closed_trials](FirstJump/TrialsInternal.lean) and [CompactInternal.unique](FirstJump/CompactInternal.lean) | Positive finite observations and open sublevel cuts enumerate rejected points. For each opponent the separation hypothesis gives n before the observation supplies q. No opponent or table is used as oracle advice. |
+| 803–812 | [CompactInternal.recover_trials](FirstJump/CompactInternal.lean), [SingletonInternal](FirstJump/SingletonInternal.lean) and [MinimumReceiver.recover](FirstJump/MinimumReceiver.lean) | The enumerated open has complement exactly the singleton. Compactness computes its bits, the minimum computes the jump with x, and x is below the local representative of the output. |
+| 814–826 | [ShiftedReceiver.from_tests](FirstJump/ShiftedReceiver.lean) | The selected family and schedule are obtained before the cuts. The level precedes the table, and the base for all of these codes precedes x. |
+
+## Arithmetic and indexing
+
+The manuscript uses real-valued scores. The recovery interface in the model only needs open sublevel cuts. Compare [EstimateReceiver](FirstJump/EstimateReceiver.lean), [CompactInternal.Covers](FirstJump/CompactInternal.lean) and [SlackInternal](FirstJump/SlackInternal.lean).
+
+* Model index n denotes level n+1. The W budget is checked on every finite depth with multiplier 2^(n+1). The corresponding row of the selected grid is S n, while the full original grid determines the coding schedule.
+* [CylinderReceiver.cut](FirstJump/CylinderReceiver.lean) adds the exterior of the inner cylinder to the open exception. On the cylinder the stage counts are unchanged. This preserves the actual seed used in V and W.
+* The inner estimate uses an exceptional fraction at most 1/64, which is implied by the stated 1/100 bound. The outer density argument is applied at depth 9. The total dyadic error used for the comparison is 10/512, strictly smaller than 2/100. The observed charge on a matching table is strictly above 15/16.
+* The rejection test uses two dyadic thresholds a/2^h and r/2^e with a/2^h + 1/10 ≤ r/2^e. Arithmetic is by cross multiplication. A cut at 1/4 separates a competitor when the observation exceeds 15/16. The manuscript's stronger upper estimate below 1/10 suffices for this cut.
+* The necessary separation has the quantifiers ∀ competing y, ∃ n, ∀ matching q. A threshold depending on the input or output prefix length of q would leave a gap. The [printed interface](model-receipts/selection/SelectionChecks.txt) checks the order on the receiving side.
+
+## Limits of the verification
+
+The TeX proof itself has no formal syntax linking it to Lean. The foregoing is a comparison with the paper. The reduction uses the true-point upper cover, exterior cuts and uniform separation for the actual selection. The [internal Estimates archive](providers/FirstJump-Internal-Estimates/) supplies them in `FirstJump.Internal.Estimates.for_receiver`. The [independent replay](model-receipts/selection/Independent.txt) checks exactly the conditional declarations listed in [the root table](model-receipts/selection/Roots.tsv). The separate Borel proof discharges its own quantitative obligations.
+
+## Two checks on hidden uniformity
+
+The internal Shifted archive contains four metatheoretic choices in `FirstJump/Internal/Shifted/Fields.lean`, in the proof of `parameters`. They extract the base, chart, shift and minimum. Uniqueness of decoding and uniqueness of the minimum give model fields for these four data in `decode_field`. The fifth witness, an output representative r, stays under `∀ x, ∃ r` in `Parameters.condition`. In recovery the program index on the outer cylinder comes from [choose_program](FirstJump/AttainmentInternal.lean), after the input and a single representative of its output have been fixed. The same selection strategy applies on low inputs, while its degree identity is used on a cone.
+
+In the ordinary proof, `FirstJump/Estimates/ScalarBridge.lean` in the Estimates archive proves `separate_uniform` with an eventual level followed by every x and every matching selector. The input-cylinder word p is fixed earlier. The length of p is independent of the two lengths in the selector. [EstimatesBridge](FirstJump/EstimatesBridge.lean) uses this order. The internal provider proves the quantifiers in [EstimateReceiver.Separation](FirstJump/EstimateReceiver.lean) by `key_separation` in `FirstJump/Internal/Estimates/Gate.lean`. It obtains l from `separated_claim` before introducing q, decodes the table and applies the bound at S l.
+
+## Specialization of the model proof
+
+The proof uses an open rejection test specialized to 1/4. The manuscript enumerates all rational sublevels of its continuous score. In `Gate.lean` the model key requires exactly the pair (1,2), where the second coordinate is the exponent. At that pair it asks for a neighbourhood certifying the required bound for every base on the strip. Other pairs give the empty open. Dropping the outer prefix restriction at finite depth incurs its explicit length in `lossIndex`. The bound is independent of both selector lengths by the joint estimate. The proof of `key_lower` restores the actual conditioning and supplies an open cover of the selected event at the true point.
+
+The retained-set test rejects a point only with positive finite evidence. At the true point the cover prevents rejection. Each other point is rejected using a 1/4 cut and an observed charge above 15/16. This proves the same effectively closed singleton. It does not require an identification of the cut predicate with every real-valued score sublevel in the manuscript.

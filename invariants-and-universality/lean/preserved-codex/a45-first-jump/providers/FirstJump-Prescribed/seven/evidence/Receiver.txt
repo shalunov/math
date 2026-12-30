@@ -1,0 +1,271 @@
+'FirstJump.Prescribed.Receiver.borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Prescribed.Receiver.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+borel : (∀ (f : Tape → Tape),
+    Measurable f →
+      RR.Invariant f →
+        (RR.Cone fun x => ActualTuringLe x (f x) ∧ ActualTuringLe (f x) (jumpTape x)) →
+          (RR.Cone fun x => actualDegree (f x) = actualDegree x) ∨
+            RR.Cone fun x => actualDegree (f x) = actualDegree (jumpTape x)) →
+  ∀ {f : Tape → Tape},
+    Measurable f →
+      RR.Invariant f →
+        (RR.Cone fun x => RR.Strict x (f x) ∧ ActualTuringLe (f x) (jumpTape x)) →
+          RR.Cone fun b =>
+            ∀ (y : Tape),
+              actualDegree (f b) = actualDegree y →
+                ∀ (g : Tape), DenseOpens (jumpTape y) g → OneGeneric b g ∧ Conclusion f b y g
+model : (∀ (M : IU823FO.Model),
+    IU823FO.AD M →
+      IU8111.DC M →
+        ∀ (F : IU823FO.Real M → M.obj),
+          RR.Internal.DegreeMap F →
+            (RR.Internal.OnCone fun x =>
+                ∃ z, F x = IU823FO.degree z ∧ IU823FO.TLe x z ∧ IU823FO.TLe z (IU8114.jump x)) →
+              (RR.Internal.OnCone fun x => F x = IU823FO.degree x) ∨
+                RR.Internal.OnCone fun x => F x = IU823FO.degree (IU8114.jump x)) →
+  ∀ {M : IU823FO.Model},
+    IU823FO.AD M →
+      IU8111.DC M →
+        ∀ {F : IU823FO.Real M → M.obj},
+          RR.Internal.DegreeMap F →
+            (RR.Internal.OnCone fun x =>
+                ∃ z, F x = IU823FO.degree z ∧ IU823FO.TLe x z ∧ ¬IU823FO.TLe z x ∧ IU823FO.TLe z (IU8114.jump x)) →
+              RR.Internal.OnCone fun b =>
+                ∀ (y : IU823FO.Real M),
+                  F b = IU823FO.degree y →
+                    ∀ (g : IU823FO.Real M),
+                      Internal.DenseOpens (IU8114.jump y) g → Internal.OneGeneric b g ∧ Internal.Conclusion F b y g
+def FirstJump.Prescribed.BorelInterval : Prop :=
+∀ (f : Tape → Tape),
+  Measurable f →
+    RR.Invariant f →
+      (RR.Cone fun x => ActualTuringLe x (f x) ∧ ActualTuringLe (f x) (jumpTape x)) →
+        (RR.Cone fun x => actualDegree (f x) = actualDegree x) ∨
+          RR.Cone fun x => actualDegree (f x) = actualDegree (jumpTape x)
+def FirstJump.Prescribed.DenseOpens : Tape → Tape → Prop :=
+fun z g =>
+  ∀ (p : ℕ →. ℕ),
+    Nat.RecursiveIn (tapeOracle z) p →
+      ∀ (n : ℕ),
+        Dense (InvariantsUniversality.InvariantChoice.RelativeRandomness.oracleEnumeratedLevel p n) →
+          g ∈ InvariantsUniversality.InvariantChoice.RelativeRandomness.oracleEnumeratedLevel p n
+def FirstJump.Prescribed.OneGeneric : Tape → Tape → Prop :=
+fun b g =>
+  ∀ (p : ℕ →. ℕ),
+    Nat.RecursiveIn (tapeOracle b) p →
+      ∀ (n : ℕ),
+        g ∈ InvariantsUniversality.InvariantChoice.RelativeRandomness.oracleEnumeratedLevel p n ∨
+          ∃ k,
+            Disjoint (PiNat.cylinder g k)
+              (InvariantsUniversality.InvariantChoice.RelativeRandomness.oracleEnumeratedLevel p n)
+def FirstJump.Prescribed.Conclusion : (Tape → Tape) → Tape → Tape → Tape → Prop :=
+fun f b y g =>
+  Generic b g ∧
+    ActualTuringLe (jumpTape (InvariantsUniversality.Chapter8.MissingMass.join (b, g)))
+        (InvariantsUniversality.Chapter8.MissingMass.join (jumpTape b, g)) ∧
+      ActualTuringLe (InvariantsUniversality.Chapter8.MissingMass.join (jumpTape b, g))
+          (InvariantsUniversality.Chapter8.MissingMass.join (y, g)) ∧
+        ∀ (r : Tape),
+          InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative
+              (InvariantsUniversality.Chapter8.MissingMass.join (b, g)) r →
+            ActualTuringLe r (f (InvariantsUniversality.Chapter8.MissingMass.join (b, g))) →
+              ActualTuringLe r (InvariantsUniversality.Chapter8.MissingMass.join (y, g)) ∧
+                ConstantApprox b (InvariantsUniversality.Chapter8.MissingMass.join (y, g)) r
+def FirstJump.Prescribed.ConstantApprox : Tape → Tape → Tape → Prop :=
+fun b x r =>
+  ∃ A,
+    (∀ (s : ℕ), A s = r) ∧
+      (InvariantsUniversality.InvariantChoice.FiniteSlices.ActualTotalRecursiveIn (tapeOracle x) fun i =>
+          tapeNat (A (Nat.unpair i).1) (Nat.unpair i).2) ∧
+        {e | Coincidence b A e}.Finite
+def FirstJump.Prescribed.Coincidence : Tape → (ℕ → Tape) → ℕ → Prop :=
+fun b A e => ∃ s, e ≤ s ∧ Matches b (A s) e
+def FirstJump.Prescribed.Matches : Tape → Tape → ℕ → Prop :=
+fun b r e =>
+  ∀ i < e,
+    InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.Evaluates (tapeNat b)
+      (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt e) i (tapeNat r i)
+def FirstJump.Prescribed.Internal.ADInterval.{u} : Prop :=
+∀ (M : IU823FO.Model),
+  IU823FO.AD M →
+    IU8111.DC M →
+      ∀ (F : IU823FO.Real M → M.obj),
+        RR.Internal.DegreeMap F →
+          RR.Internal.OnCone (Internal.Between F) →
+            (RR.Internal.OnCone fun x => F x = IU823FO.degree x) ∨
+              RR.Internal.OnCone fun x => F x = IU823FO.degree (IU8114.jump x)
+def FirstJump.Prescribed.Internal.DenseOpens.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} z g =>
+  ∀ (p : IU823FO.N M → IU823FO.N M) (W : IU823FO.Real M),
+    IU823FO.Computes (IU823FO.bit z) p → IU8114.Enumerates p W → IU821FO.Dense W → IU821FO.AllOpen W g
+def FirstJump.Prescribed.Internal.OneGeneric.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} b g =>
+  ∀ (p : IU823FO.N M → IU823FO.N M) (W : IU823FO.Real M),
+    IU823FO.Computes (IU823FO.bit b) p →
+      IU8114.Enumerates p W →
+        ∀ (j : IU823FO.N M),
+          IU821FO.OpenAt W j g ∨ ∃ n, ∀ (x : IU823FO.Real M), IU821FO.Agree g x n → ¬IU821FO.OpenAt W j x
+def FirstJump.Prescribed.Internal.Conclusion.{u} : {M : IU823FO.Model} →
+  (IU823FO.Real M → M.obj) → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} F b y g =>
+  Internal.Generic b g ∧
+    IU823FO.TLe (IU8114.jump (IU823FO.join b g)) (IU823FO.join (IU8114.jump b) g) ∧
+      IU823FO.TLe (IU823FO.join (IU8114.jump b) g) (IU823FO.join y g) ∧
+        ∀ (r : IU823FO.Real M),
+          IU8114.MartinLof (IU823FO.join b g) r →
+            Internal.Below F (IU823FO.join b g) r →
+              IU823FO.TLe r (IU823FO.join y g) ∧ Internal.ConstantApprox b (IU823FO.join y g) r
+def FirstJump.Prescribed.Internal.Below.{u} : {M : IU823FO.Model} →
+  (IU823FO.Real M → M.obj) → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} F x r => ∃ u, F x = IU823FO.degree u ∧ IU823FO.TLe r u
+def FirstJump.Prescribed.Internal.ConstantApprox.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} b x r =>
+  ∃ A,
+    (∀ (s : IU823FO.N M), A s = r) ∧
+      (IU823FO.Computes (IU823FO.bit x) fun i => IU823FO.bit (A (IU823FO.lo i)) (IU823FO.hi i)) ∧
+        IU821FO.Bounded (Internal.Coincidence b A) ∧
+          IU821FO.Card (Internal.Coincidence b A) (IU821FO.count (Internal.Coincidence b A))
+def FirstJump.Prescribed.Internal.Coincidence.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → (IU823FO.N M → IU823FO.Real M) → IU823FO.N M → Prop :=
+fun {M} b A e => ∃ s, e ≤ s ∧ Internal.Matches b (A s) e
+def FirstJump.Prescribed.Internal.Matches.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.N M → Prop :=
+fun {M} b r e => ∀ i < e, IU8114.Finite.Out b e i (IU823FO.bit r i)
+section_seven : BorelInterval →
+  ∀ {f : Tape → Tape},
+    Measurable f →
+      RR.Invariant f →
+        StrictInterval f →
+          RR.Cone fun b =>
+            ∀ (y : Tape),
+              actualDegree (f b) = actualDegree y →
+                ∀ (g : Tape), DenseOpens (jumpTape y) g → OneGeneric b g ∧ Conclusion f b y g
+@Internal.section_seven : ∀ {M : IU823FO.Model},
+  Internal.ADInterval →
+    IU823FO.AD M →
+      IU8111.DC M →
+        ∀ {F : IU823FO.Real M → M.obj},
+          RR.Internal.DegreeMap F →
+            Internal.StrictInterval F →
+              RR.Internal.OnCone fun b =>
+                ∀ (y : IU823FO.Real M),
+                  F b = IU823FO.degree y →
+                    ∀ (g : IU823FO.Real M),
+                      Internal.DenseOpens (IU8114.jump y) g → Internal.OneGeneric b g ∧ Internal.Conclusion F b y g
+consequence : BorelInterval →
+  ∀ {f : Tape → Tape},
+    Measurable f →
+      RR.Invariant f →
+        StrictInterval f →
+          RR.Cone fun b =>
+            ∀ (y : Tape),
+              actualDegree (f b) = actualDegree y → ∀ (g : Tape), MeetsDense (jumpTape y) g → Conclusion f b y g
+@Internal.consequence : ∀ {M : IU823FO.Model},
+  Internal.ADInterval →
+    IU823FO.AD M →
+      IU8111.DC M →
+        ∀ {F : IU823FO.Real M → M.obj},
+          RR.Internal.DegreeMap F →
+            Internal.StrictInterval F →
+              RR.Internal.OnCone fun b =>
+                ∀ (y : IU823FO.Real M),
+                  F b = IU823FO.degree y →
+                    ∀ (g : IU823FO.Real M), Internal.Prescribed (IU8114.jump y) g → Internal.Conclusion F b y g
+jump_cone : BorelInterval →
+  ∀ {f : Tape → Tape},
+    Measurable f → RR.Invariant f → StrictInterval f → RR.Cone fun x => actualDegree (f x) = actualDegree (jumpTape x)
+@Internal.jump_cone : ∀ {M : IU823FO.Model},
+  Internal.ADInterval →
+    IU823FO.AD M →
+      IU8111.DC M →
+        ∀ {F : IU823FO.Real M → M.obj},
+          RR.Internal.DegreeMap F →
+            Internal.StrictInterval F → RR.Internal.OnCone fun x => F x = IU823FO.degree (IU8114.jump x)
+with_random : BorelInterval →
+  RR.BorelTheorem →
+    ∀ {f : Tape → Tape},
+      Measurable f →
+        RR.Invariant f →
+          StrictInterval f →
+            RR.Cone fun b =>
+              ∀ (y : Tape),
+                actualDegree (f b) = actualDegree y →
+                  ∀ (g : Tape),
+                    MeetsDense (jumpTape y) g →
+                      Conclusion f b y g ∧
+                        RR.RandomBelow (InvariantsUniversality.Chapter8.MissingMass.join (b, g))
+                          (f (InvariantsUniversality.Chapter8.MissingMass.join (b, g)))
+@Internal.with_random : ∀ {M : IU823FO.Model},
+  Internal.ADInterval →
+    RR.Internal.ADTheorem →
+      IU823FO.AD M →
+        IU8111.DC M →
+          ∀ {F : IU823FO.Real M → M.obj},
+            RR.Internal.DegreeMap F →
+              Internal.StrictInterval F →
+                RR.Internal.OnCone fun b =>
+                  ∀ (y : IU823FO.Real M),
+                    F b = IU823FO.degree y →
+                      ∀ (g : IU823FO.Real M),
+                        Internal.Prescribed (IU8114.jump y) g →
+                          Internal.Conclusion F b y g ∧ RR.Internal.RandomBelow F (IU823FO.join b g)
+@pointwise : ∀ {y b g : Tape} {f : Tape → Tape},
+  ActualTuringLe b y →
+    ActualTuringLe (jumpTape b) y →
+      ActualTuringLe (f (InvariantsUniversality.Chapter8.MissingMass.join (b, g)))
+          (jumpTape (InvariantsUniversality.Chapter8.MissingMass.join (b, g))) →
+        MeetsDense (jumpTape y) g → Conclusion f b y g
+@Internal.pointwise : ∀ {M : IU823FO.Model} {y b g : IU823FO.Real M} {F : IU823FO.Real M → M.obj},
+  IU823FO.TLe b y →
+    IU823FO.TLe (IU8114.jump b) y →
+      (∀ (r : IU823FO.Real M), Internal.Below F (IU823FO.join b g) r → IU823FO.TLe r (IU8114.jump (IU823FO.join b g))) →
+        Internal.Prescribed (IU8114.jump y) g → Internal.Conclusion F b y g
+@constant_approx : ∀ {x y b r : Tape},
+  ActualTuringLe b y →
+    InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative y r →
+      ActualTuringLe r x → ConstantApprox b x r
+@Internal.constant_approx : ∀ {M : IU823FO.Model} {x y b r : IU823FO.Real M},
+  IU823FO.TLe b y → IU8114.MartinLof y r → IU823FO.TLe r x → Internal.ConstantApprox b x r
+@prescribed_generic : ∀ {y b g : Tape}, ActualTuringLe b y → MeetsDense (jumpTape y) g → Generic b g
+@Internal.prescribed_generic : ∀ {M : IU823FO.Model} {y b g : IU823FO.Real M},
+  IU823FO.TLe b y → Internal.Prescribed (IU8114.jump y) g → Internal.Generic b g
+@generic_jump : ∀ {b g : Tape},
+  Generic b g →
+    ActualTuringLe (jumpTape (InvariantsUniversality.Chapter8.MissingMass.join (b, g)))
+      (InvariantsUniversality.Chapter8.MissingMass.join (jumpTape b, g))
+@Internal.generic_jump : ∀ {M : IU823FO.Model} {b g : IU823FO.Real M},
+  Internal.Generic b g → IU823FO.TLe (IU8114.jump (IU823FO.join b g)) (IU823FO.join (IU8114.jump b) g)
+@dense_input : ∀ {y g : Tape}, DenseOpens y g → MeetsDense y g
+@Internal.dense_input : ∀ {M : IU823FO.Model} {y g : IU823FO.Real M}, Internal.DenseOpens y g → Internal.Prescribed y g
+@genuine : ∀ {b g : Tape}, Generic b g → OneGeneric b g
+@Internal.genuine : ∀ {M : IU823FO.Model} {b g : IU823FO.Real M}, Internal.Generic b g → Internal.OneGeneric b g
+@decision : ∀ {b g : Tape} {P : ℕ → Prop},
+  Generic b g →
+    RR.Enum.Semi (tapeOracle b) P →
+      Numerical.Check (tapeOracle (InvariantsUniversality.Chapter8.MissingMass.join (jumpTape b, g))) fun i =>
+        Meets (sectionAt P i) g
+@Internal.decision : ∀ {M : IU823FO.Model} {b g : IU823FO.Real M} {P : IU823FO.N M → Prop},
+  IU8114.Check (IU823FO.bit b) P →
+    Internal.Generic b g →
+      IU8114.Check (IU823FO.bit (IU823FO.join (IU8114.jump b) g)) fun i => Internal.Meets (Internal.instanceAt P i) g
+@finite_matches : ∀ {x b r : Tape},
+  ActualTuringLe b x →
+    InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative x r → ∃ N, ∀ e ≥ N, ¬Matches b r e
+@Internal.finite_matches : ∀ {M : IU823FO.Model} {x b r : IU823FO.Real M},
+  IU823FO.TLe b x → IU8114.MartinLof x r → ∃ N, ∀ (e : IU823FO.N M), N ≤ e → ¬Internal.Matches b r e
+row_tail : ∀ (b : Tape) (l : ℕ),
+  InvariantsUniversality.JPCube.fairHaar (⋃ j, RR.Prediction.hits (reports b) (j + l)) ≤
+    InvariantsUniversality.InvariantChoice.RelativeRandomness.fairTestBudget l
+test_semi : ∀ (b : Tape), RR.Enum.Semi (tapeOracle b) fun n => reports b (Nat.unpair n).1 (Nat.unpair n).2
+halts_iff : ∀ (b g : Tape) (i : ℕ),
+  Meets (sectionAt (question b) i) g ↔ jumpTape (InvariantsUniversality.Chapter8.MissingMass.join (b, g)) i = true
+@Internal.partial_test : ∀ {M : IU823FO.Model} (b : IU823FO.Real M),
+  IU823FO.Computes (IU823FO.bit b) (Internal.output b) ∧ ∃ W, IU8114.Enumerates (Internal.output b) W ∧ IU8114.Budget W
+@Internal.sparse : ∀ {M : IU823FO.Model} {b W : IU823FO.Real M},
+  IU8114.Enumerates (Internal.output b) W → RR.Internal.Sparse W
+@Internal.row_unique : ∀ {M : IU823FO.Model} (b : IU823FO.Real M) (e i : IU823FO.N M), Internal.UniqueAt b e i
+@Internal.question_spec : ∀ {M : IU823FO.Model} (b g : IU823FO.Real M) (i : IU823FO.N M),
+  Internal.Meets (Internal.instanceAt (Internal.question b) i) g ↔ IU8114.Halts (IU823FO.join b g) i
+'FirstJump.Prescribed.section_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstJump.Prescribed.Internal.section_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

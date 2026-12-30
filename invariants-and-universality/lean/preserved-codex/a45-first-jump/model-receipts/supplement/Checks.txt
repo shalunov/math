@@ -1,0 +1,233 @@
+def FirstJump.GenericBridge.Counted.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} b y g r =>
+  IU823FO.TLe r (IU823FO.join y g) ∧
+    (IU823FO.Computes (IU823FO.bit (IU823FO.join y g)) fun i =>
+        IU823FO.bit ((fun x => r) (IU823FO.lo i)) (IU823FO.hi i)) ∧
+      IU821FO.Bounded (FirstJump.Prescribed.Internal.Coincidence b fun x => r) ∧
+        IU821FO.Card (FirstJump.Prescribed.Internal.Coincidence b fun x => r)
+          (IU821FO.count (FirstJump.Prescribed.Internal.Coincidence b fun x => r))
+def FirstJump.OrdinaryGenericBridge.Computed : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+    InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun b y g r =>
+  InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe r
+      (InvariantsUniversality.Chapter8.MissingMass.join (y, g)) ∧
+    (InvariantsUniversality.InvariantChoice.FiniteSlices.ActualTotalRecursiveIn
+        (InvariantsUniversality.Chapter8.DegreeObstructions.tapeOracle
+          (InvariantsUniversality.Chapter8.MissingMass.join (y, g)))
+        fun i =>
+        InvariantsUniversality.Chapter8.DegreeObstructions.tapeNat ((fun x => r) (Nat.unpair i).1) (Nat.unpair i).2) ∧
+      {e | FirstJump.Prescribed.Coincidence b (fun x => r) e}.Finite
+def FirstJump.Prescribed.Internal.StrictInterval.{u} : {M : IU823FO.Model} → (IU823FO.Real M → M.obj) → Prop :=
+fun {M} F =>
+  RR.Internal.OnCone fun x =>
+    ∃ z, F x = IU823FO.degree z ∧ IU823FO.TLe x z ∧ ¬IU823FO.TLe z x ∧ IU823FO.TLe z (IU8114.jump x)
+def FirstJump.Prescribed.Internal.DenseOpens.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} z g =>
+  ∀ (p : IU823FO.N M → IU823FO.N M) (W : IU823FO.Real M),
+    IU823FO.Computes (IU823FO.bit z) p → IU8114.Enumerates p W → IU821FO.Dense W → IU821FO.AllOpen W g
+def FirstJump.Prescribed.Internal.OneGeneric.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} b g =>
+  ∀ (p : IU823FO.N M → IU823FO.N M) (W : IU823FO.Real M),
+    IU823FO.Computes (IU823FO.bit b) p →
+      IU8114.Enumerates p W →
+        ∀ (j : IU823FO.N M),
+          IU821FO.OpenAt W j g ∨ ∃ n, ∀ (x : IU823FO.Real M), IU821FO.Agree g x n → ¬IU821FO.OpenAt W j x
+def FirstJump.Prescribed.Internal.Coincidence.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → (IU823FO.N M → IU823FO.Real M) → IU823FO.N M → Prop :=
+fun {M} b A e => ∃ s, e ≤ s ∧ FirstJump.Prescribed.Internal.Matches b (A s) e
+def FirstJump.Prescribed.StrictInterval : (InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+    InvariantsUniversality.Chapter8.RawBudgetGame.Tape) →
+  Prop :=
+fun f =>
+  RR.Cone fun x =>
+    RR.Strict x (f x) ∧
+      InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe (f x)
+        (InvariantsUniversality.Chapter8.YuRawCone8114.jumpTape x)
+def FirstJump.Prescribed.DenseOpens : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun z g =>
+  ∀ (p : ℕ →. ℕ),
+    Nat.RecursiveIn (InvariantsUniversality.Chapter8.DegreeObstructions.tapeOracle z) p →
+      ∀ (n : ℕ),
+        Dense (InvariantsUniversality.InvariantChoice.RelativeRandomness.oracleEnumeratedLevel p n) →
+          g ∈ InvariantsUniversality.InvariantChoice.RelativeRandomness.oracleEnumeratedLevel p n
+def FirstJump.Prescribed.OneGeneric : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun b g =>
+  ∀ (p : ℕ →. ℕ),
+    Nat.RecursiveIn (InvariantsUniversality.Chapter8.DegreeObstructions.tapeOracle b) p →
+      ∀ (n : ℕ),
+        g ∈ InvariantsUniversality.InvariantChoice.RelativeRandomness.oracleEnumeratedLevel p n ∨
+          ∃ k,
+            Disjoint (PiNat.cylinder g k)
+              (InvariantsUniversality.InvariantChoice.RelativeRandomness.oracleEnumeratedLevel p n)
+def FirstJump.Prescribed.Coincidence : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  (ℕ → InvariantsUniversality.Chapter8.RawBudgetGame.Tape) → ℕ → Prop :=
+fun b A e => ∃ s, e ≤ s ∧ FirstJump.Prescribed.Matches b (A s) e
+FirstJump.GenericBridge.section_seven.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  (iv : FirstJump.Internal.ADInterval) (ad : IU823FO.AD M) (dc : IU8111.DC M) (hf : RR.Internal.DegreeMap F)
+  (h : FirstJump.Prescribed.Internal.StrictInterval F) :
+  RR.Internal.OnCone fun b =>
+    ∀ (y : IU823FO.Real M),
+      F b = IU823FO.degree y →
+        ∀ (g : IU823FO.Real M),
+          FirstJump.Prescribed.Internal.DenseOpens (IU8114.jump y) g →
+            FirstJump.Prescribed.Internal.OneGeneric b g ∧ FirstJump.Prescribed.Internal.Conclusion F b y g
+'FirstJump.GenericBridge.section_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.GenericBridge.with_random.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  (iv : FirstJump.Internal.ADInterval) (ad : IU823FO.AD M) (dc : IU8111.DC M) (hf : RR.Internal.DegreeMap F)
+  (h : FirstJump.Prescribed.Internal.StrictInterval F) :
+  RR.Internal.OnCone fun b =>
+    ∀ (y : IU823FO.Real M),
+      F b = IU823FO.degree y →
+        ∀ (g : IU823FO.Real M),
+          FirstJump.Prescribed.Internal.DenseOpens (IU8114.jump y) g →
+            FirstJump.Prescribed.Internal.OneGeneric b g ∧
+              FirstJump.Prescribed.Internal.Conclusion F b y g ∧ RR.Internal.RandomBelow F (IU823FO.join b g)
+'FirstJump.GenericBridge.with_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.GenericBridge.prescribed.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  (iv : FirstJump.Internal.ADInterval) (ad : IU823FO.AD M) (dc : IU8111.DC M) (hf : RR.Internal.DegreeMap F)
+  (h : FirstJump.Prescribed.Internal.StrictInterval F) :
+  RR.Internal.OnCone fun b =>
+    ∀ (y : IU823FO.Real M),
+      F b = IU823FO.degree y →
+        ∀ (g : IU823FO.Real M),
+          FirstJump.Prescribed.Internal.DenseOpens (IU8114.jump y) g →
+            FirstJump.Prescribed.Internal.OneGeneric b g ∧
+              IU823FO.TLe (IU8114.jump (IU823FO.join b g)) (IU823FO.join (IU8114.jump b) g) ∧
+                IU823FO.TLe (IU823FO.join (IU8114.jump b) g) (IU823FO.join y g) ∧
+                  (∀ (v : IU823FO.Real M),
+                      F (IU823FO.join b g) = IU823FO.degree v →
+                        ∀ (r : IU823FO.Real M),
+                          IU8114.MartinLof (IU823FO.join b g) r →
+                            IU823FO.TLe r v → FirstJump.GenericBridge.Counted b y g r) ∧
+                    ∃ r,
+                      IU8114.MartinLof (IU823FO.join b g) r ∧
+                        (∀ (v : IU823FO.Real M), F (IU823FO.join b g) = IU823FO.degree v → IU823FO.TLe r v) ∧
+                          FirstJump.GenericBridge.Counted b y g r
+'FirstJump.GenericBridge.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.OrdinaryGenericBridge.interval : FirstJump.Prescribed.BorelInterval
+'FirstJump.OrdinaryGenericBridge.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.OrdinaryGenericBridge.section_seven
+  {f : InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (hf : Measurable f) (hi : RR.Invariant f) (h : FirstJump.Prescribed.StrictInterval f) :
+  RR.Cone fun b =>
+    ∀ (y : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+      InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree (f b) =
+          InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree y →
+        ∀ (g : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+          FirstJump.Prescribed.DenseOpens (InvariantsUniversality.Chapter8.YuRawCone8114.jumpTape y) g →
+            FirstJump.Prescribed.OneGeneric b g ∧ FirstJump.Prescribed.Conclusion f b y g
+'FirstJump.OrdinaryGenericBridge.section_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.OrdinaryGenericBridge.with_random
+  {f : InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (hf : Measurable f) (hi : RR.Invariant f) (h : FirstJump.Prescribed.StrictInterval f) :
+  RR.Cone fun b =>
+    ∀ (y : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+      InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree (f b) =
+          InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree y →
+        ∀ (g : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+          FirstJump.Prescribed.DenseOpens (InvariantsUniversality.Chapter8.YuRawCone8114.jumpTape y) g →
+            FirstJump.Prescribed.OneGeneric b g ∧
+              FirstJump.Prescribed.Conclusion f b y g ∧
+                RR.RandomBelow (InvariantsUniversality.Chapter8.MissingMass.join (b, g))
+                  (f (InvariantsUniversality.Chapter8.MissingMass.join (b, g)))
+'FirstJump.OrdinaryGenericBridge.with_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.OrdinaryGenericBridge.prescribed
+  {H :
+    InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees →
+      InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees}
+  (lift : ∃ f, Measurable f ∧ RR.Lift H f)
+  (strict :
+    RR.Cone
+      (RR.At H fun x y =>
+        RR.Strict x y ∧
+          InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe y
+            (InvariantsUniversality.Chapter8.YuRawCone8114.jumpTape x))) :
+  RR.Cone fun b =>
+    ∀ (y : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+      H (InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree b) =
+          InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree y →
+        ∀ (g : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+          FirstJump.Prescribed.DenseOpens (InvariantsUniversality.Chapter8.YuRawCone8114.jumpTape y) g →
+            FirstJump.Prescribed.OneGeneric b g ∧
+              InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe
+                  (InvariantsUniversality.Chapter8.YuRawCone8114.jumpTape
+                    (InvariantsUniversality.Chapter8.MissingMass.join (b, g)))
+                  (InvariantsUniversality.Chapter8.MissingMass.join
+                    (InvariantsUniversality.Chapter8.YuRawCone8114.jumpTape b, g)) ∧
+                InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe
+                    (InvariantsUniversality.Chapter8.MissingMass.join
+                      (InvariantsUniversality.Chapter8.YuRawCone8114.jumpTape b, g))
+                    (InvariantsUniversality.Chapter8.MissingMass.join (y, g)) ∧
+                  (∀ (v : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+                      H
+                            (InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree
+                              (InvariantsUniversality.Chapter8.MissingMass.join (b, g))) =
+                          InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree v →
+                        ∀ (r : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+                          InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative
+                              (InvariantsUniversality.Chapter8.MissingMass.join (b, g)) r →
+                            InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe r v →
+                              FirstJump.OrdinaryGenericBridge.Computed b y g r) ∧
+                    ∃ r,
+                      InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative
+                          (InvariantsUniversality.Chapter8.MissingMass.join (b, g)) r ∧
+                        (∀ (v : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+                            H
+                                  (InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree
+                                    (InvariantsUniversality.Chapter8.MissingMass.join (b, g))) =
+                                InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree v →
+                              InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe r v) ∧
+                          FirstJump.OrdinaryGenericBridge.Computed b y g r
+'FirstJump.OrdinaryGenericBridge.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ModelStatement.comparison.{u} : FirstJump.Internal.ADTheorem ↔ FirstJump.StatementAudit.TheoremOne
+'FirstJump.ModelStatement.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ModelStatement.corollary.{u} : FirstJump.Internal.ADInterval ↔ FirstJump.StatementAudit.Corollary
+'FirstJump.ModelStatement.corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ModelStatement.criteria.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} :
+  FirstJump.Internal.Criteria F ↔ FirstJump.StatementAudit.Four F
+'FirstJump.ModelStatement.criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ModelStatement.signed.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} (f : RR.Internal.DegreeMap F) :
+  FirstJump.StatementAudit.IV F ↔ FirstJump.ModelStatement.SignedIV F
+'FirstJump.ModelStatement.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ModelStatement.shared.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} :
+  FirstJump.Internal.Cofinal (FirstJump.Internal.Shared F) ↔ FirstJump.StatementAudit.II F
+'FirstJump.ModelStatement.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ModelStatement.nonbase.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} :
+  FirstJump.Internal.Cofinal (FirstJump.Internal.Nonbase F) ↔ FirstJump.StatementAudit.III F
+'FirstJump.ModelStatement.nonbase' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ModelStatement.tested.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj} :
+  FirstJump.Internal.Cofinal (FirstJump.Internal.Tested F) ↔ FirstJump.StatementAudit.IV F
+'FirstJump.ModelStatement.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.ExactNames.iff.{u} {M : IU823FO.Model} {x m : IU823FO.Real M} :
+  FirstJump.Internal.LeftCE x m ↔ FirstJump.ExactNames.LeftCE x m
+'FirstJump.ExactNames.iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.graph_comparison.{u} (P : {M : IU823FO.Model} → (IU823FO.Real M → M.obj) → Prop) :
+  FirstJump.StatementAudit.ADReading P ↔
+    ∀ (M : IU823FO.Model),
+      IU823FO.AD M →
+        IU8111.DC M →
+          ∀ (H : M.obj),
+            (∀ (y : IU823FO.Real M), ∃ v, ∀ (z : M.obj), M.atPair H (IU823FO.degree y) z ↔ z = IU823FO.degree v) →
+              P fun y => IU823FO.read M H (IU823FO.degree y)
+'FirstJump.StatementAudit.graph_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.StatementAudit.iv_any_representative.{u} {M : IU823FO.Model} {F : IU823FO.Real M → M.obj}
+  (f : FirstJump.StatementAudit.MapOnDegrees F) :
+  FirstJump.StatementAudit.IV F ↔
+    FirstJump.StatementAudit.Often fun y =>
+      ∃ m,
+        FirstJump.StatementAudit.ML y m ∧
+          FirstJump.StatementAudit.IncreasingName y m ∧
+            ∀ (v : IU823FO.Real M), F y = IU823FO.degree v → FirstJump.StatementAudit.Tests y v m
+'FirstJump.StatementAudit.iv_any_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.OrdinaryStatementAudit.relative_exact (x r : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) :
+  InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative x r ↔
+    FirstJump.OrdinaryStatementAudit.Relative x r
+'FirstJump.OrdinaryStatementAudit.relative_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.OrdinaryStatementAudit.degree_exact : RR.BorelDegreeTheorem ↔ FirstJump.OrdinaryStatementAudit.BorelStatement
+'FirstJump.OrdinaryStatementAudit.degree_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstJump.OrdinaryStatementAudit.invariant_exact : FirstJump.OrdinaryStatementAudit.BorelStatement ↔ RR.BorelTheorem
+'FirstJump.OrdinaryStatementAudit.invariant_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

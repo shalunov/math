@@ -1,3 +1,5 @@
+> Historical internal interfaces at the earlier checkpoint. The complete final proof is now in [ADMain](FirstJump/ADMain.lean) and [ADClient](FirstJump/ADClient.lean); see [MODEL.md](MODEL.md) for the completed route.
+
 # Internal coordination for the first jump
 
 This is an interface note, not an additional axiom list. All module names below are existing files of this private checkpoint or the pinned public A.4.3. Use the Lean and Mathlib versions in ABI.md. Internal clients need only the monograph stock and RR objects. Keep the quantifiers over a possibly nonstandard model.

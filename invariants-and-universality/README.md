@@ -2,7 +2,7 @@
 
 [![Lean partial](https://img.shields.io/badge/Lean-partial%20formalization-blue.svg)](lean/)
 
-**Lean coverage: [431 of 433 numbered results](lean/Recent-coverage.md).** The remaining whole printed results are §13.B.2 and A.4.5; the Borel-lift version of A.4.5 is fully checked, while the arbitrary-map AD+DC reverse implication remains unfinished.
+**Lean coverage: [432 of 433 numbered results](lean/Recent-coverage.md).** Only §13.B.2 remains open in Lean.
 
 This research monograph develops a restriction theory for countable Friedman–Stanley jumps. Its fiber theorem characterizes when every Borel homomorphism from a given jump must have one fiber carrying a prescribed smaller jump. A universal smooth-fiber extension keeps the acting group and its stabilizers. Finite traces then give exact degree preservation for each countable Friedman–Stanley jump, the hyperfinite product $E_3$, and Shani’s pointwise countable product $E_\Pi$. The same fixed-degree assertion fails for some countable bases.
 
@@ -12,7 +12,7 @@ Theorem A.1.3 proves that every Borel action of a countable nilpotent-by-polycyc
 
 Edition XII adds three written results to [Appendix A.4–A.5](Source/edition-xi-appendix.tex): relative randomness under invariant extensions, with the negative answer to Sacks’s degree-invariant Post problem (A.4.3); perfect finite-join spectra on Turing cones (A.4.4); and hyperfiniteness for Grigorchuk actions with scattered singular rays (A.5.3). The complete statements of all three are Lean-checked, including [both settings of A.4.3 and the Sacks corollary](lean/preserved-codex/a43-relative-randomness/README.md). Lean verification is distinct from independent specialist review. They do not settle Martin’s or Weiss’s full conjecture.
 
-Edition XIII adds [A.4.5](Source/edition-xiii-first-jump.tex), a four-way equivalence detecting domination of the first Turing jump by two open tests. With A.4.3 this excludes strict intermediate invariant functions between the identity and the first jump on a cone, under ZF+AD+DC and in ZFC for Borel lifts. Its Borel case and several arbitrary-map components are Lean-checked; the general reverse implication remains unfinished. The result does not claim the full conjecture or priority for the Borel interval conclusion.
+Edition XIII adds [A.4.5](Source/edition-xiii-first-jump.tex), a four-way equivalence detecting domination of the first Turing jump by two open tests. With A.4.3 this excludes strict intermediate invariant functions between the identity and the first jump on a cone, under ZF+AD+DC and in ZFC for Borel lifts. Its complete Borel-lift and arbitrary-map AD+DC versions, including the interval and prescribed-generic conclusions, are [Lean-checked](lean/preserved-codex/a45-first-jump/README.md). The result does not claim the full conjecture or priority for the Borel interval conclusion.
 
 The original 424-target formalization program is unchanged. The separate problem and credit ledger has 130 indexed entries and counts 89 full distinct answers; these figures do not count the companion results as solutions of either full conjecture. The ledger separates prior-only deductions, absorbed claims, and scoped results. It is not a claim of publication priority or a count of independent proof methods.
 

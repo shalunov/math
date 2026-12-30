@@ -1,0 +1,31 @@
+# Section 7 at a prescribed generic
+
+Private review checkpoint. The subject is lines 827–860 of `martin/first-successor/2026-12-30/first-jump.tex` and the corresponding audit, read at `original manuscript checkpoint` revision `0ab11dc04a6ae2c4e722aa258edc30776b540ee8`. The earlier Coding components are unchanged. This archive contains only the §7 component and its verification files. The local source commit is `f7c0a5b2b23becfd43010826ae6f0cd5c4e95605`.
+
+## Entry points
+
+Use `import FirstJump.Prescribed` for both readings. The combined entry module imports the two leaf modules. The internal branch alone is available with `import FirstJump.Prescribed.Native` on the stock and RR path without Mathlib. The ordinary branch alone is available with `import FirstJump.Prescribed.Literal`.
+
+- `FirstJump.Prescribed.section_seven` takes `BorelInterval`, a measurable lift, ordinary `RR.Invariant`, and the cone of strict growth bounded by the jump.
+- `FirstJump.Prescribed.Internal.section_seven` takes `ADInterval`, the model's `AD M` and `DC M`, `RR.Internal.DegreeMap F`, and the analogous strict interval hypothesis.
+- `seven/Receiver.lean` exhibits both client proofs with **fully expanded interval inputs**. The interval inputs are the full two-way dichotomies on a cone under the non-strict interval hypotheses. The proof eliminates the identity alternative at a common upper bound. It does not assume the jump equation at a particular generic extension. Both main results remain parameterized by the interval theorem as requested.
+- The two `with_random` variants additionally take the published `RR.BorelTheorem` or `RR.Internal.ADTheorem`. These variants intersect the cone with the cone supplied by A.4.3. They use the finite-verifier version of dense opens. The `dense_input` and `genuine` lemmas convert to the native statement. To use these variants with the public proofs, pass `RR.borel` or `RR.Internal.ad` from the corresponding public modules. This package checks against the published statement types. It does not build those two publication endpoints.
+
+The received definitions and inferred signatures are in `seven/evidence/Receiver.txt`. For any sufficiently high base b and every representative y of the output at b, the prescribed tape g meets the dense opens c.e. in the jump of y. The conclusions are relative 1-genericity over b, the two reductions
+`(b ⊕ g)′ ≤T b′ ⊕ g ≤T y ⊕ g`, and the constant approximation for **every** eligible random r. The ordinary upper bound on r is `ActualTuringLe r (f (join (b,g)))`. The internal definition `Below F (join b g) r` uses a representative of the actual output degree at that extension. The theorem makes no assertion of randomness for g and gives no bound for an arbitrary approximation.
+
+## Proof details
+
+**Genericity.** An ordinary finite word uses a length and a binary mask. The proof converts in both directions between c.e. word families and the monograph's `oracleEnumeratedLevel`. Density is topological and the avoidance alternative is a disjoint prefix cylinder. The arbitrary-model proof uses `IU8114.Enumerates`, `IU821FO.Dense` and `IU821FO.OpenAt`. A positive verifier or a disjoint cylinder makes a dense open decidable at the jump. A least successful search along the prescribed tape settles the question.
+
+**Jump.** The ordinary construction uses the original `jumpTape`, `stack`, `Numerical.Valid`, `records_exact` and `RR.Compiler.stack_pr`. A certificate supported below a prefix transfers to every extension. The model proof uses `IU8114.HaltCert`, `Finite.Verified` and the oracle row bound. All indices and searches in that branch are internal to `IU823FO.Model`.
+
+**Partial rows.** In the ordinary reading `Matches b r e` means every input i < e evaluates in `exprAt e` to `tapeNat r i`, so all outputs are defined and binary. The proof applies the existing `RR.Prediction.prediction` to the uniformly semidecidable matching masks. At level l, only rows e ≥ l+2 are charged. `row_tail` bounds this union by `fairTestBudget l` = 2^(-l-1). In the model, the input-output relation is exactly `IU8114.Finite.Out`. The component proves uniqueness on arbitrary programs by internal induction over code and recursion counter. All finitely many individual certificates for a defined partial prefix have an internal common bound. The resulting computable enumerator emits a canonical word only once as a set element at each permitted length, giving `RR.Internal.Sparse.budget`. The constant approximation has a uniform stage-and-bit computation. Its coincidence set is finite in the ordinary reading and both bounded and counted by `IU821FO.Card` internally.
+
+## Reproduction and evidence
+
+Use Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`, and the public repository `shalunov/math` at `770747973d3b438194ff8a0ca5c55c2ee43d281f`. The public object path is the A.4.3 build directory under `invariants-and-universality/lean/preserved-codex/a43-relative-randomness`. The local release and dependency-tree contents are excluded from the archive. The materialized stock files are checked against the monograph's `stock.tsv`.
+
+With Lean on PATH, set `FIRSTJUMP_BOOK` to the absolute public repository root and `FIRSTJUMP_MATHLIB` to the absolute Mathlib checkout with cached object files and Lake packages. Set `FIRSTJUMP_PROVIDERS` only for a nondefault public object path. Run `bash seven/replay.sh all` from the archive root. The `build` and `kernel` modes split this check. With no public build available, the optional `cold` mode builds the 174 required public Lean sources first, using the existing Mathlib cache. The cold path is supplied for convenience. The recorded checks used the pinned A.4.3 providers built in this workspace.
+
+`seven/evidence` contains source and object SHA-256 manifests, the checked receiver signatures, the named replay log, the fresh kernel replay log and the local declaration table. The named checker replayed 12 modules. The independent `Atlas.lean` utility checked 21,575 declarations including 144 local declarations in an empty kernel environment and compared their types. Only `propext`, `Classical.choice` and `Quot.sound` occur as axioms in the closure. The utility is external to all proof modules.

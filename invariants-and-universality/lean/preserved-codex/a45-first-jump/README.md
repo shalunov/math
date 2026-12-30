@@ -1,8 +1,14 @@
 # First-jump integration
 
-Theorem A.4.5 (Edition XIII), checked formalization to date. The Borel-lift theorem, the interval corollary and the prescribed-generic conclusion have been proved in Lean. The arbitrary-map AD theorem remains open in this integration. The general internal reverse implication remains open, so no whole-result coverage credit is claimed.
+Theorem A.4.5 (Edition XIII), complete formalization. Theorem 1, the first-jump interval corollary, strict interval and prescribed-generic consequence are proved for both the internal AD+DC model and the ordinary Borel-lift reading. Both printed readings are kernel-checked with only the three standard Lean axioms.
 
-## Exact statement
+## Arbitrary degree maps under AD and DC
+
+Import `FirstJump.ADMain`. The entry points are `FirstJump.Internal.first_jump`, `interval`, `strict_interval` and `prescribed`. The two main statements are [ADTheorem and ADInterval](FirstJump/InternalSpec.lean). The theorem has exactly the monograph's arbitrary model, AD, DC and ordinary degree map, followed by domination of the identity on a cone. For the interval result the hypothesis bounds the map by the jump on the same cone. The proof uses the first conclusion of A.4.3 only on the strict branch.
+
+[ADClient](FirstJump/ADClient.lean) checks the statements directly on a total functional graph on the degrees. Its `two_tests` version quantifies over every local representative and uses arbitrary signed rational approximants and actual null differences. The fourth condition in `theorem1` uses the equivalent nonnegative version with a local representative. The [model guide](MODEL.md) and [§6 comparison](RECOVERY.md) describe the proof and the quarter-threshold specialization. This is a statement about the internal objects of each monograph model.
+
+## Borel lifts
 
 Import `FirstJump.Theorem`. The public declarations of this module are `FirstJump.borel : BorelTheorem`, `FirstJump.borel_interval : BorelInterval` and `FirstJump.borel_strict_interval`. The fully expanded types are checked again in [MainClient.lean](FirstJump/MainClient.lean) and printed in [the client log](receipts/MainClient.log). The four clauses are separate definitions in that client, and their equivalences are proved by `MainClient.theorem1`. The hypothesis on H is the existence of a measurable lift and domination of the identity on a cone. H acts on actual quotient degrees. No monotonicity, realizer for invariance or uniform choice of the test indices is required.
 
@@ -22,7 +28,7 @@ The oracle programs use index n for written level n + 1. The left-c.e. name uses
 
 The private source and audit were read at original manuscript checkpoint revision `0ab11dc04a6ae2c4e722aa258edc30776b540ee8` under `martin/first-successor/2026-12-30`. SHA-256 of first-jump.tex is `f2e2992ad7eb83af74da45774fd253f76a45e0f5ab54f626a781ac500a6c757e`. SHA-256 of first-jump-audit.md is `41fcbbca2f1b36231acd20e3b8f9902453af455b5bc75f2516c291e2714385ac`. The public pin, stock pin, Lean and Mathlib versions are in [ABI.md](ABI.md).
 
-From a clean copy of this directory on x86-64 Linux with git, curl, zstd, make, tar, unzip and Python 3, run:
+From a clean copy of this directory on x86-64 Linux with git, curl, zstd, make, tar, unzip and Python 3, run
 
 ```bash
 sha256sum -c RELEASE.sha256
@@ -36,26 +42,30 @@ bash verify_model.sh
 bash build_model_providers.sh
 bash build_model_scalar.sh
 bash verify_receivers.sh
+bash build_model_transfer_majorants.sh
+bash build_model_shifted.sh
+bash build_model_compatibility.sh
+bash build_model_majorants_adapter.sh
+bash verify_selection.sh
+bash build_model_audit.sh
+bash verify_comparison.sh
+bash build_model_prescribed.sh
+bash verify_supplement.sh
+bash build_model_estimates.sh
+bash verify_ad.sh
 sha256sum -c receipts/Objects.sha256
 sha256sum -c receipts/Export.sha256
 sha256sum -c model-receipts/receiver/Export.sha256 model-receipts/readback/Export.sha256
+sha256sum -c model-receipts/{selection,supplement,ad}/Export.sha256
 ```
 
-The original archive sources are now uncompressed, under [providers](providers/). The transport manifest checks these public source directories; original archive digests and manifests are kept as historical evidence, not as downloadable or required archives. Proof bodies are unchanged. The pinned public dependencies are fetched by the bootstrap. The build uses the Estimates producer's providers.sh for three temporary Brouwer import changes, replacing umbrella imports with explicit imports without changing proof bodies. The MIT license and original vendor sources are included in the Majorants source tree. No second full cold rebuild was performed for publication; original check receipts are reproduced here verbatim except the compression removal for the dependency table and corresponding packaging manifest updates. The independent run is optional for readers who only want source hashes. Do not mistake the source-only copy for a fresh rebuild.
+The bootstrap fetches the pinned public sources and dependencies. All original source providers and original checker receipts are included as ordinary files under [providers](providers/), verified by [provider-sources.sha256](provider-sources.sha256). The two archive-provenance tables preserve the original transport hashes as historical evidence. No source archive is required for the integrated public build. The build uses the Estimates producer's providers.sh for three temporary Brouwer import changes. These replace umbrella imports with explicit imports without changing proof bodies. The MIT license and original vendor sources are inside the Majorants provider. The earlier compat.sh and BrouwerImports.lean experiment is unused. All 17 Shifted object hashes agree with its standalone receipt.
 
 The core source checkpoint is `78ddcfbf02682bd428db3cb543deed893b5ebcf7` in the integration checkpoint. [Source.sha256](receipts/Source.sha256) records the baseline sources with two subsequent script changes. The bootstrap now requests the full Mathlib cache before Coding and the Shifted build verifies the original object hashes. [Rebuild.txt](receipts/Rebuild.txt) records an isolated rebuild of all 35 receiving modules from the provider objects. All 129 object hashes agreed. [Named.txt](receipts/Named.txt) covers all 35 integration modules. [Kernel.txt](receipts/Kernel.txt) records fresh replay and type comparison for 63,339 declarations, including 2,308 in 121 FirstJump modules. The dependency table is [terms.tsv](receipts/terms.tsv). The exporter regenerates the large NDJSON locally. Its digest is [Export.sha256](receipts/Export.sha256). [Roots.tsv](receipts/Roots.tsv) records the requested 22 theorems and one definition. [Independent.txt](receipts/Independent.txt) records acceptance by Lean, Nanoda and Lean4Lean on 59,670 exported declarations. The only axioms are propext, Classical.choice and Quot.sound.
 
-## Model boundary
-
-[InternalSpec.lean](FirstJump/InternalSpec.lean) states the two arbitrary-map targets over IU823FO.Model with AD M, DC M and RR.Internal.DegreeMap. They are definitions of targets. [AD.lean](FirstJump/AD.lean) proves the first implication and the reduction of the interval case to shared randomness. [INTERNAL.md](INTERNAL.md) gives the internal provider interfaces. The ambient Borel theorem above does not settle these targets.
-
-[MODEL.md](MODEL.md) documents a further development of Section 6. The internal forward chain and the Section 6 recovery through the jump are checked. [EstimateReceiver.recover](FirstJump/EstimateReceiver.lean) uses the internal Minima, Coding and Scalar providers. The included later internal Transfer, Majorants, Shifted and compatibility/grid adapters establish the actual family and grid stages; final quantitative estimate integration and whole reverse implication are not included as completed claims. The ordinary theorem makes no use of these hypotheses.
+For the final model theorem see [the signature and axiom checks](model-receipts/ad/ADChecks.txt), [fresh replay](model-receipts/ad/Fresh.txt), [named replay](model-receipts/ad/Named.txt) and [independent export verification](model-receipts/ad/Independent.txt). The exact increment over the selection proof is recorded in [the model source manifest](model-receipts/ad/Source.sha256). The earlier isolated model rebuild covers 175 modules. The final proof adds 63 modules from the pinned Estimates producer and the two entry modules ADMain and ADClient.
 
 
-## Additional independently checked internal components
+## Source-only publication
 
-Source-only checkpoints: [Minima](providers/FirstJump-Minima-Internal/), [Coding](providers/FirstJump-Coding-Internal/), [Scalar](providers/FirstJump-Scalar-Internal/), [Transfer](providers/FirstJump-Transfer-Internal/), [Majorants](providers/FirstJump-Majorants-Internal/), [Shifted](providers/FirstJump-Shifted-Internal/), [Transfer compatibility](providers/FirstJump-Transfer-Compatibility/), and [Majorants receiver adapter](providers/FirstJump-Majorants-Receiver/). Each contains its exact Lean modules and checker receipts. The selected-family construction and adapters use the actual model providers; they are not in themselves the remaining general theorem. For independently checked component reproduction, follow the corresponding package recipes with sibling public source paths and the explicitly pinned A.4.3 provider. The integrated Borel route above is the supported complete reproduction (some original standalone producer commands still refer to historical archive transport, whose contents are now the sibling source directories).
-
-## Scope of publication verification
-
-Original integration file manifest and source archive checks were verified before unpacking. Every published Lean file has identical bytes to its original verified checkpoint. Original hashes are retained in `ORIGINAL-PROVENANCE.sha256`; those rows describing packaging-only changes are historical, not assertions about the transformed public file. Where a package manifest has a suffix `.original`, it records the exact prior manifest, while the current manifest describes the unpacked release. Receipt digests concern their original checker execution. No new all-source cold build or final arbitrary-model theorem is claimed.
+The original final integration and Estimates archive hashes, nested manifests and earlier provider source hashes were verified before unpacking. The final publication adds the exact completed internal theorem, the final estimates, statement audit and prescribed-generic providers. No Lean proof body changed in this publication step; the only transport changes are public source-directory paths, documentation, manifest adaptations and lossless decompression of two dependency tables. The original checkpoint manifests and all proof-check receipts are preserved. No redundant all-source cold rebuild was performed for publication. The completed internal proof uses actual model AD+DC, not an ambient axiom of determinacy or selection of global representatives. 
