@@ -1,0 +1,52 @@
+CohenCut.many_cuts.{u} {M : Model} (ad : AD M) (A : Real M) : OnCone (Many A)
+CohenCut.theorem_8_11_5.{u} {M : Model} (A y K : Real M) (a : KCut A y K) (x : Real M)
+  (z : degree x = degree y ∨ ∃ r, ArithmeticRandom y r ∧ degree x = degree (join y r)) (V s : Real M)
+  (p : degree x = degree (join V s)) (u : MartinLof (jump (jump V)) s) :
+  degree (jump (jump (join V K))) = degree (join (jump (jump V)) K) ∧
+    degree (join (jump (jump V)) K) = degree (join (jump (jump V)) y) ∧
+      degree (join (jump (jump V)) y) = degree (jump (jump (join V y))) ∧
+        (degree (join V y) = degree x →
+            degree (join (jump (jump V)) K) = degree (jump (jump x)) ∧
+              degree (join (jump (jump V)) K) = degree (join (jump (jump V)) s) ∧ MartinLof (jump (jump V)) s) ∧
+          (¬TLe y V → ¬TLe K (jump (jump V)))
+'CohenCut.many_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CohenCut.theorem_8_11_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CohenCut.KCut.{u} : {M : Model} → Real M → Real M → Real M → Prop :=
+fun {M} A y c =>
+  TLe A c ∧ TLe c y ∧ ¬TLe y c ∧ ∃ B G, degree B = degree c ∧ degree (join B G) = degree y ∧ OneGeneric B G ∧ conull B G
+def CohenCut.OneGeneric.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} B G => ∀ (U : Real M), TLe U B → ∀ (i : N M), CohenAssembly.regular (OpenAt U i) G
+def CohenCut.conull.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} B G => ∃ E, Small E ∧ ∀ (r : Real M), ¬AllOpen E r → recovers B G r
+def CohenCut.recovers.{u} : {M : Model} → Real M → Real M → Real M → Prop :=
+fun {M} B G r =>
+  ∀ (V s : Real M),
+    TLe V (join (join B G) r) →
+      TLe s (join (join B G) r) →
+        MartinLof (jump (jump V)) s → TLe (join B G) (join V s) → TLe G (join (jump (jump V)) B)
+def CohenCut.ArithmeticRandom.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} Y r =>
+  ∀ (y : Real M), degree y = degree Y → ∀ (H : M.obj), (Arith y fun z x => M.mem z.v H) → FairNull M H → ¬M.mem r.v H
+inductive CohenCut.Arith.{u} : {M : Model} → Real M → (Real M → N M → Prop) → Prop
+number of parameters: 2
+constructors:
+CohenCut.Arith.test : ∀ {M : Model} {Y : Real M} {p : N M → Prop}, Check (Listing.Null M) p → Arith Y fun x i => p i
+CohenCut.Arith.tape : ∀ {M : Model} {Y : Real M}, Arith Y fun r i => bit r i = 1
+CohenCut.Arith.oracle : ∀ {M : Model} {Y x : Real M}, TLe x Y → Arith Y fun x_1 i => bit x i = 1
+CohenCut.Arith.level : ∀ {M : Model} {Y : Real M} (d : N M), Arith Y fun r i => levelTruth Y r d i
+CohenCut.Arith.neg : ∀ {M : Model} {Y : Real M} {P : Real M → N M → Prop}, Arith Y P → Arith Y fun r i => ¬P r i
+CohenCut.Arith.both : ∀ {M : Model} {Y : Real M} {P Q : Real M → N M → Prop},
+  Arith Y P → Arith Y Q → Arith Y fun r i => P r i ∧ Q r i
+CohenCut.Arith.pre : ∀ {M : Model} {Y : Real M} {P : Real M → N M → Prop} {f : Fn M},
+  Arith Y P → Computes (Listing.Null M) f → Arith Y fun r i => P r (f i)
+CohenCut.Arith.exN : ∀ {M : Model} {Y : Real M} {P : Real M → N M → N M → Prop},
+  (Arith Y fun r i => P r (lo i) (hi i)) → Arith Y fun r i => ∃ j, P r i j
+def CohenCut.levelTruth.{u} : {M : Model} → Real M → Real M → N M → N M → Prop :=
+fun {M} Y r d i =>
+  ∃ H, entry M H 0 = join Y r ∧ (∀ (j : N M), j < d → entry M H (S j) = jump (entry M H j)) ∧ bit (entry M H d) i = 1
+def CohenCut.Many.{u} : {M : Model} → Real M → Real M → Prop :=
+fun {M} A y =>
+  ∃ H,
+    (∀ (i : N M), KCut A y (entry M H i)) ∧
+      ∀ (i j : N M),
+        i ≠ j → degree (entry M H i) ≠ degree (entry M H j) ∧ degree (join (entry M H i) (entry M H j)) = degree y

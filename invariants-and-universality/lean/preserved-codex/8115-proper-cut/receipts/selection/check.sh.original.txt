@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Warm incremental check only. No bootstrap, no earlier modules recompiled.
+set -euo pipefail
+cd "$(dirname "$0")"
+source env.sh
+lean --version | grep -F eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+if test -e "$DROOT/mathlib/.git"; then
+  test "$(git -C "$DROOT/mathlib" rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+else
+  (cd "$DROOT/mathlib"; sha256sum --quiet -c "$IHDIR/evidence/Mathlib.sha256")
+fi
+(cd "$PRE"; sha256sum --quiet -c "$IHDIR/evidence/FirstJump.sha256")
+(cd "$RROOT/build"; sha256sum --quiet -c "$IHDIR/evidence/RR.sha256")
+(cd "$IROOT";sha256sum --quiet -c "$IHDIR/evidence/Upper.sha256")
+sha256sum --quiet -c SHA256SUMS
+sha256sum --quiet -c evidence/Sources.sha256
+if grep -Enw 'sorry|admit|axiom|unsafe|opaque|native_decide' CohenInternal/*.lean InternalClient.lean Statement.lean; then exit 1; fi
+mkdir -p build/CohenInternal
+while read -r m; do
+  out="build/CohenInternal/$m.olean"
+  if [[ ! -e "$out" ]]; then
+    lean -j3 -DwarningAsError=true -o "$out" "CohenInternal/$m.lean"
+  fi
+  grep -F "  $out" evidence/Modules.sha256 | sha256sum --quiet -c -
+done <modules.txt
+sha256sum --quiet -c evidence/Modules.sha256
+lean -j3 -DwarningAsError=true InternalClient.lean >build/InternalClient.txt
+cmp evidence/InternalClient.txt build/InternalClient.txt
+lean -j3 -DwarningAsError=true Statement.lean >build/Statement.txt
+cmp evidence/Statement.txt build/Statement.txt
+test "$(grep -c '^#print axioms' InternalClient.lean)" = "$(grep -Ec 'depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]' build/InternalClient.txt)"
+if [[ ${1:-} == --named ]]; then
+  LEAN_NUM_THREADS=1 leanchecker --verbose CohenInternal >build/Named.txt 2>&1
+  echo 'Named incremental kernel replay exit 0' >>build/Named.txt
+  diff -u <(sort evidence/Named.txt) <(sort build/Named.txt)
+fi
+echo 'Internal hidden base client, module digests and axiom checks passed'
