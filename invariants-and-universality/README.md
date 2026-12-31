@@ -2,9 +2,9 @@
 
 *Borel reductions, invariant choice and embeddings*
 
-[![Lean 439/462 indexed](https://img.shields.io/badge/Lean-439%2F462%20indexed%20results-green.svg)](lean/)
+[![Lean 439/463 indexed](https://img.shields.io/badge/Lean-439%2F463%20indexed%20results-green.svg)](lean/)
 
-**[89 open problems answered in full; 25 partial or restricted answers](Count-and-scope.md)**
+**[88 open problems answered in full; 25 partial or restricted answers](Count-and-scope.md)**
 
 [Read the monograph (PDF)](Invariants-and-Universality.pdf) · [Full index of open problems and solutions (PDF)](Invariants-and-Universality.pdf#nameddest=chapter*.3) · [Notation and terminology](Invariants-and-Universality.pdf#nameddest=notation-guide) · [Abstract](Abstract.txt) · [TeX sources](Source/)
 
@@ -30,9 +30,10 @@ The proof puts countably many analytic coarsenings into canonical form simultane
 | [Lutz–Siskind, Question 4](https://arxiv.org/abs/2305.19646v3) | Under the axiom of determinacy (AD), an ultrafilter on the Turing degrees that is an image of Martin measure and has Martin measure as an image must equal Martin measure (the ultrafilter of sets containing a Turing cone). | §8.3 |
 | [Jaffe, Conjecture 1.1](https://arxiv.org/abs/2207.14239) | Attainment on both sides of the coupling duality for Borel equivalence relations with both marginals fixed. | Corollary 10.6.2 and its following application |
 | [Grebík–Higgins, Question 6.1](https://arxiv.org/abs/2411.08797v1) | Finite Borel asymptotic dimension is $\boldsymbol{\Sigma}^1_2$-complete even for hyperfinite forests of maximum degree at most three. | Theorem A.1.1 |
-| [Thornton, Problem 43 (complexity conjecture)](https://arxiv.org/abs/2507.03972v1) | In the weak topology, the set of squares in the Lebesgue automorphism group is $\boldsymbol{\Sigma}^1_1$-complete. | Theorem A.2.1 |
 | [Sacks's degree-invariant Post problem, as stated by Walsh](https://doi.org/10.1017/bsl.2025.10137) | No single oracle enumeration index chooses a Turing degree invariantly and strictly between the input degree and its jump on every input. | Theorem A.4.3 |
 | [Huynh–Mohar–Šámal–Thomassen–Wood, §7](https://arxiv.org/abs/2109.00327v1) | One countable bounded-degree host contains every countable subcubic planar graph as an induced subgraph; the construction works for each fixed finite degree bound. | Theorem 17.14.1 |
+
+Theorem A.2.1 also gives the complete-analytic complexity of squares in the Lebesgue automorphism group, already solved (Thornton, private communication), by direct deduction from [Foreman–Rudolph–Weiss (2011), Theorem 7](https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n3-p07-p.pdf#page=11) using the two-tower argument; Kunde’s theorem permits weakly mixing tower bases. Theorem A.2.2 gives a continuous reduction of conjugacy of ergodic automorphisms to square-rootability among automorphisms mixing of every order, even for the leash topology. The unrestricted deduction is not counted as a newly resolved open problem.
 
 ### Selected partial answers to major open problems
 
