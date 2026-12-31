@@ -7,3 +7,5 @@ for pass in 1 2 3; do
   grep '^Output written' "$name.log" || true
 done
 grep -E 'Warning|Overfull|^!' "$name.log" || true
+# Refresh the stable theorem map for the exact newly rendered PDF.
+python3 theorem-links.py generate "$name.aux" "$name.pdf" theorem-links.json

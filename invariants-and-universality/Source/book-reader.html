@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invariants and Universality — theorem reader</title>
+<style>
+html,body{margin:0;width:100%;height:100%;font-family:system-ui,sans-serif}
+body{display:flex;flex-direction:column;background:#fff;color:#222}
+header{padding:.65rem .8rem;background:#f4f6fa;border-bottom:1px solid #aab4c5}
+#status{margin:.25rem 0;overflow-wrap:anywhere}
+a{color:#0645ad;margin-right:.8rem}
+iframe{flex:1 1 auto;width:100%;border:0;min-height:0}
+[hidden]{display:none!important}
+.error{color:#960013}
+</style>
+</head>
+<body>
+<header>
+<strong>Invariants and Universality</strong>
+<p id="status" role="status" aria-live="polite">Checking the current PDF and theorem link…</p>
+<a id="canonical" hidden>Open current canonical PDF</a>
+<a id="direct" target="_blank" rel="noopener" hidden>Open verified PDF at named destination</a>
+<a id="page" target="_blank" rel="noopener" hidden>Open exact PDF at page</a>
+<a id="latest" href="https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf">Latest canonical PDF on GitHub</a>
+<noscript>JavaScript is needed for stable theorem links. Use the latest canonical PDF and the printed page from your citation.</noscript>
+</header>
+<iframe id="viewer" title="Invariants and Universality PDF reader" hidden></iframe>
+<script>
+"use strict";
+const status = document.getElementById("status");
+const frame = document.getElementById("viewer");
+const canonical = document.getElementById("canonical");
+const direct = document.getElementById("direct");
+const pageLink = document.getElementById("page");
+const repo = "https://api.github.com/repos/shalunov/math/contents/";
+const root = "invariants-and-universality/";
+const file = "Invariants-and-Universality.pdf";
+const mapFile = "theorem-links.json";
+const encoder = new TextEncoder();
+const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,"0")).join("");
+async function digest(name, bytes) { return hex(await crypto.subtle.digest(name, bytes)); }
+async function blobHash(bytes) {
+  const prefix = encoder.encode("blob " + bytes.byteLength + "\0");
+  const whole = new Uint8Array(prefix.length + bytes.byteLength);
+  whole.set(prefix); whole.set(new Uint8Array(bytes), prefix.length);
+  return digest("SHA-1", whole);
+}
+async function checkedFetch(url, headers = {}) {
+  const response = await fetch(url, {cache:"no-store",headers});
+  if (!response.ok) throw Error("Could not retrieve current file (HTTP " + response.status + ").");
+  return response;
+}
+async function currentBlob(path) {
+  const url = new URL(repo + path);
+  url.searchParams.set("ref","main");
+  const result = await (await checkedFetch(url, {Accept:"application/vnd.github.object+json"})).json();
+  if (typeof result.sha !== "string") throw Error("Could not confirm the current repository version.");
+  return result.sha;
+}
+function fail(error) {
+  status.className = "error";
+  status.textContent = "The theorem link could not be verified. " + error.message +
+    " Please refresh later, or open the canonical PDF on GitHub and use the printed page in your citation.";
+  frame.hidden = true;
+  canonical.hidden = true;
+  direct.hidden = true;
+  pageLink.hidden = true;
+}
+async function read() {
+  const query = new URLSearchParams(location.search);
+  const labels = [...query.getAll("label"), ...query.getAll("theorem")];
+  const numbers = query.getAll("number");
+  if (labels.length + numbers.length > 1 ||
+      [...query.keys()].some(x => x !== "label" && x !== "theorem" && x !== "number"))
+    throw Error("Supply one stable location label or one current printed result number.");
+  const mapBytes = await (await checkedFetch(new URL(mapFile,location.href))).arrayBuffer();
+  const map = JSON.parse(new TextDecoder().decode(mapBytes));
+  if (map.schema !== 1) throw Error("Unexpected theorem-map version.");
+  const [livePdf, liveMap, localMap] = await Promise.all([
+    currentBlob(root + file),
+    currentBlob(root + "Source/" + mapFile),
+    blobHash(mapBytes)
+  ]);
+  if (livePdf !== map.pdf.git_blob || liveMap !== localMap)
+    throw Error("The deployed reader is not yet synchronized with the current PDF.");
+  let number = null, target = null;
+  if (labels.length) {
+    if (Object.prototype.hasOwnProperty.call(map.aliases,labels[0]))
+      number = map.aliases[labels[0]];
+    else if (Object.prototype.hasOwnProperty.call(map.locations,labels[0]))
+      target = map.locations[labels[0]];
+    else
+      throw Error("Unknown or retired stable location label.");
+  } else if (numbers.length) {
+    number = numbers[0];
+  }
+  if (number !== null) {
+    if (!Object.prototype.hasOwnProperty.call(map.results,number))
+      throw Error("Unknown printed result number.");
+    target = map.results[number];
+  }
+  const pdfURL = new URL(file,location.href);
+  pdfURL.searchParams.set("sha",map.pdf.sha256);
+  const response = await checkedFetch(pdfURL);
+  if (!(response.headers.get("content-type") || "").toLowerCase().startsWith("application/pdf"))
+    throw Error("The hosted file is not being served as a PDF.");
+  const bytes = await response.arrayBuffer();
+  if (bytes.byteLength !== map.pdf.bytes || await digest("SHA-256",bytes) !== map.pdf.sha256)
+    throw Error("The hosted PDF does not match the verified theorem map.");
+  // Recheck freshness after the download in case a new release appeared meanwhile.
+  const [lastPdf,lastMap] = await Promise.all([
+    currentBlob(root + file),currentBlob(root + "Source/" + mapFile)
+  ]);
+  if (lastPdf !== livePdf || lastMap !== liveMap)
+    throw Error("A new version was published during the check. Please refresh.");
+  const blobURL = URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+  canonical.href = new URL(file,location.href).href;
+  canonical.hidden = false;
+  const namedURL = new URL(blobURL);
+  if (target) namedURL.hash = "nameddest=" + encodeURIComponent(target.destination);
+  direct.href = namedURL.href;
+  direct.hidden = target === null;
+  if (target) {
+    const physicalURL = new URL(blobURL);
+    physicalURL.hash = "page=" + target.physical_page;
+    pageLink.href = physicalURL.href;
+    pageLink.hidden = false;
+    const description = number !== null ? "Result " + number :
+      (target.kind === "section" ? "Section" : target.kind === "equation" ? "Equation" : "Book location");
+    status.textContent = description + ", printed page " + target.printed_page +
+      " (PDF page " + target.physical_page + "). Current verified PDF." +
+      (target.precision === "page" ? " Opens at the verified page rather than an inherited earlier anchor." : "");
+  } else {
+    status.textContent = "Current verified PDF (" + map.pdf.pages + " pages).";
+  }
+  // PDF.js receives the exact bytes already checked above; retaining the parent
+  // document keeps the same-origin blob URL alive. The full viewer supports
+  // scrolling and navigation through all pages of the book.
+  addEventListener("pagehide",event=>{if (!event.persisted) URL.revokeObjectURL(blobURL);});
+  addEventListener("pageshow",event=>{if (event.persisted) location.reload();});
+  const viewerURL = new URL("pdfjs/web/viewer.html",location.href);
+  viewerURL.searchParams.set("file",blobURL);
+  if (target) viewerURL.hash = "nameddest=" + encodeURIComponent(target.destination);
+  frame.src = viewerURL.href;
+  frame.hidden = false;
+}
+read().catch(fail);
+</script>
+</body>
+</html>
