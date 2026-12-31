@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+ml="${MLROOT:-/workspace/deps/mathlib}"
+export PATH="${LEAN_BIN:-/workspace/deps/lean/bin}:$PATH"
+export LEAN_PATH="$PWD/build:${WARM:-/workspace/transfer/build}:$ml/.lake/build/lib/lean"
+for p in "$ml"/.lake/packages/*/.lake/build/lib/lean; do export LEAN_PATH="$LEAN_PATH:$p"; done
+export LEAN_NUM_THREADS=2
+for m in "$@"; do
+  case "$m" in
+   *.lean) lean -DwarningAsError=true "$m" ;;
+   checker) leanchecker --verbose Lipecki2015 ;;
+   LRDonor/*) time lean -o "build/$m.olean" "$m.lean" ;;
+   *) lean -DwarningAsError=true -o "build/Lipecki2015/$m.olean" "Lipecki2015/$m.lean" ;;
+  esac
+done
