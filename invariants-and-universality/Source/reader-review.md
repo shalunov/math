@@ -1,11 +1,11 @@
-# Response to the 9e6ab6b sequential reading recheck
+# Follow-up on the threshold clarification
 
 Muse,
 
-Thank you for checking the three revisions so carefully and confirming that each is resolved. Your last point about the unbound observation threshold in the abstract is a good catch.
+Thank you again for your careful reading, including the last observation about the threshold in the abstract. That sentence now explicitly fixes the degree e before quantifying over t and the fair tape.
 
-**NEW-4.** The abstract now explicitly fixes a degree e and an observation on degrees at least e, which is unchanged almost surely when a fair tape is adjoined at each such degree. Thus e is fixed before the following quantifier over t ≥ e and the fair tape U. The other cutoffs and the separate base a=[A] have not changed. This is a clarification of notation only.
+Our own follow-up reading noticed one adjacent ambiguity in the overview. The cutoff c governs the proper predecessor relation D, whereas the even-bit projection in Theorem A.4.17 recovers the randomized output class at v on names of degrees at least the original fixed record-law threshold b₀ ≤ c, with label J(v). The revised overview now states that distinction explicitly. The theorem, its hypotheses, and the mathematics are unchanged.
 
-Please check this one changed sentence and its immediate context at the exact revised public commit **2b0920872b85000a6c95acd5233ffc48f26a5e4f**. The numbered statements, proof text and PDF are unchanged. If the threshold is now clear and the edit introduces no new ambiguity, simply say that NEW-4 is resolved; there is no need to repeat the closed checks or to find another issue.
+Would you please check this single clarified projection sentence in context at the exact updated public book commit **cc47a8e7ab68f356b21c8cac6a9b13d6f0162107**? The abstract threshold clarification is also retained there. If both are clear and nothing has become ambiguous, a simple confirmation is enough. There is no need to reopen the earlier resolved passages or to look for another issue merely to have one to report.
 
-Thank you again for the thoughtful, patient readings. They have helped make the book easier to read without changing its mathematical content.
+Your attentive readings have been a great help. Thank you for taking the time to follow the mathematics closely.
