@@ -6,30 +6,35 @@
 <title>Invariants and Universality — theorem reader</title>
 <style>
 html,body{margin:0;width:100%;height:100%;font-family:system-ui,sans-serif}
-body{display:flex;flex-direction:column;background:#fff;color:#222}
-header{padding:.65rem .8rem;background:#f4f6fa;border-bottom:1px solid #aab4c5}
-#status{margin:.25rem 0;overflow-wrap:anywhere}
-a{color:#0645ad;margin-right:.8rem}
-iframe{flex:1 1 auto;width:100%;border:0;min-height:0}
+body{height:100dvh;display:flex;flex-direction:column;background:#fff;color:#222;overflow:hidden}
+header{position:relative;z-index:1;display:flex;align-items:center;gap:.5rem;padding:.3rem .65rem;background:#f4f6fa;border-bottom:1px solid #aab4c5;font-size:.875rem;min-height:2rem}
+#status{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}
+details{flex:none;position:relative}
+summary{cursor:pointer;padding:.3rem .2rem;white-space:nowrap;color:#0645ad}
+nav{position:absolute;right:0;top:100%;width:max-content;max-width:min(19rem,calc(100vw - 1.5rem));padding:.4rem .65rem;border:1px solid #aab4c5;border-radius:.25rem;background:white;box-shadow:0 2px 8px #0002}
+nav a{display:block;color:#0645ad;padding:.5rem 0;overflow-wrap:anywhere}
+iframe{flex:1 1 auto;width:100%;border:0;min-height:0;display:block}
 [hidden]{display:none!important}
 .error{color:#960013}
 </style>
 </head>
 <body>
 <header>
-<strong>Invariants and Universality</strong>
-<p id="status" role="status" aria-live="polite">Checking the current PDF and theorem link…</p>
+<p id="status" role="status" aria-live="polite">Checking current PDF…</p>
+<details id="pdfLinks"><summary>PDF links</summary><nav aria-label="Alternative PDF links">
 <a id="canonical" hidden>Open current canonical PDF</a>
 <a id="direct" target="_blank" rel="noopener" hidden>Open verified PDF at named destination</a>
 <a id="page" target="_blank" rel="noopener" hidden>Open exact PDF at page</a>
 <a id="latest" href="https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf">Latest canonical PDF on GitHub</a>
-<noscript>JavaScript is needed for stable theorem links. Use the latest canonical PDF and the printed page from your citation.</noscript>
+</nav></details>
 </header>
+<noscript>JavaScript is needed for stable theorem links. Use the PDF links menu and the printed page in your citation.</noscript>
 <iframe id="viewer" title="Invariants and Universality PDF reader" hidden></iframe>
 <script>
 "use strict";
 const status = document.getElementById("status");
 const frame = document.getElementById("viewer");
+const pdfLinks = document.getElementById("pdfLinks");
 const canonical = document.getElementById("canonical");
 const direct = document.getElementById("direct");
 const pageLink = document.getElementById("page");
@@ -66,6 +71,7 @@ function fail(error) {
   canonical.hidden = true;
   direct.hidden = true;
   pageLink.hidden = true;
+  pdfLinks.open = true;
 }
 async function read() {
   const query = new URLSearchParams(location.search);
@@ -128,11 +134,14 @@ async function read() {
     pageLink.hidden = false;
     const description = number !== null ? "Result " + number :
       (target.kind === "section" ? "Section" : target.kind === "equation" ? "Equation" : "Book location");
-    status.textContent = description + ", printed page " + target.printed_page +
-      " (PDF page " + target.physical_page + "). Current verified PDF." +
+    status.textContent = description + " · p. " + target.printed_page +
+      (target.precision === "page" ? " (page only)" : "");
+    status.title = "Current verified PDF, printed page " + target.printed_page +
+      " (PDF page " + target.physical_page + ")." +
       (target.precision === "page" ? " Opens at the verified page rather than an inherited earlier anchor." : "");
   } else {
-    status.textContent = "Current verified PDF (" + map.pdf.pages + " pages).";
+    status.textContent = "Invariants and Universality";
+    status.title = "Current verified PDF (" + map.pdf.pages + " pages).";
   }
   // PDF.js receives the exact bytes already checked above; retaining the parent
   // document keeps the same-origin blob URL alive. The full viewer supports
@@ -141,7 +150,12 @@ async function read() {
   addEventListener("pageshow",event=>{if (event.persisted) location.reload();});
   const viewerURL = new URL("pdfjs/web/viewer.html",location.href);
   viewerURL.searchParams.set("file",blobURL);
-  if (target) viewerURL.hash = "nameddest=" + encodeURIComponent(target.destination);
+  // Override the document's initial outline mode. The viewer processes
+  // the zoom and sidebar settings before scrolling to the named destination.
+  const viewerOptions = new URLSearchParams({pagemode:"none"});
+  if (matchMedia("(max-width: 700px)").matches) viewerOptions.set("zoom","page-width");
+  if (target) viewerOptions.set("nameddest",target.destination);
+  viewerURL.hash = viewerOptions.toString();
   frame.src = viewerURL.href;
   frame.hidden = false;
 }
