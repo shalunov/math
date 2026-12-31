@@ -1,0 +1,649 @@
+def LeastPred.input : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+    InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape :=
+fun A G R =>
+  InvariantsUniversality.Chapter8.MissingMass.join (InvariantsUniversality.Chapter8.MissingMass.join (A, G), R)
+def LeastPred.Runs : ℕ →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun e X Y =>
+  InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.MatchesTape
+    (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt e) X Y
+def LeastPred.readBit : ℕ →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape :=
+fun e X n =>
+  if
+      InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.Evaluates
+        (InvariantsUniversality.Chapter8.DegreeObstructions.tapeNat X)
+        (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt e) n 1 then
+    true
+  else false
+def LeastPred.Fails : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+    InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+      ℕ →
+        ℕ →
+          ℕ →
+            InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+              InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun A G R i j k V S =>
+  LeastPred.Runs i (LeastPred.input A G R) V ∧
+    LeastPred.Runs j (LeastPred.input A G R) S ∧
+      LeastPred.Runs k (LeastPred.input A V S) G ∧
+        InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative
+            (InvariantsUniversality.Chapter8.MissingMass.join (A, V)) S ∧
+          ¬InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe G
+              (InvariantsUniversality.Chapter8.MissingMass.join (A, V))
+def LeastPred.failure : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+    ℕ → ℕ → ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape :=
+fun A G i j k => {R | ∃ V S, LeastPred.Fails A G R i j k V S}
+def LeastPred.Recovers : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun A G R =>
+  ∀ (V S : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+    InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe V (LeastPred.input A G R) →
+      InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe S (LeastPred.input A G R) →
+        InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative
+            (InvariantsUniversality.Chapter8.MissingMass.join (A, V)) S →
+          InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe G (LeastPred.input A V S) →
+            InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe G
+              (InvariantsUniversality.Chapter8.MissingMass.join (A, V))
+def LeastPred.EffectiveOpen : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun A U =>
+  ∃ p,
+    Nat.RecursiveIn (InvariantsUniversality.Chapter8.DegreeObstructions.tapeOracle A) p ∧
+      ∃ j, U = InvariantsUniversality.InvariantChoice.RelativeRandomness.oracleEnumeratedLevel p j
+def LeastPred.Large : InvariantsUniversality.Chapter8.RawBudgetGame.Word →
+  Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun W T =>
+  T ⊆ InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder W ∧
+    MeasurableSet T ∧
+      9 / 10 *
+          InvariantsUniversality.JPCube.fairHaar.real (InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder W) <
+        InvariantsUniversality.JPCube.fairHaar.real T
+@[reducible] def LeastPred.deg : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees :=
+fun X => InvariantsUniversality.Chapter8.DegreeObstructions.actualDegree X
+def LeastPred.Below : InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees →
+  InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees → Prop :=
+fun v w =>
+  ∃ V W,
+    LeastPred.deg V = v ∧ LeastPred.deg W = w ∧ InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe V W
+def LeastPred.supDegree : InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees →
+  InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees →
+    InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees :=
+Quotient.lift₂ (fun X Y => LeastPred.deg (InvariantsUniversality.Chapter8.MissingMass.join (X, Y)))
+  LeastPred.supDegree._proof_1
+def LeastPred.RandomOver : InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun v S => ∃ V, LeastPred.deg V = v ∧ InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative V S
+def LeastPred.bases : InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees →
+  InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees →
+    Set InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees :=
+fun a x => {v | a ≤ v ∧ ∃ S, LeastPred.RandomOver v S ∧ v ⊔ LeastPred.deg S = x}
+def LeastPred.Internal.input.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M :=
+fun {M} A G R => IU823FO.join (IU823FO.join A G) R
+def LeastPred.Internal.Runs.{u} : {M : IU823FO.Model} → IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} e X Y => IU8114.Finite.Implements X e (IU823FO.bit Y)
+def LeastPred.Internal.Fails.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M →
+    IU823FO.Real M →
+      IU823FO.Real M → IU823FO.N M → IU823FO.N M → IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} A G R i j k V Z =>
+  LeastPred.Internal.Runs i (LeastPred.Internal.input A G R) V ∧
+    LeastPred.Internal.Runs j (LeastPred.Internal.input A G R) Z ∧
+      LeastPred.Internal.Runs k (LeastPred.Internal.input A V Z) G ∧
+        IU8114.MartinLof (IU823FO.join A V) Z ∧ ¬IU823FO.TLe G (IU823FO.join A V)
+def LeastPred.Internal.failure.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.N M → IU823FO.Real M → Prop :=
+fun {M} A G e R =>
+  ∃ V Z, LeastPred.Internal.Fails A G R (IU823FO.lo e) (IU823FO.lo (IU823FO.hi e)) (IU823FO.hi (IU823FO.hi e)) V Z
+def LeastPred.Internal.Recovers.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} A G R =>
+  ∀ (V Z : IU823FO.Real M),
+    IU823FO.TLe V (LeastPred.Internal.input A G R) →
+      IU823FO.TLe Z (LeastPred.Internal.input A G R) →
+        IU8114.MartinLof (IU823FO.join A V) Z →
+          IU823FO.TLe G (LeastPred.Internal.input A V Z) → IU823FO.TLe G (IU823FO.join A V)
+def LeastPred.Internal.Below.{u} : {M : IU823FO.Model} → M.obj → M.obj → Prop :=
+fun {M} u v => ∃ U V, IU823FO.degree U = u ∧ IU823FO.degree V = v ∧ IU823FO.TLe U V
+def LeastPred.Internal.Base.{u} : {M : IU823FO.Model} → M.obj → M.obj → M.obj → Prop :=
+fun {M} a x v =>
+  LeastPred.Internal.Below a v ∧
+    ∃ V Z, IU823FO.degree V = v ∧ IU8114.MartinLof V Z ∧ IU823FO.degree (IU823FO.join V Z) = x
+def LeastPred.Internal.Least.{u} : {M : IU823FO.Model} → M.obj → M.obj → M.obj → Prop :=
+fun {M} a x y =>
+  LeastPred.Internal.Base a x y ∧ ∀ (v : M.obj), LeastPred.Internal.Base a x v → LeastPred.Internal.Below y v
+def LeastPred.Internal.Large.{u} : {M : IU823FO.Model} → IU823FO.N M → (IU823FO.Real M → Prop) → Prop :=
+fun {M} w P =>
+  ∃ n,
+    IU823FO.lo w ≤ n ∧
+      IU821FO.Local n P ∧
+        ¬IU821FO.stretch (RR.Internal.Reading.amt P (IU8114.sample w) (IU823FO.lo w) n) (IU823FO.S (IU823FO.lo w)) ≤
+            IU821FO.pow n
+def LeastPred.committed : (ℕ → ℕ → Prop) →
+  (ℕ → ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape) →
+    ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape :=
+fun ok U n => ⋃ j, ⋃ (_ : ok n j), U n j
+def LeastPred.Internal.committed.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → IU823FO.N M → Prop) →
+    (IU823FO.N M → IU823FO.N M → IU823FO.N M) → IU823FO.N M → IU823FO.Real M → Prop :=
+fun {M} ok U i x => ∃ j, ok i j ∧ IU821FO.InCyl x (U i j)
+def LeastPred.Internal.hits.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → IU823FO.N M → Prop) →
+    (IU823FO.N M → IU823FO.N M → IU823FO.N M) →
+      (IU823FO.N M → IU823FO.N M → IU823FO.Real M → Prop) → IU823FO.Real M → IU823FO.N M → IU823FO.Real M → Prop :=
+fun {M} ok U T G i x => ∃ j, ok i j ∧ IU821FO.InCyl G (U i j) ∧ T i j x
+def LeastPred.Internal.EffectiveOpen.{u} : {M : IU823FO.Model} → IU823FO.Real M → (IU823FO.Real M → Prop) → Prop :=
+fun {M} A P =>
+  ∃ p W j,
+    IU823FO.Computes (IU823FO.bit A) p ∧ IU8114.Enumerates p W ∧ ∀ (x : IU823FO.Real M), P x ↔ IU821FO.OpenAt W j x
+def LeastPred.Internal.reader.{u} : {M : IU823FO.Model} → M.obj → M.obj → M.obj :=
+fun {M} a x => IU823FO.pick a (LeastPred.Internal.Least a x)
+def LeastPred.Internal.Printed.{u} : {M : IU823FO.Model} → IU823FO.Real M → Prop :=
+fun {M} A =>
+  (∀ (G : IU823FO.Real M),
+      FirstJump.Prescribed.Internal.OneGeneric A G → FirstJump.Internal.Shifted.AE (LeastPred.Internal.Recovers A G)) ∧
+    ∃ B,
+      IU821FO.Dense B ∧
+        ∀ (G : IU823FO.Real M),
+          IU821FO.AllOpen B G →
+            FirstJump.Internal.Shifted.AE fun R =>
+              LeastPred.Internal.Least (IU823FO.degree A) (IU823FO.degree (LeastPred.Internal.input A G R))
+                (IU823FO.degree (IU823FO.join A G))
+def LeastPred.reader : InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees →
+  InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees →
+    InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees :=
+fun a x => if h : ∃ y, IsLeast (LeastPred.bases a x) y then h.choose else a
+def LeastPred.Printed : InvariantsUniversality.Chapter8.RawBudgetGame.Tape → Prop :=
+fun A =>
+  (∀ (G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+      FirstJump.Prescribed.OneGeneric A G →
+        ∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+          LeastPred.Recovers A G R) ∧
+    ∀ᶠ (G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) in
+      residual InvariantsUniversality.Chapter8.RawBudgetGame.Tape,
+      ∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+        IsLeast (LeastPred.bases (LeastPred.deg A) (LeastPred.deg (LeastPred.input A G R)))
+          (LeastPred.deg (InvariantsUniversality.Chapter8.MissingMass.join (A, G)))
+def LeastPred.small : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+    ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape :=
+fun A G i j k b w l a =>
+  {R |
+    R ∈ LeastPredecessor.Upper.cell b w ∧
+      ∃ V S,
+        LeastPred.Fails A G R i j k V S ∧
+          InvariantsUniversality.JPCube.fairHaar
+              (LeastPredecessor.Upper.hit
+                (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt k)
+                (InvariantsUniversality.Chapter8.MissingMass.join (A, V)) a G) <
+            InvariantsUniversality.InvariantChoice.RelativeRandomness.fairTestBudget l}
+def LeastPred.Internal.marginDepth.{u} : {M : IU823FO.Model} → IU823FO.N M → IU823FO.N M → IU823FO.N M :=
+fun {M} w k => IU823FO.plus (IU823FO.plus (FirstJump.Internal.Shifted.seven M) (IU823FO.S k)) (IU823FO.lo w)
+def LeastPred.Internal.nine.{u} : (M : IU823FO.Model) → IU823FO.N M :=
+fun M => IU823FO.S (IU821FO.pow (IU823FO.S (FirstJump.Internal.Shifted.two M)))
+LeastPred.runs_iff (X Y : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) :
+  (∃ e, LeastPred.Runs e X Y) ↔ InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe Y X
+LeastPred.Runs.read {i : ℕ} {X Y : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (r : LeastPred.Runs i X Y) :
+  LeastPred.readBit i X = Y
+LeastPred.read_measurable (e : ℕ) : Measurable (LeastPred.readBit e)
+LeastPred.failure_iff {A G R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} {i j k : ℕ} :
+  R ∈ LeastPred.failure A G i j k ↔
+    LeastPred.Fails A G R i j k (LeastPred.readBit i (LeastPred.input A G R))
+      (LeastPred.readBit j (LeastPred.input A G R))
+LeastPred.measurable_failure (A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) (i j k : ℕ) :
+  MeasurableSet (LeastPred.failure A G i j k)
+LeastPred.recovers_iff {A G R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} :
+  LeastPred.Recovers A G R ↔ ∀ (i j k : ℕ), R ∉ LeastPred.failure A G i j k
+LeastPred.ae_recovers_iff (A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) :
+  (∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+      LeastPred.Recovers A G R) ↔
+    ∀ (i j k : ℕ), InvariantsUniversality.JPCube.fairHaar (LeastPred.failure A G i j k) = 0
+LeastPred.localize {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (h :
+    ¬∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+        LeastPred.Recovers A G R) :
+  ∃ i j k W, FirstJump.Shifted.High W (LeastPred.failure A G i j k)
+LeastPred.effective_meets {A : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} {P : ℕ → Prop}
+  (p : RR.Enum.Semi (InvariantsUniversality.Chapter8.DegreeObstructions.tapeOracle A) P) :
+  LeastPred.EffectiveOpen A {x | FirstJump.Prescribed.Meets P x}
+LeastPred.meet_open {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (g : FirstJump.Prescribed.OneGeneric A G)
+  {U : Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (h : LeastPred.EffectiveOpen A U)
+  (p : ∀ (l : ℕ), ∃ x ∈ PiNat.cylinder G l, x ∈ U) : G ∈ U
+LeastPred.meet_committed.{u_1} {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (g : FirstJump.Prescribed.OneGeneric A G) {ι : Type u_1} {commit : ι → Prop}
+  {U : ι → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (op : LeastPred.EffectiveOpen A (⋃ j, ⋃ (_ : commit j), U j))
+  (s : ∀ (l : ℕ), ∃ j, commit j ∧ (U j).Nonempty ∧ U j ⊆ PiNat.cylinder G l) : ∃ j, commit j ∧ G ∈ U j
+LeastPred.meet_prefix {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (g : FirstJump.Prescribed.OneGeneric A G) {P : ℕ → Prop}
+  (e : RR.Enum.Semi (InvariantsUniversality.Chapter8.DegreeObstructions.tapeOracle A) P)
+  (s : ∀ (w : ℕ), FirstJump.Prescribed.Fits G w → ∃ x, FirstJump.Prescribed.Fits x w ∧ FirstJump.Prescribed.Meets P x) :
+  FirstJump.Prescribed.Meets P G
+LeastPred.meet_or_avoid {U : Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (h : IsOpen U) :
+  ∀ᶠ (g : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) in
+    residual InvariantsUniversality.Chapter8.RawBudgetGame.Tape, g ∈ U ∨ ∃ n, Disjoint (PiNat.cylinder g n) U
+LeastPred.generic_residual (A : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) :
+  ∀ᶠ (G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) in
+    residual InvariantsUniversality.Chapter8.RawBudgetGame.Tape, FirstJump.Prescribed.OneGeneric A G
+LeastPred.limsup_mass {W : InvariantsUniversality.Chapter8.RawBudgetGame.Word}
+  {T : ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (t : ∀ (n : ℕ), LeastPred.Large W (T n)) :
+  9 / 10 * InvariantsUniversality.JPCube.fairHaar.real (InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder W) ≤
+    InvariantsUniversality.JPCube.fairHaar.real {r | ∃ᶠ (n : ℕ) in Filter.atTop, r ∈ T n}
+LeastPred.limsup_hits {W : InvariantsUniversality.Chapter8.RawBudgetGame.Word}
+  {E : Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  {T : ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (p : MeasurableSet E)
+  (h : FirstJump.Shifted.High W E) (t : ∀ (n : ℕ), LeastPred.Large W (T n)) :
+  ∃ r ∈ E, ∃ᶠ (n : ℕ) in Filter.atTop, r ∈ T n
+LeastPred.names (v : InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees) : ∃ X, LeastPred.deg X = v
+LeastPred.below_iff {X Y : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} :
+  LeastPred.Below (LeastPred.deg X) (LeastPred.deg Y) ↔
+    InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe X Y
+LeastPred.degree_le {X Y : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} :
+  LeastPred.deg X ≤ LeastPred.deg Y ↔ InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe X Y
+LeastPred.degree_sup (X Y : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) :
+  LeastPred.deg X ⊔ LeastPred.deg Y = LeastPred.deg (InvariantsUniversality.Chapter8.MissingMass.join (X, Y))
+LeastPred.random_iff {V S : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} :
+  LeastPred.RandomOver (LeastPred.deg V) S ↔
+    InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative V S
+LeastPred.least_of_recovers {A G R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (h : LeastPred.Recovers A G R)
+  (r :
+    InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative
+      (InvariantsUniversality.Chapter8.MissingMass.join (A, G)) R) :
+  IsLeast (LeastPred.bases (LeastPred.deg A) (LeastPred.deg (LeastPred.input A G R)))
+    (LeastPred.deg (InvariantsUniversality.Chapter8.MissingMass.join (A, G)))
+LeastPred.simultaneous_least {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (p :
+    ∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+      LeastPred.Recovers A G R) :
+  ∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+    LeastPred.Recovers A G R ∧
+      IsLeast (LeastPred.bases (LeastPred.deg A) (LeastPred.deg (LeastPred.input A G R)))
+        (LeastPred.deg (InvariantsUniversality.Chapter8.MissingMass.join (A, G)))
+LeastPred.Internal.Runs.le.{u} {M : IU823FO.Model} {X Y : IU823FO.Real M} {e : IU823FO.N M}
+  (r : LeastPred.Internal.Runs e X Y) : IU823FO.TLe Y X
+LeastPred.Internal.runs_iff.{u} {M : IU823FO.Model} (X Y : IU823FO.Real M) :
+  (∃ e, LeastPred.Internal.Runs e X Y) ↔ IU823FO.TLe Y X
+LeastPred.Internal.failureD.{u} {M : IU823FO.Model} (A G : IU823FO.Real M) :
+  IU821FO.ChoiceDef M (LeastPred.Internal.failure A G)
+LeastPred.Internal.recovers_iff.{u} {M : IU823FO.Model} {A G R : IU823FO.Real M} :
+  LeastPred.Internal.Recovers A G R ↔ ∀ (e : IU823FO.N M), ¬LeastPred.Internal.failure A G e R
+LeastPred.Internal.ae_recovers_iff.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (A G : IU823FO.Real M) :
+  FirstJump.Internal.Shifted.AE (LeastPred.Internal.Recovers A G) ↔
+    ∀ (e b : IU823FO.N M), IU821FO.Thin (LeastPred.Internal.failure A G e) b
+LeastPred.Internal.localize.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} (ad : IU823FO.AD M)
+  (h : ¬FirstJump.Internal.Shifted.AE (LeastPred.Internal.Recovers A G)) :
+  ∃ e w, FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w
+LeastPred.Internal.meet_open.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {j : IU823FO.N M}
+  (g : FirstJump.Prescribed.Internal.OneGeneric A G) {p : IU823FO.Fn M} {B : IU823FO.Real M}
+  (d : IU823FO.Computes (IU823FO.bit A) p) (h : IU8114.Enumerates p B)
+  (s : ∀ (n : IU823FO.N M), ∃ X, IU821FO.Agree G X n ∧ IU821FO.OpenAt B j X) : IU821FO.OpenAt B j G
+LeastPred.Internal.meet_prefix.{u} {M : IU823FO.Model} {A G : IU823FO.Real M}
+  (g : FirstJump.Prescribed.Internal.OneGeneric A G) {P : IU823FO.N M → Prop} (e : IU8114.Check (IU823FO.bit A) P)
+  (s : ∀ (w : IU823FO.N M), IU821FO.InCyl G w → ∃ X, IU821FO.InCyl X w ∧ FirstJump.Prescribed.Internal.Meets P X) :
+  FirstJump.Prescribed.Internal.Meets P G
+LeastPred.Internal.open_bank.{u} {M : IU823FO.Model} (A : IU823FO.Real M) :
+  ∃ B,
+    ∀ (p : IU823FO.N M → IU823FO.N M) (W : IU823FO.Real M),
+      IU823FO.Computes (IU823FO.bit A) p →
+        IU8114.Enumerates p W →
+          ∀ (j : IU823FO.N M), ∃ i, ∀ (x : IU823FO.Real M), IU821FO.OpenAt W j x ↔ IU821FO.OpenAt B i x
+LeastPred.Internal.generic_residual.{u} {M : IU823FO.Model} (A : IU823FO.Real M) :
+  ∃ B, IU821FO.Dense B ∧ ∀ (G : IU823FO.Real M), IU821FO.AllOpen B G → FirstJump.Prescribed.Internal.OneGeneric A G
+LeastPred.Internal.below_iff.{u} {M : IU823FO.Model} {X Y : IU823FO.Real M} :
+  LeastPred.Internal.Below (IU823FO.degree X) (IU823FO.degree Y) ↔ IU823FO.TLe X Y
+LeastPred.Internal.base_iff.{u} {M : IU823FO.Model} {V : IU823FO.Real M} {a x : M.obj} :
+  LeastPred.Internal.Base a x (IU823FO.degree V) ↔
+    LeastPred.Internal.Below a (IU823FO.degree V) ∧ ∃ Z, IU8114.MartinLof V Z ∧ IU823FO.degree (IU823FO.join V Z) = x
+LeastPred.Internal.least_unique.{u} {M : IU823FO.Model} {a x y z : M.obj} (p : LeastPred.Internal.Least a x y)
+  (q : LeastPred.Internal.Least a x z) : y = z
+LeastPred.Internal.least_of_recovers.{u} {M : IU823FO.Model} {A G R : IU823FO.Real M}
+  (h : LeastPred.Internal.Recovers A G R) (r : IU8114.MartinLof (IU823FO.join A G) R) :
+  LeastPred.Internal.Least (IU823FO.degree A) (IU823FO.degree (LeastPred.Internal.input A G R))
+    (IU823FO.degree (IU823FO.join A G))
+LeastPred.Internal.simultaneous_least.{u} {M : IU823FO.Model} {A G : IU823FO.Real M}
+  (p : FirstJump.Internal.Shifted.AE (LeastPred.Internal.Recovers A G)) :
+  FirstJump.Internal.Shifted.AE fun R =>
+    LeastPred.Internal.Recovers A G R ∧
+      LeastPred.Internal.Least (IU823FO.degree A) (IU823FO.degree (LeastPred.Internal.input A G R))
+        (IU823FO.degree (IU823FO.join A G))
+LeastPred.Internal.cylinder_mass.{u} {M : IU823FO.Model} {m n : IU823FO.N M} (x : IU823FO.Real M) (h : m ≤ n) :
+  IU821FO.stretch (RR.Internal.Reading.amt RR.Internal.Reading.universeSet x m n) m = IU821FO.pow n
+LeastPred.Internal.quarter.{u} {M : IU823FO.Model} {k a b : IU823FO.N M}
+  (h :
+    IU823FO.plus (IU821FO.stretch (RR.Internal.Listing.Lottery.times (FirstJump.Internal.Shifted.hundred M) a) k) b ≤
+      IU821FO.stretch b k) :
+  IU821FO.stretch a (FirstJump.Internal.Shifted.two M) ≤ b
+LeastPred.Internal.price_exception.{u} {M : IU823FO.Model} {k m n : IU823FO.N M} {U : IU823FO.Real M}
+  (x : IU823FO.Real M) (l : m ≤ n)
+  (h :
+    IU823FO.plus
+        (IU821FO.stretch
+          (RR.Internal.Listing.Lottery.times (FirstJump.Internal.Shifted.hundred M)
+            (RR.Internal.Reading.amt (IU821FO.stage U 0 n) x m n))
+          k)
+        (RR.Internal.Reading.amt RR.Internal.Reading.universeSet x m n) ≤
+      IU821FO.stretch (RR.Internal.Reading.amt RR.Internal.Reading.universeSet x m n) k) :
+  IU821FO.stretch (RR.Internal.Reading.amt (IU821FO.stage U 0 n) x m n) (IU823FO.S (IU823FO.S m)) ≤ IU821FO.pow n
+LeastPred.Internal.halves.{u} {M : IU823FO.Model} {m n a b t : IU823FO.N M} (p : t ≤ IU823FO.plus a b)
+  (u : IU821FO.stretch a (IU823FO.S m) ≤ n) (v : IU821FO.stretch b (IU823FO.S m) ≤ n) : IU821FO.stretch t m ≤ n
+LeastPred.Internal.price_scale.{u} {M : IU823FO.Model} {P : IU823FO.Real M → Prop} {m n t : IU823FO.N M}
+  (p : IU821FO.Region M P) (l : IU821FO.Local m P) (e : m ≤ n)
+  (u : IU821FO.stretch (IU821FO.size P n) t ≤ IU821FO.pow n) : IU821FO.stretch (IU821FO.size P m) t ≤ IU821FO.pow m
+LeastPred.Internal.large_not_thin.{u} {M : IU823FO.Model} {w : IU823FO.N M} {P T : IU823FO.Real M → Prop}
+  (z : FirstJump.Internal.Shifted.NearFull P w) (d : IU821FO.Region M T) (t : LeastPred.Internal.Large w T) :
+  ¬IU821FO.Thin (fun x => P x ∧ T x) (IU823FO.S (IU823FO.S (IU823FO.lo w)))
+LeastPred.Internal.limsup_from_subsets.{u} {M : IU823FO.Model} {w : IU823FO.N M} {P : IU823FO.Real M → Prop}
+  (ad : IU823FO.AD M) {F : IU823FO.N M → IU823FO.Real M → Prop} (d : IU821FO.Region M P)
+  (p : FirstJump.Internal.Shifted.NearFull P w) (f : IU821FO.ChoiceDef M F)
+  (t :
+    ∀ (i : IU823FO.N M), ∃ L, IU821FO.Region M L ∧ LeastPred.Internal.Large w L ∧ ∀ (x : IU823FO.Real M), L x → F i x) :
+  ∃ x, P x ∧ ∀ (i : IU823FO.N M), ∃ j, i ≤ j ∧ F j x
+LeastPred.Internal.limsup_hits.{u} {M : IU823FO.Model} {w : IU823FO.N M} {P : IU823FO.Real M → Prop} (ad : IU823FO.AD M)
+  {F : IU823FO.N M → IU823FO.Real M → Prop} (d : IU821FO.Region M P) (p : FirstJump.Internal.Shifted.NearFull P w)
+  (f : IU821FO.ChoiceDef M F) (t : ∀ (i : IU823FO.N M), LeastPred.Internal.Large w (F i)) :
+  ∃ x, P x ∧ ∀ (i : IU823FO.N M), ∃ j, i ≤ j ∧ F j x
+LeastPred.meet_searches {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} {ok : ℕ → ℕ → Prop}
+  {U : ℕ → ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (g : FirstJump.Prescribed.OneGeneric A G)
+  (op : ∀ (n : ℕ), LeastPred.EffectiveOpen A (LeastPred.committed ok U n))
+  (near :
+    ∀ (n : ℕ) (τ : InvariantsUniversality.Chapter8.RawBudgetGame.Word),
+      G ∈ InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder τ →
+        ∃ j, ok n j ∧ (U n j).Nonempty ∧ U n j ⊆ InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder τ)
+  (n : ℕ) : ∃ j, ok n j ∧ G ∈ U n j
+LeastPred.readout {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} {i j k : ℕ}
+  {W : InvariantsUniversality.Chapter8.RawBudgetGame.Word} {ok : ℕ → ℕ → Prop}
+  {U T : ℕ → ℕ → Set InvariantsUniversality.Chapter8.RawBudgetGame.Tape} (g : FirstJump.Prescribed.OneGeneric A G)
+  (h : FirstJump.Shifted.High W (LeastPred.failure A G i j k))
+  (op : ∀ (n : ℕ), LeastPred.EffectiveOpen A (LeastPred.committed ok U n))
+  (near :
+    ∀ (n : ℕ) (τ : InvariantsUniversality.Chapter8.RawBudgetGame.Word),
+      G ∈ InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder τ →
+        ∃ q, ok n q ∧ (U n q).Nonempty ∧ U n q ⊆ InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder τ)
+  (mass : ∀ (n q : ℕ), ok n q → LeastPred.Large W (T n q)) :
+  ∃ R V S, LeastPred.Fails A G R i j k V S ∧ ∃ᶠ (n : ℕ) in Filter.atTop, ∃ q, ok n q ∧ G ∈ U n q ∧ R ∈ T n q
+LeastPred.localized_counterexample {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape}
+  (h :
+    ¬∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+        LeastPred.Recovers A G R ∧
+          IsLeast (LeastPred.bases (LeastPred.deg A) (LeastPred.deg (LeastPred.input A G R)))
+            (LeastPred.deg (InvariantsUniversality.Chapter8.MissingMass.join (A, G)))) :
+  ∃ i j k W, FirstJump.Shifted.High W (LeastPred.failure A G i j k)
+LeastPred.Internal.meet_searches.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {ok : IU823FO.N M → IU823FO.N M → Prop}
+  {U : IU823FO.N M → IU823FO.N M → IU823FO.N M} (g : FirstJump.Prescribed.Internal.OneGeneric A G)
+  (op : ∀ (n : IU823FO.N M), LeastPred.Internal.EffectiveOpen A (LeastPred.Internal.committed ok U n))
+  (near :
+    ∀ (n t : IU823FO.N M),
+      IU821FO.InCyl G t → ∃ j, ok n j ∧ ∀ (x : IU823FO.Real M), IU821FO.InCyl x (U n j) → IU821FO.InCyl x t)
+  (n : IU823FO.N M) : LeastPred.Internal.committed ok U n G
+LeastPred.Internal.readout.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {e w : IU823FO.N M}
+  {ok : IU823FO.N M → IU823FO.N M → Prop} {U : IU823FO.N M → IU823FO.N M → IU823FO.N M}
+  {T : IU823FO.N M → IU823FO.N M → IU823FO.Real M → Prop} (ad : IU823FO.AD M)
+  (g : FirstJump.Prescribed.Internal.OneGeneric A G)
+  (h : FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w)
+  (op : ∀ (n : IU823FO.N M), LeastPred.Internal.EffectiveOpen A (LeastPred.Internal.committed ok U n))
+  (near :
+    ∀ (n t : IU823FO.N M),
+      IU821FO.InCyl G t → ∃ j, ok n j ∧ ∀ (x : IU823FO.Real M), IU821FO.InCyl x (U n j) → IU821FO.InCyl x t)
+  (d : IU821FO.ChoiceDef M (LeastPred.Internal.hits ok U T G))
+  (mass : ∀ (n j : IU823FO.N M), ok n j → IU821FO.Region M (T n j) ∧ LeastPred.Internal.Large w (T n j)) :
+  ∃ R V Z,
+    LeastPred.Internal.Fails A G R (IU823FO.lo e) (IU823FO.lo (IU823FO.hi e)) (IU823FO.hi (IU823FO.hi e)) V Z ∧
+      ∀ (i : IU823FO.N M), ∃ n, i ≤ n ∧ ∃ j, ok n j ∧ IU821FO.InCyl G (U n j) ∧ T n j R
+LeastPred.Internal.localized_counterexample.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} (ad : IU823FO.AD M)
+  (h :
+    ¬FirstJump.Internal.Shifted.AE fun R =>
+        LeastPred.Internal.Recovers A G R ∧
+          LeastPred.Internal.Least (IU823FO.degree A) (IU823FO.degree (LeastPred.Internal.input A G R))
+            (IU823FO.degree (IU823FO.join A G))) :
+  ∃ e w, FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w
+LeastPred.Internal.belowD.{u} {M : IU823FO.Model} {Γ : Type u} {C : IU823FO.Ctx M Γ} {x y : Γ → M.obj}
+  (h : IU823FO.V C x) (k : IU823FO.V C y) : IU823FO.D C fun t => LeastPred.Internal.Below (x t) (y t)
+LeastPred.Internal.baseD.{u} {M : IU823FO.Model} {Γ : Type u} {C : IU823FO.Ctx M Γ} {a x y : Γ → M.obj}
+  (b : IU823FO.V C a) (h : IU823FO.V C x) (k : IU823FO.V C y) :
+  IU823FO.D C fun t => LeastPred.Internal.Base (a t) (x t) (y t)
+LeastPred.Internal.leastD.{u} {M : IU823FO.Model} {Γ : Type u} {C : IU823FO.Ctx M Γ} {a x y : Γ → M.obj}
+  (b : IU823FO.V C a) (h : IU823FO.V C x) (k : IU823FO.V C y) :
+  IU823FO.D C fun t => LeastPred.Internal.Least (a t) (x t) (y t)
+LeastPred.Internal.readerD.{u} {M : IU823FO.Model} {Γ : Type u} {C : IU823FO.Ctx M Γ} {a x : Γ → M.obj}
+  (b : IU823FO.V C a) (h : IU823FO.V C x) : IU823FO.V C fun t => LeastPred.Internal.reader (a t) (x t)
+LeastPred.Internal.reader_exact.{u} {M : IU823FO.Model} {a x y : M.obj} (h : LeastPred.Internal.Least a x y) :
+  LeastPred.Internal.reader a x = y
+LeastPred.Internal.reader_graph.{u} {M : IU823FO.Model} (a : M.obj) :
+  IU823FO.Field fun z => LeastPred.Internal.reader a (IU823FO.degree z)
+LeastPred.Internal.strong_iff.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (A : IU823FO.Real M) :
+  (∀ (G : IU823FO.Real M),
+      FirstJump.Prescribed.Internal.OneGeneric A G →
+        FirstJump.Internal.Shifted.AE fun R =>
+          LeastPred.Internal.Recovers A G R ∧
+            LeastPred.Internal.Least (IU823FO.degree A) (IU823FO.degree (LeastPred.Internal.input A G R))
+              (IU823FO.degree (IU823FO.join A G))) ↔
+    ¬∃ G e w,
+        FirstJump.Prescribed.Internal.OneGeneric A G ∧
+          FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w
+LeastPred.Internal.localization_iff.{u} {M : IU823FO.Model} (ad : IU823FO.AD M) (A : IU823FO.Real M) :
+  LeastPred.Internal.Printed A ↔
+    ¬∃ G e w,
+        FirstJump.Prescribed.Internal.OneGeneric A G ∧
+          FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w
+LeastPred.reader_exact {a x y : InvariantsUniversality.Chapter8.DegreeObstructions.ActualDegrees}
+  (l : IsLeast (LeastPred.bases a x) y) : LeastPred.reader a x = y
+LeastPred.localization_iff (A : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) :
+  LeastPred.Printed A ↔
+    ¬∃ G i j k W, FirstJump.Prescribed.OneGeneric A G ∧ FirstJump.Shifted.High W (LeastPred.failure A G i j k)
+LeastPred.cell_of_word (W : InvariantsUniversality.Chapter8.RawBudgetGame.Word) :
+  ∃ b, InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder W = LeastPredecessor.Upper.cell b (List.length W)
+LeastPred.small_mono (A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) (i j k b w l : ℕ) :
+  Monotone (LeastPred.small A G i j k b w l)
+LeastPred.small_union (A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) (i j k b w l : ℕ) :
+  ⋃ a, LeastPred.small A G i j k b w l a = LeastPredecessor.Upper.cell b w ∩ LeastPred.failure A G i j k
+LeastPred.deadline {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} {i j k b w : ℕ}
+  {W : InvariantsUniversality.Chapter8.RawBudgetGame.Word} (l : ℕ)
+  (p : FirstJump.Shifted.High W (LeastPred.failure A G i j k))
+  (u : InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder W = LeastPredecessor.Upper.cell b w) :
+  ∃ a h,
+    9 * InvariantsUniversality.JPCube.fairHaar.real (LeastPredecessor.Upper.cell b w) <
+      10 *
+        InvariantsUniversality.JPCube.fairHaar.real
+          (LeastPredecessor.Upper.good
+            (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt k)
+            (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt i)
+            (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt j) A G b w l a h)
+LeastPred.covers_generic {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} {i j k b w : ℕ}
+  {W : InvariantsUniversality.Chapter8.RawBudgetGame.Word} (g : FirstJump.Prescribed.OneGeneric A G)
+  (p : FirstJump.Shifted.High W (LeastPred.failure A G i j k))
+  (u : InvariantsUniversality.Chapter8.RawBudgetGame.rawCylinder W = LeastPredecessor.Upper.cell b w) (n : ℕ) :
+  G ∈
+    LeastPredecessor.Upper.cover (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt k)
+      (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt i)
+      (InvariantsUniversality.CompactIncompatibility.TreeLower.OracleArithmetic.exprAt j) A b w n
+LeastPred.no_failure {A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape} {i j k : ℕ}
+  {W : InvariantsUniversality.Chapter8.RawBudgetGame.Word} (g : FirstJump.Prescribed.OneGeneric A G)
+  (p : FirstJump.Shifted.High W (LeastPred.failure A G i j k)) : False
+LeastPred.theorem_one (A : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) : LeastPred.Printed A
+LeastPred.prescribed (A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape)
+  (h : FirstJump.Prescribed.OneGeneric A G) :
+  ∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+    LeastPred.Recovers A G R ∧
+      IsLeast (LeastPred.bases (LeastPred.deg A) (LeastPred.deg (LeastPred.input A G R)))
+        (LeastPred.deg (InvariantsUniversality.Chapter8.MissingMass.join (A, G)))
+LeastPred.recover (A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) (h : FirstJump.Prescribed.OneGeneric A G) :
+  ∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+    ∀ (V S : InvariantsUniversality.Chapter8.RawBudgetGame.Tape),
+      InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe V
+          (InvariantsUniversality.Chapter8.MissingMass.join
+            (InvariantsUniversality.Chapter8.MissingMass.join (A, G), R)) →
+        InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe S
+            (InvariantsUniversality.Chapter8.MissingMass.join
+              (InvariantsUniversality.Chapter8.MissingMass.join (A, G), R)) →
+          InvariantsUniversality.InvariantChoice.RelativeRandomness.MartinLofRelative
+              (InvariantsUniversality.Chapter8.MissingMass.join (A, V)) S →
+            InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe G
+                (InvariantsUniversality.Chapter8.MissingMass.join
+                  (InvariantsUniversality.Chapter8.MissingMass.join (A, V), S)) →
+              InvariantsUniversality.Chapter8.DegreeObstructions.ActualTuringLe G
+                (InvariantsUniversality.Chapter8.MissingMass.join (A, V))
+LeastPred.least (A : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) :
+  ∀ᶠ (G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) in
+    residual InvariantsUniversality.Chapter8.RawBudgetGame.Tape,
+    ∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+      IsLeast
+        (LeastPred.bases (LeastPred.deg A)
+          (LeastPred.deg
+            (InvariantsUniversality.Chapter8.MissingMass.join
+              (InvariantsUniversality.Chapter8.MissingMass.join (A, G), R))))
+        (LeastPred.deg (InvariantsUniversality.Chapter8.MissingMass.join (A, G)))
+LeastPred.degree_reader (A G : InvariantsUniversality.Chapter8.RawBudgetGame.Tape)
+  (h : FirstJump.Prescribed.OneGeneric A G) :
+  ∀ᵐ (R : InvariantsUniversality.Chapter8.RawBudgetGame.Tape) ∂InvariantsUniversality.JPCube.fairHaar,
+    LeastPred.reader (LeastPred.deg A) (LeastPred.deg (LeastPred.input A G R)) =
+      LeastPred.deg (InvariantsUniversality.Chapter8.MissingMass.join (A, G))
+LeastPred.Internal.slack_add.{u} {M : IU823FO.Model} {k a b t r c : IU823FO.N M} (p : t ≤ IU823FO.plus a r)
+  (h : IU823FO.plus (IU821FO.stretch (RR.Internal.Listing.Lottery.times c a) k) b ≤ IU821FO.stretch b k)
+  (q : IU821FO.stretch (RR.Internal.Listing.Lottery.times c r) (IU823FO.S k) ≤ b) :
+  IU823FO.plus (IU821FO.stretch (RR.Internal.Listing.Lottery.times c t) (IU823FO.S k)) b ≤
+    IU821FO.stretch b (IU823FO.S k)
+LeastPred.Internal.margin_price.{u} {M : IU823FO.Model} {k w n a : IU823FO.N M} (l : IU823FO.lo w ≤ n)
+  (h : IU821FO.stretch a (LeastPred.Internal.marginDepth w k) ≤ IU821FO.pow n) :
+  IU821FO.stretch (RR.Internal.Listing.Lottery.times (FirstJump.Internal.Shifted.hundred M) a) (IU823FO.S k) ≤
+    RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n
+LeastPred.Internal.absorb.{u} {M : IU823FO.Model} {k w : IU823FO.N M} {P T : IU823FO.Real M → Prop} {U : IU823FO.Real M}
+  (u : ∀ (x : IU823FO.Real M), IU821FO.Agree (IU8114.sample w) x (IU823FO.lo w) → ¬IU821FO.OpenAt U 0 x → P x)
+  (b :
+    ∀ (n : IU823FO.N M),
+      IU823FO.lo w ≤ n →
+        IU823FO.plus
+            (IU821FO.stretch
+              (RR.Internal.Listing.Lottery.times (FirstJump.Internal.Shifted.hundred M)
+                (RR.Internal.Reading.amt (IU821FO.stage U 0 n) (IU8114.sample w) (IU823FO.lo w) n))
+              k)
+            (RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n) ≤
+          IU821FO.stretch (RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n)
+            k)
+  (t : IU821FO.Thin (fun x => P x ∧ ¬T x) (LeastPred.Internal.marginDepth w k)) :
+  FirstJump.Internal.Shifted.NearFull T w
+LeastPred.Internal.uniform_stage.{u} {M : IU823FO.Model} {w : IU823FO.N M} {P : IU823FO.Real M → Prop}
+  (ad : IU823FO.AD M) {F : IU823FO.N M → IU823FO.Real M → Prop} (d : IU821FO.Region M P)
+  (p : FirstJump.Internal.Shifted.NearFull P w) (f : IU821FO.ChoiceDef M F)
+  (u : RR.Internal.Listing.Lottery.Shift.nested F) (e : ∀ (x : IU823FO.Real M), P x → ∃ i, F i x) :
+  ∃ i, FirstJump.Internal.Shifted.NearFull (fun x => P x ∧ F i x) w
+LeastPred.Internal.block_pos.{u} {M : IU823FO.Model} {m n : IU823FO.N M} (x : IU823FO.Real M) (l : m ≤ n) :
+  0 < RR.Internal.Reading.amt RR.Internal.Reading.universeSet x m n
+LeastPred.Internal.strict_price.{u} {M : IU823FO.Model} {k a b : IU823FO.N M} (p : 0 < b)
+  (e : IU823FO.plus (IU821FO.stretch a k) b ≤ IU821FO.stretch b k) : a < b
+LeastPred.Internal.miss_bound.{u} {M : IU823FO.Model} {w : IU823FO.N M} {P T : IU823FO.Real M → Prop} {n : IU823FO.N M}
+  (p : FirstJump.Internal.Shifted.NearFull P w) (d : IU821FO.Region M T) (l : IU821FO.Local n T) (v : IU823FO.lo w ≤ n)
+  (u : ∀ (x : IU823FO.Real M), P x → T x) :
+  RR.Internal.Listing.Lottery.times (FirstJump.Internal.Shifted.hundred M)
+      (RR.Internal.Reading.amt (fun x => ¬T x) (IU8114.sample w) (IU823FO.lo w) n) <
+    RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n
+LeastPred.Internal.local_fraction.{u} {M : IU823FO.Model} {w : IU823FO.N M} {P T : IU823FO.Real M → Prop}
+  {n : IU823FO.N M} (p : FirstJump.Internal.Shifted.NearFull P w) (d : IU821FO.Region M T) (l : IU821FO.Local n T)
+  (v : IU823FO.lo w ≤ n) (u : ∀ (x : IU823FO.Real M), P x → T x) (m : IU823FO.N M)
+  (q : IU823FO.S m ≤ FirstJump.Internal.Shifted.hundred M) :
+  RR.Internal.Listing.Lottery.times m
+      (RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n) <
+    RR.Internal.Listing.Lottery.times (IU823FO.S m) (RR.Internal.Reading.amt T (IU8114.sample w) (IU823FO.lo w) n)
+LeastPred.Internal.ten_le.{u} (M : IU823FO.Model) :
+  IU823FO.S (LeastPred.Internal.nine M) ≤ FirstJump.Internal.Shifted.hundred M
+LeastPred.Internal.nine_tenths.{u} {M : IU823FO.Model} {w : IU823FO.N M} {P T : IU823FO.Real M → Prop} {n : IU823FO.N M}
+  (p : FirstJump.Internal.Shifted.NearFull P w) (d : IU821FO.Region M T) (l : IU821FO.Local n T) (v : IU823FO.lo w ≤ n)
+  (u : ∀ (x : IU823FO.Real M), P x → T x) :
+  RR.Internal.Listing.Lottery.times (LeastPred.Internal.nine M)
+      (RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n) <
+    RR.Internal.Listing.Lottery.times (IU823FO.S (LeastPred.Internal.nine M))
+      (RR.Internal.Reading.amt T (IU8114.sample w) (IU823FO.lo w) n)
+LeastPred.Internal.large_of_fraction.{u} {M : IU823FO.Model} {w : IU823FO.N M} {T : IU823FO.Real M → Prop}
+  {m n : IU823FO.N M} (l : IU821FO.Local n T) (v : IU823FO.lo w ≤ n) (q : 1 ≤ m)
+  (t :
+    RR.Internal.Listing.Lottery.times m
+        (RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n) <
+      RR.Internal.Listing.Lottery.times (IU823FO.S m) (RR.Internal.Reading.amt T (IU8114.sample w) (IU823FO.lo w) n)) :
+  LeastPred.Internal.Large w T
+'LeastPred.runs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Runs.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.read_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.measurable_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.recovers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.ae_recovers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.effective_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.meet_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.meet_committed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.meet_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.meet_or_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.generic_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.limsup_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.limsup_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.names' depends on axioms: [propext]
+'LeastPred.below_iff' depends on axioms: [propext, Quot.sound]
+'LeastPred.degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.degree_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.random_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.least_of_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.simultaneous_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.Runs.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.runs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.failureD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.recovers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.ae_recovers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.meet_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.meet_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.open_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.generic_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.below_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.base_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.least_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.least_of_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.simultaneous_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.cylinder_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.price_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.price_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.large_not_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.limsup_from_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.limsup_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.meet_searches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.localized_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.meet_searches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.localized_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.belowD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.baseD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.leastD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.readerD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.reader_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.reader_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.localization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.reader_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.localization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.cell_of_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.small_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.small_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.covers_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.no_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.degree_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.slack_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.margin_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.uniform_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.block_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.strict_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.miss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.local_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.ten_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.nine_tenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeastPred.Internal.large_of_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,231 @@
+def LeastPred.Internal.forward.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M → IU823FO.Real M → IU823FO.N M → IU823FO.Real M → IU823FO.Real M :=
+fun {M} A G i x => IU8114.Program.readout (LeastPred.Internal.input A G x) i
+LeastPred.Internal.forwardD.{u} {M : IU823FO.Model} {Γ : Type u} {C : IU823FO.Ctx M Γ} {x : Γ → IU823FO.Real M}
+  (A G : IU823FO.Real M) (i : IU823FO.N M) (r : IU823FO.RV C x) :
+  IU823FO.RV C fun t => LeastPred.Internal.forward A G i (x t)
+'LeastPred.Internal.forwardD' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.failure_outputs.{u} {M : IU823FO.Model} {A G R : IU823FO.Real M} {e : IU823FO.N M}
+  (p : LeastPred.Internal.failure A G e R) :
+  LeastPred.Internal.Fails A G R (IU823FO.lo e) (IU823FO.lo (IU823FO.hi e)) (IU823FO.hi (IU823FO.hi e))
+    (LeastPred.Internal.forward A G (IU823FO.lo e) R) (LeastPred.Internal.forward A G (IU823FO.lo (IU823FO.hi e)) R)
+'LeastPred.Internal.failure_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LeastPred.Internal.EventD.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop) → Prop :=
+fun {M} Q =>
+  ∀ {Γ : Type u} {C : IU823FO.Ctx M Γ} {I : Γ → IU823FO.N M} {v z : Γ → IU823FO.Real M},
+    IU823FO.Num C I → IU823FO.RV C v → IU823FO.RV C z → IU823FO.D C fun t => Q (I t) (v t) (z t)
+def LeastPred.Internal.along.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M →
+    IU823FO.Real M →
+      IU823FO.N M → (IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop) → IU823FO.N M → IU823FO.Real M → Prop :=
+fun {M} A G e Q i x =>
+  Q i (LeastPred.Internal.forward A G (IU823FO.lo e) x) (LeastPred.Internal.forward A G (IU823FO.lo (IU823FO.hi e)) x)
+LeastPred.Internal.alongD.{u} {M : IU823FO.Model} {Q : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop}
+  (A G : IU823FO.Real M) (e : IU823FO.N M) (d : LeastPred.Internal.EventD Q) :
+  IU821FO.ChoiceDef M (LeastPred.Internal.along A G e Q)
+'LeastPred.Internal.alongD' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.uniform_tail.{u} {M : IU823FO.Model} {w : IU823FO.N M} {P : IU823FO.Real M → Prop}
+  (ad : IU823FO.AD M) {F : IU823FO.N M → IU823FO.Real M → Prop} (d : IU821FO.Region M P)
+  (p : FirstJump.Internal.Shifted.NearFull P w) (f : IU821FO.ChoiceDef M F)
+  (e : ∀ (x : IU823FO.Real M), P x → ∃ i, ∀ (j : IU823FO.N M), i ≤ j → F j x) :
+  ∃ i, FirstJump.Internal.Shifted.NearFull (fun x => P x ∧ ∀ (j : IU823FO.N M), i ≤ j → F j x) w
+'LeastPred.Internal.uniform_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.large_random.{u} {M : IU823FO.Model} {w : IU823FO.N M} {P T : IU823FO.Real M → Prop}
+  (p : FirstJump.Internal.Shifted.NearFull P w) (d : IU821FO.Region M T) (t : LeastPred.Internal.Large w T)
+  (B : IU823FO.Real M) : ∃ x, P x ∧ T x ∧ IU8114.MartinLof B x
+'LeastPred.Internal.large_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.avoidance_window.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {e w : IU823FO.N M}
+  {Q : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop} (ad : IU823FO.AD M)
+  (p : FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w) (d : LeastPred.Internal.EventD Q)
+  (ev : ∀ (v z : IU823FO.Real M), IU8114.MartinLof (IU823FO.join A v) z → ∃ i, ∀ (j : IU823FO.N M), i ≤ j → ¬Q j v z) :
+  ∃ i,
+    ∀ (j : IU823FO.N M),
+      i ≤ j →
+        ∀ (T : IU823FO.Real M → Prop),
+          IU821FO.Region M T →
+            LeastPred.Internal.Large w T →
+              ∀ (B : IU823FO.Real M),
+                ∃ x v z,
+                  T x ∧
+                    IU8114.MartinLof B x ∧
+                      LeastPred.Internal.Fails A G x (IU823FO.lo e) (IU823FO.lo (IU823FO.hi e))
+                          (IU823FO.hi (IU823FO.hi e)) v z ∧
+                        ¬Q j v z
+'LeastPred.Internal.avoidance_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LeastPred.Internal.Outcome.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → IU823FO.Real M → Prop :=
+fun {M} A G R =>
+  LeastPred.Internal.Recovers A G R ∧
+    LeastPred.Internal.Least (IU823FO.degree A) (IU823FO.degree (LeastPred.Internal.input A G R))
+      (IU823FO.degree (IU823FO.join A G))
+LeastPred.Internal.recoversD.{u} {M : IU823FO.Model} (A G : IU823FO.Real M) :
+  IU821FO.Region M (LeastPred.Internal.Recovers A G)
+'LeastPred.Internal.recoversD' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.outcomeD.{u} {M : IU823FO.Model} (A G : IU823FO.Real M) :
+  IU821FO.Region M (LeastPred.Internal.Outcome A G)
+'LeastPred.Internal.outcomeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LeastPred.Internal.ExceptionalSet.{u} : {M : IU823FO.Model} → IU823FO.Real M → IU823FO.Real M → M.obj → Prop :=
+fun {M} A G E =>
+  M.sub E (M.power M.omega) ∧
+    (∀ (r : IU823FO.Real M), M.mem r.v E ↔ ¬LeastPred.Internal.Outcome A G r) ∧ IU8114.FairNull M E
+LeastPred.Internal.exceptional_iff.{u} {M : IU823FO.Model} (A G : IU823FO.Real M) :
+  FirstJump.Internal.Shifted.AE (LeastPred.Internal.Recovers A G) ↔ ∃ E, LeastPred.Internal.ExceptionalSet A G E
+'LeastPred.Internal.exceptional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.code_iff.{u} {M : IU823FO.Model} (dc : IU8111.DC M) (A G : IU823FO.Real M) :
+  FirstJump.Internal.Shifted.AE (LeastPred.Internal.Recovers A G) ↔
+    ∃ B, IU8114.Budget B ∧ ∀ (r : IU823FO.Real M), ¬LeastPred.Internal.Outcome A G r → IU821FO.AllOpen B r
+'LeastPred.Internal.code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.oracle_iff.{u} {M : IU823FO.Model} (dc : IU8111.DC M) (A G : IU823FO.Real M) :
+  FirstJump.Internal.Shifted.AE (LeastPred.Internal.Recovers A G) ↔
+    ∃ c,
+      ∀ (x : IU823FO.Real M),
+        IU823FO.TLe c x → ∀ (r : IU823FO.Real M), IU8114.MartinLof x r → LeastPred.Internal.Outcome A G r
+'LeastPred.Internal.oracle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.printed_oracle_iff.{u} {M : IU823FO.Model} (dc : IU8111.DC M) (A : IU823FO.Real M) :
+  LeastPred.Internal.Printed A ↔
+    ∀ (G : IU823FO.Real M),
+      FirstJump.Prescribed.Internal.OneGeneric A G →
+        ∃ c,
+          ∀ (x : IU823FO.Real M),
+            IU823FO.TLe c x → ∀ (r : IU823FO.Real M), IU8114.MartinLof x r → LeastPred.Internal.Outcome A G r
+'LeastPred.Internal.printed_oracle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LeastPred.Internal.interiorAt.{u} : {M : IU823FO.Model} →
+  (IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop) → IU823FO.Real M → IU823FO.N M → IU823FO.Real M → Prop :=
+fun {M} E G n r => ∀ (X Y : IU823FO.Real M), IU821FO.Agree G X n → IU821FO.Agree r Y n → E n X Y
+LeastPred.Internal.interiorD.{u} {M : IU823FO.Model} {E : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop}
+  (d : LeastPred.Internal.EventD E) (G : IU823FO.Real M) : IU821FO.ChoiceDef M (LeastPred.Internal.interiorAt E G)
+'LeastPred.Internal.interiorD' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.interiorL.{u} {M : IU823FO.Model} (E : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop)
+  (G : IU823FO.Real M) (n : IU823FO.N M) : IU821FO.Local n (LeastPred.Internal.interiorAt E G n)
+'LeastPred.Internal.interiorL' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.interior_nested.{u} {M : IU823FO.Model} {E : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop}
+  (u : ∀ (i j : IU823FO.N M), i ≤ j → ∀ (X Y : IU823FO.Real M), E i X Y → E j X Y) (G : IU823FO.Real M) :
+  RR.Internal.Listing.Lottery.Shift.nested (LeastPred.Internal.interiorAt E G)
+'LeastPred.Internal.interior_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LeastPred.Internal.Fraction.{u} : {M : IU823FO.Model} →
+  IU823FO.N M → IU823FO.N M → (IU823FO.Real M → Prop) → Prop :=
+fun {M} w n T =>
+  RR.Internal.Listing.Lottery.times (LeastPred.Internal.nine M)
+      (RR.Internal.Reading.amt RR.Internal.Reading.universeSet (IU8114.sample w) (IU823FO.lo w) n) <
+    RR.Internal.Listing.Lottery.times (IU823FO.S (LeastPred.Internal.nine M))
+      (RR.Internal.Reading.amt T (IU8114.sample w) (IU823FO.lo w) n)
+LeastPred.Internal.restrict_fraction.{u} {M : IU823FO.Model} {w : IU823FO.N M} {T : IU823FO.Real M → Prop}
+  {n : IU823FO.N M} (q : LeastPred.Internal.Fraction w n T) :
+  LeastPred.Internal.Fraction w n (RR.Internal.Reading.onBlock T (IU8114.sample w) (IU823FO.lo w))
+'LeastPred.Internal.restrict_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.rectangle.{u} {M : IU823FO.Model} {G : IU823FO.Real M} {w : IU823FO.N M} {P : IU823FO.Real M → Prop}
+  {E : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop} (ad : IU823FO.AD M) (d : IU821FO.Region M P)
+  (p : FirstJump.Internal.Shifted.NearFull P w) (q : LeastPred.Internal.EventD E)
+  (u : ∀ (i j : IU823FO.N M), i ≤ j → ∀ (X Y : IU823FO.Real M), E i X Y → E j X Y)
+  (s : ∀ (r : IU823FO.Real M), P r → ∃ i, LeastPred.Internal.interiorAt E G i r) (b : IU823FO.N M) :
+  ∃ n T,
+    b ≤ n ∧
+      IU823FO.lo w ≤ n ∧
+        IU821FO.Region M T ∧
+          IU821FO.Local n T ∧
+            (∀ (r : IU823FO.Real M), T r → IU821FO.InCyl r w) ∧
+              LeastPred.Internal.Fraction w n T ∧
+                ∀ (X Y : IU823FO.Real M), IU821FO.InCyl X (IU821FO.Cyl G n) → T Y → E n X Y
+'LeastPred.Internal.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.deadlines.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {e w : IU823FO.N M}
+  {Q : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop}
+  {W : IU823FO.N M → IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop} (ad : IU823FO.AD M)
+  (p : FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w) (q : LeastPred.Internal.EventD Q)
+  (d : ∀ (a : IU823FO.N M), LeastPred.Internal.EventD (W a))
+  (vanish : ∀ (v z : IU823FO.Real M), ¬IU823FO.TLe G (IU823FO.join A v) → ∃ i, ∀ (a : IU823FO.N M), i ≤ a → Q a v z)
+  (writes :
+    ∀ (a : IU823FO.N M) (v z : IU823FO.Real M),
+      LeastPred.Internal.Runs (IU823FO.hi (IU823FO.hi e)) (LeastPred.Internal.input A v z) G →
+        ∃ h, ∀ (t : IU823FO.N M), h ≤ t → W a t v z) :
+  ∃ a h,
+    FirstJump.Internal.Shifted.NearFull
+      (fun r =>
+        LeastPred.Internal.failure A G e r ∧
+          LeastPred.Internal.along A G e Q a r ∧ LeastPred.Internal.along A G e (W a) h r)
+      w
+'LeastPred.Internal.deadlines' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.address_rectangle.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {e w t : IU823FO.N M}
+  {Q : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop}
+  {W : IU823FO.N M → IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop}
+  {E : IU823FO.N M → IU823FO.N M → IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop} (ad : IU823FO.AD M)
+  (p : FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w) (q : LeastPred.Internal.EventD Q)
+  (d : ∀ (a : IU823FO.N M), LeastPred.Internal.EventD (W a))
+  (vanish : ∀ (v z : IU823FO.Real M), ¬IU823FO.TLe G (IU823FO.join A v) → ∃ i, ∀ (a : IU823FO.N M), i ≤ a → Q a v z)
+  (writes :
+    ∀ (a : IU823FO.N M) (v z : IU823FO.Real M),
+      LeastPred.Internal.Runs (IU823FO.hi (IU823FO.hi e)) (LeastPred.Internal.input A v z) G →
+        ∃ h, ∀ (t : IU823FO.N M), h ≤ t → W a t v z)
+  (c : ∀ (a h : IU823FO.N M), LeastPred.Internal.EventD (E a h))
+  (u : ∀ (a h i j : IU823FO.N M), i ≤ j → ∀ (X Y : IU823FO.Real M), E a h i X Y → E a h j X Y)
+  (finite :
+    ∀ (a h : IU823FO.N M) (r v z : IU823FO.Real M),
+      LeastPred.Internal.Runs (IU823FO.lo e) (LeastPred.Internal.input A G r) v →
+        LeastPred.Internal.Runs (IU823FO.lo (IU823FO.hi e)) (LeastPred.Internal.input A G r) z →
+          Q a v z → W a h v z → ∃ i, LeastPred.Internal.interiorAt (E a h) G i r)
+  (addr : IU821FO.InCyl G t) :
+  ∃ a h n T,
+    IU823FO.lo w ≤ n ∧
+      IU821FO.Region M T ∧
+        IU821FO.Local n T ∧
+          (∀ (r : IU823FO.Real M), T r → IU821FO.InCyl r w) ∧
+            LeastPred.Internal.Fraction w n T ∧
+              ∀ (X : IU823FO.Real M),
+                IU821FO.InCyl X (IU821FO.Cyl G n) →
+                  IU821FO.InCyl X t ∧ IU821FO.InCyl X (IU821FO.Cyl G a) ∧ ∀ (Y : IU823FO.Real M), T Y → E a h n X Y
+'LeastPred.Internal.address_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LeastPred.Internal.Carries.{u} : {M : IU823FO.Model} →
+  IU823FO.Real M →
+    IU823FO.Real M →
+      IU823FO.N M → IU823FO.N M → (IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop) → IU823FO.N M → Prop :=
+fun {M} A G e w Q i =>
+  ∃ T,
+    IU821FO.Region M T ∧
+      LeastPred.Internal.Large w T ∧
+        ∀ (r : IU823FO.Real M),
+          T r →
+            ∀ (v z : IU823FO.Real M),
+              LeastPred.Internal.Runs (IU823FO.lo e) (LeastPred.Internal.input A G r) v →
+                LeastPred.Internal.Runs (IU823FO.lo (IU823FO.hi e)) (LeastPred.Internal.input A G r) z → Q i v z
+LeastPred.Internal.carries_of_count.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {i e w : IU823FO.N M}
+  {T : IU823FO.Real M → Prop} {n : IU823FO.N M} {Q : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop}
+  (d : IU821FO.Region M T) (l : IU821FO.Local n T) (y : IU823FO.lo w ≤ n) (p : LeastPred.Internal.Fraction w n T)
+  (u :
+    ∀ (r : IU823FO.Real M),
+      T r →
+        ∀ (v z : IU823FO.Real M),
+          LeastPred.Internal.Runs (IU823FO.lo e) (LeastPred.Internal.input A G r) v →
+            LeastPred.Internal.Runs (IU823FO.lo (IU823FO.hi e)) (LeastPred.Internal.input A G r) z → Q i v z) :
+  LeastPred.Internal.Carries A G e w Q i
+'LeastPred.Internal.carries_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.upper_limsup.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {e w : IU823FO.N M}
+  {Q : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop} (ad : IU823FO.AD M)
+  (p : FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w) (d : LeastPred.Internal.EventD Q)
+  (b : ∀ (i : IU823FO.N M), ∃ j, i ≤ j ∧ LeastPred.Internal.Carries A G e w Q j) :
+  ∃ x v z,
+    LeastPred.Internal.Fails A G x (IU823FO.lo e) (IU823FO.lo (IU823FO.hi e)) (IU823FO.hi (IU823FO.hi e)) v z ∧
+      ∀ (i : IU823FO.N M), ∃ j, i ≤ j ∧ Q j v z
+'LeastPred.Internal.upper_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.misses_prefix.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {P : IU823FO.Real M → Prop}
+  (g : FirstJump.Prescribed.Internal.OneGeneric A G) (u : LeastPred.Internal.EffectiveOpen A P) (h : ¬P G) :
+  ∃ m, ∀ (X : IU823FO.Real M), IU821FO.Agree G X m → ¬P X
+'LeastPred.Internal.misses_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.missing_prefixes.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {e w : IU823FO.N M}
+  {Q : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop} {U : IU823FO.N M → IU823FO.Real M → Prop}
+  (ad : IU823FO.AD M) (g : FirstJump.Prescribed.Internal.OneGeneric A G)
+  (p : FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w) (d : LeastPred.Internal.EventD Q)
+  (ev : ∀ (v z : IU823FO.Real M), IU8114.MartinLof (IU823FO.join A v) z → ∃ i, ∀ (j : IU823FO.N M), i ≤ j → ¬Q j v z)
+  (op : ∀ (i : IU823FO.N M), LeastPred.Internal.EffectiveOpen A (U i))
+  (c : ∀ (i : IU823FO.N M), U i G → LeastPred.Internal.Carries A G e w Q i) :
+  ∃ i, ∀ (j : IU823FO.N M), i ≤ j → ∃ m, ∀ (X : IU823FO.Real M), IU821FO.Agree G X m → ¬U j X
+'LeastPred.Internal.missing_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastPred.Internal.generic_limsup.{u} {M : IU823FO.Model} {A G : IU823FO.Real M} {e w : IU823FO.N M}
+  {Q : IU823FO.N M → IU823FO.Real M → IU823FO.Real M → Prop} {U : IU823FO.N M → IU823FO.Real M → Prop}
+  (ad : IU823FO.AD M) (g : FirstJump.Prescribed.Internal.OneGeneric A G)
+  (p : FirstJump.Internal.Shifted.NearFull (LeastPred.Internal.failure A G e) w) (d : LeastPred.Internal.EventD Q)
+  (op : ∀ (i : IU823FO.N M), LeastPred.Internal.EffectiveOpen A (U i))
+  (c : ∀ (i : IU823FO.N M), U i G → LeastPred.Internal.Carries A G e w Q i)
+  (a : ∀ (i : IU823FO.N M), ∃ j, i ≤ j ∧ ∀ (t : IU823FO.N M), IU821FO.InCyl G t → ∃ X, IU821FO.InCyl X t ∧ U j X) :
+  ∃ x v z,
+    LeastPred.Internal.Fails A G x (IU823FO.lo e) (IU823FO.lo (IU823FO.hi e)) (IU823FO.hi (IU823FO.hi e)) v z ∧
+      ∀ (i : IU823FO.N M), ∃ j, i ≤ j ∧ Q j v z
+'LeastPred.Internal.generic_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
