@@ -2,7 +2,7 @@
 
 *Borel reductions, invariant choice and embeddings*
 
-[![Lean 437/462 indexed](https://img.shields.io/badge/Lean-437%2F462%20indexed%20results-green.svg)](lean/)
+[![Lean 438/462 indexed](https://img.shields.io/badge/Lean-438%2F462%20indexed%20results-green.svg)](lean/)
 
 **[89 open problems answered in full; 25 partial or restricted answers](Count-and-scope.md)**
 

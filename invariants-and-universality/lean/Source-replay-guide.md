@@ -22,7 +22,7 @@ The checked-in route inventory has the following categories:
 | --- | ---: | --- |
 | `existing-command` | 247 | Use the printed existing replay command. |
 | `manifest-plan` | 169 | Read and run the generated source-compilation plan. The plan is statically validated, not a new successful compilation. |
-| `documented-package-procedure` | 21 | Follow the linked package's own instructions (the automatic planner cannot produce its complete command sequence). |
+| `documented-package-procedure` | 22 | Follow the linked package's own instructions (the automatic planner cannot produce its complete command sequence). |
 
 For the second route, the planner resolves the imports of each selected source using recorded source-order and dependency tables and the committed source identities. Where a manifest does not list an import, it may use a uniquely identified module within the same package. It will not silently select an ambiguous source or replace a deliberate local library modification with upstream Mathlib. When the planner cannot resolve all sources it prints a diagnostic and exits with status 2; a partial plan is not a full replay. None of the three route labels asserts that every original check has been repeated.
 
