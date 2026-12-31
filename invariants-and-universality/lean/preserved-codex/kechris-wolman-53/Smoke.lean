@@ -1,0 +1,10 @@
+import PrintedClassHitTestIncidence843
+import TauKU
+open InvariantsUniversality.Chapter8.ClassHitTests
+open InvariantsUniversality.JPCube
+#check rawXor_homeomorph
+#check rawXor_cont
+#check fairHaar_preimage_xor
+#check dense_open_budget
+#check fairHaar_translate
+#check BaireMeasurableSet.eventually_eventually_swap

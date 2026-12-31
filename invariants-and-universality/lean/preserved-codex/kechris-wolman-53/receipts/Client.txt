@@ -1,0 +1,94 @@
+def InvariantsUniversality.KechrisWolman.E0 : Cantor → Cantor → Prop :=
+fun x y => ∃ m, ∀ n ≥ m, x n = y n
+def InvariantsUniversality.KechrisWolman.E1 : Rows → Rows → Prop :=
+fun x y => ∃ m, ∀ n ≥ m, x n = y n
+def InvariantsUniversality.KechrisWolman.Q : Set Cantor → Cantor → Cantor → Prop :=
+fun B x y => ∀ (t : Cantor), E0 t x → rawXor t y ∈ B
+def InvariantsUniversality.KechrisWolman.P : Set Cantor → Set (Rows × Cantor) :=
+fun B => {z | ∃ m, ∀ n ≥ m, ¬Q B (z.1 n) z.2}
+def InvariantsUniversality.KechrisWolman.InvariantList : (Rows → ℕ → Cantor) → Prop :=
+fun f => ∀ (x x' : Rows), E1 x x' → range (f x) = range (f x')
+def InvariantsUniversality.KechrisWolman.HasChoice : Set (Rows × Cantor) → Prop :=
+fun S => ∃ f, Measurable f ∧ (∀ (x : Rows) (n : ℕ), (x, f x n) ∈ S) ∧ InvariantList f
+def InvariantsUniversality.KechrisWolman.InvariantField : Set (Rows × Cantor) → Prop :=
+fun S => ∀ (x x' : Rows), E1 x x' → ∀ (y : Cantor), (x, y) ∈ S ↔ (x', y) ∈ S
+def InvariantsUniversality.KechrisWolman.core : Set Cantor → Set Cantor :=
+fun B => {z | ∀ (s : Finset ℕ), InvariantsUniversality.JPCube.flip s z ∈ B}
+def InvariantsUniversality.Chapter8.ClassHitTests.rawXor : InvariantsUniversality.Chapter8.RawBudgetGame.Tape →
+  InvariantsUniversality.Chapter8.RawBudgetGame.Tape → InvariantsUniversality.Chapter8.RawBudgetGame.Tape :=
+fun a b i => if a i = true then !b i else b i
+InvariantsUniversality.JPCube.fairHaar_translate (a : Cantor) :
+  Measure.map (fun x i => if a i = true then !x i else x i) fairHaar = fairHaar
+BaireMeasurableSet.eventually_eventually_swap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] [SecondCountableTopology X] [SecondCountableTopology Y] {s : Set (X × Y)}
+  (hs : BaireMeasurableSet s) :
+  (∀ᶠ (x : X) in residual X, ∀ᶠ (y : Y) in residual Y, (x, y) ∈ s) ↔
+    ∀ᶠ (y : Y) in residual Y, ∀ᶠ (x : X) in residual X, (x, y) ∈ s
+MeasureTheory.Measure.ae_ae_comm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] [SFinite μ] {p : α → β → Prop} (h : MeasurableSet {x | p x.1 x.2}) :
+  (∀ᵐ (x : α) ∂μ, ∀ᵐ (y : β) ∂ν, p x y) ↔ ∀ᵐ (y : β) ∂ν, ∀ᵐ (x : α) ∂μ, p x y
+InvariantsUniversality.KechrisWolman.Q_iff (B : Set Cantor) (x y : Cantor) : Q B x y ↔ rawXor x y ∈ core B
+InvariantsUniversality.KechrisWolman.E1_equivalence : Equivalence E1
+InvariantsUniversality.KechrisWolman.E1_borel : MeasurableSet {z | E1 z.1 z.2}
+InvariantsUniversality.KechrisWolman.dense_null_Gδ_exists : ∃ B, Dense B ∧ IsGδ B ∧ fairHaar B = 0
+InvariantsUniversality.KechrisWolman.P_conull {B : Set Cantor} (h : fairHaar B = 0) (x : Rows) :
+  {y | (x, y) ∈ P B} ∈ ae fairHaar
+InvariantsUniversality.KechrisWolman.P_compl_residual {B : Set Cantor} (h : B ∈ residual Cantor) (x : Rows) :
+  ∀ᶠ (y : Cantor) in residual Cantor, (x, y) ∈ (P B)ᶜ
+InvariantsUniversality.KechrisWolman.list_ae_avoids {B : Set Cantor} (hb : MeasurableSet B) (hn : fairHaar B = 0)
+  {f : Rows → ℕ → Cantor} (hf : Measurable f) (hi : InvariantList f) :
+  ∀ᵐ (z : Cantor) ∂fairHaar, ∀ (n i : ℕ), rawXor (rows z n) (f (rows z) i) ∈ (core B)ᶜ
+InvariantsUniversality.KechrisWolman.list_residual_hits {B : Set Cantor} (hb : MeasurableSet B)
+  (hr : B ∈ residual Cantor) {f : Rows → ℕ → Cantor} (hf : Measurable f) (hi : InvariantList f) :
+  ∀ᶠ (z : Cantor) in residual Cantor, ∀ (n i : ℕ), rawXor (rows z n) (f (rows z) i) ∈ core B
+InvariantsUniversality.KechrisWolman.no_choice_P {B : Set Cantor} (hb : MeasurableSet B) (hr : B ∈ residual Cantor) :
+  ¬HasChoice (P B)
+InvariantsUniversality.KechrisWolman.no_choice_compl {B : Set Cantor} (hb : MeasurableSet B) (hn : fairHaar B = 0) :
+  ¬HasChoice (P B)ᶜ
+InvariantsUniversality.KechrisWolman.problem_5_3 (B : Set Cantor) (hd : Dense B) (hg : IsGδ B) (hn : fairHaar B = 0) :
+  ¬HasChoice (P B) ∧ ¬HasChoice (P B)ᶜ
+InvariantsUniversality.KechrisWolman.problem_5_3_full (B : Set Cantor) (hd : Dense B) (hg : IsGδ B)
+  (hn : fairHaar B = 0) :
+  MeasurableSet (P B) ∧
+    MeasurableSet (P B)ᶜ ∧
+      InvariantField (P B) ∧
+        InvariantField (P B)ᶜ ∧
+          (∀ (x : Rows), fairHaar {y | (x, y) ∈ P B} = 1) ∧
+            (∀ (x : Rows), {y | (x, y) ∈ (P B)ᶜ} ∈ residual Cantor) ∧ ¬HasChoice (P B) ∧ ¬HasChoice (P B)ᶜ
+InvariantsUniversality.KechrisWolman.E1_large_section_counterexamples :
+  ∃ S,
+    MeasurableSet S ∧
+      MeasurableSet Sᶜ ∧
+        InvariantField S ∧
+          InvariantField Sᶜ ∧
+            (∀ (x : Rows), fairHaar {y | (x, y) ∈ S} = 1) ∧
+              (∀ (x : Rows), {y | (x, y) ∈ Sᶜ} ∈ residual Cantor) ∧ ¬HasChoice S ∧ ¬HasChoice Sᶜ
+'InvariantsUniversality.JPCube.fairHaar_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.Chapter8.ClassHitTests.rawXor_homeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BaireMeasurableSet.eventually_eventually_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeasureTheory.Measure.ae_ae_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.E1_equivalence' depends on axioms: [propext]
+'InvariantsUniversality.KechrisWolman.E1_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.E0_iff_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.Q_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.core_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.core_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.core_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.P_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.P_invariant' depends on axioms: [propext]
+'InvariantsUniversality.KechrisWolman.P_conull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.P_compl_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.dense_null_Gδ_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.shift_E1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.shift_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.list_ae_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.list_residual_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.no_choice_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.no_choice_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.problem_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.problem_5_3_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantsUniversality.KechrisWolman.E1_large_section_counterexamples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
