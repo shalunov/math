@@ -1,0 +1,162 @@
+InvariantsUniversality.InvariantChoice.ObservableOrder.analytic_preorder_borel_upset_separator.{u_1} {Z : Type u_1}
+  [TopologicalSpace Z] [PolishSpace Z] [MeasurableSpace Z] [BorelSpace Z] (Q : Z → Z → Prop) (hQr : ∀ (x : Z), Q x x)
+  (hQt : ∀ {x y z : Z}, Q x y → Q y z → Q x z) (hQ : MeasureTheory.AnalyticSet {p | Q p.1 p.2}) (A B : Set Z)
+  (hA : MeasureTheory.AnalyticSet A) (hB : MeasureTheory.AnalyticSet B) (hAB : ∀ x ∈ A, ∀ y ∈ B, ¬Q x y) :
+  ∃ W, MeasurableSet W ∧ A ⊆ W ∧ Disjoint W B ∧ IsOrderUpset Q W
+'InvariantsUniversality.InvariantChoice.ObservableOrder.analytic_preorder_borel_upset_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def JR.cost.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → Set (X × Y) → X → Y → ℝ :=
+fun {X} {Y} R x y => if (x, y) ∈ R then 0 else 1
+def JR.Cyclic.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → Set (X × Y) → Set (X × Y) → Prop :=
+fun {X} {Y} R M =>
+  ∀ (n : ℕ) (x : Fin n → X) (y : Fin n → Y),
+    (∀ (i : Fin n), (x i, y i) ∈ M) →
+      ∀ (σ : Equiv.Perm (Fin n)), ∑ i, JR.cost R (x i) (y i) ≤ ∑ i, JR.cost R (x i) (y (σ i))
+def JR.Edge.{u_1, u_2, u_3} : {X : Type u_1} →
+  {Y : Type u_2} → {Z : Type u_3} → Set (X × Y) → Set (X × Y) → (X → Z) → (Y → Z) → Z → Z → Prop :=
+fun {X} {Y} {Z} R M p q u v => (∃ x y, (x, y) ∈ R ∧ p x = u ∧ q y = v) ∨ ∃ x y, (x, y) ∈ M ∩ R ∧ q y = u ∧ p x = v
+def JR.NoPath.{u_1, u_2, u_3} : {X : Type u_1} →
+  {Y : Type u_2} → {Z : Type u_3} → Set (X × Y) → Set (X × Y) → (X → Z) → (Y → Z) → Prop :=
+fun {X} {Y} {Z} R M p q =>
+  ∀ (a : X) (b : Y) (e : X) (d : Y),
+    (a, b) ∈ M \ R → (e, d) ∈ M \ R → ¬Relation.ReflTransGen (JR.Edge R M p q) (p a) (q d)
+@[reducible] def JR.Bipartite.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → Set (X × Y) → Set (X × Y) → Prop :=
+fun {X} {Y} R M => JR.NoPath R M Sum.inl Sum.inr
+def JR.bit.{u_1} : {X : Type u_1} → Set X → X → ℝ :=
+fun {X} A => A.indicator fun x => 1
+def JR.Tight.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → Set (X × Y) → Set (X × Y) → Set X → Set Y → Prop :=
+fun {X} {Y} R M A B =>
+  (∀ (x : X) (y : Y), JR.bit A x - JR.bit B y ≤ JR.cost R x y) ∧
+    ∀ (x : X) (y : Y), (x, y) ∈ M → JR.bit A x - JR.bit B y = JR.cost R x y
+def JR.Indicators.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → [MeasurableSpace X] → [MeasurableSpace Y] → Set (X × Y) → Set (X × Y) → Prop :=
+fun {X} {Y} [MeasurableSpace X] [MeasurableSpace Y] R M => ∃ A B, MeasurableSet A ∧ MeasurableSet B ∧ JR.Tight R M A B
+def JR.Single.{u_1} : {X : Type u_1} → [MeasurableSpace X] → Set (X × X) → Set (X × X) → Prop :=
+fun {X} [MeasurableSpace X] R M => ∃ A, MeasurableSet A ∧ JR.Tight R M A A
+inductive JR.Route.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → Set (X × Y) → Set (X × Y) → X → Y → Prop
+number of parameters: 5
+constructors:
+JR.Route.start : ∀ {X : Type u_1} {Y : Type u_2} {R M : Set (X × Y)} {a : X} {y : Y}, (a, y) ∈ R → JR.Route R M a y
+JR.Route.step : ∀ {X : Type u_1} {Y : Type u_2} {R M : Set (X × Y)} {a : X} {y : Y} {x : X} {z : Y},
+  JR.Route R M a y → (x, y) ∈ M ∩ R → (x, z) ∈ R → JR.Route R M a z
+def JR.Walk.{u_1} : {Z : Type u_1} → (Z → Z → Prop) → ℕ → Z → Z → Prop :=
+fun {Z} r => Nat.rec (motive := fun x => Z → Z → Prop) (fun a b => a = b) fun x prev a b => ∃ c, prev a c ∧ r c b
+def JR.SBAnalytic.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : MeasurableSpace X] →
+      [StandardBorelSpace X] → [inst : MeasurableSpace Y] → [StandardBorelSpace Y] → Set (X × Y) → Prop :=
+fun {X} {Y} [MeasurableSpace X] [StandardBorelSpace X] [MeasurableSpace Y] [StandardBorelSpace Y] S =>
+  have this := upgradeStandardBorel X;
+  have this_1 := upgradeStandardBorel Y;
+  MeasureTheory.AnalyticSet S
+JR.bit_measurable.{u_1} {X : Type u_1} [MeasurableSpace X] {A : Set X} (hA : MeasurableSet A) : Measurable (JR.bit A)
+JR.tight_cyclic.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {R M : Set (X × Y)} {A : Set X} {B : Set Y}
+  (h : JR.Tight R M A B) : JR.Cyclic R M
+JR.indicators_cyclic.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MeasurableSpace X] [MeasurableSpace Y]
+  {R M : Set (X × Y)} (h : JR.Indicators R M) : JR.Cyclic R M
+JR.single_cyclic.{u_1} {X : Type u_1} [MeasurableSpace X] {R M : Set (X × X)} (h : JR.Single R M) : JR.Cyclic R M
+JR.Route.to_path.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {R M : Set (X × Y)} {a : X} {d : Y}
+  (h : JR.Route R M a d) {Z : Type u_3} (p : X → Z) (q : Y → Z) : Relation.ReflTransGen (JR.Edge R M p q) (p a) (q d)
+JR.bipartite_normal.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {R M : Set (X × Y)} {a : X} {d : Y}
+  (h : Relation.ReflTransGen (JR.Edge R M Sum.inl Sum.inr) (Sum.inl a) (Sum.inr d)) : JR.Route R M a d
+JR.Route.tuple.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {R M : Set (X × Y)} {a : X} {d : Y} (h : JR.Route R M a d) :
+  ∃ n x y,
+    x 0 = a ∧
+      y (Fin.last n) = d ∧ (∀ (i : Fin (n + 1)), (x i, y i) ∈ R) ∧ ∀ (i : Fin n), (x i.succ, y i.castSucc) ∈ M ∩ R
+JR.Route.forward.{u_1} {X : Type u_1} {S N : Set (X × X)} {a y z : X} (h : JR.Route S N a y)
+  (ht : ∀ ⦃u v w : X⦄, (u, v) ∈ S → (v, w) ∈ S → (u, w) ∈ S) (f : (y, z) ∈ S) : JR.Route S N a z
+JR.preorder_normal.{u_1} {X : Type u_1} {S N : Set (X × X)} (hr : ∀ (x : X), (x, x) ∈ S)
+  (ht : ∀ ⦃u v w : X⦄, (u, v) ∈ S → (v, w) ∈ S → (u, w) ∈ S) {a d : X}
+  (h : Relation.ReflTransGen (JR.Edge S N id id) a d) : JR.Route S N a d
+JR.rotate_two_bad.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {R M : Set (X × Y)} {a e : X} {b d : Y} (h₀ : (a, b) ∈ M \ R)
+  (h₁ : (e, d) ∈ M \ R) (h : JR.Route R M a d) :
+  ∃ n u v,
+    (∀ (i : Fin (n + 2)), (u i, v i) ∈ M) ∧
+      ∑ i, JR.cost R (u i) (v i) = 2 ∧
+        ∑ i, JR.cost R (u i) (v ((finRotate (n + 2)) i)) = JR.cost R e b ∧ JR.cost R e b ≤ 1
+JR.cyclic_excludes_route.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {R M : Set (X × Y)} (hc : JR.Cyclic R M) {a e : X}
+  {b d : Y} (h₀ : (a, b) ∈ M \ R) (h₁ : (e, d) ∈ M \ R) : ¬JR.Route R M a d
+JR.cyclic_bipartite.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {R M : Set (X × Y)} (hc : JR.Cyclic R M) : JR.Bipartite R M
+JR.cyclic_preorder.{u_1} {X : Type u_1} {S N : Set (X × X)} (hr : ∀ (x : X), (x, x) ∈ S)
+  (ht : ∀ ⦃u v w : X⦄, (u, v) ∈ S → (v, w) ∈ S → (u, w) ∈ S) (hc : JR.Cyclic S N) : JR.NoPath S N id id
+JR.walk_iff.{u_1} {Z : Type u_1} {r : Z → Z → Prop} {a b : Z} : Relation.ReflTransGen r a b ↔ ∃ n, JR.Walk r n a b
+JR.analytic_walk.{u_1} {Z : Type u_1} [TopologicalSpace Z] [PolishSpace Z] {r : Z → Z → Prop}
+  (h : MeasureTheory.AnalyticSet {z | r z.1 z.2}) (n : ℕ) : MeasureTheory.AnalyticSet {z | JR.Walk r n z.1 z.2}
+JR.analytic_reach.{u_1} {Z : Type u_1} [TopologicalSpace Z] [PolishSpace Z] {r : Z → Z → Prop}
+  (h : MeasureTheory.AnalyticSet {z | r z.1 z.2}) : MeasureTheory.AnalyticSet {z | Relation.ReflTransGen r z.1 z.2}
+JR.analytic_union_pair.{u_1} {Z : Type u_1} [TopologicalSpace Z] {s t : Set Z} (hs : MeasureTheory.AnalyticSet s)
+  (ht : MeasureTheory.AnalyticSet t) : MeasureTheory.AnalyticSet (s ∪ t)
+JR.analytic_edge.{u_1, u_2, u_3} {Z : Type u_1} [TopologicalSpace Z] {X : Type u_2} {Y : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] {R M : Set (X × Y)} {p : X → Z} {q : Y → Z} (hR : MeasureTheory.AnalyticSet R)
+  (hG : MeasureTheory.AnalyticSet (M ∩ R)) (hp : Continuous p) (hq : Continuous q) :
+  MeasureTheory.AnalyticSet {z | JR.Edge R M p q z.1 z.2}
+JR.tight_of_cut.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {R M : Set (X × Y)} {p : X → Z} {q : Y → Z}
+  {W : Set Z} (hup : IsOrderUpset (Relation.ReflTransGen (JR.Edge R M p q)) W)
+  (hd : ∀ (x : X) (y : Y), (x, y) ∈ M \ R → p x ∈ W ∧ q y ∉ W) : JR.Tight R M (p ⁻¹' W) (q ⁻¹' W)
+JR.separate.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {R M : Set (X × Y)} {p : X → Z} {q : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [PolishSpace Z] [MeasurableSpace Z] [BorelSpace Z]
+  (hR : MeasureTheory.AnalyticSet R) (hG : MeasureTheory.AnalyticSet (M ∩ R)) (hD : MeasureTheory.AnalyticSet (M \ R))
+  (hp : Continuous p) (hq : Continuous q) (h : JR.NoPath R M p q) :
+  ∃ W, MeasurableSet W ∧ JR.Tight R M (p ⁻¹' W) (q ⁻¹' W)
+JR.bipartite_indicators.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [PolishSpace X]
+  [MeasurableSpace X] [BorelSpace X] [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y]
+  {R M : Set (X × Y)} (hR : MeasureTheory.AnalyticSet R) (hG : MeasureTheory.AnalyticSet (M ∩ R))
+  (hD : MeasureTheory.AnalyticSet (M \ R)) (h : JR.Bipartite R M) : JR.Indicators R M
+JR.preorder_indicator.{u_1} {X : Type u_1} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
+  {R M : Set (X × X)} (hR : MeasureTheory.AnalyticSet R) (hG : MeasureTheory.AnalyticSet (M ∩ R))
+  (hD : MeasureTheory.AnalyticSet (M \ R)) (h : JR.NoPath R M id id) : JR.Single R M
+JR.augmenting.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X]
+  [BorelSpace X] [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y] (R M : Set (X × Y))
+  (hR : MeasureTheory.AnalyticSet R) (_hM : MeasureTheory.AnalyticSet M) (hG : MeasureTheory.AnalyticSet (M ∩ R))
+  (hD : MeasureTheory.AnalyticSet (M \ R)) :
+  (JR.Cyclic R M ↔ JR.Bipartite R M) ∧ (JR.Bipartite R M ↔ JR.Indicators R M) ∧ (JR.Cyclic R M ↔ JR.Indicators R M)
+JR.augmenting_preorder.{u_1} {X : Type u_1} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
+  (R M : Set (X × X)) (hr : ∀ (x : X), (x, x) ∈ R) (ht : ∀ ⦃u v w : X⦄, (u, v) ∈ R → (v, w) ∈ R → (u, w) ∈ R)
+  (hR : MeasureTheory.AnalyticSet R) (_hM : MeasureTheory.AnalyticSet M) (hG : MeasureTheory.AnalyticSet (M ∩ R))
+  (hD : MeasureTheory.AnalyticSet (M \ R)) :
+  (JR.Cyclic R M ↔ JR.NoPath R M id id) ∧ (JR.NoPath R M id id ↔ JR.Single R M) ∧ (JR.Cyclic R M ↔ JR.Single R M)
+JR.augmenting_borel.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X]
+  [BorelSpace X] [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y] (R M : Set (X × Y))
+  (hR : MeasurableSet R) (hM : MeasureTheory.AnalyticSet M) :
+  (JR.Cyclic R M ↔ JR.Bipartite R M) ∧ (JR.Bipartite R M ↔ JR.Indicators R M) ∧ (JR.Cyclic R M ↔ JR.Indicators R M)
+JR.augmenting_preorder_borel.{u_1} {X : Type u_1} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X]
+  [BorelSpace X] (R M : Set (X × X)) (hr : ∀ (x : X), (x, x) ∈ R)
+  (ht : ∀ ⦃u v w : X⦄, (u, v) ∈ R → (v, w) ∈ R → (u, w) ∈ R) (hR : MeasurableSet R) (hM : MeasureTheory.AnalyticSet M) :
+  (JR.Cyclic R M ↔ JR.NoPath R M id id) ∧ (JR.NoPath R M id id ↔ JR.Single R M) ∧ (JR.Cyclic R M ↔ JR.Single R M)
+JR.standard_augmenting.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MeasurableSpace X] [StandardBorelSpace X]
+  [MeasurableSpace Y] [StandardBorelSpace Y] (R M : Set (X × Y)) (hR : JR.SBAnalytic R) (hM : JR.SBAnalytic M)
+  (hG : JR.SBAnalytic (M ∩ R)) (hD : JR.SBAnalytic (M \ R)) :
+  (JR.Cyclic R M ↔ JR.Bipartite R M) ∧ (JR.Bipartite R M ↔ JR.Indicators R M) ∧ (JR.Cyclic R M ↔ JR.Indicators R M)
+JR.standard_preorder.{u_1} {X : Type u_1} [MeasurableSpace X] [StandardBorelSpace X] (R M : Set (X × X))
+  (hr : ∀ (x : X), (x, x) ∈ R) (ht : ∀ ⦃u v w : X⦄, (u, v) ∈ R → (v, w) ∈ R → (u, w) ∈ R) (hR : JR.SBAnalytic R)
+  (hM : JR.SBAnalytic M) (hG : JR.SBAnalytic (M ∩ R)) (hD : JR.SBAnalytic (M \ R)) :
+  (JR.Cyclic R M ↔ JR.NoPath R M id id) ∧ (JR.NoPath R M id id ↔ JR.Single R M) ∧ (JR.Cyclic R M ↔ JR.Single R M)
+'JR.bit_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.tight_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.indicators_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.single_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.Route.to_path' does not depend on any axioms
+'JR.bipartite_normal' does not depend on any axioms
+'JR.Route.tuple' depends on axioms: [propext, Quot.sound]
+'JR.Route.forward' does not depend on any axioms
+'JR.preorder_normal' does not depend on any axioms
+'JR.rotate_two_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.cyclic_excludes_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.cyclic_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.cyclic_preorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.walk_iff' does not depend on any axioms
+'JR.analytic_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.analytic_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.analytic_union_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.analytic_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.tight_of_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.bipartite_indicators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.preorder_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.augmenting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.augmenting_preorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.augmenting_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.augmenting_preorder_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.standard_augmenting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JR.standard_preorder' depends on axioms: [propext, Classical.choice, Quot.sound]

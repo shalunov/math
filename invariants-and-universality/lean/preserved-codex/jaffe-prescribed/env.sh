@@ -1,0 +1,5 @@
+export PROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export JAFFE="${JAFFE:-/workspace/jaffe-4388a9a6}"
+export ML="${ML:-/workspace/mathlib}"
+source "$JAFFE/env.sh"
+export LEAN_PATH="$PROOT/build:$LEAN_PATH"

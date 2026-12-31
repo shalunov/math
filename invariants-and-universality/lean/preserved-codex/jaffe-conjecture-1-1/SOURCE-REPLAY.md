@@ -1,0 +1,17 @@
+# Source replay and scope
+
+This source-only supplement proves Jaffe's Conjecture 1.1 in the printed standard Borel analytic-equivalence scope, with both extrema attained and the coupling-carried conclusion. For the Borel specialization the exact head states a common value of `IsLeast` and `IsGreatest`; the analytic version supplies an optimizing coupling and invariant Borel set and checks null measurability for completion. It is the unnumbered specialization `inv:jaffe:equivalence` of the already numbered complete-components theorem; no new numbered coverage. See [the pinned printed paragraph](https://github.com/shalunov/math/blob/4388a9a6b6d838e22aac4fea3f09a6f4bc0159d1/invariants-and-universality/Source/InvariantChoice.tex#L3258-L3282) and [Jaffe's source](https://arxiv.org/pdf/2207.14239v2#page=7).
+
+The original archive SHA-256 is `5ce9741f9efff7073621270df476c5751e8db516795ea99e08aa5e9a9b244996` and original manifest SHA-256 `6a05039a0f7e5b4d987e353f63006dde37622f3f447d88c59c2f258630de1c04`. All 17 original manifest entries and three new source digest entries match. The prior source commit is `8104c507d6831e08e1374524b19a3917c8a86534` as recorded by the prescribed-field dependent package. Original records show all 59 pinned public donors (51 compiled, 8 reused), 119 direct Mathlib object inputs, exact recorded hashes, six application heads with standard axioms or no axioms, and a scoped kernel replay of `Jaffe.Equivalence` with exit 0. This is preservation of original receipts, not a new replay. New sources alone are supplied; the old donor sources are pinned in `evidence/Inventory.txt`. The initial HOLD in that inventory was superseded by its original `Compiled.tsv` and `Timeline.txt`, with zero pending entries after completion. The 51 recorded compilation outputs match all 51 corresponding retained donor object hashes.
+
+The producer's `env.sh` and `check.sh` are archived unchanged. To reproduce with exact retained donor objects, first verify the archived sources, then set `BOOK` to the monograph directory, `DROOT` to the directory containing the pinned `lean/bin/lean`, `ML` to matching precompiled Mathlib, `RR` to the prior retained object package directory whose `build/` holds the eight reused modules, and `DONOR_DIR` to the directory of the 51 previously compiled donor outputs (with all recorded companion files). These exact required object hashes are in `evidence/Inventory.txt` and `evidence/DonorObjects.sha256`. `DONOR_DIR` is a build directory, not a source directory. Lean 4.35.0 (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` are pinned. Run from this directory:
+
+```bash
+sha256sum -c SHA256SUMS
+sha256sum -c evidence/NewSources.sha256
+bash check.sh --named
+```
+
+The check requires that previously built objects already exist; it may compile only the new `Jaffe/Equivalence.lean` if absent. It does not construct the previous donor closure or fetch dependencies. The exact proof endpoints are in `evidence/Statement.txt`: `InvariantsUniversality.InvariantChoice.Jaffe.conjecture_1_1`, `borel_conjecture_1_1`, `carried_iff`, `completed_events`, `compatible_iff`, and `three_edge`.
+
+The release README was edited to remove private provenance details and local example paths. The original archive and manifest (SHA-256 `6a05039a0f7e5b4d987e353f63006dde37622f3f447d88c59c2f258630de1c04`) are retained unchanged separately; the public `SHA256SUMS` adjusts only the README digest. Actual Lean sources, launchers and verification receipts remain byte-identical.
