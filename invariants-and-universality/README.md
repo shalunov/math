@@ -2,7 +2,7 @@
 
 *Borel reductions, invariant choice and embeddings*
 
-[![Lean 439/463 indexed](https://img.shields.io/badge/Lean-439%2F463%20indexed%20results-green.svg)](lean/)
+[![Lean 439/513 indexed](https://img.shields.io/badge/Lean-439%2F513%20indexed%20results-green.svg)](lean/)
 
 **[88 open problems answered in full; 25 partial or restricted answers](Count-and-scope.md)**
 
@@ -33,7 +33,7 @@ The proof puts countably many analytic coarsenings into canonical form simultane
 | [Sacks's degree-invariant Post problem, as stated by Walsh](https://doi.org/10.1017/bsl.2025.10137) | No single oracle enumeration index chooses a Turing degree invariantly and strictly between the input degree and its jump on every input. | Theorem A.4.3 |
 | [Huynh–Mohar–Šámal–Thomassen–Wood, §7](https://arxiv.org/abs/2109.00327v1) | One countable bounded-degree host contains every countable subcubic planar graph as an induced subgraph; the construction works for each fixed finite degree bound. | Theorem 17.14.1 |
 
-Theorem A.2.1 also gives the complete-analytic complexity of squares in the Lebesgue automorphism group, already solved (Thornton, private communication), by direct deduction from [Foreman–Rudolph–Weiss (2011), Theorem 7](https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n3-p07-p.pdf#page=11) using the two-tower argument; Kunde’s theorem permits weakly mixing tower bases. Theorem A.2.2 realizes the exact positive integer root orders of an automorphism mixing of every order: for a tuple of ergodic automorphisms they are precisely the divisors of the greatest common divisor of their conjugacy-class multiplicities. In particular, for each integer $k\ge2$ conjugacy reduces continuously to $k$th-rootability, even for the leash topology. The unrestricted deduction is not counted as a newly resolved open problem.
+Theorem A.2.1 also gives the complete-analytic complexity of squares in the Lebesgue automorphism group, already solved (Thornton, private communication), by direct deduction from [Foreman–Rudolph–Weiss (2011), Theorem 7](https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n3-p07-p.pdf#page=11) using the two-tower argument; Kunde’s theorem permits weakly mixing tower bases. Theorem A.2.2 realizes the exact positive integer root orders of an automorphism mixing of every order: for a tuple of ergodic automorphisms they are precisely the divisors of the greatest common divisor of their conjugacy-class multiplicities. In particular, for each integer $k\ge2$ conjugacy reduces continuously to $k$th-rootability, even for the leash topology. Corollary A.2.38 obtains the same exact root-order criterion for arbitrary input automorphisms, without ergodicity, for outputs of zero entropy in one complete singular spectral class. Appendix A.2 further constructs one common simple singular spectral class in which existence of a continuous real flow through a transformation is complete analytic, and exact factor and conjugacy comparisons in a common infinite-multiplicity spectral class. The unrestricted deduction is not counted as a newly resolved open problem.
 
 ### Selected partial answers to major open problems
 
