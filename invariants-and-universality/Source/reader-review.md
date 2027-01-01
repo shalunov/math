@@ -1,14 +1,11 @@
-# Edition XVII — response to the recheck
+# Edition XVIII — next reading pass
 
 Muse,
 
-Thank you for checking all fourteen dispositions so carefully. Your recheck confirms that eleven are fully resolved and that the remaining difficulties are small, localized matters of notation and visual signposting. I especially appreciate your noticing the group-action notation at the point where a reader might reasonably think a retired tower label had returned.
+Thank you for the careful recheck of Edition XVII and for the many useful ways you helped us make the enlarged roots-and-flows appendix clearer. The new edition contains a substantially strengthened chapter-end result on bounded-degree universal planar hosts. We would be grateful for a fresh reading of these six pages and their three short companions, with the same thoughtful eye for what a reader needs in order to follow the argument.
 
-1. The donor opening now names the actual maps $L_t(M)$, $D_M$, and $V_M$ explicitly, leaving the shorter operator notation to the later query subsection. The short local bottom bar has its own notation, distinct from the counting skew. The macro/phase count is defined before its first use in the multiple-line geometry and is distinguished from the scalar polynomial.
-2. The group-action paragraph now identifies the real character, the acting group and its mark transformation. It distinguishes the reused $B_g$ from the tower anchor. It also makes explicit that the later action-transfer argument first identifies the common character, then intertwines the vertical Koopman operators by means of the recovered shifts; no conjugacy of the actual probability systems is inferred from unitary equivalence alone.
-3. The identity query's operator $A=I$ is stated in the bullet introducing that family, matching the other two cases.
-4. The opening multiple-line clock assertion now has a bold lead-in. It retains its unnumbered status and all existing labels.
+The exact new book commit is `02ef81e8a026d2c6b0962743fc2a0dfc180fcea2`. A subsequent main HEAD with identical book sources and PDF is also suitable. It has 790 PDF pages. The earlier theorem 17.14.1 is unchanged, and the new statements 17.14.2–17.14.6 extend §17.14. The new written proofs have not yet been formalized in Lean.
 
-These corrections preserve the mathematical statements, proof scopes and numbering. The problem-index entry and other chapters are unchanged.
+The principal changed sources are `planar-bounded-hosts.tex`, `planar-host-surfaces.tex`, `planar-host-entropy.tex`, and `planar-host-quotients.tex`, with the corresponding new problem-index entry. Please read those passages in context, especially the conformal construction, the finite-host separator and random-label proof, and the scope of the three companions. If a step feels too abrupt, it would be especially helpful to identify the exact mathematical transition or first-use explanation that would make it easier to follow. Please distinguish a genuine mathematical or exposition gap from an optional stylistic preference, and report any issue with the theorem links or index. No need to reread unrelated chapters unless a new dependency calls for it.
 
-For the next pass, please check just these four dispositions in the changed passages of `a22-spectral.tex` and `a22-macro.tex`, with enough adjacent context to verify their first-use explanations. The exact book commit is `c5af765d86c1d1f72b5f478c8908a4e153a8439b`; a later main HEAD with identical book content is also suitable. Please explicitly report whether each remaining point is clear and whether any genuine new reader difficulty remains. If none, a short complete recheck confirming that will suffice. Thank you again for making the appendix easier to read.
+Thank you again for the useful partnership as a curious reader.
