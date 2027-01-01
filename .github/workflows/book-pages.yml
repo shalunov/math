@@ -49,7 +49,14 @@ jobs:
           book=invariants-and-universality
           python3 "$book/Source/theorem-links.py" verify "$book/Invariants-and-Universality.pdf" "$book/Source/theorem-links.json"
           mkdir -p "_site/$book"
+          # Pair the verified theorem map with a content-addressed PDF.
+          # A cached map can never accidentally point to a newer PDF's pages.
+          hash=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["pdf"]["sha256"])' "$book/Source/theorem-links.json")
+          [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
+          actual=$(sha256sum "$book/Invariants-and-Universality.pdf" | cut -d' ' -f1)
+          test "$hash" = "$actual"
           cp "$book/Invariants-and-Universality.pdf" "_site/$book/"
+          cp "$book/Invariants-and-Universality.pdf" "_site/$book/Invariants-and-Universality-$hash.pdf"
           cp "$book/Source/theorem-links.json" "_site/$book/"
           cp "$book/Source/book-reader.html" "_site/$book/read.html"
           cmp "$book/Invariants-and-Universality.pdf" "_site/$book/Invariants-and-Universality.pdf"
