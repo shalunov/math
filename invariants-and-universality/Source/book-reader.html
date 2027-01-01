@@ -20,9 +20,9 @@ iframe{flex:1 1 auto;width:100%;border:0;min-height:0;display:block}
 </head>
 <body>
 <header>
-<p id="status" role="status" aria-live="polite">Checking current PDF…</p>
+<p id="status" role="status" aria-live="polite">Finding theorem…</p>
 <details id="pdfLinks"><summary>PDF links</summary><nav aria-label="Alternative PDF links">
-<a id="canonical" hidden>Open current canonical PDF</a>
+<a id="canonical" href="Invariants-and-Universality.pdf">Open current canonical PDF</a>
 <a id="direct" target="_blank" rel="noopener" hidden>Open verified PDF at named destination</a>
 <a id="page" target="_blank" rel="noopener" hidden>Open exact PDF at page</a>
 <a id="latest" href="https://github.com/shalunov/math/blob/main/invariants-and-universality/Invariants-and-Universality.pdf">Latest canonical PDF on GitHub</a>
@@ -38,63 +38,50 @@ const pdfLinks = document.getElementById("pdfLinks");
 const canonical = document.getElementById("canonical");
 const direct = document.getElementById("direct");
 const pageLink = document.getElementById("page");
-const repo = "https://api.github.com/repos/shalunov/math/contents/";
-const root = "invariants-and-universality/";
 const file = "Invariants-and-Universality.pdf";
 const mapFile = "theorem-links.json";
-const encoder = new TextEncoder();
-const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,"0")).join("");
-async function digest(name, bytes) { return hex(await crypto.subtle.digest(name, bytes)); }
-async function blobHash(bytes) {
-  const prefix = encoder.encode("blob " + bytes.byteLength + "\0");
-  const whole = new Uint8Array(prefix.length + bytes.byteLength);
-  whole.set(prefix); whole.set(new Uint8Array(bytes), prefix.length);
-  return digest("SHA-1", whole);
-}
-async function checkedFetch(url, headers = {}) {
-  const response = await fetch(url, {cache:"no-store",headers});
-  if (!response.ok) throw Error("Could not retrieve current file (HTTP " + response.status + ").");
-  return response;
-}
-async function currentBlob(path) {
-  const url = new URL(repo + path);
-  url.searchParams.set("ref","main");
-  const result = await (await checkedFetch(url, {Accept:"application/vnd.github.object+json"})).json();
-  if (typeof result.sha !== "string") throw Error("Could not confirm the current repository version.");
-  return result.sha;
+function has(object, key) { return Object.prototype.hasOwnProperty.call(object, key); }
+async function loadMap(retry = false) {
+  const url = new URL(mapFile,location.href);
+  url.searchParams.set(retry ? "retry" : "v",Date.now());
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(),15000);
+  let map;
+  try {
+    const response = await fetch(url,{cache:"no-store",signal:controller.signal});
+    if (!response.ok) throw Error("Could not retrieve the theorem map (HTTP " + response.status + ").");
+    map = await response.json();
+  } catch (error) {
+    if (controller.signal.aborted) throw Error("The theorem map took too long to load.");
+    throw error;
+  } finally { clearTimeout(timer); }
+  if (map.schema !== 1 || !/^[0-9a-f]{64}$/.test(map.pdf?.sha256) ||
+      !Number.isSafeInteger(map.pdf?.bytes) || map.pdf.bytes <= 0)
+    throw Error("Unexpected theorem-map version.");
+  return map;
 }
 function fail(error) {
   status.className = "error";
   status.textContent = "The theorem link could not be verified. " + error.message +
     " Please refresh later, or open the canonical PDF on GitHub and use the printed page in your citation.";
   frame.hidden = true;
-  canonical.hidden = true;
   direct.hidden = true;
   pageLink.hidden = true;
   pdfLinks.open = true;
 }
-async function read() {
+async function read(retry = false) {
   const query = new URLSearchParams(location.search);
   const labels = [...query.getAll("label"), ...query.getAll("theorem")];
   const numbers = query.getAll("number");
   if (labels.length + numbers.length > 1 ||
       [...query.keys()].some(x => x !== "label" && x !== "theorem" && x !== "number"))
     throw Error("Supply one stable location label or one current printed result number.");
-  const mapBytes = await (await checkedFetch(new URL(mapFile,location.href))).arrayBuffer();
-  const map = JSON.parse(new TextDecoder().decode(mapBytes));
-  if (map.schema !== 1) throw Error("Unexpected theorem-map version.");
-  const [livePdf, liveMap, localMap] = await Promise.all([
-    currentBlob(root + file),
-    currentBlob(root + "Source/" + mapFile),
-    blobHash(mapBytes)
-  ]);
-  if (livePdf !== map.pdf.git_blob || liveMap !== localMap)
-    throw Error("The deployed reader is not yet synchronized with the current PDF.");
+  const map = await loadMap(retry);
   let number = null, target = null;
   if (labels.length) {
-    if (Object.prototype.hasOwnProperty.call(map.aliases,labels[0]))
+    if (has(map.aliases,labels[0]))
       number = map.aliases[labels[0]];
-    else if (Object.prototype.hasOwnProperty.call(map.locations,labels[0]))
+    else if (has(map.locations,labels[0]))
       target = map.locations[labels[0]];
     else
       throw Error("Unknown or retired stable location label.");
@@ -102,33 +89,26 @@ async function read() {
     number = numbers[0];
   }
   if (number !== null) {
-    if (!Object.prototype.hasOwnProperty.call(map.results,number))
+    if (!has(map.results,number))
       throw Error("Unknown printed result number.");
     target = map.results[number];
   }
-  const pdfURL = new URL(file,location.href);
-  pdfURL.searchParams.set("sha",map.pdf.sha256);
-  const response = await checkedFetch(pdfURL);
-  if (!(response.headers.get("content-type") || "").toLowerCase().startsWith("application/pdf"))
-    throw Error("The hosted file is not being served as a PDF.");
-  const bytes = await response.arrayBuffer();
-  if (bytes.byteLength !== map.pdf.bytes || await digest("SHA-256",bytes) !== map.pdf.sha256)
-    throw Error("The hosted PDF does not match the verified theorem map.");
-  // Recheck freshness after the download in case a new release appeared meanwhile.
-  const [lastPdf,lastMap] = await Promise.all([
-    currentBlob(root + file),currentBlob(root + "Source/" + mapFile)
-  ]);
-  if (lastPdf !== livePdf || lastMap !== liveMap)
-    throw Error("A new version was published during the check. Please refresh.");
-  const blobURL = URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+  if (target && (typeof target.destination !== "string" ||
+      !Number.isSafeInteger(target.physical_page) || target.physical_page < 1 ||
+      target.physical_page > map.pdf.pages))
+    throw Error("Unexpected theorem-map location.");
+  // The deployment verifies the map against the PDF and publishes this
+  // immutable name. Start the viewer directly; never download/hash the
+  // entire PDF just to navigate to a theorem.
+  const pdfURL = new URL("Invariants-and-Universality-" + map.pdf.sha256 + ".pdf",location.href);
   canonical.href = new URL(file,location.href).href;
   canonical.hidden = false;
-  const namedURL = new URL(blobURL);
+  const namedURL = new URL(pdfURL);
   if (target) namedURL.hash = "nameddest=" + encodeURIComponent(target.destination);
   direct.href = namedURL.href;
   direct.hidden = target === null;
   if (target) {
-    const physicalURL = new URL(blobURL);
+    const physicalURL = new URL(pdfURL);
     physicalURL.hash = "page=" + target.physical_page;
     pageLink.href = physicalURL.href;
     pageLink.hidden = false;
@@ -136,20 +116,15 @@ async function read() {
       (target.kind === "section" ? "Section" : target.kind === "equation" ? "Equation" : "Book location");
     status.textContent = description + " · p. " + target.printed_page +
       (target.precision === "page" ? " (page only)" : "");
-    status.title = "Current verified PDF, printed page " + target.printed_page +
+    status.title = "Verified deployed PDF, printed page " + target.printed_page +
       " (PDF page " + target.physical_page + ")." +
       (target.precision === "page" ? " Opens at the verified page rather than an inherited earlier anchor." : "");
   } else {
     status.textContent = "Invariants and Universality";
-    status.title = "Current verified PDF (" + map.pdf.pages + " pages).";
+    status.title = "Verified deployed PDF (" + map.pdf.pages + " pages).";
   }
-  // PDF.js receives the exact bytes already checked above; retaining the parent
-  // document keeps the same-origin blob URL alive. The full viewer supports
-  // scrolling and navigation through all pages of the book.
-  addEventListener("pagehide",event=>{if (!event.persisted) URL.revokeObjectURL(blobURL);});
-  addEventListener("pageshow",event=>{if (event.persisted) location.reload();});
   const viewerURL = new URL("pdfjs/web/viewer.html",location.href);
-  viewerURL.searchParams.set("file",blobURL);
+  viewerURL.searchParams.set("file",pdfURL.href);
   // Override the document's initial outline mode. The viewer processes
   // the zoom and sidebar settings before scrolling to the named destination.
   const viewerOptions = new URLSearchParams({pagemode:"none"});
@@ -158,7 +133,25 @@ async function read() {
   viewerURL.hash = viewerOptions.toString();
   frame.src = viewerURL.href;
   frame.hidden = false;
+  // The viewer is already loading in parallel. A missing hash-named file is
+  // possible if Pages deployed a new edition between requests. Retry the
+  // small map once with a fresh URL, never substitute the mutable PDF at an
+  // old named destination. A transient HEAD failure must not stop PDF.js.
+  let probe;
+  try { probe = await fetch(pdfURL,{method:"HEAD",cache:"no-store"}); }
+  catch (_) { return; }
+  if (probe.status === 404 || probe.status === 410 ||
+      (probe.ok && probe.headers.get("content-type") &&
+       !probe.headers.get("content-type").toLowerCase().startsWith("application/pdf"))) {
+    if (retry) throw Error("The reader deployment is updating.");
+    frame.hidden = true;
+    direct.hidden = true;
+    pageLink.hidden = true;
+    status.textContent = "Finding latest deployed edition…";
+    return read(true);
+  }
 }
+addEventListener("pageshow",event=>{if (event.persisted) location.reload();});
 read().catch(fail);
 </script>
 </body>
