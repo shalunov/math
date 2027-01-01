@@ -1,6 +1,6 @@
 # Invariants and Universality: count and scope
 
-**88 full distinct answers to open problems; 25 partial or restricted answers.** This is a conservative count of answers to publicly documented questions (including papers, preprints and MathOverflow posts), not a theorem count or a claim of publication priority. A full answer resolves the cited question in its stated setting. A partial answer proves a restricted case, an individual clause, or a precise result under additional assumptions. Prior-only deductions and overlapping formulations are recorded separately, not counted twice. The [book’s problem index](Invariants-and-Universality.pdf#nameddest=chapter*.3) links sources to the proofs and their applications; the [Lean proof index](lean/Recent-coverage.md) links numbered theorems to their formal statements.
+**89 full distinct answers to open problems; 25 partial or restricted answers.** This is a conservative count of answers to publicly documented questions (including papers, preprints and MathOverflow posts), not a theorem count or a claim of publication priority. A full answer resolves the cited question in its stated setting. A partial answer proves a restricted case, an individual clause, or a precise result under additional assumptions. Prior-only deductions and overlapping formulations are recorded separately, not counted twice. The [book’s problem index](Invariants-and-Universality.pdf#nameddest=chapter*.3) links sources to the proofs and their applications; the [Lean proof index](lean/Recent-coverage.md) links numbered theorems to their formal statements.
 
 - **F:** a distinct established question answered in the stated setting, beyond a direct prior-only deduction.
 - **P:** an answer from earlier results or a direct deduction from prior machinery.
@@ -8,7 +8,7 @@
 - **S:** a scoped result, an individual clause, or a related formulation not counted as a complete source question.
 - **U:** not resolved by the book.
 
-The table has 88 F, 11 P, 5 D, 25 S, 1 U rows. P records an answer already following directly from prior work; D records a formulation subsumed by another counted answer here; S records an independent but incomplete answer to its own source formulation. MO denotes MathOverflow; LMSW denotes Larson, Miller, Steprāns and Weiss.
+The table has 89 F, 11 P, 5 D, 25 S, 1 U rows. P records an answer already following directly from prior work; D records a formulation subsumed by another counted answer here; S records an independent but incomplete answer to its own source formulation. MO denotes MathOverflow; LMSW denotes Larson, Miller, Steprāns and Weiss.
 
 ### Three examples of the counting convention
 
@@ -143,6 +143,7 @@ The problem index is organized by topic. Entry identifiers (such as V-01) and Te
 | VIII-14 | F | [Grebík--Higgins 6.1](https://arxiv.org/pdf/2411.08797v1#page=13) | A.1.1 | `new:app:gh61` |
 | VIII-15 | P | [Thornton 43, complexity conjecture](https://arxiv.org/pdf/2507.03972v1#page=13): already solved (Thornton, private communication); direct deduction from [Foreman–Rudolph–Weiss (2011), Theorem 7](https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n3-p07-p.pdf#page=11); weakly mixing tower bases follow using Kunde. The stronger theorem specifying all positive integer root orders for outputs mixing of every order (A.2.2) is not included in the public-question count | A.2.1 | `new:app:thornton43` |
 | Planar-host | F | Huynh–Mohar–Šámal–Thomassen–Wood, §7: planar maximum-degree-three case | 17.14.1 | `uni:val:planar-bounded` |
+| Finite-planar-host | F | [Rotbart (2026), concluding question](https://arxiv.org/pdf/2612.19906v1#page=6): simultaneous linear numbers of vertices and edges for finite induced-universal hosts at fixed planar guest degree | 17.14.2(c) | `uni:val:planar-sharp` |
 | Mixability | S | Wang (2015), Open Problem 6: negative to unconditional sufficiency, not a classification of sufficient extra hypotheses | §13.2 (unnumbered) | `geo:t:mix-projection` |
 | Intervals | S | Chesher–Rosen, §7.1.2, (54): scalar finite-endpoint intervals and unrestricted independent latent law | 13.2.2 | `geo:t:interval-identification` |
 | Minor-ideals | P | Georgakopoulos, Question 7.4: direct deduction from surface universality and finite excluded minors | A.3.1 | `new:app:cofinite` |
